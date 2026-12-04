@@ -1,4 +1,22 @@
 {{ define "main" }}
+{{ $lengthTag := "" }}
+{{ with index .Site.Data "post-page-length" }}
+{{ $lengthTag = index . $.Params.url }}
+{{ end }}
+{{ if ne $lengthTag "short" }}
+<div class="ad-above-fold">
+  <!-- above-the-fold-1 -->
+  <ins class="adsbygoogle"
+       style="display:block;width:100%"
+       data-ad-client="ca-pub-5988258742963952"
+       data-ad-slot="4315544630"
+       data-ad-format="auto"
+       data-full-width-responsive="true"></ins>
+  <script>
+       (adsbygoogle = window.adsbygoogle || []).push({});
+  </script>
+</div>
+{{ end }}
 <article>
   <header class="post-header">
     {{ $cat := "" }}{{ with .Params.categories }}{{ $cat = index . 0 }}{{ end }}
@@ -23,22 +41,6 @@
     <h1>{{ .Title }}</h1>
     <time class="post-date" datetime="{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}">{{ .Date | time.Format "January 2, 2006" }}</time>{{ with .Params.author }}{{ $slug := "" }}{{ with $.Params.authors }}{{ $slug = index . 0 }}{{ end }} <span class="post-author">&middot; {{ if $slug }}<a href="/author/{{ $slug }}/">{{ . }}</a>{{ else }}{{ . }}{{ end }} and Community</span>{{ end }}{{ with .Params.modified }}{{ $pd := $.Date.Format "2006-01-02" }}{{ $md := (time .).Format "2006-01-02" }}{{ if ne $md $pd }} <span class="post-updated">&middot; updated {{ (time .) | time.Format "January 2, 2006" }}</span>{{ end }}{{ end }}
   </header>
-  {{ $lengthTag := "" }}
-  {{ with index .Site.Data "post-page-length" }}
-  {{ $lengthTag = index . $.Params.url }}
-  {{ end }}
-  {{ if ne $lengthTag "short" }}
-  <div class="ad-above-fold">
-    <!-- above-the-fold-1 -->
-    <ins class="adsbygoogle"
-         style="display:inline-block;width:300px;height:250px"
-         data-ad-client="ca-pub-5988258742963952"
-         data-ad-slot="4315544630"></ins>
-    <script>
-         (adsbygoogle = window.adsbygoogle || []).push({});
-    </script>
-  </div>
-  {{ end }}
   {{ .Content }}
   {{ if ne $lengthTag "short" }}
   <div class="ad-after-content">
