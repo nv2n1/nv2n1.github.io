@@ -9,20 +9,13 @@ canonical: https://www.systutorials.com/tools/bbeditor/
 <link rel="stylesheet" href="./theme/st/wbbtheme.css">
 <style>
 .ad-bb-editor {
-  width: 300px;
-  height: 250px;
-  margin-bottom: 50px;
+  margin-top: 1rem;
+  margin-bottom: 1rem;
 }
 @media (min-width: 801px) {
   .ad-bb-editor {
-    float: right;
-    margin-left: 50px;
-  }
-}
-@media (max-width: 800px) {
-  .ad-bb-editor {
-    margin-left: auto;
-    margin-right: auto;
+    margin-top: 2rem;
+    margin-bottom: 2rem;
   }
 }
 </style>
@@ -40,18 +33,19 @@ $(document).ready(function() {
 
 <textarea id="editor"></textarea>
 
-<h2>BB Code Editor shortcuts</h2>
-
 <div class="ad-bb-editor">
 <!-- bb-code-editor-1 -->
 <ins class="adsbygoogle"
-     style="display:inline-block;width:300px;height:250px"
+     style="display:block;width:100%"
      data-ad-client="ca-pub-5988258742963952"
-     data-ad-slot="4712122667"></ins>
+     data-ad-slot="4712122667"
+     data-ad-format="auto"
+     data-full-width-responsive="true"></ins>
 <script>
      (adsbygoogle = window.adsbygoogle || []).push({});
 </script>
 </div>
+<h2>BB Code Editor shortcuts</h2>
 <ul>
 <li><b>Bold</b>: ctrl + b</li>
 <li><b>Italic</b>: ctrl + i</li>
