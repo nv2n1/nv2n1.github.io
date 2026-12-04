@@ -9,7 +9,7 @@ front matter path (e.g. "/how-to-make-tee-catch-the-stderr-only-in-linux/") to:
     "short"  body has fewer than SHORT_MAX words
     "long"   body has SHORT_MAX words or more
 
-The posts single.html layout reads this file through Hugo's .Site.Data and
+The posts single.html layout reads this file through hugo.Data and
 skips the ad-after-content unit on short pages. Data file is generated at
 build time (.github/workflows/pages.yml), not committed.
 

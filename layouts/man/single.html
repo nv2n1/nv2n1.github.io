@@ -1,7 +1,7 @@
 {{ define "main" }}
 <p class="crumbs"><a href="/docs/linux/man/">Linux Manual Pages</a> › <a href="/docs/linux/man/{{ .Params.section }}/">Section {{ .Params.section }}</a></p>
 {{ $lengthTag := "" }}
-{{ with index .Site.Data "man-page-length" }}
+{{ with index hugo.Data "man-page-length" }}
 {{ $lengthTag = index . $.Params.url }}
 {{ end }}
 {{ if ne $lengthTag "short" }}

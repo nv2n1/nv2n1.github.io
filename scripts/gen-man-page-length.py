@@ -9,7 +9,7 @@ front matter path (e.g. "/docs/linux/man/1-ls/") to:
     "short"  body has fewer than SHORT_MAX words
     "long"   body has SHORT_MAX words or more
 
-The man single.html layout reads this file through Hugo's .Site.Data and
+The man single.html layout reads this file through hugo.Data and
 skips the ad unit on short pages. Like the chunked sitemap, the data file
 is generated at build time (.github/workflows/pages.yml), not committed.
 

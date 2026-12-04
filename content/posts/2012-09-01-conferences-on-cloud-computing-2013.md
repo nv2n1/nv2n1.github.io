@@ -88,7 +88,7 @@ Ninth Annual International Conference on Virtual Execution Environments (VEE 201
 >
 > The 2013 ACM SIGPLAN/SIGOPS International Conference on Virtual Execution Environments brings together researchers across the many applications of virtualization in today’s systems. We invite original papers on topics relating to virtualization, especially those that will have broad appeal across these approaches.
 
-Link: [http: //labs.vmware.com/vee2013](http://http:%20//labs.vmware.com/vee2013)
+Link: [http://labs.vmware.com/vee2013](http://labs.vmware.com/vee2013)
 
 *Important Dates*
 Full paper Deadline: Sunday, November 18, 2012 (11:59pm, PST)

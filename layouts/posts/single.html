@@ -1,6 +1,6 @@
 {{ define "main" }}
 {{ $lengthTag := "" }}
-{{ with index .Site.Data "post-page-length" }}
+{{ with index hugo.Data "post-page-length" }}
 {{ $lengthTag = index . $.Params.url }}
 {{ end }}
 {{ if ne $lengthTag "short" }}
@@ -20,14 +20,14 @@
 <article>
   <header class="post-header">
     {{ $cat := "" }}{{ with .Params.categories }}{{ $cat = index . 0 }}{{ end }}
-    {{ $topic := index .Site.Data.topics.categories $cat }}
+    {{ $topic := index hugo.Data.topics.categories $cat }}
     <nav class="crumbs">
       {{ if $topic }}
       {{ $pathMeta := "" }}
-      {{ with $topic.path }}{{ $pathMeta = index $.Site.Data.topics.paths . }}{{ end }}
+      {{ with $topic.path }}{{ $pathMeta = index hugo.Data.topics.paths . }}{{ end }}
       {{ $academyRef := $topic.academy }}
       {{ with $pathMeta }}{{ $academyRef = .academy }}{{ end }}
-      {{ $academyMeta := index $.Site.Data.topics.academies $academyRef }}
+      {{ $academyMeta := index hugo.Data.topics.academies $academyRef }}
       <a href="{{ $academyMeta.url }}">{{ $academyMeta.title }}</a>
       {{ with $pathMeta }} &rsaquo; <a href="{{ .url }}">{{ .title }}</a>{{ end }}
       &rsaquo; <a href="/category/{{ $cat }}/">{{ $topic.title }}</a>

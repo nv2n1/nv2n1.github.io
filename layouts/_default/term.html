@@ -1,21 +1,21 @@
-{{ define "pageTitle" }}{{ $term := .Data.Term }}{{ $topic := index .Site.Data.topics.categories $term }}{{ if $topic }}{{ $topic.title }}{{ else }}{{ index .Site.Data.authors $term | default $term }}{{ end }}{{ end }}
+{{ define "pageTitle" }}{{ $term := .Data.Term }}{{ $topic := index hugo.Data.topics.categories $term }}{{ if $topic }}{{ $topic.title }}{{ else }}{{ index hugo.Data.authors $term | default $term }}{{ end }}{{ end }}
 {{ define "main" }}
 {{ $term := .Data.Term }}
-{{ $topic := index .Site.Data.topics.categories $term }}
+{{ $topic := index hugo.Data.topics.categories $term }}
 {{ if $topic }}
 <h1 id="{{ $term }}">{{ $topic.title }}</h1>
 
 {{ $academy := "" }}
 {{ with $topic.path }}
-  {{ with index $.Site.Data.topics.paths . }}{{ $academy = index $.Site.Data.topics.academies .academy }}{{ end }}
+  {{ with index hugo.Data.topics.paths . }}{{ $academy = index hugo.Data.topics.academies .academy }}{{ end }}
 {{ else }}
-  {{ with $topic.academy }}{{ $academy = index $.Site.Data.topics.academies . }}{{ end }}
+  {{ with $topic.academy }}{{ $academy = index hugo.Data.topics.academies . }}{{ end }}
 {{ end }}
 {{ with $academy }}<p>Part of <a href="{{ .url }}">{{ .title }}</a>.</p>
 {{ end }}
 <p>{{ len .Pages }} posts.</p>
 {{ else }}
-{{ $name := index .Site.Data.authors $term | default $term }}
+{{ $name := index hugo.Data.authors $term | default $term }}
 <h2 id="{{ $name | urlize }}">“{{ $name }}”</h2>
 
 <p>{{ len .Pages }} posts.</p>
