@@ -1,7 +1,7 @@
 ---
 title: "Granting Root Access to NFS Shares"
 date: 2018-03-24 11:50:48 +0000
-modified: 2026-04-12 16:37:54 +0000
+modified: 2026-12-06 05:00:00 +0000
 author: "Eric Ma"
 authors: [zma]
 layout: post
@@ -10,7 +10,7 @@ canonical: /how-to-allow-root-access-to-nfs/
 url: /how-to-allow-root-access-to-nfs/
 ---
 
-NFS squashes root access to an anonymous user (typically `nobody`) by default as a security measure. When a client connects as root, the server remaps that user to an unprivileged account, preventing root from having unrestricted access to exported shares. This can cause permission issues if your application genuinely requires root-level file operations.
+NFS squashes root access to an anonymous user (typically `nobody`) by default as a security measure. When a client connects as root, the server remaps that user to an unprivileged account, preventing root from having unrestricted access to exported shares. This can cause permission issues if your application genuinely requires root-level file operations. For the export setup behind this, see [setting up and configuring NFS server and clients](/how-to-set-up-and-configure-nfs-server-and-clients/).
 
 ## Using no_root_squash
 

@@ -1,7 +1,7 @@
 ---
 title: "Setting Up NFS Server and Client Configuration"
 date: 2013-07-12 16:32:26 +0000
-modified: 2026-04-11 16:42:23 +0000
+modified: 2026-12-06 05:00:00 +0000
 author: "Eric Ma"
 authors: [zma]
 layout: post
@@ -9,6 +9,8 @@ categories: [storage-lvm]
 canonical: /how-to-set-up-and-configure-nfs-server-and-clients/
 url: /how-to-set-up-and-configure-nfs-server-and-clients/
 ---
+
+NFS (Network File System) lets clients mount remote directories over the network as if they were local. Related guides on this site: [fixing the ports used by the NFS server](/fixing-ports-used-by-nfs-server/), [forcing umount of a stale NFS directory](/how-to-force-umount-a-nfs-directory-on-linux/), and [allowing root access to NFS](/how-to-allow-root-access-to-nfs/).
 
 ### Package Installation
 

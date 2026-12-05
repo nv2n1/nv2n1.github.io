@@ -1,7 +1,7 @@
 ---
 title: "Force Unmounting a Stale NFS Mount Without Rebooting"
 date: 2018-03-24 11:47:51 +0000
-modified: 2026-04-12 16:49:22 +0000
+modified: 2026-12-06 05:00:00 +0000
 author: "Eric Ma"
 authors: [zma]
 layout: post
@@ -10,7 +10,7 @@ canonical: /how-to-force-umount-a-nfs-directory-on-linux/
 url: /how-to-force-umount-a-nfs-directory-on-linux/
 ---
 
-When an NFS server goes down or becomes unreachable, client mounts can end up in a “Stale NFS file handle” state. Standard `umount` and `umount -f` commands fail, leaving you stuck with an unusable mount point and no clean way to recover without rebooting.
+When an NFS server goes down or becomes unreachable, client mounts can end up in a “Stale NFS file handle” state. Standard `umount` and `umount -f` commands fail, leaving you stuck with an unusable mount point and no clean way to recover without rebooting. For making NFS firewall-friendly in the first place, see [fixing the ports used by the NFS server](/fixing-ports-used-by-nfs-server/).
 
 The solution is to use `umount -l` (lazy unmount), which immediately detaches the mount from the filesystem namespace even if the NFS server is unresponsive. This allows the system to continue operating normally while the NFS client daemon handles cleanup in the background.
 

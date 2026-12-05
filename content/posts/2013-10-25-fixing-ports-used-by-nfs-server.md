@@ -1,7 +1,7 @@
 ---
 title: "Configuring Static Ports for NFSv3 RPC Services"
 date: 2013-10-25 12:47:25 +0000
-modified: 2026-04-11 16:40:39 +0000
+modified: 2026-12-06 05:00:00 +0000
 author: "Eric Ma"
 authors: [zma]
 layout: post
@@ -10,7 +10,7 @@ canonical: /fixing-ports-used-by-nfs-server/
 url: /fixing-ports-used-by-nfs-server/
 ---
 
-NFSv3 uses multiple RPC services, each requiring its own port assignment. Without explicit configuration, rpcbind assigns random high ports to four critical services, making firewall rules unmaintainable. Modern deployments should prioritize NFSv4 with Kerberos, but legacy NFSv3 environments remain common enough to warrant proper port management.
+NFSv3 uses multiple RPC services, each requiring its own port assignment. Without explicit configuration, rpcbind assigns random high ports to four critical services, making firewall rules unmaintainable. Modern deployments should prioritize NFSv4 with Kerberos, but legacy NFSv3 environments remain common enough to warrant proper port management. For the overall NFS setup, see [setting up and configuring NFS server and clients](/how-to-set-up-and-configure-nfs-server-and-clients/).
 
 The NFS service stack includes seven RPC programs:
 

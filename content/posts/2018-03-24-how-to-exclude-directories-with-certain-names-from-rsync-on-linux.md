@@ -1,7 +1,7 @@
 ---
 title: "Excluding Directories by Name Pattern in rsync"
 date: 2018-03-24 11:44:39 +0000
-modified: 2026-04-12 16:10:20 +0000
+modified: 2026-12-06 05:00:00 +0000
 author: "Eric Ma"
 authors: [zma]
 layout: post
@@ -10,7 +10,7 @@ canonical: /how-to-exclude-directories-with-certain-names-from-rsync-on-linux/
 url: /how-to-exclude-directories-with-certain-names-from-rsync-on-linux/
 ---
 
-When backing up with rsync, you often need to skip directories like `cache/`, `node_modules/`, or `.git/` that appear at multiple levels in your directory tree. Listing every instance individually is impractical, but rsync’s exclude patterns handle this elegantly.
+When backing up with rsync, you often need to skip directories like `cache/`, `node_modules/`, or `.git/` that appear at multiple levels in your directory tree. Listing every instance individually is impractical, but rsync’s exclude patterns handle this elegantly. For the full backup workflow, see [backing up your Linux home directory with rsync](/backup-linux-home-directory-using-rsync/).
 
 ## Basic exclude syntax
 
