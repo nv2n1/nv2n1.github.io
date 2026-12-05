@@ -1,7 +1,7 @@
 ---
 title: "Making Vim Recognize Custom File Extensions as C"
 date: 2018-03-24 11:44:15 +0000
-modified: 2026-04-12 10:43:34 +0000
+modified: 2026-12-06 12:00:00 +0000
 author: "Eric Ma"
 authors: [zma]
 layout: post
@@ -10,7 +10,7 @@ canonical: /how-to-make-taglist-recognize-specific-files-with-certain-extensions
 url: /how-to-make-taglist-recognize-specific-files-with-certain-extensions-as-c-source-files/
 ---
 
-Vim determines file types by extension to apply syntax highlighting and indentation. If you have custom file extensions that should be treated as C files, you need to configure Vim to recognize them.
+Vim determines file types by extension to apply syntax highlighting and indentation. If you have custom file extensions that should be treated as C files, you need to configure Vim to recognize them. The ctags side of this setup: [making ctags recognize custom extensions](/how-to-make-ctags-recognize-specific-files-with-certain-extensions-as-c-source-files/).
 
 ## Using autocommand in .vimrc
 

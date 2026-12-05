@@ -1,7 +1,7 @@
 ---
 title: "Suppress \u201cEntering/Leaving Directory\u201d Messages in Recursive Make"
 date: 2018-03-24 11:44:04 +0000
-modified: 2026-04-12 08:43:14 +0000
+modified: 2026-12-06 12:00:00 +0000
 author: "Eric Ma"
 authors: [zma]
 layout: post
@@ -10,7 +10,7 @@ canonical: /how-to-suppress-entering-leaving-messages-when-invoking-make-recursi
 url: /how-to-suppress-entering-leaving-messages-when-invoking-make-recursively/
 ---
 
-When running `make` recursively with `$(MAKE)` or `make -C`, you’ll see verbose messages like “Entering directory” and “Leaving directory” for each subdirectory. These messages clutter the build output and make it harder to spot actual errors.
+When running `make` recursively with `$(MAKE)` or `make -C`, you’ll see verbose messages like “Entering directory” and “Leaving directory” for each subdirectory. These messages clutter the build output and make it harder to spot actual errors. More Makefile techniques: [changing make's default target](/how-to-change-the-default-target-of-make/).
 
 ## The Quick Fix
 

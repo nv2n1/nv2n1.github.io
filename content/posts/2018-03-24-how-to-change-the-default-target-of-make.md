@@ -1,7 +1,7 @@
 ---
 title: "How to Change the Default make Target"
 date: 2018-03-24 11:54:49 +0000
-modified: 2026-04-12 16:55:16 +0000
+modified: 2026-12-06 12:00:00 +0000
 author: "Eric Ma"
 authors: [zma]
 layout: post
@@ -10,7 +10,7 @@ canonical: /how-to-change-the-default-target-of-make/
 url: /how-to-change-the-default-target-of-make/
 ---
 
-By default, `make` executes the first target it encounters in your Makefile. This works fine for simple projects, but as Makefiles grow and you have multiple build configurations, deployment targets, and test suites, you’ll need explicit control over which target runs by default.
+By default, `make` executes the first target it encounters in your Makefile. This works fine for simple projects, but as Makefiles grow and you have multiple build configurations, deployment targets, and test suites, you’ll need explicit control over which target runs by default. For Makefile fundamentals, see the [makefile tutorial](/makefile-tutorial/).
 
 ## The .DEFAULT_GOAL Variable
 

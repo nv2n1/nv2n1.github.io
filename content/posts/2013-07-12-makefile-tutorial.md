@@ -1,7 +1,7 @@
 ---
 title: "Getting Started with Makefiles: A Practical Guide"
 date: 2013-07-12 16:47:47 +0000
-modified: 2026-04-11 16:41:15 +0000
+modified: 2026-12-06 12:00:00 +0000
 author: "Eric Ma"
 authors: [zma]
 layout: post
@@ -10,7 +10,7 @@ canonical: /makefile-tutorial/
 url: /makefile-tutorial/
 ---
 
-Make is a build automation tool that reads configuration files (makefiles) to compile programs and manage project workflows. It’s been a standard in Unix/Linux development for decades and remains essential for managing builds where dependencies matter.
+Make is a build automation tool that reads configuration files (makefiles) to compile programs and manage project workflows. It’s been a standard in Unix/Linux development for decades and remains essential for managing builds where dependencies matter. Related how-tos: [changing the default target](/how-to-change-the-default-target-of-make/), [suppressing Entering/Leaving directory messages](/how-to-suppress-entering-leaving-messages-when-invoking-make-recursively/), and a [simple Makefile for LaTeX](/a-simple-makefile-for-latex/).
 
 Make works by defining targets and their dependencies, then specifying commands to build each target. When you run `make`, it determines which targets are out of date and rebuilds only what’s necessary: critical for large projects where recompiling everything wastes time.
 
