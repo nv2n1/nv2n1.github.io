@@ -1,7 +1,7 @@
 ---
 title: "Changing a Linux Username: A Step-by-Step Guide"
 date: 2018-03-24 11:50:17 +0000
-modified: 2026-04-12 16:39:09 +0000
+modified: 2026-12-06 00:00:00 +0000
 author: "Eric Ma"
 authors: [zma]
 layout: post
@@ -16,7 +16,7 @@ The `usermod` command is the standard tool for modifying user accounts. To chang
 sudo usermod -l user1 u1
 ```
 
-This changes the login name from `u1` to `user1`. However, there’s an important caveat: `usermod` only updates the `/etc/passwd` file. The user’s home directory, mail spool, and other resources tied to the old username remain unchanged.
+This changes the login name from `u1` to `user1`. However, there’s an important caveat: `usermod` only updates the `/etc/passwd` file. The user’s home directory, mail spool, and other resources tied to the old username remain unchanged. Related: [finding and changing a user's UID](/how-to-find-and-change-a-users-uid-on-linux/).
 
 ## Complete User Rename (Including Home Directory)
 

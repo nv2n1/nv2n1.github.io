@@ -1,7 +1,7 @@
 ---
 title: "Generate Passwords in Bash and Shell Scripts"
 date: 2018-03-24 11:55:14 +0000
-modified: 2026-04-12 16:35:25 +0000
+modified: 2026-12-06 00:00:00 +0000
 author: "Q A"
 authors: [qa]
 layout: post
@@ -10,7 +10,7 @@ canonical: /how-to-generate-a-password-in-shell-on-linux/
 url: /how-to-generate-a-password-in-shell-on-linux/
 ---
 
-Generating secure, random passwords is a fundamental task for sysadmins. You have several reliable options depending on your use case and environment.
+Generating secure, random passwords is a fundamental task for sysadmins. You have several reliable options depending on your use case and environment. To use the generated value for an account, see [changing a user's password in one command line](/changing-linux-users-password-in-one-command-line/).
 
 ### openssl (most portable)
 

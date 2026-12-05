@@ -1,7 +1,7 @@
 ---
 title: "Disable a Linux User Account: Methods and Best Practices"
 date: 2018-03-24 11:51:46 +0000
-modified: 2026-04-11 15:49:20 +0000
+modified: 2026-12-06 00:00:00 +0000
 author: "Eric Ma"
 authors: [zma]
 layout: post
@@ -10,7 +10,7 @@ canonical: /how-to-effectively-disable-a-linux-user-account/
 url: /how-to-effectively-disable-a-linux-user-account/
 ---
 
-Disabling a user account is a common administrative task. Whether you’re offboarding an employee, removing an unused service account, or securing a compromised account, there are several approaches depending on your requirements.
+Disabling a user account is a common administrative task. Whether you’re offboarding an employee, removing an unused service account, or securing a compromised account, there are several approaches depending on your requirements. To end the user's running sessions right now as well, see [kicking off a user on a Linux box](/how-to-kick-off-a-user-on-a-linux-box/).
 
 ## Lock the account with usermod
 

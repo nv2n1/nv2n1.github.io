@@ -1,7 +1,7 @@
 ---
 title: "Changing Your Linux Password: A Guide"
 date: 2018-03-24 08:20:16 +0000
-modified: 2026-04-12 16:48:43 +0000
+modified: 2026-12-06 00:00:00 +0000
 author: "Eric Ma"
 authors: [zma]
 layout: post
@@ -10,7 +10,7 @@ canonical: /how-to-change-my-linux-password/
 url: /how-to-change-my-linux-password/
 ---
 
-The `passwd` command is the standard tool for changing your password on Linux systems. It works across all distributions and doesn’t require administrative privileges for changing your own password.
+The `passwd` command is the standard tool for changing your password on Linux systems. It works across all distributions and doesn’t require administrative privileges for changing your own password. To set passwords non-interactively (for scripts), see [changing a Linux user's password in one command line](/changing-linux-users-password-in-one-command-line/); to generate a strong password first, see [generating a password in the shell](/how-to-generate-a-password-in-shell-on-linux/).
 
 ### Basic password change
 
