@@ -1,7 +1,7 @@
 ---
 title: "Booting an Older Kernel Version with GRUB2 on Ubuntu 20.04"
 date: 2020-06-07 11:59:27 +0000
-modified: 2026-04-11 15:41:49 +0000
+modified: 2026-12-06 07:00:00 +0000
 author: "David Yang"
 authors: [davidyang]
 layout: post
@@ -10,7 +10,7 @@ canonical: /how-to-make-grub2-boot-to-older-kernel-version-in-ubuntu-20-04/
 url: /how-to-make-grub2-boot-to-older-kernel-version-in-ubuntu-20-04/
 ---
 
-Start by viewing the GRUB menu entries that will be generated during the next boot:
+Start by viewing the GRUB menu entries that will be generated during the next boot (for Fedora, see [booting Fedora to an old kernel](/grub2-how-to-boot-fedora-to-an-old-kernel/)):
 
 ``` bash
 sudo grub-mkconfig | grep -E 'submenu |menuentry '

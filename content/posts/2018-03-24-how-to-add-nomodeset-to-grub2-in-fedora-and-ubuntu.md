@@ -1,7 +1,7 @@
 ---
 title: "Adding nomodeset to GRUB2 on Fedora and Ubuntu"
 date: 2018-03-24 11:47:46 +0000
-modified: 2026-04-12 08:38:54 +0000
+modified: 2026-12-06 07:00:00 +0000
 author: "Eric Ma"
 authors: [zma]
 layout: post
@@ -10,7 +10,7 @@ canonical: /how-to-add-nomodeset-to-grub2-in-fedora-and-ubuntu/
 url: /how-to-add-nomodeset-to-grub2-in-fedora-and-ubuntu/
 ---
 
-The `nomodeset` kernel parameter tells Linux to disable kernel mode setting (KMS), forcing the graphics driver to use basic VESA modes instead of native driver features. This is useful for troubleshooting display issues during boot or installation.
+The `nomodeset` kernel parameter tells Linux to disable kernel mode setting (KMS), forcing the graphics driver to use basic VESA modes instead of native driver features. This is useful for troubleshooting display issues during boot or installation. After editing GRUB2 settings, regenerate its config: see [regenerating the GRUB2 config file](/how-to-regenerate-grub2-config-file-on-linux/).
 
 ## When You Need nomodeset
 

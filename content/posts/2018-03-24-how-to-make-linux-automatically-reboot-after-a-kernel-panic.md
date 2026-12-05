@@ -1,7 +1,7 @@
 ---
 title: "Enabling Automatic Reboot on Kernel Panic in Linux"
 date: 2018-03-24 11:45:31 +0000
-modified: 2026-04-12 16:59:20 +0000
+modified: 2026-12-06 07:00:00 +0000
 author: "Eric Ma"
 authors: [zma]
 layout: post
@@ -10,7 +10,7 @@ canonical: /how-to-make-linux-automatically-reboot-after-a-kernel-panic/
 url: /how-to-make-linux-automatically-reboot-after-a-kernel-panic/
 ---
 
-When a kernel panic occurs on a remote Linux server, manual intervention via SSH becomes impossible. The kernel can be configured to automatically reboot after a panic, allowing the system to recover without human intervention.
+When a kernel panic occurs on a remote Linux server, manual intervention via SSH becomes impossible. The kernel can be configured to automatically reboot after a panic, allowing the system to recover without human intervention. For the fuller toolbox (forced reboot via SysRq and email alerts), see [auto-reboot after kernel panic and email notification](/lazy-linux-admins-going-to-server-rooms-less-forced-reboot-auto-reboot-after-kernel-panic-and-email-notification-after-reboot/).
 
 ## Enable Kernel Panic Auto-Reboot
 

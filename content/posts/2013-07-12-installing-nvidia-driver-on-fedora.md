@@ -1,7 +1,7 @@
 ---
 title: "Installing NVIDIA Drivers with Akmod on Fedora"
 date: 2013-07-12 16:32:01 +0000
-modified: 2026-04-12 16:47:55 +0000
+modified: 2026-12-06 07:00:00 +0000
 author: "Eric Ma"
 authors: [zma]
 layout: post
@@ -10,7 +10,7 @@ canonical: /installing-nvidia-driver-on-fedora/
 url: /installing-nvidia-driver-on-fedora/
 ---
 
-Installing the NVIDIA driver on Fedora via `akmod` (automatic kernel module) is the cleanest approach when using RPM Fusion. The driver rebuilds automatically whenever the kernel updates, saving you manual reinstalls.
+Installing the NVIDIA driver on Fedora via `akmod` (automatic kernel module) is the cleanest approach when using RPM Fusion. The driver rebuilds automatically whenever the kernel updates, saving you manual reinstalls. The plain DNF package approach is in [installing NVIDIA drivers on Fedora](/install-nvidia-driver-on-fedora/).
 
 ### Prerequisites
 

@@ -1,7 +1,7 @@
 ---
 title: "Automatic Server Recovery: Handling Reboots and Panic Detection"
 date: 2015-02-02 13:03:31 +0000
-modified: 2026-04-11 16:22:04 +0000
+modified: 2026-12-06 07:00:00 +0000
 author: "Eric Ma"
 authors: [zma]
 layout: post
@@ -10,7 +10,7 @@ canonical: /lazy-linux-admins-going-to-server-rooms-less-forced-reboot-auto-rebo
 url: /lazy-linux-admins-going-to-server-rooms-less-forced-reboot-auto-reboot-after-kernel-panic-and-email-notification-after-reboot/
 ---
 
-When SSH fails but the daemon still runs, or when kernel panics strike, you need automated recovery without physical access. This guide covers three essential techniques: forcing reboots when the system is unresponsive, auto-recovery from kernel panics, and alerting you when it happens.
+When SSH fails but the daemon still runs, or when kernel panics strike, you need automated recovery without physical access. This guide covers three essential techniques: forcing reboots when the system is unresponsive, auto-recovery from kernel panics, and alerting you when it happens. The panic auto-reboot setting alone is covered in [making Linux automatically reboot after a kernel panic](/how-to-make-linux-automatically-reboot-after-a-kernel-panic/).
 
 ## Force a reboot when SSH is unresponsive
 
