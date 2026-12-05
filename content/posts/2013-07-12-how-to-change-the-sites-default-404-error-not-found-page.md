@@ -1,7 +1,7 @@
 ---
 title: "Configuring Custom Error Pages on Apache and Nginx"
 date: 2013-07-12 16:46:09 +0000
-modified: 2026-04-11 17:41:48 +0000
+modified: 2026-12-06 15:00:00 +0000
 author: "Eric Ma"
 authors: [zma]
 layout: post
@@ -10,7 +10,7 @@ canonical: /how-to-change-the-sites-default-404-error-not-found-page/
 url: /how-to-change-the-sites-default-404-error-not-found-page/
 ---
 
-Apache’s default 404 error page is generic and often displays hosting provider branding. Customizing it gives you control over the user experience when they land on missing pages. The same applies to other HTTP error responses like 403 Forbidden or 500 Internal Server Error.
+Apache’s default 404 error page is generic and often displays hosting provider branding. Customizing it gives you control over the user experience when they land on missing pages. The same applies to other HTTP error responses like 403 Forbidden or 500 Internal Server Error. For redirecting traffic rather than serving error pages, see [redirecting an old domain with htaccess](/how-to-redirect-old-domain-to-new-domain-using-htaccess-redirect/).
 
 ## Apache: Using ErrorDocument Directive
 

@@ -1,7 +1,7 @@
 ---
 title: "How to Set Up 301 Redirects for Domain Migrations in Apache and Nginx"
 date: 2013-07-12 16:46:09 +0000
-modified: 2026-04-11 17:41:49 +0000
+modified: 2026-12-06 15:00:00 +0000
 author: "Eric Ma"
 authors: [zma]
 layout: post
@@ -10,7 +10,7 @@ canonical: /how-to-redirect-old-domain-to-new-domain-using-htaccess-redirect/
 url: /how-to-redirect-old-domain-to-new-domain-using-htaccess-redirect/
 ---
 
-Moving a domain requires more than DNS changes. If you have existing traffic, backlinks, or search engine indexing pointing to your old domain, a proper 301 redirect ensures users and search engines find your content at the new location while preserving SEO rankings.
+Moving a domain requires more than DNS changes. If you have existing traffic, backlinks, or search engine indexing pointing to your old domain, a proper 301 redirect ensures users and search engines find your content at the new location while preserving SEO rankings. For serving custom error pages on the new host, see [changing the default 404 page](/how-to-change-the-sites-default-404-error-not-found-page/).
 
 ## Why 301 Redirects Matter
 

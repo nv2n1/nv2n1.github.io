@@ -1,7 +1,7 @@
 ---
 title: "HTML Entity Reference Guide"
 date: 2017-04-20 08:31:57 +0000
-modified: 2026-04-11 17:15:49 +0000
+modified: 2026-12-06 15:00:00 +0000
 author: "David Yang"
 authors: [davidyang]
 layout: post
@@ -15,6 +15,8 @@ HTML entities represent characters that either have special meaning in HTML or b
 - **Named entity**: `&name;` (e.g., `&copy;`)
 - **Decimal numeric**: `&#number;` (e.g., `&#169;`)
 - **Hexadecimal numeric**: `&#xhexcode;` (e.g., `&#xa9;`)
+
+Escaping shows up in other formats too: see [escaping the XML CDATA ending sequence](/how-to-escape-the-xml-cdata-section-ending-sequence/).
 
 With UTF-8 encoding (the only sensible choice in 2026), most special characters can be typed directly. However, certain characters *must* always be escaped, and named entities significantly improve source code readability.
 

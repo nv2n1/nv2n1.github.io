@@ -1,7 +1,7 @@
 ---
 title: "Device-Specific Skins in MediaWiki: Setup & Configuration"
 date: 2013-07-15 12:57:49 +0000
-modified: 2026-04-11 17:16:18 +0000
+modified: 2026-12-06 15:00:00 +0000
 author: "Eric Ma"
 authors: [zma]
 layout: post
@@ -10,7 +10,7 @@ canonical: /how-to-set-mobile-skin-for-mediawiki/
 url: /how-to-set-mobile-skin-for-mediawiki/
 ---
 
-Modern MediaWiki installations should prioritize responsive design, but you may still need explicit device-based skin switching for specific use cases. This guide covers both approaches and how to implement them correctly.
+Modern MediaWiki installations should prioritize responsive design, but you may still need explicit device-based skin switching for specific use cases. This guide covers both approaches and how to implement them correctly. For wiki navigation, see [changing MediaWiki's sidebar](/how-to-change-mediawikis-sidebar/).
 
 ## Responsive Skins: The Recommended Approach
 
