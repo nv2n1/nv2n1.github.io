@@ -1,7 +1,7 @@
 ---
 title: "Visualizing Git Commit History as a Tree"
 date: 2018-03-24 11:40:21 +0000
-modified: 2026-04-12 16:54:52 +0000
+modified: 2026-12-06 08:00:00 +0000
 author: "Q A"
 authors: [qa]
 layout: post
@@ -10,7 +10,7 @@ canonical: /how-to-get-the-git-commit-tree/
 url: /how-to-get-the-git-commit-tree/
 ---
 
-The simplest way to see your commit history as a tree structure:
+The simplest way to see your commit history as a tree structure (more listing options in [listing all commits in a git repository](/how-to-list-all-commits-in-a-git-repository/)):
 
 ``` bash
 git log --graph --oneline

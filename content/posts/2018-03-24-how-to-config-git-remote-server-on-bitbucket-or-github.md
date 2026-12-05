@@ -1,7 +1,7 @@
 ---
 title: "Setting Up Git Remote Repositories on GitHub and Bitbucket"
 date: 2018-03-24 11:50:02 +0000
-modified: 2026-04-12 14:24:54 +0000
+modified: 2026-12-06 08:00:00 +0000
 author: "Weiwei Jia"
 authors: [harryxiyou]
 layout: post
@@ -10,7 +10,7 @@ canonical: /how-to-config-git-remote-server-on-bitbucket-or-github/
 url: /how-to-config-git-remote-server-on-bitbucket-or-github/
 ---
 
-When you initialize a new repository locally and try to push to GitHub or Bitbucket for the first time, you’ll likely encounter errors like:
+When you initialize a new repository locally and try to push to GitHub or Bitbucket for the first time, you’ll likely encounter errors like the ones below. For 403 errors during push, see [git push 403 errors](/git-push-error/).
 
     No refs in common and none specified; doing nothing.
     Perhaps you should specify a branch such as 'master'.

@@ -1,7 +1,7 @@
 ---
 title: "Git Push 403 Forbidden: Common Causes and Solutions"
 date: 2018-03-24 11:48:57 +0000
-modified: 2026-04-11 15:52:53 +0000
+modified: 2026-12-06 08:00:00 +0000
 author: "Weiwei Jia"
 authors: [harryxiyou]
 layout: post
@@ -15,7 +15,7 @@ When pushing to GitHub over HTTPS, you’ll see:
     error: The requested URL returned error: 403 Forbidden while accessing https://github.com/username/repo.git
     fatal: HTTP request failed
 
-This means Git connected to GitHub successfully, but your credentials were rejected. Common causes:
+This means Git connected to GitHub successfully, but your credentials were rejected (the general non-CentOS case is in [git push 403 errors](/git-push-error/)). Common causes:
 
 - Expired or revoked Personal Access Token (PAT)
 - Using a password instead of a PAT (GitHub disabled password auth over HTTPS in 2021)

@@ -1,7 +1,7 @@
 ---
 title: "Resolving Git Push 403 Forbidden: Authentication and Permissions"
 date: 2018-03-24 11:47:40 +0000
-modified: 2026-04-11 15:54:06 +0000
+modified: 2026-12-06 08:00:00 +0000
 author: "Weiwei Jia"
 authors: [harryxiyou]
 layout: post
@@ -10,7 +10,7 @@ canonical: /git-push-error/
 url: /git-push-error/
 ---
 
-A 403 Forbidden error when running `git push` means your credentials aren’t valid or you lack permission to access the repository. This is one of the most common Git frustrations, but it’s usually fixable once you understand what’s actually happening.
+A 403 Forbidden error when running `git push` means your credentials aren’t valid or you lack permission to access the repository. This is one of the most common Git frustrations, but it’s usually fixable once you understand what’s actually happening. The CentOS 6/7 variant of this error is covered in [git push error under CentOS](/git-push-error-under-centos-6-7/).
 
 ## Why 403 Errors Happen
 

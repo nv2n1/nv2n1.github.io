@@ -1,7 +1,7 @@
 ---
 title: "Git Merge vs. Rebase vs. Cherry-Pick: When to Use Each"
 date: 2014-07-28 08:56:17 +0000
-modified: 2026-04-11 17:16:14 +0000
+modified: 2026-12-06 08:00:00 +0000
 author: "Eric Ma"
 authors: [zma]
 layout: post
@@ -10,7 +10,7 @@ canonical: /git-merging-faqs/
 url: /git-merging-faqs/
 ---
 
-`git merge` and `git rebase` both integrate changes from one branch into another, but they handle history differently.
+`git merge` and `git rebase` both integrate changes from one branch into another, but they handle history differently. For creating the branches that lead up to a merge, see [creating a git branch on the remote server](/how-to-create-a-git-branch-on-remote-git-server/).
 
 **Merge** creates a new commit that ties together the histories of both branches. Your feature branch history remains intact, and the main branch gains a merge commit. This is safer for shared branches because it doesn’t rewrite history.
 

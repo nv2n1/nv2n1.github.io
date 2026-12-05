@@ -1,7 +1,7 @@
 ---
 title: "Pushing a Git Branch to a Remote Repository"
 date: 2018-03-24 11:44:15 +0000
-modified: 2026-04-12 16:43:24 +0000
+modified: 2026-12-06 08:00:00 +0000
 author: "Weiwei Jia"
 authors: [harryxiyou]
 layout: post
@@ -10,7 +10,7 @@ canonical: /how-to-create-a-git-branch-on-remote-git-server/
 url: /how-to-create-a-git-branch-on-remote-git-server/
 ---
 
-When you need to share work in progress or maintain a separate feature branch on a remote Git server, you’ll need to create a local branch and push it upstream. Here’s how to do it properly.
+When you need to share work in progress or maintain a separate feature branch on a remote Git server, you’ll need to create a local branch and push it upstream. Here’s how to do it properly. Related remote operations: [renaming a branch on the remote](/how-to-rename-a-branch-name-in-the-remote-git-server/) and [deleting a remote tag](/how-to-delete-a-remote-git-tag-from-the-git-server/).
 
 ## Basic workflow
 

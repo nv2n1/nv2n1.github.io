@@ -1,7 +1,7 @@
 ---
 title: "Highlight Changed Lines in Eclipse Using Git"
 date: 2020-10-24 13:53:23 +0000
-modified: 2026-04-12 16:58:14 +0000
+modified: 2026-12-06 08:00:00 +0000
 author: "David Yang"
 authors: [davidyang]
 layout: post
@@ -10,7 +10,7 @@ canonical: /how-to-make-eclipse-to-highlight-changed-lines-compared-to-git-commi
 url: /how-to-make-eclipse-to-highlight-changed-lines-compared-to-git-commit/
 ---
 
-Eclipse’s IDE capabilities make it useful for managing larger codebases, especially those version-controlled with Git. The Quick Diff feature lets you see at a glance which lines differ from your last commit: essential when reviewing your work before staging changes.
+Eclipse’s IDE capabilities make it useful for managing larger codebases, especially those version-controlled with Git. The Quick Diff feature lets you see at a glance which lines differ from your last commit: essential when reviewing your work before staging changes. To see per-line history instead, see [showing git revision information in Eclipse](/configure-eclipse-to-show-git-revision-information-in-editor/).
 
 ## Enable Quick Diff in Eclipse
 
