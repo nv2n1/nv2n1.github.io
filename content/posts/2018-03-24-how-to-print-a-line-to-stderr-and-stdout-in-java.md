@@ -1,7 +1,7 @@
 ---
 title: "Printing to STDERR and STDOUT in Java"
 date: 2018-03-24 11:53:02 +0000
-modified: 2026-04-12 16:59:18 +0000
+modified: 2026-12-06 02:00:00 +0000
 author: "Q A"
 authors: [qa]
 layout: post
@@ -10,7 +10,7 @@ canonical: /how-to-print-a-line-to-stderr-and-stdout-in-java/
 url: /how-to-print-a-line-to-stderr-and-stdout-in-java/
 ---
 
-Java provides straightforward ways to direct output to standard output and standard error streams. Understanding the difference between them is essential for proper logging and error handling.
+Java provides straightforward ways to direct output to standard output and standard error streams. Understanding the difference between them is essential for proper logging and error handling. For the shell-side equivalent, see [printing to stderr and stdout in bash](/how-to-print-a-line-to-stderr-and-stdout-in-bash/).
 
 ### System.out vs System.err
 

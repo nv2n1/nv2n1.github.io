@@ -1,7 +1,7 @@
 ---
 title: "How to Write Output to STDERR and STDOUT in PHP"
 date: 2018-03-24 11:53:02 +0000
-modified: 2026-04-12 16:47:25 +0000
+modified: 2026-12-06 02:00:00 +0000
 author: "Q A"
 authors: [qa]
 layout: post
@@ -10,7 +10,7 @@ canonical: /how-to-print-a-line-to-stderr-and-stdout-in-php/
 url: /how-to-print-a-line-to-stderr-and-stdout-in-php/
 ---
 
-In PHP, STDOUT and STDERR are standard output streams that handle different types of output. STDOUT carries normal program output, while STDERR carries error messages and diagnostic information. Properly directing output to the correct stream is essential for building reliable scripts and applications.
+In PHP, STDOUT and STDERR are standard output streams that handle different types of output. STDOUT carries normal program output, while STDERR carries error messages and diagnostic information. Properly directing output to the correct stream is essential for building reliable scripts and applications. For the shell-side equivalent, see [printing to stderr and stdout in bash](/how-to-print-a-line-to-stderr-and-stdout-in-bash/).
 
 ## Using `fwrite()` with Stream Handles
 

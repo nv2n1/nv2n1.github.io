@@ -1,7 +1,7 @@
 ---
 title: "Printing to STDERR and STDOUT in C"
 date: 2018-03-24 11:53:02 +0000
-modified: 2026-04-12 16:52:10 +0000
+modified: 2026-12-06 02:00:00 +0000
 author: "Q A"
 authors: [qa]
 layout: post
@@ -10,7 +10,7 @@ canonical: /how-to-print-a-line-to-stderr-and-stdout-in-c/
 url: /how-to-print-a-line-to-stderr-and-stdout-in-c/
 ---
 
-The fundamental distinction between standard output and standard error matters for proper program behavior, logging, and stream redirection. Here’s how to handle both correctly.
+The fundamental distinction between standard output and standard error matters for proper program behavior, logging, and stream redirection. Here’s how to handle both correctly. For the shell-side equivalent, see [printing to stderr and stdout in bash](/how-to-print-a-line-to-stderr-and-stdout-in-bash/).
 
 ## Basic Approach with fprintf()
 

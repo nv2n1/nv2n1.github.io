@@ -1,7 +1,7 @@
 ---
 title: "Printing to STDERR and STDOUT in Perl"
 date: 2018-03-24 11:53:05 +0000
-modified: 2026-04-11 17:44:58 +0000
+modified: 2026-12-06 02:00:00 +0000
 author: "Q A"
 authors: [qa]
 layout: post
@@ -10,7 +10,7 @@ canonical: /how-to-print-a-line-to-stderr-and-stdout-in-perl/
 url: /how-to-print-a-line-to-stderr-and-stdout-in-perl/
 ---
 
-Perl gives you straightforward ways to send output to both standard output and standard error. Understanding the difference matters: STDOUT handles normal program output, while STDERR carries diagnostics, warnings, and error messages. Separating them lets users redirect, log, or suppress errors independently.
+Perl gives you straightforward ways to send output to both standard output and standard error. Understanding the difference matters: STDOUT handles normal program output, while STDERR carries diagnostics, warnings, and error messages. Separating them lets users redirect, log, or suppress errors independently. For the shell-side equivalent, see [printing to stderr and stdout in bash](/how-to-print-a-line-to-stderr-and-stdout-in-bash/).
 
 ## Basic Output Methods
 
