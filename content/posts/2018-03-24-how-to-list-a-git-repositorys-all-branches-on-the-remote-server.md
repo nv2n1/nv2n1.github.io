@@ -1,7 +1,7 @@
 ---
 title: "How to List All Remote Branches in Git"
 date: 2018-03-24 08:16:32 +0000
-modified: 2026-04-12 16:57:34 +0000
+modified: 2026-12-06 09:00:00 +0000
 author: "Q A"
 authors: [qa]
 layout: post
@@ -9,6 +9,8 @@ categories: [scripting-automation]
 canonical: /how-to-list-a-git-repositorys-all-branches-on-the-remote-server/
 url: /how-to-list-a-git-repositorys-all-branches-on-the-remote-server/
 ---
+
+When cloning or branching you often need to see what branches exist first: locally, on the remote, or as a one-time snapshot. To clone just one branch's current files, see [cloning a snapshot of a remote repository](/how-to-clone-a-snapshot-of-a-remote-repository-at-a-specific-branch/).
 
 ### Local branches
 

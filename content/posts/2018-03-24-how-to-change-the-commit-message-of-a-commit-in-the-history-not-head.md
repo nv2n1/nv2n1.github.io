@@ -1,7 +1,7 @@
 ---
 title: "Amending Git Commit Messages: A Practical Guide"
 date: 2018-03-24 11:44:26 +0000
-modified: 2026-04-12 16:47:42 +0000
+modified: 2026-12-06 09:00:00 +0000
 author: "Eric Ma"
 authors: [zma]
 layout: post
@@ -10,7 +10,7 @@ canonical: /how-to-change-the-commit-message-of-a-commit-in-the-history-not-head
 url: /how-to-change-the-commit-message-of-a-commit-in-the-history-not-head/
 ---
 
-When you need to change the commit message of a past commit that isn’t HEAD, `git commit --amend` alone won’t help. You’ll need to use interactive rebase to stop at that commit, amend it, and then continue.
+When you need to change the commit message of a past commit that isn’t HEAD, `git commit --amend` alone won’t help. You’ll need to use interactive rebase to stop at that commit, amend it, and then continue. For the just-pushed HEAD case, see [changing a git commit message after pushing](/changing-a-git-commit-message-after-i-have-pushed-it-to-the-server/).
 
 ## Interactive Rebase to Edit a Commit
 

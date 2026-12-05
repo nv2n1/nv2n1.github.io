@@ -1,7 +1,7 @@
 ---
 title: "Safely Rewriting Git Commit Messages After Push"
 date: 2018-03-24 11:40:36 +0000
-modified: 2026-04-11 16:01:25 +0000
+modified: 2026-12-06 09:00:00 +0000
 author: "Eric Ma"
 authors: [zma]
 layout: post
@@ -10,7 +10,7 @@ canonical: /changing-a-git-commit-message-after-i-have-pushed-it-to-the-server/
 url: /changing-a-git-commit-message-after-i-have-pushed-it-to-the-server/
 ---
 
-If you’ve pushed a commit with a bad message, you can fix it, but the approach depends on whether others have pulled that commit yet.
+If you’ve pushed a commit with a bad message, you can fix it, but the approach depends on whether others have pulled that commit yet. For messages deeper in history (not HEAD), see [changing a commit message in the history](/how-to-change-the-commit-message-of-a-commit-in-the-history-not-head/).
 
 ## When Rewriting Is Safe
 

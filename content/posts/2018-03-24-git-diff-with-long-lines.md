@@ -1,7 +1,7 @@
 ---
 title: "Handling Long Lines in Git Diff Output"
 date: 2018-03-24 11:42:44 +0000
-modified: 2026-04-12 16:07:05 +0000
+modified: 2026-12-06 09:00:00 +0000
 author: "Eric Ma"
 authors: [zma]
 layout: post
@@ -10,7 +10,7 @@ canonical: /git-diff-with-long-lines/
 url: /git-diff-with-long-lines/
 ---
 
-When working with files containing long lines, `git diff` output becomes hard to read: the diff spans beyond your terminal width, forcing you to scroll horizontally or losing context entirely. While you can’t force all files to use short lines, several strategies make diff output much more manageable.
+When working with files containing long lines, `git diff` output becomes hard to read: the diff spans beyond your terminal width, forcing you to scroll horizontally or losing context entirely. While you can’t force all files to use short lines, several strategies make diff output much more manageable. For a diff-style view outside git, see [git-diff-like word diff without git](/how-to-do-diff-like-git-diff-word-diff-without-git-on-linux/).
 
 ## Using Word Diff for Line-Level Changes
 
