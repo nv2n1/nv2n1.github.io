@@ -1,7 +1,7 @@
 ---
 title: "How to Get a Process\u2019s Parent PID in C/C++"
 date: 2018-03-24 11:52:54 +0000
-modified: 2026-04-11 17:12:51 +0000
+modified: 2026-12-06 02:00:00 +0000
 author: "Q A"
 authors: [qa]
 layout: post
@@ -10,7 +10,7 @@ canonical: /how-to-get-the-running-process-parent-process-id-in-c-c/
 url: /how-to-get-the-running-process-parent-process-id-in-c-c/
 ---
 
-To retrieve the parent process ID (PPID) of the current running process, use the `getppid()` system call. This is the standard and portable approach on Unix-like systems including Linux.
+To retrieve the parent process ID (PPID) of the current running process, use the `getppid()` system call. This is the standard and portable approach on Unix-like systems including Linux. The shell-side one-liner is in [getting the parent process PID in bash](/how-to-get-the-running-process-parent-process-id-in-bash/).
 
 ``` c
 #include <stdio.h>

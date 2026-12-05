@@ -1,7 +1,7 @@
 ---
 title: "Printing to stderr and stdout in Go"
 date: 2018-03-24 11:52:57 +0000
-modified: 2026-04-12 17:00:07 +0000
+modified: 2026-12-06 02:00:00 +0000
 author: "Q A"
 authors: [qa]
 layout: post
@@ -10,7 +10,7 @@ canonical: /how-to-print-a-line-to-stderr-and-stdout-in-go/
 url: /how-to-print-a-line-to-stderr-and-stdout-in-go/
 ---
 
-Go provides straightforward ways to write to standard output and standard error streams. Understanding when and how to use each is essential for building robust applications, especially in containerized and cloud environments where log separation matters.
+Go provides straightforward ways to write to standard output and standard error streams. Understanding when and how to use each is essential for building robust applications, especially in containerized and cloud environments where log separation matters. For the shell-side equivalent, see [printing to stderr and stdout in bash](/how-to-print-a-line-to-stderr-and-stdout-in-bash/).
 
 ## Using the fmt Package
 

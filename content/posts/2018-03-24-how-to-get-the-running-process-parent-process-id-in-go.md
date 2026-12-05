@@ -1,7 +1,7 @@
 ---
 title: "How to Get a Running Process\u2019s Parent PID in Go"
 date: 2018-03-24 11:52:54 +0000
-modified: 2026-04-12 16:57:15 +0000
+modified: 2026-12-06 02:00:00 +0000
 author: "Q A"
 authors: [qa]
 layout: post
@@ -10,7 +10,7 @@ canonical: /how-to-get-the-running-process-parent-process-id-in-go/
 url: /how-to-get-the-running-process-parent-process-id-in-go/
 ---
 
-Getting a process’s parent process ID (PPID) is useful for monitoring, debugging, and process management tasks. Go provides straightforward ways to access this information across different platforms.
+Getting a process’s parent process ID (PPID) is useful for monitoring, debugging, and process management tasks. Go provides straightforward ways to access this information across different platforms. The shell-side one-liner is in [getting the parent process PID in bash](/how-to-get-the-running-process-parent-process-id-in-bash/).
 
 ### Using the `os` Package
 

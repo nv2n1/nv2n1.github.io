@@ -1,7 +1,7 @@
 ---
 title: "How to Get a Process\u2019s Parent ID in Python"
 date: 2018-03-24 11:52:54 +0000
-modified: 2026-04-12 16:44:25 +0000
+modified: 2026-12-06 02:00:00 +0000
 author: "Q A"
 authors: [qa]
 layout: post
@@ -19,7 +19,7 @@ ppid = os.getppid()
 print(f"Parent Process ID: {ppid}")
 ```
 
-This returns the process ID of the parent process as an integer. On Unix-like systems, this is straightforward. On Windows, the behavior is consistent as well.
+This returns the process ID of the parent process as an integer. On Unix-like systems, this is straightforward. On Windows, the behavior is consistent as well. The shell-side one-liner is in [getting the parent process PID in bash](/how-to-get-the-running-process-parent-process-id-in-bash/).
 
 ## Accessing Full Process Information
 

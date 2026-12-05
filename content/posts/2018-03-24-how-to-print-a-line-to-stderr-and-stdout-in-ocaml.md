@@ -1,7 +1,7 @@
 ---
 title: "Printing to STDERR and STDOUT in OCaml"
 date: 2018-03-24 11:53:05 +0000
-modified: 2026-04-12 08:03:32 +0000
+modified: 2026-12-06 02:00:00 +0000
 author: "Q A"
 authors: [qa]
 layout: post
@@ -11,7 +11,7 @@ url: /how-to-print-a-line-to-stderr-and-stdout-in-ocaml/
 ---
 
 \[md\]
-In OCaml, the standard library provides straightforward functions for writing to standard output and standard error.
+In OCaml, the standard library provides straightforward functions for writing to standard output and standard error. For the shell-side equivalent, see [printing to stderr and stdout in bash](/how-to-print-a-line-to-stderr-and-stdout-in-bash/).
 
 \## Printing to STDOUT
 
