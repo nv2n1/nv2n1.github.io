@@ -1,7 +1,7 @@
 ---
 title: "Persisting iptables Rules on Linux"
 date: 2018-03-24 11:44:52 +0000
-modified: 2026-04-12 16:41:37 +0000
+modified: 2026-12-05 18:00:00 +0000
 author: "Eric Ma"
 authors: [zma]
 layout: post
@@ -10,7 +10,7 @@ canonical: /how-to-configure-iptables-on-linux-mint-17-1/
 url: /how-to-configure-iptables-on-linux-mint-17-1/
 ---
 
-Making firewall rules persistent across system reboots is essential for any production Linux system. While the original `iptables-persistent` approach works, modern systems typically use `ufw` (Uncomplicated Firewall) or `firewalld`, but understanding the underlying `iptables` mechanism is still valuable for lower-level control.
+Making firewall rules persistent across system reboots is essential for any production Linux system. While the original `iptables-persistent` approach works, modern systems typically use `ufw` (Uncomplicated Firewall) or `firewalld`, but understanding the underlying `iptables` mechanism is still valuable for lower-level control. On RHEL-based systems, the `iptables-services` package plays the same role: see [making iptables configurations permanent on CentOS 7](/how-to-make-iptables-ip6tables-configurations-permanent-across-reboot-on-centos-7-linux/).
 
 ## Using iptables-persistent
 

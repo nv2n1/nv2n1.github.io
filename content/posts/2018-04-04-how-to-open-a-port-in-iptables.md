@@ -1,7 +1,7 @@
 ---
 title: "Opening Ports with iptables: A Practical Guide"
 date: 2018-04-04 02:22:34 +0000
-modified: 2026-04-11 17:12:11 +0000
+modified: 2026-12-05 18:00:00 +0000
 author: "Q A"
 authors: [qa]
 layout: post
@@ -10,7 +10,7 @@ canonical: /how-to-open-a-port-in-iptables/
 url: /how-to-open-a-port-in-iptables/
 ---
 
-iptables remains the standard firewall interface across most Linux distributions, though it’s technically a compatibility layer over nftables. Whether you’re managing legacy systems or prefer the familiar syntax, here’s what you need to know.
+iptables remains the standard firewall interface across most Linux distributions, though it’s technically a compatibility layer over nftables. Whether you’re managing legacy systems or prefer the familiar syntax, here’s what you need to know. For the chain and table model behind these rules, see [basic iptables configuration](/basic-iptables-configuration-for-linux/).
 
 ## Basic Command to Open a Port
 

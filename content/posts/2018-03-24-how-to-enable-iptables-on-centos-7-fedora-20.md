@@ -1,7 +1,7 @@
 ---
 title: "Migrating from firewalld to iptables on CentOS 7 and Fedora"
 date: 2018-03-24 08:21:31 +0000
-modified: 2026-04-11 17:15:04 +0000
+modified: 2026-12-05 18:00:00 +0000
 author: "Eric Ma"
 authors: [zma]
 layout: post
@@ -10,7 +10,7 @@ canonical: /how-to-enable-iptables-on-centos-7-fedora-20/
 url: /how-to-enable-iptables-on-centos-7-fedora-20/
 ---
 
-If you need direct control over your firewall rules, you can disable firewalld and use iptables instead. This guide covers the setup process and best practices for maintaining persistent rules.
+If you need direct control over your firewall rules, you can disable firewalld and use iptables instead. This guide covers the setup process and best practices for maintaining persistent rules. For making rules survive reboots with the `iptables-services` package, see [persisting iptables configurations on CentOS 7](/how-to-make-iptables-ip6tables-configurations-permanent-across-reboot-on-centos-7-linux/).
 
 ## Stop and disable firewalld
 

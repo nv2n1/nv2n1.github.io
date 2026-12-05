@@ -1,7 +1,7 @@
 ---
 title: "Rate-Limiting SSH Connections with iptables and firewalld"
 date: 2018-03-24 11:44:52 +0000
-modified: 2026-04-11 17:39:57 +0000
+modified: 2026-12-05 18:00:00 +0000
 author: "Eric Ma"
 authors: [zma]
 layout: post
@@ -10,7 +10,7 @@ canonical: /how-to-use-iptables-to-limit-rates-new-ssh-incoming-connections-from
 url: /how-to-use-iptables-to-limit-rates-new-ssh-incoming-connections-from-each-ip-on-linux/
 ---
 
-Rate-limiting SSH brute-force attempts is essential for any server exposed to the internet. Using iptables with the `recent` module, you can drop connections from IPs that exceed a threshold in a given time window, for example, blocking IPs that attempt more than 6 connections in 60 seconds.
+Rate-limiting SSH brute-force attempts is essential for any server exposed to the internet. Using iptables with the `recent` module, you can drop connections from IPs that exceed a threshold in a given time window, for example, blocking IPs that attempt more than 6 connections in 60 seconds. For the chain and match fundamentals, see [basic iptables configuration](/basic-iptables-configuration-for-linux/); to see which attempts get blocked, combine this with [logging connections hitting rules](/how-to-log-connections-hitting-certain-rules-in-iptables-on-linux/).
 
 ## Using iptables
 

@@ -1,7 +1,7 @@
 ---
 title: "Persisting iptables Rules on CentOS 7"
 date: 2018-03-24 11:53:59 +0000
-modified: 2026-04-12 16:06:48 +0000
+modified: 2026-12-05 18:00:00 +0000
 author: "Q A"
 authors: [qa]
 layout: post
@@ -10,7 +10,7 @@ canonical: /how-to-make-iptables-ip6tables-configurations-permanent-across-reboo
 url: /how-to-make-iptables-ip6tables-configurations-permanent-across-reboot-on-centos-7-linux/
 ---
 
-CentOS 7 uses FirewallD as the default firewall management tool. However, if you need direct control over iptables and ip6tables rules, you can disable FirewallD and use the `iptables-services` package to restore your rules at boot.
+CentOS 7 uses FirewallD as the default firewall management tool. However, if you need direct control over iptables and ip6tables rules, you can disable FirewallD and use the `iptables-services` package to restore your rules at boot. On Debian-based systems, the equivalent is `iptables-persistent`: see [persisting iptables rules on Linux](/how-to-configure-iptables-on-linux-mint-17-1/).
 
 ## Install and Configure iptables-services
 

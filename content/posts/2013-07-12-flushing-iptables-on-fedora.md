@@ -1,7 +1,7 @@
 ---
 title: "Clearing iptables Rules on Fedora"
 date: 2013-07-12 16:32:32 +0000
-modified: 2026-04-12 16:46:28 +0000
+modified: 2026-12-05 18:00:00 +0000
 author: "Eric Ma"
 authors: [zma]
 layout: post
@@ -17,7 +17,7 @@ systemctl status firewalld
 systemctl status iptables
 ```
 
-If `firewalld` is active, use `firewall-cmd` instead. For iptables-based systems, continue below.
+If `firewalld` is active, use `firewall-cmd` instead. For iptables-based systems, continue below. To switch from firewalld to plain iptables, see [enabling iptables on CentOS 7/Fedora 20](/how-to-enable-iptables-on-centos-7-fedora-20/); to drop the firewall entirely, see [disabling the firewall on Fedora](/how-to-totally-disable-firewall-or-iptables-on-fedora-20/).
 
 ## Understanding iptables tables and chains
 
