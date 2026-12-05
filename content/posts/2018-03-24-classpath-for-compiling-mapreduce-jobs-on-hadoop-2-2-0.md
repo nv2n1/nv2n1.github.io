@@ -1,7 +1,7 @@
 ---
 title: "Configuring Hadoop Classpath for MapReduce Compilation"
 date: 2018-03-24 08:22:17 +0000
-modified: 2026-04-12 16:47:26 +0000
+modified: 2026-12-06 16:00:00 +0000
 author: "Eric Ma"
 authors: [zma]
 layout: post
@@ -10,7 +10,7 @@ canonical: /classpath-for-compiling-mapreduce-jobs-on-hadoop-2-2-0/
 url: /classpath-for-compiling-mapreduce-jobs-on-hadoop-2-2-0/
 ---
 
-When compiling MapReduce jobs against a Hadoop installation, you need to include the correct classpath to resolve Hadoop dependencies. The `yarn classpath` command handles this automatically.
+When compiling MapReduce jobs against a Hadoop installation, you need to include the correct classpath to resolve Hadoop dependencies. The `yarn classpath` command handles this automatically. For setting up the installation itself, see [the Hadoop 2.x cluster guide](/hadoop-installation-tutorial-hadoop-2-x/).
 
 ## Getting the classpath
 

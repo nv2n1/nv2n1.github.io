@@ -1,7 +1,7 @@
 ---
 title: "Installing Hadoop 1.x: A Complete Guide"
 date: 2012-10-09 08:41:39 +0000
-modified: 2026-04-12 04:39:54 +0000
+modified: 2026-12-06 16:00:00 +0000
 author: "Eric Ma"
 authors: [zma]
 layout: post
@@ -14,7 +14,7 @@ Hadoop 1.x reached end-of-life in 2014 and is no longer maintained. This post do
 
 For new deployments, use **Hadoop 3.x+** with YARN, which offers significant improvements in resource management, multi-tenancy, and reliability. See the <a href="https://hadoop.apache.org/docs/stable/" rel="nofollow noopener" target="_blank">Apache Hadoop documentation</a> for current versions.
 
-For managed services, consider AWS EMR, Google Dataproc, Azure HDInsight, or Cloudera.
+For managed services, consider AWS EMR, Google Dataproc, Azure HDInsight, or Cloudera. The Hadoop 2.x cluster setup from this site is in [the Hadoop 2 installation tutorial](/hadoop-installation-tutorial-hadoop-2-x/).
 
 ------------------------------------------------------------------------
 

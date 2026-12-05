@@ -1,7 +1,7 @@
 ---
 title: "Hadoop TeraSort Benchmark Performance Guide"
 date: 2012-12-18 08:51:41 +0000
-modified: 2026-04-12 16:55:26 +0000
+modified: 2026-12-06 16:00:00 +0000
 author: "Eric Ma"
 authors: [zma]
 layout: post
@@ -10,7 +10,7 @@ canonical: /hadoop-terasort-benchmark/
 url: /hadoop-terasort-benchmark/
 ---
 
-TeraSort is Hadoop’s standard benchmark for measuring distributed sorting performance across clusters. It consists of three components: TeraGen generates random input data, TeraSort performs the distributed sort, and TeraValidate confirms the output is globally sorted.
+TeraSort is Hadoop’s standard benchmark for measuring distributed sorting performance across clusters. It consists of three components: TeraGen generates random input data, TeraSort performs the distributed sort, and TeraValidate confirms the output is globally sorted. The lighter-weight Sort benchmark is in [a simple sort benchmark on Hadoop](/simple-sort-benchmark-on-hadoop/).
 
 Modern Hadoop deployments typically run on Hadoop 3.x or higher, with improvements in YARN resource management, better performance tuning options, and more efficient data handling. Cloud-native alternatives like AWS EMR, Google Dataproc, or Azure HDInsight are also popular for new deployments.
 

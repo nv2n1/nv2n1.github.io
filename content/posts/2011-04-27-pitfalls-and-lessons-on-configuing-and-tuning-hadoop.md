@@ -1,7 +1,7 @@
 ---
 title: "Configuring and Tuning Hadoop: Common Pitfalls and Lessons"
 date: 2011-04-27 00:41:12 +0000
-modified: 2026-04-12 04:39:16 +0000
+modified: 2026-12-06 16:00:00 +0000
 author: "Eric Ma"
 authors: [zma]
 layout: post
@@ -12,7 +12,7 @@ url: /pitfalls-and-lessons-on-configuing-and-tuning-hadoop/
 
 Hadoop 3.x remains the current stable version with YARN improvements, HDFS federation, and erasure coding. Hadoop 1.x and 2.x are no longer maintained. For new deployments, evaluate whether Hadoop fits your needs or if managed services like AWS EMR, Google Dataproc, or Azure HDInsight better suit your infrastructure.
 
-This post covers common configuration mistakes and lessons learned from deploying and tuning Hadoop clusters.
+This post covers common configuration mistakes and lessons learned from deploying and tuning Hadoop clusters. For the port numbers involved, see [Hadoop default ports](/hadoop-default-ports/).
 
 ## IPv6 and Network Configuration
 

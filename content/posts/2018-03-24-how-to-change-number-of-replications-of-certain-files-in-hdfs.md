@@ -1,7 +1,7 @@
 ---
 title: "Adjusting HDFS Replication Factor Per File"
 date: 2018-03-24 11:43:19 +0000
-modified: 2026-04-13 00:02:03 +0000
+modified: 2026-12-06 16:00:00 +0000
 author: "Eric Ma"
 authors: [zma]
 layout: post
@@ -10,7 +10,7 @@ canonical: /how-to-change-number-of-replications-of-certain-files-in-hdfs/
 url: /how-to-change-number-of-replications-of-certain-files-in-hdfs/
 ---
 
-HDFS uses the `dfs.replication` property in `hdfs-site.xml` to set a global default replication factor for all blocks. However, you can override this on a per-file or per-directory basis using the `hdfs dfs -setrep` command: useful for frequently accessed “hot” files that need higher availability.
+HDFS uses the `dfs.replication` property in `hdfs-site.xml` to set a global default replication factor for all blocks. However, you can override this on a per-file or per-directory basis using the `hdfs dfs -setrep` command: useful for frequently accessed “hot” files that need higher availability. To audit the cluster for under-replicated files, see [finding all files with replication factor 1](/how-to-find-out-all-files-with-replication-factor-1-in-hdfs/).
 
 ## Basic syntax
 

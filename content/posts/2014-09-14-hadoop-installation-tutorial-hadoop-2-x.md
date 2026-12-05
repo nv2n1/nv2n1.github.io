@@ -1,7 +1,7 @@
 ---
 title: "Setting Up a Hadoop 2.x Cluster for Development and Legacy Systems"
 date: 2014-09-14 18:13:09 +0000
-modified: 2026-04-11 16:22:19 +0000
+modified: 2026-12-06 16:00:00 +0000
 author: "Eric Ma"
 authors: [zma]
 layout: post
@@ -12,7 +12,7 @@ url: /hadoop-installation-tutorial-hadoop-2-x/
 
 Hadoop 2.x reached end-of-life in 2016. This guide covers setup for learning purposes and legacy system maintenance only. For production deployments, use Hadoop 3.x or later, which includes performance improvements, better YARN scheduling, HDFS erasure coding, and improved security. Cloud-managed options like AWS EMR, Google Dataproc, and Azure HDInsight eliminate most operational overhead.
 
-This guide walks through setting up a three-node cluster (hofstadter, snell, biot) with hofstadter as the NameNode/ResourceManager. Hadoop 2.x introduced YARN (Yet Another Resource Negotiator), decoupling resource management from MapReduce job scheduling: a significant architectural change from 1.x.
+This guide walks through setting up a three-node cluster (hofstadter, snell, biot) with hofstadter as the NameNode/ResourceManager. Hadoop 2.x introduced YARN (Yet Another Resource Negotiator), decoupling resource management from MapReduce job scheduling: a significant architectural change from 1.x. The 1.x version is kept for reference in [the Hadoop 1 installation tutorial](/hadoop-installation-tutorial/).
 
 ## Prerequisites
 
