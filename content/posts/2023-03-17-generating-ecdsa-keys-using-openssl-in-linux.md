@@ -1,7 +1,7 @@
 ---
 title: "Generating ECDSA Keys with OpenSSL: K1 and R1 Curves"
 date: 2023-03-17 16:40:55 +0000
-modified: 2026-05-17 15:40:07 +0000
+modified: 2026-12-05 12:00:00 +0000
 author: "David Wong"
 authors: [davidwong]
 layout: post
@@ -19,6 +19,8 @@ ECDSA offers distinct advantages over RSA for many use cases:
 - **Key size efficiency**: A 256-bit ECDSA key provides equivalent security to a 3072-bit RSA key
 - **Performance**: Signature generation and verification are significantly faster, critical for high-throughput systems like blockchain networks
 - **Standardization**: ECDSA is the de facto standard for Bitcoin (secp256k1), Ethereum, and TLS 1.3
+
+One caveat for the long term: ECDSA rests on the elliptic-curve discrete logarithm problem, which a sufficiently large quantum computer solves with Shor's algorithm. NIST plans to deprecate ECDSA by 2030; the replacements (ML-DSA, SLH-DSA) are covered in [Post-Quantum Algorithms: Why We Need Them and What We Chose](/post-quantum-algorithms-why-and-what/).
 
 ## ECDSA Curve Variants: K1 vs R1
 

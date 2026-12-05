@@ -1,7 +1,7 @@
 ---
 title: "Understanding Proof of Work: A Technical Guide"
 date: 2023-09-16 06:46:58 +0000
-modified: 2026-05-17 15:40:03 +0000
+modified: 2026-12-05 12:00:00 +0000
 author: "Ethan Ainsworth"
 authors: [ethan-ainsworth]
 layout: post
@@ -49,6 +49,10 @@ Unlike Proof of Stake (where stake is locked and earns passive rewards), PoW min
 **Resistance to Centralization Pressure**
 
 While ASIC manufacturers do create centralization vectors, the fundamental requirement for energy decouples mining from traditional capital concentration. A miner in Iceland with cheap geothermal energy can compete with a wealthy miner using expensive grid power. Wealth alone doesn’t secure a PoW network: energy access does.
+
+**Quantum Attacks Change Little Here**
+
+Grover's algorithm gives a quantum miner only a quadratic speedup, which difficulty retargeting absorbs. Proof of work is not the weak point of a chain; signatures are. See [Quantum Computers vs. Cryptocurrencies: What Is at Risk](/quantum-computers-vs-cryptocurrencies-what-is-at-risk/) for the full breakdown.
 
 ## Real Costs and Trade-offs
 

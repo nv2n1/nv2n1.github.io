@@ -1,7 +1,7 @@
 ---
 title: "Post-Quantum Development in Bitcoin, Ethereum, and Solana"
 date: 2026-12-04 15:00:00 +0000
-modified: 2026-12-04 15:00:00 +0000
+modified: 2026-12-05 12:00:00 +0000
 author: "Eric Ma"
 authors: [zma]
 layout: post
@@ -24,9 +24,9 @@ This post closes the series on quantum risk and post-quantum cryptography: a sta
 
 ## Bitcoin: conservative, standards-first
 
-Bitcoin has made no protocol change yet, and its culture treats that as a feature. The mainstream view in Bitcoin development has been that addresses hide public keys, so there is time to do this carefully.
+[Bitcoin](/bitcoin-101/) has made no protocol change yet, and its culture treats that as a feature. The mainstream view in Bitcoin development has been that addresses hide public keys, so there is time to do this carefully.
 
-The concrete artifact is **BIP-360 (P2QRH)**, Hunter Beast's pay-to-quantum-resistant-hash proposal. It was merged into the official BIP repository on February 11, 2026, and a testnet is live. Two things are worth knowing: it remains in Draft status as of late November 2026, and it deliberately does not introduce any post-quantum signature algorithm. Like Taproot, it defines a hash-based output type; the actual signature schemes (BIP-360 names ML-DSA and SLH-DSA as candidates) would arrive in follow-on soft forks.
+The concrete artifact is **BIP-360 (P2QRH)**, Hunter Beast's pay-to-quantum-resistant-hash proposal. It was merged into the official BIP repository on February 11, 2026, and a testnet is live. Two things are worth knowing: it remains in Draft status as of late November 2026, and it deliberately does not introduce any post-quantum signature algorithm. Like [Taproot](/understanding-bitcoin-transaction-structure-legacy-and-witness-versions/), it defines a hash-based output type; the actual signature schemes (BIP-360 names ML-DSA and SLH-DSA as candidates) would arrive in follow-on soft forks.
 
 Late 2026 shifted the algorithm debate. Vitalik Buterin's October warning about lattices (covered in the [previous post](/post-quantum-solutions-for-blockchains-and-cryptocurrencies/)) pushed Bitcoin discussions toward hash-based SLH-DSA, the conservative choice. Around the same time, Coinbase publicly asked Bitcoin developers about their quantum plans, a signal that institutional holders now treat this as a real risk item rather than a thought experiment.
 
@@ -34,7 +34,7 @@ The unsolved part is governance, not cryptography. Among the [exposed coins](/qu
 
 ## Ethereum: the most structured program
 
-Ethereum is treating quantum resistance as a first-class design constraint with deadlines. The Ethereum Foundation formed a dedicated Post-Quantum Security team in January 2026 (led by Thomas Coratger, work tracked at pq.ethereum.org), runs weekly post-quantum interoperability devnets with more than ten client teams, and posted a $1 million Poseidon Prize for hash-function research.
+[Ethereum](/ethereum-101/) is treating quantum resistance as a first-class design constraint with deadlines. The Ethereum Foundation formed a dedicated Post-Quantum Security team in January 2026 (led by Thomas Coratger, work tracked at pq.ethereum.org), runs weekly post-quantum interoperability devnets with more than ten client teams, and posted a $1 million Poseidon Prize for hash-function research.
 
 The technical direction is the Lean Ethereum roadmap: hash-based everything, compressed by zero-knowledge proofs.
 

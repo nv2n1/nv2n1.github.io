@@ -1,7 +1,7 @@
 ---
 title: "Post-Quantum Solutions for Blockchains and Cryptocurrencies"
 date: 2026-12-04 14:00:00 +0000
-modified: 2026-12-04 14:00:00 +0000
+modified: 2026-12-05 12:00:00 +0000
 author: "Eric Ma"
 authors: [zma]
 layout: post
@@ -44,7 +44,7 @@ Chains cannot flip a switch. The realistic strategies, roughly in order of invas
 1. **New post-quantum (PQ) address types via a soft fork.** Add an output or script type whose locking condition is a hash of a PQ public key. Bitcoin's BIP-360 (P2QRH) is this pattern: opt-in for new coins, old coins stay put until their owners move them. Safe and gradual, but it does nothing for coins whose owners cannot or will not migrate.
 2. **Signature agility via account abstraction.** Make signature verification per-account and upgradable, so each account swaps in a PQ scheme without a protocol-wide fork. Ethereum's EIP-8141 is the mainline plan; smart-contract wallets can already do this today. Chains where accounts are programs (Solana) can add PQ verification as a program or syscall.
 3. **Hybrid signatures during transition.** Require both the classical and the post-quantum signature to validate, so security holds as long as either algorithm survives. The cost is paying both size prices, which limits how long chains stay in this mode.
-4. **Consensus-layer replacement.** Swap BLS or Ed25519 vote aggregation for hash-based signatures plus SNARK aggregation (Ethereum's leanXMSS + leanVM approach). BLS's signature aggregation has no quantum-safe equivalent with the same efficiency, so proofs do the compressing instead.
+4. **Consensus-layer replacement.** Swap BLS or Ed25519 [validator vote aggregation](/proof-of-stake-pos-101/) for hash-based signatures plus SNARK aggregation (Ethereum's leanXMSS + leanVM approach). BLS's signature aggregation has no quantum-safe equivalent with the same efficiency, so proofs do the compressing instead.
 5. **Emergency commit-and-reveal fork.** The last resort, sketched by Vitalik in 2025: if a cryptographically relevant quantum computer arrives before migration finishes, the chain halts ordinary account (EOA) transactions, users prove ownership off-chain using PQ signatures, and balances migrate to new PQ-controlled accounts. Disruptive and contentious, but it beats watching exposed coins get swept.
 
 Two open problems cut across every playbook, and the [previous post](/quantum-computers-vs-cryptocurrencies-what-is-at-risk/) covers both: dormant and lost coins with no owner to move them, and custody hardware (hardware wallets and HSMs) that barely supports PQC signatures today.
