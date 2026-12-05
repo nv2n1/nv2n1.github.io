@@ -1,7 +1,7 @@
 ---
 title: "Hide AdSense Ads on Mobile and WebView in WordPress"
 date: 2018-03-24 11:47:35 +0000
-modified: 2026-04-11 15:54:11 +0000
+modified: 2026-12-06 11:00:00 +0000
 author: "Eric Ma"
 authors: [zma]
 layout: post
@@ -10,7 +10,7 @@ canonical: /block-ads-in-wordpress-while-mobile-view/
 url: /block-ads-in-wordpress-while-mobile-view/
 ---
 
-When you wrap your WordPress site in a native Android app using WebView, Google’s AdSense policy prohibits serving those ads through the app wrapper. You need to hide AdSense on mobile views while keeping them on desktop, and ideally detect when your site is loaded inside a WebView to block ads there too.
+When you wrap your WordPress site in a native Android app using WebView, Google’s AdSense policy prohibits serving those ads through the app wrapper. You need to hide AdSense on mobile views while keeping them on desktop, and ideally detect when your site is loaded inside a WebView to block ads there too. For other template-level tweaks, see [showing excerpts on archive pages](/excerpt-in-homepage-category-tag-and-author-pages-for-wordpress-theme-twenty-thriteen/).
 
 ## Detecting Mobile and WebView Context
 
