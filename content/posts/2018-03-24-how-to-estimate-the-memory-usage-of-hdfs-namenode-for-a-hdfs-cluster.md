@@ -1,7 +1,7 @@
 ---
 title: "Estimating HDFS NameNode Memory Usage"
 date: 2018-03-24 11:53:20 +0000
-modified: 2026-04-11 17:44:55 +0000
+modified: 2026-12-06 16:00:00 +0000
 author: "Eric Ma"
 authors: [zma]
 layout: post
@@ -10,7 +10,7 @@ canonical: /how-to-estimate-the-memory-usage-of-hdfs-namenode-for-a-hdfs-cluster
 url: /how-to-estimate-the-memory-usage-of-hdfs-namenode-for-a-hdfs-cluster/
 ---
 
-The HDFS NameNode holds the entire filesystem namespace and block map in memory. Estimating memory requirements accurately is critical for cluster planning and preventing out-of-memory failures that can cripple your entire cluster.
+The HDFS NameNode holds the entire filesystem namespace and block map in memory. Estimating memory requirements accurately is critical for cluster planning and preventing out-of-memory failures that can cripple your entire cluster. For cluster configuration lessons, see [Hadoop pitfalls and tuning lessons](/pitfalls-and-lessons-on-configuing-and-tuning-hadoop/).
 
 ## Core Memory Components
 

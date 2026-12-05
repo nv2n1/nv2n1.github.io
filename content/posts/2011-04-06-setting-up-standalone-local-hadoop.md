@@ -1,7 +1,7 @@
 ---
 title: "Setting Up a Local Hadoop Development Environment"
 date: 2011-04-06 08:56:02 +0000
-modified: 2026-04-12 16:55:52 +0000
+modified: 2026-12-06 16:00:00 +0000
 author: "Eric Ma"
 authors: [zma]
 layout: post

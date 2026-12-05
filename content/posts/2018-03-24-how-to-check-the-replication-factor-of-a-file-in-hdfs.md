@@ -1,7 +1,7 @@
 ---
 title: "Checking HDFS File Replication Factor"
 date: 2018-03-24 11:43:56 +0000
-modified: 2026-04-12 16:08:00 +0000
+modified: 2026-12-06 16:00:00 +0000
 author: "Eric Ma"
 authors: [zma]
 layout: post
@@ -10,7 +10,7 @@ canonical: /how-to-check-the-replication-factor-of-a-file-in-hdfs/
 url: /how-to-check-the-replication-factor-of-a-file-in-hdfs/
 ---
 
-When managing HDFS clusters, you often need to verify the replication factor of specific files to ensure data redundancy meets your requirements. Here are the practical methods to check this.
+When managing HDFS clusters, you often need to verify the replication factor of specific files to ensure data redundancy meets your requirements. Here are the practical methods to check this. To change a file's factor, see [changing the number of replications in HDFS](/how-to-change-number-of-replications-of-certain-files-in-hdfs/).
 
 ## Using hdfs dfs -ls
 

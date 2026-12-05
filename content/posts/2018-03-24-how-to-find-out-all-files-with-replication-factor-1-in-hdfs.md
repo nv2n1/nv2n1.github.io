@@ -1,7 +1,7 @@
 ---
 title: "Finding HDFS Files with Replication Factor 1"
 date: 2018-03-24 11:53:43 +0000
-modified: 2026-04-12 16:37:23 +0000
+modified: 2026-12-06 16:00:00 +0000
 author: "Eric Ma"
 authors: [zma]
 layout: post
@@ -10,7 +10,7 @@ canonical: /how-to-find-out-all-files-with-replication-factor-1-in-hdfs/
 url: /how-to-find-out-all-files-with-replication-factor-1-in-hdfs/
 ---
 
-Files with replication factor 1 are a liability in production HDFS clusters. They have no redundancy, meaning a single node failure results in data loss. Identifying and fixing these files should be part of your regular cluster maintenance.
+Files with replication factor 1 are a liability in production HDFS clusters. They have no redundancy, meaning a single node failure results in data loss. Identifying and fixing these files should be part of your regular cluster maintenance. To fix them, see [changing the number of replications in HDFS](/how-to-change-number-of-replications-of-certain-files-in-hdfs/).
 
 ## Using the HDFS CLI
 

@@ -1,7 +1,7 @@
 ---
 title: "Hadoop Port Reference Guide"
 date: 2012-01-15 23:18:22 +0000
-modified: 2026-04-12 16:40:28 +0000
+modified: 2026-12-06 16:00:00 +0000
 author: "Eric Ma"
 authors: [zma]
 layout: post

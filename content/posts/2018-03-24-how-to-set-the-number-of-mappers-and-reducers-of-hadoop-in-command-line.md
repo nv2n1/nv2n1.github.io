@@ -1,7 +1,7 @@
 ---
 title: "Configuring Mappers and Reducers in Hadoop: CLI and Code Approaches"
 date: 2018-03-24 11:41:58 +0000
-modified: 2026-04-12 16:39:44 +0000
+modified: 2026-12-06 16:00:00 +0000
 author: "Eric Ma"
 authors: [zma]
 layout: post
@@ -10,7 +10,7 @@ canonical: /how-to-set-the-number-of-mappers-and-reducers-of-hadoop-in-command-l
 url: /how-to-set-the-number-of-mappers-and-reducers-of-hadoop-in-command-line/
 ---
 
-To set the number of mappers and reducers when submitting a Hadoop job, use the `-D` flag with the appropriate property names. The correct properties depend on your Hadoop version.
+To set the number of mappers and reducers when submitting a Hadoop job, use the `-D` flag with the appropriate property names. The correct properties depend on your Hadoop version. For compiling the job classes, see [the MapReduce classpath guide](/classpath-for-compiling-mapreduce-jobs-on-hadoop-2-2-0/).
 
 ### Hadoop 2.x and Later (YARN)
 

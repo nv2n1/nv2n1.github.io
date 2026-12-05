@@ -1,7 +1,7 @@
 ---
 title: "Configuring and Tuning Hadoop: Common Pitfalls and Lessons"
 date: 2011-04-27 00:41:12 +0000
-modified: 2026-04-12 04:39:16 +0000
+modified: 2026-12-06 16:00:00 +0000
 author: "Eric Ma"
 authors: [zma]
 layout: post
