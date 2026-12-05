@@ -1,7 +1,7 @@
 ---
 title: "Setting Up a SOCKS5 Proxy on iOS via SSH Tunnel"
 date: 2013-08-03 08:09:04 +0000
-modified: 2026-04-11 16:40:58 +0000
+modified: 2026-12-05 14:00:00 +0000
 author: "Eric Ma"
 authors: [zma]
 layout: post
@@ -21,7 +21,7 @@ iOS doesn’t expose SOCKS proxy settings in the Settings UI, but it supports Pr
 
 ## Set Up the SSH SOCKS Tunnel
 
-First, create a SOCKS5 proxy on your Linux/Unix host. For local testing on the same network:
+First, create a SOCKS5 proxy on your Linux/Unix host (background in [Setting Up a SOCKS Proxy Over SSH Tunnels](/proxy-using-ssh-tunnel/)). For local testing on the same network:
 
 ``` bash
 ssh -D 0.0.0.0:1080 -f -C -q -N user@remote-host

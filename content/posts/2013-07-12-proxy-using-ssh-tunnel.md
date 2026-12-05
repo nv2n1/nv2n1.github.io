@@ -1,7 +1,7 @@
 ---
 title: "Setting Up a SOCKS Proxy Over SSH Tunnels"
 date: 2013-07-12 16:31:56 +0000
-modified: 2026-04-12 05:27:27 +0000
+modified: 2026-12-05 14:00:00 +0000
 author: "Eric Ma"
 authors: [zma]
 layout: post
@@ -40,7 +40,7 @@ ssh -D 192.168.1.10:8080 username@sshd_server
 
 ## How It Works
 
-SSH’s dynamic port forwarding allocates a local socket that listens on the specified port. When a connection arrives, SSH forwards it through the encrypted tunnel. The SOCKS protocol running over the tunnel determines the destination from the client application’s request, then establishes a connection from the remote server to that destination.
+SSH’s [dynamic port forwarding](/port-forwarding-using-ssh-tunnel/) allocates a local socket that listens on the specified port. When a connection arrives, SSH forwards it through the encrypted tunnel. The SOCKS protocol running over the tunnel determines the destination from the client application’s request, then establishes a connection from the remote server to that destination.
 
 ## Practical Command Combinations
 
@@ -176,3 +176,5 @@ Test with a simple HTTP request:
 ``` bash
 curl -v --socks5 127.0.0.1:8080 http://example.com
 ```
+
+To consume the same tunnel from other platforms, see [SSH Tunneling on Windows](/proxy-using-ssh-tunnel-on-windows/) and [routing iOS traffic through the tunnel](/how-to-configure-ios-for-iphone-and-ipad-to-use-socks-proxy-created-by-ssh/).

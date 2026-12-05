@@ -1,7 +1,7 @@
 ---
 title: "Multi-Hop SSH Connections with ProxyJump and ProxyCommand"
 date: 2018-03-24 08:22:31 +0000
-modified: 2026-04-11 17:40:14 +0000
+modified: 2026-12-05 14:00:00 +0000
 author: "Eric Ma"
 authors: [zma]
 layout: post
@@ -17,6 +17,8 @@ When you need to reach a server through one or more intermediate hosts, you can 
     laptop ----> proxy ----> server
 
 You want to connect to `server.example.com` through `proxy.example.com` as if it were directly accessible.
+
+For the netcat-based `ProxyCommand` variant and gateway hardening, see [Directly SSH to hosts with LAN IPs through the gateway](/directly-ssh-to-hosts-with-lan-ips-through-the-gateway/).
 
 ## ProxyJump (recommended for modern OpenSSH)
 

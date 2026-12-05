@@ -1,7 +1,7 @@
 ---
 title: "SSH Through a Gateway to Internal Networks Using ProxyCommand"
 date: 2014-04-30 04:38:18 +0000
-modified: 2026-04-11 16:22:40 +0000
+modified: 2026-12-05 14:00:00 +0000
 author: "Eric Ma"
 authors: [zma]
 layout: post
@@ -25,7 +25,7 @@ It’s transparent. No persistent tunnels. No weird port mappings to remember.
 
 ## Prerequisites
 
-- Key-based SSH access to the gateway (no passwords in the proxy chain)
+- [Key-based SSH access](/enabling-password-less-ssh-login/) to the gateway (no passwords in the proxy chain)
 - `nc` or `socat` installed on the gateway
 - SSH client on your local machine (OpenSSH 7.3+)
 
@@ -108,6 +108,8 @@ OpenSSH 7.3+ supports the `-J` flag, which is essentially syntactic sugar for Pr
 ``` bash
 ssh -J gateway.example.org user@10.0.3.100
 ```
+
+The ProxyJump approach is covered in full in [SSH to Internal Hosts via Gateway](/directly-ssh-to-hosts-using-internal-ips-through-the-gateway/).
 
 For a permanent config, use the `ProxyJump` directive:
 
