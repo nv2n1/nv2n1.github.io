@@ -1,7 +1,7 @@
 ---
 title: "Safely Disabling FirewallD on Fedora"
 date: 2018-03-24 08:21:31 +0000
-modified: 2026-04-12 16:58:49 +0000
+modified: 2026-12-05 18:00:00 +0000
 author: "Eric Ma"
 authors: [zma]
 layout: post
@@ -10,7 +10,7 @@ canonical: /how-to-totally-disable-firewall-or-iptables-on-fedora-20/
 url: /how-to-totally-disable-firewall-or-iptables-on-fedora-20/
 ---
 
-Fedora uses FirewallD as its default firewall management service. If you’re running servers in a trusted internal cluster or isolated environment where network-level filtering isn’t needed, you can disable it entirely.
+Fedora uses FirewallD as its default firewall management service. If you’re running servers in a trusted internal cluster or isolated environment where network-level filtering isn’t needed, you can disable it entirely. To run iptables instead of disabling filtering altogether, see [enabling iptables on CentOS 7/Fedora 20](/how-to-enable-iptables-on-centos-7-fedora-20/).
 
 ## Stop and Disable FirewallD
 

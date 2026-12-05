@@ -1,7 +1,7 @@
 ---
 title: "iptables Configuration Guide for Linux Firewalls"
 date: 2018-03-24 11:44:56 +0000
-modified: 2026-04-11 15:57:24 +0000
+modified: 2026-12-05 18:00:00 +0000
 author: "Eric Ma"
 authors: [zma]
 layout: post
@@ -10,7 +10,7 @@ canonical: /basic-iptables-configuration-for-linux/
 url: /basic-iptables-configuration-for-linux/
 ---
 
-iptables remains the standard firewall configuration tool on Linux systems, though many distributions now layer it with ufw or firewalld. Understanding the basics helps you troubleshoot, migrate, or work on systems without those abstractions.
+iptables remains the standard firewall configuration tool on Linux systems, though many distributions now layer it with ufw or firewalld. Understanding the basics helps you troubleshoot, migrate, or work on systems without those abstractions. Once the fundamentals are clear: [open a specific port](/how-to-open-a-port-in-iptables/), [forward ports to internal hosts](/port-forwarding-using-iptables/), [rate-limit SSH brute-force attempts](/how-to-use-iptables-to-limit-rates-new-ssh-incoming-connections-from-each-ip-on-linux/), and [log connections hitting rules](/how-to-log-connections-hitting-certain-rules-in-iptables-on-linux/).
 
 ## Understanding iptables Fundamentals
 

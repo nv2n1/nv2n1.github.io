@@ -1,7 +1,7 @@
 ---
 title: "Linux Port Forwarding with iptables"
 date: 2013-07-12 16:32:06 +0000
-modified: 2026-04-12 05:27:50 +0000
+modified: 2026-12-05 18:00:00 +0000
 author: "Eric Ma"
 authors: [zma]
 layout: post
@@ -12,7 +12,7 @@ url: /port-forwarding-using-iptables/
 
 Port forwarding allows external hosts to reach services inside a private network by mapping traffic from a public address to an internal one. On Linux, this is implemented through iptables rules that modify packet headers as they traverse the kernel’s netfilter framework.
 
-Common use cases include exposing HTTP/HTTPS servers from a private LAN to the internet, providing SSH access to internal machines, or redirecting traffic from low-numbered ports (which require root privileges) to higher-numbered ports running as unprivileged users.
+Common use cases include exposing HTTP/HTTPS servers from a private LAN to the internet, providing SSH access to internal machines, or redirecting traffic from low-numbered ports (which require root privileges) to higher-numbered ports running as unprivileged users. To route all client traffic through the box rather than just specific ports, see [setting up a gateway with iptables and route](/setting-up-gateway-using-iptables-and-route-on-linux/).
 
 ## How iptables Works
 

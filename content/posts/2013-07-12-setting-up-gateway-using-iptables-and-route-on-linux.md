@@ -1,7 +1,7 @@
 ---
 title: "Configuring a Linux Network Gateway with iptables and route"
 date: 2013-07-12 16:31:58 +0000
-modified: 2026-04-12 04:41:05 +0000
+modified: 2026-12-05 18:00:00 +0000
 author: "Eric Ma"
 authors: [zma]
 layout: post
@@ -15,7 +15,7 @@ A Linux box serving as a network gateway needs two network interfaces:
 - **eth0**: Connected to the local network (LAN) with IP 192.168.0.1
 - **eth1**: Connected to the upstream network (Internet) with IP 198.51.100.1
 
-The goal is to allow clients on the 192.168.0.0/16 network to route traffic through this gateway to reach external networks.
+The goal is to allow clients on the 192.168.0.0/16 network to route traffic through this gateway to reach external networks. To expose individual internal services instead of routing everything, see [port forwarding with iptables](/port-forwarding-using-iptables/).
 
 ## Enable IP Forwarding
 

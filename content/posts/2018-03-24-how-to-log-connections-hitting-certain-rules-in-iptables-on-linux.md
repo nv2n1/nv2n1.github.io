@@ -1,7 +1,7 @@
 ---
 title: "Log and Block Rate-Limited SSH Connections with iptables"
 date: 2018-03-24 11:44:56 +0000
-modified: 2026-04-12 16:56:52 +0000
+modified: 2026-12-05 18:00:00 +0000
 author: "Eric Ma"
 authors: [zma]
 layout: post
@@ -10,7 +10,7 @@ canonical: /how-to-log-connections-hitting-certain-rules-in-iptables-on-linux/
 url: /how-to-log-connections-hitting-certain-rules-in-iptables-on-linux/
 ---
 
-Logging connections that hit rate-limit rules helps you identify brute force attempts and troubleshoot legitimate clients that are being blocked. The standard approach is to create a dedicated chain that logs packets before dropping them.
+Logging connections that hit rate-limit rules helps you identify brute force attempts and troubleshoot legitimate clients that are being blocked. The standard approach is to create a dedicated chain that logs packets before dropping them. For the chain and match fundamentals used here, see [basic iptables configuration](/basic-iptables-configuration-for-linux/).
 
 ## Create a logging and drop chain
 
