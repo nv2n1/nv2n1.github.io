@@ -1,7 +1,7 @@
 ---
 title: "Mounting Remote Folders via SSH with SSHFS"
 date: 2013-07-12 16:32:02 +0000
-modified: 2026-04-12 16:40:57 +0000
+modified: 2026-12-06 05:00:00 +0000
 author: "Eric Ma"
 authors: [zma]
 layout: post
@@ -10,7 +10,7 @@ canonical: /mounting-remote-folder-through-ssh/
 url: /mounting-remote-folder-through-ssh/
 ---
 
-`sshfs` is the standard tool for mounting remote filesystems over SSH. It’s available in most distribution repositories.
+`sshfs` is the standard tool for mounting remote filesystems over SSH. It’s available in most distribution repositories. For NFS-based mounting instead, see [setting up and configuring NFS server and clients](/how-to-set-up-and-configure-nfs-server-and-clients/); for the underlying SSH connection, see [getting started with SSH](/howto-ssh-to-linux-hosts-for-beginners/).
 
 **Debian/Ubuntu:**
 
