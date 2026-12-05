@@ -1,7 +1,7 @@
 ---
 title: "Printing Fields After a Specific Field in awk"
 date: 2018-03-24 11:53:43 +0000
-modified: 2026-04-11 17:39:15 +0000
+modified: 2026-12-06 03:00:00 +0000
 author: "Eric Ma"
 authors: [zma]
 layout: post
@@ -10,7 +10,7 @@ canonical: /how-to-print-all-fields-after-a-certain-field-with-awk-on-linux/
 url: /how-to-print-all-fields-after-a-certain-field-with-awk-on-linux/
 ---
 
-When processing text data, you often need to extract everything from a certain field onward. awk makes this straightforward once you understand the mechanics.
+When processing text data, you often need to extract everything from a certain field onward. awk makes this straightforward once you understand the mechanics. The inverse problem (dropping the last N fields) is covered in [excluding the last N columns in bash](/how-to-exclude-last-n-columns-in-bash-on-linux/).
 
 ## Basic Syntax
 

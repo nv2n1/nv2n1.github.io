@@ -1,7 +1,7 @@
 ---
 title: "Grep for Tab Characters in Linux"
 date: 2018-03-24 11:50:34 +0000
-modified: 2026-04-12 16:42:46 +0000
+modified: 2026-12-06 03:00:00 +0000
 author: "Eric Ma"
 authors: [zma]
 layout: post
@@ -10,7 +10,7 @@ canonical: /how-to-grep-a-tab-on-linux/
 url: /how-to-grep-a-tab-on-linux/
 ---
 
-Grep handles tab characters in a few different ways depending on your needs. Here’s what actually works.
+Grep handles tab characters in a few different ways depending on your needs. Here’s what actually works. For matching across consecutive lines, see [matching two consecutive lines with grep](/how-to-grep-2-lines-using-grep-in-linux/).
 
 ### Using `\t` with extended regex
 

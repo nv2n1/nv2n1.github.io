@@ -1,7 +1,7 @@
 ---
 title: "Remove the Last N Delimited Fields in Bash"
 date: 2018-03-24 11:46:48 +0000
-modified: 2026-04-12 16:07:17 +0000
+modified: 2026-12-06 03:00:00 +0000
 author: "Eric Ma"
 authors: [zma]
 layout: post
@@ -10,7 +10,7 @@ canonical: /how-to-exclude-last-n-columns-in-bash-on-linux/
 url: /how-to-exclude-last-n-columns-in-bash-on-linux/
 ---
 
-When processing delimited data in Bash, you often need to drop the last N fields from each line without knowing the total field count. The naive `cut -d'.' -f1` approach fails immediately when field counts vary.
+When processing delimited data in Bash, you often need to drop the last N fields from each line without knowing the total field count. The naive `cut -d'.' -f1` approach fails immediately when field counts vary. For extracting everything after a field instead, see [printing all fields after a certain field with awk](/how-to-print-all-fields-after-a-certain-field-with-awk-on-linux/).
 
 Given input like:
 
