@@ -1,7 +1,7 @@
 ---
 title: "Getting Unix Timestamps in Bash"
 date: 2018-03-24 11:52:13 +0000
-modified: 2026-04-12 16:43:44 +0000
+modified: 2026-12-05 19:00:00 +0000
 author: "Q A"
 authors: [qa]
 layout: post
@@ -10,7 +10,7 @@ canonical: /how-to-get-the-epoch-timestamp-in-bash/
 url: /how-to-get-the-epoch-timestamp-in-bash/
 ---
 
-The `date` command is your primary tool for retrieving Unix epoch timestamps. It’s available on virtually all Unix-like systems and integrates seamlessly into scripts and command pipelines.
+The `date` command is your primary tool for retrieving Unix epoch timestamps. It’s available on virtually all Unix-like systems and integrates seamlessly into scripts and command pipelines. To go the other way (epoch to readable date), see [converting epoch timestamps to human-readable dates](/how-to-convert-epoch-timestamp-to-human-readable-date-format-in-bash/).
 
 ## Basic Epoch Timestamp
 

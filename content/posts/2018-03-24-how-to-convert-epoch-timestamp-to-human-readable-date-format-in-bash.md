@@ -1,7 +1,7 @@
 ---
 title: "Converting Epoch Timestamps to Readable Dates in Bash"
 date: 2018-03-24 11:52:23 +0000
-modified: 2026-04-12 16:53:12 +0000
+modified: 2026-12-05 19:00:00 +0000
 author: "Q A"
 authors: [qa]
 layout: post
@@ -10,7 +10,7 @@ canonical: /how-to-convert-epoch-timestamp-to-human-readable-date-format-in-bash
 url: /how-to-convert-epoch-timestamp-to-human-readable-date-format-in-bash/
 ---
 
-Bash provides straightforward methods to convert Unix epoch timestamps into human-readable formats. This is essential for log parsing, system monitoring, and scripting across CI/CD pipelines and production environments.
+Bash provides straightforward methods to convert Unix epoch timestamps into human-readable formats. This is essential for log parsing, system monitoring, and scripting across CI/CD pipelines and production environments. To get the current epoch timestamp, see [getting the epoch timestamp in bash](/how-to-get-the-epoch-timestamp-in-bash/); for fractional-second timestamps, see [converting seconds since the epoch to a date](/how-to-convert-seconds-since-the-epoch-to-a-date-in-linux/).
 
 ## Using the `date` Command
 
