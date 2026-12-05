@@ -1,7 +1,7 @@
 ---
 title: "Why `dd` Doesn\u2019t Support Arithmetic in Parameters"
 date: 2018-03-24 11:49:34 +0000
-modified: 2026-04-12 08:03:34 +0000
+modified: 2026-12-05 17:00:00 +0000
 author: "Weiwei Jia"
 authors: [harryxiyou]
 layout: post
@@ -11,7 +11,7 @@ url: /dd-command-cannot-support-calculation-for-its-parameters/
 ---
 
 \[md\]
-The `dd` command doesn’t evaluate arithmetic expressions in its parameters. If you try this:
+The `dd` command doesn’t evaluate arithmetic expressions in its parameters. If you try this: (For background on choosing `bs` values, see [Optimizing dd performance on Linux](/how-to-make-dd-faster-on-linux/).)
 
 ```wp-block-code
 $ dd if=/dev/zero of=./4Ktest100M bs=4KB count=25000*9

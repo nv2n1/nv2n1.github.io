@@ -1,7 +1,7 @@
 ---
 title: "Monitor Directory Size Growth in Linux"
 date: 2018-03-24 11:49:14 +0000
-modified: 2026-04-12 16:39:24 +0000
+modified: 2026-12-05 17:00:00 +0000
 author: "Weiwei Jia"
 authors: [harryxiyou]
 layout: post
@@ -10,7 +10,7 @@ canonical: /how-to-watch-a-directory-size-in-linux-shell/
 url: /how-to-watch-a-directory-size-in-linux-shell/
 ---
 
-Monitoring directory growth is essential for tracking logs, temporary files, and catching runaway disk usage before it becomes a problem. Linux offers several approaches depending on whether you need simple periodic checks, interactive exploration, or event-driven monitoring.
+Monitoring directory growth is essential for tracking logs, temporary files, and catching runaway disk usage before it becomes a problem. Linux offers several approaches depending on whether you need simple periodic checks, interactive exploration, or event-driven monitoring. For a one-off deep scan to find the space hogs, see [Find the K largest files in a Linux directory](/how-to-find-top-k-largest-files-in-a-directory-on-linux/).
 
 ## Simple periodic monitoring
 
