@@ -1,7 +1,7 @@
 ---
 title: "Detecting if Your Shell is Running in GNU Screen"
 date: 2018-03-24 08:18:57 +0000
-modified: 2026-04-12 16:08:59 +0000
+modified: 2026-12-06 14:00:00 +0000
 author: "Q A"
 authors: [qa]
 layout: post
@@ -10,7 +10,7 @@ canonical: /how-to-tell-whether-the-shell-is-run-in-screen/
 url: /how-to-tell-whether-the-shell-is-run-in-screen/
 ---
 
-You sometimes need to know whether your shell is running inside screen or tmux. The most straightforward approach is checking the `TERM` environment variable.
+You sometimes need to know whether your shell is running inside screen or tmux. The most straightforward approach is checking the `TERM` environment variable. For the /var/run/screen permission problems that come up in this area, see [running screen without root](/how-to-run-screen-on-a-linux-host-reporting-cannot-make-directory-var-run-screen-permission-denied/).
 
 ### Using TERM
 

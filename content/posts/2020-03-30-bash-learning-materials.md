@@ -1,7 +1,7 @@
 ---
 title: "Bash: From Basics to Production-Ready Scripts"
 date: 2020-03-30 06:13:57 +0000
-modified: 2026-04-11 15:42:09 +0000
+modified: 2026-12-06 14:00:00 +0000
 author: "Eric Ma"
 authors: [zma]
 layout: post
@@ -15,6 +15,8 @@ Start with the official Bash manual: it’s comprehensive and essential before w
 ``` bash
 man bash
 ```
+
+Applied bash how-tos on this site: [debugging a bash script](/how-to-debug-a-bash-script/), [trapping Ctrl-C](/trap-ctrl-c-in-a-bash-script/), and [splitting strings in bash](/how-to-split-a-string-by-string-in-bash/).
 
 Or online at the <a href="https://www.gnu.org/software/bash/manual/" rel="nofollow noopener" target="_blank">GNU Bash Manual</a>. The density rewards careful reading; spend time on these sections:
 

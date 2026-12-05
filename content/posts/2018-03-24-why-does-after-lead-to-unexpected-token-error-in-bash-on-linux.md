@@ -1,7 +1,7 @@
 ---
 title: "Bash Semicolons After Ampersands: Why They Cause Syntax Errors"
 date: 2018-03-24 11:49:26 +0000
-modified: 2026-04-12 16:06:28 +0000
+modified: 2026-12-06 14:00:00 +0000
 author: "Eric Ma"
 authors: [zma]
 layout: post
@@ -10,7 +10,7 @@ canonical: /why-does-after-lead-to-unexpected-token-error-in-bash-on-linux/
 url: /why-does-after-lead-to-unexpected-token-error-in-bash-on-linux/
 ---
 
-When you run a command like this in Bash:
+When you run a command like this in Bash, the shell reports an unexpected token error. To trace where syntax errors come from, see [debugging a bash script](/how-to-debug-a-bash-script/).
 
 ``` bash
 ssh host1 hostname &; ssh host2 hostname &

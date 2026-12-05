@@ -1,7 +1,7 @@
 ---
 title: "How to Split a String by Another String in Python"
 date: 2018-03-24 11:54:30 +0000
-modified: 2026-04-12 16:34:46 +0000
+modified: 2026-12-06 14:00:00 +0000
 author: "Q A"
 authors: [qa]
 layout: post
@@ -10,7 +10,7 @@ canonical: /how-to-split-a-string-by-string-in-python/
 url: /how-to-split-a-string-by-string-in-python/
 ---
 
-Python’s `str.split()` method splits a string by a separator and returns a list. Here are the common patterns:
+Python’s `str.split()` method splits a string by a separator and returns a list. Here are the common patterns. The bash equivalent is covered in [splitting a string by a string in bash](/how-to-split-a-string-by-string-in-bash/).
 
 ``` python
 "a string separated by space".split()
