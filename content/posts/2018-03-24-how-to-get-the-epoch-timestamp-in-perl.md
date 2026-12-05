@@ -1,7 +1,7 @@
 ---
 title: "Getting Epoch Timestamps in Perl"
 date: 2018-03-24 11:52:16 +0000
-modified: 2026-04-12 16:04:05 +0000
+modified: 2026-12-05 20:00:00 +0000
 author: "Q A"
 authors: [qa]
 layout: post
@@ -10,7 +10,7 @@ canonical: /how-to-get-the-epoch-timestamp-in-perl/
 url: /how-to-get-the-epoch-timestamp-in-perl/
 ---
 
-The Unix epoch (seconds since January 1, 1970 UTC) is the standard for representing time across systems. Perl gives you straightforward access to this value.
+The Unix epoch (seconds since January 1, 1970 UTC) is the standard for representing time across systems. Perl gives you straightforward access to this value. For command-line conversion of epoch values, see [converting epoch timestamps to human-readable dates](/how-to-convert-epoch-timestamp-to-human-readable-date-format-in-bash/).
 
 ## Basic epoch timestamp
 

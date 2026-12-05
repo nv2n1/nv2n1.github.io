@@ -1,7 +1,7 @@
 ---
 title: "Getting Epoch Timestamps in Python"
 date: 2018-03-24 11:52:13 +0000
-modified: 2026-04-12 16:03:09 +0000
+modified: 2026-12-05 20:00:00 +0000
 author: "Q A"
 authors: [qa]
 layout: post
@@ -10,7 +10,7 @@ canonical: /how-to-get-the-epoch-timestamp-in-python/
 url: /how-to-get-the-epoch-timestamp-in-python/
 ---
 
-Python offers several ways to get the current epoch timestamp, each suited to different use cases. The choice depends on your precision requirements and whether you’re working with timezone-aware operations.
+Python offers several ways to get the current epoch timestamp, each suited to different use cases. The choice depends on your precision requirements and whether you’re working with timezone-aware operations. To turn timestamps back into dates, see [converting epoch timestamps to human-readable dates in Python](/how-to-convert-epoch-timestamp-to-human-readable-date-format-in-python/).
 
 ## Using time.time()
 
