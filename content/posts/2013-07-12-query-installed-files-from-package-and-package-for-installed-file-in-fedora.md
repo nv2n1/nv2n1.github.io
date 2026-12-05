@@ -1,7 +1,7 @@
 ---
 title: "Querying Package Files and Reverse Lookups in Fedora"
 date: 2013-07-12 16:32:03 +0000
-modified: 2026-04-12 16:10:11 +0000
+modified: 2026-12-06 06:00:00 +0000
 author: "Eric Ma"
 authors: [zma]
 layout: post
@@ -10,7 +10,7 @@ canonical: /query-installed-files-from-package-and-package-for-installed-file-in
 url: /query-installed-files-from-package-and-package-for-installed-file-in-fedora/
 ---
 
-The `rpm` and `dnf` commands let you inspect exactly which files a package installed and find the package that owns a specific file. These queries work on both the host system and inside containers like Toolbox or Distrobox.
+The `rpm` and `dnf` commands let you inspect exactly which files a package installed and find the package that owns a specific file. These queries work on both the host system and inside containers like Toolbox or Distrobox. On Debian/Ubuntu systems, the counterpart is [finding which package provides a file with dpkg](/how-to-find-which-package-provides-a-file-in-linux-mint/).
 
 ### List Files from an Installed Package
 

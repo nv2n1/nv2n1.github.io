@@ -1,7 +1,7 @@
 ---
 title: "Extract Directory and Filename from File Paths in Bash"
 date: 2018-03-24 11:46:09 +0000
-modified: 2026-04-12 16:06:02 +0000
+modified: 2026-12-06 06:00:00 +0000
 author: "Eric Ma"
 authors: [zma]
 layout: post
@@ -10,7 +10,7 @@ canonical: /how-to-get-the-directory-path-and-file-name-from-a-absolute-path-in-
 url: /how-to-get-the-directory-path-and-file-name-from-a-absolute-path-in-bash-on-linux/
 ---
 
-When you have an absolute path like `/foo/bar/baz.txt` and need to split it into its components, Bash provides two essential utilities: `dirname` and `basename`.
+When you have an absolute path like `/foo/bar/baz.txt` and need to split it into its components, Bash provides two essential utilities: `dirname` and `basename`. For getting the directory of a running script (with symlink and source handling), see [getting a script's directory reliably](/how-to-get-a-scripts-directory-reliably-in-bash-on-linux/); for the C library functions, see [dirname and basename in C](/how-to-get-the-directory-path-and-file-name-from-a-absolute-path-in-c-on-linux/).
 
 ## Using dirname and basename
 
