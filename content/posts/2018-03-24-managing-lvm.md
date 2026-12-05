@@ -1,7 +1,7 @@
 ---
 title: "Managing LVM Logical Volumes on Linux"
 date: 2018-03-24 07:43:06 +0000
-modified: 2026-04-11 16:21:07 +0000
+modified: 2026-12-05 22:00:00 +0000
 author: "Q A"
 authors: [qa]
 layout: post
@@ -17,6 +17,8 @@ The three core LVM concepts are:
 - **Physical Volumes (PVs)**: Physical disks or disk partitions
 - **Volume Groups (VGs)**: Collections of PVs that act as a storage pool
 - **Logical Volumes (LVs)**: Virtual partitions carved from a VG
+
+Deep dives on this site: [creating a volume group](/creating-lvm-volume-group/), [extending a volume group](/extending-a-lvm-volume-group/), [extending a mounted ext4 filesystem on LVM](/extending-a-mounted-ext4-file-system-on-lvm-in-linux/), [shrinking ext4 on LVM](/shrinking-a-ext4-file-system-on-lvm-in-linux/), and [deactivating a logical volume](/how-to-deactivate-a-lvm-logical-volume-on-linux/).
 
 ## Creating and Initializing LVM
 

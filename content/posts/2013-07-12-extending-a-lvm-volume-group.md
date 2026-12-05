@@ -1,7 +1,7 @@
 ---
 title: "Expanding an LVM Volume Group"
 date: 2013-07-12 16:32:28 +0000
-modified: 2026-04-12 16:53:28 +0000
+modified: 2026-12-05 22:00:00 +0000
 author: "Eric Ma"
 authors: [zma]
 layout: post
@@ -18,6 +18,8 @@ Use `fdisk` or `parted` to create a new partition. `parted` is generally preferr
 (parted) mkpart primary 0% 100%
 (parted) quit
 ```
+
+Starting from scratch instead? See [creating an LVM volume group](/creating-lvm-volume-group/). Once the VG is extended, put the space to use with [extending a mounted ext4 filesystem on LVM](/extending-a-mounted-ext4-file-system-on-lvm-in-linux/).
 
 Or with `fdisk` for MBR-based systems:
 

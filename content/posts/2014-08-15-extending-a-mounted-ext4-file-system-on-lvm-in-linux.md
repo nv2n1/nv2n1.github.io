@@ -1,7 +1,7 @@
 ---
 title: "Extend an Ext4 Filesystem on LVM Without Downtime"
 date: 2014-08-15 02:26:38 +0000
-modified: 2026-04-11 16:22:21 +0000
+modified: 2026-12-05 22:00:00 +0000
 author: "Eric Ma"
 authors: [zma]
 layout: post
@@ -10,7 +10,7 @@ canonical: /extending-a-mounted-ext4-file-system-on-lvm-in-linux/
 url: /extending-a-mounted-ext4-file-system-on-lvm-in-linux/
 ---
 
-LVM abstracts physical storage into logical volumes, letting you resize filesystems online, add drives transparently, and manage capacity without downtime. This guide covers the most common task: extending a mounted ext4 filesystem when you need more space.
+LVM abstracts physical storage into logical volumes, letting you resize filesystems online, add drives transparently, and manage capacity without downtime. This guide covers the most common task: extending a mounted ext4 filesystem when you need more space. The shrink direction is covered in [shrinking an ext4 filesystem on LVM](/shrinking-a-ext4-file-system-on-lvm-in-linux/); for growing a cloud VM's root volume at runtime, see [enlarging root partition and filesystem size](/how-to-enlarge-root-partition-and-filesystem-size-of-cloud-linux-vm-at-runtime-without-rebooting-linux/).
 
 ## Prerequisites
 

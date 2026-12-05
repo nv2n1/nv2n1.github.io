@@ -1,7 +1,7 @@
 ---
 title: "Mount LVM Volumes from External Hard Drives on Linux"
 date: 2018-03-24 11:47:16 +0000
-modified: 2026-04-12 16:05:17 +0000
+modified: 2026-12-05 22:00:00 +0000
 author: "Eric Ma"
 authors: [zma]
 layout: post
@@ -10,7 +10,7 @@ canonical: /how-to-mount-lvm-volume-from-an-external-hard-disk-on-centos/
 url: /how-to-mount-lvm-volume-from-an-external-hard-disk-on-centos/
 ---
 
-When you connect an external hard drive with LVM volumes to a RHEL, CentOS, or Rocky Linux system, the logical volumes don’t automatically appear in `/dev`. Unlike some distributions that handle this automatically, you need to manually activate them using `vgchange`.
+When you connect an external hard drive with LVM volumes to a RHEL, CentOS, or Rocky Linux system, the logical volumes don’t automatically appear in `/dev`. Unlike some distributions that handle this automatically, you need to manually activate them using `vgchange`. When detaching the drive again, the deactivate direction is covered in [deactivating a LVM logical volume](/how-to-deactivate-a-lvm-logical-volume-on-linux/).
 
 ## Activating LVM Volumes
 

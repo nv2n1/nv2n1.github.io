@@ -1,7 +1,7 @@
 ---
 title: "How to Deactivate LVM Logical Volumes on Linux"
 date: 2018-03-24 11:47:22 +0000
-modified: 2026-04-12 16:11:00 +0000
+modified: 2026-12-05 22:00:00 +0000
 author: "Eric Ma"
 authors: [zma]
 layout: post
@@ -10,7 +10,7 @@ canonical: /how-to-deactivate-a-lvm-logical-volume-on-linux/
 url: /how-to-deactivate-a-lvm-logical-volume-on-linux/
 ---
 
-You may need to deactivate a LVM volume group to make it unknown to the kernel: typically before removing disks, migrating storage, or performing maintenance. The `vgchange` command handles this with the `-a` (or `--activate`) flag.
+You may need to deactivate a LVM volume group to make it unknown to the kernel: typically before removing disks, migrating storage, or performing maintenance. The `vgchange` command handles this with the `-a` (or `--activate`) flag. The activate side is what you use when [mounting LVM volumes from an external disk](/how-to-mount-lvm-volume-from-an-external-hard-disk-on-centos/).
 
 ## Basic deactivation
 
