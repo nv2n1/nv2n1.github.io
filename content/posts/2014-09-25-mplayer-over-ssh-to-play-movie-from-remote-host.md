@@ -1,7 +1,7 @@
 ---
 title: "Stream Movies from a Remote Server Over SSH with SSHFS"
 date: 2014-09-25 09:11:57 +0000
-modified: 2026-04-11 16:22:14 +0000
+modified: 2026-12-05 15:00:00 +0000
 author: "Eric Ma"
 authors: [zma]
 layout: post
@@ -40,7 +40,7 @@ For bandwidth-constrained links, you can compress on the fly:
 ssh user@example.org "gzip -c ~/movie.mp4" | gunzip | mpv -
 ```
 
-This reduces bandwidth at the cost of CPU overhead on both ends. Modern video codecs already compress heavily, so this approach helps more with older formats or text-based content.
+This reduces bandwidth at the cost of CPU overhead on both ends. Modern video codecs already compress heavily, so this approach helps more with older formats or text-based content. Transfer speed itself depends on the SSH cipher; see [Improving SSH/SCP Performance by Choosing Ciphers](/improving-sshscp-performance-by-choosing-ciphers/).
 
 ## SSHFS: Mount Remote Directory (Recommended)
 

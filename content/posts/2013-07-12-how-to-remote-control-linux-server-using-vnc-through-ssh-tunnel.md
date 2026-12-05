@@ -1,7 +1,7 @@
 ---
 title: "Securing Linux VNC Access with SSH Tunneling"
 date: 2013-07-12 16:31:51 +0000
-modified: 2026-04-12 05:27:15 +0000
+modified: 2026-12-05 15:00:00 +0000
 author: "Eric Ma"
 authors: [zma]
 layout: post
@@ -10,7 +10,7 @@ canonical: /how-to-remote-control-linux-server-using-vnc-through-ssh-tunnel/
 url: /how-to-remote-control-linux-server-using-vnc-through-ssh-tunnel/
 ---
 
-Accessing a remote desktop environment on a Linux server securely requires proper tunneling. While SSH X11 forwarding works for single applications, VNC provides a full graphical desktop session. By combining VNC with an SSH tunnel, you encrypt all traffic and can work around firewall restrictions that only allow port 22.
+Accessing a remote desktop environment on a Linux server securely requires proper tunneling. While SSH X11 forwarding works for single applications, VNC provides a full graphical desktop session. By combining VNC with an SSH tunnel, you encrypt all traffic and can work around firewall restrictions that only allow port 22. The tunnel itself is standard local forwarding, covered in [SSH Port Forwarding: Local, Remote, and Dynamic Tunnels](/port-forwarding-using-ssh-tunnel/). For the Windows client side, see [Connecting to Remote Servers by VNC on Windows](/connecting-to-remote-servers-by-vnc-on-windows/).
 
 ## Why VNC Over SSH?
 

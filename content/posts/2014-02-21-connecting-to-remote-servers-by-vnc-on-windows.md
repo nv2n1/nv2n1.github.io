@@ -1,7 +1,7 @@
 ---
 title: "Securing VNC Access to Linux Servers Using SSH Tunneling"
 date: 2014-02-21 07:36:37 +0000
-modified: 2026-04-11 16:40:32 +0000
+modified: 2026-12-05 15:00:00 +0000
 author: "Weiwei Jia"
 authors: [harryxiyou]
 layout: post
@@ -10,7 +10,7 @@ canonical: /connecting-to-remote-servers-by-vnc-on-windows/
 url: /connecting-to-remote-servers-by-vnc-on-windows/
 ---
 
-VNC provides graphical remote access to Linux servers. For security, tunnel VNC traffic through SSH rather than expose it directly to the network. This guide covers Windows client setup with SSH tunneling.
+VNC provides graphical remote access to Linux servers. For security, tunnel VNC traffic through SSH rather than expose it directly to the network. This guide covers Windows client setup with SSH tunneling. For server-side setup, see [VNC over SSH on Linux](/how-to-remote-control-linux-server-using-vnc-through-ssh-tunnel/).
 
 ## Prerequisites
 

@@ -1,7 +1,7 @@
 ---
 title: "Tunneling Git Traffic Through SSH Proxies"
 date: 2014-05-21 14:55:13 +0000
-modified: 2026-04-11 16:22:39 +0000
+modified: 2026-12-05 15:00:00 +0000
 author: "Eric Ma"
 authors: [zma]
 layout: post
@@ -20,7 +20,7 @@ When you run `git push`, `git pull`, or any Git command, the connection automati
 
 ## Prerequisites
 
-Ensure passwordless SSH authentication works from your local machine to the proxy host. This avoids repeated password prompts during Git operations.
+Ensure [passwordless SSH authentication](/enabling-password-less-ssh-login/) works from your local machine to the proxy host. This avoids repeated password prompts during Git operations.
 
 Generate or use an existing SSH key:
 
@@ -164,7 +164,7 @@ If using `ProxyCommand` and netcat, verify it’s working on the proxy:
 ssh user@proxy.example.com "echo 'test' | nc git-server.example.com 22"
 ```
 
-If `nc` isn’t available, switch to `ProxyJump` instead.
+If `nc` isn’t available, switch to `ProxyJump` instead. [Multi-hop SSH connections](/direct-multi-hop-ssh-connection/) covers `ProxyJump` in detail.
 
 Check that your proxy host can actually reach the Git server by hostname and port:
 

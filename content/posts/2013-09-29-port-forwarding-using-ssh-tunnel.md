@@ -1,7 +1,7 @@
 ---
 title: "SSH Port Forwarding: Local, Remote, and Dynamic Tunnels"
 date: 2013-09-29 12:56:21 +0000
-modified: 2026-12-05 14:00:00 +0000
+modified: 2026-12-05 15:00:00 +0000
 author: "Eric Ma"
 authors: [zma]
 layout: post
@@ -102,7 +102,7 @@ A complete browser setup with more client examples lives in [Setting Up a SOCKS 
 
 ## Persistent Tunnels with autossh
 
-For long-lived tunnels, use `autossh` to automatically reconnect on failure. First, install it:
+For long-lived tunnels, use `autossh` to automatically reconnect on failure. To keep the connection from idling out in the first place, set [SSH keep-alives](/how-to-keep-linux-ssh-session-alive-from-disconnecting/). First, install it:
 
 ``` bash
 sudo apt install autossh          # Debian/Ubuntu

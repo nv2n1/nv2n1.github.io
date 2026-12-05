@@ -1,7 +1,7 @@
 ---
 title: "Setting Up Gitolite for SSH-Based Git Repositories"
 date: 2014-03-07 00:13:51 +0000
-modified: 2026-04-11 16:40:29 +0000
+modified: 2026-12-05 15:00:00 +0000
 author: "Eric Ma"
 authors: [zma]
 layout: post
@@ -10,7 +10,7 @@ canonical: /how-to-set-up-gitolite-git-server-a-ten-minute-tutorial/
 url: /how-to-set-up-gitolite-git-server-a-ten-minute-tutorial/
 ---
 
-Gitolite provides fine-grained access control over Git repositories without the overhead of a full-featured platform. It uses SSH keys for authentication and handles per-user, per-repository, and even per-branch permissions through a simple configuration file. This guide covers a working installation on modern Linux distributions.
+Gitolite provides fine-grained access control over Git repositories without the overhead of a full-featured platform. It uses SSH keys for authentication and handles per-user, per-repository, and even per-branch permissions through a simple configuration file. This guide covers a working installation on modern Linux distributions. If all team members are trusted administrators anyway, a [plain SSH-based Git server](/set-up-git-server-through-ssh-connection/) needs no extra tooling.
 
 ## Prerequisites
 
@@ -24,7 +24,7 @@ Gitolite provides fine-grained access control over Git repositories without the 
 **Workstation:**
 
 - Linux, macOS, or WSL2
-- SSH key pair (generate with `ssh-keygen -t ed25519` if needed)
+- SSH key pair (generate with `ssh-keygen -t ed25519` if needed, see [Passwordless SSH Authentication](/enabling-password-less-ssh-login/))
 - Git and SSH client
 
 ## Quick Start
