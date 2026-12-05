@@ -1,7 +1,7 @@
 ---
 title: "Converting Linux dmesg Timestamps to Readable Format"
 date: 2018-03-24 11:50:38 +0000
-modified: 2026-04-12 16:54:12 +0000
+modified: 2026-12-05 19:00:00 +0000
 author: "Eric Ma"
 authors: [zma]
 layout: post
@@ -10,7 +10,7 @@ canonical: /how-to-convert-the-dmesg-timestamps-to-easier-to-read-format-on-linu
 url: /how-to-convert-the-dmesg-timestamps-to-easier-to-read-format-on-linux/
 ---
 
-The kernel log buffer (`dmesg`) outputs timestamps in seconds since boot by default, making it difficult to correlate events with wall-clock time or other system logs. Here’s how to convert them to human-readable format.
+The kernel log buffer (`dmesg`) outputs timestamps in seconds since boot by default, making it difficult to correlate events with wall-clock time or other system logs. Here’s how to convert them to human-readable format. For converting epoch values in general, see [converting epoch timestamps to human-readable dates](/how-to-convert-epoch-timestamp-to-human-readable-date-format-in-bash/).
 
 ## Using journalctl Instead of dmesg
 

@@ -1,7 +1,7 @@
 ---
 title: "Converting Unix Timestamps to Dates in Linux"
 date: 2018-03-24 08:19:02 +0000
-modified: 2026-04-12 16:32:44 +0000
+modified: 2026-12-05 19:00:00 +0000
 author: "Q A"
 authors: [qa]
 layout: post
@@ -10,7 +10,7 @@ canonical: /how-to-convert-seconds-since-the-epoch-to-a-date-in-linux/
 url: /how-to-convert-seconds-since-the-epoch-to-a-date-in-linux/
 ---
 
-The Unix epoch (January 1, 1970 00:00:00 UTC) is the standard reference point for timestamps across Linux systems. When you need to convert a timestamp like `1349361711.169942` into a readable date, the `date` command is your primary tool.
+The Unix epoch (January 1, 1970 00:00:00 UTC) is the standard reference point for timestamps across Linux systems. When you need to convert a timestamp like `1349361711.169942` into a readable date, the `date` command is your primary tool. For more formats and portability notes (GNU vs BSD date), see [converting epoch timestamps to human-readable dates in bash](/how-to-convert-epoch-timestamp-to-human-readable-date-format-in-bash/).
 
 ### Basic Conversion
 

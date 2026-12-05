@@ -1,7 +1,7 @@
 ---
 title: "Getting Millisecond-Precision Timestamps on Linux"
 date: 2018-03-24 11:41:00 +0000
-modified: 2026-04-12 16:45:21 +0000
+modified: 2026-12-05 19:00:00 +0000
 author: "Eric Ma"
 authors: [zma]
 layout: post
@@ -10,7 +10,7 @@ canonical: /how-to-get-the-time-at-millisecond-level-on-linux-with-command-line/
 url: /how-to-get-the-time-at-millisecond-level-on-linux-with-command-line/
 ---
 
-If you need millisecond precision timestamps from the command line, there are several approaches depending on your use case and system requirements.
+If you need millisecond precision timestamps from the command line, there are several approaches depending on your use case and system requirements. For whole seconds only, [getting the epoch timestamp in bash](/how-to-get-the-epoch-timestamp-in-bash/) is simpler; to turn these values into readable dates, see [converting epoch timestamps to human-readable dates](/how-to-convert-epoch-timestamp-to-human-readable-date-format-in-bash/).
 
 ## Using date with %3N
 
