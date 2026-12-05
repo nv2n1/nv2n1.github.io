@@ -1,7 +1,7 @@
 ---
 title: "Terminating a Bash Script and Its Child Processes in Linux"
 date: 2018-03-24 11:53:20 +0000
-modified: 2026-04-11 17:39:26 +0000
+modified: 2026-12-06 01:00:00 +0000
 author: "David Yang"
 authors: [davidyang]
 layout: post
@@ -10,7 +10,7 @@ canonical: /in-linux-how-to-kill-a-process-and-all-its-child-processes/
 url: /in-linux-how-to-kill-a-process-and-all-its-child-processes/
 ---
 
-When a Bash script spawns child processes (say script A starts B, which starts C, which runs rsync) you need a way to terminate the entire process tree cleanly. Simply killing the parent leaves orphaned children running in the background.
+When a Bash script spawns child processes (say script A starts B, which starts C, which runs rsync) you need a way to terminate the entire process tree cleanly. Simply killing the parent leaves orphaned children running in the background. Signal handling for the parent side is covered in [trapping Ctrl-C in a bash script](/trap-ctrl-c-in-a-bash-script/).
 
 The most reliable approach uses session IDs (SID). By default, child processes inherit the same session ID as the parent script. You can leverage this to identify and terminate the entire process group at once.
 

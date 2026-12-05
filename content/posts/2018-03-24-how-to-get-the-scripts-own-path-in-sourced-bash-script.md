@@ -1,7 +1,7 @@
 ---
 title: "Getting a Sourced Bash Script\u2019s Own Path"
 date: 2018-03-24 11:49:58 +0000
-modified: 2026-04-12 16:03:45 +0000
+modified: 2026-12-06 01:00:00 +0000
 author: "Eric Ma"
 authors: [zma]
 layout: post
@@ -10,7 +10,7 @@ canonical: /how-to-get-the-scripts-own-path-in-sourced-bash-script/
 url: /how-to-get-the-scripts-own-path-in-sourced-bash-script/
 ---
 
-When you source a script using `. script.sh` or `source script.sh`, the `$0` variable doesn’t point to the sourced script: it stays as the path of the parent shell or calling script. This creates a problem if you need the sourced script to know its own location.
+When you source a script using `. script.sh` or `source script.sh`, the `$0` variable doesn’t point to the sourced script: it stays as the path of the parent shell or calling script. This creates a problem if you need the sourced script to know its own location. For the directly-executed case, see [getting a bash script's own path](/how-to-get-bash-scripts-own-path/).
 
 ## The solution: use `${BASH_SOURCE[0]}`
 

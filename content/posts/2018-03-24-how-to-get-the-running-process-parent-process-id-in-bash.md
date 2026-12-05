@@ -1,7 +1,7 @@
 ---
 title: "How to Get a Process\u2019s Parent ID in Bash"
 date: 2018-03-24 11:52:50 +0000
-modified: 2026-04-12 16:40:38 +0000
+modified: 2026-12-06 01:00:00 +0000
 author: "Q A"
 authors: [qa]
 layout: post
@@ -10,7 +10,7 @@ canonical: /how-to-get-the-running-process-parent-process-id-in-bash/
 url: /how-to-get-the-running-process-parent-process-id-in-bash/
 ---
 
-Every process running on a Unix-like system has a parent process. The parent process ID (PPID) identifies which process spawned the current one: critical information when debugging process hierarchies, managing child processes, or writing robust shell scripts.
+Every process running on a Unix-like system has a parent process. The parent process ID (PPID) identifies which process spawned the current one: critical information when debugging process hierarchies, managing child processes, or writing robust shell scripts. For the current script's own PID, see [getting the running process PID in bash](/how-to-get-the-running-process-pid-in-bash/).
 
 ## Built-in variable
 

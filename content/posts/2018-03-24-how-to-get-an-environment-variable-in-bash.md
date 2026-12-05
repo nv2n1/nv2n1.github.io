@@ -1,7 +1,7 @@
 ---
 title: "How to Read Environment Variables in Bash"
 date: 2018-03-24 11:52:10 +0000
-modified: 2026-04-12 16:09:26 +0000
+modified: 2026-12-06 01:00:00 +0000
 author: "Q A"
 authors: [qa]
 layout: post
@@ -10,7 +10,7 @@ canonical: /how-to-get-an-environment-variable-in-bash/
 url: /how-to-get-an-environment-variable-in-bash/
 ---
 
-Environment variables store configuration settings for your shell and applications. They’re essential for configuring containers, serverless functions, application runtime behavior, and system services.
+Environment variables store configuration settings for your shell and applications. They’re essential for configuring containers, serverless functions, application runtime behavior, and system services. To define one, see [setting an environment variable in bash](/how-to-set-an-environment-variable-in-bash/).
 
 ## Retrieving an environment variable
 

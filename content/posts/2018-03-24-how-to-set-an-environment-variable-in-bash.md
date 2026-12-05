@@ -1,7 +1,7 @@
 ---
 title: "Setting Environment Variables in Bash"
 date: 2018-03-24 08:18:35 +0000
-modified: 2026-04-12 09:40:27 +0000
+modified: 2026-12-06 01:00:00 +0000
 author: "Q A"
 authors: [qa]
 layout: post
@@ -10,7 +10,7 @@ canonical: /how-to-set-an-environment-variable-in-bash/
 url: /how-to-set-an-environment-variable-in-bash/
 ---
 
-Setting environment variables in Bash is one of the most fundamental skills for working with Linux command lines and shell scripts. Bash provides several ways to define and manage variables.
+Setting environment variables in Bash is one of the most fundamental skills for working with Linux command lines and shell scripts. Bash provides several ways to define and manage variables. To read them back, see [getting an environment variable in bash](/how-to-get-an-environment-variable-in-bash/); to revoke the exported status later, see [unexporting an exported variable](/how-to-unexport-an-exported-variable-in-bash-on-linux/).
 
 ## Setting a Variable for the Current Shell
 
