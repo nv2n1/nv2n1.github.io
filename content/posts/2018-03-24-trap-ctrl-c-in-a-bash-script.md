@@ -1,7 +1,7 @@
 ---
 title: "Handling Ctrl-C Interrupts in Bash Scripts"
 date: 2018-03-24 08:17:12 +0000
-modified: 2026-04-12 16:59:28 +0000
+modified: 2026-12-06 01:00:00 +0000
 author: "Q A"
 authors: [qa]
 layout: post
@@ -10,7 +10,7 @@ canonical: /trap-ctrl-c-in-a-bash-script/
 url: /trap-ctrl-c-in-a-bash-script/
 ---
 
-Handling `Ctrl-C` gracefully in a Bash script is essential when you need to perform cleanup operations, save state, or notify users before exiting. The `trap` builtin makes this straightforward.
+Handling `Ctrl-C` gracefully in a Bash script is essential when you need to perform cleanup operations, save state, or notify users before exiting. The `trap` builtin makes this straightforward. For terminating the entire process tree during that cleanup, see [killing a process and all its child processes](/in-linux-how-to-kill-a-process-and-all-its-child-processes/).
 
 ### Basic Trap Setup
 

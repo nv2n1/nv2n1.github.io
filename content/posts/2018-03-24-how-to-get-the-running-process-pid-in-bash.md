@@ -1,7 +1,7 @@
 ---
 title: "Getting a Process PID in Bash"
 date: 2018-03-24 11:52:47 +0000
-modified: 2026-04-12 16:09:21 +0000
+modified: 2026-12-06 01:00:00 +0000
 author: "Q A"
 authors: [qa]
 layout: post
@@ -10,7 +10,7 @@ canonical: /how-to-get-the-running-process-pid-in-bash/
 url: /how-to-get-the-running-process-pid-in-bash/
 ---
 
-Every shell script runs as a process with a unique ID (PID). You need this ID for process management, logging, temporary file naming, and cleanup operations.
+Every shell script runs as a process with a unique ID (PID). You need this ID for process management, logging, temporary file naming, and cleanup operations. The parent's ID is available as well: see [getting the parent process PID in bash](/how-to-get-the-running-process-parent-process-id-in-bash/).
 
 ## The \$\$ variable
 

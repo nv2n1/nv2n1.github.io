@@ -1,7 +1,7 @@
 ---
 title: "Extracting Substrings by Delimiter in Bash"
 date: 2018-03-24 08:20:44 +0000
-modified: 2026-04-12 16:04:53 +0000
+modified: 2026-12-06 01:00:00 +0000
 author: "Eric Ma"
 authors: [zma]
 layout: post
@@ -10,7 +10,7 @@ canonical: /cut-using-a-string-as-the-delimiter/
 url: /cut-using-a-string-as-the-delimiter/
 ---
 
-The `cut` command is designed for simple field splitting, but it has a hard limitation: the delimiter must be a single character.
+The `cut` command is designed for simple field splitting, but it has a hard limitation: the delimiter must be a single character. The IFS-based [string splitting in bash](/how-to-split-a-string-by-string-in-bash/) handles multi-character delimiters natively.
 
 ``` bash
 cut --delimiter="delim" -f 1,3

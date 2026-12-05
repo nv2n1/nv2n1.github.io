@@ -1,7 +1,7 @@
 ---
 title: "Running Background Processes in Bash Scripts"
 date: 2018-03-24 08:17:06 +0000
-modified: 2026-04-12 16:57:32 +0000
+modified: 2026-12-06 01:00:00 +0000
 author: "Q A"
 authors: [qa]
 layout: post
@@ -10,7 +10,7 @@ canonical: /how-to-spawn-a-background-process-in-a-bash-script/
 url: /how-to-spawn-a-background-process-in-a-bash-script/
 ---
 
-Spawning background processes in Bash is straightforward with the `&` operator, but there are several nuances depending on your use case.
+Spawning background processes in Bash is straightforward with the `&` operator, but there are several nuances depending on your use case. For interactive job control (`jobs`, `fg`, `bg`), see [running background jobs](/start-a-job-and-return-to-the-shell-run-a-backgroud-job/); to clean up the whole process tree on exit, see [killing a process and all its child processes](/in-linux-how-to-kill-a-process-and-all-its-child-processes/).
 
 ### Basic approach
 

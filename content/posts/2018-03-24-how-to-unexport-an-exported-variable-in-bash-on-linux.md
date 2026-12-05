@@ -1,7 +1,7 @@
 ---
 title: "Unset Exported Variables in Bash"
 date: 2018-03-24 11:46:14 +0000
-modified: 2026-04-12 16:30:40 +0000
+modified: 2026-12-06 01:00:00 +0000
 author: "Eric Ma"
 authors: [zma]
 layout: post
@@ -10,7 +10,7 @@ canonical: /how-to-unexport-an-exported-variable-in-bash-on-linux/
 url: /how-to-unexport-an-exported-variable-in-bash-on-linux/
 ---
 
-When you export a variable in Bash, it becomes available to all child processes spawned from your shell. Sometimes you need to remove that exported status or delete the variable entirely. There are two main approaches depending on what you want to achieve.
+When you export a variable in Bash, it becomes available to all child processes spawned from your shell. Sometimes you need to remove that exported status or delete the variable entirely. There are two main approaches depending on what you want to achieve. For defining and reading variables in the first place, see [setting](/how-to-set-an-environment-variable-in-bash/) and [getting](/how-to-get-an-environment-variable-in-bash/) environment variables in bash.
 
 ## Remove export status but keep the variable
 

@@ -1,7 +1,7 @@
 ---
 title: "Printing to STDERR and STDOUT in Bash"
 date: 2018-03-24 11:52:57 +0000
-modified: 2026-04-11 15:47:56 +0000
+modified: 2026-12-06 01:00:00 +0000
 author: "Q A"
 authors: [qa]
 layout: post
@@ -15,6 +15,8 @@ Understanding file descriptors is fundamental to shell scripting. By default, yo
 - **STDOUT (FD 1):** Standard output, where commands print results
 - **STDERR (FD 2):** Standard error, where commands print errors and diagnostics
 - **STDIN (FD 0):** Standard input, where commands read data
+
+stderr is where tracing output belongs: see [debugging a bash script](/how-to-debug-a-bash-script/) for the `-x` trace mode that writes there.
 
 ## Basic Output
 

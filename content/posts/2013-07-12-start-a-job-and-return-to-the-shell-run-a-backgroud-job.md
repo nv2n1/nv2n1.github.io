@@ -1,7 +1,7 @@
 ---
 title: "Start a Background Job and Return to the Shell"
 date: 2013-07-12 16:31:53 +0000
-modified: 2026-04-12 16:54:05 +0000
+modified: 2026-12-06 01:00:00 +0000
 author: "Eric Ma"
 authors: [zma]
 layout: post
@@ -10,7 +10,7 @@ canonical: /start-a-job-and-return-to-the-shell-run-a-backgroud-job/
 url: /start-a-job-and-return-to-the-shell-run-a-backgroud-job/
 ---
 
-When you need to start long-running commands while continuing to work in the shell, run them in the background. Bash and other modern shells maintain a job list and allow you to switch jobs between foreground and background execution. Only one job can run in the foreground at a time.
+When you need to start long-running commands while continuing to work in the shell, run them in the background. Bash and other modern shells maintain a job list and allow you to switch jobs between foreground and background execution. Only one job can run in the foreground at a time. Inside scripts, see [spawning background processes](/how-to-spawn-a-background-process-in-a-bash-script/).
 
 ## Starting a Background Job
 

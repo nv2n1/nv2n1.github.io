@@ -1,7 +1,7 @@
 ---
 title: "Debugging Bash Scripts: Essential Techniques"
 date: 2018-03-24 11:52:47 +0000
-modified: 2026-04-12 16:55:00 +0000
+modified: 2026-12-06 01:00:00 +0000
 author: "Eric Ma"
 authors: [zma]
 layout: post
@@ -10,7 +10,7 @@ canonical: /how-to-debug-a-bash-script/
 url: /how-to-debug-a-bash-script/
 ---
 
-Bash has several native flags that help you trace and validate script execution before and during runtime.
+Bash has several native flags that help you trace and validate script execution before and during runtime. Pair tracing with proper diagnostics on stderr: see [printing to stderr and stdout in bash](/how-to-print-a-line-to-stderr-and-stdout-in-bash/).
 
 **Trace mode (-x):** Executes the script while printing each command before it runs.
 

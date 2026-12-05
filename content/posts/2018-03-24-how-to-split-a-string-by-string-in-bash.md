@@ -1,7 +1,7 @@
 ---
 title: "How to Split a String by Delimiter in Bash"
 date: 2018-03-24 11:52:34 +0000
-modified: 2026-04-12 16:35:53 +0000
+modified: 2026-12-06 01:00:00 +0000
 author: "Eric Ma"
 authors: [zma]
 layout: post
@@ -10,7 +10,7 @@ canonical: /how-to-split-a-string-by-string-in-bash/
 url: /how-to-split-a-string-by-string-in-bash/
 ---
 
-Bash doesn’t have a built-in split function, but you can achieve string splitting through several methods. The most common approach uses IFS (Internal Field Separator), though other techniques exist depending on your needs.
+Bash doesn’t have a built-in split function, but you can achieve string splitting through several methods. The most common approach uses IFS (Internal Field Separator), though other techniques exist depending on your needs. If a single-character delimiter would do, see [using a string as the cut delimiter](/cut-using-a-string-as-the-delimiter/) for the `cut`-based alternative and its limitation.
 
 ## IFS with read
 
