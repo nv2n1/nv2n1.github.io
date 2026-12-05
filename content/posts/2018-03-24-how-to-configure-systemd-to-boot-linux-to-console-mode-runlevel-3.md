@@ -1,7 +1,7 @@
 ---
 title: "Boot Linux to Console Mode with systemd"
 date: 2018-03-24 11:47:26 +0000
-modified: 2026-04-12 16:06:35 +0000
+modified: 2026-12-05 16:00:00 +0000
 author: "Eric Ma"
 authors: [zma]
 layout: post
@@ -10,7 +10,7 @@ canonical: /how-to-configure-systemd-to-boot-linux-to-console-mode-runlevel-3/
 url: /how-to-configure-systemd-to-boot-linux-to-console-mode-runlevel-3/
 ---
 
-systemd uses *targets* instead of the old sysvinit runlevels. Runlevel 3 (console mode) maps to `multi-user.target`. Here’s how to boot directly to console on Fedora, RHEL, Debian, Ubuntu, and other systemd-based distributions.
+systemd uses *targets* instead of the old sysvinit runlevels. Runlevel 3 (console mode) maps to `multi-user.target`. Here’s how to boot directly to console on Fedora, RHEL, Debian, Ubuntu, and other systemd-based distributions. For the runlevel-to-target mapping behind this, see [Changing systemd boot targets](/change-systemd-boot-target-linux/).
 
 ## Switch to Console Mode Immediately
 

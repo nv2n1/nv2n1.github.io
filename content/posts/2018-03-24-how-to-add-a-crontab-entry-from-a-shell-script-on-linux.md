@@ -1,7 +1,7 @@
 ---
 title: "Adding Cron Jobs Programmatically with Shell Scripts"
 date: 2018-03-24 11:45:31 +0000
-modified: 2026-04-12 16:09:32 +0000
+modified: 2026-12-05 16:00:00 +0000
 author: "Q A"
 authors: [qa]
 layout: post
@@ -10,7 +10,7 @@ canonical: /how-to-add-a-crontab-entry-from-a-shell-script-on-linux/
 url: /how-to-add-a-crontab-entry-from-a-shell-script-on-linux/
 ---
 
-The standard `crontab -e` command opens an interactive editor, which doesn’t work in automated scripts. To add crontab entries non-interactively, you need to pipe a list of cron jobs directly to `crontab -`.
+The standard `crontab -e` command opens an interactive editor, which doesn’t work in automated scripts. To add crontab entries non-interactively, you need to pipe a list of cron jobs directly to `crontab -`. For schedule syntax and custom intervals, see [How to Schedule Cron Jobs at Custom Intervals](/how-to-run-a-cron-job-every-two-weeks-months-days/).
 
 ## Basic approach
 

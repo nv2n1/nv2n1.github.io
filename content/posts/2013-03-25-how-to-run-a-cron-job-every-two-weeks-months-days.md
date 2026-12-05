@@ -1,7 +1,7 @@
 ---
 title: "How to Schedule Cron Jobs at Custom Intervals"
 date: 2013-03-25 13:06:06 +0000
-modified: 2026-04-12 04:40:13 +0000
+modified: 2026-12-05 16:00:00 +0000
 author: "Eric Ma"
 authors: [zma]
 layout: post
@@ -132,3 +132,5 @@ This ensures the command runs at most once per 14-day window.
 | State file | Flexible, handles edge cases | Requires script file, disk I/O |
 
 Choose based on your accuracy requirements and complexity tolerance. For production backup jobs or critical infrastructure work, Method 2 or 3 offers better guarantees.
+
+Related: [add crontab entries from shell scripts](/how-to-add-a-crontab-entry-from-a-shell-script-on-linux/), [run cron jobs with environment variables](/run-cron-jobs-with-environmental-variables-for-an-account/), and [disable crond's email notifications](/how-to-disable-the-email-notification-by-crond/).

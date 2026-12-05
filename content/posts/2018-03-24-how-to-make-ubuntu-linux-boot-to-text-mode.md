@@ -1,7 +1,7 @@
 ---
 title: "How to Boot Ubuntu to Text Mode (Runlevel 3)"
 date: 2018-03-24 11:50:57 +0000
-modified: 2026-04-12 16:53:22 +0000
+modified: 2026-12-05 16:00:00 +0000
 author: "Eric Ma"
 authors: [zma]
 layout: post
@@ -10,7 +10,7 @@ canonical: /how-to-make-ubuntu-linux-boot-to-text-mode/
 url: /how-to-make-ubuntu-linux-boot-to-text-mode/
 ---
 
-Ubuntu boots to the graphical desktop by default, but you can change it to boot directly to a text-mode login prompt. This is useful for headless servers, troubleshooting, or resource-constrained systems.
+Ubuntu boots to the graphical desktop by default, but you can change it to boot directly to a text-mode login prompt. This is useful for headless servers, troubleshooting, or resource-constrained systems. For the general systemd method across distributions, see [Changing systemd boot targets](/change-systemd-boot-target-linux/).
 
 The method depends on your init system. Modern Ubuntu uses systemd, but the GRUB approach still works if you need it.
 

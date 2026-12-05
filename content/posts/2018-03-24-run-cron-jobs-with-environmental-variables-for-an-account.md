@@ -1,7 +1,7 @@
 ---
 title: "Running Cron Jobs with Environment Variables"
 date: 2018-03-24 08:18:11 +0000
-modified: 2026-04-13 00:02:11 +0000
+modified: 2026-12-05 16:00:00 +0000
 author: "Q A"
 authors: [qa]
 layout: post
@@ -10,7 +10,7 @@ canonical: /run-cron-jobs-with-environmental-variables-for-an-account/
 url: /run-cron-jobs-with-environmental-variables-for-an-account/
 ---
 
-Cron is a minimal execution environment. Unlike your interactive shell, cron runs with a stripped-down environment containing only a few variables like `PATH`, `MAILTO`, and `SHELL`. Any variables you’ve defined in your shell profile won’t be available unless you explicitly source them in your crontab entries.
+Cron is a minimal execution environment. Unlike your interactive shell, cron runs with a stripped-down environment containing only a few variables like `PATH`, [`MAILTO`](/how-to-disable-the-email-notification-by-crond/), and `SHELL`. Any variables you’ve defined in your shell profile won’t be available unless you explicitly source them in your crontab entries. For the schedule syntax itself, see [scheduling cron jobs at custom intervals](/how-to-run-a-cron-job-every-two-weeks-months-days/).
 
 ## The Problem
 
