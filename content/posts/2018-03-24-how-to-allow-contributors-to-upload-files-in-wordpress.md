@@ -1,7 +1,7 @@
 ---
 title: "How to Enable File Uploads for WordPress Contributors"
 date: 2018-03-24 08:20:04 +0000
-modified: 2026-04-12 16:35:15 +0000
+modified: 2026-12-06 11:00:00 +0000
 author: "Eric Ma"
 authors: [zma]
 layout: post
@@ -10,7 +10,7 @@ canonical: /how-to-allow-contributors-to-upload-files-in-wordpress/
 url: /how-to-allow-contributors-to-upload-files-in-wordpress/
 ---
 
-By default, WordPress contributors can submit and edit their own posts, but they can’t upload media files. If you want contributors to attach images or documents to their submissions, you’ll need to grant them the upload capability.
+By default, WordPress contributors can submit and edit their own posts, but they can’t upload media files. If you want contributors to attach images or documents to their submissions, you’ll need to grant them the upload capability. For moving an attachment to the right post afterwards, see [changing an attachment's parent post](/how-to-change-an-attachments-parent-post-in-wordpress/).
 
 ## Method 1: Using User Role Editor Plugin
 

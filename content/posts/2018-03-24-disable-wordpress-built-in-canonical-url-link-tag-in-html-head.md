@@ -1,7 +1,7 @@
 ---
 title: "Remove WordPress Canonical Tags from HTML Head"
 date: 2018-03-24 08:04:50 +0000
-modified: 2026-04-11 17:15:39 +0000
+modified: 2026-12-06 11:00:00 +0000
 author: "Q A"
 authors: [qa]
 layout: post
@@ -10,7 +10,7 @@ canonical: /disable-wordpress-built-in-canonical-url-link-tag-in-html-head/
 url: /disable-wordpress-built-in-canonical-url-link-tag-in-html-head/
 ---
 
-WordPress has included automatic canonical URL generation since version 2.9. While this is usually beneficial for SEO, certain scenarios require disabling it, for example, when forum plugins generate incorrect canonical URLs that point all threads to a single page.
+WordPress has included automatic canonical URL generation since version 2.9. While this is usually beneficial for SEO, certain scenarios require disabling it, for example, when forum plugins generate incorrect canonical URLs that point all threads to a single page. For another display/SEO adjustment, see [excerpts on archive pages](/excerpt-in-homepage-category-tag-and-author-pages-for-wordpress-theme-twenty-thriteen/).
 
 ## The Problem
 

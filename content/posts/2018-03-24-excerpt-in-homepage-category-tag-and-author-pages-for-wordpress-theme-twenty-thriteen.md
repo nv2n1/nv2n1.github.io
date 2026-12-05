@@ -1,7 +1,7 @@
 ---
 title: "WordPress Twenty Thirteen: Using Excerpts on Archive Pages"
 date: 2018-03-24 08:17:50 +0000
-modified: 2026-04-12 14:18:44 +0000
+modified: 2026-12-06 11:00:00 +0000
 author: "Q A"
 authors: [qa]
 layout: post
@@ -10,7 +10,7 @@ canonical: /excerpt-in-homepage-category-tag-and-author-pages-for-wordpress-them
 url: /excerpt-in-homepage-category-tag-and-author-pages-for-wordpress-theme-twenty-thriteen/
 ---
 
-WordPress Twenty Thirteen theme shows full post content on archive pages by default. Using excerpts instead keeps archive pages clean and improves page load speed by showing just a summary of each post.
+WordPress Twenty Thirteen theme shows full post content on archive pages by default. Using excerpts instead keeps archive pages clean and improves page load speed by showing just a summary of each post. For server-side speedups, see [speeding up WordPress with OPcache and caching](/speeding-up-wordpress-with-apc-object-cache-and-wp-super-cache/); for another SEO-related adjustment, see [disabling the built-in canonical URL tag](/disable-wordpress-built-in-canonical-url-link-tag-in-html-head/).
 
 ## Enable Excerpts on Archive Pages
 
