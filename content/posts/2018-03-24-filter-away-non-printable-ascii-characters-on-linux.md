@@ -1,7 +1,7 @@
 ---
 title: "Remove Non-Printable Characters in Linux"
 date: 2018-03-24 11:41:12 +0000
-modified: 2026-04-11 16:00:38 +0000
+modified: 2026-12-06 03:00:00 +0000
 author: "Eric Ma"
 authors: [zma]
 layout: post
@@ -10,7 +10,7 @@ canonical: /filter-away-non-printable-ascii-characters-on-linux/
 url: /filter-away-non-printable-ascii-characters-on-linux/
 ---
 
-When processing text files or command output, non-printable ASCII characters corrupt formatting, break parsing, or create unexpected behavior. You need the right tool for your specific case, whether you’re stripping control characters, handling UTF-8, or cleaning up embedded escape sequences.
+When processing text files or command output, non-printable ASCII characters corrupt formatting, break parsing, or create unexpected behavior. You need the right tool for your specific case, whether you’re stripping control characters, handling UTF-8, or cleaning up embedded escape sequences. For translating characters rather than removing them, see [converting text case on Linux](/how-to-convert-all-text-from-upper-case-to-lower-case-on-linux/).
 
 ## Understanding Printable ASCII
 

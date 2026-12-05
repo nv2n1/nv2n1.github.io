@@ -1,7 +1,7 @@
 ---
 title: "Text Conversion to Lowercase on Linux: tr, awk, sed, and Bash"
 date: 2018-03-24 11:45:42 +0000
-modified: 2026-04-12 16:34:10 +0000
+modified: 2026-12-06 03:00:00 +0000
 author: "Eric Ma"
 authors: [zma]
 layout: post
@@ -10,7 +10,7 @@ canonical: /how-to-convert-all-text-from-upper-case-to-lower-case-on-linux/
 url: /how-to-convert-all-text-from-upper-case-to-lower-case-on-linux/
 ---
 
-Converting text to lowercase is a common task in shell scripts and command-line workflows. Linux offers multiple approaches, each with different trade-offs in performance, portability, and Unicode handling.
+Converting text to lowercase is a common task in shell scripts and command-line workflows. Linux offers multiple approaches, each with different trade-offs in performance, portability, and Unicode handling. A close cousin task is stripping control characters entirely: see [filtering away non-printable ASCII characters](/filter-away-non-printable-ascii-characters-on-linux/).
 
 ## Using tr for simple conversions
 

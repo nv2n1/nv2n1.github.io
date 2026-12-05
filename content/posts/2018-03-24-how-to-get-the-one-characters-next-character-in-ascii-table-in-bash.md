@@ -1,7 +1,7 @@
 ---
 title: "Getting the Next ASCII Character in Bash"
 date: 2018-03-24 11:52:40 +0000
-modified: 2026-04-11 15:48:19 +0000
+modified: 2026-12-06 03:00:00 +0000
 author: "David Yang"
 authors: [davidyang]
 layout: post
@@ -10,7 +10,7 @@ canonical: /how-to-get-the-one-characters-next-character-in-ascii-table-in-bash/
 url: /how-to-get-the-one-characters-next-character-in-ascii-table-in-bash/
 ---
 
-Sometimes you need to find the ASCII character that comes after a given character. This is useful for generating sequences, creating substitution ciphers, or manipulating character ranges in shell scripts.
+Sometimes you need to find the ASCII character that comes after a given character. This is useful for generating sequences, creating substitution ciphers, or manipulating character ranges in shell scripts. To decode hex data instead, see [converting hex to ASCII with xxd](/convert-hex-to-ascii-using-xxd/).
 
 ## Using `printf` with ASCII Values
 

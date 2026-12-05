@@ -1,7 +1,7 @@
 ---
 title: "Matching Consecutive Lines with grep in Linux"
 date: 2020-04-07 13:35:08 +0000
-modified: 2026-04-11 15:42:02 +0000
+modified: 2026-12-06 03:00:00 +0000
 author: "Eric Ma"
 authors: [zma]
 layout: post
@@ -10,7 +10,7 @@ canonical: /how-to-grep-2-lines-using-grep-in-linux/
 url: /how-to-grep-2-lines-using-grep-in-linux/
 ---
 
-grep processes input line-by-line by design, which makes matching patterns across multiple lines challenging. However, several approaches exist to search for consecutive lines as a single block, each with different tradeoffs.
+grep processes input line-by-line by design, which makes matching patterns across multiple lines challenging. However, several approaches exist to search for consecutive lines as a single block, each with different tradeoffs. For single-line character matching, see [grepping a tab character](/how-to-grep-a-tab-on-linux/).
 
 ## The problem
 

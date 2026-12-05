@@ -1,7 +1,7 @@
 ---
 title: "Converting Hex to ASCII With xxd"
 date: 2020-10-26 10:58:39 +0000
-modified: 2026-04-12 16:58:44 +0000
+modified: 2026-12-06 03:00:00 +0000
 author: "David Yang"
 authors: [davidyang]
 layout: post
@@ -10,7 +10,7 @@ canonical: /convert-hex-to-ascii-using-xxd/
 url: /convert-hex-to-ascii-using-xxd/
 ---
 
-Hex-encoded strings are common in system administration, debugging, and network packet analysis. Whether you’re examining binary data, decoding network protocols, or troubleshooting data encoding issues, you’ll often need to convert between hex and ASCII representations.
+Hex-encoded strings are common in system administration, debugging, and network packet analysis. Whether you’re examining binary data, decoding network protocols, or troubleshooting data encoding issues, you’ll often need to convert between hex and ASCII representations. For character-level ASCII arithmetic in the shell, see [getting the next character in the ASCII table](/how-to-get-the-one-characters-next-character-in-ascii-table-in-bash/).
 
 `xxd` is the standard tool for this task on Unix-like systems. It creates hexdumps and reverses them back to binary form, which for ASCII means converting back to readable text.
 
