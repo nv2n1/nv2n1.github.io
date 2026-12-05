@@ -1,5 +1,4 @@
 {{ define "main" }}
-<p class="crumbs"><a href="/docs/linux/man/">Linux Manual Pages</a> › <a href="/docs/linux/man/{{ .Params.section }}/">Section {{ .Params.section }}</a></p>
 {{ $lengthTag := "" }}
 {{ with index hugo.Data "man-page-length" }}
 {{ $lengthTag = index . $.Params.url }}
@@ -18,6 +17,7 @@
 </script>
 </div>
 {{ end }}
+<p class="crumbs"><a href="/docs/linux/man/">Linux Manual Pages</a> › <a href="/docs/linux/man/{{ .Params.section }}/">Section {{ .Params.section }}</a></p>
 <article>
 <header class="man-header">
   <h1>{{ .Title }}</h1>
