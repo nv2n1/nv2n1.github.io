@@ -1,7 +1,7 @@
 ---
 title: "Managing LVM Storage with libvirt"
 date: 2018-03-24 08:19:46 +0000
-modified: 2026-04-11 17:40:45 +0000
+modified: 2026-12-05 23:00:00 +0000
 author: "Q A"
 authors: [qa]
 layout: post
@@ -10,7 +10,7 @@ canonical: /how-to-use-lvm-groups-with-libvirt/
 url: /how-to-use-lvm-groups-with-libvirt/
 ---
 
-By default, libvirt stores VM images as files in `/var/lib/libvirt/images/`. While functional, this approach limits flexibility. LVM (Logical Volume Management) provides better control over disk space, snapshots, and performance tuning. Using LVM volumes as libvirt storage pools lets you manage VM storage like block devices rather than files, giving you faster provisioning, atomic snapshots, and better resource allocation.
+By default, libvirt stores VM images as files in `/var/lib/libvirt/images/`. While functional, this approach limits flexibility. LVM (Logical Volume Management) provides better control over disk space, snapshots, and performance tuning. Using LVM volumes as libvirt storage pools lets you manage VM storage like block devices rather than files, giving you faster provisioning, atomic snapshots, and better resource allocation. For LVM fundamentals, see [managing LVM](/managing-lvm/); the snapshot capability is put to work in [duplicating LVM-backed Xen DomU](/duplicating-lvm-backed-xen-domu/).
 
 ## Prerequisites
 

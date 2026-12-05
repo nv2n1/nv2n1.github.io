@@ -1,7 +1,7 @@
 ---
 title: "Setting Up LVM-Backed Xen DomUs"
 date: 2013-07-12 16:32:18 +0000
-modified: 2026-04-12 16:56:07 +0000
+modified: 2026-12-05 23:00:00 +0000
 author: "Eric Ma"
 authors: [zma]
 layout: post
@@ -12,7 +12,7 @@ url: /setting-up-lvm-backed-xen-domu/
 
 LVM logical volumes are a practical choice for Xen guest storage. They support dynamic resizing, snapshots, and efficient cloning: capabilities that make capacity management and guest provisioning straightforward compared to fixed disk images.
 
-This guide covers creating and configuring LVM-backed virtual block devices (VBDs) for Xen DomU instances.
+This guide covers creating and configuring LVM-backed virtual block devices (VBDs) for Xen DomU instances. If you need to set up LVM itself from scratch, start with [managing LVM](/managing-lvm/); once guests are running, clone them with snapshots via [duplicating LVM-backed Xen DomU](/duplicating-lvm-backed-xen-domu/).
 
 ## Creating the logical volume
 

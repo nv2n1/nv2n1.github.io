@@ -1,7 +1,7 @@
 ---
 title: "Managing Virtual Machines on Xen: A Getting Started Guide"
 date: 2013-07-12 16:31:39 +0000
-modified: 2026-04-12 04:42:10 +0000
+modified: 2026-12-05 23:00:00 +0000
 author: "Eric Ma"
 authors: [zma]
 layout: post
@@ -14,7 +14,7 @@ Xen remains a robust hypervisor for production environments: AWS EC2, Citrix Hyp
 
 ## File-Backed Virtual Block Devices
 
-File-backed VBDs are practical for testing and small deployments. They’re easy to duplicate: just copy the file and update the configuration. For production, consider LVM-backed or real block devices for better performance.
+File-backed VBDs are practical for testing and small deployments. They’re easy to duplicate: just copy the file and update the configuration. For production, consider LVM-backed or real block devices for better performance. That path is covered in [setting up LVM-backed Xen DomU](/setting-up-lvm-backed-xen-domu/), and the cloning workflows in [duplicating LVM-backed DomU with snapshots](/duplicating-lvm-backed-xen-domu/) and [duplicating VBD-based DomU by file copy](/how-to-duplicate-xen-domu-virtual-machines/).
 
 Create a 20GB sparse file-backed VBD:
 

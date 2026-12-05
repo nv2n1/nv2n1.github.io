@@ -1,7 +1,7 @@
 ---
 title: "Resizing a KVM Virtual Disk: A Step-by-Step Guide"
 date: 2018-03-24 11:55:28 +0000
-modified: 2026-04-12 16:51:49 +0000
+modified: 2026-12-05 23:00:00 +0000
 author: "Weiwei Jia"
 authors: [harryxiyou]
 layout: post
@@ -10,7 +10,7 @@ canonical: /how-to-resize-a-virtual-disk-of-kvm/
 url: /how-to-resize-a-virtual-disk-of-kvm/
 ---
 
-Expanding a VM’s storage is a routine operation in KVM environments. The process has two distinct phases: expanding the raw disk capacity and then growing the partitions and filesystems to use that space.
+Expanding a VM’s storage is a routine operation in KVM environments. The process has two distinct phases: expanding the raw disk capacity and then growing the partitions and filesystems to use that space. On LVM-backed guests, the second phase pairs with [extending a mounted ext4 filesystem on LVM](/extending-a-mounted-ext4-file-system-on-lvm-in-linux/).
 
 ## Resizing the Disk Image
 
