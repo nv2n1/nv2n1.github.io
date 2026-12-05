@@ -1,7 +1,7 @@
 ---
 title: "Configuring PHP Upload Size Limits on Linux Apache"
 date: 2018-03-24 11:53:38 +0000
-modified: 2026-04-12 08:03:36 +0000
+modified: 2026-12-06 13:00:00 +0000
 author: "Q A"
 authors: [qa]
 layout: post
@@ -11,7 +11,7 @@ url: /how-to-change-the-maximum-uploading-size-for-php-with-apache-on-linux/
 ---
 
 \[md\]
-PHP upload limits are controlled through the `php.ini` configuration file. On Ubuntu/Debian systems, the file location depends on your PHP version:
+PHP upload limits are controlled through the `php.ini` configuration file. Related limit: [maximum execution time and memory size](/how-to-change-the-maximum-execution-time-and-memory-size-allowed-for-php/). On Ubuntu/Debian systems, the file location depends on your PHP version:
 
 ```wp-block-code
 /etc/php/8.3/apache2/php.ini          # PHP 8.3

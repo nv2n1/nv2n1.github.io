@@ -1,7 +1,7 @@
 ---
 title: "Configure PHP\u2019s Maximum Execution Time and Memory Limits"
 date: 2018-03-24 08:17:32 +0000
-modified: 2026-04-12 16:46:06 +0000
+modified: 2026-12-06 13:00:00 +0000
 author: "Q A"
 authors: [qa]
 layout: post
@@ -10,7 +10,7 @@ canonical: /how-to-change-the-maximum-execution-time-and-memory-size-allowed-for
 url: /how-to-change-the-maximum-execution-time-and-memory-size-allowed-for-php/
 ---
 
-You’re seeing fatal errors because PHP has hit its default resource constraints:
+You’re seeing fatal errors because PHP has hit its default resource constraints. For upload size limits specifically, see [changing the maximum uploading size for PHP](/how-to-change-the-maximum-uploading-size-for-php-with-apache-on-linux/):
 
     PHP Fatal error:  Maximum execution time of 30 seconds exceeded
     PHP Fatal error:  Allowed memory size of 268435456 bytes exhausted
