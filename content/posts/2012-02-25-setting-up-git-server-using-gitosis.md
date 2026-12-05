@@ -1,7 +1,7 @@
 ---
 title: "Git Server Setup with Gitosis"
 date: 2012-02-25 13:17:48 +0000
-modified: 2026-04-12 04:39:25 +0000
+modified: 2026-12-06 09:00:00 +0000
 author: "Eric Ma"
 authors: [zma]
 layout: post
@@ -10,7 +10,7 @@ canonical: /setting-up-git-server-using-gitosis/
 url: /setting-up-git-server-using-gitosis/
 ---
 
-Gitosis is unmaintained and shouldn’t be used for new deployments. Use **Gitolite** or **Forgejo** instead. This guide covers Gitolite, which provides fine-grained access control, is actively maintained, and handles multiple repositories under a single system user.
+Gitosis is unmaintained and shouldn’t be used for new deployments. Use **Gitolite** or **Forgejo** instead. This guide covers Gitolite, which provides fine-grained access control, is actively maintained, and handles multiple repositories under a single system user. For day-to-day repository and access management after setup, see [managing repositories on a git server](/managing-repositories-on-git-server-using-gitosis/); to keep the team notified of pushes, add [git commit email notification](/setting-up-git-commit-email-notification/).
 
 ## Prerequisites
 

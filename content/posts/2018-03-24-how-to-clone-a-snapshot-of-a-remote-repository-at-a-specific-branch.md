@@ -1,7 +1,7 @@
 ---
 title: "Clone a Git Branch with Shallow History"
 date: 2018-03-24 11:42:06 +0000
-modified: 2026-04-12 16:04:38 +0000
+modified: 2026-12-06 09:00:00 +0000
 author: "Eric Ma"
 authors: [zma]
 layout: post
@@ -10,7 +10,7 @@ canonical: /how-to-clone-a-snapshot-of-a-remote-repository-at-a-specific-branch/
 url: /how-to-clone-a-snapshot-of-a-remote-repository-at-a-specific-branch/
 ---
 
-When you need just the files from a specific branch without downloading the entire repository history, use shallow cloning. This is useful for large repositories where full history takes time to transfer, or when you only care about the current state of a particular branch.
+When you need just the files from a specific branch without downloading the entire repository history, use shallow cloning. This is useful for large repositories where full history takes time to transfer, or when you only care about the current state of a particular branch. To see which branches exist first, see [listing a repository's branches on the remote server](/how-to-list-a-git-repositorys-all-branches-on-the-remote-server/).
 
 The core command is:
 

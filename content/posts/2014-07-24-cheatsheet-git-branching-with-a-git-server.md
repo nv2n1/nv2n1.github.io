@@ -1,7 +1,7 @@
 ---
 title: "Git Branches and Remote Repositories: A Practical Guide"
 date: 2014-07-24 05:36:22 +0000
-modified: 2026-04-11 16:22:29 +0000
+modified: 2026-12-06 09:00:00 +0000
 author: "Eric Ma"
 authors: [zma]
 layout: post
@@ -15,7 +15,7 @@ git clone https://example.com/your/repo.git
 git clone git@github.com:user/repo.git
 ```
 
-Use HTTPS for better firewall compatibility, or SSH if you have keys configured. HTTPS requires authentication via personal access tokens or git credentials; SSH uses key-based auth.
+Use HTTPS for better firewall compatibility, or SSH if you have keys configured. HTTPS requires authentication via personal access tokens or git credentials; SSH uses key-based auth. For the concepts behind these commands, see the [git branching tutorial](/git-branching-tutorial/).
 
 ## List branches
 

@@ -1,7 +1,7 @@
 ---
 title: "Git Branching Strategies: Create, Merge, and Manage Branches"
 date: 2018-03-24 11:40:51 +0000
-modified: 2026-04-11 16:01:04 +0000
+modified: 2026-12-06 09:00:00 +0000
 author: "Eric Ma"
 authors: [zma]
 layout: post
@@ -10,7 +10,7 @@ canonical: /git-branching-tutorial/
 url: /git-branching-tutorial/
 ---
 
-Git branching is fundamental to modern development workflows. A branch is a lightweight pointer to a commit that lets you work on multiple features, fixes, or experiments in parallel without affecting the main codebase. Understanding branching well is essential for team collaboration and maintaining a clean project history.
+Git branching is fundamental to modern development workflows. A branch is a lightweight pointer to a commit that lets you work on multiple features, fixes, or experiments in parallel without affecting the main codebase. Understanding branching well is essential for team collaboration and maintaining a clean project history. For a quick command reference, see the [git branching cheat sheet](/cheatsheet-git-branching-with-a-git-server/).
 
 ## Creating and Switching Branches
 

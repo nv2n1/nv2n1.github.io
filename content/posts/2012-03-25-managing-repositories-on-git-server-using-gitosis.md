@@ -1,7 +1,7 @@
 ---
 title: "Managing Git Repositories with Gitosis"
 date: 2012-03-25 13:14:24 +0000
-modified: 2026-04-12 04:39:28 +0000
+modified: 2026-12-06 09:00:00 +0000
 author: "Eric Ma"
 authors: [zma]
 layout: post
@@ -10,7 +10,7 @@ canonical: /managing-repositories-on-git-server-using-gitosis/
 url: /managing-repositories-on-git-server-using-gitosis/
 ---
 
-Gitosis provides a lightweight way to manage Git repositories and user access on a self-hosted server. This post covers user management, repository configuration, and access control. For initial server setup, refer to your Gitosis installation documentation.
+Gitosis provides a lightweight way to manage Git repositories and user access on a self-hosted server. This post covers user management, repository configuration, and access control. For initial server setup, see [setting up a git server with Gitosis/Gitolite](/setting-up-git-server-using-gitosis/).
 
 ## Adding a New User
 

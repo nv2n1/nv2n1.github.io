@@ -1,7 +1,7 @@
 ---
 title: "Syncing Your Git Fork with Upstream Changes"
 date: 2018-03-24 11:47:35 +0000
-modified: 2026-04-12 16:54:50 +0000
+modified: 2026-12-06 09:00:00 +0000
 author: "Weiwei Jia"
 authors: [harryxiyou]
 layout: post
@@ -10,7 +10,7 @@ canonical: /git-how-to-merge-upstream-with-fork-repo/
 url: /git-how-to-merge-upstream-with-fork-repo/
 ---
 
-When you fork a repository on GitHub or GitLab, your copy diverges from the original as upstream maintainers merge new changes. To keep your fork current, you need to regularly sync it with the upstream repository.
+When you fork a repository on GitHub or GitLab, your copy diverges from the original as upstream maintainers merge new changes. To keep your fork current, you need to regularly sync it with the upstream repository. For merge vs rebase fundamentals, see [git merging FAQs](/git-merging-faqs/).
 
 ## Setting up the upstream remote
 

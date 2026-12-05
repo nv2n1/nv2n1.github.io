@@ -1,7 +1,7 @@
 ---
 title: "Fixing Git Pull on Feature Branches Without Tracking"
 date: 2018-03-24 11:44:39 +0000
-modified: 2026-04-12 14:25:37 +0000
+modified: 2026-12-06 09:00:00 +0000
 author: "Eric Ma"
 authors: [zma]
 layout: post
@@ -15,6 +15,8 @@ When you create a new branch locally and try to `git pull`, you’ll hit this er
     You asked me to pull without telling me which branch you
     want to merge with, and 'branch.dev-harry.merge' in
     your configuration file does not tell me, either.
+
+For creating the remote branch in the first place, see [creating a git branch on the remote server](/how-to-create-a-git-branch-on-remote-git-server/); for one-time downloads, see [cloning a branch snapshot](/how-to-clone-a-snapshot-of-a-remote-repository-at-a-specific-branch/).
 
 This happens because Git doesn’t automatically know which remote branch to pull from when you’re on a local branch without upstream tracking set. The `rc` branch works fine because it already has this configuration.
 

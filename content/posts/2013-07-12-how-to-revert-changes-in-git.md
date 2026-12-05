@@ -1,7 +1,7 @@
 ---
 title: "How to Undo Git Commits and Changes"
 date: 2013-07-12 16:32:21 +0000
-modified: 2026-04-12 04:41:22 +0000
+modified: 2026-12-06 09:00:00 +0000
 author: "Eric Ma"
 authors: [zma]
 layout: post
@@ -10,7 +10,7 @@ canonical: /how-to-revert-changes-in-git/
 url: /how-to-revert-changes-in-git/
 ---
 
-Mistakes happen during development. Git provides several commands to undo changes at different stages: before committing, after committing, or in specific files. Understanding which tool to use depends on where you are in the workflow.
+Mistakes happen during development. Git provides several commands to undo changes at different stages: before committing, after committing, or in specific files. Understanding which tool to use depends on where you are in the workflow. For rewriting published history instead of undoing local work, see [cleaning a commit history](/how-to-clean-commit-history-of-a-repository/).
 
 ## Revert the entire working tree before committing
 
