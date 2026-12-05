@@ -1,7 +1,7 @@
 ---
 title: "Using Vim as an External Editor in KMail"
 date: 2013-07-12 16:32:29 +0000
-modified: 2026-04-11 16:42:12 +0000
+modified: 2026-12-06 10:00:00 +0000
 author: "Eric Ma"
 authors: [zma]
 layout: post
@@ -10,7 +10,7 @@ canonical: /vim-as-kmails-external-editor/
 url: /vim-as-kmails-external-editor/
 ---
 
-Vim is an excellent choice for email composition, and KMail makes it straightforward to use as your external editor. This setup is particularly useful if you already live in Vim and want consistent keybindings across your workflow.
+Vim is an excellent choice for email composition, and KMail makes it straightforward to use as your external editor. This setup is particularly useful if you already live in Vim and want consistent keybindings across your workflow. For general Vim proficiency, see [Vim howtos and tips](/vim-howtos-and-tips/).
 
 ## KMail’s External Editor Configuration
 

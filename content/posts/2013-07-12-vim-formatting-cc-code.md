@@ -1,7 +1,7 @@
 ---
 title: "Configuring Indentation in Vim for C and C++"
 date: 2013-07-12 16:47:45 +0000
-modified: 2026-04-11 16:41:25 +0000
+modified: 2026-12-06 10:00:00 +0000
 author: "Eric Ma"
 authors: [zma]
 layout: post
@@ -10,7 +10,7 @@ canonical: /vim-formatting-cc-code/
 url: /vim-formatting-cc-code/
 ---
 
-Vim’s indentation system provides multiple approaches for formatting C/C++ code, from built-in operators to external formatters. The native tools work reliably for most tasks, while external formatters enforce stricter style rules when needed.
+Vim’s indentation system provides multiple approaches for formatting C/C++ code, from built-in operators to external formatters. The native tools work reliably for most tasks, while external formatters enforce stricter style rules when needed. For C debugging with Vim-style keys, see [cgdb](/vim-cgdb/).
 
 ## The Indentation Operator and Text Objects
 

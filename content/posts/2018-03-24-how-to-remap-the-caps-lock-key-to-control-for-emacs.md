@@ -1,7 +1,7 @@
 ---
 title: "Remapping Caps Lock to Control on Linux: X11 and Wayland"
 date: 2018-03-24 08:22:04 +0000
-modified: 2026-04-11 16:03:02 +0000
+modified: 2026-12-06 10:00:00 +0000
 author: "Eric Ma"
 authors: [zma]
 layout: post
@@ -10,7 +10,7 @@ canonical: /how-to-remap-the-caps-lock-key-to-control-for-emacs/
 url: /how-to-remap-the-caps-lock-key-to-control-for-emacs/
 ---
 
-Remapping Caps Lock to Control is a worthwhile investment if you spend significant time in Emacs or vim. Your pinky will benefit from years of reduced strain.
+Remapping Caps Lock to Control is a worthwhile investment if you spend significant time in Emacs or vim. Your pinky will benefit from years of reduced strain. For Vim-style keys inside Emacs itself, see [Evil mode and key rearranging](/keyboard-key-mapping-for-emacs-evil-mode-and-rearranging-alt-ctrl-and-win-keys/).
 
 ## Desktop Environment Settings (Easiest)
 

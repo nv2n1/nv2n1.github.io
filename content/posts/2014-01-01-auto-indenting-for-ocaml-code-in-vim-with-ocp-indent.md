@@ -1,7 +1,7 @@
 ---
 title: "Setting Up OCaml Indentation in Vim with ocp-indent"
 date: 2014-01-01 03:28:49 +0000
-modified: 2026-04-12 16:31:23 +0000
+modified: 2026-12-06 10:00:00 +0000
 author: "Eric Ma"
 authors: [zma]
 layout: post
@@ -10,7 +10,7 @@ canonical: /auto-indenting-for-ocaml-code-in-vim-with-ocp-indent/
 url: /auto-indenting-for-ocaml-code-in-vim-with-ocp-indent/
 ---
 
-Vim’s default OCaml indentation is mediocre at best. The `ocp-indent` tool provides intelligent, syntax-aware indentation that respects OCaml conventions and integrates cleanly with Vim and Neovim.
+Vim’s default OCaml indentation is mediocre at best. The `ocp-indent` tool provides intelligent, syntax-aware indentation that respects OCaml conventions and integrates cleanly with Vim and Neovim. The earlier Vim-only setup is in [auto indenting for OCaml code in Vim](/auto-indenting-for-ocaml-code-in-vim/).
 
 ## Installing ocp-indent
 

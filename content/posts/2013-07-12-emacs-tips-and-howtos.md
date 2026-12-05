@@ -1,7 +1,7 @@
 ---
 title: "Essential Emacs Tips and Workflows"
 date: 2013-07-12 16:32:34 +0000
-modified: 2026-04-11 16:41:39 +0000
+modified: 2026-12-06 10:00:00 +0000
 author: "Eric Ma"
 authors: [zma]
 layout: post
@@ -14,7 +14,7 @@ Emacs provides a built-in tutorial. Access it with:
 
     C-h t
 
-For structured learning, the GNU Emacs Manual (built-in via `C-h i`) is the most authoritative resource. The Emacs Wiki also maintains community-driven guides and examples.
+For structured learning, the GNU Emacs Manual (built-in via `C-h i`) is the most authoritative resource. The Emacs Wiki also maintains community-driven guides and examples. Related guides on this site: [highlighting lines over 80 characters](/emacs-highlighting-part-of-lines-that-go-over-80-chars/), [restoring the last editing position](/emacs-remembering-last-editing-positions/), and [remapping Caps Lock to Control](/how-to-remap-the-caps-lock-key-to-control-for-emacs/).
 
 ## Emacs configuration
 

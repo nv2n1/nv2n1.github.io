@@ -1,7 +1,7 @@
 ---
 title: "Highlight Long Lines in Emacs"
 date: 2018-03-24 11:40:40 +0000
-modified: 2026-04-12 16:08:12 +0000
+modified: 2026-12-06 10:00:00 +0000
 author: "Eric Ma"
 authors: [zma]
 layout: post
@@ -9,6 +9,8 @@ categories: [scripting-automation]
 canonical: /emacs-highlighting-part-of-lines-that-go-over-80-chars/
 url: /emacs-highlighting-part-of-lines-that-go-over-80-chars/
 ---
+
+When style guides enforce an 80-column limit, highlighting offenders in Emacs keeps them visible as you type. For more Emacs howtos, see [Emacs tips and howtos](/emacs-tips-and-howtos/).
 
 The most straightforward approach is `whitespace-mode`, which provides built-in visual feedback for lines exceeding a specified column width.
 

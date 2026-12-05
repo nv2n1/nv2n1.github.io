@@ -1,7 +1,7 @@
 ---
 title: "Mastering Vim: A Practical Guide to vimtutor"
 date: 2016-12-31 02:49:42 +0000
-modified: 2026-04-11 16:21:18 +0000
+modified: 2026-12-06 10:00:00 +0000
 author: "Eric Ma"
 authors: [zma]
 layout: post
@@ -10,7 +10,7 @@ canonical: /vim-tutorial-beginners-vimtutor/
 url: /vim-tutorial-beginners-vimtutor/
 ---
 
-vimtutor is the most practical way to learn Vim. It’s an interactive lesson built directly into your editor that teaches through practice rather than passive reading. You launch it from the terminal with no setup required, and you get immediate feedback on every command you type.
+vimtutor is the most practical way to learn Vim. It’s an interactive lesson built directly into your editor that teaches through practice rather than passive reading. You launch it from the terminal with no setup required, and you get immediate feedback on every command you type. For practical tips after the tutorial, see [Vim howtos and tips](/vim-howtos-and-tips/).
 
 ## Running vimtutor
 
