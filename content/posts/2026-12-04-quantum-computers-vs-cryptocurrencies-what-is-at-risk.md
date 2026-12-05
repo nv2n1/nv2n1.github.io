@@ -1,7 +1,7 @@
 ---
 title: "Quantum Computers vs. Cryptocurrencies: What Is at Risk"
 date: 2026-12-04 13:00:00 +0000
-modified: 2026-12-04 13:00:00 +0000
+modified: 2026-12-05 12:00:00 +0000
 author: "Eric Ma"
 authors: [zma]
 layout: post
@@ -18,7 +18,7 @@ Blockchains use two kinds of cryptography, and only one is in real danger:
 
 **Signatures are broken by [Shor's algorithm](/post-quantum-algorithms-why-and-what/).** Nearly every chain signs with elliptic-curve signatures: ECDSA on secp256k1 for transactions on Bitcoin and Ethereum, Ed25519 for Solana and most newer layer-1 chains, and BLS12-381 for Ethereum's consensus and Solana's Alpenglow certificates. All of them rely on the elliptic-curve discrete logarithm, which Shor's algorithm solves efficiently on a large quantum computer. A quantum attacker who knows a public key can derive the private key and sign transfers at will.
 
-**Hashes survive.** SHA-256, Keccak-256, and RIPEMD-160 only face Grover's algorithm, a quadratic speedup that doubling output sizes neutralizes. Proof of work (PoW) is safe for the same reason: a quantum miner gets a square-root advantage at best, and difficulty retargeting absorbs it. It is not the weak point of Bitcoin.
+**Hashes survive.** [SHA-256](/cryptographic-hash-101/), Keccak-256, and RIPEMD-160 only face Grover's algorithm, a quadratic speedup that doubling output sizes neutralizes. [Proof of work (PoW)](/proof-of-work-pow-101/) is safe for the same reason: a quantum miner gets a square-root advantage at best, and difficulty retargeting absorbs it. It is not the weak point of Bitcoin.
 
 The asymmetry matters because most blockchain addresses are hashes of public keys. That hash layer is what shields coins today. It protects an address's public key until the first transaction from that address, at which point the public key is revealed and recorded forever. After that, the coins are protected by elliptic-curve signatures alone: the exact thing a quantum computer defeats.
 
@@ -26,7 +26,7 @@ The asymmetry matters because most blockchain addresses are hashes of public key
 
 Exposure depends on address design, and the three largest chains sit at very different points:
 
-- **Bitcoin**: legacy pay-to-public-key outputs (the format used in Satoshi's era) and Taproot outputs embed the public key directly, so those coins are exposed even at rest, while reused addresses expose the key on first spend. Per [Glassnode's measurement](https://research.glassnode.com/measuring-bitcoins-quantum-exposed-supply), roughly 6.04 million BTC, about 30% of issued supply, is exposed at rest. Estimates from other analysts cluster in the 6 to 7 million range. Around 1.7 million of that is dormant Satoshi-era coins with no owner to move them.
+- **Bitcoin**: [legacy pay-to-public-key outputs](/understanding-bitcoin-transaction-structure-legacy-and-witness-versions/) (the format used in Satoshi's era) and Taproot outputs embed the public key directly, so those coins are exposed even at rest, while reused addresses expose the key on first spend. Per [Glassnode's measurement](https://research.glassnode.com/measuring-bitcoins-quantum-exposed-supply), roughly 6.04 million BTC, about 30% of issued supply, is exposed at rest. Estimates from other analysts cluster in the 6 to 7 million range. Around 1.7 million of that is dormant Satoshi-era coins with no owner to move them.
 - **Ethereum**: an address is the last 20 bytes of a Keccak hash of the public key, so keys are hidden until an account sends its first transaction. Analysis in the [Quantum Horizon paper](https://arxiv.org/pdf/2606.14484) puts 50 to 65% of ETH in accounts that have sent transactions, which means their keys are exposed. The Ethereum Foundation estimates the truly dormant, unmigratable share at around 0.1%.
 - **Solana**: the address *is* the Ed25519 public key. Every account's key is public from the moment the account is created, so effectively all user-controlled SOL is exposed at rest by design.
 
@@ -34,7 +34,7 @@ Exposure depends on address design, and the three largest chains sit at very dif
 
 **The sweep attack.** This is the scenario chain developers worry about most: a quantum attacker picks exposed addresses, derives their private keys, and signs transfers before the real owners can react. The window is roughly the time between a transaction entering the mempool and reaching finality, minutes to an hour on Bitcoin. Published estimates put the hardware requirement in context: Webber et al. (2022) put secp256k1 at around 317 million physical qubits for an hour-long window, or about 1.9 billion for 10 minutes; Google's March 2026 analysis estimated roughly 1,200 logical qubits to break 256-bit elliptic curve keys. Today's machines run thousands of noisy physical qubits, and IBM's roadmap targets around 200 logical qubits by 2029. For a sense of where hardware actually stands, Project Eleven awarded its 1 BTC Q-Day Prize in April 2026 for breaking a 15-bit toy elliptic curve key on real IBM quantum hardware. The gap is enormous, but it is measurable and closing.
 
-**Consensus attacks.** On proof-of-stake chains, signatures also authenticate validators. A quantum attacker could forge BLS attestations on Ethereum or Ed25519 votes on Solana to attempt double-finality or censorship. This threatens the network itself, not just individual balances.
+**Consensus attacks.** On [proof-of-stake](/proof-of-stake-pos-101/) chains, signatures also authenticate validators. A quantum attacker could forge BLS attestations on Ethereum or Ed25519 votes on Solana to attempt double-finality or censorship. This threatens the network itself, not just individual balances.
 
 **Market panic.** A credible, dated prediction that exposed coins are about to become stealable would move markets well before any machine exists. Chains cannot soft-fork away a market's reaction to the news.
 

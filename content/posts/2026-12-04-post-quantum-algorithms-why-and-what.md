@@ -1,7 +1,7 @@
 ---
 title: "Post-Quantum Algorithms: Why We Need Them and What We Chose"
 date: 2026-12-04 12:00:00 +0000
-modified: 2026-12-04 12:00:00 +0000
+modified: 2026-12-05 12:00:00 +0000
 author: "Eric Ma"
 authors: [zma]
 layout: post
@@ -97,3 +97,5 @@ Signatures are the slower half of the migration, since ML-DSA and FN-DSA sizes s
 3. Plan signature agility for certificates and code signing, where the larger sizes hurt.
 
 The algorithms are settled. The remaining work is plumbing, and given harvest-now-decrypt-later, "later" is closer than it looks.
+
+This is the first post in a series on quantum risk and post-quantum migration. Continue with [what quantum computers put at risk in cryptocurrencies](/quantum-computers-vs-cryptocurrencies-what-is-at-risk/), [the PQC solutions for blockchains](/post-quantum-solutions-for-blockchains-and-cryptocurrencies/), and [where Bitcoin, Ethereum, and Solana stand](/post-quantum-development-in-bitcoin-ethereum-and-solana/).

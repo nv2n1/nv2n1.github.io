@@ -1,7 +1,7 @@
 ---
 title: "Understanding Cryptographic Hash Functions"
 date: 2023-09-16 06:28:42 +0000
-modified: 2026-04-11 16:12:08 +0000
+modified: 2026-12-05 12:00:00 +0000
 author: "Tony"
 authors: [tony]
 layout: post
@@ -91,6 +91,9 @@ Use hashing alongside other cryptographic primitives to prove statements without
 
 **Content-Addressable Storage**
 Systems like IPFS use content hashes as immutable identifiers. Files are stored and retrieved by their SHA-256 hash. Corruption is immediately detectable.
+
+**Post-Quantum Signatures**
+Hash functions can build digital signatures too. SLH-DSA (FIPS 205) signs with only hash-based primitives, the most conservative choice against quantum computers, at the cost of large signatures. See [Post-Quantum Algorithms: Why We Need Them and What We Chose](/post-quantum-algorithms-why-and-what/).
 
 ## Best Practices
 

@@ -1,7 +1,7 @@
 ---
 title: "Generating RSA Key Pairs with OpenSSL"
 date: 2019-11-17 05:04:25 +0000
-modified: 2026-05-17 16:50:30 +0000
+modified: 2026-12-05 12:00:00 +0000
 author: "Q A"
 authors: [qa]
 layout: post
@@ -123,7 +123,9 @@ Public keys show as:
 - **2048 bits**: Acceptable for most applications and non-critical internal services. Equivalent to 112-bit symmetric security.
 - **3072 bits**: Better long-term security margin. Good compromise for certificates and general production use.
 - **4096 bits**: Recommended for sensitive applications, high-value targets, and new key material. Slightly slower but the performance cost is negligible.
-- **8192+ bits or larger**: Rarely justified in practice. The additional security gain doesn’t offset the computational overhead.
+- **8192+ bits or larger**: Rarely justified in practice. The additional security gain doesn't offset the computational overhead.
+
+Note that larger key sizes do not help against quantum computers: Shor's algorithm breaks RSA of any practical size, which is why RSA is being replaced by post-quantum algorithms (see [Post-Quantum Algorithms: Why We Need Them and What We Chose](/post-quantum-algorithms-why-and-what/)). Bigger keys still matter against classical attacks today.
 
 ## Generate SSH Keys
 
