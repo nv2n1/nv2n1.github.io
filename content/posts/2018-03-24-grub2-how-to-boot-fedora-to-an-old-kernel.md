@@ -1,7 +1,7 @@
 ---
 title: "Booting Fedora with an Old Kernel in GRUB2"
 date: 2018-03-24 08:16:12 +0000
-modified: 2026-04-12 16:04:49 +0000
+modified: 2026-12-06 07:00:00 +0000
 author: "Q A"
 authors: [qa]
 layout: post
@@ -10,7 +10,7 @@ canonical: /grub2-how-to-boot-fedora-to-an-old-kernel/
 url: /grub2-how-to-boot-fedora-to-an-old-kernel/
 ---
 
-Modern Fedora systems keep multiple kernel versions available, but older kernels are tucked in a submenu rather than appearing as top-level GRUB2 entries. This requires a slightly different approach when setting them as your default boot option.
+Modern Fedora systems keep multiple kernel versions available, but older kernels are tucked in a submenu rather than appearing as top-level GRUB2 entries. This requires a slightly different approach when setting them as your default boot option. On Ubuntu 20.04, the process is in [booting an older kernel version in GRUB2](/how-to-make-grub2-boot-to-older-kernel-version-in-ubuntu-20-04/).
 
 ### Understanding the GRUB2 submenu structure
 

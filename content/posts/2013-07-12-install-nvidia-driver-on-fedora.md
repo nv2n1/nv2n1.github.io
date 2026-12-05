@@ -1,7 +1,7 @@
 ---
 title: "Installing NVIDIA Drivers on Fedora"
 date: 2013-07-12 16:31:42 +0000
-modified: 2026-04-12 16:43:34 +0000
+modified: 2026-12-06 07:00:00 +0000
 author: "Eric Ma"
 authors: [zma]
 layout: post
@@ -10,7 +10,7 @@ canonical: /install-nvidia-driver-on-fedora/
 url: /install-nvidia-driver-on-fedora/
 ---
 
-Installing NVIDIA drivers on Fedora is straightforward when using RPM Fusion repositories. This guide covers modern Fedora releases (39+) using DNF package management.
+Installing NVIDIA drivers on Fedora is straightforward when using RPM Fusion repositories. This guide covers modern Fedora releases (39+) using DNF package management. The akmod-based approach (an auto-rebuilding kernel module) is in [installing the NVIDIA driver on Fedora via akmod](/installing-nvidia-driver-on-fedora/).
 
 ### Prerequisites
 

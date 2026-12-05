@@ -1,7 +1,7 @@
 ---
 title: "Setting the Default Boot Entry in GRUB2"
 date: 2013-07-12 16:32:31 +0000
-modified: 2026-04-12 16:34:33 +0000
+modified: 2026-12-06 07:00:00 +0000
 author: "Eric Ma"
 authors: [zma]
 layout: post
@@ -11,6 +11,8 @@ url: /setting-default-entry-in-grub2-and-grub/
 ---
 
 Modern Linux systems use GRUB2 as the bootloader. You’ll set the default boot entry either through the configuration file or via command-line tools.
+
+Related GRUB2 guides: [regenerating the GRUB2 config file](/how-to-regenerate-grub2-config-file-on-linux/), [booting an old kernel on Fedora](/grub2-how-to-boot-fedora-to-an-old-kernel/), [booting an older kernel on Ubuntu 20.04](/how-to-make-grub2-boot-to-older-kernel-version-in-ubuntu-20-04/), [manually booting Windows](/how-to-manually-set-the-boot-entry-for-windows-in-grub2/), and [adding nomodeset](/how-to-add-nomodeset-to-grub2-in-fedora-and-ubuntu/).
 
 ### View Available Boot Entries
 

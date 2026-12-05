@@ -1,7 +1,7 @@
 ---
 title: "Regenerating GRUB2 Configuration Files on Linux"
 date: 2015-04-29 01:20:16 +0000
-modified: 2026-04-11 16:21:45 +0000
+modified: 2026-12-06 07:00:00 +0000
 author: "Eric Ma"
 authors: [zma]
 layout: post
@@ -10,7 +10,7 @@ canonical: /how-to-regenerate-grub2-config-file-on-linux/
 url: /how-to-regenerate-grub2-config-file-on-linux/
 ---
 
-GRUB2 configuration needs to be regenerated when you modify boot parameters, install new kernels, or adjust default boot entries. The process varies slightly between BIOS and UEFI systems, and between distributions, but follows a consistent pattern once you understand your system layout.
+GRUB2 configuration needs to be regenerated when you modify boot parameters, install new kernels, or adjust default boot entries. The process varies slightly between BIOS and UEFI systems, and between distributions, but follows a consistent pattern once you understand your system layout. For choosing the default entry itself, see [setting the default entry in GRUB2 and GRUB](/setting-default-entry-in-grub2-and-grub/).
 
 ## Check Your System Firmware Type
 
