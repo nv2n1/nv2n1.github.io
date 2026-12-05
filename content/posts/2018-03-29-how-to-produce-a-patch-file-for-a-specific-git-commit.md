@@ -1,7 +1,7 @@
 ---
 title: "Generate a Git Patch File for a Specific Commit"
 date: 2018-03-29 16:00:10 +0000
-modified: 2026-04-12 16:46:58 +0000
+modified: 2026-12-06 08:00:00 +0000
 author: "Eric Ma"
 authors: [zma]
 layout: post
@@ -10,7 +10,7 @@ canonical: /how-to-produce-a-patch-file-for-a-specific-git-commit/
 url: /how-to-produce-a-patch-file-for-a-specific-git-commit/
 ---
 
-Patch files are essential for projects that use email-based code review or maintainer-driven workflows. They’re especially common in Linux kernel development, embedded systems, and projects that don’t rely on pull requests.
+Patch files are essential for projects that use email-based code review or maintainer-driven workflows. They’re especially common in Linux kernel development, embedded systems, and projects that don’t rely on pull requests. To pick the right commit first, see [listing all commits in a git repository](/how-to-list-all-commits-in-a-git-repository/).
 
 ## Creating a patch from a single commit
 

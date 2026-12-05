@@ -1,7 +1,7 @@
 ---
 title: "Getting Started with Git: A Beginner\u2019s Guide"
 date: 2013-07-12 16:32:25 +0000
-modified: 2026-04-11 16:42:24 +0000
+modified: 2026-12-06 08:00:00 +0000
 author: "Eric Ma"
 authors: [zma]
 layout: post
@@ -10,7 +10,7 @@ canonical: /howto-for-new-git-user/
 url: /howto-for-new-git-user/
 ---
 
-Every user working with Git needs an SSH key pair for authentication. Generate one if you don’t have it:
+Every user working with Git needs an SSH key pair for authentication (details in [Passwordless SSH Authentication](/enabling-password-less-ssh-login/)). Generate one if you don’t have it:
 
 ``` bash
 ssh-keygen -t ed25519 -C "your-email@example.com"

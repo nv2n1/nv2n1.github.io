@@ -1,7 +1,7 @@
 ---
 title: "Show Git Blame in Eclipse Editor"
 date: 2020-10-31 11:26:09 +0000
-modified: 2026-04-11 17:11:14 +0000
+modified: 2026-12-06 08:00:00 +0000
 author: "David Yang"
 authors: [davidyang]
 layout: post
@@ -10,7 +10,7 @@ canonical: /configure-eclipse-to-show-git-revision-information-in-editor/
 url: /configure-eclipse-to-show-git-revision-information-in-editor/
 ---
 
-Eclipse’s EGit plugin includes Git blame functionality built-in, allowing you to view revision details directly in the editor. This feature shows commit information, author, and date for each line without leaving your editor.
+Eclipse’s EGit plugin includes Git blame functionality built-in, allowing you to view revision details directly in the editor. This feature shows commit information, author, and date for each line without leaving your editor. For the line-level diff overlay, see [highlighting changed lines compared to a git commit in Eclipse](/how-to-make-eclipse-to-highlight-changed-lines-compared-to-git-commit/).
 
 First, ensure you have EGit installed. If you’re on a recent Eclipse version (2024 or later), EGit comes bundled. If not, install it from the Eclipse Marketplace by going to **Help** → **Eclipse Marketplace** and searching for “EGit”.
 

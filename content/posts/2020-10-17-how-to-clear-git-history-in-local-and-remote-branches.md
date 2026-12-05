@@ -1,7 +1,7 @@
 ---
 title: "Clearing Git History: Local and Remote Branches"
 date: 2020-10-17 13:06:25 +0000
-modified: 2026-04-11 17:11:30 +0000
+modified: 2026-12-06 08:00:00 +0000
 author: "David Yang"
 authors: [davidyang]
 layout: post
@@ -10,7 +10,7 @@ canonical: /how-to-clear-git-history-in-local-and-remote-branches/
 url: /how-to-clear-git-history-in-local-and-remote-branches/
 ---
 
-Git tracks every commit, allowing you to inspect the full change history of a repository. However, this history accumulates storage overhead, especially problematic when large files were accidentally committed. If you need to discard all history and keep only the current code state, you can rebuild a branch with a single commit.
+Git tracks every commit, allowing you to inspect the full change history of a repository. However, this history accumulates storage overhead, especially problematic when large files were accidentally committed. If you need to discard all history and keep only the current code state, you can rebuild a branch with a single commit. For surgical rewrites that keep selected history, see [cleaning a commit history with git filter-repo](/how-to-clean-commit-history-of-a-repository/).
 
 This approach works by creating an orphaned branch, committing current files to it, and replacing the original branch. It’s commonly needed for accidentally-versioned large binaries, credentials, or when migrating a repository to a fresh state.
 

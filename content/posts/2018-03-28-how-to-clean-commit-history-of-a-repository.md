@@ -1,7 +1,7 @@
 ---
 title: "Cleaning Up Git Commit History: A Practical Guide"
 date: 2018-03-28 10:10:29 +0000
-modified: 2026-04-11 17:12:22 +0000
+modified: 2026-12-06 08:00:00 +0000
 author: "Q A"
 authors: [qa]
 layout: post
@@ -10,7 +10,7 @@ canonical: /how-to-clean-commit-history-of-a-repository/
 url: /how-to-clean-commit-history-of-a-repository/
 ---
 
-“Cleaning” history usually means rewriting it to remove large files, sensitive data, or to squash messy commits into logical units. This is destructive: it rewrites history and affects anyone who’s cloned the repo. Only do this on branches you control or coordinate with your team first.
+“Cleaning” history usually means rewriting it to remove large files, sensitive data, or to squash messy commits into logical units. This is destructive: it rewrites history and affects anyone who’s cloned the repo. Only do this on branches you control or coordinate with your team first. To discard history entirely rather than rewrite it, see [clearing git history in local and remote branches](/how-to-clear-git-history-in-local-and-remote-branches/).
 
 ## git filter-repo: The Standard Tool
 

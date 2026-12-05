@@ -1,7 +1,7 @@
 ---
 title: "How to Reset All Git Submodules"
 date: 2020-10-11 15:03:16 +0000
-modified: 2026-04-12 16:47:21 +0000
+modified: 2026-12-06 08:00:00 +0000
 author: "David Yang"
 authors: [davidyang]
 layout: post
@@ -10,7 +10,7 @@ canonical: /how-to-reset-all-submodules-in-git/
 url: /how-to-reset-all-submodules-in-git/
 ---
 
-Git submodules let you keep a Git repository as a subdirectory of another Git repository. When they get into a bad state (detached HEAD, local changes, merge conflicts) you need a clean reset.
+Git submodules let you keep a Git repository as a subdirectory of another Git repository. When they get into a bad state (detached HEAD, local changes, merge conflicts) you need a clean reset. For day-to-day submodule operations, see [the git submodule cheat sheet](/git-submodule-cheat-sheet/).
 
 ## The complete deinit and reinit method
 

@@ -1,7 +1,7 @@
 ---
 title: "Renaming Git Branches Locally and Remotely"
 date: 2018-11-15 08:47:45 +0000
-modified: 2026-04-11 17:11:56 +0000
+modified: 2026-12-06 08:00:00 +0000
 author: "Q A"
 authors: [qa]
 layout: post
@@ -10,7 +10,7 @@ canonical: /how-to-rename-a-branch-name-in-the-remote-git-server/
 url: /how-to-rename-a-branch-name-in-the-remote-git-server/
 ---
 
-Renaming a Git branch involves three steps: rename locally, push the new branch, and delete the old remote branch. How you do this depends on whether you’re working from the command line or your Git hosting platform’s UI.
+Renaming a Git branch involves three steps: rename locally, push the new branch, and delete the old remote branch. How you do this depends on whether you’re working from the command line or your Git hosting platform’s UI. For creating a new remote branch instead, see [creating a git branch on the remote server](/how-to-create-a-git-branch-on-remote-git-server/).
 
 ## Rename the branch locally
 

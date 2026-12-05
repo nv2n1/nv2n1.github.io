@@ -1,7 +1,7 @@
 ---
 title: "Removing Remote Tags in Git"
 date: 2020-09-20 13:25:36 +0000
-modified: 2026-04-12 16:41:24 +0000
+modified: 2026-12-06 08:00:00 +0000
 author: "David Yang"
 authors: [davidyang]
 layout: post
@@ -10,7 +10,7 @@ canonical: /how-to-delete-a-remote-git-tag-from-the-git-server/
 url: /how-to-delete-a-remote-git-tag-from-the-git-server/
 ---
 
-Accidentally pushing a tag to a remote repository happens frequently. Whether you tagged the wrong commit, used an incorrect version number, or triggered an unintended CI/CD pipeline, you need a clean way to remove it.
+Accidentally pushing a tag to a remote repository happens frequently. Whether you tagged the wrong commit, used an incorrect version number, or triggered an unintended CI/CD pipeline, you need a clean way to remove it. For removing and renaming branches, see [renaming a branch on the remote git server](/how-to-rename-a-branch-name-in-the-remote-git-server/).
 
 ## The Basic Command
 

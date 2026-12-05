@@ -1,7 +1,7 @@
 ---
 title: "How to Change Your Global Git User Name and Email"
 date: 2018-03-24 08:04:07 +0000
-modified: 2026-04-12 16:58:12 +0000
+modified: 2026-12-06 08:00:00 +0000
 author: "Q A"
 authors: [qa]
 layout: post
@@ -10,7 +10,7 @@ canonical: /git-changing-global-user-name-and-user-email/
 url: /git-changing-global-user-name-and-user-email/
 ---
 
-When you first use git on a machine, you’ll need to configure your identity. Git uses these credentials to author your commits:
+When you first use git on a machine, you’ll need to configure your identity. Git uses these credentials to author your commits. The next step is usually wiring up a remote: see [configuring a git remote server on Bitbucket or GitHub](/how-to-config-git-remote-server-on-bitbucket-or-github/).
 
 ``` bash
 git config --global user.name "Your Name"
