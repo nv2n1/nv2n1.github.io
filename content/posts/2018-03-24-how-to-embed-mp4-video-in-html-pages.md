@@ -1,7 +1,7 @@
 ---
 title: "How to Embed MP4 Videos in HTML"
 date: 2018-03-24 11:41:17 +0000
-modified: 2026-04-11 16:00:35 +0000
+modified: 2026-12-06 15:00:00 +0000
 author: "Eric Ma"
 authors: [zma]
 layout: post
@@ -10,7 +10,7 @@ canonical: /how-to-embed-mp4-video-in-html-pages/
 url: /how-to-embed-mp4-video-in-html-pages/
 ---
 
-The HTML5 `<video>` element is the standard for embedding video content without plugins. It’s supported across all modern browsers and provides native playback controls, accessibility features, and performance benefits.
+The HTML5 `<video>` element is the standard for embedding video content without plugins. It’s supported across all modern browsers and provides native playback controls, accessibility features, and performance benefits. To get videos into a web-friendly state first, see [concatenating multiple video files on Linux](/how-to-concatenate-multiple-video-file-together-on-linux/).
 
 ## Basic Video Embedding
 

@@ -1,7 +1,7 @@
 ---
 title: "Graceful Node.js Process Shutdown: Methods and Best Practices"
 date: 2018-03-24 11:48:30 +0000
-modified: 2026-04-12 16:39:30 +0000
+modified: 2026-12-06 15:00:00 +0000
 author: "Eric Ma"
 authors: [zma]
 layout: post
@@ -10,7 +10,7 @@ canonical: /how-to-exit-the-program-in-node-js/
 url: /how-to-exit-the-program-in-node-js/
 ---
 
-When your Node.js application encounters a fatal error or needs to terminate, you need a reliable way to shut it down. Understanding how to exit gracefully (or forcefully when necessary) is essential for production applications.
+When your Node.js application encounters a fatal error or needs to terminate, you need a reliable way to shut it down. Understanding how to exit gracefully (or forcefully when necessary) is essential for production applications. For serializing data before shutdown, see [converting an object to JSON in Node.js](/how-to-convert-an-object-to-json-in-node-js/).
 
 ## Using process.exit()
 

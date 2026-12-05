@@ -1,7 +1,7 @@
 ---
 title: "Fetching Webpages as a Mobile Browser Using curl"
 date: 2018-03-24 11:40:17 +0000
-modified: 2026-04-11 17:14:38 +0000
+modified: 2026-12-06 15:00:00 +0000
 author: "Eric Ma"
 authors: [zma]
 layout: post
@@ -10,7 +10,7 @@ canonical: /how-to-fetch-a-webpage-as-a-mobile-browser-with-curl-on-linux/
 url: /how-to-fetch-a-webpage-as-a-mobile-browser-with-curl-on-linux/
 ---
 
-You can fetch a webpage as if you’re requesting from a mobile device by setting curl’s User-Agent header to match a mobile browser. Remote servers use the User-Agent header to decide whether to serve mobile or desktop versions of pages.
+You can fetch a webpage as if you’re requesting from a mobile device by setting curl’s User-Agent header to match a mobile browser. Remote servers use the User-Agent header to decide whether to serve mobile or desktop versions of pages. For a server-side take on user-agent detection, see [hiding AdSense in WebView mobile views](/block-ads-in-wordpress-while-mobile-view/).
 
 ## Basic syntax
 

@@ -1,7 +1,7 @@
 ---
 title: "Set Google as Default Search in Firefox on Linux Mint"
 date: 2015-12-12 08:13:12 +0000
-modified: 2026-04-12 16:08:17 +0000
+modified: 2026-12-06 15:00:00 +0000
 author: "Eric Ma"
 authors: [zma]
 layout: post
@@ -10,7 +10,7 @@ canonical: /how-to-add-google-to-firefox-in-linux-mint-as-default-search-engine/
 url: /how-to-add-google-to-firefox-in-linux-mint-as-default-search-engine/
 ---
 
-Firefox on Linux Mint doesn’t include Google in its default search engine list. Linux Mint deliberately curates search engines based on revenue-sharing agreements: only search engines that share ad revenue with Linux Mint appear by default. Google doesn’t participate in this arrangement, so you need to add it manually if you prefer it over the included options.
+Firefox on Linux Mint doesn’t include Google in its default search engine list. Linux Mint deliberately curates search engines based on revenue-sharing agreements: only search engines that share ad revenue with Linux Mint appear by default. Google doesn’t participate in this arrangement, so you need to add it manually if you prefer it over the included options. The step-by-step Firefox settings route is in [adding Google as the search engine in Firefox](/how-to-add-google-as-the-search-engine-in-firefox-on-linux-mint/).
 
 ## Adding Google to Firefox
 
