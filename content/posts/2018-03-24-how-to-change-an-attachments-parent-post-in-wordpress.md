@@ -1,7 +1,7 @@
 ---
 title: "How to Move a WordPress Attachment to a Different Post"
 date: 2018-03-24 08:17:55 +0000
-modified: 2026-04-12 16:53:19 +0000
+modified: 2026-12-06 11:00:00 +0000
 author: "Q A"
 authors: [qa]
 layout: post
@@ -10,7 +10,7 @@ canonical: /how-to-change-an-attachments-parent-post-in-wordpress/
 url: /how-to-change-an-attachments-parent-post-in-wordpress/
 ---
 
-Attachments in WordPress are tied to specific posts through a parent-child relationship stored in the database. This matters more than you’d think: attachment metadata, URLs, and admin filtering all depend on that parent assignment. Sometimes you need to reassign an image or document to a different post, whether because of organizational restructuring, post merging, or just fixing a mess from bulk uploads.
+Attachments in WordPress are tied to specific posts through a parent-child relationship stored in the database. This matters more than you’d think: attachment metadata, URLs, and admin filtering all depend on that parent assignment. Sometimes you need to reassign an image or document to a different post, whether because of organizational restructuring, post merging, or just fixing a mess from bulk uploads. For preventing upload problems for contributors in the first place, see [allowing contributors to upload files](/how-to-allow-contributors-to-upload-files-in-wordpress/).
 
 ## Direct Database Approach
 
