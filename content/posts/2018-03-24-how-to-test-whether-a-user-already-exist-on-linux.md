@@ -1,7 +1,7 @@
 ---
 title: "Checking if a User Exists on Linux"
 date: 2018-03-24 11:49:58 +0000
-modified: 2026-04-12 16:06:18 +0000
+modified: 2026-12-06 00:00:00 +0000
 author: "Eric Ma"
 authors: [zma]
 layout: post
@@ -10,7 +10,7 @@ canonical: /how-to-test-whether-a-user-already-exist-on-linux/
 url: /how-to-test-whether-a-user-already-exist-on-linux/
 ---
 
-When writing system administration scripts, you often need to check if a user account exists before taking action. There are several reliable methods to accomplish this.
+When writing system administration scripts, you often need to check if a user account exists before taking action. There are several reliable methods to accomplish this. For broader account administration, see [Linux user and group management](/linux-user-group-management-and-operations/).
 
 ### Using `id` command
 

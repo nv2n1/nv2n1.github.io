@@ -1,7 +1,7 @@
 ---
 title: "Forcing a User Logout on Linux"
 date: 2018-03-24 11:44:11 +0000
-modified: 2026-04-12 16:38:29 +0000
+modified: 2026-12-06 00:00:00 +0000
 author: "Eric Ma"
 authors: [zma]
 layout: post
@@ -10,7 +10,7 @@ canonical: /how-to-kick-off-a-user-on-a-linux-box/
 url: /how-to-kick-off-a-user-on-a-linux-box/
 ---
 
-When managing a Linux system remotely, you sometimes need to terminate all sessions for a specific user, whether they’re logged in locally at the console, via SSH, through X11 forwarding, VNC, or any other method. Here’s how to do it.
+When managing a Linux system remotely, you sometimes need to terminate all sessions for a specific user, whether they’re logged in locally at the console, via SSH, through X11 forwarding, VNC, or any other method. Here’s how to do it. To prevent future logins too, see [effectively disabling a Linux user account](/how-to-effectively-disable-a-linux-user-account/).
 
 ## Quick Answer
 

@@ -1,7 +1,7 @@
 ---
 title: "Automating Password Changes on Linux: passwd, chpasswd, and Safer Methods"
 date: 2013-08-25 10:09:35 +0000
-modified: 2026-04-11 16:40:55 +0000
+modified: 2026-12-06 00:00:00 +0000
 author: "Eric Ma"
 authors: [zma]
 layout: post
@@ -10,7 +10,7 @@ canonical: /changing-linux-users-password-in-one-command-line/
 url: /changing-linux-users-password-in-one-command-line/
 ---
 
-The `passwd` command is designed for interactive use: it prompts for input rather than accepting passwords via stdin by default. When you need to set passwords programmatically (bulk user provisioning, CI/CD automation, remote administration), you need methods that bypass the interactive prompt.
+The `passwd` command is designed for interactive use: it prompts for input rather than accepting passwords via stdin by default. When you need to set passwords programmatically (bulk user provisioning, CI/CD automation, remote administration), you need methods that bypass the interactive prompt. For the standard interactive flow, see [changing your Linux password](/how-to-change-my-linux-password/).
 
 ## Using passwd with --stdin
 

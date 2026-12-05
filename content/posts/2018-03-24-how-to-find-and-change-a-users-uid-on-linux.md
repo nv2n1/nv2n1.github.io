@@ -1,7 +1,7 @@
 ---
 title: "How to Find and Change a User\u2019s UID on Linux"
 date: 2018-03-24 11:43:05 +0000
-modified: 2026-04-12 16:36:44 +0000
+modified: 2026-12-06 00:00:00 +0000
 author: "Eric Ma"
 authors: [zma]
 layout: post
@@ -10,7 +10,7 @@ canonical: /how-to-find-and-change-a-users-uid-on-linux/
 url: /how-to-find-and-change-a-users-uid-on-linux/
 ---
 
-A user’s UID (User ID) is a unique numerical identifier in Linux. You’ll need to check or modify UIDs when migrating systems, fixing permission issues, or managing user accounts across multiple machines.
+A user’s UID (User ID) is a unique numerical identifier in Linux. You’ll need to check or modify UIDs when migrating systems, fixing permission issues, or managing user accounts across multiple machines. For renaming an account instead of renumbering it, see [changing a user's username on Linux](/how-to-change-a-users-username-on-linux/).
 
 ## Finding a user’s UID
 

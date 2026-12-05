@@ -1,7 +1,7 @@
 ---
 title: "Managing Linux Users and Groups Effectively"
 date: 2020-09-13 10:29:31 +0000
-modified: 2026-04-11 15:41:38 +0000
+modified: 2026-12-06 00:00:00 +0000
 author: "Eric Ma"
 authors: [zma]
 layout: post
@@ -17,6 +17,8 @@ Linux is a multi-user operating system where multiple users can run processes si
 A user group is a collection of user accounts that can be assigned permissions as a unit. This simplifies administration significantly: instead of granting access to individual users, an admin grants access to a group, and all members automatically receive those permissions.
 
 Every Linux user belongs to at least one primary group (usually created with the same name as the user). Users can also be added to additional secondary groups. This is especially useful for managing elevated privileges: the `sudo` group (Debian/Ubuntu), `wheel` group (Fedora/RHEL/CentOS/Rocky), or `doas` group (on systems using doas instead of sudo) determines which users can run privileged commands.
+
+For day-to-day account operations, see the companion guides: [changing a user's username](/how-to-change-a-users-username-on-linux/), [finding and changing a user's UID](/how-to-find-and-change-a-users-uid-on-linux/), and [testing whether a user exists](/how-to-test-whether-a-user-already-exist-on-linux/).
 
 ## Managing groups
 
