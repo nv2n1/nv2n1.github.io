@@ -1,7 +1,7 @@
 ---
 title: "Converting Strings to Integers in C++: Modern Approaches and Trade-offs"
 date: 2013-07-12 16:47:41 +0000
-modified: 2026-04-11 17:41:40 +0000
+modified: 2026-12-05 21:00:00 +0000
 author: "Eric Ma"
 authors: [zma]
 layout: post
@@ -10,7 +10,7 @@ canonical: /convert-string-to-int-and-reverse/
 url: /convert-string-to-int-and-reverse/
 ---
 
-Converting strings to integers is a fundamental operation in C++, but the method you choose affects both code clarity and performance. Here are the four main approaches, ranked by use case.
+Converting strings to integers is a fundamental operation in C++, but the method you choose affects both code clarity and performance. Here are the four main approaches, ranked by use case. For the C-style counterparts (`strtol` and friends), see [converting strings to long integers in C](/c-converting-string-to-long/).
 
 ## std::stoi(): The Default Choice
 
