@@ -1,7 +1,7 @@
 ---
 title: "Optimizing dd Performance on Linux"
 date: 2018-03-24 11:45:13 +0000
-modified: 2026-04-12 16:06:04 +0000
+modified: 2026-12-05 17:00:00 +0000
 author: "Q A"
 authors: [qa]
 layout: post
@@ -10,7 +10,7 @@ canonical: /how-to-make-dd-faster-on-linux/
 url: /how-to-make-dd-faster-on-linux/
 ---
 
-The default `dd` command can feel sluggish because it uses a small block size (512 bytes) by default. You can dramatically improve throughput by increasing the `bs` (block size) parameter.
+The default `dd` command can feel sluggish because it uses a small block size (512 bytes) by default. You can dramatically improve throughput by increasing the `bs` (block size) parameter. And if you build `dd` parameters programmatically, note that `dd` never evaluates arithmetic: see [Why dd doesn't support arithmetic in parameters](/dd-command-cannot-support-calculation-for-its-parameters/).
 
 ## Basic optimization
 

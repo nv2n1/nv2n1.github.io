@@ -1,7 +1,7 @@
 ---
 title: "Find the K Largest Files in a Linux Directory"
 date: 2018-03-24 08:20:28 +0000
-modified: 2026-04-11 16:04:40 +0000
+modified: 2026-12-05 17:00:00 +0000
 author: "Eric Ma"
 authors: [zma]
 layout: post
@@ -10,7 +10,7 @@ canonical: /how-to-find-top-k-largest-files-in-a-directory-on-linux/
 url: /how-to-find-top-k-largest-files-in-a-directory-on-linux/
 ---
 
-When a disk fills up or you’re doing a cleanup pass, finding the biggest files quickly saves a lot of time. Here are the practical approaches on Linux.
+When a disk fills up or you’re doing a cleanup pass, finding the biggest files quickly saves a lot of time. Here are the practical approaches on Linux. To watch growth over time rather than run one-off scans, see [Monitor directory size growth in Linux](/how-to-watch-a-directory-size-in-linux-shell/).
 
 ### Top 10 largest files in the current directory
 

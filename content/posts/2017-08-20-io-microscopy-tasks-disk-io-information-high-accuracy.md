@@ -1,7 +1,7 @@
 ---
 title: "Measuring Task I/O with eBPF: Microsecond Precision"
 date: 2017-08-20 06:26:19 +0000
-modified: 2026-04-11 16:24:48 +0000
+modified: 2026-12-05 17:00:00 +0000
 author: "Weiwei Jia"
 authors: [harryxiyou]
 layout: post
@@ -10,7 +10,7 @@ canonical: /io-microscopy-tasks-disk-io-information-high-accuracy/
 url: /io-microscopy-tasks-disk-io-information-high-accuracy/
 ---
 
-Most popular task monitoring tools (top, iotop, procfs) sample disk I/O information at granularity limited by kernel timer frequency: typically once per second. This sampling rate misses short-lived I/O bursts and makes it difficult to accurately measure which tasks are truly I/O bound. eBPF and kernel tracepoints let you capture microsecond-level accuracy without heavy overhead.
+Most popular task monitoring tools (top, iotop, procfs) sample disk I/O information at granularity limited by kernel timer frequency: typically once per second. This sampling rate misses short-lived I/O bursts and makes it difficult to accurately measure which tasks are truly I/O bound. eBPF and kernel tracepoints let you capture microsecond-level accuracy without heavy overhead. For the storage-side picture of what the drive itself can deliver, see [Measuring SSD performance](/common-ssd-read-write-throughput/).
 
 ## Why Sampling Isn’t Enough
 
