@@ -1,7 +1,7 @@
 ---
 title: "Optimizing Firefox DNS Resolution on Linux"
 date: 2013-07-12 16:31:40 +0000
-modified: 2026-04-12 16:49:11 +0000
+modified: 2026-12-05 21:00:00 +0000
 author: "Eric Ma"
 authors: [zma]
 layout: post
@@ -10,7 +10,7 @@ canonical: /speed-up-firefox-dns-lookup/
 url: /speed-up-firefox-dns-lookup/
 ---
 
-DNS lookups can be a bottleneck in Firefox browsing performance. Here are practical methods to optimize DNS resolution and related network behavior.
+DNS lookups can be a bottleneck in Firefox browsing performance. Here are practical methods to optimize DNS resolution and related network behavior. For broader tuning, see [optimizing Firefox performance on Linux](/speeding-up-firefox-on-linux/).
 
 ## Disable IPv6 (if not needed)
 

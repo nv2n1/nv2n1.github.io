@@ -1,7 +1,7 @@
 ---
 title: "Converting Strings to Long Integers in C"
 date: 2018-03-24 08:08:16 +0000
-modified: 2026-04-11 17:40:58 +0000
+modified: 2026-12-05 21:00:00 +0000
 author: "Q A"
 authors: [qa]
 layout: post
@@ -10,7 +10,7 @@ canonical: /c-converting-string-to-long/
 url: /c-converting-string-to-long/
 ---
 
-Converting strings to long integers is fundamental in C. The standard library provides `strtol()`, `strtoul()`, `strtoll()`, and `strtoull()` for this purpose. These functions handle the conversion robustly and let you detect parsing errors through their return value and `endptr` argument.
+Converting strings to long integers is fundamental in C. The standard library provides `strtol()`, `strtoul()`, `strtoll()`, and `strtoull()` for this purpose. These functions handle the conversion robustly and let you detect parsing errors through their return value and `endptr` argument. For the C++ approaches (`std::stoi` and friends), see [converting strings to integers and back in C++](/convert-string-to-int-and-reverse/).
 
 ## Function Signatures
 

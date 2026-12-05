@@ -1,7 +1,7 @@
 ---
 title: "Running Multiple Firefox Profiles at the Same Time"
 date: 2018-03-24 11:47:46 +0000
-modified: 2026-04-12 16:45:51 +0000
+modified: 2026-12-05 21:00:00 +0000
 author: "Eric Ma"
 authors: [zma]
 layout: post
@@ -10,7 +10,7 @@ canonical: /how-to-run-firefox-under-different-profiles-simultaniusly/
 url: /how-to-run-firefox-under-different-profiles-simultaniusly/
 ---
 
-Firefox uses a profile system to isolate settings, extensions, bookmarks, and browsing data. By default, Firefox only allows one instance per profile to run at a time: new instances redirect to the existing process. If you need multiple Firefox windows with different profiles open at once, you need to disable this behavior.
+Firefox uses a profile system to isolate settings, extensions, bookmarks, and browsing data. By default, Firefox only allows one instance per profile to run at a time: new instances redirect to the existing process. If you need multiple Firefox windows with different profiles open at once, you need to disable this behavior. For performance tuning of each profile, see [optimizing Firefox performance on Linux](/speeding-up-firefox-on-linux/).
 
 ## The -no-remote Flag
 
