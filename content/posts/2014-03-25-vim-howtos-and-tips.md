@@ -1,7 +1,7 @@
 ---
 title: "Vim Workflows and Config Tips for Linux Sysadmins"
 date: 2014-03-25 11:42:12 +0000
-modified: 2026-04-11 16:40:25 +0000
+modified: 2026-12-06 10:00:00 +0000
 author: "Eric Ma"
 authors: [zma]
 layout: post
@@ -10,7 +10,7 @@ canonical: /vim-howtos-and-tips/
 url: /vim-howtos-and-tips/
 ---
 
-Vim remains one of the most efficient editors available on Linux and Unix systems. While it has a steep learning curve, the payoff in speed and capability is substantial once you develop muscle memory. This guide covers practical configuration strategies, essential keybindings, and workflow improvements that actually matter in daily use.
+Vim remains one of the most efficient editors available on Linux and Unix systems. While it has a steep learning curve, the payoff in speed and capability is substantial once you develop muscle memory. This guide covers practical configuration strategies, essential keybindings, and workflow improvements that actually matter in daily use. More quick tips are in [Vim tips](/vim-tips/); to learn the basics interactively, start with [vimtutor](/vim-tutorial-beginners-vimtutor/).
 
 ## Setting up your configuration
 

@@ -1,7 +1,7 @@
 ---
 title: "Restore Cursor Position in Emacs with save-place-mode"
 date: 2018-03-24 11:41:26 +0000
-modified: 2026-04-12 16:46:04 +0000
+modified: 2026-12-06 10:00:00 +0000
 author: "Eric Ma"
 authors: [zma]
 layout: post
@@ -10,7 +10,7 @@ canonical: /emacs-remembering-last-editing-positions/
 url: /emacs-remembering-last-editing-positions/
 ---
 
-Emacs doesn’t restore your cursor to the last editing position by default: Vim does this out of the box. Fortunately, `save-place-mode` is built into Emacs and requires minimal configuration to enable this behavior.
+Emacs doesn’t restore your cursor to the last editing position by default: Vim does this out of the box. Fortunately, `save-place-mode` is built into Emacs and requires minimal configuration to enable this behavior. For more quality-of-life tweaks, see [Emacs tips and howtos](/emacs-tips-and-howtos/).
 
 ## Basic Setup
 

@@ -1,7 +1,7 @@
 ---
 title: "Remapping Keyboard Keys in Emacs: Evil Mode and System-Level Options"
 date: 2014-07-30 09:11:36 +0000
-modified: 2026-04-11 16:22:22 +0000
+modified: 2026-12-06 10:00:00 +0000
 author: "Eric Ma"
 authors: [zma]
 layout: post
@@ -12,7 +12,7 @@ url: /keyboard-key-mapping-for-emacs-evil-mode-and-rearranging-alt-ctrl-and-win-
 
 Emacs keybindings rely heavily on Ctrl because the editor was designed for Lisp machines in the 1970s: machines where Ctrl sat near the spacebar. Modern PC keyboards moved it to the corner, making constant reaches painful. Once millions of users built muscle memory around these bindings, changing them became impractical.
 
-If modern keyboard ergonomics matter to you, several practical solutions exist.
+If modern keyboard ergonomics matter to you, several practical solutions exist. One more tweak that pairs well with them: [remapping Caps Lock to Control for Emacs](/how-to-remap-the-caps-lock-key-to-control-for-emacs/).
 
 ## Evil Mode for Vim-Like Keybindings
 
