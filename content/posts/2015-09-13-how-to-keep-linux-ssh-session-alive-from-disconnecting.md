@@ -1,7 +1,7 @@
 ---
 title: "SSH Keep-Alive: Preventing Idle Connection Timeouts"
 date: 2015-09-13 03:44:41 +0000
-modified: 2026-04-11 16:21:37 +0000
+modified: 2026-12-05 15:00:00 +0000
 author: "Eric Ma"
 authors: [zma]
 layout: post
@@ -110,3 +110,5 @@ Look for traffic during periods of inactivity: packets at your configured interv
 **Monitoring**: Check `/var/log/auth.log` (or `/var/log/secure` on RHEL systems) for `Timeout, client not responding` messages. These indicate problematic timeouts where you should lower your intervals.
 
 **Unusual scenarios**: For mosh (mobile shell) or when standard SSH keep-alive fails, consider `TCPKeepAlive yes` combined with lower `ServerAliveInterval` values, or use `ProxyCommand` with `-N` for port forwarding scenarios.
+
+For tunnels that must survive disconnects and reconnect automatically, pair keep-alives with `autossh`: see [Persistent Tunnels with autossh](/port-forwarding-using-ssh-tunnel/).

@@ -1,7 +1,7 @@
 ---
 title: "Setting Up a Git Server with SSH"
 date: 2013-07-12 16:31:44 +0000
-modified: 2026-04-12 04:41:33 +0000
+modified: 2026-12-05 15:00:00 +0000
 author: "Eric Ma"
 authors: [zma]
 layout: post
@@ -12,7 +12,7 @@ url: /set-up-git-server-through-ssh-connection/
 
 Git and SSH integrate seamlessly for version control infrastructure. An SSH-based Git server works well for small teams where all members are trusted and have administrator-level access to all repositories. This approach is straightforward to deploy, but lacks fine-grained access control.
 
-For teams that need role-based repository access or audit trails, consider dedicated tools like Gitolite, Forgejo, or hosted solutions like GitHub/GitLab instead.
+For teams that need role-based repository access or audit trails, consider dedicated tools like [Gitolite](/how-to-set-up-gitolite-git-server-a-ten-minute-tutorial/), Forgejo, or hosted solutions like GitHub/GitLab instead.
 
 ### Server-Side Configuration
 
@@ -148,4 +148,4 @@ git clone ssh://git@gate.example.org:22111/home/git/repos/myproject.git
 sudo journalctl -u sshd -f
 ```
 
-This basic SSH Git server works well for small teams or internal CI/CD systems but scales poorly beyond a handful of users. Plan migrations to more sophisticated tools as your infrastructure grows.
+This basic SSH Git server works well for small teams or internal CI/CD systems but scales poorly beyond a handful of users. Plan migrations to more sophisticated tools as your infrastructure grows. If the server must sit behind a firewall, [tunneling Git traffic through an SSH proxy](/git-through-ssh-tunnel-as-proxy/) keeps clients working without exposing ports.
