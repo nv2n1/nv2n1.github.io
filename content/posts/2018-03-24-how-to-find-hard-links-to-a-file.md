@@ -1,7 +1,7 @@
 ---
 title: "Finding Hard Links to a File"
 date: 2018-03-24 07:43:06 +0000
-modified: 2026-04-12 16:34:27 +0000
+modified: 2026-12-06 04:00:00 +0000
 author: "Q A"
 authors: [qa]
 layout: post
@@ -10,7 +10,7 @@ canonical: /how-to-find-hard-links-to-a-file/
 url: /how-to-find-hard-links-to-a-file/
 ---
 
-A hard link is an additional directory entry pointing to the same inode as the original file. Unlike symbolic links, hard links share the same inode number and have identical permissions, ownership, and content. To find all hard links to a file, you need to locate every directory entry with the same inode.
+A hard link is an additional directory entry pointing to the same inode as the original file. Unlike symbolic links, hard links share the same inode number and have identical permissions, ownership, and content. To find all hard links to a file, you need to locate every directory entry with the same inode. For inode-level accounting across a filesystem, see [finding the number of inodes in a directory](/finding-the-number-of-files-inodes-in-a-directory-on-linux/).
 
 ### Using find with -samefile
 

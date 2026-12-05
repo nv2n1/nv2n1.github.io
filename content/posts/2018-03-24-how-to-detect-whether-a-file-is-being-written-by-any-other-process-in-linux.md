@@ -1,7 +1,7 @@
 ---
 title: "Detecting File Writes by Other Processes in Linux"
 date: 2018-03-24 11:53:32 +0000
-modified: 2026-04-12 16:48:57 +0000
+modified: 2026-12-06 04:00:00 +0000
 author: "Eric Ma"
 authors: [zma]
 layout: post
@@ -10,7 +10,7 @@ canonical: /how-to-detect-whether-a-file-is-being-written-by-any-other-process-i
 url: /how-to-detect-whether-a-file-is-being-written-by-any-other-process-in-linux/
 ---
 
-Several approaches exist to detect active file access in Linux, ranging from simple procfs inspection to sophisticated kernel-level tracking.
+Several approaches exist to detect active file access in Linux, ranging from simple procfs inspection to sophisticated kernel-level tracking. To see everything a program opens, see [finding which files are opened by a Linux program](/how-to-find-which-files-are-opened-by-a-linux-program/).
 
 ### Using lsof
 

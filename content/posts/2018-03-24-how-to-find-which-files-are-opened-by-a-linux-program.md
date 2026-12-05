@@ -1,7 +1,7 @@
 ---
 title: "Debugging File Access in Linux: Using strace and lsof"
 date: 2018-03-24 08:22:44 +0000
-modified: 2026-04-11 16:02:03 +0000
+modified: 2026-12-06 04:00:00 +0000
 author: "Eric Ma"
 authors: [zma]
 layout: post
@@ -10,7 +10,7 @@ canonical: /how-to-find-which-files-are-opened-by-a-linux-program/
 url: /how-to-find-which-files-are-opened-by-a-linux-program/
 ---
 
-When debugging a program or understanding what it actually touches on your filesystem, you need to see which files it opens. Two tools do this well: **strace** traces system calls in real time, while **lsof** inspects a running process without the overhead.
+When debugging a program or understanding what it actually touches on your filesystem, you need to see which files it opens. Two tools do this well: **strace** traces system calls in real time, while **lsof** inspects a running process without the overhead. To check whether one specific file is currently open, see [detecting whether a file is being written by another process](/how-to-detect-whether-a-file-is-being-written-by-any-other-process-in-linux/).
 
 ## Using strace to capture file operations
 

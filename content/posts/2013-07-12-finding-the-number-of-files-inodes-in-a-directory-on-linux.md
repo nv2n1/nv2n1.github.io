@@ -1,7 +1,7 @@
 ---
 title: "Counting Files and Inodes in a Linux Directory"
 date: 2013-07-12 16:32:30 +0000
-modified: 2026-04-12 17:00:05 +0000
+modified: 2026-12-06 04:00:00 +0000
 author: "Eric Ma"
 authors: [zma]
 layout: post
@@ -10,7 +10,7 @@ canonical: /finding-the-number-of-files-inodes-in-a-directory-on-linux/
 url: /finding-the-number-of-files-inodes-in-a-directory-on-linux/
 ---
 
-Every file on Linux consumes an inode. When you exhaust your inode allocation, you can’t create new files even if disk space remains. This is a real constraint on systems handling millions of small files: email servers, web caches, log rotators, container registries.
+Every file on Linux consumes an inode. When you exhaust your inode allocation, you can’t create new files even if disk space remains. This is a real constraint on systems handling millions of small files: email servers, web caches, log rotators, container registries. For counting files per directory, see [the number of files in each directory](/how-to-find-the-number-of-files-in-each-directories-on-linux/) and [counting files in a single directory](/get-the-number-of-files-in-a-directory/).
 
 ## Quick inode checks
 

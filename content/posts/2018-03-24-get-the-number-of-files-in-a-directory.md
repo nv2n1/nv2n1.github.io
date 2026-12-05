@@ -1,7 +1,7 @@
 ---
 title: "Counting Files in a Directory: Common Pitfalls and Best Practices"
 date: 2018-03-24 08:21:39 +0000
-modified: 2026-04-11 17:40:27 +0000
+modified: 2026-12-06 04:00:00 +0000
 author: "Weiwei Jia"
 authors: [harryxiyou]
 layout: post
@@ -15,6 +15,8 @@ The most reliable one-liner to count files in the current directory is:
 ``` bash
 find . -maxdepth 1 -type f | wc -l
 ```
+
+To count files across a whole tree, see [the number of files in each directory](/how-to-find-the-number-of-files-in-each-directories-on-linux/); for inode-level limits, see [finding the number of inodes in a directory](/finding-the-number-of-files-inodes-in-a-directory-on-linux/).
 
 This counts only regular files (not directories or symlinks) and handles edge cases that trip up simpler approaches.
 
