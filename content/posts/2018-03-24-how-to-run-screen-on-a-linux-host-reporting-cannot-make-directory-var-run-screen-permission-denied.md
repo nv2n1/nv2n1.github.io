@@ -1,7 +1,7 @@
 ---
 title: "Using GNU Screen as a Non-Root User with SCREENDIR"
 date: 2018-03-24 11:47:11 +0000
-modified: 2026-04-12 16:08:09 +0000
+modified: 2026-12-06 14:00:00 +0000
 author: "Eric Ma"
 authors: [zma]
 layout: post
@@ -14,7 +14,7 @@ When you compile or run screen on a remote host where you lack root privileges, 
 
     Cannot make directory '/var/run/screen': Permission denied
 
-This happens because screen needs a socket directory to manage sessions, and `/var/run/screen` is owned by root. If screen isn’t already installed system-wide, you can’t create this directory without elevated privileges.
+This happens because screen needs a socket directory to manage sessions, and `/var/run/screen` is owned by root. If screen isn’t already installed system-wide, you can’t create this directory without elevated privileges. The system-wide fix for the same error is in [fixing the screen permission denied error](/cannot-make-directory-var-run-screen-s-apache-permission-denied/).
 
 The solution is simple: redirect screen to use a directory in your home folder instead.
 

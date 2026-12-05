@@ -1,7 +1,7 @@
 ---
 title: "Generating a 10-Byte Random String in Bash"
 date: 2018-03-24 08:18:16 +0000
-modified: 2026-04-12 16:47:36 +0000
+modified: 2026-12-06 14:00:00 +0000
 author: "Q A"
 authors: [qa]
 layout: post
@@ -10,7 +10,7 @@ canonical: /how-to-get-a-10-byte-length-random-string-in-bash/
 url: /how-to-get-a-10-byte-length-random-string-in-bash/
 ---
 
-There are several reliable methods to generate random strings of a specific length in bash. The choice depends on your character set requirements and use case.
+There are several reliable methods to generate random strings of a specific length in bash. The choice depends on your character set requirements and use case. To use one as an account password, see [generating a password in the shell](/how-to-generate-a-password-in-shell-on-linux/).
 
 ### Using tr with /dev/urandom
 

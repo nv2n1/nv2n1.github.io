@@ -1,7 +1,7 @@
 ---
 title: "Flushing stdout in Python"
 date: 2018-03-24 11:54:16 +0000
-modified: 2026-04-12 16:33:16 +0000
+modified: 2026-12-06 14:00:00 +0000
 author: "Eric Ma"
 authors: [zma]
 layout: post
@@ -10,7 +10,7 @@ canonical: /how-to-flush-stdout-buffer-in-python/
 url: /how-to-flush-stdout-buffer-in-python/
 ---
 
-By default, Python buffers stdout when it’s not connected to a terminal: typically when you redirect output to a file, pipe to another command, or run inside a container. This buffering can hide output until the buffer fills or the program exits, making debugging and log monitoring difficult.
+By default, Python buffers stdout when it’s not connected to a terminal: typically when you redirect output to a file, pipe to another command, or run inside a container. This buffering can hide output until the buffer fills or the program exits, making debugging and log monitoring difficult. Related output control: [printing to stderr and stdout in Python](/how-to-print-a-line-to-stderr-and-stdout-in-python/).
 
 ## Using the flush parameter
 

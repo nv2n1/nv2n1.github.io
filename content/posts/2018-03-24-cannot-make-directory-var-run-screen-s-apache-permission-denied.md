@@ -1,7 +1,7 @@
 ---
 title: "How to Fix `/var/run/screen/S-apache` Permission Denied Error"
 date: 2018-03-24 11:54:03 +0000
-modified: 2026-04-12 16:35:29 +0000
+modified: 2026-12-06 14:00:00 +0000
 author: "Eric Ma"
 authors: [zma]
 layout: post
@@ -10,7 +10,7 @@ canonical: /cannot-make-directory-var-run-screen-s-apache-permission-denied/
 url: /cannot-make-directory-var-run-screen-s-apache-permission-denied/
 ---
 
-The error “Cannot make directory ‘/var/run/screen/S-apache’: Permission denied” typically means the screen session directory can’t be created under `/var/run/screen/`. This happens when screen lacks proper permissions or when security policies block the operation.
+The error “Cannot make directory ‘/var/run/screen/S-apache’: Permission denied” typically means the screen session directory can’t be created under `/var/run/screen/`. This happens when screen lacks proper permissions or when security policies block the operation. For the no-root workaround variant, see [running screen on a host without root](/how-to-run-screen-on-a-linux-host-reporting-cannot-make-directory-var-run-screen-permission-denied/).
 
 ## Verify screen installation and permissions
 

@@ -1,7 +1,7 @@
 ---
 title: "How to Check if a Function Is Defined in Bash"
 date: 2018-03-24 11:50:21 +0000
-modified: 2026-04-13 00:01:55 +0000
+modified: 2026-12-06 14:00:00 +0000
 author: "Eric Ma"
 authors: [zma]
 layout: post
@@ -10,7 +10,7 @@ canonical: /how-to-check-whether-a-function-has-been-defined-in-bash/
 url: /how-to-check-whether-a-function-has-been-defined-in-bash/
 ---
 
-To check whether a function exists in Bash, use the `type` builtin with the `-t` option. This returns a string identifying what the name is: `alias`, `keyword`, `function`, `builtin`, or `file`.
+To check whether a function exists in Bash, use the `type` builtin with the `-t` option. This returns a string identifying what the name is: `alias`, `keyword`, `function`, `builtin`, or `file`. Functions are also the cleanest alternative to goto-style jumps: see [alternatives to goto in bash](/alternatives-to-goto-in-bash/).
 
 ## Basic Check
 

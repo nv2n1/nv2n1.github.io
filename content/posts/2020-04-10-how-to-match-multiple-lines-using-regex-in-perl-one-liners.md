@@ -1,7 +1,7 @@
 ---
 title: "Reading Multiline Strings in Perl with -0777"
 date: 2020-04-10 07:45:50 +0000
-modified: 2026-04-12 16:06:56 +0000
+modified: 2026-12-06 14:00:00 +0000
 author: "Eric Ma"
 authors: [zma]
 layout: post
@@ -10,7 +10,7 @@ canonical: /how-to-match-multiple-lines-using-regex-in-perl-one-liners/
 url: /how-to-match-multiple-lines-using-regex-in-perl-one-liners/
 ---
 
-Perl one-liners are powerful for text processing, but by default the `-p` and `-n` options process input line by line. When you need to match patterns across multiple lines, you’ll hit limitations because `\s` doesn’t match newlines by default, and the record separator is set to `\n`.
+Perl one-liners are powerful for text processing, but by default the `-p` and `-n` options process input line by line. When you need to match patterns across multiple lines, you’ll hit limitations because `\s` doesn’t match newlines by default, and the record separator is set to `\n`. The grep-side equivalent: [matching consecutive lines with grep](/how-to-grep-2-lines-using-grep-in-linux/).
 
 The solution is the `-0777` flag, which changes the record separator to octal 777 (effectively null), allowing Perl to treat the entire input as a single string.
 
