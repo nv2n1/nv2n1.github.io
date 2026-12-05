@@ -1,7 +1,7 @@
 ---
 title: "Count Files in Each Linux Subdirectory"
 date: 2018-03-24 11:44:39 +0000
-modified: 2026-04-12 16:45:36 +0000
+modified: 2026-12-06 04:00:00 +0000
 author: "Eric Ma"
 authors: [zma]
 layout: post
@@ -10,7 +10,7 @@ canonical: /how-to-find-the-number-of-files-in-each-directories-on-linux/
 url: /how-to-find-the-number-of-files-in-each-directories-on-linux/
 ---
 
-When you need to audit disk usage or understand directory structure, counting files in each subdirectory is a common task. This is especially useful when dealing with large directory trees where you need a quick overview of distribution.
+When you need to audit disk usage or understand directory structure, counting files in each subdirectory is a common task. This is especially useful when dealing with large directory trees where you need a quick overview of distribution. For a single-directory count, see [the number of files in a directory](/get-the-number-of-files-in-a-directory/); to check inode pressure instead, see [finding the number of inodes in a directory](/finding-the-number-of-files-inodes-in-a-directory-on-linux/).
 
 ## The Basic Approach
 
