@@ -1,7 +1,7 @@
 ---
 title: "Passwordless SSH Authentication on Linux"
 date: 2013-07-12 16:32:02 +0000
-modified: 2026-04-12 04:40:54 +0000
+modified: 2026-12-05 14:00:00 +0000
 author: "Eric Ma"
 authors: [zma]
 layout: post
@@ -225,3 +225,5 @@ sshpass -f /path/to/password_file ssh username@remotemachine
 ```
 
 **Security note:** Passwords on the command line appear in `ps aux` output and shell history. For anything production-facing or long-term, key-based auth is strongly preferred. `sshpass` is acceptable for quick testing and non-critical automation, but don’t use it for production SSH access to important systems.
+
+For running commands on remote servers non-interactively (scripts, cron jobs, automation), see [SSH Key-Based Authentication for Passwordless Remote Command Execution](/how-can-i-login-without-password-and-run-command-in-server-at-a-local-machine-remotely/).

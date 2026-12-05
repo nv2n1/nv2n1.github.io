@@ -1,7 +1,7 @@
 ---
 title: "SSH Port Forwarding: Local, Remote, and Dynamic Tunnels"
 date: 2013-09-29 12:56:21 +0000
-modified: 2026-04-11 16:40:40 +0000
+modified: 2026-12-05 14:00:00 +0000
 author: "Eric Ma"
 authors: [zma]
 layout: post
@@ -47,6 +47,8 @@ ssh -L 3306:db-server:3306 -L 5432:db-server:5432 -L 8080:app-server:80 user@ssh
 ```
 
 This reduces connection overhead compared to multiple SSH sessions.
+
+When the target host is only reachable through a bastion, dedicated connection methods are often cleaner: see [multi-hop SSH connections with ProxyJump](/direct-multi-hop-ssh-connection/) and [SSH to internal hosts through a gateway](/directly-ssh-to-hosts-using-internal-ips-through-the-gateway/).
 
 ## Remote Forwarding
 
@@ -95,6 +97,8 @@ curl --socks5 127.0.0.1:1080 https://example.com
 ```
 
 In Firefox: **Settings** → **Network** → **Proxy** → Manual proxy configuration → SOCKS Host: `127.0.0.1`, Port: `1080`.
+
+A complete browser setup with more client examples lives in [Setting Up a SOCKS Proxy Over SSH Tunnels](/proxy-using-ssh-tunnel/), with platform variants in [SSH Tunneling on Windows](/proxy-using-ssh-tunnel-on-windows/) and [routing iOS traffic through the tunnel](/how-to-configure-ios-for-iphone-and-ipad-to-use-socks-proxy-created-by-ssh/).
 
 ## Persistent Tunnels with autossh
 

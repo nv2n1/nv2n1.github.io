@@ -1,7 +1,7 @@
 ---
 title: "Getting Started with SSH: Connecting to Linux Servers"
 date: 2013-07-12 16:32:28 +0000
-modified: 2026-04-12 16:55:38 +0000
+modified: 2026-12-05 14:00:00 +0000
 author: "Eric Ma"
 authors: [zma]
 layout: post
@@ -34,6 +34,8 @@ If native SSH isn’t available or you prefer a GUI:
 - **Windows Terminal**: Modern terminal emulator with built-in SSH support
 - **MobaXterm**: Feature-rich terminal with file transfer, X11 forwarding
 - **Git Bash**: Ships with SSH if you have Git for Windows installed
+
+For a broader tool roundup including file transfer and VNC, see [Open Source SSH, SCP, SFTP, and VNC Clients for Windows](/open-source-and-portable-ssh-scp-sftp-and-vnc-clients-for-windows-to-remote-control-linux/).
 
 ## macOS and Linux
 
@@ -93,6 +95,8 @@ Now SSH without password prompts:
 ssh username@hostname
 ```
 
+For a full walk-through including `ssh-agent`, see [Passwordless SSH Authentication](/enabling-password-less-ssh-login/).
+
 ## Useful SSH Options
 
 ``` bash
@@ -111,6 +115,8 @@ ssh -v username@hostname
 # Keep connection alive (useful for unstable networks)
 ssh -o ServerAliveInterval=60 username@hostname
 ```
+
+Local port forwarding is covered in depth in [SSH Port Forwarding: Local, Remote, and Dynamic Tunnels](/port-forwarding-using-ssh-tunnel/).
 
 ## Config File for Easier Connections
 
