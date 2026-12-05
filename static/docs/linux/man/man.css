@@ -97,14 +97,8 @@ code, pre { font-family: SFMono-Regular, Menlo, Consolas, "Liberation Mono", mon
 
 /* above-the-fold display ad */
 .ad-above-fold {
-  margin-top: 1rem;
-  margin-bottom: 1rem;
-}
-@media (min-width: 801px) {
-  .ad-above-fold {
-    margin-top: 2rem;
-    margin-bottom: 2rem;
-  }
+  margin-top: 0.5rem;
+  margin-bottom: 0.5rem;
 }
 
 /* after-content responsive ad */

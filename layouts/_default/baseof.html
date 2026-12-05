@@ -195,14 +195,8 @@
       margin-bottom: 1.6rem;
     }
     .ad-above-fold {
-      margin-top: 1rem;
-      margin-bottom: 1rem;
-    }
-    @media (min-width: 801px) {
-      .ad-above-fold {
-        margin-top: 2rem;
-        margin-bottom: 2rem;
-      }
+      margin-top: 0.5rem;
+      margin-bottom: 0.5rem;
     }
     .ad-after-content {
       margin-top: 2rem;
@@ -247,6 +241,22 @@
 </head>
 <body>
   <main>
+  {{ $pl := "" }}
+  {{ if .Params.url }}{{ with index hugo.Data "post-page-length" }}{{ $pl = index . $.Params.url }}{{ end }}{{ end }}
+  {{ if and (eq .Kind "page") (eq .Type "posts") (ne $pl "short") }}
+  <div class="ad-above-fold">
+    <!-- above-the-fold-1 -->
+    <ins class="adsbygoogle"
+         style="display:block;width:100%"
+         data-ad-client="ca-pub-5988258742963952"
+         data-ad-slot="4315544630"
+         data-ad-format="auto"
+         data-full-width-responsive="true"></ins>
+    <script>
+         (adsbygoogle = window.adsbygoogle || []).push({});
+    </script>
+  </div>
+  {{ end }}
     <header class="site">
       <a class="site-name" href="/">SysTutorials</a>
       <nav>
