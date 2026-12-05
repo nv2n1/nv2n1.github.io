@@ -1,7 +1,7 @@
 ---
 title: "Generating TAGS Files Recursively for Emacs Projects"
 date: 2018-03-24 08:22:50 +0000
-modified: 2026-04-12 16:58:07 +0000
+modified: 2026-12-06 12:00:00 +0000
 author: "Eric Ma"
 authors: [zma]
 layout: post
@@ -10,7 +10,7 @@ canonical: /generating-tags-file-for-emacs-recursively/
 url: /generating-tags-file-for-emacs-recursively/
 ---
 
-The built-in etags command doesn’t recursively traverse directories by default, but generating TAGS files across your entire project is straightforward with the right tools and setup.
+The built-in etags command doesn’t recursively traverse directories by default, but generating TAGS files across your entire project is straightforward with the right tools and setup. For teaching ctags about custom file extensions, see [making ctags recognize specific files as C source](/how-to-make-ctags-recognize-specific-files-with-certain-extensions-as-c-source-files/).
 
 ## Using ctags (Recommended)
 

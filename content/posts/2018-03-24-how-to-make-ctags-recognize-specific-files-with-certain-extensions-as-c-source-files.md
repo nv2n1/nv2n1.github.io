@@ -1,7 +1,7 @@
 ---
 title: "Configure ctags to Recognize Custom File Extensions as C"
 date: 2018-03-24 11:44:15 +0000
-modified: 2026-04-12 16:21:24 +0000
+modified: 2026-12-06 12:00:00 +0000
 author: "Eric Ma"
 authors: [zma]
 layout: post
@@ -10,7 +10,7 @@ canonical: /how-to-make-ctags-recognize-specific-files-with-certain-extensions-a
 url: /how-to-make-ctags-recognize-specific-files-with-certain-extensions-as-c-source-files/
 ---
 
-When working with codebases that use non-standard file extensions for C source files, ctags won’t recognize them by default. You can configure it to treat files with custom extensions like `.c0` or `.puc` as C source code.
+When working with codebases that use non-standard file extensions for C source files, ctags won’t recognize them by default. You can configure it to treat files with custom extensions like `.c0` or `.puc` as C source code. The Vim TagList side of this setup: [making taglist recognize custom extensions](/how-to-make-taglist-recognize-specific-files-with-certain-extensions-as-c-source-files/); for Emacs TAGS generation, see [generating a tags file recursively](/generating-tags-file-for-emacs-recursively/).
 
 ## Using the langmap option
 

@@ -1,7 +1,7 @@
 ---
 title: "Building LaTeX Documents with Make"
 date: 2013-07-12 16:32:05 +0000
-modified: 2026-04-12 16:04:15 +0000
+modified: 2026-12-06 12:00:00 +0000
 author: "Eric Ma"
 authors: [zma]
 layout: post
@@ -10,7 +10,7 @@ canonical: /a-simple-makefile-for-latex/
 url: /a-simple-makefile-for-latex/
 ---
 
-Compiling LaTeX documents with BibTeX involves multiple passes: typically three runs of `latex` followed by one `bibtex` run to resolve citations. This sequence is identical across most documents, making it perfect for automation with a Makefile.
+Compiling LaTeX documents with BibTeX involves multiple passes: typically three runs of `latex` followed by one `bibtex` run to resolve citations. This sequence is identical across most documents, making it perfect for automation with a Makefile. If Make is new to you, start with the [makefile tutorial](/makefile-tutorial/).
 
 ## Basic Makefile Template
 
