@@ -1,7 +1,7 @@
 ---
 title: "How to Find Which Package Provides a File"
 date: 2018-03-24 11:43:38 +0000
-modified: 2026-04-12 16:04:58 +0000
+modified: 2026-12-06 06:00:00 +0000
 author: "Eric Ma"
 authors: [zma]
 layout: post
@@ -10,7 +10,7 @@ canonical: /how-to-find-which-package-can-be-installed-for-a-file-like-yum-provi
 url: /how-to-find-which-package-can-be-installed-for-a-file-like-yum-provides/
 ---
 
-When you need a command or library file but don’t have the package installed, you need to search for which package provides it. On Red Hat/Fedora systems, `yum provides` or `dnf provides` does this. On Debian/Ubuntu, the equivalent is `apt-file`.
+When you need a command or library file but don’t have the package installed, you need to search for which package provides it. On Red Hat/Fedora systems, `yum provides` or `dnf provides` does this. On Debian/Ubuntu, the equivalent is `apt-file`. For querying already-installed packages on Fedora, see [listing installed files from a package](/query-installed-files-from-package-and-package-for-installed-file-in-fedora/).
 
 ## Red Hat, Fedora, and CentOS (DNF/YUM)
 

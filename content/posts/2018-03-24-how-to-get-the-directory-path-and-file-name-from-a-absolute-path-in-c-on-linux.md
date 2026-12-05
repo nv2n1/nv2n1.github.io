@@ -1,7 +1,7 @@
 ---
 title: "Extracting Directory and Filename from a Path in C"
 date: 2018-03-24 08:21:21 +0000
-modified: 2026-04-11 17:40:28 +0000
+modified: 2026-12-06 06:00:00 +0000
 author: "Eric Ma"
 authors: [zma]
 layout: post
@@ -10,7 +10,7 @@ canonical: /how-to-get-the-directory-path-and-file-name-from-a-absolute-path-in-
 url: /how-to-get-the-directory-path-and-file-name-from-a-absolute-path-in-c-on-linux/
 ---
 
-Parsing directory and filename components from an absolute path is a common task in systems programming. Linux provides `dirname()` and `basename()` functions for this purpose, but they have implementation-specific behaviors that can cause bugs if you’re not careful.
+Parsing directory and filename components from an absolute path is a common task in systems programming. Linux provides `dirname()` and `basename()` functions for this purpose, but they have implementation-specific behaviors that can cause bugs if you’re not careful. The shell utilities version is in [getting the directory path and file name in bash](/how-to-get-the-directory-path-and-file-name-from-a-absolute-path-in-bash-on-linux/).
 
 ## Using dirname() and basename()
 

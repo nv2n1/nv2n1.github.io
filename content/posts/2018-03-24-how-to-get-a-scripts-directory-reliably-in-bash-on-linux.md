@@ -1,7 +1,7 @@
 ---
 title: "Finding a Bash Script\u2019s Directory Reliably"
 date: 2018-03-24 11:49:30 +0000
-modified: 2026-04-12 16:09:52 +0000
+modified: 2026-12-06 06:00:00 +0000
 author: "Eric Ma"
 authors: [zma]
 layout: post
@@ -10,7 +10,7 @@ canonical: /how-to-get-a-scripts-directory-reliably-in-bash-on-linux/
 url: /how-to-get-a-scripts-directory-reliably-in-bash-on-linux/
 ---
 
-Getting the directory path of a running script is a common requirement in bash, whether you’re sourcing files, building paths to config directories, or navigating relative to the script itself. The naive approach often fails with symbolic links or when the script is sourced rather than executed directly.
+Getting the directory path of a running script is a common requirement in bash, whether you’re sourcing files, building paths to config directories, or navigating relative to the script itself. The naive approach often fails with symbolic links or when the script is sourced rather than executed directly. Background on both cases: [getting a bash script's own path](/how-to-get-bash-scripts-own-path/) and [getting a sourced script's path](/how-to-get-the-scripts-own-path-in-sourced-bash-script/).
 
 ## The Problem
 

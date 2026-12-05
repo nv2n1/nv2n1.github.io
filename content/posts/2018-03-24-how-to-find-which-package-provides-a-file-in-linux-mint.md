@@ -1,7 +1,7 @@
 ---
 title: "How to Find Which Package Provides a File in Ubuntu and Debian"
 date: 2018-03-24 11:42:25 +0000
-modified: 2026-04-12 16:53:38 +0000
+modified: 2026-12-06 06:00:00 +0000
 author: "Eric Ma"
 authors: [zma]
 layout: post
@@ -16,7 +16,7 @@ The most straightforward way to identify which installed package provides a spec
 dpkg -S /path/to/the/file
 ```
 
-The `-S` flag searches for a filename pattern across all installed packages. This works for any file path in your system, whether it’s a binary, library, configuration file, or anything else.
+The `-S` flag searches for a filename pattern across all installed packages. This works for any file path in your system, whether it’s a binary, library, configuration file, or anything else. On Red Hat/Fedora systems, see [rpm and dnf package file queries](/query-installed-files-from-package-and-package-for-installed-file-in-fedora/) and [searching installable packages for a file](/how-to-find-which-package-can-be-installed-for-a-file-like-yum-provides/).
 
 ### Searching for command binaries
 

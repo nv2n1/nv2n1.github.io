@@ -1,7 +1,7 @@
 ---
 title: "Remove Trailing Slashes from Bash Path Variables"
 date: 2018-03-24 11:49:34 +0000
-modified: 2026-04-12 16:03:38 +0000
+modified: 2026-12-06 06:00:00 +0000
 author: "Eric Ma"
 authors: [zma]
 layout: post
@@ -10,7 +10,7 @@ canonical: /how-to-remove-trailing-in-path-in-bash/
 url: /how-to-remove-trailing-in-path-in-bash/
 ---
 
-When accepting path input in Bash scripts, users might provide `/path/to/dir/` or `/path/to/dir`. Normalizing these to a consistent format without the trailing slash is a common requirement.
+When accepting path input in Bash scripts, users might provide `/path/to/dir/` or `/path/to/dir`. Normalizing these to a consistent format without the trailing slash is a common requirement. For splitting paths into directory and file instead, see [getting the directory path and file name from an absolute path](/how-to-get-the-directory-path-and-file-name-from-a-absolute-path-in-bash-on-linux/).
 
 ## The Problem
 
