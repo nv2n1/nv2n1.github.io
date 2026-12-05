@@ -7,18 +7,6 @@ canonical: https://www.systutorials.com/tools/bbeditor/
 <script src="./jquery.min.js"></script>
 <script src="./jquery.wysibb.min.js"></script>
 <link rel="stylesheet" href="./theme/st/wbbtheme.css">
-<style>
-.ad-bb-editor {
-  margin-top: 1rem;
-  margin-bottom: 1rem;
-}
-@media (min-width: 801px) {
-  .ad-bb-editor {
-    margin-top: 2rem;
-    margin-bottom: 2rem;
-  }
-}
-</style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5988258742963952"
      crossorigin="anonymous"></script>
 <script>
@@ -33,18 +21,6 @@ $(document).ready(function() {
 
 <textarea id="editor"></textarea>
 
-<div class="ad-bb-editor">
-<!-- bb-code-editor-1 -->
-<ins class="adsbygoogle"
-     style="display:block;width:100%"
-     data-ad-client="ca-pub-5988258742963952"
-     data-ad-slot="4712122667"
-     data-ad-format="auto"
-     data-full-width-responsive="true"></ins>
-<script>
-     (adsbygoogle = window.adsbygoogle || []).push({});
-</script>
-</div>
 <h2>BB Code Editor shortcuts</h2>
 <ul>
 <li><b>Bold</b>: ctrl + b</li>
