@@ -1,7 +1,7 @@
 ---
 title: "How to Update String Values in MySQL Tables"
 date: 2018-03-24 08:17:32 +0000
-modified: 2026-04-12 16:37:09 +0000
+modified: 2026-12-06 13:00:00 +0000
 author: "Q A"
 authors: [qa]
 layout: post
@@ -10,7 +10,7 @@ canonical: /how-to-change-strings-in-mysql-tables/
 url: /how-to-change-strings-in-mysql-tables/
 ---
 
-To replace strings across one or more columns in MySQL tables, use the `REPLACE()` function with an `UPDATE` statement. This is useful when migrating domains, fixing URLs, updating API endpoints, or correcting data patterns at scale.
+To replace strings across one or more columns in MySQL tables, use the `REPLACE()` function with an `UPDATE` statement. This is useful when migrating domains, fixing URLs, updating API endpoints, or correcting data patterns at scale. Related MySQL how-to: [checking and changing a table's storage engine](/how-to-find-out-and-change-the-storage-engine-of-tables-in-mysql/).
 
 ## Basic Syntax
 

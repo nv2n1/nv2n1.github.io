@@ -1,7 +1,7 @@
 ---
 title: "Extracting Substrings at Word Boundaries in PHP"
 date: 2018-03-24 11:53:54 +0000
-modified: 2026-04-11 17:39:14 +0000
+modified: 2026-12-06 13:00:00 +0000
 author: "Eric Ma"
 authors: [zma]
 layout: post
@@ -10,7 +10,7 @@ canonical: /how-to-get-a-substring-at-words-boundaries-in-php/
 url: /how-to-get-a-substring-at-words-boundaries-in-php/
 ---
 
-When truncating strings, you often need to avoid cutting off in the middle of a word. The naive `substr()` approach will break words, so you need logic to backtrack to the previous word boundary.
+When truncating strings, you often need to avoid cutting off in the middle of a word. The naive `substr()` approach will break words, so you need logic to backtrack to the previous word boundary. For the Python-side string splitting, see [splitting a string by a string in Python](/how-to-split-a-string-by-string-in-python/).
 
 ## The problem
 

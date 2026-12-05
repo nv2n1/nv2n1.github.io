@@ -1,7 +1,7 @@
 ---
 title: "Checking and Changing MySQL Table Storage Engines"
 date: 2018-03-24 08:17:32 +0000
-modified: 2026-04-13 00:02:13 +0000
+modified: 2026-12-06 13:00:00 +0000
 author: "Q A"
 authors: [qa]
 layout: post
@@ -10,7 +10,7 @@ canonical: /how-to-find-out-and-change-the-storage-engine-of-tables-in-mysql/
 url: /how-to-find-out-and-change-the-storage-engine-of-tables-in-mysql/
 ---
 
-To check which storage engine a table uses, query the `information_schema` database:
+To check which storage engine a table uses, query the `information_schema` database. For another common MySQL maintenance task, see [changing strings in MySQL tables](/how-to-change-strings-in-mysql-tables/):
 
 ``` sql
 SELECT ENGINE
