@@ -1,7 +1,7 @@
 ---
 title: "Managing VirtualBox VMs from the Linux Command Line"
 date: 2020-02-29 12:47:30 +0000
-modified: 2026-04-11 17:38:18 +0000
+modified: 2026-12-05 23:00:00 +0000
 author: "David Yang"
 authors: [davidyang]
 layout: post
@@ -15,6 +15,8 @@ View all virtual machines registered with VirtualBox:
 ``` bash
 vboxmanage list vms
 ```
+
+For installing VirtualBox itself (and VMware Player) on Fedora, see [installing, running, and uninstalling VMware Player and VirtualBox](/how-to-install-run-and-uninstall-vmware-player-and-virtualbox-on-fedora-linux/).
 
 Output example:
 

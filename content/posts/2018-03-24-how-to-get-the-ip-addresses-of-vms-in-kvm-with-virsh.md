@@ -1,7 +1,7 @@
 ---
 title: "Retrieving VM IP Addresses in KVM with virsh"
 date: 2018-03-24 11:51:02 +0000
-modified: 2026-04-12 16:59:09 +0000
+modified: 2026-12-05 23:00:00 +0000
 author: "Weiwei Jia"
 authors: [harryxiyou]
 layout: post
@@ -10,7 +10,7 @@ canonical: /how-to-get-the-ip-addresses-of-vms-in-kvm-with-virsh/
 url: /how-to-get-the-ip-addresses-of-vms-in-kvm-with-virsh/
 ---
 
-When you create VMs in KVM, they’re typically assigned IP addresses via DHCP. Finding those addresses so you can SSH in requires a few steps. Here are the practical approaches.
+When you create VMs in KVM, they’re typically assigned IP addresses via DHCP. Finding those addresses so you can SSH in requires a few steps. Here are the practical approaches. For the connection itself, see [getting started with SSH](/howto-ssh-to-linux-hosts-for-beginners/).
 
 ## Using virsh domiflist and ARP
 

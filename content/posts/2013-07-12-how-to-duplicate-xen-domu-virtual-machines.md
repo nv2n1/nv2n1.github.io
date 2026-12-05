@@ -1,7 +1,7 @@
 ---
 title: "How to Clone Xen DomU Virtual Machines"
 date: 2013-07-12 16:31:50 +0000
-modified: 2026-04-12 17:00:34 +0000
+modified: 2026-12-05 23:00:00 +0000
 author: "Eric Ma"
 authors: [zma]
 layout: post
@@ -10,7 +10,7 @@ canonical: /how-to-duplicate-xen-domu-virtual-machines/
 url: /how-to-duplicate-xen-domu-virtual-machines/
 ---
 
-Xen remains in active production use (particularly in cloud infrastructure like AWS EC2 and Citrix Hypervisor), though KVM has become the standard hypervisor for most Linux distributions. If you’re managing legacy Xen deployments, this guide covers the essential steps for cloning VBD-based DomU instances.
+Xen remains in active production use (particularly in cloud infrastructure like AWS EC2 and Citrix Hypervisor), though KVM has become the standard hypervisor for most Linux distributions. If you’re managing legacy Xen deployments, this guide covers the essential steps for cloning VBD-based DomU instances. For LVM-backed guests, snapshots are faster: see [duplicating LVM-backed Xen DomU](/duplicating-lvm-backed-xen-domu/).
 
 ## Prerequisites
 
