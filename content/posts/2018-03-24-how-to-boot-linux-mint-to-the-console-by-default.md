@@ -1,7 +1,7 @@
 ---
 title: "Boot Linux Mint into Console Mode by Default"
 date: 2018-03-24 11:42:44 +0000
-modified: 2026-04-12 16:09:56 +0000
+modified: 2026-12-05 16:00:00 +0000
 author: "Eric Ma"
 authors: [zma]
 layout: post
@@ -10,7 +10,7 @@ canonical: /how-to-boot-linux-mint-to-the-console-by-default/
 url: /how-to-boot-linux-mint-to-the-console-by-default/
 ---
 
-Linux Mint defaults to graphical mode, but you can boot directly to the console if you prefer a text-only environment or need to troubleshoot display issues. There are two main approaches: using GRUB parameters or disabling the display manager entirely.
+Linux Mint defaults to graphical mode, but you can boot directly to the console if you prefer a text-only environment or need to troubleshoot display issues. There are two main approaches: using GRUB parameters or disabling the display manager entirely. On systemd-based Mint, the [boot target method](/change-systemd-boot-target-linux/) is a third option.
 
 ## Method 1: Add the `text` kernel parameter (GRUB)
 

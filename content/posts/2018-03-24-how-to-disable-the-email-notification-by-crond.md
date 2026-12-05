@@ -1,7 +1,7 @@
 ---
 title: "Disable Cron Email Notifications: A Practical Guide"
 date: 2018-03-24 11:40:17 +0000
-modified: 2026-04-12 16:58:05 +0000
+modified: 2026-12-05 16:00:00 +0000
 author: "Eric Ma"
 authors: [zma]
 layout: post
@@ -10,7 +10,7 @@ canonical: /how-to-disable-the-email-notification-by-crond/
 url: /how-to-disable-the-email-notification-by-crond/
 ---
 
-By default, crond sends email notifications whenever a cron job produces output or encounters an error. For high-volume cron jobs or systems without a mail server, you’ll want to disable these notifications.
+By default, crond sends email notifications whenever a cron job produces output or encounters an error. For high-volume cron jobs or systems without a mail server, you’ll want to disable these notifications. To control cron's other environment variables, see [running cron jobs with environment variables](/run-cron-jobs-with-environmental-variables-for-an-account/).
 
 ## Redirect output to /dev/null
 

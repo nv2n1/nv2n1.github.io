@@ -1,7 +1,7 @@
 ---
 title: "Switching Linux Systemd Boot Targets"
 date: 2016-09-17 02:15:12 +0000
-modified: 2026-04-11 16:21:27 +0000
+modified: 2026-12-05 16:00:00 +0000
 author: "Eric Ma"
 authors: [zma]
 layout: post
@@ -21,6 +21,8 @@ Systemd replaced traditional init on most modern Linux distributions, shifting t
 | 6        | `reboot.target`     | Reboot              |
 
 The two targets you’ll use most are `multi-user.target` (CLI only) and `graphical.target` (desktop environment).
+
+Distro-specific walk-throughs: [Fedora runlevels](/changing-systemd-runlevel-on-fedora-linux/), [booting straight to console (runlevel 3)](/how-to-configure-systemd-to-boot-linux-to-console-mode-runlevel-3/), [Ubuntu text mode](/how-to-make-ubuntu-linux-boot-to-text-mode/), and [Linux Mint console mode](/how-to-boot-linux-mint-to-the-console-by-default/).
 
 ## Checking the Current Target
 

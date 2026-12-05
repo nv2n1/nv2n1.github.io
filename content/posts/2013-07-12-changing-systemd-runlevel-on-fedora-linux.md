@@ -1,7 +1,7 @@
 ---
 title: "How to Change Systemd Targets on Fedora Linux"
 date: 2013-07-12 16:32:32 +0000
-modified: 2026-04-12 16:06:44 +0000
+modified: 2026-12-05 16:00:00 +0000
 author: "Eric Ma"
 authors: [zma]
 layout: post
@@ -10,7 +10,7 @@ canonical: /changing-systemd-runlevel-on-fedora-linux/
 url: /changing-systemd-runlevel-on-fedora-linux/
 ---
 
-Fedora switched to systemd for service management years ago, replacing the traditional `/etc/inittab` file with a target-based system. While `systemctl set-default` is the standard approach, understanding the manual method gives you insight into how systemd actually manages boot targets.
+Fedora switched to systemd for service management years ago, replacing the traditional `/etc/inittab` file with a target-based system. While `systemctl set-default` is the standard approach, understanding the manual method gives you insight into how systemd actually manages boot targets. For a general guide to targets and `systemctl set-default`, see [Changing systemd boot targets](/change-systemd-boot-target-linux/).
 
 ## Systemd Targets vs. Legacy Runlevels
 
