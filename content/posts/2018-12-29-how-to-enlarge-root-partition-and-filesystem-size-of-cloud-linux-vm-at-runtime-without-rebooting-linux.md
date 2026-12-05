@@ -1,7 +1,7 @@
 ---
 title: "Expanding Root Partition on Cloud Linux VMs Without Rebooting"
 date: 2018-12-29 06:23:57 +0000
-modified: 2026-04-11 15:42:56 +0000
+modified: 2026-12-05 22:00:00 +0000
 author: "Eric Ma"
 authors: [zma]
 layout: post
@@ -16,7 +16,7 @@ Before expanding your root partition and filesystem:
 - Have root access to the VM.
 - Ensure your cloud provider has already expanded the underlying block device (EBS volume for AWS, persistent disk for GCP, managed disk for Azure). This post covers making Linux recognize and use that expanded space.
 
-This procedure works on modern Linux distributions with ext4, XFS, or Btrfs filesystems. Examples use Ubuntu 24.04 LTS on AWS EC2 with NVMe storage, but the steps apply across providers.
+This procedure works on modern Linux distributions with ext4, XFS, or Btrfs filesystems. Examples use Ubuntu 24.04 LTS on AWS EC2 with NVMe storage, but the steps apply across providers. The classic LVM + ext4 version of this task is covered in [extending a mounted ext4 filesystem on LVM](/extending-a-mounted-ext4-file-system-on-lvm-in-linux/).
 
 ## Verify Current Disk Usage
 

@@ -1,7 +1,7 @@
 ---
 title: "Safely Shrinking Ext4 Filesystems on LVM"
 date: 2015-01-09 08:04:32 +0000
-modified: 2026-04-11 16:22:06 +0000
+modified: 2026-12-05 22:00:00 +0000
 author: "Eric Ma"
 authors: [zma]
 layout: post
@@ -10,7 +10,7 @@ canonical: /shrinking-a-ext4-file-system-on-lvm-in-linux/
 url: /shrinking-a-ext4-file-system-on-lvm-in-linux/
 ---
 
-Shrinking an ext4 filesystem on LVM is riskier than expanding: it requires the filesystem offline and careful size planning. The operation can take hours on large volumes, and mistakes can destroy data. This guide walks through the safe path with verification at each step.
+Shrinking an ext4 filesystem on LVM is riskier than expanding: it requires the filesystem offline and careful size planning. The operation can take hours on large volumes, and mistakes can destroy data. This guide walks through the safe path with verification at each step. For the opposite direction (online extension), see [extending a mounted ext4 filesystem on LVM](/extending-a-mounted-ext4-file-system-on-lvm-in-linux/).
 
 ## Prerequisites
 

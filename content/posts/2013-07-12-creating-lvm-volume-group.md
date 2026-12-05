@@ -1,7 +1,7 @@
 ---
 title: "Managing LVM Volume Groups: Setup and Configuration"
 date: 2013-07-12 16:32:19 +0000
-modified: 2026-04-12 17:00:17 +0000
+modified: 2026-12-05 22:00:00 +0000
 author: "Eric Ma"
 authors: [zma]
 layout: post
@@ -10,7 +10,7 @@ canonical: /creating-lvm-volume-group/
 url: /creating-lvm-volume-group/
 ---
 
-LVM (Logical Volume Manager) lets you combine multiple physical disks into flexible storage pools. This guide covers creating a volume group from multiple disk partitions: a common setup for servers that need flexible storage allocation across Xen guests, databases, or other demanding workloads.
+LVM (Logical Volume Manager) lets you combine multiple physical disks into flexible storage pools. This guide covers creating a volume group from multiple disk partitions: a common setup for servers that need flexible storage allocation across Xen guests, databases, or other demanding workloads. For the full LVM picture (PVs, VGs, LVs), see [managing LVM](/managing-lvm/); once the VG exists, grow it with [extending a LVM volume group](/extending-a-lvm-volume-group/).
 
 ## Prerequisites
 
