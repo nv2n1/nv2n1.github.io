@@ -1,7 +1,7 @@
 ---
 title: "Converting Epoch Timestamps to Readable Dates in Python"
 date: 2018-03-24 11:52:20 +0000
-modified: 2026-04-12 16:45:02 +0000
+modified: 2026-12-05 20:00:00 +0000
 author: "Q A"
 authors: [qa]
 layout: post
@@ -10,7 +10,7 @@ canonical: /how-to-convert-epoch-timestamp-to-human-readable-date-format-in-pyth
 url: /how-to-convert-epoch-timestamp-to-human-readable-date-format-in-python/
 ---
 
-Epoch timestamps (seconds since January 1, 1970 UTC) are common in logs, databases, and APIs. Python’s `datetime` module handles conversion cleanly.
+Epoch timestamps (seconds since January 1, 1970 UTC) are common in logs, databases, and APIs. Python’s `datetime` module handles conversion cleanly. To get the current timestamp first, see [getting the epoch timestamp in Python](/how-to-get-the-epoch-timestamp-in-python/); for the command-line equivalent, see [converting epoch timestamps in bash](/how-to-convert-epoch-timestamp-to-human-readable-date-format-in-bash/).
 
 ## Basic Conversion
 

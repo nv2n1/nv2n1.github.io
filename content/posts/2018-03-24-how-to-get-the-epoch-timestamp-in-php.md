@@ -1,7 +1,7 @@
 ---
 title: "Getting Epoch Timestamps in PHP"
 date: 2018-03-24 11:52:16 +0000
-modified: 2026-04-12 16:57:41 +0000
+modified: 2026-12-05 20:00:00 +0000
 author: "Q A"
 authors: [qa]
 layout: post
@@ -10,7 +10,7 @@ canonical: /how-to-get-the-epoch-timestamp-in-php/
 url: /how-to-get-the-epoch-timestamp-in-php/
 ---
 
-The epoch timestamp (also called Unix time) represents the number of seconds since January 1, 1970, 00:00:00 UTC. PHP provides several straightforward methods to obtain this value.
+The epoch timestamp (also called Unix time) represents the number of seconds since January 1, 1970, 00:00:00 UTC. PHP provides several straightforward methods to obtain this value. To convert epoch values back to readable dates, see [converting epoch timestamps to human-readable dates](/how-to-convert-epoch-timestamp-to-human-readable-date-format-in-bash/).
 
 ## Using time()
 

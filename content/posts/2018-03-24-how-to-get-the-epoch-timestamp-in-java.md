@@ -1,7 +1,7 @@
 ---
 title: "Getting the Current Epoch Timestamp in Java"
 date: 2018-03-24 11:52:19 +0000
-modified: 2026-04-12 16:03:54 +0000
+modified: 2026-12-05 20:00:00 +0000
 author: "Q A"
 authors: [qa]
 layout: post
@@ -10,7 +10,7 @@ canonical: /how-to-get-the-epoch-timestamp-in-java/
 url: /how-to-get-the-epoch-timestamp-in-java/
 ---
 
-Java provides multiple ways to get the current time as an epoch value. The right approach depends on whether you need milliseconds, seconds, or nanosecond precision, and whether you’re working with UTC or time zones.
+Java provides multiple ways to get the current time as an epoch value. The right approach depends on whether you need milliseconds, seconds, or nanosecond precision, and whether you’re working with UTC or time zones. To format epoch values as dates on the command line, see [converting epoch timestamps to human-readable dates](/how-to-convert-epoch-timestamp-to-human-readable-date-format-in-bash/).
 
 ## Using Instant for UTC timestamps
 

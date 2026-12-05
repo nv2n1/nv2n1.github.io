@@ -1,7 +1,7 @@
 ---
 title: "Converting Unix Timestamps in C"
 date: 2018-03-24 11:52:20 +0000
-modified: 2026-04-12 16:52:49 +0000
+modified: 2026-12-05 20:00:00 +0000
 author: "Q A"
 authors: [qa]
 layout: post
@@ -10,7 +10,7 @@ canonical: /how-to-get-the-epoch-timestamp-in-c/
 url: /how-to-get-the-epoch-timestamp-in-c/
 ---
 
-The epoch timestamp (seconds since January 1, 1970 UTC) is fundamental for Unix timekeeping. Every process needs reliable time access, whether for logging, scheduling, or benchmarking.
+The epoch timestamp (seconds since January 1, 1970 UTC) is fundamental for Unix timekeeping. Every process needs reliable time access, whether for logging, scheduling, or benchmarking. To convert epoch values back to readable dates, see [converting epoch timestamps to human-readable dates](/how-to-convert-epoch-timestamp-to-human-readable-date-format-in-bash/).
 
 ## Basic Second-Level Precision
 
