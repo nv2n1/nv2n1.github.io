@@ -1,5 +1,5 @@
 ---
-title: "Colossus: Google\u2019s Next-Generation Distributed File System"
+title: "Colossus: Google's Next-Generation Distributed File System"
 date: 2012-11-30 01:27:47 +0000
 modified: 2026-04-12 04:39:58 +0000
 author: "Eric Ma"

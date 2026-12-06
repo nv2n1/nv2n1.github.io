@@ -1,5 +1,5 @@
 ---
-title: "Why `dd` Doesn\u2019t Support Arithmetic in Parameters"
+title: "Why `dd` Doesn't Support Arithmetic in Parameters"
 date: 2018-03-24 11:49:34 +0000
 modified: 2026-12-05 17:00:00 +0000
 author: "Weiwei Jia"

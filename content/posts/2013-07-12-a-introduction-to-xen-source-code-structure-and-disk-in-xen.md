@@ -1,5 +1,5 @@
 ---
-title: "Understanding Xen\u2019s Codebase Architecture"
+title: "Understanding Xen's Codebase Architecture"
 date: 2013-07-12 16:32:18 +0000
 modified: 2026-04-12 04:41:21 +0000
 author: "Eric Ma"

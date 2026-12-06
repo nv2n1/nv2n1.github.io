@@ -1,5 +1,5 @@
 ---
-title: "Linux Kernel\u2019s taskstats: Per-Task Performance Metrics"
+title: "Linux Kernel's taskstats: Per-Task Performance Metrics"
 date: 2017-02-14 01:56:21 +0000
 modified: 2026-04-11 16:21:17 +0000
 author: "Weiwei Jia"

@@ -1,5 +1,5 @@
 ---
-title: "Finding Your Bash Script\u2019s Location: $0 vs ${BASH_SOURCE[0]}"
+title: "Finding Your Bash Script's Location: $0 vs ${BASH_SOURCE[0]}"
 date: 2016-02-13 17:49:58 +0000
 modified: 2026-12-06 01:00:00 +0000
 author: "Eric Ma"

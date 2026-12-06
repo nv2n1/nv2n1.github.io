@@ -1,5 +1,5 @@
 ---
-title: "Getting Started with Git: A Beginner\u2019s Guide"
+title: "Getting Started with Git: A Beginner's Guide"
 date: 2013-07-12 16:32:25 +0000
 modified: 2026-12-06 08:00:00 +0000
 author: "Eric Ma"

@@ -1,5 +1,5 @@
 ---
-title: "Fedora \u4e2d\u6587\u5b57\u4f53\u914d\u7f6e\u6307\u5357"
+title: "Fedora 中文字体配\u7f6e\u6307\u5357"
 date: 2013-07-12 16:31:44 +0000
 modified: 2026-04-13 01:03:51 +0000
 author: "Eric Ma"
