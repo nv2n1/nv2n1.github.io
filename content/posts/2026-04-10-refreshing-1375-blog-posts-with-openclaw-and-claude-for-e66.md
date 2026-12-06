@@ -1,5 +1,5 @@
 ---
-title: "Refreshing 1,375 Blog Posts with OpenClaw and Claude for \u20ac66"
+title: "Refreshing 1,375 Blog Posts with OpenClaw and Claude for €66"
 date: 2026-04-10 16:12:24 +0000
 modified: 2026-04-13 16:34:38 +0000
 author: "Eric Ma"
