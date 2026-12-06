@@ -119,7 +119,7 @@ This uses `std::remove_if()` with a lambda to handle any combination of carriage
 | remove_if + lambda | Fast  | Custom predicates        | In-place           |
 | regex_replace      | Slow  | Pattern matching         | Creates new string |
 
-Use erase-remove for newlines. Use regex only when you need pattern matching that justify the cost.
+Use erase-remove for newlines. Use regex only when you need pattern matching that justifies the cost.
 
 ## Practical Tips and Common Gotchas
 
