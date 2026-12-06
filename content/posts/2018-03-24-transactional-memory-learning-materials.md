@@ -71,7 +71,7 @@ Compile with: `gcc -fgnu-tm program.c -o program`
 ### Online Courses and Talks
 
 - MIT OpenCourseWare's "Performance Engineering of Software Systems" includes TM segments
-- ACPM (Association for Computing Machinery) offers archived conference talks on TM implementations
+- ACM (Association for Computing Machinery) offers archived conference talks on TM implementations
 - YouTube recordings from ISCA and ASPLOS conferences feature transactional memory sessions
 
 ### Key Concepts to Master

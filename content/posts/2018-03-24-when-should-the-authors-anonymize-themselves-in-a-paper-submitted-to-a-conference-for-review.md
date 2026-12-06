@@ -28,7 +28,7 @@ When should the authors anonymize themselves in a paper submitted to a conferenc
 
 - **Double-blind** describes an especially stringent way of conducting an experiment which attempts to eliminate subjective, unrecognized biases carried by an experiment's subjects (usually human) and conductors. <a href="https://en.wikipedia.org/wiki/Blind_experiment" rel="nofollow noopener" target="_blank">Wikipedia</a>
 
-**In summary**, "peer reviewed" means that your paper will be reviewed by one ore more reviewers before being accepted/published. If the peer review process is single-blind or double-blind, you should anonymize yourselves.
+**In summary**, "peer reviewed" means that your paper will be reviewed by one or more reviewers before being accepted/published. If the peer review process is single-blind or double-blind, you should anonymize yourselves.
 
 How and what to anonymize for papers depends on the conference/journal's requirement. For a general reference, you may take a look at the Section "Anonymizing rules" of SOSP 2013's <a href="https://web.archive.org/web/20180122124058/http://sigops.org:80/sosp/sosp13/submission.html" rel="nofollow noopener" target="_blank">"Submission Guidelines"</a>:
 

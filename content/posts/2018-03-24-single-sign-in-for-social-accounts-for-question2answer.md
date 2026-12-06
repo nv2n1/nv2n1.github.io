@@ -33,7 +33,7 @@ Then navigate to **Admin \> Plugins** in your Q2A dashboard and activate it.
 
     - **Google**: Create credentials at <a href="https://console.cloud.google.com" rel="nofollow noopener" target="_blank">Google Cloud Console</a>
     - **Facebook**: Register at <a href="https://developers.facebook.com" rel="nofollow noopener" target="_blank">Facebook Developers</a>
-    - **GitHub**: Create a OAuth app at <a href="https://github.com/settings/developers" rel="nofollow noopener" target="_blank">GitHub Settings</a>
+    - **GitHub**: Create an OAuth app at <a href="https://github.com/settings/developers" rel="nofollow noopener" target="_blank">GitHub Settings</a>
 
 2.  In the plugin settings, add your Client ID and Client Secret for each provider
 

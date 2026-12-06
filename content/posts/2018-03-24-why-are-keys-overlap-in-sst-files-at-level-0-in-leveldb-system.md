@@ -42,7 +42,7 @@ Now Level 0 contains overlapping ranges:
 - SSTable \#1 covers keys \[1–9\]
 - SSTable \#2 covers keys \[1–90\]
 
-Both files contain the key "1" and "2" with potentially different values: that's the overlap.
+Both files contain the keys "1" and "2" with potentially different values: that's the overlap.
 
 ## How Compaction Resolves Overlaps
 
