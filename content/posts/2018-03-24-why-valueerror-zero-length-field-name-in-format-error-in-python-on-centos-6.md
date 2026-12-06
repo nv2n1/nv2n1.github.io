@@ -1,5 +1,5 @@
 ---
-title: "ValueError: zero length field name in format \u2013 Python fix"
+title: "ValueError: zero length field name in format – Python fix"
 date: 2018-03-24 11:54:13 +0000
 modified: 2026-04-12 06:45:09 +0000
 author: "Eric Ma"

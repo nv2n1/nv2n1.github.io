@@ -1,5 +1,5 @@
 ---
-title: "How to Get a Process\u2019s Parent ID in Python"
+title: "How to Get a Process's Parent ID in Python"
 date: 2018-03-24 11:52:54 +0000
 modified: 2026-12-06 02:00:00 +0000
 author: "Q A"
