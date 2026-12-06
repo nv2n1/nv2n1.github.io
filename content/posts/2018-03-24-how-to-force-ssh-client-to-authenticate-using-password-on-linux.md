@@ -79,7 +79,7 @@ When testing authentication, enable verbose output to see which methods are atte
 ssh -vv -o PreferredAuthentications=password username@host
 ```
 
-The `-vv` flag shows detailed connection information, including which authentication methods succeed or fail. This is invaluable for diagnosing why a particular method isn’t working.
+The `-vv` flag shows detailed connection information, including which authentication methods succeed or fail. This is invaluable for diagnosing why a particular method isn't working.
 
 ## Network Diagnostic Commands
 

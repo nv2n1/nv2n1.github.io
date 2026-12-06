@@ -77,7 +77,7 @@ perlre - Perl regular expressions
  $foo =~ m/th(is|at) thing/
 </pre> 
 
- is TRUE if and only if <tt>$foo</tt> contains either the sequence <tt>&quot;this thing&quot;</tt> or the sequence <tt>&quot;that thing&quot;</tt>. The portions of the string that match the portions of the pattern enclosed in parentheses are normally made available separately for use later in the pattern, substitution, or program. This is called ``capturing'', and it can get complicated. See ``Capture groups''. 
+ is TRUE if and only if <tt>$foo</tt> contains either the sequence <tt>&quot;this thing&quot;</tt> or the sequence <tt>&quot;that thing&quot;</tt>. The portions of the string that match the portions of the pattern enclosed in parentheses are normally made available separately for use later in the pattern, substitution, or program. This is called ``capturing'', and it can get complicated. See ``Capture groups''. 
 
  The first alternative includes everything from the last pattern delimiter (<tt>&quot;(&quot;</tt>, <tt>&quot;(?:&quot;</tt> (described later), <i>etc</i>. or the beginning of the pattern) up to the first <tt>&quot;|&quot;</tt>, and the last alternative contains everything from the last <tt>&quot;|&quot;</tt> to the next closing pattern delimiter. That's why it's common practice to include alternatives in parentheses: to minimize confusion about where they start and end. 
 
@@ -143,7 +143,7 @@ PURPOSE WHERE
 
  In double-quotish context, as is usually the case, you need to be careful about <tt>&quot;$&quot;</tt> and the non-metacharacter <tt>&quot;@&quot;</tt>. Those could interpolate variables, which may or may not be what you intended. 
 
- These rules were designed for compactness of expression, rather than legibility and maintainability. The ``/x and /xx'' pattern modifiers allow you to insert white space to improve readability. And use of <tt>&quot;re 'strict'&quot;</tt> adds extra checking to catch some typos that might silently compile into something unintended. 
+ These rules were designed for compactness of expression, rather than legibility and maintainability. The ``/x and /xx'' pattern modifiers allow you to insert white space to improve readability. And use of <tt>&quot;re 'strict'&quot;</tt> adds extra checking to catch some typos that might silently compile into something unintended. 
 
  By default, the <tt>&quot;^&quot;</tt> character is guaranteed to match only the beginning of the string, the <tt>&quot;$&quot;</tt> character only the end (or before the newline at the end), and Perl does certain optimizations with the assumption that the string contains only one line. Embedded newlines will not be matched by <tt>&quot;^&quot;</tt> or <tt>&quot;$&quot;</tt>. You may, however, wish to treat a string as a multi-line buffer, such that the <tt>&quot;^&quot;</tt> will match after any newline within the string (except if the newline is the last character in the string), and <tt>&quot;$&quot;</tt> will match before any newline. At the cost of a little more overhead, you can do this by using the &quot;<tt>&quot;/m&quot;</tt>&quot; modifier on the pattern match operator. (Older programs did this by setting <tt>$*</tt>, but this option was removed in perl 5.10.) 
 

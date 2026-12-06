@@ -10,7 +10,7 @@ canonical: /how-to-match-multiple-lines-using-regex-in-perl-one-liners/
 url: /how-to-match-multiple-lines-using-regex-in-perl-one-liners/
 ---
 
-Perl one-liners are powerful for text processing, but by default the `-p` and `-n` options process input line by line. When you need to match patterns across multiple lines, you’ll hit limitations because `\s` doesn’t match newlines by default, and the record separator is set to `\n`. The grep-side equivalent: [matching consecutive lines with grep](/how-to-grep-2-lines-using-grep-in-linux/).
+Perl one-liners are powerful for text processing, but by default the `-p` and `-n` options process input line by line. When you need to match patterns across multiple lines, you'll hit limitations because `\s` doesn't match newlines by default, and the record separator is set to `\n`. The grep-side equivalent: [matching consecutive lines with grep](/how-to-grep-2-lines-using-grep-in-linux/).
 
 The solution is the `-0777` flag, which changes the record separator to octal 777 (effectively null), allowing Perl to treat the entire input as a single string.
 
@@ -24,7 +24,7 @@ perl -0777 -pe 's/pattern/replacement/g'
 
 ## Practical Example: Removing Empty PRE Tags
 
-Let’s remove `<PRE>` blocks that contain only whitespace, newlines, and `<BR>`/`<HR>` tags:
+Let's remove `<PRE>` blocks that contain only whitespace, newlines, and `<BR>`/`<HR>` tags:
 
 ``` bash
 echo -e "text\n<PRE>\n<BR>\n<HR><HR>\n \n</PRE>more text" | \
@@ -63,7 +63,7 @@ The `s` modifier treats the string as single-line mode, making `.` match newline
 perl -0777 -ne 'print "$1\n" while /([^\n]*(?:\n(?!\n)[^\n]*)*)/g'
 ```
 
-**Remove multi-line comments (/ *…* /):**
+**Remove multi-line comments (/ *...* /):**
 
 ``` perl
 perl -0777 -pe 's|/\*.*?\*/||gs'
@@ -79,9 +79,9 @@ This joins lines that start with non-whitespace to the previous line.
 
 ## Important Considerations
 
-**Memory usage:** `-0777` loads the entire file into memory. For very large files (gigabytes), this can cause problems. For typical log files and configuration files under a few hundred MB, it’s fine.
+**Memory usage:** `-0777` loads the entire file into memory. For very large files (gigabytes), this can cause problems. For typical log files and configuration files under a few hundred MB, it's fine.
 
-**Preserving trailing newlines:** If you want to preserve the file’s final newline, use:
+**Preserving trailing newlines:** If you want to preserve the file's final newline, use:
 
 ``` perl
 perl -0777 -pe 's/pattern/replacement/g; s/\n\z/\n/'
@@ -101,7 +101,7 @@ perl -0$/ -pe 's/pattern/replacement/g'  # Process paragraph by paragraph
 
 ## Comparison with sed and awk
 
-While `sed` has multiline commands (`N`, `D`), Perl one-liners are often clearer for complex multiline patterns. GNU `awk` with `RS=""` can process paragraph mode similarly, but Perl’s regex engine is more flexible for this use case.
+While `sed` has multiline commands (`N`, `D`), Perl one-liners are often clearer for complex multiline patterns. GNU `awk` with `RS=""` can process paragraph mode similarly, but Perl's regex engine is more flexible for this use case.
 
 ## Practical Tips and Common Gotchas
 

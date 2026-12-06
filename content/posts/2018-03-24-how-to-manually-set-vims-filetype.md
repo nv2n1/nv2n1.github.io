@@ -10,7 +10,7 @@ canonical: /how-to-manually-set-vims-filetype/
 url: /how-to-manually-set-vims-filetype/
 ---
 
-Vim’s filetype detection usually works automatically, but sometimes you need to manually override or set the filetype for a specific buffer. This guide covers manual filetype setting, debugging detection issues, and creating custom filetype definitions.
+Vim's filetype detection usually works automatically, but sometimes you need to manually override or set the filetype for a specific buffer. This guide covers manual filetype setting, debugging detection issues, and creating custom filetype definitions.
 
 ## Set Filetype Manually
 
@@ -32,11 +32,11 @@ This immediately applies the syntax highlighting, indentation rules, and plugin 
 :set filetype?
 ```
 
-This displays the current filetype. If it shows `filetype=` (empty), Vim hasn’t detected a type for this file.
+This displays the current filetype. If it shows `filetype=` (empty), Vim hasn't detected a type for this file.
 
 ## Why Detection Fails
 
-Common reasons Vim doesn’t detect the filetype:
+Common reasons Vim doesn't detect the filetype:
 
 - The file has an uncommon or missing extension
 - The file is empty (no content for heuristic analysis)
@@ -187,7 +187,7 @@ vim.filetype.add({
 })
 ```
 
-Neovim’s approach is more structured than Vim’s autocommand method and handles complex patterns like double extensions more reliably.
+Neovim's approach is more structured than Vim's autocommand method and handles complex patterns like double extensions more reliably.
 
 ## Quick Reference
 

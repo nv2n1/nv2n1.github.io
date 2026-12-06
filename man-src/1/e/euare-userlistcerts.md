@@ -5,7 +5,7 @@ name: "euare-userlistcerts"
 section: "1"
 letter: "e"
 url: "/docs/linux/man/1-euare-userlistcerts/"
-description: "euare-userlistcerts – List a user’s signing certificates"
+description: "euare-userlistcerts – List a user's signing certificates"
 ---
 
 <p> euare-userlistcerts &#8211; List a user&#8217;s signing certificates</p>

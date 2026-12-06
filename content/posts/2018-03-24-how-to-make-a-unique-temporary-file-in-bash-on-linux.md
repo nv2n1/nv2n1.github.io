@@ -10,7 +10,7 @@ canonical: /how-to-make-a-unique-temporary-file-in-bash-on-linux/
 url: /how-to-make-a-unique-temporary-file-in-bash-on-linux/
 ---
 
-Temporary files are essential for any non-trivial Bash script. Whether you’re processing data, staging changes, or handling inter-process communication, you need reliable ways to create uniquely-named files that won’t collide with other processes.
+Temporary files are essential for any non-trivial Bash script. Whether you're processing data, staging changes, or handling inter-process communication, you need reliable ways to create uniquely-named files that won't collide with other processes.
 
 ## Using mktemp
 
@@ -23,7 +23,7 @@ echo "Temporary file created at: $tmpfile"
 rm "$tmpfile"
 ```
 
-By default, `mktemp` creates files in `/tmp` with the mode `0600` (readable and writable only by the owner). This is secure: the file won’t be accessible to other users.
+By default, `mktemp` creates files in `/tmp` with the mode `0600` (readable and writable only by the owner). This is secure: the file won't be accessible to other users.
 
 For a template that makes your intent clear:
 
@@ -31,7 +31,7 @@ For a template that makes your intent clear:
 tmpfile=$(mktemp /tmp/myapp.XXXXXX)
 ```
 
-The `X` characters are replaced with random alphanumeric characters. You can use more `X`s for additional entropy if you’re concerned about collisions in high-concurrency scenarios.
+The `X` characters are replaced with random alphanumeric characters. You can use more `X`s for additional entropy if you're concerned about collisions in high-concurrency scenarios.
 
 ## Creating Temporary Directories
 
@@ -86,7 +86,7 @@ This approach keeps related temporary files organized without sacrificing unique
 
 ## Avoiding Common Mistakes
 
-**Don’t use `$$` alone for uniqueness:**
+**Don't use `$$` alone for uniqueness:**
 
 ``` bash
 # Bad: PID alone can collide across multiple runs
@@ -95,7 +95,7 @@ tmpfile="/tmp/data.$$.txt"
 
 Process IDs can be reused rapidly, especially in containerized environments. `mktemp` uses proper randomization.
 
-**Don’t hardcode paths:**
+**Don't hardcode paths:**
 
 ``` bash
 # Bad: what if /tmp is full or doesn't exist?
@@ -109,7 +109,7 @@ Some systems mount `/tmp` with `noexec`. Use `TMPDIR` environment variable or le
 tmpfile=$(mktemp)
 ```
 
-**Don’t forget quoting:**
+**Don't forget quoting:**
 
 ``` bash
 # Bad: if tmpfile contains spaces, the script breaks
@@ -133,7 +133,7 @@ fi
 
 ## Performance Considerations
 
-`mktemp` is extremely lightweight and suitable for creating hundreds of temporary files in a loop. However, if you’re creating thousands of files, consider batching operations:
+`mktemp` is extremely lightweight and suitable for creating hundreds of temporary files in a loop. However, if you're creating thousands of files, consider batching operations:
 
 ``` bash
 tmpdir=$(mktemp -d)

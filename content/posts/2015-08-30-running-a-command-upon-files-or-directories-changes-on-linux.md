@@ -10,7 +10,7 @@ canonical: /running-a-command-upon-files-or-directories-changes-on-linux/
 url: /running-a-command-upon-files-or-directories-changes-on-linux/
 ---
 
-Watching for filesystem changes and triggering actions is essential for development workflows: recompiling after source edits, restarting services when configs update, or running tests during coding. Linux’s inotify subsystem provides kernel-level file monitoring, and `inotifywait` makes it accessible from the command line.
+Watching for filesystem changes and triggering actions is essential for development workflows: recompiling after source edits, restarting services when configs update, or running tests during coding. Linux's inotify subsystem provides kernel-level file monitoring, and `inotifywait` makes it accessible from the command line.
 
 ## Installation
 

@@ -10,7 +10,7 @@ canonical: /how-to-change-an-running-hdfs-clusters-replication-factor/
 url: /how-to-change-an-running-hdfs-clusters-replication-factor/
 ---
 
-When you need to increase data redundancy or reduce storage overhead on a running HDFS cluster, you’ll often need to adjust the replication factor. Before making changes, understand that HDFS replication works differently than you might expect.
+When you need to increase data redundancy or reduce storage overhead on a running HDFS cluster, you'll often need to adjust the replication factor. Before making changes, understand that HDFS replication works differently than you might expect.
 
 ## How HDFS Replication Factor Works
 
@@ -60,7 +60,7 @@ Re-replication happens asynchronously. Monitor progress by checking the NameNode
 ``` bash
 hdfs fsck / -blocks
 ```bash
-This shows block status and replication levels. Look for “Under replicated blocks” to see how many blocks still need additional replicas.
+This shows block status and replication levels. Look for "Under replicated blocks" to see how many blocks still need additional replicas.
 
 ## Performance Considerations
 

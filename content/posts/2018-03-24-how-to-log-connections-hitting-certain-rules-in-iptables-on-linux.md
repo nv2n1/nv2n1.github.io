@@ -26,7 +26,7 @@ The `--log-prefix` makes logs easier to grep and parse. Log level `info` (6) is 
 
 ## Complete SSH rate-limiting example
 
-Here’s a practical firewall configuration that limits new SSH connections and logs those that exceed the threshold:
+Here's a practical firewall configuration that limits new SSH connections and logs those that exceed the threshold:
 
 ``` bash
 for tables in iptables ip6tables; do
@@ -114,8 +114,8 @@ echo "-192.168.1.50" > /proc/net/ipt_recent/SSH
 
 ## Important considerations
 
-- Use `nftables` for new deployments instead of iptables. It’s faster and more maintainable.
-- If you’re running a service (like fail2ban), coordinate rate limiting to avoid conflicts.
+- Use `nftables` for new deployments instead of iptables. It's faster and more maintainable.
+- If you're running a service (like fail2ban), coordinate rate limiting to avoid conflicts.
 - Consider IP whitelisting for trusted administrative access to avoid locking yourself out.
 - Test rules in a non-production environment first, especially if managing remotely.
 - On systems with many IPs hitting SSH, monitor `/proc/net/ipt_recent/SSH` size: it grows with each tracked IP and uses memory.

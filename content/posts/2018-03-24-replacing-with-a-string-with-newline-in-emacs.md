@@ -86,8 +86,8 @@ This avoids opening and replacing in each file manually.
 
 ## Common pitfalls
 
-- Don’t confuse `C-j` (newline/LF) with `C-m` (carriage return/CR): use `C-j` for modern Unix-style line endings
-- In regex mode, `.` doesn’t match newlines; use `\s-` or explicit patterns to match whitespace including newlines if needed
+- Don't confuse `C-j` (newline/LF) with `C-m` (carriage return/CR): use `C-j` for modern Unix-style line endings
+- In regex mode, `.` doesn't match newlines; use `\s-` or explicit patterns to match whitespace including newlines if needed
 - When replacing in large buffers, `query-replace` is safer than `replace-string` to avoid unintended matches
 
 ## 2026 Best Practices and Advanced Techniques

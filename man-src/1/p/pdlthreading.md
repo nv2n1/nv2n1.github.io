@@ -4,7 +4,7 @@ name: "pdlthreading"
 section: "1"
 letter: "p"
 url: "/docs/linux/man/1-pdlthreading/"
-description: "PDL::Threading – Tutorial for PDL’s Threading feature"
+description: "PDL::Threading – Tutorial for PDL's Threading feature"
 ---
 
 <p>PDL::Threading &#8211; Tutorial for PDL&#8217;s Threading feature </p>

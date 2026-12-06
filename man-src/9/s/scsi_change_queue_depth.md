@@ -4,7 +4,7 @@ name: "scsi_change_queue_depth"
 section: "9"
 letter: "s"
 url: "/docs/linux/man/9-scsi_change_queue_depth/"
-description: "scsi_change_queue_depth – change a device’s queue depth"
+description: "scsi_change_queue_depth – change a device's queue depth"
 ---
 
 <p>scsi_change_queue_depth &#8211; change a device&#8217;s queue depth</p>

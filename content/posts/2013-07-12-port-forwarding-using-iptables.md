@@ -10,7 +10,7 @@ canonical: /port-forwarding-using-iptables/
 url: /port-forwarding-using-iptables/
 ---
 
-Port forwarding allows external hosts to reach services inside a private network by mapping traffic from a public address to an internal one. On Linux, this is implemented through iptables rules that modify packet headers as they traverse the kernel’s netfilter framework.
+Port forwarding allows external hosts to reach services inside a private network by mapping traffic from a public address to an internal one. On Linux, this is implemented through iptables rules that modify packet headers as they traverse the kernel's netfilter framework.
 
 Common use cases include exposing HTTP/HTTPS servers from a private LAN to the internet, providing SSH access to internal machines, or redirecting traffic from low-numbered ports (which require root privileges) to higher-numbered ports running as unprivileged users. To route all client traffic through the box rather than just specific ports, see [setting up a gateway with iptables and route](/setting-up-gateway-using-iptables-and-route-on-linux/).
 
@@ -40,7 +40,7 @@ When a port-forwarded packet arrives, it passes through: PREROUTING (nat) → ro
 
 ## Basic Port Forwarding Setup
 
-This example forwards incoming HTTP traffic from a gateway’s public IP to an internal HTTP server.
+This example forwards incoming HTTP traffic from a gateway's public IP to an internal HTTP server.
 
 **Network layout:**
 
@@ -64,7 +64,7 @@ This example forwards incoming HTTP traffic from a gateway’s public IP to an i
 
 - Make it persistent by adding `net.ipv4.ip_forward=1` to `/etc/sysctl.conf` or `/etc/sysctl.d/99-custom.conf`
 
-- Verify it’s enabled: `sysctl net.ipv4.ip_forward`
+- Verify it's enabled: `sysctl net.ipv4.ip_forward`
 
 **iptables rules for this scenario:**
 
@@ -79,7 +79,7 @@ iptables -A FORWARD -i eth0 -o eth1 -p tcp -d 192.168.1.2 --dport 8080 -j ACCEPT
 iptables -A FORWARD -i eth1 -o eth0 -p tcp -s 192.168.1.2 --sport 8080 -j ACCEPT
 ```
 
-The first rule rewrites the destination address from 7.8.9.10:80 to 192.168.1.2:8080. The second and third rules allow the forward and return packets through the filter table’s FORWARD chain (assuming your default policy drops traffic).
+The first rule rewrites the destination address from 7.8.9.10:80 to 192.168.1.2:8080. The second and third rules allow the forward and return packets through the filter table's FORWARD chain (assuming your default policy drops traffic).
 
 If the gateway itself needs to access the forwarded service, add an OUTPUT rule:
 

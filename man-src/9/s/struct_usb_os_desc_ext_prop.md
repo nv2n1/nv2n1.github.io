@@ -5,7 +5,7 @@ name: "struct_usb_os_desc_ext_prop"
 section: "9"
 letter: "s"
 url: "/docs/linux/man/9-struct_usb_os_desc_ext_prop/"
-description: "struct_usb_os_desc_ext_prop – describes one “Extended Property”"
+description: "struct_usb_os_desc_ext_prop – describes one "Extended Property""
 ---
 
 <p>struct_usb_os_desc_ext_prop &#8211; describes one "Extended Property" </p>

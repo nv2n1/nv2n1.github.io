@@ -17,7 +17,7 @@ To map the right Option key to Control:
 1.  Open System Settings
 2.  Navigate to Keyboard → Modifier Keys
 3.  Select your keyboard device (important if you use multiple keyboards)
-4.  Set “Option (⌥)” to “Control (⌃)”
+4.  Set "Option (⌥)" to "Control (⌃)"
 5.  Click Done
 
 **Limitation:** This method remaps *all* instances of the selected key. If you choose Option, both left and right Option keys become Control, eliminating Option entirely unless you use Alt codes or other workarounds.
@@ -41,7 +41,7 @@ brew install karabiner-elements
 
 1.  Launch Karabiner-Elements
 2.  Go to Preferences → Complex Modifications
-3.  Add a new rule by clicking “Add rule”
+3.  Add a new rule by clicking "Add rule"
 4.  Create a custom mapping or use a preset
 
 For right Option → right Control, you can either:
@@ -89,7 +89,7 @@ You should see the key respond as Control (⌃).
 
 ## Which Method to Choose
 
-Use **native remapping** if you exclusively need Control and rarely use Option for anything else: it’s simpler and requires no additional software.
+Use **native remapping** if you exclusively need Control and rarely use Option for anything else: it's simpler and requires no additional software.
 
 Use **Karabiner-Elements** if you need both Control and Option functional, work across multiple modifiers, or want per-application rules. The added complexity pays off for shell-heavy workflows.
 
@@ -97,7 +97,7 @@ For Mac Pro users specifically, keeping the original right Option available is u
 
 ## 2026 Best Practices and Advanced Techniques
 
-For Remapping Mac Pro’s Right Option Key to Control, understanding both the fundamentals and modern practices ensures you can work efficiently and avoid common pitfalls. This guide extends the core article with practical advice for 2026 workflows.
+For Remapping Mac Pro's Right Option Key to Control, understanding both the fundamentals and modern practices ensures you can work efficiently and avoid common pitfalls. This guide extends the core article with practical advice for 2026 workflows.
 
 ## Troubleshooting and Debugging
 

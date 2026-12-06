@@ -10,11 +10,11 @@ canonical: /how-to-reset-the-disqus-wordpress-plugin-installation/
 url: /how-to-reset-the-disqus-wordpress-plugin-installation/
 ---
 
-If you’ve deactivated and reactivated the Disqus WordPress plugin but it’s still using the old forum ID and configuration, you need to clear the stored settings from your database. This is the most reliable way to force the plugin to re-initialize and prompt you for fresh configuration.
+If you've deactivated and reactivated the Disqus WordPress plugin but it's still using the old forum ID and configuration, you need to clear the stored settings from your database. This is the most reliable way to force the plugin to re-initialize and prompt you for fresh configuration.
 
 ## Why This Happens
 
-WordPress stores plugin configuration in the `wp_options` table (or your custom prefix instead of `wp_`). The Disqus plugin caches its forum ID and other settings as option entries. Simply deactivating and reactivating the plugin doesn’t clear these entries, so it loads the same configuration immediately.
+WordPress stores plugin configuration in the `wp_options` table (or your custom prefix instead of `wp_`). The Disqus plugin caches its forum ID and other settings as option entries. Simply deactivating and reactivating the plugin doesn't clear these entries, so it loads the same configuration immediately.
 
 ## Method 1: Direct Database Query
 
@@ -24,7 +24,7 @@ The cleanest approach is to delete all Disqus-related options directly via SQL:
 DELETE FROM wp_options WHERE option_name LIKE '%disqus%';
 ```
 
-If you’re using a custom table prefix (not `wp_`), replace it accordingly:
+If you're using a custom table prefix (not `wp_`), replace it accordingly:
 
 ``` sql
 DELETE FROM yourprefix_options WHERE option_name LIKE '%disqus%';
@@ -32,11 +32,11 @@ DELETE FROM yourprefix_options WHERE option_name LIKE '%disqus%';
 
 **Steps:**
 
-1.  Log into phpMyAdmin or your hosting provider’s database tool
+1.  Log into phpMyAdmin or your hosting provider's database tool
 2.  Navigate to your WordPress database
-3.  Click the “SQL” tab
+3.  Click the "SQL" tab
 4.  Paste the appropriate query above
-5.  Click “Go” to execute
+5.  Click "Go" to execute
 
 After this, deactivate and reactivate the Disqus plugin. It will behave as if freshly installed and ask you to configure your forum ID.
 
@@ -60,20 +60,20 @@ wp option list --search=disqus --format=csv | tail -n +2 | cut -d',' -f1 | xargs
 
 ## Method 3: Via WordPress Admin
 
-If you prefer the UI and have the Advanced Options plugin installed, you can navigate to Tools → Options and search for entries containing “disqus”, then delete them one by one. This is slower but safer if you’re uncomfortable with direct database access.
+If you prefer the UI and have the Advanced Options plugin installed, you can navigate to Tools → Options and search for entries containing "disqus", then delete them one by one. This is slower but safer if you're uncomfortable with direct database access.
 
 ## Before You Begin
 
 **Always back up your database** before making any direct changes. Most hosting providers offer automated daily backups, but you can also create a manual backup:
 
-- In phpMyAdmin: select your database, click “Export,” choose “Quick,” and save the SQL file
+- In phpMyAdmin: select your database, click "Export," choose "Quick," and save the SQL file
 - Via WP-CLI: `wp db export backup-$(date +%Y%m%d).sql`
 
 ## After Resetting
 
 1.  Reactivate the Disqus plugin (if deactivated)
 2.  Go to Comments → Disqus in your WordPress admin
-3.  You’ll be prompted to authenticate with your Disqus account again
+3.  You'll be prompted to authenticate with your Disqus account again
 4.  Select or create the forum you want to associate with this site
 5.  Review and save settings
 
@@ -88,7 +88,7 @@ If the old Disqus threads still appear on your posts after resetting:
 - Check that the new forum ID is actually saved in Settings → Disqus
 - Verify in your Disqus dashboard that the domain is properly configured for the new forum
 
-If comments still aren’t loading, check your browser console for JavaScript errors and confirm the site is listed in your Disqus “Admin” panel under “Sites.”
+If comments still aren't loading, check your browser console for JavaScript errors and confirm the site is listed in your Disqus "Admin" panel under "Sites."
 
 ## 2026 Comprehensive Guide: Best Practices
 

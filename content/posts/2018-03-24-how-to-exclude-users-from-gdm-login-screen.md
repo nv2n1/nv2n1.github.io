@@ -58,7 +58,7 @@ Check that the configuration was applied correctly:
 sudo dconf read -d /org/gnome/login-screen
 ```
 
-You should see your settings in the output. If changes don’t take effect after restarting GDM, verify the file exists and is readable:
+You should see your settings in the output. If changes don't take effect after restarting GDM, verify the file exists and is readable:
 
 ``` bash
 ls -la /etc/dconf/db/gdm.d/01-mysettings
@@ -86,13 +86,13 @@ sudo systemctl restart gdm
 - Users with admin access can still view system user information through other means (e.g., `getent passwd`)
 - The `disable-user-list` setting is more reliable than `exclude-users` across different GNOME versions
 - Always run `sudo dconf update` after editing dconf files: this compiles the database and is required for changes to take effect
-- Behavior varies slightly between distributions and GNOME versions; check your distro’s documentation if settings don’t apply
+- Behavior varies slightly between distributions and GNOME versions; check your distro's documentation if settings don't apply
 
 ## Troubleshooting
 
-**Settings aren’t taking effect:**
+**Settings aren't taking effect:**
 
-- Ensure you’re editing `/etc/dconf/db/gdm.d/` (system-wide GDM settings), not user-level dconf directories
+- Ensure you're editing `/etc/dconf/db/gdm.d/` (system-wide GDM settings), not user-level dconf directories
 - Run `sudo dconf update` after every change: this is required
 - Restart GDM: `sudo systemctl restart gdm`
 - Check file syntax: dconf is strict about formatting (proper quotes, commas between list items)
@@ -113,13 +113,13 @@ exclude-users=["user1", "user2", "user3"]
 
 **Changes apply temporarily but revert:**
 
-This usually means the dconf database wasn’t properly updated or recompiled. Run `sudo dconf update` again and restart GDM. If the issue persists, check that `/etc/dconf/db/gdm.d/` directory exists and is writable by root:
+This usually means the dconf database wasn't properly updated or recompiled. Run `sudo dconf update` again and restart GDM. If the issue persists, check that `/etc/dconf/db/gdm.d/` directory exists and is writable by root:
 
 ``` bash
 sudo ls -ld /etc/dconf/db/gdm.d/
 ```
 
-If the directory doesn’t exist, create it:
+If the directory doesn't exist, create it:
 
 ``` bash
 sudo mkdir -p /etc/dconf/db/gdm.d/

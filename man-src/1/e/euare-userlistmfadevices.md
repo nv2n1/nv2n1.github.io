@@ -5,7 +5,7 @@ name: "euare-userlistmfadevices"
 section: "1"
 letter: "e"
 url: "/docs/linux/man/1-euare-userlistmfadevices/"
-description: "euare-userlistmfadevices – List a user’s MFA devices"
+description: "euare-userlistmfadevices – List a user's MFA devices"
 ---
 
 <p> euare-userlistmfadevices &#8211; List a user&#8217;s MFA devices</p>

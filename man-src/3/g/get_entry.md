@@ -5,7 +5,7 @@ name: "get_entry"
 section: "3"
 letter: "g"
 url: "/docs/linux/man/3-get_entry/"
-description: "get_entry — retrieve a dirfile field’s metadata"
+description: "get_entry — retrieve a dirfile field's metadata"
 ---
 
 <p> get_entry &#8212; retrieve a dirfile field&#8217;s metadata</p>

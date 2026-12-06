@@ -10,19 +10,19 @@ canonical: /how-to-view-mbox-files-on-linux/
 url: /how-to-view-mbox-files-on-linux/
 ---
 
-The `.mbox` format stores email messages as plain text in a single file, with each message separated by a “From ” line. If you have archived emails or need to work with mailbox exports, here are the practical ways to read and manipulate them on Linux.
+The `.mbox` format stores email messages as plain text in a single file, with each message separated by a "From " line. If you have archived emails or need to work with mailbox exports, here are the practical ways to read and manipulate them on Linux.
 
 ## Using Thunderbird
 
-Thunderbird remains a solid option for viewing `.mbox` files with a graphical interface. Drop your `.mbox` file into Thunderbird’s Local Folders directory and restart the application: it will automatically index the messages and display them.
+Thunderbird remains a solid option for viewing `.mbox` files with a graphical interface. Drop your `.mbox` file into Thunderbird's Local Folders directory and restart the application: it will automatically index the messages and display them.
 
-Find your Local Folders path in Thunderbird by opening **Edit → Preferences → Files and Folders** and looking for the Local Folders location. On Linux, it’s typically:
+Find your Local Folders path in Thunderbird by opening **Edit → Preferences → Files and Folders** and looking for the Local Folders location. On Linux, it's typically:
 
     ~/.thunderbird/<profile-id>/Mail/Local Folders
 
 The profile ID is a random string like `3d1ss5n8.default`. You can also check `~/.thunderbird/profiles.ini` to find all your profile paths.
 
-Once you’ve copied the `.mbox` file there, restart Thunderbird and you’ll see a new folder with your messages.
+Once you've copied the `.mbox` file there, restart Thunderbird and you'll see a new folder with your messages.
 
 ## Command-line Tools
 
@@ -46,7 +46,7 @@ Convert `.mbox` to the more modern Maildir format with `mb2md`:
 mb2md -s myfile.mbox -d ./output_maildir
 ```
 
-This creates a directory structure that’s easier to query and manage. Install with:
+This creates a directory structure that's easier to query and manage. Install with:
 
 ``` bash
 apt install mb2md  # Debian/Ubuntu
@@ -82,7 +82,7 @@ This opens the mailbox in an interactive interface where you can browse, search,
 
 ## Python for Programmatic Access
 
-For automation or parsing, Python’s `mailbox` module is reliable:
+For automation or parsing, Python's `mailbox` module is reliable:
 
 ``` python
 import mailbox

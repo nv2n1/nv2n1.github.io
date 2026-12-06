@@ -10,7 +10,7 @@ canonical: /how-to-change-the-default-target-of-make/
 url: /how-to-change-the-default-target-of-make/
 ---
 
-By default, `make` executes the first target it encounters in your Makefile. This works fine for simple projects, but as Makefiles grow and you have multiple build configurations, deployment targets, and test suites, you’ll need explicit control over which target runs by default. For Makefile fundamentals, see the [makefile tutorial](/makefile-tutorial/).
+By default, `make` executes the first target it encounters in your Makefile. This works fine for simple projects, but as Makefiles grow and you have multiple build configurations, deployment targets, and test suites, you'll need explicit control over which target runs by default. For Makefile fundamentals, see the [makefile tutorial](/makefile-tutorial/).
 
 ## The .DEFAULT_GOAL Variable
 
@@ -150,7 +150,7 @@ Then `make help` shows what can be run.
 ## Key Takeaways
 
 - Use `.DEFAULT_GOAL` for explicit, maintainable control over defaults
-- Always declare targets as `.PHONY` when they don’t correspond to actual files
+- Always declare targets as `.PHONY` when they don't correspond to actual files
 - In complex projects, use compound targets like `all` to orchestrate multiple steps
 - Document your Makefile with a `help` target so teammates know what to run
 

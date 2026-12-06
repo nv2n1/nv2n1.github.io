@@ -60,7 +60,7 @@ Or use the History API for more control:
 window.history.pushState(null, '', '#section-contact');
 ```
 
-The `pushState` approach doesn’t trigger `hashchange`, so listen for `popstate` instead if you need to react to navigation:
+The `pushState` approach doesn't trigger `hashchange`, so listen for `popstate` instead if you need to react to navigation:
 
 ``` javascript
 window.addEventListener('popstate', (event) => {
@@ -131,11 +131,11 @@ Practice in a test environment before making changes on production systems. Keep
 
 ## 2026 Best Practices
 
-This article extends “Detecting URL Hash Changes in JavaScript” with practical guidance. Modern development practices emphasize security, performance, and maintainability. Follow these guidelines to build robust, production-ready systems.
+This article extends "Detecting URL Hash Changes in JavaScript" with practical guidance. Modern development practices emphasize security, performance, and maintainability. Follow these guidelines to build robust, production-ready systems.
 
 ## 2026 Comprehensive Guide for Bash
 
-This article extends “Detecting URL Hash Changes in JavaScript” with advanced techniques and best practices for 2026. Following modern guidelines ensures reliable, maintainable, and secure systems.
+This article extends "Detecting URL Hash Changes in JavaScript" with advanced techniques and best practices for 2026. Following modern guidelines ensures reliable, maintainable, and secure systems.
 
 ### Advanced Implementation Strategies
 

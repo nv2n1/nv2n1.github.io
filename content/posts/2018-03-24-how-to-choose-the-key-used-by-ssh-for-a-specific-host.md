@@ -10,7 +10,7 @@ canonical: /how-to-choose-the-key-used-by-ssh-for-a-specific-host/
 url: /how-to-choose-the-key-used-by-ssh-for-a-specific-host/
 ---
 
-SSH key management becomes critical when you’re handling multiple identities across different hosts. By default, `ssh` tries keys in a specific order, but you can explicitly configure which key to use for particular hosts through the SSH config file.
+SSH key management becomes critical when you're handling multiple identities across different hosts. By default, `ssh` tries keys in a specific order, but you can explicitly configure which key to use for particular hosts through the SSH config file.
 
 ## Using ~/.ssh/config
 
@@ -56,7 +56,7 @@ Without `IdentitiesOnly yes`, SSH tries keys in this order:
 This can cause authentication failures or expose unintended key attempts. Setting `IdentitiesOnly yes` prevents SSH from cycling through irrelevant keys, which is especially important when:
 
 - A host has strict failed login limits
-- You’re managing dozens of keys
+- You're managing dozens of keys
 - You want predictable, auditable authentication behavior
 
 ## Command-Line Override
@@ -106,7 +106,7 @@ When using ssh-agent, `IdentitiesOnly yes` in your config still prevents SSH fro
 
 ## Best Practices
 
-**Use ed25519 keys when possible.** They’re smaller, faster, and more secure than RSA:
+**Use ed25519 keys when possible.** They're smaller, faster, and more secure than RSA:
 
 ``` bash
 ssh-keygen -t ed25519 -f ~/.ssh/myhost_key -C "user@machine"

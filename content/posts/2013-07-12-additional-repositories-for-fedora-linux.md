@@ -10,7 +10,7 @@ canonical: /additional-repositories-for-fedora-linux/
 url: /additional-repositories-for-fedora-linux/
 ---
 
-RPM Fusion provides software that the Fedora Project doesn’t ship: primarily due to licensing restrictions, patent concerns, or proprietary redistributability requirements. The repository splits into two branches:
+RPM Fusion provides software that the Fedora Project doesn't ship: primarily due to licensing restrictions, patent concerns, or proprietary redistributability requirements. The repository splits into two branches:
 
 - **free**: Open Source Software that Fedora cannot distribute due to other legal or policy reasons
 - **nonfree**: Non-open source software, including proprietary drivers and restricted-use applications
@@ -107,7 +107,7 @@ sudo dnf install package-name
 
 ## Best Practices
 
-- **Always verify GPG keys** before enabling a new repository. Check the key fingerprint against the repository’s official website.
+- **Always verify GPG keys** before enabling a new repository. Check the key fingerprint against the repository's official website.
 - **Use HTTPS** for all repository URLs to prevent man-in-the-middle attacks.
 - **Limit third-party repos** to those you actively need. Each additional repo increases dependency resolution time and security surface area.
 - **Keep repos updated** by running `sudo dnf upgrade` regularly.

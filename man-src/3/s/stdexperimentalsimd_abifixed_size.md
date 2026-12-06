@@ -17,7 +17,7 @@ std::experimental::simd_abi::fixed_size - std::experimental::simd_abi::fixed_siz
     struct fixed_size {
     };
 }</code></pre> 
-The simd_abi::fixed_size&lt;N&gt; tag type ensures data-parallel types to store and manipulate N elements (i.e. simd&lt;T, simd_abi::fixed_size&lt;N&gt;&gt;::size() returns N). An implementation shall support at least all N ∈ [1 … 32]. Additionally, for every supported simd&lt;T, Abi&gt;, where Abi is an implementation-defined ABI tag, N = simd&lt;T, Abi&gt;::size() shall be supported. 
+The simd_abi::fixed_size&lt;N&gt; tag type ensures data-parallel types to store and manipulate N elements (i.e. simd&lt;T, simd_abi::fixed_size&lt;N&gt;&gt;::size() returns N). An implementation shall support at least all N ∈ [1 ... 32]. Additionally, for every supported simd&lt;T, Abi&gt;, where Abi is an implementation-defined ABI tag, N = simd&lt;T, Abi&gt;::size() shall be supported. 
 
 <h2>Notes</h2>
 

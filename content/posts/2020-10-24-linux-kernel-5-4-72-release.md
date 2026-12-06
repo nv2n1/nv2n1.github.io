@@ -20,7 +20,7 @@ Added length validation for AEAD AES-CBC-HMAC operations in the Intel QuickAssis
 
 ### Broadcom SPU crypto validation
 
-The Broadcom SPU driver’s GCM/CCM setkey function now properly validates key length before copying and salt manipulation. The fix ensures the key is at least as long as the salt, preventing buffer overflows and crashes from crafted input.
+The Broadcom SPU driver's GCM/CCM setkey function now properly validates key length before copying and salt manipulation. The fix ensures the key is at least as long as the salt, preventing buffer overflows and crashes from crafted input.
 
 ### Bluetooth encryption security
 
@@ -66,7 +66,7 @@ The `hci_encrypt_cfm()` function now consolidates encryption handling by calling
 
 ### L2CAP channel filtering
 
-L2CAP channels that aren’t socket-based (such as A2MP channels) no longer invoke `sk_filter()`, which would crash due to accessing invalid socket pointers. A new callback mechanism allows channels to implement their own filtering logic if needed.
+L2CAP channels that aren't socket-based (such as A2MP channels) no longer invoke `sk_filter()`, which would crash due to accessing invalid socket pointers. A new callback mechanism allows channels to implement their own filtering logic if needed.
 
 ### A2MP protocol fixes
 
@@ -80,7 +80,7 @@ The MGMT subsystem now correctly checks if `BT_HS` (Bluetooth High Speed) is ena
 
 ### ARM build tooling
 
-The ARM architecture now uses the proper `$(NM)` variable instead of hardcoded `$(CROSS_COMPILE)nm`, enabling builds with alternative toolchains like LLVM’s llvm-nm. This fixes build failures when the nm executable is explicitly overridden.
+The ARM architecture now uses the proper `$(NM)` variable instead of hardcoded `$(CROSS_COMPILE)nm`, enabling builds with alternative toolchains like LLVM's llvm-nm. This fixes build failures when the nm executable is explicitly overridden.
 
 ### ACPI event device
 
@@ -90,7 +90,7 @@ The ACPI Generic Event Device (GED) driver is now always built in rather than co
 
 ### Btrfs block group read-only handling
 
-Fixed `inc_block_group_ro()` to account for metadata overcommit when determining if a block group can be marked read-only. The previous logic only worked for data; metadata would almost always fail the check due to intentional overcommitment. The fix exports `btrfs_can_overcommit()` and checks if sufficient space exists to absorb the block group’s remaining free space.
+Fixed `inc_block_group_ro()` to account for metadata overcommit when determining if a block group can be marked read-only. The previous logic only worked for data; metadata would almost always fail the check due to intentional overcommitment. The fix exports `btrfs_can_overcommit()` and checks if sufficient space exists to absorb the block group's remaining free space.
 
 ### Btrfs space calculation
 

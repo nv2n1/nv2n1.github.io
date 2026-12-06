@@ -5,7 +5,7 @@ name: "fishpolld"
 section: "1"
 letter: "f"
 url: "/docs/linux/man/1-fishpolld/"
-description: "fishpolld – daemon that allows remote script’s execution when triggered from the network"
+description: "fishpolld – daemon that allows remote script's execution when triggered from the network"
 ---
 
 <p> fishpolld &#8211; daemon that allows remote script&#8217;s execution when triggered from the network</p>

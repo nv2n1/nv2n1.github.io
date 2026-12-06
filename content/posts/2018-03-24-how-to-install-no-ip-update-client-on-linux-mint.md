@@ -10,7 +10,7 @@ canonical: /how-to-install-no-ip-update-client-on-linux-mint/
 url: /how-to-install-no-ip-update-client-on-linux-mint/
 ---
 
-The No-IP Dynamic Update Client (DUC) keeps your dynamic DNS hostname pointing to your current IP address. Here’s how to install and configure the noip2 client on modern Linux distributions.
+The No-IP Dynamic Update Client (DUC) keeps your dynamic DNS hostname pointing to your current IP address. Here's how to install and configure the noip2 client on modern Linux distributions.
 
 ## Prerequisites
 
@@ -21,7 +21,7 @@ sudo apt-get update
 sudo apt-get install build-essential gcc libc6-dev
 ```
 
-If you’re on a system without apt (RHEL/CentOS/Fedora), use:
+If you're on a system without apt (RHEL/CentOS/Fedora), use:
 
 ``` bash
 sudo yum groupinstall "Development Tools"
@@ -56,7 +56,7 @@ Run the configuration wizard to set up your No-IP credentials and preferred upda
 sudo /usr/local/bin/noip2 -C
 ```
 
-You’ll be prompted to enter your No-IP username, password, and select which hostnames to update. The client will save configuration to `/usr/local/etc/no-ip2.conf`.
+You'll be prompted to enter your No-IP username, password, and select which hostnames to update. The client will save configuration to `/usr/local/etc/no-ip2.conf`.
 
 ## Start the Daemon
 
@@ -66,7 +66,7 @@ Launch the noip2 daemon immediately:
 sudo /usr/local/bin/noip2
 ```
 
-Verify it’s running:
+Verify it's running:
 
 ``` bash
 ps aux | grep noip2
@@ -106,7 +106,7 @@ sudo systemctl enable noip2
 sudo systemctl start noip2
 ```
 
-If you’re on an older system using cron instead, add this line to your root crontab:
+If you're on an older system using cron instead, add this line to your root crontab:
 
 ``` bash
 sudo crontab -e
@@ -116,7 +116,7 @@ sudo crontab -e
 
 ## Troubleshooting Missing Headers
 
-If you encounter a compilation error like `fatal error: stdio.h: No such file or directory`, you’re missing development headers. Install them:
+If you encounter a compilation error like `fatal error: stdio.h: No such file or directory`, you're missing development headers. Install them:
 
 **Debian/Ubuntu:**
 

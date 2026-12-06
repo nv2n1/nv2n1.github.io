@@ -4,7 +4,7 @@ name: "xtsetsensitive"
 section: "3"
 letter: "x"
 url: "/docs/linux/man/3-xtsetsensitive/"
-description: "XtSetSensitive, XtIsSensitive – set and check a widget’s sensitivity state"
+description: "XtSetSensitive, XtIsSensitive – set and check a widget's sensitivity state"
 ---
 
 <p>XtSetSensitive, XtIsSensitive &#8211; set and check a widget&#8217;s sensitivity state </p>

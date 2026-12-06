@@ -10,11 +10,11 @@ canonical: /the-c-programming-style-that-i-follow/
 url: /the-c-programming-style-that-i-follow/
 ---
 
-C allows flexibility in coding style, but discipline matters. Consistent structure makes code readable, maintainable, and less prone to bugs. Here’s a practical approach that scales from small utilities to large projects.
+C allows flexibility in coding style, but discipline matters. Consistent structure makes code readable, maintainable, and less prone to bugs. Here's a practical approach that scales from small utilities to large projects.
 
 ## One Header Per Source File
 
-Pair each source file (*.c) with a corresponding header file (*.h). The header serves as the module’s public interface, declaring what’s available to other compilation units.
+Pair each source file (*.c) with a corresponding header file (*.h). The header serves as the module's public interface, declaring what's available to other compilation units.
 
     math_utils.h
     math_utils.c
@@ -36,7 +36,7 @@ Always prevent multiple inclusion. Use the standard `#ifndef` pattern:
 
 Avoid leading underscores in guard names: identifiers starting with underscore followed by an uppercase letter are reserved by the C standard. Use `MATH_UTILS_H` instead of `_MATH_UTILS_H`.
 
-Modern alternative: `#pragma once` is non-standard but supported by all major compilers (GCC, Clang, MSVC). It’s simpler and avoids naming collisions:
+Modern alternative: `#pragma once` is non-standard but supported by all major compilers (GCC, Clang, MSVC). It's simpler and avoids naming collisions:
 
 ``` c
 #pragma once
@@ -132,7 +132,7 @@ In .c files, follow this include order to catch missing dependencies early:
 #include "logging.h"
 ```
 
-This order ensures your module’s header is self-contained and catches missing includes before compilation spreads to other files.
+This order ensures your module's header is self-contained and catches missing includes before compilation spreads to other files.
 
 ## Const Correctness
 
@@ -165,7 +165,7 @@ Clear documentation reduces confusion during code review and helps new developer
 
 ## Practical Example: Module Template
 
-Here’s a complete minimal module:
+Here's a complete minimal module:
 
 ``` c
 // vector.h

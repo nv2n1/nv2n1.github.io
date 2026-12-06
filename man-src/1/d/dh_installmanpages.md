@@ -10,7 +10,7 @@ description: "dh_installmanpages – old-style man page installer (deprecated)"
 
 <p> dh_installmanpages &#8211; old-style man page installer (deprecated) </p>
 <h2>SYNOPSIS</h2>
-<p> <code>dh_installmanpages</code> [<i>debhelper options</i>] [<i>file</i> &#8230;]</p>
+<p> <code>dh_installmanpages</code> [<i>debhelper options</i>] [<i>file</i> &#8230;]</p>
 <h2>DESCRIPTION</h2>
 <p> <code>dh_installmanpages</code> is a debhelper program that is responsible for automatically installing man pages into <i>usr/share/man/</i> in package build directories. </p>
 <p> This is a DWIM-style program, with an interface unlike the rest of debhelper. It is deprecated, and you are encouraged to use <i><a href="/docs/linux/man/1-dh_installman/">dh_installman</a></i>(1) instead. </p>

@@ -10,7 +10,7 @@ canonical: /how-to-find-the-disk-space-left-for-a-file-on-linux/
 url: /how-to-find-the-disk-space-left-for-a-file-on-linux/
 ---
 
-When a program appends data to a file, you need to know how much space remains on the partition containing that file. This determines whether the file can grow or if you’re about to hit a capacity limit.
+When a program appends data to a file, you need to know how much space remains on the partition containing that file. This determines whether the file can grow or if you're about to hit a capacity limit.
 
 ### Quick answer
 
@@ -73,7 +73,7 @@ df -B1 /mnt/logs/app-log.log | tail -1 | awk '{printf "Used: %d bytes\nAvailable
 
 ### Using stat for file-specific info
 
-While `df` shows partition space, `stat` displays the actual file’s properties:
+While `df` shows partition space, `stat` displays the actual file's properties:
 
 ``` bash
 stat /mnt/logs/app-log.log | grep -E "Access|Modify|Change"
@@ -100,15 +100,15 @@ df /mnt/logs/app-log.log  # Shows available to regular user
 sudo df /mnt/logs/app-log.log  # Shows reserved space included
 ```
 
-**Inode limits**: Disk space isn’t the only constraint. Systems can run out of inodes before bytes:
+**Inode limits**: Disk space isn't the only constraint. Systems can run out of inodes before bytes:
 
 ``` bash
 df -i /mnt/logs/app-log.log
 ```
 
-If “IUse%” approaches 100%, you’ll fail to create files despite available bytes.
+If "IUse%" approaches 100%, you'll fail to create files despite available bytes.
 
-**Mounted filesystems**: The file’s partition is determined by its mount point. Symbolic links report the target file’s partition:
+**Mounted filesystems**: The file's partition is determined by its mount point. Symbolic links report the target file's partition:
 
 ``` bash
 df /path/to/symlink  # Reports space for the target, not the symlink location

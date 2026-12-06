@@ -10,7 +10,7 @@ canonical: /how-to-find-the-datanodes-that-actually-store-a-file-in-hdfs/
 url: /how-to-find-the-datanodes-that-actually-store-a-file-in-hdfs/
 ---
 
-In HDFS, files are split into blocks and replicated across multiple DataNodes for fault tolerance and parallelism. When you need to know exactly which DataNodes hold a specific file’s blocks, use `hdfs fsck` with the `-locations` and `-blocks` flags.
+In HDFS, files are split into blocks and replicated across multiple DataNodes for fault tolerance and parallelism. When you need to know exactly which DataNodes hold a specific file's blocks, use `hdfs fsck` with the `-locations` and `-blocks` flags.
 
 ## Basic command
 
@@ -22,7 +22,7 @@ This queries the NameNode and returns the block IDs, sizes, replication factors,
 
 ## Understanding the output
 
-Here’s an example output:
+Here's an example output:
 
     /user/data/file.gz 12448905476 bytes, 93 block(s): OK
 

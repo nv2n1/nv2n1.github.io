@@ -5,7 +5,7 @@ name: "git-unpack-file"
 section: "1"
 letter: "g"
 url: "/docs/linux/man/1-git-unpack-file/"
-description: "git-unpack-file – Creates a temporary file with a blob’s contents"
+description: "git-unpack-file – Creates a temporary file with a blob's contents"
 ---
 
 <p> git-unpack-file &#8211; Creates a temporary file with a blob&#8217;s contents </p>

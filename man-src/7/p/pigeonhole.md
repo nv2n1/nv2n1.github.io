@@ -4,7 +4,7 @@ name: "pigeonhole"
 section: "7"
 letter: "p"
 url: "/docs/linux/man/7-pigeonhole/"
-description: "pigeonhole – Overview of the Pigeonhole project’s Sieve support for the Dovecot secure IMAP and POP3 server"
+description: "pigeonhole – Overview of the Pigeonhole project's Sieve support for the Dovecot secure IMAP and POP3 server"
 ---
 
 <p>pigeonhole &#8211; Overview of the Pigeonhole project&#8217;s Sieve support for the Dovecot secure IMAP and POP3 server</p>

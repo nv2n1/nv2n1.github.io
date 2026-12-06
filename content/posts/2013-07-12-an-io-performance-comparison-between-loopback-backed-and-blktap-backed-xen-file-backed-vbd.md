@@ -52,7 +52,7 @@ This post analyzes I/O performance between loopback and blktap backends for Xen 
 
 The loopback backend shows exceptionally high read performance (937,880 K/sec) but consumes maximum CPU and dominates I/O handling in dom0. This creates a bottleneck under sustained read workloads. The loopback backend also shows poor write performance (18,075 K/sec sequential).
 
-blktap provides more balanced performance across read and write operations with significantly better write throughput (93,549 K/sec). While sequential read performance is lower, the overall I/O profile is more predictable and doesn’t saturate dom0 CPU.
+blktap provides more balanced performance across read and write operations with significantly better write throughput (93,549 K/sec). While sequential read performance is lower, the overall I/O profile is more predictable and doesn't saturate dom0 CPU.
 
 ## Why Choose blktap Over Loopback
 

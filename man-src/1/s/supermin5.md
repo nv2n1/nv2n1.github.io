@@ -132,7 +132,7 @@ supermin-- build-- if - newer-- lock / run / user /`id - u`/ supermin.lock-- for
 <dd> (<i>&#8211;build</i> mode only) </dd>
 <p> Select the size of the output ext2 filesystem, where the size can be specified using common names such as <tt>&quot;32G&quot;</tt> (32 gigabytes) etc. </p>
 <p> If the size is not specified, a default size of 4 GB is used. </p>
-<p> To specify size in bytes, the number must be followed by the lowercase letter <i>b</i>, eg: <tt>&quot;--size 10737418240b&quot;</tt>.</p>
+<p> To specify size in bytes, the number must be followed by the lowercase letter <i>b</i>, eg: <tt>&quot;--size 10737418240b&quot;</tt>.</p>
 <dt><code>-v</code></dt>
 <dd>
 </dd><dt><code>&#8211;verbose</code></dt>
@@ -174,7 +174,7 @@ supermin-- build-- if - newer-- lock / run / user /`id - u`/ supermin.lock-- for
 </pre>
 <p> would copy all of the <i>*.repo</i> files into the appliance. </p>
 <p> Each pathname in the file should start with a <tt>&quot;/&quot;</tt> character. </p>
-<p> Supermin itself does not create hostfiles (although before version 5, this was the main mechanism used to create the full appliance). However you may drop one or more of these files into the supermin appliance directory if you want to copy random unpackaged files into the full appliance.</p>
+<p> Supermin itself does not create hostfiles (although before version 5, this was the main mechanism used to create the full appliance). However you may drop one or more of these files into the supermin appliance directory if you want to copy random unpackaged files into the full appliance.</p>
 <dt><i>excludefiles</i></dt>
 <dd> A list of filenames, directory names, or wildcards prefixed by <tt>&quot;-&quot;</tt> which are excluded from the final appliance. </dd>
 <p> This is rather brutal since it just removes things, potentially breaking packages. However it can be used as a convenient way to minimize the size of the final appliance. </p>

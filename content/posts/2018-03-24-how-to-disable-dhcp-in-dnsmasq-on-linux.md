@@ -10,7 +10,7 @@ canonical: /how-to-disable-dhcp-in-dnsmasq-on-linux/
 url: /how-to-disable-dhcp-in-dnsmasq-on-linux/
 ---
 
-If you’re running dnsmasq primarily for DNS resolution and don’t need its DHCP server capabilities, you’ll want to disable DHCP while keeping DNS functional. This is a common configuration for DNS-only setups or when another service handles DHCP.
+If you're running dnsmasq primarily for DNS resolution and don't need its DHCP server capabilities, you'll want to disable DHCP while keeping DNS functional. This is a common configuration for DNS-only setups or when another service handles DHCP.
 
 ## Default dnsmasq behavior
 
@@ -114,7 +114,7 @@ sudo journalctl -u dnsmasq -n 20
 ## Configuration best practices
 
 - Keep DHCP-related lines in a separate file (e.g., `/etc/dnsmasq.d/dhcp.conf`) and disable it entirely by renaming to `.bak` rather than scattering disables across multiple files
-- Use the `no-dhcp-interface=*` directive as an explicit “disable all DHCP” statement if you want belt-and-suspenders redundancy
+- Use the `no-dhcp-interface=*` directive as an explicit "disable all DHCP" statement if you want belt-and-suspenders redundancy
 - Test DNS resolution from other machines on your network if dnsmasq is serving as a network-wide resolver
 - Document your configuration: comment why you disabled DHCP and what service provides it instead (if applicable)
 

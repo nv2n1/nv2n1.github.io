@@ -10,7 +10,7 @@ canonical: /how-to-get-the-value-of-a-default-value-if-the-key-does-not-exist-in
 url: /how-to-get-the-value-of-a-default-value-if-the-key-does-not-exist-in-dict-in-python/
 ---
 
-When you access a non-existent key in a Python dictionary, you’ll hit a `KeyError`. There are several approaches to handle this gracefully depending on your use case.
+When you access a non-existent key in a Python dictionary, you'll hit a `KeyError`. There are several approaches to handle this gracefully depending on your use case.
 
 ### The `.get()` Method
 
@@ -20,7 +20,7 @@ The simplest and most common approach:
 value = my_dict.get('key', 'default_value')
 ```
 
-This returns the value if the key exists, or the default value if it doesn’t. The default argument is optional: if omitted, it returns `None`:
+This returns the value if the key exists, or the default value if it doesn't. The default argument is optional: if omitted, it returns `None`:
 
 ``` python
 my_dict = {'a': 1, 'b': 2}
@@ -87,7 +87,7 @@ print(value)      # 2
 print(my_dict)    # {'a': 1, 'b': 2}
 ```
 
-This is useful when you need to ensure a key exists for later operations. However, it’s slower than `.get()` if you’re only reading.
+This is useful when you need to ensure a key exists for later operations. However, it's slower than `.get()` if you're only reading.
 
 ### Nested Dictionary Access
 
@@ -114,7 +114,7 @@ Alternatively, the third-party `python-box` or `omegaconf` libraries handle this
 
 ### Performance Considerations
 
-For tight loops accessing the same dictionary repeatedly, `.get()` has minimal overhead. If you’re checking thousands of keys against defaults, `defaultdict` can be slightly faster since it doesn’t require a default argument on each call. For configuration loading, the `|` operator is negligible cost and more readable.
+For tight loops accessing the same dictionary repeatedly, `.get()` has minimal overhead. If you're checking thousands of keys against defaults, `defaultdict` can be slightly faster since it doesn't require a default argument on each call. For configuration loading, the `|` operator is negligible cost and more readable.
 
 Choose the right tool: `.get()` for simple cases, `defaultdict` for automatic types, the merge operator for configuration layering, and custom functions for complex nested access patterns.
 

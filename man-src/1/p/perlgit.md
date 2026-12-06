@@ -131,7 +131,7 @@ description: "perlgit – Detailed information about git and the Perl repository
  Created commit 6196c1d: Rename Leon Brocard to Orange Brocard
   1 files changed, 1 insertions(+), 1 deletions(-)
 </pre>
-<p> The <tt>&quot;-a&quot;</tt> option is used to include all files that git tracks that you have changed. If at this time, you only want to commit some of the files you have worked on, you can omit the <tt>&quot;-a&quot;</tt> and use the command <tt>&quot;git add </tt>FILE &#8230;<tt>&quot;</tt> before doing the commit. <tt>&quot;git add --interactive&quot;</tt> allows you to even just commit portions of files instead of all the changes in them. </p>
+<p> The <tt>&quot;-a&quot;</tt> option is used to include all files that git tracks that you have changed. If at this time, you only want to commit some of the files you have worked on, you can omit the <tt>&quot;-a&quot;</tt> and use the command <tt>&quot;git add </tt>FILE &#8230;<tt>&quot;</tt> before doing the commit. <tt>&quot;git add --interactive&quot;</tt> allows you to even just commit portions of files instead of all the changes in them. </p>
 <p> The <tt>&quot;-m&quot;</tt> option is used to specify the commit message. If you omit it, git will open a text editor for you to compose the message interactively. This is useful when the changes are more complex than the sample given here, and, depending on the editor, to know that the first line of the commit message doesn&#8217;t exceed the 50 character legal maximum. </p>
 <p> Once you&#8217;ve finished writing your commit message and exited your editor, git will write your change to disk and tell you something like this: </p>
 <pre>

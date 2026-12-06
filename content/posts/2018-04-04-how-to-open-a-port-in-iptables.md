@@ -10,7 +10,7 @@ canonical: /how-to-open-a-port-in-iptables/
 url: /how-to-open-a-port-in-iptables/
 ---
 
-iptables remains the standard firewall interface across most Linux distributions, though it’s technically a compatibility layer over nftables. Whether you’re managing legacy systems or prefer the familiar syntax, here’s what you need to know. For the chain and table model behind these rules, see [basic iptables configuration](/basic-iptables-configuration-for-linux/).
+iptables remains the standard firewall interface across most Linux distributions, though it's technically a compatibility layer over nftables. Whether you're managing legacy systems or prefer the familiar syntax, here's what you need to know. For the chain and table model behind these rules, see [basic iptables configuration](/basic-iptables-configuration-for-linux/).
 
 ## Basic Command to Open a Port
 
@@ -211,6 +211,6 @@ Use `--dport` for destination port (incoming traffic) and `--sport` for source p
 
 Combine `-A` to append rules or `-I` to insert at a specific line number. Use `-R` to replace an existing rule.
 
-Check your distribution’s default policy. If INPUT is set to DROP, you need explicit ACCEPT rules. If it’s set to ACCEPT, you need explicit DROP/REJECT rules to restrict traffic.
+Check your distribution's default policy. If INPUT is set to DROP, you need explicit ACCEPT rules. If it's set to ACCEPT, you need explicit DROP/REJECT rules to restrict traffic.
 
 For production systems, consider whether firewalld or ufw better matches your workflow. iptables is powerful but less forgiving than zone-based firewalls.

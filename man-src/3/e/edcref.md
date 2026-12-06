@@ -5,7 +5,7 @@ name: "edcref"
 section: "3"
 letter: "e"
 url: "/docs/linux/man/3-edcref/"
-description: "edcref – Edje Data Collection reference An Edje Data Collection, it’s a plain text file (normally identified with the .edc extension),consisting of instructions for the Edje Compiler."
+description: "edcref – Edje Data Collection reference An Edje Data Collection, it's a plain text file (normally identified with the .edc extension),consisting of instructions for the Edje Compiler."
 ---
 
 <p> edcref &#8211; Edje Data Collection reference An Edje Data Collection, it&#8217;s a plain text file (normally identified with the .edc extension),consisting of instructions for the Edje Compiler. </p>

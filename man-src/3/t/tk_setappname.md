@@ -4,7 +4,7 @@ name: "tk_setappname"
 section: "3"
 letter: "t"
 url: "/docs/linux/man/3-tk_setappname/"
-description: "Tk_SetAppName – Set the name of an application for ‘send’ commands"
+description: "Tk_SetAppName – Set the name of an application for 'send' commands"
 ---
 
 <p>Tk_SetAppName &#8211; Set the name of an application for &#8216;send&#8217; commands </p>

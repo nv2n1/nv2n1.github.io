@@ -10,7 +10,7 @@ canonical: /auto-indenting-for-ocaml-code-in-vim-with-ocp-indent/
 url: /auto-indenting-for-ocaml-code-in-vim-with-ocp-indent/
 ---
 
-Vim’s default OCaml indentation is mediocre at best. The `ocp-indent` tool provides intelligent, syntax-aware indentation that respects OCaml conventions and integrates cleanly with Vim and Neovim. The earlier Vim-only setup is in [auto indenting for OCaml code in Vim](/auto-indenting-for-ocaml-code-in-vim/).
+Vim's default OCaml indentation is mediocre at best. The `ocp-indent` tool provides intelligent, syntax-aware indentation that respects OCaml conventions and integrates cleanly with Vim and Neovim. The earlier Vim-only setup is in [auto indenting for OCaml code in Vim](/auto-indenting-for-ocaml-code-in-vim/).
 
 ## Installing ocp-indent
 
@@ -161,7 +161,7 @@ Verify ocp-indent is being sourced:
 :echo exists('*ocp_indent#indent')
 ```
 
-Should return `1`. If `0`, the plugin didn’t load. Check the file exists at:
+Should return `1`. If `0`, the plugin didn't load. Check the file exists at:
 
 ``` bash
 cat $(opam var share)/vim/syntax/ocp-indent.vim
@@ -169,7 +169,7 @@ cat $(opam var share)/vim/syntax/ocp-indent.vim
 
 **For Neovim specifically:**
 
-If using a plugin manager, ensure the `vim-ocaml` plugin loads before other OCaml-related plugins. Check LSP client settings aren’t overriding indentation behavior.
+If using a plugin manager, ensure the `vim-ocaml` plugin loads before other OCaml-related plugins. Check LSP client settings aren't overriding indentation behavior.
 
 ## 2026 Best Practices and Advanced Techniques
 

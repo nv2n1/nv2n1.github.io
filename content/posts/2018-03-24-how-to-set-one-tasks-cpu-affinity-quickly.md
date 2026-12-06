@@ -71,7 +71,7 @@ With Podman:
 podman run --cpuset-cpus=0,1,2 image_name
 ```
 
-In Kubernetes, use `cpusets` via the container’s resources request/limit structure, though true CPU pinning requires runtime support and isn’t guaranteed across all clusters.
+In Kubernetes, use `cpusets` via the container's resources request/limit structure, though true CPU pinning requires runtime support and isn't guaranteed across all clusters.
 
 ## eBPF-based monitoring
 

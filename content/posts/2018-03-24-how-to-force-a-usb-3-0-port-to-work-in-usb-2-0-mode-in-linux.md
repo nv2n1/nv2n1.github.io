@@ -10,7 +10,7 @@ canonical: /how-to-force-a-usb-3-0-port-to-work-in-usb-2-0-mode-in-linux/
 url: /how-to-force-a-usb-3-0-port-to-work-in-usb-2-0-mode-in-linux/
 ---
 
-While BIOS settings are the preferred way to disable USB 3.0, you can also force USB 2.0 mode on a running Linux system by manipulating the xHCI controller’s port routing register directly using `setpci`.
+While BIOS settings are the preferred way to disable USB 3.0, you can also force USB 2.0 mode on a running Linux system by manipulating the xHCI controller's port routing register directly using `setpci`.
 
 ## How it works
 
@@ -32,7 +32,7 @@ This command:
 
 ## Manual method
 
-If you prefer explicit control or the automatic method doesn’t work, identify your controllers first:
+If you prefer explicit control or the automatic method doesn't work, identify your controllers first:
 
 ``` bash
 lspci -nn | grep USB
@@ -84,10 +84,10 @@ After reverting, `dmesg` should show devices reconnecting via `xhci_hcd`:
 ## Important notes
 
 - This method only works on Intel systems (chipsets with xHCI controllers). AMD and other manufacturers may use different register layouts.
-- Changes don’t persist across reboot. Add the command to a systemd service or udev rule if persistence is needed.
+- Changes don't persist across reboot. Add the command to a systemd service or udev rule if persistence is needed.
 - Requires root privileges to run `setpci`.
-- This is a hardware-level change and doesn’t affect the kernel’s USB driver stack directly: it changes controller behavior.
-- Some systems may not have this register implemented. If `setpci` returns an error, your chipset doesn’t support this method.
+- This is a hardware-level change and doesn't affect the kernel's USB driver stack directly: it changes controller behavior.
+- Some systems may not have this register implemented. If `setpci` returns an error, your chipset doesn't support this method.
 
 ## 2026 Comprehensive Guide: Best Practices
 

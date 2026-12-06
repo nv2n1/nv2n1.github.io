@@ -32,7 +32,7 @@ When a user presses `Ctrl-C`, the `ctrl_c()` function executes before the script
 
 ### Practical Example with Cleanup
 
-Here’s a more complete example showing typical cleanup operations:
+Here's a more complete example showing typical cleanup operations:
 
 ``` bash
 #!/bin/bash
@@ -98,7 +98,7 @@ trap              # List all current traps
 
 **Exit Status**: Return appropriate exit codes from your cleanup function. Use `exit 0` for successful termination and `exit 1` or higher for errors.
 
-**Subshell Concerns**: Traps don’t automatically apply to subshells. If you spawn child processes, they won’t inherit your trap unless you explicitly set them:
+**Subshell Concerns**: Traps don't automatically apply to subshells. If you spawn child processes, they won't inherit your trap unless you explicitly set them:
 
 ``` bash
 trap cleanup INT
@@ -159,7 +159,7 @@ while true; do
 done
 ```
 
-Use `trap` consistently in production scripts where graceful shutdown matters. It’s especially critical for scripts managing system resources, temporary files, or background processes.
+Use `trap` consistently in production scripts where graceful shutdown matters. It's especially critical for scripts managing system resources, temporary files, or background processes.
 
 ## 2026 Comprehensive Guide: Best Practices
 

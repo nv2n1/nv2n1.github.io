@@ -1139,7 +1139,7 @@ description: "gcc – GNU project C and C++ compiler"
  }
  }
  ],
- &quot;message&quot;: &quot;this ‘if’ clause does not guard...&quot;,
+ &quot;message&quot;: &quot;this 'if' clause does not guard...&quot;,
  &quot;option&quot;: &quot;-Wmisleading-indentation&quot;,
  &quot;children&quot;: [
  {
@@ -1239,7 +1239,7 @@ description: "gcc – GNU project C and C++ compiler"
  }
  }
  ],
- &quot;message&quot;: &quot;‘struct s’ has no member named ...&quot;
+ &quot;message&quot;: &quot;'struct s' has no member named ...&quot;
  }</pre>
 <p>where the fix-it hint suggests replacing the text from <tt>&quot;start&quot;</tt> up to but not including <tt>&quot;next&quot;</tt> with <tt>&quot;string&quot;</tt>&#8216;s value. Deletions are expressed via an empty value for <tt>&quot;string&quot;</tt>, insertions by having <tt>&quot;start&quot;</tt> equal <tt>&quot;next&quot;</tt>.</dl>
 <h3>Options to Request or Suppress Warnings</h3>

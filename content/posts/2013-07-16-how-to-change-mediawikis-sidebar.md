@@ -10,7 +10,7 @@ canonical: /how-to-change-mediawikis-sidebar/
 url: /how-to-change-mediawikis-sidebar/
 ---
 
-MediaWiki’s sidebar is managed through the `MediaWiki:Sidebar` special page, a simple text-based system that controls navigation for your entire wiki. Changes take effect immediately across all pages. For mobile/desktop appearance, see [setting a mobile skin for MediaWiki](/how-to-set-mobile-skin-for-mediawiki/).
+MediaWiki's sidebar is managed through the `MediaWiki:Sidebar` special page, a simple text-based system that controls navigation for your entire wiki. Changes take effect immediately across all pages. For mobile/desktop appearance, see [setting a mobile skin for MediaWiki](/how-to-set-mobile-skin-for-mediawiki/).
 
 ## Accessing the Sidebar Configuration
 
@@ -25,9 +25,9 @@ Navigate to the sidebar editor using one of these methods:
 
 1.  Go to Special:AllPages
 2.  Select the MediaWiki namespace
-3.  Search for “Sidebar”
+3.  Search for "Sidebar"
 
-Or access Special:SpecialPages and look for “Sidebar” under the MediaWiki namespace section.
+Or access Special:SpecialPages and look for "Sidebar" under the MediaWiki namespace section.
 
 ## Sidebar Syntax
 
@@ -58,7 +58,7 @@ Links follow the pattern `target|display-text`:
 - `target`: the destination (wiki page, special page, or full URL)
 - `display-text`: what users see (can be a message key or plain text)
 
-**Message keys** (lowercase, with hyphens) are automatically translated to the user’s language:
+**Message keys** (lowercase, with hyphens) are automatically translated to the user's language:
 
     ** mainpage|mainpage-description
     ** recentchanges-url|recentchanges
@@ -67,7 +67,7 @@ Links follow the pattern `target|display-text`:
     ** portal-url|portal
     ** helppage|help
 
-**Plain text labels** work for any target and don’t require translation:
+**Plain text labels** work for any target and don't require translation:
 
     ** Special:RecentChanges|Recent Changes
     ** Special:Random|Random Article
@@ -103,7 +103,7 @@ Links follow the pattern `target|display-text`:
 
 ### Removing Unwanted Sections
 
-Delete lines you don’t need. For example, if your wiki is single-language, remove the LANGUAGES section:
+Delete lines you don't need. For example, if your wiki is single-language, remove the LANGUAGES section:
 
     * navigation
     ** mainpage|mainpage-description
@@ -112,17 +112,17 @@ Delete lines you don’t need. For example, if your wiki is single-language, rem
     * SEARCH
     * TOOLBOX
 
-Similarly, remove `SEARCH` or `TOOLBOX` if your users don’t need them.
+Similarly, remove `SEARCH` or `TOOLBOX` if your users don't need them.
 
 ## Making and Testing Changes
 
-1.  Click “Edit” on the `MediaWiki:Sidebar` page
+1.  Click "Edit" on the `MediaWiki:Sidebar` page
 2.  Modify the sidebar content
-3.  Click “Publish changes”
+3.  Click "Publish changes"
 
 Changes take effect immediately for all users, though users may need to clear their browser cache or do a hard refresh (Ctrl+F5 or Cmd+Shift+R) to see updates.
 
-**Test carefully in a non-production wiki first**, especially if you’re removing sections or reorganizing major navigation elements.
+**Test carefully in a non-production wiki first**, especially if you're removing sections or reorganizing major navigation elements.
 
 ## Permissions and Protection
 
@@ -131,8 +131,8 @@ Only users with edit permissions on the MediaWiki namespace can modify the sideb
 ### Restricting Further
 
 1.  Go to `MediaWiki:Sidebar`
-2.  Click the “Protect” tab
-3.  Set restrictions to “Sysops only” to prevent changes by less privileged admins
+2.  Click the "Protect" tab
+3.  Set restrictions to "Sysops only" to prevent changes by less privileged admins
 
 ### Allowing Trusted Non-Admins
 
@@ -145,7 +145,7 @@ $wgGroupPermissions['sidebar-editors']['editinterface'] = true;
 
 ## Finding Available Message Keys
 
-MediaWiki has hundreds of built-in message keys. View available keys at Special:AllMessages and filter by “sidebar” to find sidebar-specific translations.
+MediaWiki has hundreds of built-in message keys. View available keys at Special:AllMessages and filter by "sidebar" to find sidebar-specific translations.
 
 Common keys include:
 
@@ -170,7 +170,7 @@ For complex sidebars beyond static links, consider these approaches:
     format = ,** %PAGE%|%TITLE%,
     </DPL>
 
-**Conditional sections**: Some extensions like Extension:SidebarDynamicFunctions allow logic-based sections, though this adds complexity and isn’t necessary for most wikis.
+**Conditional sections**: Some extensions like Extension:SidebarDynamicFunctions allow logic-based sections, though this adds complexity and isn't necessary for most wikis.
 
 **CSS and JavaScript**: Edit `MediaWiki:Sidebar.css` and `MediaWiki:Common.js` to style or add JavaScript behavior to sidebar elements without installing extensions.
 

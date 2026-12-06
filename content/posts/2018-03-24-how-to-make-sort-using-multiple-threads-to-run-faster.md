@@ -128,7 +128,7 @@ int main() {
 
 ## Performance Considerations
 
-**I/O is often the bottleneck.** Sorting CPU-bound workloads benefits significantly from parallelism, but if the data lives on slow storage or network filesystem, threading won’t help much. Use tools like `iostat` and `perf` to identify whether CPU or I/O is limiting performance.
+**I/O is often the bottleneck.** Sorting CPU-bound workloads benefits significantly from parallelism, but if the data lives on slow storage or network filesystem, threading won't help much. Use tools like `iostat` and `perf` to identify whether CPU or I/O is limiting performance.
 
 **Memory allocation matters.** Allocate large buffers upfront rather than during sorting to avoid contention on the memory allocator. This is especially critical in multithreaded code.
 
@@ -141,7 +141,7 @@ time sort --parallel=$(nproc) large_file.txt > /dev/null
 
 ## External Sorting Tools
 
-For data that doesn’t fit in memory, consider specialized tools:
+For data that doesn't fit in memory, consider specialized tools:
 
 - **GNU Sort with external merge**: Already handles this automatically with `-S` set below available RAM
 - **mawk/gawk**: Less efficient than sort but can apply custom logic
@@ -149,4 +149,4 @@ For data that doesn’t fit in memory, consider specialized tools:
 
 ## Summary
 
-Start with `sort --parallel=$(nproc) -S <size>` for most cases. Implement custom solutions only when sort’s options don’t meet specific requirements. Always verify improvements with actual benchmarks on representative data.
+Start with `sort --parallel=$(nproc) -S <size>` for most cases. Implement custom solutions only when sort's options don't meet specific requirements. Always verify improvements with actual benchmarks on representative data.

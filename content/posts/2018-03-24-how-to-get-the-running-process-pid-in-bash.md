@@ -98,7 +98,7 @@ done
 - `$PPID`: the parent process ID (the PID of the shell that launched your script)
 - `$BASHPID`: the PID of the current Bash shell (differs from `$$` in subshells)
 
-In subshells, `$$` may return the parent’s PID, but `$BASHPID` always gives the actual subshell’s PID:
+In subshells, `$$` may return the parent's PID, but `$BASHPID` always gives the actual subshell's PID:
 
 ``` bash
 bash -c 'echo "PID: $$, BASHPID: $BASHPID"'

@@ -10,7 +10,7 @@ description: "dh_link – create symlinks in package build directories"
 
 <p> dh_link &#8211; create symlinks in package build directories </p>
 <h2>SYNOPSIS</h2>
-<p> <code>dh_link</code> [<i>debhelper options</i>] [<code>-A</code>] [<code>-X</code><i>item</i>] [<i>source destination</i> &#8230;]</p>
+<p> <code>dh_link</code> [<i>debhelper options</i>] [<code>-A</code>] [<code>-X</code><i>item</i>] [<i>source destination</i> &#8230;]</p>
 <h2>DESCRIPTION</h2>
 <p> <code>dh_link</code> is a debhelper program that creates symlinks in package build directories. </p>
 <p> <code>dh_link</code> accepts a list of pairs of source and destination files. The source files are the already existing files that will be symlinked from (called <code>target</code> by <i><a href="/docs/linux/man/1-ln/">ln</a></i>(1)). The destination files are the symlinks that will be created (called <code>link name</code> by <i><a href="/docs/linux/man/1-ln/">ln</a></i>(1)). There <code>must</code> be an equal number of source and destination files specified. </p>

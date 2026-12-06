@@ -18,7 +18,7 @@ By default, rsync connects as your standard user. When you need to write to prot
 rsync -avz --rsync-path="sudo rsync" local-file user@remote:/protected/path
 ```
 
-This tells the remote server to execute rsync under sudo. If your user has passwordless sudo configured, the transfer proceeds without prompts. Otherwise, you’ll be prompted for the sudo password.
+This tells the remote server to execute rsync under sudo. If your user has passwordless sudo configured, the transfer proceeds without prompts. Otherwise, you'll be prompted for the sudo password.
 
 ## Practical examples
 
@@ -83,7 +83,7 @@ rsync -avz -e "ssh -i ~/.ssh/id_ed25519 -p 2222 -o StrictHostKeyChecking=accept-
   --rsync-path="sudo rsync" local-file user@remote:/protected/path
 ```
 
-Ensure proper permissions on the remote user’s SSH keys:
+Ensure proper permissions on the remote user's SSH keys:
 
 ``` bash
 chmod 700 ~/.ssh

@@ -18,7 +18,7 @@ This renders as strikethrough text with a horizontal line through the middle. So
 
     [strike]strikethrough text[/strike]
 
-Both tags are functionally equivalent: the choice depends on your platform’s BBCode parser.
+Both tags are functionally equivalent: the choice depends on your platform's BBCode parser.
 
 ## HTML Output and Semantic Markup
 
@@ -38,7 +38,7 @@ The `<s>` element is the semantic HTML5 standard for struck-through content. Use
 <del>strikethrough text</del>
 ```
 
-The `<del>` element semantically indicates deleted or removed content. Use this when strikethrough represents text that’s no longer accurate, has been removed, or needs to be distinguished as a change. Pair it with `<ins>` to show replacements:
+The `<del>` element semantically indicates deleted or removed content. Use this when strikethrough represents text that's no longer accurate, has been removed, or needs to be distinguished as a change. Pair it with `<ins>` to show replacements:
 
 ``` html
 The command is <del>ifconfig</del> <ins>ip addr</ins>
@@ -67,11 +67,11 @@ All modern browsers render strikethrough consistently across `<s>`, `<del>`, and
 
 However, screen readers handle these differently:
 
-- `<del>` is announced as “deleted” text, providing context to visually impaired users
+- `<del>` is announced as "deleted" text, providing context to visually impaired users
 - `<s>` is typically not announced separately
 - CSS-only strikethrough carries no semantic information
 
-**Choose your markup based on intent**: use `<del>` for content removal or changes, `<s>` for general strikethrough, and CSS only when semantic markup isn’t available or applicable.
+**Choose your markup based on intent**: use `<del>` for content removal or changes, `<s>` for general strikethrough, and CSS only when semantic markup isn't available or applicable.
 
 ## Additional Tips and Best Practices
 

@@ -32,7 +32,7 @@ sudo pacman -S nss
 
 ## Extract and Import the Certificate
 
-The most reliable approach is to extract the certificate directly from the server and import it into Chrome’s NSS database. This script handles both tasks:
+The most reliable approach is to extract the certificate directly from the server and import it into Chrome's NSS database. This script handles both tasks:
 
 ``` bash
 #!/bin/bash
@@ -99,7 +99,7 @@ View details for a specific certificate:
 certutil -d "sql:$HOME/.pki/nssdb" -L -n "your.internal.site"
 ```
 
-The output shows the certificate’s trust flags. The `P` flag indicates it’s trusted for websites.
+The output shows the certificate's trust flags. The `P` flag indicates it's trusted for websites.
 
 ## Restart Chrome
 
@@ -121,7 +121,7 @@ certutil -d "sql:$HOME/.pki/nssdb" -D -n "your.internal.site"
 
 ## Troubleshooting
 
-**NSS database doesn’t exist**
+**NSS database doesn't exist**
 
 The `~/.pki/nssdb` directory may not be present on fresh Linux installs. Create and initialize it:
 
@@ -140,18 +140,18 @@ killall -9 chrome chromium google-chrome 2>/dev/null
 
 **Hostname mismatch errors**
 
-Chrome validates the certificate’s Common Name (CN) or Subject Alternative Name (SAN) against the hostname. If they don’t match, the browser warns even after import. Check the certificate’s CN:
+Chrome validates the certificate's Common Name (CN) or Subject Alternative Name (SAN) against the hostname. If they don't match, the browser warns even after import. Check the certificate's CN:
 
 ``` bash
 echo Q | openssl s_client -servername "$hostname" -connect "$hostname:443" 2>/dev/null \
     | openssl x509 -text -noout | grep -A1 "Subject:"
 ```
 
-If the CN doesn’t match your hostname, you need a certificate with the correct CN or SAN field, or access the site using the hostname in the certificate.
+If the CN doesn't match your hostname, you need a certificate with the correct CN or SAN field, or access the site using the hostname in the certificate.
 
 **Certificate chain issues**
 
-If the server uses intermediate certificates, the extraction script captures the full chain. However, some servers don’t send the complete chain. You may need to import the CA certificate separately:
+If the server uses intermediate certificates, the extraction script captures the full chain. However, some servers don't send the complete chain. You may need to import the CA certificate separately:
 
 ``` bash
 # Save the CA cert to a file, then import it

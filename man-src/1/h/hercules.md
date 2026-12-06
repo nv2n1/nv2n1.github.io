@@ -35,7 +35,7 @@ description: "Hercules – IBM System/370, ESA/390, and z/Architecture Emulator"
 <h2>ENVIRONMENT</h2>
 <p> <code>HERCULES_CNF</code></p>
 <h2>AUTHORS</h2>
-<p> <code>Hercules</code> was created by Roger Bowler. Jay Maynard (“the Tron Guy”) was the maintainer from 2000 to 2012. Jan Jaeger designed and implemented many of the advanced features of <code>Hercules</code>, including dynamic reconfiguration, integrated console, interpretive execution and z/Architecture support. A dedicated crew of programmers is constantly at work implementing new features and fixing bugs. </p>
+<p> <code>Hercules</code> was created by Roger Bowler. Jay Maynard ("the Tron Guy") was the maintainer from 2000 to 2012. Jan Jaeger designed and implemented many of the advanced features of <code>Hercules</code>, including dynamic reconfiguration, integrated console, interpretive execution and z/Architecture support. A dedicated crew of programmers is constantly at work implementing new features and fixing bugs. </p>
 <p> This manual page was written by Dan Horák using text snippets from the <code>Hercules</code> web site.</p>
 <h2>SEE ALSO</h2>
 <p> <code>Hercules</code> Homepage: <code><a rel="nofollow" href="http://www.hercules-s390.eu">http://www.hercules-s390.eu</a></code> </p>

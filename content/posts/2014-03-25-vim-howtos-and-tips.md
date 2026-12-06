@@ -51,7 +51,7 @@ Use counts with motions: `3w` moves three words forward, `5j` moves five lines d
 
 ## Text selection and editing
 
-Vim’s selection modes give you precise control:
+Vim's selection modes give you precise control:
 
 - **Visual character mode** (`v`): Select individual characters
 - **Visual line mode** (`V`): Select entire lines (useful for moving blocks of code)
@@ -89,7 +89,7 @@ Use regex patterns for complex replacements. For example, `:%s/\(.*\)_old/\1_new
 
 ## Working with multiple files and splits
 
-Vim’s buffer and split system allows efficient multi-file editing:
+Vim's buffer and split system allows efficient multi-file editing:
 
 **Buffers** (in-memory file list):
 
@@ -154,7 +154,7 @@ vim.keymap.set('n', '<leader>w', ':w<CR>', { noremap = true })
 - **Learn one command per session**: Master movement first, then selection, then operations. Rushing to memorize everything leads to muscle memory failures.
 - **Use counts liberally**: `10j` is faster than holding down `j`.
 - **Map frequently-used operations**: Create custom keybindings for commands you use daily.
-- **Practice visual mode**: It’s intuitive and faster for many edits than remembering complex motions.
+- **Practice visual mode**: It's intuitive and faster for many edits than remembering complex motions.
 - **Use marks for large jumps**: `m<letter>` sets a mark, `'<letter>` jumps to it. Useful for navigating large files.
 
 ## Resources for deeper learning

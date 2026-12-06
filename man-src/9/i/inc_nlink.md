@@ -4,7 +4,7 @@ name: "inc_nlink"
 section: "9"
 letter: "i"
 url: "/docs/linux/man/9-inc_nlink/"
-description: "inc_nlink – directly increment an inode’s link count"
+description: "inc_nlink – directly increment an inode's link count"
 ---
 
 <p>inc_nlink &#8211; directly increment an inode&#8217;s link count</p>

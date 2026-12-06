@@ -5,7 +5,7 @@ name: "request_key"
 section: "2"
 letter: "r"
 url: "/docs/linux/man/2-request_key/"
-description: "request_key – request a key from the kernel’s key management facility"
+description: "request_key – request a key from the kernel's key management facility"
 ---
 
 <p> request_key &#8211; request a key from the kernel&#8217;s key management facility </p>

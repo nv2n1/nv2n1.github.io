@@ -10,7 +10,7 @@ canonical: /how-to-get-the-running-process-parent-process-id-in-go/
 url: /how-to-get-the-running-process-parent-process-id-in-go/
 ---
 
-Getting a process’s parent process ID (PPID) is useful for monitoring, debugging, and process management tasks. Go provides straightforward ways to access this information across different platforms. The shell-side one-liner is in [getting the parent process PID in bash](/how-to-get-the-running-process-parent-process-id-in-bash/).
+Getting a process's parent process ID (PPID) is useful for monitoring, debugging, and process management tasks. Go provides straightforward ways to access this information across different platforms. The shell-side one-liner is in [getting the parent process PID in bash](/how-to-get-the-running-process-parent-process-id-in-bash/).
 
 ### Using the `os` Package
 
@@ -30,7 +30,7 @@ func main() {
 }
 ```
 
-`os.Getppid()` returns the parent process ID of the current process. It’s platform-independent and available on Linux, macOS, and BSD systems.
+`os.Getppid()` returns the parent process ID of the current process. It's platform-independent and available on Linux, macOS, and BSD systems.
 
 ### Reading from `/proc` Directly
 
@@ -100,7 +100,7 @@ func main() {
 }
 ```
 
-### Getting Another Process’s Parent ID
+### Getting Another Process's Parent ID
 
 To find the PPID of a different process:
 
@@ -152,7 +152,7 @@ func main() {
 
 ### Practical Considerations
 
-**Permission Requirements**: Reading another process’s `/proc/self/stat` may require appropriate permissions. Processes can only reliably access their own PPID without elevated privileges.
+**Permission Requirements**: Reading another process's `/proc/self/stat` may require appropriate permissions. Processes can only reliably access their own PPID without elevated privileges.
 
 **Container Environments**: In Docker or Kubernetes containers, the PPID will reflect the containerized process hierarchy, not the host system. Use this for managing child processes within your container.
 
@@ -167,11 +167,11 @@ func main() {
 package main
 ```
 
-For most applications, `os.Getppid()` is the recommended choice: it’s simple, portable, and handles platform differences automatically.
+For most applications, `os.Getppid()` is the recommended choice: it's simple, portable, and handles platform differences automatically.
 
 ## 2026 Comprehensive Guide: Best Practices
 
-This extended guide covers How to Get a Running Process’s Parent PID in Go with advanced techniques and troubleshooting tips for 2026. Following modern best practices ensures reliable, maintainable, and secure systems.
+This extended guide covers How to Get a Running Process's Parent PID in Go with advanced techniques and troubleshooting tips for 2026. Following modern best practices ensures reliable, maintainable, and secure systems.
 
 ## Advanced Implementation Strategies
 
@@ -209,4 +209,4 @@ Modern operations emphasize automation, observability, and version control. Use 
 
 ## Quick Reference Summary
 
-This comprehensive guide provides extended knowledge for How to Get a Running Process’s Parent PID in Go. For specialized requirements, refer to official documentation. Practice in test environments before production deployment. Keep backups of critical configurations and data.
+This comprehensive guide provides extended knowledge for How to Get a Running Process's Parent PID in Go. For specialized requirements, refer to official documentation. Practice in test environments before production deployment. Keep backups of critical configurations and data.

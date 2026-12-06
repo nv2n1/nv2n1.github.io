@@ -36,8 +36,8 @@ description: "perl5220delta – what is new for perl v5.22.0"
 <p> This applies stricter syntax rules to regular expression patterns compiled within its scope. This will hopefully alert you to typos and other unintentional behavior that backwards-compatibility issues prevent us from reporting in normal regular expression compilations. Because the behavior of this is subject to change in future Perl releases as we gain experience, using this pragma will raise a warning of category <tt>&quot;experimental::re_strict&quot;</tt>. See &#8216;strict&#8217; in re.</p>
 <h3>Unicode 7.0 (with correction) is now supported</h3>
 <p> For details on what is in this release, see &lt;<a rel="nofollow" href="http://www.unicode.org/versions/Unicode7.0.0/">http://www.unicode.org/versions/Unicode7.0.0/</a>&gt;. The version of Unicode 7.0 that comes with Perl includes a correction dealing with glyph shaping in Arabic (see &lt;<a rel="nofollow" href="http://www.unicode.org/errata/#current_errata">http://www.unicode.org/errata/#current_errata</a>&gt;).</p>
-<h3>use locale can restrict which locale categories are affected</h3>
-<p> It is now possible to pass a parameter to <tt>&quot;use locale&quot;</tt> to specify a subset of locale categories to be locale-aware, with the remaining ones unaffected. See &#8220;The &#8221;use locale&#8220; pragma&#8221; in perllocale for details.</p>
+<h3>use locale can restrict which locale categories are affected</h3>
+<p> It is now possible to pass a parameter to <tt>&quot;use locale&quot;</tt> to specify a subset of locale categories to be locale-aware, with the remaining ones unaffected. See &#8220;The &#8221;use locale&#8220; pragma&#8221; in perllocale for details.</p>
 <h3>Perl now supports POSIX 2008 locale currency additions</h3>
 <p> On platforms that are able to handle POSIX.1-2008, the hash returned by <tt>&quot;POSIX::localeconv()&quot;</tt> includes the international currency fields added by that version of the POSIX standard. These are <tt>&quot;int_n_cs_precedes&quot;</tt>, <tt>&quot;int_n_sep_by_space&quot;</tt>, <tt>&quot;int_n_sign_posn&quot;</tt>, <tt>&quot;int_p_cs_precedes&quot;</tt>, <tt>&quot;int_p_sep_by_space&quot;</tt>, and <tt>&quot;int_p_sign_posn&quot;</tt>.</p>
 <h3>Better heuristics on older platforms for determining locale UTF-8ness</h3>
@@ -52,7 +52,7 @@ description: "perl5220delta – what is new for perl v5.22.0"
 <pre>
     foreach \%hash (@array_of_hash_refs) { ... }
 </pre>
-<p> This feature is experimental and must be enabled via <tt>&quot;use feature 'refaliasing'&quot;</tt>. It will warn unless the <tt>&quot;experimental::refaliasing&quot;</tt> warnings category is disabled. </p>
+<p> This feature is experimental and must be enabled via <tt>&quot;use feature 'refaliasing'&quot;</tt>. It will warn unless the <tt>&quot;experimental::refaliasing&quot;</tt> warnings category is disabled. </p>
 <p> See &#8220;Assigning to References&#8221; in perlref</p>
 <h3>prototype with no arguments</h3>
 <p> <tt>&quot;prototype()&quot;</tt> with no arguments now infers <tt>$_</tt>. [perl #123514] &lt;<a rel="nofollow" href="https://rt.perl.org/Ticket/Display.html?id=123514">https://rt.perl.org/Ticket/Display.html?id=123514</a>&gt;.</p>
@@ -68,13 +68,13 @@ description: "perl5220delta – what is new for perl v5.22.0"
 </pre>
 <p> is now implemented on Win32. It has the same limitations as <tt>&quot;system LIST&quot;</tt> on Win32, since the Win32 API doesn&#8217;t accept program arguments as a list.</p>
 <h3>Assignment to list repetition</h3>
-<p> <tt>&quot;(...) x ...&quot;</tt> can now be used within a list that is assigned to, as long as the left-hand side is a valid lvalue. This allows <tt>&quot;(undef,undef,$foo) = that_function()&quot;</tt> to be written as <tt>&quot;((undef)x2, $foo) = that_function()&quot;</tt>.</p>
+<p> <tt>&quot;(...) x ...&quot;</tt> can now be used within a list that is assigned to, as long as the left-hand side is a valid lvalue. This allows <tt>&quot;(undef,undef,$foo) = that_function()&quot;</tt> to be written as <tt>&quot;((undef)x2, $foo) = that_function()&quot;</tt>.</p>
 <h3>Infinity and NaN (not-a-number) handling improved</h3>
 <p> Floating point values are able to hold the special values infinity, negative infinity, and NaN (not-a-number). Now we more robustly recognize and propagate the value in computations, and on output normalize them to the strings <tt>&quot;Inf&quot;</tt>, <tt>&quot;-Inf&quot;</tt>, and <tt>&quot;NaN&quot;</tt>. </p>
 <p> See also the POSIX enhancements.</p>
 <h3>Floating point parsing has been improved</h3>
 <p> Parsing and printing of floating point values has been improved. </p>
-<p> As a completely new feature, hexadecimal floating point literals (like <tt>&quot;0x1.23p-4&quot;</tt>) are now supported, and they can be output with <tt>&quot;printf &quot;%a&quot;&quot;</tt>. See &#8220;Scalar value constructors&#8221; in perldata for more details.</p>
+<p> As a completely new feature, hexadecimal floating point literals (like <tt>&quot;0x1.23p-4&quot;</tt>) are now supported, and they can be output with <tt>&quot;printf &quot;%a&quot;&quot;</tt>. See &#8220;Scalar value constructors&#8221; in perldata for more details.</p>
 <h3>Packing infinity or not-a-number into a character is now fatal</h3>
 <p> Before, when trying to pack infinity or not-a-number into a (signed) character, Perl would warn, and assumed you tried to pack <tt>0xFF</tt>; if you gave it as an argument to <tt>&quot;chr&quot;</tt>, <tt>&quot;U+FFFD&quot;</tt> was returned. </p>
 <p> But now, all such actions (<tt>&quot;pack&quot;</tt>, <tt>&quot;chr&quot;</tt>, and <tt>&quot;print '%c'&quot;</tt>) result in a fatal error.</p>
@@ -103,9 +103,9 @@ description: "perl5220delta – what is new for perl v5.22.0"
 <h3>List slices returning empty lists</h3>
 <p> List slices now return an empty list only if the original list was empty (or if there are no indices). Formerly, a list slice would return an empty list if all indices fell outside the original list; now it returns a list of <tt>&quot;undef&quot;</tt> values in that case. [perl #114498] &lt;<a rel="nofollow" href="https://rt.perl.org/Ticket/Display.html?id=114498">https://rt.perl.org/Ticket/Display.html?id=114498</a>&gt;.</p>
 <h3>\N{} with a sequence of multiple spaces is now a fatal error</h3>
-<p> E.g. <tt>&quot;\N{TOO  MANY SPACES}&quot;</tt> or <tt>&quot;\N{TRAILING SPACE }&quot;</tt>. This has been deprecated since v5.18.</p>
-<h3>use UNIVERSAL &#8216;&#8230;&#8217; is now a fatal error</h3>
-<p> Importing functions from <tt>&quot;UNIVERSAL&quot;</tt> has been deprecated since v5.12, and is now a fatal error. <tt>&quot;use UNIVERSAL&quot;</tt> without any arguments is still allowed.</p>
+<p> E.g. <tt>&quot;\N{TOO  MANY SPACES}&quot;</tt> or <tt>&quot;\N{TRAILING SPACE }&quot;</tt>. This has been deprecated since v5.18.</p>
+<h3>use UNIVERSAL &#8216;&#8230;&#8217; is now a fatal error</h3>
+<p> Importing functions from <tt>&quot;UNIVERSAL&quot;</tt> has been deprecated since v5.12, and is now a fatal error. <tt>&quot;use UNIVERSAL&quot;</tt> without any arguments is still allowed.</p>
 <h3>In double-quotish 
  \cX, <i>X</i> must now be a printable ASCII character</h3>
 <p> In prior releases, failure to do this raised a deprecation warning.  </p>

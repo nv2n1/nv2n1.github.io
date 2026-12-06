@@ -10,9 +10,9 @@ canonical: /good-mplayer-options-to-improve-video-rendering-quality/
 url: /good-mplayer-options-to-improve-video-rendering-quality/
 ---
 
-MPlayer reached end-of-life in 2010 and hasn’t received updates since. If you’re still using it, you’re missing years of improvements in video decoding, filtering, and performance. For new projects, use **mpv** instead: it’s the maintained fork that incorporates MPlayer’s codebase with significant enhancements.
+MPlayer reached end-of-life in 2010 and hasn't received updates since. If you're still using it, you're missing years of improvements in video decoding, filtering, and performance. For new projects, use **mpv** instead: it's the maintained fork that incorporates MPlayer's codebase with significant enhancements.
 
-That said, if you’re stuck maintaining legacy MPlayer setups, here’s how to optimize rendering quality.
+That said, if you're stuck maintaining legacy MPlayer setups, here's how to optimize rendering quality.
 
 ## MPlayer Configuration Profiles
 
@@ -63,7 +63,7 @@ dscale=linear
 video-sync=display-resample
 ```
 
-mpv’s `--profile=high-quality` preset includes appropriate scaling filters, dithering, and output options without manual tuning.
+mpv's `--profile=high-quality` preset includes appropriate scaling filters, dithering, and output options without manual tuning.
 
 ## Hardware Acceleration
 
@@ -88,7 +88,7 @@ Requires `libvdpau` or `libva` and appropriate drivers.
 
 ## Video Filtering in mpv
 
-Instead of MPlayer’s dated filters, use mpv’s modern filter chain:
+Instead of MPlayer's dated filters, use mpv's modern filter chain:
 
 ``` bash
 # Denoise with nlmeans (slower, better quality)
@@ -134,7 +134,7 @@ If you need lower CPU usage without sacrificing too much quality:
 - Enable hardware decoding (`hwdec=auto`)
 - Use simpler scaling: `scale=bilinear` instead of `lanczos`
 - Reduce filter complexity: prefer `eq2` over `hqdn3d`
-- Lower output resolution if the display doesn’t require 4K
+- Lower output resolution if the display doesn't require 4K
 
 For high-performance requirements on modern hardware, mpv with GPU rendering (`vo=gpu`) and hardware decoding will always outperform MPlayer significantly.
 

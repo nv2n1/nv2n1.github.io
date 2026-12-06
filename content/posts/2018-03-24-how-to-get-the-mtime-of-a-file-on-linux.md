@@ -10,7 +10,7 @@ canonical: /how-to-get-the-mtime-of-a-file-on-linux/
 url: /how-to-get-the-mtime-of-a-file-on-linux/
 ---
 
-The modification time (mtime) indicates when a file’s content was last changed. This is critical for scripting, backups, logging, and dependency tracking in builds.
+The modification time (mtime) indicates when a file's content was last changed. This is critical for scripting, backups, logging, and dependency tracking in builds.
 
 ## Using stat
 
@@ -96,7 +96,7 @@ find . -mmin -60
 
 Modern Linux filesystems (ext4, XFS, Btrfs) all track mtime at the second granularity by default. For nanosecond-precision timestamps, ensure your filesystem supports it: most modern configurations do.
 
-If you’re running high-performance systems with heavy I/O, mounting with `noatime` or `relatime` reduces unnecessary metadata writes:
+If you're running high-performance systems with heavy I/O, mounting with `noatime` or `relatime` reduces unnecessary metadata writes:
 
 ``` bash
 mount -o remount,relatime /
@@ -138,7 +138,7 @@ stat -c '%n %Y' src/* > .build_state
 # Later: compare new mtimes against stored values
 ```
 
-Use `stat` for scripting and automation: it’s precise, portable, and doesn’t depend on locale settings like `ls` does.
+Use `stat` for scripting and automation: it's precise, portable, and doesn't depend on locale settings like `ls` does.
 
 ## 2026 Best Practices and Advanced Techniques
 

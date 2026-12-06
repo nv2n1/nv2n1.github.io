@@ -10,7 +10,7 @@ canonical: /how-to-fetch-a-webpage-as-a-mobile-browser-with-curl-on-linux/
 url: /how-to-fetch-a-webpage-as-a-mobile-browser-with-curl-on-linux/
 ---
 
-You can fetch a webpage as if you’re requesting from a mobile device by setting curl’s User-Agent header to match a mobile browser. Remote servers use the User-Agent header to decide whether to serve mobile or desktop versions of pages. For a server-side take on user-agent detection, see [hiding AdSense in WebView mobile views](/block-ads-in-wordpress-while-mobile-view/).
+You can fetch a webpage as if you're requesting from a mobile device by setting curl's User-Agent header to match a mobile browser. Remote servers use the User-Agent header to decide whether to serve mobile or desktop versions of pages. For a server-side take on user-agent detection, see [hiding AdSense in WebView mobile views](/block-ads-in-wordpress-while-mobile-view/).
 
 ## Basic syntax
 
@@ -82,7 +82,7 @@ Test endpoints confirm the User-Agent the server sees:
 curl -A "Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X)" https://httpbin.org/user-agent
 ```
 
-Returns JSON with the User-Agent string the server recorded. Useful for debugging if mobile content isn’t being served.
+Returns JSON with the User-Agent string the server recorded. Useful for debugging if mobile content isn't being served.
 
 ## Save mobile pages to disk
 
@@ -131,7 +131,7 @@ curl -A "Mozilla/5.0 (Linux; Android 15)" \
 
 **JavaScript-rendered content**
 
-curl only fetches raw HTML. If a site renders mobile content via JavaScript, curl won’t see the rendered output. Use headless browsers instead:
+curl only fetches raw HTML. If a site renders mobile content via JavaScript, curl won't see the rendered output. Use headless browsers instead:
 
 ``` bash
 # Using Playwright (Node.js)

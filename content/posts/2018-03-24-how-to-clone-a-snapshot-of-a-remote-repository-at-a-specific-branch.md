@@ -35,7 +35,7 @@ The flags work as follows:
 
 **CI/CD pipelines**: Build systems often use shallow clones to speed up job startup times.
 
-**Feature branch work**: If you’re only working on a specific branch, you don’t need the history of master or other branches.
+**Feature branch work**: If you're only working on a specific branch, you don't need the history of master or other branches.
 
 ## Going deeper: common shallow clone scenarios
 
@@ -45,7 +45,7 @@ Clone with more history depth if you need to see recent commits:
 git clone -b develop git@github.com:user/repo.git --depth 10
 ```
 
-Clone without specifying a branch (defaults to the remote’s default branch):
+Clone without specifying a branch (defaults to the remote's default branch):
 
 ``` bash
 git clone git@github.com:user/repo.git --depth 1
@@ -71,7 +71,7 @@ If you need just a snapshot of files without any git history at all, `git archiv
 git archive --remote=git@github.com:user/repo.git -b develop -o snapshot.zip HEAD
 ```
 
-This creates a zip file of the branch contents without cloning the entire repository. It’s faster for simple file extraction but doesn’t give you a working git repository.
+This creates a zip file of the branch contents without cloning the entire repository. It's faster for simple file extraction but doesn't give you a working git repository.
 
 ## Performance comparison
 
@@ -87,7 +87,7 @@ Shallow clones are the standard approach in modern CI/CD and for developers work
 
 Effective Git usage goes beyond knowing individual commands. Consider adopting a branching strategy that suits your team size. Feature branching works well for small teams, while GitFlow or trunk-based development scales better for larger organizations.
 
-Always write descriptive commit messages. A good commit message explains what changed and why, not just what. Use the imperative mood: “Add feature” not “Added feature”.
+Always write descriptive commit messages. A good commit message explains what changed and why, not just what. Use the imperative mood: "Add feature" not "Added feature".
 
 ## Useful Git Shortcuts
 

@@ -10,11 +10,11 @@ canonical: /how-to-add-google-custom-search-to-question2answer/
 url: /how-to-add-google-custom-search-to-question2answer/
 ---
 
-If you’re running Question2Answer and want to replace the default search with Google Custom Search without modifying your theme, a plugin is the cleanest approach.
+If you're running Question2Answer and want to replace the default search with Google Custom Search without modifying your theme, a plugin is the cleanest approach.
 
 ## Setup Requirements
 
-Before implementing Google Custom Search, you’ll need:
+Before implementing Google Custom Search, you'll need:
 
 - A Google account
 - Google Custom Search Engine (CSE) created at <a href="https://cse.google.com" rel="nofollow noopener" target="_blank">cse.google.com</a>
@@ -24,20 +24,20 @@ Before implementing Google Custom Search, you’ll need:
 ## Creating Your Google Custom Search Engine
 
 1.  Go to <a href="https://cse.google.com" rel="nofollow noopener" target="_blank">cse.google.com</a> and sign in with your Google account
-2.  Click “Create” to set up a new search engine
-3.  Enter your Question2Answer site’s domain in the “Sites to search” field
+2.  Click "Create" to set up a new search engine
+3.  Enter your Question2Answer site's domain in the "Sites to search" field
 4.  Complete the setup wizard
-5.  Once created, find your **Search Engine ID (cx)** in the Setup tab: you’ll need this for the plugin
+5.  Once created, find your **Search Engine ID (cx)** in the Setup tab: you'll need this for the plugin
 
 ## Installing a Google Custom Search Plugin
 
-The most straightforward solution is using a dedicated plugin. Question2Answer’s plugin ecosystem offers several options:
+The most straightforward solution is using a dedicated plugin. Question2Answer's plugin ecosystem offers several options:
 
 1.  Download a Google Custom Search plugin compatible with your Q2A version
 2.  Extract the plugin folder to `/qa-plugins/`
 3.  Navigate to **Admin → Plugins** in your Q2A dashboard
 4.  Locate the Google Custom Search plugin and click **Activate**
-5.  Click the plugin’s **Settings** link
+5.  Click the plugin's **Settings** link
 6.  Paste your Search Engine ID (cx value) into the configuration field
 7.  Save your changes
 
@@ -49,27 +49,27 @@ Most Google Custom Search plugins offer these settings:
 
 - **Search Engine ID**: Your cx parameter from Google CSE
 - **Results per page**: Typically 10-20 results
-- **Enable custom styling**: Match your site’s appearance
-- **Search box placement**: Usually integrated into Q2A’s default search bar location
+- **Enable custom styling**: Match your site's appearance
+- **Search box placement**: Usually integrated into Q2A's default search bar location
 - **Result filtering**: Some plugins allow filtering by date or result type
 
 ## Alternative: Manual Implementation
 
-If a pre-built plugin doesn’t meet your needs, you can manually add the search box by editing your theme’s header file to include Google’s search form code. However, this requires theme modifications and isn’t ideal if you want to avoid that.
+If a pre-built plugin doesn't meet your needs, you can manually add the search box by editing your theme's header file to include Google's search form code. However, this requires theme modifications and isn't ideal if you want to avoid that.
 
 ## Considerations
 
 - **Indexing delays**: Google CSE may take time to crawl and index your site
 - **Search quality**: CSE performs well for small to medium sites but may be less precise than full-text database search for very large installations
 - **API costs**: The free Google CSE tier has limitations; high-traffic sites may need a paid plan
-- **User experience**: Redirects to Google’s results page, which differs from Q2A’s native results interface
+- **User experience**: Redirects to Google's results page, which differs from Q2A's native results interface
 
 ## Troubleshooting
 
 **Search not working after plugin activation:**
 
 - Verify your Search Engine ID is correct in plugin settings
-- Check that your site is properly configured in Google CSE’s “Sites” settings
+- Check that your site is properly configured in Google CSE's "Sites" settings
 - Clear your browser cache
 
 **Results page showing errors:**
@@ -84,7 +84,7 @@ If a pre-built plugin doesn’t meet your needs, you can manually add the search
 - In Google CSE settings, add specific site sections to improve relevance
 - Consider adjusting CSE ranking settings
 
-The plugin approach keeps your installation clean and maintainable, with all functionality controlled through Q2A’s admin interface rather than direct file editing.
+The plugin approach keeps your installation clean and maintainable, with all functionality controlled through Q2A's admin interface rather than direct file editing.
 
 ## 2026 Comprehensive Guide: Best Practices
 

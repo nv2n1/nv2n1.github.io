@@ -10,11 +10,11 @@ canonical: /how-to-get-the-scripts-own-path-in-sourced-bash-script/
 url: /how-to-get-the-scripts-own-path-in-sourced-bash-script/
 ---
 
-When you source a script using `. script.sh` or `source script.sh`, the `$0` variable doesn’t point to the sourced script: it stays as the path of the parent shell or calling script. This creates a problem if you need the sourced script to know its own location. For the directly-executed case, see [getting a bash script's own path](/how-to-get-bash-scripts-own-path/).
+When you source a script using `. script.sh` or `source script.sh`, the `$0` variable doesn't point to the sourced script: it stays as the path of the parent shell or calling script. This creates a problem if you need the sourced script to know its own location. For the directly-executed case, see [getting a bash script's own path](/how-to-get-bash-scripts-own-path/).
 
 ## The solution: use `${BASH_SOURCE[0]}`
 
-The `${BASH_SOURCE[0]}` variable holds the path of the currently executing script, even when sourced. This is the reliable way to reference a script’s own location from within the script itself.
+The `${BASH_SOURCE[0]}` variable holds the path of the currently executing script, even when sourced. This is the reliable way to reference a script's own location from within the script itself.
 
 ``` bash
 #!/bin/bash
@@ -76,7 +76,7 @@ The `cd` and `pwd` combination handles relative paths correctly, even if the scr
 
 ## Getting just the filename (not the full path)
 
-If you need only the script’s name without the directory:
+If you need only the script's name without the directory:
 
 ``` bash
 script_name="${BASH_SOURCE[0]##*/}"
@@ -91,7 +91,7 @@ script_path="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/$(basename "${BASH_SO
 
 ## Compatibility note
 
-`BASH_SOURCE` is a Bash-specific feature and won’t work in POSIX sh. If you need portability to other shells, you’ll need to pass the script path as a parameter or use other workarounds. For most modern systems where Bash is standard, `${BASH_SOURCE[0]}` is the right choice.
+`BASH_SOURCE` is a Bash-specific feature and won't work in POSIX sh. If you need portability to other shells, you'll need to pass the script path as a parameter or use other workarounds. For most modern systems where Bash is standard, `${BASH_SOURCE[0]}` is the right choice.
 
 ## Practical Tips and Common Gotchas
 

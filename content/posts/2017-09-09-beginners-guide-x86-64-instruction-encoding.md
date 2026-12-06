@@ -10,7 +10,7 @@ canonical: /beginners-guide-x86-64-instruction-encoding/
 url: /beginners-guide-x86-64-instruction-encoding/
 ---
 
-Before encoding instructions, you need to understand the two assembly syntaxes you’ll encounter: they differ fundamentally in operand order and addressing format.
+Before encoding instructions, you need to understand the two assembly syntaxes you'll encounter: they differ fundamentally in operand order and addressing format.
 
 **Intel syntax** (Intel/AMD manuals):
 
@@ -112,7 +112,7 @@ $ objdump -d -M intel test.o
 
 ## Manual Decoding Example: ADD r8, [rdi+0xa]
 
-Let’s decode the bytes `4c 03 47 0a` from the third instruction above.
+Let's decode the bytes `4c 03 47 0a` from the third instruction above.
 
 **Step 1: Parse the REX prefix**
 
@@ -126,7 +126,7 @@ Let’s decode the bytes `4c 03 47 0a` from the third instruction above.
 
 **Step 2: Parse the opcode**
 
-`03` is the opcode for `ADD r64, r/m64` (the “add r/m64 to r64” form from the ISA manual).
+`03` is the opcode for `ADD r64, r/m64` (the "add r/m64 to r64" form from the ISA manual).
 
 **Step 3: Parse the ModR/M byte**
 
@@ -337,8 +337,8 @@ including the SIB scale (`rcx=2` with scale 4 reads the qword at byte offset
 
 When encoding unfamiliar instructions:
 
-1.  Consult the **Intel 64 and IA-32 Architectures Software Developer’s Manual** (Volume 2A, Chapter 2) or the **AMD64 Architecture Programmer’s Manual**
-2.  Look up the opcode form for your operand combination (e.g., “r64, r/m64”)
+1.  Consult the **Intel 64 and IA-32 Architectures Software Developer's Manual** (Volume 2A, Chapter 2) or the **AMD64 Architecture Programmer's Manual**
+2.  Look up the opcode form for your operand combination (e.g., "r64, r/m64")
 3.  Determine if a REX prefix is needed (anytime you use r8–r15, or for 64-bit operations)
 4.  Encode ModR/M and SIB bytes according to your addressing mode
 5.  Append displacement and immediate values in little-endian format

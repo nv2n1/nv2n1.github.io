@@ -10,7 +10,7 @@ canonical: /how-to-suppress-entering-leaving-messages-when-invoking-make-recursi
 url: /how-to-suppress-entering-leaving-messages-when-invoking-make-recursively/
 ---
 
-When running `make` recursively with `$(MAKE)` or `make -C`, you’ll see verbose messages like “Entering directory” and “Leaving directory” for each subdirectory. These messages clutter the build output and make it harder to spot actual errors. More Makefile techniques: [changing make's default target](/how-to-change-the-default-target-of-make/).
+When running `make` recursively with `$(MAKE)` or `make -C`, you'll see verbose messages like "Entering directory" and "Leaving directory" for each subdirectory. These messages clutter the build output and make it harder to spot actual errors. More Makefile techniques: [changing make's default target](/how-to-change-the-default-target-of-make/).
 
 ## The Quick Fix
 
@@ -86,7 +86,7 @@ make --no-print-directory "$@" 2>&1 | grep -v "^make\[" | grep -v "Entering\|Lea
 
 ## Alternative: Use Recursive Make Sparingly
 
-The “Recursive Make Considered Harmful” paper by Peter Miller argues that recursive make builds are slower and more error-prone than non-recursive builds. Consider restructuring your project to use a single top-level Makefile:
+The "Recursive Make Considered Harmful" paper by Peter Miller argues that recursive make builds are slower and more error-prone than non-recursive builds. Consider restructuring your project to use a single top-level Makefile:
 
 ```wp-block-code
 # Single Makefile for the entire project
@@ -133,7 +133,7 @@ make -j$(nproc) --no-print-directory
 
 ## Build Log Filtering
 
-If you can’t modify the Makefile or command line, filter the output after the fact:
+If you can't modify the Makefile or command line, filter the output after the fact:
 
 ```wp-block-code
 # Remove entering/leaving messages from build log

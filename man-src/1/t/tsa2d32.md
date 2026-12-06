@@ -5,7 +5,7 @@ name: "tsa2d32"
 section: "1"
 letter: "t"
 url: "/docs/linux/man/1-tsa2d32/"
-description: "tsa2d32, tsd2a32, tsd2a – gcin’s Tsin tools"
+description: "tsa2d32, tsd2a32, tsd2a – gcin's Tsin tools"
 ---
 
 <p> tsa2d32, tsd2a32, tsd2a &#8211; gcin&#8217;s Tsin tools</p>

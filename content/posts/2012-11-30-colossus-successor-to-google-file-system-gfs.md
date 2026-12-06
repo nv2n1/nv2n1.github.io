@@ -10,15 +10,15 @@ canonical: /colossus-successor-to-google-file-system-gfs/
 url: /colossus-successor-to-google-file-system-gfs/
 ---
 
-Colossus is Google’s successor to the Google File System (GFS), designed to handle the massive scale of data storage across Google’s infrastructure. While GFS was documented in detail in the 2003 SOSP paper, Colossus information remains sparse in academic literature: much of what we know comes from talks and interviews with Google engineers. Colossus serves as the underlying storage layer for systems like Spanner, Google’s globally distributed database.
+Colossus is Google's successor to the Google File System (GFS), designed to handle the massive scale of data storage across Google's infrastructure. While GFS was documented in detail in the 2003 SOSP paper, Colossus information remains sparse in academic literature: much of what we know comes from talks and interviews with Google engineers. Colossus serves as the underlying storage layer for systems like Spanner, Google's globally distributed database.
 
 ## Why Colossus Replaced GFS
 
-GFS worked well for its time, but Google’s exponential growth created new constraints:
+GFS worked well for its time, but Google's exponential growth created new constraints:
 
-- **Scale explosion**: The volume of data stored exceeded GFS’s practical limits
+- **Scale explosion**: The volume of data stored exceeded GFS's practical limits
 - **Metadata bottlenecks**: A single master became a limitation for file count and namespace growth
-- **Cost pressure**: Replication overhead (3x) became unsustainable at Google’s scale
+- **Cost pressure**: Replication overhead (3x) became unsustainable at Google's scale
 - **Complexity**: Application-level coordination of replication and erasure coding was needed
 
 Colossus introduced a fundamentally different architecture to address these issues.
@@ -29,12 +29,12 @@ Colossus introduced a fundamentally different architecture to address these issu
 
 The most critical innovation in Colossus is the decentralized metadata system built on Curators: a horizontally scalable metadata service layered on top of NoSQL databases like BigTable.
 
-Unlike GFS’s single master, Curators enable:
+Unlike GFS's single master, Curators enable:
 
 - Horizontal scaling of metadata operations
 - 100x+ larger namespace capacity compared to GFS
 - Support for 100+ million files per curator instance
-- Distributed namespace partitioning that applications don’t need to know about
+- Distributed namespace partitioning that applications don't need to know about
 
 ### Client-Side Intelligence
 
@@ -96,7 +96,7 @@ Colossus standardized on Reed-Solomon erasure coding for most data because:
 
 ## Distributed Namespace and Multi-Cell Design
 
-GFS evolved toward a “multi-cell” architecture that addressed some limitations:
+GFS evolved toward a "multi-cell" architecture that addressed some limitations:
 
 - **Multiple masters**: Distributes the master responsibility across a pool of chunkservers
 - **Namespaces**: A static partitioning mechanism that lets applications use a unified namespace view while hiding the underlying distributed implementation
@@ -115,4 +115,4 @@ When designing large-scale distributed storage systems:
 5.  **Tiered storage**: Match data temperature to hardware cost and performance characteristics
 6.  **Distributed namespace**: Hide distribution complexity from applications through abstraction
 
-Colossus represents the natural evolution of GFS given Google’s scale. Its design principles (client-driven coordination, horizontally scalable metadata, and cost-aware storage) have influenced subsequent distributed storage systems across the industry.
+Colossus represents the natural evolution of GFS given Google's scale. Its design principles (client-driven coordination, horizontally scalable metadata, and cost-aware storage) have influenced subsequent distributed storage systems across the industry.

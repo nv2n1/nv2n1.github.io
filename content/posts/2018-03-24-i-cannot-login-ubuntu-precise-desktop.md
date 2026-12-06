@@ -10,7 +10,7 @@ canonical: /i-cannot-login-ubuntu-precise-desktop/
 url: /i-cannot-login-ubuntu-precise-desktop/
 ---
 
-If you’re stuck at the Ubuntu login screen with errors like “Could not write bytes: Broken Pipe” or “Check Battery State,” the display manager is likely corrupted or misconfigured. This typically indicates a problem with LightDM, Ubuntu’s default display manager since 12.04.
+If you're stuck at the Ubuntu login screen with errors like "Could not write bytes: Broken Pipe" or "Check Battery State," the display manager is likely corrupted or misconfigured. This typically indicates a problem with LightDM, Ubuntu's default display manager since 12.04.
 
 ## Understanding the Problem
 
@@ -21,7 +21,7 @@ LightDM (the lightweight X display manager) manages your login session and deskt
 - Driver conflicts or X server problems
 - Failed package upgrades
 
-The “Broken Pipe” error usually means the display manager can’t communicate with the X server or your session environment.
+The "Broken Pipe" error usually means the display manager can't communicate with the X server or your session environment.
 
 ## Quick Diagnostics
 
@@ -43,7 +43,7 @@ sudo rm -rf ~/.Xauthority
 sudo systemctl start lightdm
 ```
 
-If you can’t access a TTY, boot into recovery mode (hold Shift during startup, select “Drop to root shell prompt”).
+If you can't access a TTY, boot into recovery mode (hold Shift during startup, select "Drop to root shell prompt").
 
 ## Solution 2: Reinstall LightDM
 
@@ -83,7 +83,7 @@ If the graphical login loop prevents any access:
 To avoid future display manager issues:
 
 - Keep your system updated: `sudo apt-get update && sudo apt-get upgrade`
-- Don’t forcefully kill the display manager: use `systemctl stop`
+- Don't forcefully kill the display manager: use `systemctl stop`
 - Monitor disk space; a full `/var` partition breaks session creation
 - Keep `.config/` and `.local/share/` permissions correct: `chmod 700 ~/{.config,.local}`
 

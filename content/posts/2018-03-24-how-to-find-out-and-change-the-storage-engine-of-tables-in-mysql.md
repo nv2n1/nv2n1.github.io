@@ -33,7 +33,7 @@ The `\G` formats output vertically, making the `Engine` field easier to read. To
 SHOW TABLE STATUS FROM database_name;
 ```
 
-## Changing a Table’s Storage Engine
+## Changing a Table's Storage Engine
 
 To convert a single table to a different engine:
 
@@ -111,7 +111,7 @@ SET DEFAULT_STORAGE_ENGINE = InnoDB;
 - Table-level locking
 - Useful only for read-heavy, non-critical data
 
-**Archive** is suitable for compressed historical data that’s rarely accessed.
+**Archive** is suitable for compressed historical data that's rarely accessed.
 
 When converting from MyISAM to InnoDB on a production system, plan for:
 
@@ -123,11 +123,11 @@ Verify the conversion succeeded by checking the engine again with `SHOW TABLE ST
 
 ## 2026 Best Practices
 
-This article extends “Checking and Changing MySQL Table Storage Engines” with practical guidance. Modern development practices emphasize security, performance, and maintainability. Follow these guidelines to build robust, production-ready systems.
+This article extends "Checking and Changing MySQL Table Storage Engines" with practical guidance. Modern development practices emphasize security, performance, and maintainability. Follow these guidelines to build robust, production-ready systems.
 
 ## 2026 Comprehensive Guide for MySQL
 
-This article extends “Checking and Changing MySQL Table Storage Engines” with advanced techniques and best practices for 2026. Following modern guidelines ensures reliable, maintainable, and secure systems.
+This article extends "Checking and Changing MySQL Table Storage Engines" with advanced techniques and best practices for 2026. Following modern guidelines ensures reliable, maintainable, and secure systems.
 
 ### Advanced Implementation Strategies
 

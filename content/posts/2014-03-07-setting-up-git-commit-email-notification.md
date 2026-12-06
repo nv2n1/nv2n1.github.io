@@ -41,7 +41,7 @@ sudo apt install heirloom-mailx
 
 Use `heirloom-mailx` specifically: default alternatives lack options like `-r` (sender address) that hook scripts need.
 
-If you don’t have a local mail service running, the hook can use SMTP directly instead (covered in the SMTP section below).
+If you don't have a local mail service running, the hook can use SMTP directly instead (covered in the SMTP section below).
 
 ## Creating the Post-Receive Hook
 
@@ -58,7 +58,7 @@ curl -o post-receive \
   https://raw.githubusercontent.com/git/git/master/contrib/hooks/post-receive.sample
 ```
 
-If you prefer to write your own minimal hook, here’s a practical example:
+If you prefer to write your own minimal hook, here's a practical example:
 
 ``` bash
 #!/bin/bash
@@ -149,7 +149,7 @@ echo "My Project Name" > /path/to/repo.git/description
 
 ## Using SMTP Instead of Local Mail
 
-If you don’t have a mail daemon running, configure the hook to use SMTP directly. Modify the mailx command in your hook:
+If you don't have a mail daemon running, configure the hook to use SMTP directly. Modify the mailx command in your hook:
 
 ``` bash
 echo "$email_body" | mailx \
@@ -223,7 +223,7 @@ journalctl -u postfix -f
 
 ## Troubleshooting
 
-**Hook doesn’t execute:**
+**Hook doesn't execute:**
 
 - Verify executable permissions: `ls -l /path/to/repo.git/hooks/post-receive`
 - Confirm the repository is bare (contains a `hooks/` directory)

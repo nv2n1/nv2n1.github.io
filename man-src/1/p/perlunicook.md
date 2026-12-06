@@ -56,7 +56,7 @@ continue<br/>
 #UTF &#8211; 16 / CESU &#8211; 8 nonsense no warnings &#8220;non_unicode&#8221;;<br/>
 #for codepoints over 0x10_FFFF</p>
 <h3>℞ 3: Declare source in utf8 for identifiers and literals</h3>
-<p> Without the all-critical <tt>&quot;use utf8&quot;</tt> declaration, putting UTF‑8 in your literals and identifiers won’t work right. If you used the standard preamble just given above, this already happened. If you did, you can do things like this: </p>
+<p> Without the all-critical <tt>&quot;use utf8&quot;</tt> declaration, putting UTF‑8 in your literals and identifiers won't work right. If you used the standard preamble just given above, this already happened. If you did, you can do things like this: </p>
 <p>use utf8;<br/>
 my $measure = &#8220;Ångström&#8221;;<br/>
 my @μsoft = qw(cp852 cp1251 cp1252);<br/>
@@ -132,7 +132,7 @@ my $motto = &#8221;  &#8220;;<br/>
  &quot;\N{APPLE LOGO}&quot;
 </code></pre>
 <h3>℞ 11: Names of CJK codepoints</h3>
-<p> Sinograms like “東京” come back with character names of <code>&quot;CJK UNIFIED IDEOGRAPH-6771&quot;</code> and <code>&quot;CJK UNIFIED IDEOGRAPH-4EAC&quot;</code>, because their “names” vary. The CPAN <code>&quot;Unicode::Unihan&quot;</code> module has a large database for decoding these (and a whole lot more), provided you know how to understand its output. </p>
+<p> Sinograms like "東京" come back with character names of <code>&quot;CJK UNIFIED IDEOGRAPH-6771&quot;</code> and <code>&quot;CJK UNIFIED IDEOGRAPH-4EAC&quot;</code>, because their "names" vary. The CPAN <code>&quot;Unicode::Unihan&quot;</code> module has a large database for decoding these (and a whole lot more), provided you know how to understand its output. </p>
 <pre><code> # cpan -i Unicode::Unihan
  use Unicode::Unihan;
  my $str = &quot;東京&quot;;
@@ -247,7 +247,7 @@ my $motto = &#8221;  &#8220;;<br/>
  &quot;Σίσυφος&quot; =~ /ΣΊΣΥΦΟΣ/i # notice Σ,σ,ς sameness
 </code></pre>
 <h3>℞ 21: Unicode case-insensitive comparisons</h3>
-<p> Also available in the CPAN Unicode::CaseFold module, the new <code>&quot;fc&quot;</code> “foldcase” function from v5.16 grants access to the same Unicode casefolding as the <code>&quot;/i&quot;</code> pattern modifier has always used: </p>
+<p> Also available in the CPAN Unicode::CaseFold module, the new <code>&quot;fc&quot;</code> "foldcase" function from v5.16 grants access to the same Unicode casefolding as the <code>&quot;/i&quot;</code> pattern modifier has always used: </p>
 <pre><code> use feature &quot;fc&quot;; # fc() function is from v5.16
  # sort case-insensitively
  my @sorted = sort { fc($a) cmp fc($b) } @list;
@@ -306,7 +306,7 @@ my $motto = &#8221;  &#8220;;<br/>
  my $nfkc = NFKC($orig);
 </code></pre>
 <h3>℞ 28: Convert non-ASCII Unicode numerics</h3>
-<p> Unless you’ve used <code>&quot;/a&quot;</code> or <code>&quot;/aa&quot;</code>, <code>&quot;\d&quot;</code> matches more than ASCII digits only, but Perl’s implicit string-to-number conversion does not current recognize these. Here’s how to convert such strings manually. </p>
+<p> Unless you've used <code>&quot;/a&quot;</code> or <code>&quot;/aa&quot;</code>, <code>&quot;\d&quot;</code> matches more than ASCII digits only, but Perl's implicit string-to-number conversion does not current recognize these. Here's how to convert such strings manually. </p>
 <pre><code> use v5.14; # needed for num() function
  use Unicode::UCD qw(num);
  my $str = &quot;got Ⅻ and ४५६७ and ⅞ and here&quot;;
@@ -319,7 +319,7 @@ my $motto = &#8221;  &#8220;;<br/>
  my $nv = num(&quot;\N{RUMI DIGIT ONE}\N{RUMI DIGIT TWO}&quot;);
 </code></pre>
 <h3>℞ 29: Match Unicode grapheme cluster in regex</h3>
-<p> Programmer-visible “characters” are codepoints matched by <code>&quot;/./s&quot;</code>, but user-visible “characters” are graphemes matched by <code>&quot;/\X/&quot;</code>. </p>
+<p> Programmer-visible "characters" are codepoints matched by <code>&quot;/./s&quot;</code>, but user-visible "characters" are graphemes matched by <code>&quot;/\X/&quot;</code>. </p>
 <pre><code> # Find vowel *plus* any combining diacritics,underlining,etc.
  my $nfd = NFD($orig);
  $nfd =~ / (?=[aeiou]) \X /xi
@@ -352,7 +352,7 @@ my $motto = &#8221;  &#8220;;<br/>
  my $count = $gcs-&gt;length;
 </code></pre>
 <h3>℞ 34: Unicode column-width for printing</h3>
-<p> Perl’s <code>&quot;printf&quot;</code>, <code>&quot;sprintf&quot;</code>, and <code>&quot;format&quot;</code> think all codepoints take up 1 print column, but many take 0 or 2. Here to show that normalization makes no difference, we print out both forms: </p>
+<p> Perl's <code>&quot;printf&quot;</code>, <code>&quot;sprintf&quot;</code>, and <code>&quot;format&quot;</code> think all codepoints take up 1 print column, but many take 0 or 2. Here to show that normalization makes no difference, we print out both forms: </p>
 <pre><code> use Unicode::GCString;
  use Unicode::Normalize;
  my @words = qw/crème brûlée/;
@@ -439,7 +439,7 @@ my $motto = &#8221;  &#8220;;<br/>
  print $fmt-&gt;break($para), &quot;\n&quot;;
 </code></pre>
 <h3>℞ 42: Unicode text in DBM hashes, the tedious way</h3>
-<p> Using a regular Perl string as a key or value for a DBM hash will trigger a wide character exception if any codepoints won’t fit into a byte. Here’s how to manually manage the translation: </p>
+<p> Using a regular Perl string as a key or value for a DBM hash will trigger a wide character exception if any codepoints won't fit into a byte. Here's how to manually manage the translation: </p>
 <pre><code>    use DB_File;
     use Encode qw(encode decode);
     tie %dbhash, &quot;DB_File&quot;, &quot;pathname&quot;;
@@ -455,7 +455,7 @@ my $motto = &#8221;  &#8220;;<br/>
     my $uni_value = decode(&quot;UTF-8&quot;, $enc_value, 1);
 </code></pre>
 <h3>℞ 43: Unicode text in DBM hashes, the easy way</h3>
-<p> Here’s how to implicitly manage the translation; all encoding and decoding is done automatically, just as with streams that have a particular encoding attached to them: </p>
+<p> Here's how to implicitly manage the translation; all encoding and decoding is done automatically, just as with streams that have a particular encoding attached to them: </p>
 <pre><code>    use DB_File;
     use DBM_Filter;
     my $dbobj = tie %dbhash, &quot;DB_File&quot;, &quot;pathname&quot;;
@@ -468,7 +468,7 @@ my $motto = &#8221;  &#8220;;<br/>
     my $uni_value = $dbhash{$uni_key};
 </code></pre>
 <h3>℞ 44: PROGRAM: Demo of Unicode collation and printing</h3>
-<p> Here’s a full program showing how to make use of locale-sensitive sorting, Unicode casing, and managing print widths when some of the characters take up zero or two columns, not just one column each time. When run, the following program produces this nicely aligned output: </p>
+<p> Here's a full program showing how to make use of locale-sensitive sorting, Unicode casing, and managing print widths when some of the characters take up zero or two columns, not just one column each time. When run, the following program produces this nicely aligned output: </p>
 <pre><code>    Crème Brûlée....... €2.00
     Éclair............. €1.60
     Fideuà............. €4.20
@@ -584,6 +584,6 @@ my $motto = &#8221;  &#8220;;<br/>
 <h2>COPYRIGHT AND LICENCE</h2>
 <p> Copyright © 2012 Tom Christiansen. </p>
 <p> This program is free software; you may redistribute it and/or modify it under the same terms as Perl itself. </p>
-<p> Most of these examples taken from the current edition of the “Camel Book”; that is, from the 4ᵗʰ Edition of <i>Programming Perl</i>, Copyright © 2012 Tom Christiansen &lt;et al.&gt;, 2012-02-13 by O’Reilly Media. The code itself is freely redistributable, and you are encouraged to transplant, fold, spindle, and mutilate any of the examples in this manpage however you please for inclusion into your own programs without any encumbrance whatsoever. Acknowledgement via code comment is polite but not required.  </p>
+<p> Most of these examples taken from the current edition of the "Camel Book"; that is, from the 4ᵗʰ Edition of <i>Programming Perl</i>, Copyright © 2012 Tom Christiansen &lt;et al.&gt;, 2012-02-13 by O'Reilly Media. The code itself is freely redistributable, and you are encouraged to transplant, fold, spindle, and mutilate any of the examples in this manpage however you please for inclusion into your own programs without any encumbrance whatsoever. Acknowledgement via code comment is polite but not required.  </p>
 <h2>REVISION HISTORY</h2>
 <p> v1.0.0 – first public release, 2012-02-27 </p>

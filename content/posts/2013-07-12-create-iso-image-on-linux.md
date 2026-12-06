@@ -10,7 +10,7 @@ canonical: /create-iso-image-on-linux/
 url: /create-iso-image-on-linux/
 ---
 
-ISO images are sector-by-sector copies of optical media stored as binary files. They’re useful for archiving DVDs or creating portable copies without keeping physical disks around. On Linux, several tools can accomplish this: `dd` is the simplest, but modern alternatives offer better features.
+ISO images are sector-by-sector copies of optical media stored as binary files. They're useful for archiving DVDs or creating portable copies without keeping physical disks around. On Linux, several tools can accomplish this: `dd` is the simplest, but modern alternatives offer better features.
 
 ## Using dd to Create an ISO Image
 
@@ -46,13 +46,13 @@ Install it on Debian/Ubuntu with `sudo apt install gddrescue` or on Fedora/RHEL 
 
 ## Using ffmpeg for Video DVDs
 
-If you’re working with video DVDs and need to extract VOB files or convert on-the-fly, `ffmpeg` is more flexible than raw ISO creation:
+If you're working with video DVDs and need to extract VOB files or convert on-the-fly, `ffmpeg` is more flexible than raw ISO creation:
 
 ``` bash
 ffmpeg -i dvd:///dev/sr0 -c copy output.mpg
 ```
 
-This bypasses ISO creation entirely and outputs MPEG directly. Useful if you don’t need the ISO format.
+This bypasses ISO creation entirely and outputs MPEG directly. Useful if you don't need the ISO format.
 
 ## Mounting and Accessing ISO Images
 
@@ -76,7 +76,7 @@ Unmount when finished:
 sudo umount /mnt/dvd
 ```
 
-If the umount fails with “target is busy,” check what’s accessing it:
+If the umount fails with "target is busy," check what's accessing it:
 
 ``` bash
 lsof /mnt/dvd
@@ -108,7 +108,7 @@ Both should match in bytes.
 - **Disable automount:** Some desktops auto-mount inserted discs. Disable this in your file manager settings before `dd` to avoid read conflicts.
 - **Device name variations:** On some systems, DVD drives appear as `/dev/sr0`, `/dev/scd0`, or `/dev/hdc` (older IDE drives). Use `lsblk` to identify your drive.
 - **Permissions:** Always use `sudo` for device reads to avoid permission errors.
-- **Large ISOs:** For dual-layer DVDs (8.5GB), ensure your filesystem supports files larger than 4GB (ext4, NTFS, exFAT do; older FAT32 doesn’t).
+- **Large ISOs:** For dual-layer DVDs (8.5GB), ensure your filesystem supports files larger than 4GB (ext4, NTFS, exFAT do; older FAT32 doesn't).
 - **Storage planning:** A full DVD requires 4.7GB; dual-layer requires 8.5GB. Account for this before starting.
 
 ## When to Use Each Tool

@@ -10,11 +10,11 @@ canonical: /how-to-make-thunderbird-check-for-new-messages-in-all-imap-folders/
 url: /how-to-make-thunderbird-check-for-new-messages-in-all-imap-folders/
 ---
 
-By default, Thunderbird only checks the Inbox folder for new messages when using IMAP accounts. If you receive emails that bypass your Inbox or use multiple folders for organization, you’ll want to enable checking across all IMAP folders.
+By default, Thunderbird only checks the Inbox folder for new messages when using IMAP accounts. If you receive emails that bypass your Inbox or use multiple folders for organization, you'll want to enable checking across all IMAP folders.
 
 ## Method 1: Using the Config Editor (Recommended)
 
-The most direct approach is to modify Thunderbird’s configuration through the Config Editor:
+The most direct approach is to modify Thunderbird's configuration through the Config Editor:
 
 1.  Open Thunderbird and go to **Edit \> Preferences** (Linux/Windows) or **Thunderbird \> Preferences** (macOS)
 2.  Navigate to the **Advanced** tab
@@ -23,7 +23,7 @@ The most direct approach is to modify Thunderbird’s configuration through the 
 5.  Double-click the entry to toggle it from `false` to `true`
 6.  Restart Thunderbird
 
-Thunderbird will now check all subscribed IMAP folders when you trigger a “Get New Messages” action.
+Thunderbird will now check all subscribed IMAP folders when you trigger a "Get New Messages" action.
 
 ## Method 2: Per-Folder Configuration
 
@@ -31,10 +31,10 @@ If you only want to check specific folders (not all), you can configure individu
 
 1.  Right-click any IMAP folder
 2.  Select **Properties**
-3.  Check the box for **“Check this folder for new messages”**
+3.  Check the box for **"Check this folder for new messages"**
 4.  Click **OK**
 
-This approach gives you fine-grained control and is useful if you have many archived or inactive folders you don’t want checked.
+This approach gives you fine-grained control and is useful if you have many archived or inactive folders you don't want checked.
 
 ## Method 3: Account-Level Settings
 
@@ -52,9 +52,9 @@ The available options depend on your Thunderbird version and configuration, but 
 - This setting only affects subscribed folders. Make sure the folders you want checked are actually subscribed in Thunderbird (right-click account \> **Subscribe** to manage subscriptions)
 - Checking all folders increases server load and may slow down mail checks on accounts with many folders
 - The setting applies globally to all IMAP accounts; you cannot set it per-account through the config editor
-- If you’re using an older version of Thunderbird, the preference path may be slightly different, but the config editor method remains the most reliable approach
+- If you're using an older version of Thunderbird, the preference path may be slightly different, but the config editor method remains the most reliable approach
 
-## Verify It’s Working
+## Verify It's Working
 
 After enabling this setting, trigger a manual mail check:
 

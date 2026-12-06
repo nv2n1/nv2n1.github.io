@@ -28,7 +28,7 @@ Beyond script conversion, these shortcuts handle daily input tasks:
 
 ## Verifying ibus-libpinyin is Running
 
-If the shortcut doesn’t respond, confirm the input method is installed and active:
+If the shortcut doesn't respond, confirm the input method is installed and active:
 
 ``` bash
 ibus list-engine | grep libpinyin
@@ -40,7 +40,7 @@ Check the ibus daemon status:
 ps aux | grep ibus-daemon
 ```
 
-If the daemon isn’t running, start it:
+If the daemon isn't running, start it:
 
 ``` bash
 ibus-daemon -drx
@@ -66,7 +66,7 @@ If Ctrl+Shift+F conflicts with another application, rebind it through ibus prefe
 ibus setup
 ```
 
-This opens the graphical configuration dialog. Navigate to the Pinyin engine settings and look for the “Simplified/Traditional” or “Toggle Script” option to reassign the key.
+This opens the graphical configuration dialog. Navigate to the Pinyin engine settings and look for the "Simplified/Traditional" or "Toggle Script" option to reassign the key.
 
 Alternatively, edit the configuration file directly:
 
@@ -101,7 +101,7 @@ Changes made through `ibus setup` are saved automatically. If you edit `user.con
 cp ~/.config/ibus/libpinyin/user.conf ~/.config/ibus/libpinyin/user.conf.bak
 ```
 
-If settings don’t persist after restart, check the daemon logs:
+If settings don't persist after restart, check the daemon logs:
 
 ``` bash
 journalctl --user -u ibus.service -n 50

@@ -5,7 +5,7 @@ name: "cargo-doc"
 section: "1"
 letter: "c"
 url: "/docs/linux/man/1-cargo-doc/"
-description: "cargo-doc – Build a package’s documentation"
+description: "cargo-doc – Build a package's documentation"
 ---
 
 <p> cargo-doc &#8211; Build a package&#8217;s documentation </p>

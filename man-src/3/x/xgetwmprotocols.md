@@ -4,7 +4,7 @@ name: "xgetwmprotocols"
 section: "3"
 letter: "x"
 url: "/docs/linux/man/3-xgetwmprotocols/"
-description: "XSetWMProtocols, XGetWMProtocols – set or read a window’s WM_PROTOCOLS property"
+description: "XSetWMProtocols, XGetWMProtocols – set or read a window's WM_PROTOCOLS property"
 ---
 
 <p>XSetWMProtocols, XGetWMProtocols &#8211; set or read a window&#8217;s WM_PROTOCOLS property </p>

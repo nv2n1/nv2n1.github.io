@@ -5,7 +5,7 @@ name: "perlreftut"
 section: "1"
 letter: "p"
 url: "/docs/linux/man/1-perlreftut/"
-description: "perlreftut – Mark’s very short tutorial about references"
+description: "perlreftut – Mark's very short tutorial about references"
 ---
 
 <p> perlreftut &#8211; Mark&#8217;s very short tutorial about references </p>

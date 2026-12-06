@@ -10,11 +10,11 @@ canonical: /linux-kernel-add-support-for-using-a-max3421e-chip-as-a-host-driver/
 url: /linux-kernel-add-support-for-using-a-max3421e-chip-as-a-host-driver/
 ---
 
-The Linux kernel includes a USB host controller driver for the Maxim MAX3421E chip, which implements a USB 2.0 full-speed and low-speed host controller over SPI. This was introduced in commit 2d53139 by David Mosberger-Tang and is maintained in the kernel’s USB subsystem.
+The Linux kernel includes a USB host controller driver for the Maxim MAX3421E chip, which implements a USB 2.0 full-speed and low-speed host controller over SPI. This was introduced in commit 2d53139 by David Mosberger-Tang and is maintained in the kernel's USB subsystem.
 
 ### Overview
 
-The MAX3421E is a specialized chip that allows SPI-connected systems to function as USB hosts. Unlike traditional USB controllers that are memory-mapped or use dedicated buses, the MAX3421E communicates entirely through SPI transactions. This makes it useful for embedded systems, microcontrollers, and single-board computers where native USB host support isn’t available.
+The MAX3421E is a specialized chip that allows SPI-connected systems to function as USB hosts. Unlike traditional USB controllers that are memory-mapped or use dedicated buses, the MAX3421E communicates entirely through SPI transactions. This makes it useful for embedded systems, microcontrollers, and single-board computers where native USB host support isn't available.
 
 **Key capabilities:**
 
@@ -132,7 +132,7 @@ These functions handle proper SPI message formatting and use cache-aligned buffe
 ### Known Limitations
 
 - **No isochronous transfer support**: The 64-byte FIFO cannot accommodate isochronous packets larger than that size
-- **Single device**: The driver doesn’t support hub operation; only one USB device can be connected
+- **Single device**: The driver doesn't support hub operation; only one USB device can be connected
 - **USB 2.0 full/low-speed only**: High-speed is not supported
 - **Bus suspend/resume**: Not implemented (returns -1)
 

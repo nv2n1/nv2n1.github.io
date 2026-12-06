@@ -4,7 +4,7 @@ name: "curlopt_ssl_verifypeer"
 section: "3"
 letter: "c"
 url: "/docs/linux/man/3-curlopt_ssl_verifypeer/"
-description: "CURLOPT_SSL_VERIFYPEER – verify the peer’s SSL certificate"
+description: "CURLOPT_SSL_VERIFYPEER – verify the peer's SSL certificate"
 ---
 
 <p>CURLOPT_SSL_VERIFYPEER &#8211; verify the peer&#8217;s SSL certificate</p>

@@ -32,7 +32,7 @@ This iterates through each subdirectory and counts regular files. The `*/` glob 
 find . -maxdepth 2 -type f -printf '%h\n' | sort | uniq -c
 ```
 
-This finds all files up to 2 levels deep, prints their parent directory, sorts, and counts occurrences. It’s faster for large trees since it doesn’t spawn multiple `find` processes.
+This finds all files up to 2 levels deep, prints their parent directory, sorts, and counts occurrences. It's faster for large trees since it doesn't spawn multiple `find` processes.
 
 **For deeper recursion with better readability:**
 
@@ -48,7 +48,7 @@ The `sed` removes leading `./` for cleaner output, and the final `sort -rn` orde
 du -s */ | sort -rn
 ```
 
-While `du` counts disk usage rather than file count, it’s useful when you care about space consumption. For actual file counts, `find` is more direct.
+While `du` counts disk usage rather than file count, it's useful when you care about space consumption. For actual file counts, `find` is more direct.
 
 ## Handling Edge Cases
 
@@ -72,7 +72,7 @@ find . -maxdepth 1 -type d -print0 | \
   xargs -0 -P 4 -I {} bash -c 'echo "{}: $(find "{}" -type f | wc -l)"'
 ```
 
-The `-P 4` flag runs 4 parallel processes. Adjust based on your system’s cores and I/O capabilities.
+The `-P 4` flag runs 4 parallel processes. Adjust based on your system's cores and I/O capabilities.
 
 ## Sorting Output
 
@@ -93,7 +93,7 @@ If you have `tree` installed:
 tree -L 1 -d -h --du
 ```
 
-This shows a visual tree with file counts and disk usage in one command, though it’s less suitable for scripting.
+This shows a visual tree with file counts and disk usage in one command, though it's less suitable for scripting.
 
 The key is choosing the right tool for your context: simple loops work for ad-hoc checks, `find` patterns scale better for automation, and parallel approaches handle massive trees efficiently.
 

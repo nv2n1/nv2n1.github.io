@@ -10,7 +10,7 @@ canonical: /nvidia-driver-in-linux-not-displaying-logo-during-booting/
 url: /nvidia-driver-in-linux-not-displaying-logo-during-booting/
 ---
 
-Modern Linux distributions typically auto-detect and load NVIDIA drivers without requiring manual xorg.conf configuration. However, if you’re using an older setup with an explicitly configured xorg.conf file, or if you need to customize NVIDIA driver behavior, you can disable the NVIDIA logo that displays during X server startup.
+Modern Linux distributions typically auto-detect and load NVIDIA drivers without requiring manual xorg.conf configuration. However, if you're using an older setup with an explicitly configured xorg.conf file, or if you need to customize NVIDIA driver behavior, you can disable the NVIDIA logo that displays during X server startup.
 
 ## Modern Approach (Wayland/Systemd)
 
@@ -20,7 +20,7 @@ On current distros using Wayland or modern display servers, driver configuration
 - **DKMS integration**: The driver automatically compiles for kernel updates
 - **GDM/SDDM integration**: The display manager handles driver initialization without requiring xorg.conf
 
-To check if you’re using Wayland:
+To check if you're using Wayland:
 
 ``` bash
 echo $XDG_SESSION_TYPE
@@ -30,7 +30,7 @@ If it returns `wayland`, logo suppression is typically not visible since the NVI
 
 ## Legacy X11 Configuration
 
-If you’re running X11 with a custom xorg.conf (common on older systems or specialized setups), add the `NoLogo` option to the NVIDIA device section:
+If you're running X11 with a custom xorg.conf (common on older systems or specialized setups), add the `NoLogo` option to the NVIDIA device section:
 
     Section "Device"
         Identifier     "Device0"
@@ -40,11 +40,11 @@ If you’re running X11 with a custom xorg.conf (common on older systems or spec
         Option         "NoLogo" "true"
     EndSection
 
-The option value can be either `"true"` or simply omitted: both disable the logo. If your xorg.conf doesn’t exist, X11 will auto-generate it on most distributions, so manual creation is rarely necessary.
+The option value can be either `"true"` or simply omitted: both disable the logo. If your xorg.conf doesn't exist, X11 will auto-generate it on most distributions, so manual creation is rarely necessary.
 
 ## Complete xorg.conf Example (X11)
 
-If you do need to configure multiple displays or custom options, here’s a working example:
+If you do need to configure multiple displays or custom options, here's a working example:
 
     Section "ServerLayout"
         Identifier     "Default Layout"

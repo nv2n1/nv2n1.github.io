@@ -5,7 +5,7 @@ name: "cli"
 section: "1"
 letter: "c"
 url: "/docs/linux/man/1-cli/"
-description: "mono – Mono’s ECMA-CLI native code generator (Just-in-Time and Ahead-of-Time)"
+description: "mono – Mono's ECMA-CLI native code generator (Just-in-Time and Ahead-of-Time)"
 ---
 
 <p> mono &#8211; Mono&#8217;s ECMA-CLI native code generator (Just-in-Time and Ahead-of-Time) </p>

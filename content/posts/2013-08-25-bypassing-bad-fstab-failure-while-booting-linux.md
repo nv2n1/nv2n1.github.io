@@ -21,7 +21,7 @@ Single-user mode skips mounting filesystems listed in fstab, letting you fix the
 For GRUB 2 (standard on modern systems):
 
 1.  At the GRUB menu, press `e` to edit the default entry
-2.  Find the `linux` line (not `kernel`: that’s legacy GRUB)
+2.  Find the `linux` line (not `kernel`: that's legacy GRUB)
 3.  Add `single` to the end of the kernel parameters
 4.  Press `Ctrl+x` to boot
 
@@ -47,7 +47,7 @@ mount -o remount,rw /
 vi /etc/fstab
 ```
 
-Comment out or remove problematic lines. If you’re unsure which entry is causing issues, you can temporarily disable all non-critical mounts by prefixing them with `#`.
+Comment out or remove problematic lines. If you're unsure which entry is causing issues, you can temporarily disable all non-critical mounts by prefixing them with `#`.
 
 After saving, reboot:
 
@@ -57,7 +57,7 @@ reboot
 
 ## Method 2: Boot to Bash Shell (More Direct)
 
-If single-user mode doesn’t work, boot directly to a bash shell with read-write access:
+If single-user mode doesn't work, boot directly to a bash shell with read-write access:
 
 1.  At the GRUB menu, press `e` to edit
 2.  Add `rw init=/bin/bash` to the linux line parameters
@@ -67,7 +67,7 @@ Example:
 
     linux /vmlinuz-6.8.0-1-generic root=/dev/mapper/vg0-root rw init=/bin/bash
 
-You’ll boot to a bash prompt with `/` mounted read-write. Edit fstab:
+You'll boot to a bash prompt with `/` mounted read-write. Edit fstab:
 
 ``` bash
 vi /etc/fstab
@@ -130,13 +130,13 @@ Then edit `fstab` at `/mnt/etc/fstab` and unmount before rebooting.
 
 ## Identifying the Problem
 
-Before fixing, understand what’s broken. Common issues include:
+Before fixing, understand what's broken. Common issues include:
 
 - **UUID changed**: Device UUIDs shift when adding or removing disks. Use `blkid` to verify UUIDs match fstab
 - **Non-existent mount points**: fstab references a device or path that no longer exists
 - **Filesystem corruption**: A device listed in fstab is damaged or unavailable
 - **Wrong device paths**: Device names changed (`/dev/sda` became `/dev/sdb` after hardware swap)
-- **Missing mount targets**: The directory specified as a mount point doesn’t exist
+- **Missing mount targets**: The directory specified as a mount point doesn't exist
 
 **Check boot logs:**
 
@@ -196,7 +196,7 @@ The system continues booting even if this mount fails. Combine with `x-systemd.d
 
     server:/export /mnt/remote nfs defaults,nofail 0 0
 
-This prevents the boot process from hanging if the network isn’t available yet.
+This prevents the boot process from hanging if the network isn't available yet.
 
 **Keep backups of working fstab configurations:**
 

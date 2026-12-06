@@ -56,17 +56,17 @@ The `-s` flag generates hard-to-remember but valid strings. Without it, pwgen cr
 
 ### Bash built-in random (portable alternative)
 
-On systems without openssl installed, the shell’s `$RANDOM` variable can help, though it’s weaker:
+On systems without openssl installed, the shell's `$RANDOM` variable can help, though it's weaker:
 
 ``` bash
 for i in {1..16}; do echo -n $((RANDOM % 62)) | tr '0-9' 'A-Za-z0-9'; done
 ```
 
-This is fine for non-critical use but shouldn’t replace cryptographic methods for important credentials.
+This is fine for non-critical use but shouldn't replace cryptographic methods for important credentials.
 
 ### Modern password management
 
-Don’t rely on command-line generation alone for important credentials. Use a proper password manager:
+Don't rely on command-line generation alone for important credentials. Use a proper password manager:
 
 **pass**: the standard Unix password manager, using GPG encryption:
 
@@ -103,7 +103,7 @@ echo "$PASSWORD" | pass insert -e services/newapp
 
 The `-e` flag prompts you to type interactively (avoiding the password showing in shell history), or pipe it directly if running non-interactively.
 
-For database or application credentials, avoid storing in plaintext. Use your password manager’s API or export capabilities to inject credentials at runtime instead of hardcoding them.
+For database or application credentials, avoid storing in plaintext. Use your password manager's API or export capabilities to inject credentials at runtime instead of hardcoding them.
 
 ## 2026 Best Practices and Advanced Techniques
 

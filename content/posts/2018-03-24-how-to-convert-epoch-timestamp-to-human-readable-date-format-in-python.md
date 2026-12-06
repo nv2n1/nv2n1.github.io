@@ -10,7 +10,7 @@ canonical: /how-to-convert-epoch-timestamp-to-human-readable-date-format-in-pyth
 url: /how-to-convert-epoch-timestamp-to-human-readable-date-format-in-python/
 ---
 
-Epoch timestamps (seconds since January 1, 1970 UTC) are common in logs, databases, and APIs. Python’s `datetime` module handles conversion cleanly. To get the current timestamp first, see [getting the epoch timestamp in Python](/how-to-get-the-epoch-timestamp-in-python/); for the command-line equivalent, see [converting epoch timestamps in bash](/how-to-convert-epoch-timestamp-to-human-readable-date-format-in-bash/).
+Epoch timestamps (seconds since January 1, 1970 UTC) are common in logs, databases, and APIs. Python's `datetime` module handles conversion cleanly. To get the current timestamp first, see [getting the epoch timestamp in Python](/how-to-get-the-epoch-timestamp-in-python/); for the command-line equivalent, see [converting epoch timestamps in bash](/how-to-convert-epoch-timestamp-to-human-readable-date-format-in-bash/).
 
 ## Basic Conversion
 
@@ -59,7 +59,7 @@ Common format codes:
 
 ## Handling Milliseconds and Microseconds
 
-Many systems return timestamps with fractional seconds. Python’s `datetime` supports this:
+Many systems return timestamps with fractional seconds. Python's `datetime` supports this:
 
 ``` python
 from datetime import datetime
@@ -132,7 +132,7 @@ print(readable_dates)
 
 ## Common Pitfalls
 
-**Don’t forget timezone context.** `fromtimestamp()` interprets UTC values in the system’s local timezone by default. Use `timezone.utc` or `ZoneInfo` to be explicit.
+**Don't forget timezone context.** `fromtimestamp()` interprets UTC values in the system's local timezone by default. Use `timezone.utc` or `ZoneInfo` to be explicit.
 
 **Watch precision loss.** Float epochs can have rounding errors. Use integer math when possible.
 

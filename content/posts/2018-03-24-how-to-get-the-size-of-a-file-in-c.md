@@ -10,7 +10,7 @@ canonical: /how-to-get-the-size-of-a-file-in-c/
 url: /how-to-get-the-size-of-a-file-in-c/
 ---
 
-There are several ways to determine a file’s size in C, each with different trade-offs. Choose based on whether you have a file descriptor, stream, or just the filename.
+There are several ways to determine a file's size in C, each with different trade-offs. Choose based on whether you have a file descriptor, stream, or just the filename.
 
 ### Using `stat()` with a Filename
 
@@ -69,7 +69,7 @@ int main() {
 
 ### Using `fseek()` and `ftell()` with a Stream
 
-If you’re working with a `FILE*` stream, you can seek to the end and use `ftell()`:
+If you're working with a `FILE*` stream, you can seek to the end and use `ftell()`:
 
 ``` c
 #include <stdio.h>
@@ -95,7 +95,7 @@ This approach **modifies the file pointer position**, so you must seek back to t
 
 For most use cases, `stat()` or `fstat()` are better choices because:
 
-- They don’t require reading or seeking through the file
+- They don't require reading or seeking through the file
 - `fstat()` works with any file descriptor, including pipes and sockets (though it may return -1 for some)
 - They return `off_t`, a 64-bit type on modern systems, handling large files correctly
 - They provide additional metadata (permissions, timestamps, inode, etc.) if needed
@@ -108,7 +108,7 @@ Also be aware that `st.st_size` reflects the logical file size, not necessarily 
 
 ### Example: Complete File Reading Function
 
-Here’s a practical function combining size detection with safe memory allocation:
+Here's a practical function combining size detection with safe memory allocation:
 
 ``` c
 #include <sys/stat.h>

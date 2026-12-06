@@ -10,11 +10,11 @@ canonical: /linux-kernel-alsa-hda-realtek-fix-headphone-mic-doesnt-recording-for
 url: /linux-kernel-alsa-hda-realtek-fix-headphone-mic-doesnt-recording-for-alc256/
 ---
 
-This commit addresses a recording issue on systems using the Realtek ALC256 audio codec where headphone microphone input wasn’t functioning properly.
+This commit addresses a recording issue on systems using the Realtek ALC256 audio codec where headphone microphone input wasn't functioning properly.
 
 ### The Problem
 
-The ALC256 codec had its default PCBeep path configured in a way that interfered with headphone microphone recording. The audio input wasn’t being routed correctly when a microphone was connected to the headphone jack.
+The ALC256 codec had its default PCBeep path configured in a way that interfered with headphone microphone recording. The audio input wasn't being routed correctly when a microphone was connected to the headphone jack.
 
 ### The Solution
 
@@ -59,11 +59,11 @@ uname -r
 dmesg | grep -i alc256
 ```
 
-If you’re experiencing headphone mic recording issues on an older kernel, upgrading to a newer kernel version (4.1+) will include this patch.
+If you're experiencing headphone mic recording issues on an older kernel, upgrading to a newer kernel version (4.1+) will include this patch.
 
 ### Related Realtek Codec Issues
 
-The ALC256 has required several other fixes over the years for proper microphone detection and routing. Always check the kernel release notes if you’re troubleshooting audio issues with Realtek codecs: many fixes are codec-specific and may require kernel updates rather than userspace configuration changes.
+The ALC256 has required several other fixes over the years for proper microphone detection and routing. Always check the kernel release notes if you're troubleshooting audio issues with Realtek codecs: many fixes are codec-specific and may require kernel updates rather than userspace configuration changes.
 
 ## 2026 Best Practices and Advanced Techniques
 

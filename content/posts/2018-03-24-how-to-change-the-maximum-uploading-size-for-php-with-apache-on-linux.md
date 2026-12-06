@@ -73,7 +73,7 @@ php -i | grep upload_max_filesize
 
 \## Using .htaccess for Per-Directory Overrides
 
-If you can’t edit php.ini directly, you can set upload limits per directory using `.htaccess`:
+If you can't edit php.ini directly, you can set upload limits per directory using `.htaccess`:
 
 ```wp-block-code
 php_value upload_max_filesize 50M
@@ -82,7 +82,7 @@ php_value max_execution_time 300
 php_value max_input_time 300
 ```
 
-This requires `AllowOverride Options` or `AllowOverride All` in your Apache virtual host configuration. It doesn’t work with PHP-FPM or nginx: only with mod_php.
+This requires `AllowOverride Options` or `AllowOverride All` in your Apache virtual host configuration. It doesn't work with PHP-FPM or nginx: only with mod_php.
 
 \## Nginx Configuration
 

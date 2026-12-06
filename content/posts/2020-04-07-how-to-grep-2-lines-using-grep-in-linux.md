@@ -19,7 +19,7 @@ You need to verify that a file contains two specific consecutive lines with noth
     export GOPATH=$HOME/go
     export PATH=$GOPATH/bin:$PATH
 
-Standard line-by-line matching won’t help here. grep’s default behavior treats newlines as separators, not as part of the pattern itself.
+Standard line-by-line matching won't help here. grep's default behavior treats newlines as separators, not as part of the pattern itself.
 
 ## Using grep with -Pz (memory-efficient for small files)
 
@@ -82,7 +82,7 @@ head -100 largefile.log | grep -Pz 'pattern1\npattern2'
 
 **Null bytes**: If your file contains actual null bytes, `-z` will break on them.
 
-**PCRE support**: Some minimal grep implementations (busybox grep) don’t support `-P`. GNU grep does. Verify your version:
+**PCRE support**: Some minimal grep implementations (busybox grep) don't support `-P`. GNU grep does. Verify your version:
 
 ``` bash
 grep --version
@@ -90,13 +90,13 @@ grep --version
 
 ## pcregrep (better for large files)
 
-If you’re on a system without GNU grep or prefer not to load entire files into memory, use `pcregrep`:
+If you're on a system without GNU grep or prefer not to load entire files into memory, use `pcregrep`:
 
 ``` bash
 pcregrep -M 'export GOPATH=\$HOME/go\nexport PATH=\$GOPATH/bin:\$PATH' ~/.bashrc
 ```
 
-The `-M` flag enables multiline mode. pcregrep is part of the PCRE toolkit and explicitly designed for this use case. It reads input more efficiently than grep’s `-z` option and handles file streaming better.
+The `-M` flag enables multiline mode. pcregrep is part of the PCRE toolkit and explicitly designed for this use case. It reads input more efficiently than grep's `-z` option and handles file streaming better.
 
 ## awk (best for POSIX portability and efficiency)
 
@@ -122,7 +122,7 @@ awk '/export GOPATH=\$HOME\/go/ { getline; if (/export PATH=\$GOPATH\/bin:\$PATH
 
 ## sed (another POSIX alternative)
 
-Use sed’s `N` command to append the next line to the pattern space:
+Use sed's `N` command to append the next line to the pattern space:
 
 ``` bash
 sed -n '/export GOPATH=\$HOME\/go/{N;/export PATH=\$GOPATH\/bin:\$PATH/p;}' ~/.bashrc
@@ -139,7 +139,7 @@ sed -n '/export GOPATH=\$HOME\/go/{N;/export PATH=\$GOPATH\/bin:\$PATH/p;}' ~/.b
 ## Choosing the right tool
 
 - **grep -Pz**: Quick one-liners on files \< 100 MB. Simplest syntax, but PCRE dependency
-- **pcregrep**: When grep doesn’t support `-P`, or for better streaming behavior
+- **pcregrep**: When grep doesn't support `-P`, or for better streaming behavior
 - **awk**: Most portable, most efficient for large files, best for complex logic
 - **sed**: When you need POSIX compliance and have straightforward patterns
 

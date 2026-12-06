@@ -26,9 +26,9 @@ Raft splits consensus into three areas:
 
 Every Raft node is in exactly one of three states:
 
-**Leader**: Accepts client requests, replicates log entries, sends periodic heartbeats. There’s one leader per term.
+**Leader**: Accepts client requests, replicates log entries, sends periodic heartbeats. There's one leader per term.
 
-**Follower**: Receives AppendEntries RPCs from the leader and RequestVote RPCs from candidates. Followers are passive: they don’t initiate communication.
+**Follower**: Receives AppendEntries RPCs from the leader and RequestVote RPCs from candidates. Followers are passive: they don't initiate communication.
 
 **Candidate**: A follower that initiates an election. It increments the term, votes for itself, and requests votes from peers.
 
@@ -47,7 +47,7 @@ A node grants its vote to the first candidate requesting it within a term. It de
 
 A candidate wins the election by receiving votes from a majority of the cluster. On winning, it becomes the leader and sends heartbeat AppendEntries RPCs to all followers to suppress further elections.
 
-If the candidate doesn’t win (split vote), it waits for a new election timeout and tries again. The randomized timeouts prevent repeated splits: statistically, one candidate will timeout first and win before others can start an election.
+If the candidate doesn't win (split vote), it waits for a new election timeout and tries again. The randomized timeouts prevent repeated splits: statistically, one candidate will timeout first and win before others can start an election.
 
 ## Log Replication
 
@@ -90,4 +90,4 @@ Raft is widely used in systems like etcd, Consul, and LiteFS. When implementing 
 - The state machine applies committed entries sequentially. If your application requires strong linearizability, apply entries in order and use request deduplication to handle retries.
 - Monitor leader election frequency and log replication lag. High election rates indicate timeout mistuning.
 
-Raft’s strength is clarity and practicality. The algorithm is straightforward to reason about and implement correctly, which has made it the standard choice for new distributed systems.
+Raft's strength is clarity and practicality. The algorithm is straightforward to reason about and implement correctly, which has made it the standard choice for new distributed systems.

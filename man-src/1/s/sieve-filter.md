@@ -5,7 +5,7 @@ name: "sieve-filter"
 section: "1"
 letter: "s"
 url: "/docs/linux/man/1-sieve-filter/"
-description: "sieve-filter – Pigeonhole’s Sieve mailbox filter tool"
+description: "sieve-filter – Pigeonhole's Sieve mailbox filter tool"
 ---
 
 <p> sieve-filter &#8211; Pigeonhole&#8217;s Sieve mailbox filter tool </p>

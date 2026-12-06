@@ -10,13 +10,13 @@ canonical: /how-to-prevent-roommates-from-hogging-bandwidth/
 url: /how-to-prevent-roommates-from-hogging-bandwidth/
 ---
 
-Sharing a router with roommates means dealing with bandwidth conflicts. When someone’s running torrent clients, streaming, or other bandwidth-intensive applications without limits, everyone else suffers. Here’s how to handle it systematically.
+Sharing a router with roommates means dealing with bandwidth conflicts. When someone's running torrent clients, streaming, or other bandwidth-intensive applications without limits, everyone else suffers. Here's how to handle it systematically.
 
 ## Start with conversation
 
 Before implementing technical controls, talk to your roommates. Most P2P and download applications have built-in rate limiting. Asking someone to cap their upload/download speeds at reasonable levels (e.g., 1-2 Mbps upload) solves the problem for everyone without friction.
 
-If you’re on a 10 Mbps ADSL connection with 4 people, ask whoever’s downloading to keep it under 2-3 Mbps. Document the issue first: show them bandwidth usage graphs from your router so it’s not accusatory.
+If you're on a 10 Mbps ADSL connection with 4 people, ask whoever's downloading to keep it under 2-3 Mbps. Document the issue first: show them bandwidth usage graphs from your router so it's not accusatory.
 
 ## Port-based blocking and QoS
 
@@ -24,7 +24,7 @@ When conversation fails, configure Quality of Service (QoS) and firewall rules o
 
 **Block non-standard ports**: P2P applications often communicate on high-numbered ports (6881-6999 for BitTorrent, random high ports for other protocols). Blocking everything except essential services can slow them down significantly.
 
-Access your router’s admin panel (typically `192.168.0.1` or `192.168.1.1` for most consumer routers):
+Access your router's admin panel (typically `192.168.0.1` or `192.168.1.1` for most consumer routers):
 
 1.  Log in with your credentials
 2.  Navigate to **Firewall** or **Port Forwarding** section
@@ -36,13 +36,13 @@ Access your router’s admin panel (typically `192.168.0.1` or `192.168.1.1` for
     - Port 25/587 (SMTP)
     - Port 993 (IMAPS)
 
-This approach is crude but effective for blocking most torrent and P2P activity. The downside: you’ll also block legitimate high-port services like some gaming protocols, VPNs, and SSH tunnels.
+This approach is crude but effective for blocking most torrent and P2P activity. The downside: you'll also block legitimate high-port services like some gaming protocols, VPNs, and SSH tunnels.
 
 ## Implement QoS (better solution)
 
 QoS (Quality of Service) is more surgical. Instead of blocking, it deprioritizes bandwidth-heavy traffic. When someone torents, they still can, but their connection gets deprioritized when others need bandwidth.
 
-In your router’s admin panel, find **QoS** or **Traffic Control**:
+In your router's admin panel, find **QoS** or **Traffic Control**:
 
 1.  Create a rule that identifies heavy downloaders by:
 
@@ -61,13 +61,13 @@ This way, casual browsing and video calls work fine, but someone seeding 10 torr
 
 ## Per-device bandwidth limiting
 
-Most modern routers support per-client bandwidth limits. Check your router’s admin interface for:
+Most modern routers support per-client bandwidth limits. Check your router's admin interface for:
 
 - **Access Control** → **Bandwidth Management**
 - **QoS** → **Per-device limits**
 - **Traffic Shaping** → **Client rate limiting**
 
-Set a rule like: “All devices max 5 Mbps” or “Device X max 2 Mbps”. This is the cleanest approach if your router supports it.
+Set a rule like: "All devices max 5 Mbps" or "Device X max 2 Mbps". This is the cleanest approach if your router supports it.
 
 ## Deep packet inspection (advanced)
 
@@ -86,7 +86,7 @@ Then configure `/etc/config/qos` to identify and throttle P2P traffic by applica
 
 ## When nothing else works
 
-If your router is ancient or doesn’t support these features, consider:
+If your router is ancient or doesn't support these features, consider:
 
 - **Upgrading to a modern router** (ASUS RT-AX88U, Netgear Nighthawk, UniFi Dream Machine): good QoS is table stakes in 2026
 - **Mesh systems with client management** (Ubiquiti, Eero, TP-Link Deco) often have better QoS per-device
@@ -95,4 +95,4 @@ If your router is ancient or doesn’t support these features, consider:
 
 ## The last resort
 
-If your roommates refuse to cooperate and your router can’t enforce limits, you’ve got real problems. Consider whose name is on the internet bill. If it’s yours, you have leverage. If it’s theirs, you need a different living situation or a serious conversation about splitting bills fairly based on usage.
+If your roommates refuse to cooperate and your router can't enforce limits, you've got real problems. Consider whose name is on the internet bill. If it's yours, you have leverage. If it's theirs, you need a different living situation or a serious conversation about splitting bills fairly based on usage.

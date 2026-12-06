@@ -5,7 +5,7 @@ name: "g_genconf_d"
 section: "1"
 letter: "g"
 url: "/docs/linux/man/1-g_genconf_d/"
-description: "genconf – multiplies a conformation in ‘random’ orientations"
+description: "genconf – multiplies a conformation in 'random' orientations"
 ---
 
 <p> genconf &#8211; multiplies a conformation in &#8216;random&#8217; orientations </p>

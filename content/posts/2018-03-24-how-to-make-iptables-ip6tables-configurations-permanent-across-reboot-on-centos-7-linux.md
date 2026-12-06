@@ -20,7 +20,7 @@ Start by installing the iptables-services package:
 yum install iptables-services
 ```
 
-Create the rule files if they don’t exist:
+Create the rule files if they don't exist:
 
 ``` bash
 touch /etc/sysconfig/iptables
@@ -58,7 +58,7 @@ systemctl enable iptables
 systemctl enable ip6tables
 ```
 
-Verify they’re active:
+Verify they're active:
 
 ``` bash
 systemctl status iptables
@@ -117,9 +117,9 @@ ip6tables -L -n
 
 **When to use iptables-services instead of FirewallD:** Direct iptables management is useful for specific use cases like complex rule sets, integration with custom scripts, or legacy systems. For most modern deployments, FirewallD provides a more manageable abstraction layer.
 
-**Modifying rules:** Any changes you make with `iptables` or `ip6tables` commands won’t persist across reboots unless you run `iptables-save` and `ip6tables-save` again. Make this part of your workflow.
+**Modifying rules:** Any changes you make with `iptables` or `ip6tables` commands won't persist across reboots unless you run `iptables-save` and `ip6tables-save` again. Make this part of your workflow.
 
-**Checking what’s loaded:** View your saved rules directly:
+**Checking what's loaded:** View your saved rules directly:
 
 ``` bash
 cat /etc/sysconfig/iptables
@@ -133,7 +133,7 @@ cp /etc/sysconfig/iptables.backup.TIMESTAMP /etc/sysconfig/iptables
 systemctl restart iptables
 ```
 
-**IPv6 considerations:** Ensure you handle both IPv4 and IPv6 rules if you’re using IPv6 on your network. Missing ip6tables rules can lead to unexpected behavior.
+**IPv6 considerations:** Ensure you handle both IPv4 and IPv6 rules if you're using IPv6 on your network. Missing ip6tables rules can lead to unexpected behavior.
 
 ## Troubleshooting Common Issues
 

@@ -51,7 +51,7 @@ description: "perl5260delta – what is new for perl v5.26.0"
 <p> prints &#8220;Hello there
 &#8221; with no leading whitespace.</p>
 <h3>New regular expression modifier /xx</h3>
-<p> Specifying two <tt>&quot;x&quot;</tt> characters to modify a regular expression pattern does everything that a single one does, but additionally TAB and SPACE characters within a bracketed character class are generally ignored and can be added to improve readability, like <tt>&quot;/[ ^ A-Z d-f p-x ]/xx&quot;</tt>. Details are at &#8220;/x and /xx&#8221; in perlre.</p>
+<p> Specifying two <tt>&quot;x&quot;</tt> characters to modify a regular expression pattern does everything that a single one does, but additionally TAB and SPACE characters within a bracketed character class are generally ignored and can be added to improve readability, like <tt>&quot;/[ ^ A-Z d-f p-x ]/xx&quot;</tt>. Details are at &#8220;/x and /xx&#8221; in perlre.</p>
 <h3>@{^CAPTURE}, %{^CAPTURE}, and %{^CAPTURE_ALL}</h3>
 <p> <tt>&quot;@{^CAPTURE}&quot;</tt> exposes the capture buffers of the last match as an array. So <tt>$1</tt> is <tt>&quot;${^CAPTURE}[0]&quot;</tt>. This is a more efficient equivalent to code like <tt>&quot;substr($matched_string,$-[0],$+[0]-$-[0])&quot;</tt>, and you don&#8217;t have to keep track of the <tt>$matched_string</tt> either. This variable has no single character equivalent. Note that, like the other regex magic variables, the contents of this variable is dynamic; if you wish to store it beyond the lifetime of the match you must copy it to another array. </p>
 <p> <tt>&quot;%{^CAPTURE}&quot;</tt> is equivalent to <tt>&quot;%+&quot;</tt> (<i>i.e.</i>, named captures). Other than being more self-documenting there is no difference between the two forms. </p>

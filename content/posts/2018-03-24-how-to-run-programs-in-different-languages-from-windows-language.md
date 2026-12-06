@@ -63,7 +63,7 @@ The locale reverts when you close the command prompt.
 If you frequently need a different locale:
 
 1.  Open **Settings** → **Time & Language** → **Language & region**
-2.  Under “Related settings,” click **Administrative language settings**
+2.  Under "Related settings," click **Administrative language settings**
 3.  Go to the **Administrative** tab
 4.  Click **Change system locale** and select the target language
 5.  Restart your computer
@@ -85,7 +85,7 @@ This works for POSIX-based Windows environments like Windows Subsystem for Linux
 
 **Garbled output in console:** File encoding matters. Save batch files as ANSI (not UTF-8) when using `chcp` for legacy code pages.
 
-**Application still displays garbage:** The application may require font support. Install the appropriate language pack from **Settings** → **Language & region** → **Add a language**, even if you’re not changing the system locale.
+**Application still displays garbage:** The application may require font support. Install the appropriate language pack from **Settings** → **Language & region** → **Add a language**, even if you're not changing the system locale.
 
 **Changing locale broke other applications:** Revert immediately by running `chcp 65001` or restarting Windows.
 

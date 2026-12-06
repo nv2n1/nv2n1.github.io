@@ -71,7 +71,7 @@ mount /dev/storage/data /mnt/data
 
 ## Resizing Logical Volumes
 
-One of LVM’s major advantages is resizing without unmounting (for most filesystems):
+One of LVM's major advantages is resizing without unmounting (for most filesystems):
 
 ``` bash
 # Extend an LV by 20GB
@@ -133,7 +133,7 @@ vgreduce --removemissing storage
 vgreduce --removemissing --force storage
 ```
 
-**Caution**: Before removing missing PVs, verify the disk is actually inaccessible and not just temporarily offline. Data loss can occur if you’re too aggressive with `--removemissing`.
+**Caution**: Before removing missing PVs, verify the disk is actually inaccessible and not just temporarily offline. Data loss can occur if you're too aggressive with `--removemissing`.
 
 ## Snapshots
 
@@ -187,4 +187,4 @@ lvmdevices --adddev /dev/sdd1
 - Use consistent naming conventions (e.g., `vg_prod`, `vg_test`)
 - Keep LVM metadata backups: `vgcfgbackup` and `vgcfgrestore` can recover from metadata corruption
 
-LVM is essential infrastructure for most Linux servers. Master these basics and you’ll handle storage management efficiently.
+LVM is essential infrastructure for most Linux servers. Master these basics and you'll handle storage management efficiently.

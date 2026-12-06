@@ -24,7 +24,7 @@ After editing, regenerate your GRUB configuration:
 sudo grub-mkconfig -o /boot/grub/grub.cfg
 ```
 
-Here’s what each parameter does:
+Here's what each parameter does:
 
 - `intel_idle.max_cstate=0`: Disables C-state transitions in the intel_idle driver, preventing the CPU from entering deep sleep states
 - `processor.max_cstate=0`: Disables C-state transitions via the acpi-cpufreq driver as a fallback
@@ -59,7 +59,7 @@ This reloads the module with default parameters (PLE enabled).
 
 ## How idle=poll Affects PLE
 
-When `idle=poll` is set, vCPUs execute NOP instructions in a spin-loop when idle instead of sleeping. If PLE is enabled, the hypervisor detects this spinning pattern and potentially yields the physical CPU: defeating the purpose of poll-based idling. For maximum latency-sensitive performance, you’ll typically want to disable PLE when using `idle=poll`.
+When `idle=poll` is set, vCPUs execute NOP instructions in a spin-loop when idle instead of sleeping. If PLE is enabled, the hypervisor detects this spinning pattern and potentially yields the physical CPU: defeating the purpose of poll-based idling. For maximum latency-sensitive performance, you'll typically want to disable PLE when using `idle=poll`.
 
 ## Checking Current Settings
 
@@ -94,7 +94,7 @@ This configuration is appropriate for:
 
 It is **not** appropriate for:
 
-- General-purpose shared hosting where multiple tenants’ VMs run on the same hardware
+- General-purpose shared hosting where multiple tenants' VMs run on the same hardware
 - Power-constrained environments (edge, battery-powered systems)
 - Workloads that benefit from frequency scaling (most modern applications)
 
@@ -107,7 +107,7 @@ sudo rmmod kvm_amd
 sudo modprobe kvm_amd pause_filter_count=0 pause_filter_thresh=0
 ```
 
-AMD’s equivalent to PLE is the pause filter. Setting these to 0 disables pause filtering.
+AMD's equivalent to PLE is the pause filter. Setting these to 0 disables pause filtering.
 
 ## Persistence Across Reboots
 

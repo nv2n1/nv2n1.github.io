@@ -5,7 +5,7 @@ name: "readnsstate"
 section: "1"
 letter: "r"
 url: "/docs/linux/man/1-readnsstate/"
-description: "readnsstate – interpret the contents of cn=replica’s nsState value readnsstate /etc/dirsrv/slapd-INSTANCE/dse.ldif"
+description: "readnsstate – interpret the contents of cn=replica's nsState value readnsstate /etc/dirsrv/slapd-INSTANCE/dse.ldif"
 ---
 
 <p> readnsstate &#8211; interpret the contents of cn=replica&#8217;s nsState value <code>readnsstate</code> /etc/dirsrv/slapd-INSTANCE/dse.ldif </p>

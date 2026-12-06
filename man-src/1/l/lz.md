@@ -5,7 +5,7 @@ name: "lz"
 section: "1"
 letter: "l"
 url: "/docs/linux/man/1-lz/"
-description: "lz – gunzips and shows a listing of a gzip’d tar’d archive"
+description: "lz – gunzips and shows a listing of a gzip'd tar'd archive"
 ---
 
 <p> lz &#8211; gunzips and shows a listing of a gzip&#8217;d tar&#8217;d archive </p>

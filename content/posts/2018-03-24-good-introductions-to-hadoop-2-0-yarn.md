@@ -10,17 +10,17 @@ canonical: /good-introductions-to-hadoop-2-0-yarn/
 url: /good-introductions-to-hadoop-2-0-yarn/
 ---
 
-YARN (Yet Another Resource Negotiator) fundamentally restructured Hadoop 2.0 by decoupling resource management from application logic. If you’re transitioning from Hadoop 1.x or building systems on top of YARN, understanding its architecture is essential for effective cluster administration and application development.
+YARN (Yet Another Resource Negotiator) fundamentally restructured Hadoop 2.0 by decoupling resource management from application logic. If you're transitioning from Hadoop 1.x or building systems on top of YARN, understanding its architecture is essential for effective cluster administration and application development.
 
 ## Essential Reading
 
 **The foundational paper**
 
-Start with “Apache Hadoop YARN: Yet Another Resource Negotiator” by Vinod Kumar Vavilapalli et al. (SoCC13). This remains the canonical reference for understanding architectural decisions and design trade-offs. It’s dense but explains *why* YARN works the way it does, not just the mechanics.
+Start with "Apache Hadoop YARN: Yet Another Resource Negotiator" by Vinod Kumar Vavilapalli et al. (SoCC13). This remains the canonical reference for understanding architectural decisions and design trade-offs. It's dense but explains *why* YARN works the way it does, not just the mechanics.
 
 **Practical guides**
 
-“Apache Hadoop YARN: Concepts and Applications” by Arun Murthy (a core YARN contributor) bridges theory and real-world implementation. It’s more accessible than academic papers while remaining technically solid.
+"Apache Hadoop YARN: Concepts and Applications" by Arun Murthy (a core YARN contributor) bridges theory and real-world implementation. It's more accessible than academic papers while remaining technically solid.
 
 **Official documentation**
 
@@ -34,11 +34,11 @@ The Resource Manager (RM) is the cluster-level authority allocating resources gl
 
 **Application Master**
 
-Each YARN application spawns an Application Master (AM) that negotiates resources with the RM and orchestrates task execution. Unlike Hadoop 1.x’s centralized JobTracker, the AM pattern is distributed: each application handles its own scheduling logic. This allows frameworks like Spark and Flink to implement custom scheduling strategies.
+Each YARN application spawns an Application Master (AM) that negotiates resources with the RM and orchestrates task execution. Unlike Hadoop 1.x's centralized JobTracker, the AM pattern is distributed: each application handles its own scheduling logic. This allows frameworks like Spark and Flink to implement custom scheduling strategies.
 
 **Containers**
 
-YARN abstracts compute resources as containers: logical bundles of CPU, memory, and optional GPU. Applications request containers with specific requirements rather than fixed task slots. This flexibility enables better resource utilization than Hadoop 1.x’s rigid slot model.
+YARN abstracts compute resources as containers: logical bundles of CPU, memory, and optional GPU. Applications request containers with specific requirements rather than fixed task slots. This flexibility enables better resource utilization than Hadoop 1.x's rigid slot model.
 
 ## Configuration and Tuning
 
@@ -119,4 +119,4 @@ After understanding these fundamentals:
 4.  Enable log aggregation to centralize application logs across nodes
 5.  Monitor long-term resource usage and adjust node capacity accordingly
 
-YARN’s flexibility comes from understanding resource negotiation. Invest time in observing how containers are allocated during actual job execution: the web UI and logs reveal far more than documentation alone.
+YARN's flexibility comes from understanding resource negotiation. Invest time in observing how containers are allocated during actual job execution: the web UI and logs reveal far more than documentation alone.

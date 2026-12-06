@@ -10,11 +10,11 @@ canonical: /gconf-editor-gnome-desktop-configuration-tool/
 url: /gconf-editor-gnome-desktop-configuration-tool/
 ---
 
-Modern GNOME uses dconf as its configuration backend, replacing the older GConf system. Whether you’re managing a single workstation or deploying across multiple systems, understanding dconf and gsettings is essential for customizing GNOME environments efficiently.
+Modern GNOME uses dconf as its configuration backend, replacing the older GConf system. Whether you're managing a single workstation or deploying across multiple systems, understanding dconf and gsettings is essential for customizing GNOME environments efficiently.
 
 ## Understanding the Configuration Stack
 
-GNOME’s configuration hierarchy works like this:
+GNOME's configuration hierarchy works like this:
 
 1.  **dconf**: the low-level database storing all settings
 2.  **gsettings**: the command-line interface for reading/writing dconf values
@@ -105,7 +105,7 @@ To dump all settings from a schema with their current values:
 gsettings list-recursively org.gnome.desktop
 ```
 
-This is useful for backing up your configuration or understanding what’s available.
+This is useful for backing up your configuration or understanding what's available.
 
 ## Managing Per-User vs System-Wide Settings
 
@@ -154,7 +154,7 @@ gsettings list-keys org.gnome.shell.extensions.dash-to-dock
 
 ## Troubleshooting
 
-If settings don’t apply, verify the schema name is correct:
+If settings don't apply, verify the schema name is correct:
 
 ``` bash
 gsettings list-schemas | grep keyword
@@ -166,7 +166,7 @@ For debugging, enable dconf logging:
 G_MESSAGES_DEBUG=all dconf-editor
 ```
 
-If you’ve corrupted your dconf database, back it up and reset it:
+If you've corrupted your dconf database, back it up and reset it:
 
 ``` bash
 cp ~/.local/share/dconf/user ~/.local/share/dconf/user.backup

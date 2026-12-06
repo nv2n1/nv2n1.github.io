@@ -4,7 +4,7 @@ name: "jbd2_journal_clear_err"
 section: "9"
 letter: "j"
 url: "/docs/linux/man/9-jbd2_journal_clear_err/"
-description: "jbd2_journal_clear_err – clears the journal’s error state"
+description: "jbd2_journal_clear_err – clears the journal's error state"
 ---
 
 <p>jbd2_journal_clear_err &#8211; clears the journal&#8217;s error state</p>

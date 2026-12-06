@@ -4,7 +4,7 @@ name: "collectd-python"
 section: "5"
 letter: "c"
 url: "/docs/linux/man/5-collectd-python/"
-description: "collectd-python – Documentation of collectd’s \"python plugin\""
+description: "collectd-python – Documentation of collectd's \"python plugin\""
 ---
 
 <p>collectd-python &#8211; Documentation of collectd&#8217;s &quot;python plugin&quot;</p>

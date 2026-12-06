@@ -93,7 +93,7 @@ The `-P 10` flag limits it to 10 parallel processes. This is cleaner than manual
 
 ### Capturing output from background processes
 
-Background processes don’t inherit stdout/stderr redirection easily. Use process substitution or temporary files:
+Background processes don't inherit stdout/stderr redirection easily. Use process substitution or temporary files:
 
 ``` bash
 tmpdir=$(mktemp -d)
@@ -135,7 +135,7 @@ fi
 ### Best practices
 
 - Quote variables: `ssh "$i"` prevents word splitting issues
-- Use `$(...)` instead of backticks for command substitution: it’s POSIX and nests properly
+- Use `$(...)` instead of backticks for command substitution: it's POSIX and nests properly
 - Always use `wait` if subsequent steps depend on completion
 - Monitor system load with `watch 'ps aux | grep ssh'` when running many parallel jobs
 - For complex parallelization, consider GNU Parallel or modern tools like `async` in shells that support it

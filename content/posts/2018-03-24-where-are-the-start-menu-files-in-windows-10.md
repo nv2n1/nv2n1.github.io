@@ -10,7 +10,7 @@ canonical: /where-are-the-start-menu-files-in-windows-10/
 url: /where-are-the-start-menu-files-in-windows-10/
 ---
 
-The Windows Start Menu pulls shortcuts from two key directories. Understanding where these files live is essential if you’re managing deployments, troubleshooting pinned apps, or automating setups.
+The Windows Start Menu pulls shortcuts from two key directories. Understanding where these files live is essential if you're managing deployments, troubleshooting pinned apps, or automating setups.
 
 ## User-Specific Start Menu
 
@@ -18,7 +18,7 @@ User-scoped shortcuts go here:
 
     C:\Users\<YourUsername>\AppData\Roaming\Microsoft\Windows\Start Menu\Programs
 
-This directory contains all the Start Menu shortcuts specific to your user account. Shortcuts you create or applications install for your user account only appear here. You can manually add `.lnk` files to this folder, and they’ll appear in your Start Menu immediately.
+This directory contains all the Start Menu shortcuts specific to your user account. Shortcuts you create or applications install for your user account only appear here. You can manually add `.lnk` files to this folder, and they'll appear in your Start Menu immediately.
 
 ## All Users (System-Wide) Start Menu
 
@@ -41,7 +41,7 @@ Or navigate directly from File Explorer by enabling hidden files (View → Hidde
 
 While legacy Win32 applications still use `.lnk` files in these directories, this approach has significant limitations in modern Windows:
 
-**Store Apps and UWP Applications**: Modern apps from the Microsoft Store don’t store their Start Menu configuration as simple shortcuts. Instead, they’re managed through the Shell:AppsFolder virtual directory and Windows Registry entries. You won’t find traditional `.lnk` files for these apps.
+**Store Apps and UWP Applications**: Modern apps from the Microsoft Store don't store their Start Menu configuration as simple shortcuts. Instead, they're managed through the Shell:AppsFolder virtual directory and Windows Registry entries. You won't find traditional `.lnk` files for these apps.
 
 **Pinned Items**: Items you pin to Start Menu in Windows 11 are stored in the Registry under:
 
@@ -61,7 +61,7 @@ For deployment and automation, consider these approaches:
 Copy-Item -Path "C:\path\to\app.lnk" -Destination "C:\ProgramData\Microsoft\Windows\Start Menu\Programs\" -Force
 ```
 
-**For modern app pinning**, use PowerShell with WinGet or direct Registry manipulation. Direct Registry edits are fragile and Microsoft doesn’t officially support them, so prefer application-level configuration when possible.
+**For modern app pinning**, use PowerShell with WinGet or direct Registry manipulation. Direct Registry edits are fragile and Microsoft doesn't officially support them, so prefer application-level configuration when possible.
 
 **Create shortcuts with PowerShell:**
 
@@ -75,7 +75,7 @@ $Shortcut.Save()
 
 ## Key Takeaway
 
-For traditional applications, `.lnk` files in these two directories remain the standard. For modern Store apps and pinned items, the underlying mechanisms have moved to Registry and virtual folders. If you’re deploying applications at scale, stick with the traditional directory approach for Win32 apps and use official Microsoft deployment tools (like Intune or Group Policy) for Store app management rather than manually manipulating Registry entries.
+For traditional applications, `.lnk` files in these two directories remain the standard. For modern Store apps and pinned items, the underlying mechanisms have moved to Registry and virtual folders. If you're deploying applications at scale, stick with the traditional directory approach for Win32 apps and use official Microsoft deployment tools (like Intune or Group Policy) for Store app management rather than manually manipulating Registry entries.
 
 ## 2026 Best Practices and Advanced Techniques
 

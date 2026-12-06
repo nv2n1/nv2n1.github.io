@@ -66,7 +66,7 @@ axel is lightweight and straightforward for simple HTTP/HTTPS downloads. It has 
 axel -n 10 http://example.com/largefile.zip
 ```
 
-The `-n 10` flag opens 10 parallel connections. axel automatically handles reassembly, so there’s no manual cleanup needed. It also supports resume with `-a` flag:
+The `-n 10` flag opens 10 parallel connections. axel automatically handles reassembly, so there's no manual cleanup needed. It also supports resume with `-a` flag:
 
 ``` bash
 axel -n 10 -a http://example.com/largefile.zip
@@ -96,7 +96,7 @@ seq 0 $((PARTS - 1)) | parallel -j 10 \
 cat file.part.* > file && rm file.part.*
 ```
 
-This approach works well when you need to integrate downloads into larger automation workflows, but it’s more verbose than dedicated tools.
+This approach works well when you need to integrate downloads into larger automation workflows, but it's more verbose than dedicated tools.
 
 ## Choosing the Right Tool
 
@@ -114,7 +114,7 @@ Not all servers support multi-connection downloads. Check before attempting:
 curl -I http://example.com/file | grep -i accept-ranges
 ```
 
-If the response shows `Accept-Ranges: bytes`, the server supports range requests. If it’s absent or shows `Accept-Ranges: none`, multi-connection downloads won’t help: you’ll receive the full file from each connection.
+If the response shows `Accept-Ranges: bytes`, the server supports range requests. If it's absent or shows `Accept-Ranges: none`, multi-connection downloads won't help: you'll receive the full file from each connection.
 
 ## Connection Limits and Rate Limiting
 

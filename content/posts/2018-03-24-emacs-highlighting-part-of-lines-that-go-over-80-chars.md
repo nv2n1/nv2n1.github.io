@@ -92,14 +92,14 @@ Bind it to a key for quick access:
 | Method | Pros | Cons |
 |----|----|----|
 | `whitespace-mode` with `lines-tail` | Fine-grained, shows exactly what exceeds limit | Can look busy with other whitespace visualization |
-| `display-fill-column-indicator` | Subtle, doesn’t highlight content, minimal distraction | Doesn’t highlight violations, only shows boundary |
+| `display-fill-column-indicator` | Subtle, doesn't highlight content, minimal distraction | Doesn't highlight violations, only shows boundary |
 | `highlight-lines-matching-regexp` | Flexible regex patterns, good for temporary use | Requires manual activation each session |
 
 ## Choosing the right approach
 
 **For strict enforcement:** Use `whitespace-mode` with `lines-tail` if you want immediate visual feedback on violations and enforce line length consistently across your team.
 
-**For guidelines:** Use `display-fill-column-indicator` if you prefer a visual guide that allows flexibility and doesn’t distract with highlighting.
+**For guidelines:** Use `display-fill-column-indicator` if you prefer a visual guide that allows flexibility and doesn't distract with highlighting.
 
 **For temporary checks:** Use `highlight-lines-matching-regexp` when auditing existing code or testing specific patterns without modifying your permanent configuration.
 

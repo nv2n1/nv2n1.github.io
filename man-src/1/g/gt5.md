@@ -5,7 +5,7 @@ name: "gt5"
 section: "1"
 letter: "g"
 url: "/docs/linux/man/1-gt5/"
-description: "gt5 – a diff-capable ‘du-browser’"
+description: "gt5 – a diff-capable 'du-browser'"
 ---
 
 <p> gt5 &#8211; a diff-capable &#8216;du-browser&#8217;</p>

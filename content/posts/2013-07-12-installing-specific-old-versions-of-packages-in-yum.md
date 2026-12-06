@@ -33,7 +33,7 @@ The output shows both installed and available versions with their release tags. 
 
 ## Installing a Specific Version
 
-Once you’ve identified the version you need, install it by specifying the full package name with the version:
+Once you've identified the version you need, install it by specifying the full package name with the version:
 
 ``` bash
 dnf install kernel-6.7.12-200.fc39
@@ -55,7 +55,7 @@ dnf install --allowerasing package-name-X.Y.Z
 
 ## Working with Historical Versions
 
-If a version isn’t showing in the default repositories, check if it’s archived:
+If a version isn't showing in the default repositories, check if it's archived:
 
 ``` bash
 dnf search --all kernel
@@ -63,7 +63,7 @@ dnf search --all kernel
 
 For very old versions, you might need to enable archived or EOL repositories. On RHEL/CentOS, this could mean adjusting `/etc/yum.repos.d/` configs. On Fedora, old releases are typically archived and require manually pointing to the archive repository.
 
-## Checking What’s Installed
+## Checking What's Installed
 
 View all versions of a package currently on your system:
 
@@ -86,7 +86,7 @@ If you install an older package, DNF may try to update it on the next system upg
 excludepkgs=kernel-6.5.13-300.fc39
 ```
 
-Or use DNF’s `mark` command to lock it:
+Or use DNF's `mark` command to lock it:
 
 ``` bash
 dnf mark hold package-name-X.Y.Z

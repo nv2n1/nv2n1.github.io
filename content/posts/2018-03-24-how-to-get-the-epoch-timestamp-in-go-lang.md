@@ -74,7 +74,7 @@ func main() {
 
 ## Parsing different time formats
 
-Go’s `time.Parse()` requires an exact layout string. Use the reference time `Mon Jan 2 15:04:05 MST 2006` as the pattern: this specific date/time is how Go handles format specifications.
+Go's `time.Parse()` requires an exact layout string. Use the reference time `Mon Jan 2 15:04:05 MST 2006` as the pattern: this specific date/time is how Go handles format specifications.
 
 Common layouts:
 
@@ -116,7 +116,7 @@ The second argument to `time.Unix()` specifies nanoseconds. Pass `0` for second-
 
 ## Handling timezones
 
-Always be explicit about timezones. The `Z` suffix in RFC3339 indicates UTC; without it, you’re treating the time as local:
+Always be explicit about timezones. The `Z` suffix in RFC3339 indicates UTC; without it, you're treating the time as local:
 
 ``` go
 // Both of these parse correctly but represent different times
@@ -137,7 +137,7 @@ epoch := t.Unix() // Same epoch, different local time representation
 
 ## Performance considerations
 
-Calling `time.Now()` is relatively cheap, but in tight loops or high-frequency operations, cache the value if you don’t need sub-second granularity. The `Unix()` and `UnixNano()` conversions are negligible compared to the `Now()` call itself.
+Calling `time.Now()` is relatively cheap, but in tight loops or high-frequency operations, cache the value if you don't need sub-second granularity. The `Unix()` and `UnixNano()` conversions are negligible compared to the `Now()` call itself.
 
 ## Practical Tips and Common Gotchas
 

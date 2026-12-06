@@ -5,7 +5,7 @@ name: "euscale-set-desired-capacity"
 section: "1"
 letter: "e"
 url: "/docs/linux/man/1-euscale-set-desired-capacity/"
-description: "euscale-set-desired-capacity – Set an auto-scaling group’s desired capacity"
+description: "euscale-set-desired-capacity – Set an auto-scaling group's desired capacity"
 ---
 
 <p> euscale-set-desired-capacity &#8211; Set an auto-scaling group&#8217;s desired capacity</p>

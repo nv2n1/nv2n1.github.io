@@ -10,13 +10,13 @@ canonical: /how-to-divert-connection-or-packet-before-routing-decision-entering-
 url: /how-to-divert-connection-or-packet-before-routing-decision-entering-the-default/
 ---
 
-Intercepting traffic before normal routing decisions requires understanding packet flow through iptables chains. If you need incoming packets to bypass the INPUT chain and process through FORWARD instead, you’ll use the PREROUTING chain with Destination NAT (DNAT).
+Intercepting traffic before normal routing decisions requires understanding packet flow through iptables chains. If you need incoming packets to bypass the INPUT chain and process through FORWARD instead, you'll use the PREROUTING chain with Destination NAT (DNAT).
 
 ## Packet Flow Through iptables
 
 When a packet arrives at your system, it traverses these chains in order:
 
-1.  **PREROUTING**: Executes before the kernel’s routing decision. This is where you redirect traffic.
+1.  **PREROUTING**: Executes before the kernel's routing decision. This is where you redirect traffic.
 2.  **Routing decision**: Kernel determines if the packet is destined for a local process or should be forwarded through the system.
 3.  **INPUT**: Processes packets bound for local applications.
 4.  **FORWARD**: Processes packets the kernel will route through the system.
@@ -48,7 +48,7 @@ sysctl -p /etc/sysctl.d/99-forwarding.conf
 
 ## DNAT Rule Implementation
 
-Use DNAT in the PREROUTING chain to change the packet’s destination address:
+Use DNAT in the PREROUTING chain to change the packet's destination address:
 
 ``` bash
 # Redirect inbound traffic on port 443 from specific source
@@ -98,7 +98,7 @@ iptables -D INPUT 5
 
 ## Complete Working Example
 
-Here’s a minimal, functional ruleset:
+Here's a minimal, functional ruleset:
 
 ``` bash
 # Enable forwarding
@@ -146,7 +146,7 @@ watch -n 1 'conntrack -L | grep 443'
 iptables -L -n -v
 ```
 
-If packets aren’t reaching FORWARD, verify with tcpdump:
+If packets aren't reaching FORWARD, verify with tcpdump:
 
 ``` bash
 # Capture on ingress interface

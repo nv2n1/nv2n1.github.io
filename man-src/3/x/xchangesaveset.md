@@ -4,7 +4,7 @@ name: "xchangesaveset"
 section: "3"
 letter: "x"
 url: "/docs/linux/man/3-xchangesaveset/"
-description: "XChangeSaveSet, XAddToSaveSet, XRemoveFromSaveSet – change a client’s save set"
+description: "XChangeSaveSet, XAddToSaveSet, XRemoveFromSaveSet – change a client's save set"
 ---
 
 <p>XChangeSaveSet, XAddToSaveSet, XRemoveFromSaveSet &#8211; change a client&#8217;s save set </p>

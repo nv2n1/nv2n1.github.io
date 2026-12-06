@@ -24,7 +24,7 @@ description: "deb-postinst – package post-installation maintainer script"
 <dd>If <i>prerm</i> fails during removal.</dd>
 <dt><i>postinst</i> <code>abort-deconfigure in-favour</code> <i>new-package new-version</i></dt>
 <dd>
-</dd><dt>       [ <code>removing</code> <i>old-package old-version</i> ]</dt>
+</dd><dt>       [ <code>removing</code> <i>old-package old-version</i> ]</dt>
 <dd>If <i>prerm</i> fails during deconfiguration of a package.</dd>
 <dt><i>postinst</i> <code>abort-remove in-favour</code> <i>new-package new-version</i></dt>
 <dd>If <i>prerm</i> fails during replacement due to conflict.</dd></dl>

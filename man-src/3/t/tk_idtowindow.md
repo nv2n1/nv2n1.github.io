@@ -4,7 +4,7 @@ name: "tk_idtowindow"
 section: "3"
 letter: "t"
 url: "/docs/linux/man/3-tk_idtowindow/"
-description: "Tk_IdToWindow – Find Tk’s window information for an X window"
+description: "Tk_IdToWindow – Find Tk's window information for an X window"
 ---
 
 <p>Tk_IdToWindow &#8211; Find Tk&#8217;s window information for an X window </p>

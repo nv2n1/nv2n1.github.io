@@ -203,7 +203,7 @@ description: "guestfs-hacking – extending and contributing to libguestfs"
 <dt>3.</dt>
 <dd> As an alternative to step 2: Since libguestfs 1.38, daemon actions can be implemented in OCaml. You have to set the <tt>&quot;impl = OCaml ...&quot;</tt> flag in the generator. Take a look at <i>daemon/file.ml</i> for an example.</dd></dl>
 <p> After making these changes, use <tt>&quot;make&quot;</tt> to compile. </p>
-<p> Note that you don’t need to implement the RPC, language bindings, manual pages or anything else. It’s all automatically generated from the OCaml description. </p>
+<p> Note that you don't need to implement the RPC, language bindings, manual pages or anything else. It's all automatically generated from the OCaml description. </p>
 <p> <i>Adding tests for an </i><i>API</i><i></i> </p>
 <p> You can supply zero or as many tests as you want per API call. The tests can either be added as part of the API description (<i>generator/actions_*.ml</i>), or in some rarer cases you may want to drop a script into <tt>&quot;tests/*/&quot;</tt>. Note that adding a script to <tt>&quot;tests/*/&quot;</tt> is slower, so if possible use the first method. </p>
 <p> The following describes the test environment used when you add an API test in <i>actions_*.ml</i>. </p>
@@ -430,7 +430,7 @@ In libguestfs, indent with spaces everywhere(not TABs).;
 <p> In either case, check that the right program is being tested by examining the <i>tmp/valgrind*</i> log files carefully.</p>
 <h3>SUBMITTING PATCHES</h3>
 <p> Submit patches to the mailing list: <a rel="nofollow" href="http://www.redhat.com/mailman/listinfo/libguestfs">http://www.redhat.com/mailman/listinfo/libguestfs</a> and CC to rjones [at] redhat.com. </p>
-<p> You do not need to subscribe to the mailing list if you don’t want to. There may be a short delay while your message is moderated.</p>
+<p> You do not need to subscribe to the mailing list if you don't want to. There may be a short delay while your message is moderated.</p>
 <h3>DAEMON CUSTOM PRINTF FORMATTERS</h3>
 <p> In the daemon code we have created custom printf formatters <tt>%Q</tt> and <tt>%R</tt>, which are used to do shell quoting.</p>
 <dl>
@@ -446,7 +446,7 @@ In libguestfs, indent with spaces everywhere(not TABs).;
 <p> <i>Note:</i> Do <i>not</i> use these when you are passing parameters to the <tt>&quot;command{,r,v,rv}()&quot;</tt> functions. These parameters do NOT need to be quoted because they are not passed via the shell (instead, straight to exec). You probably want to use the <tt>&quot;sysroot_path()&quot;</tt> function however.</p>
 <h3>INTERNATIONALIZATION (I18N) SUPPORT</h3>
 <p> We support i18n (gettext anyhow) in the library. </p>
-<p> However many messages come from the daemon, and we don’t translate those at the moment. One reason is that the appliance generally has all locale files removed from it, because they take up a lot of space. So we&#8217;d have to readd some of those, as well as copying our PO files into the appliance. </p>
+<p> However many messages come from the daemon, and we don't translate those at the moment. One reason is that the appliance generally has all locale files removed from it, because they take up a lot of space. So we&#8217;d have to readd some of those, as well as copying our PO files into the appliance. </p>
 <p> Debugging messages are never translated, since they are intended for the programmers.</p>
 <h2>MISCELLANEOUS TOPICS</h2>
 <h3>HOW OCAML PROGRAMS ARE COMPILED AND LINKED</h3>
@@ -494,7 +494,7 @@ In libguestfs, indent with spaces everywhere(not TABs).;
 <h3>VIRT-P2V</h3>
 <p> Virt-p2v is a front end on virt-v2v. ie. All it does is act as a GUI front end, and it calls out to virt-v2v to perform the actual conversion. Therefore most of the C code in the <i>p2v/</i> subdirectory is Gtk (GUI) code, or supporting code for talking to the remote conversion server. There is no special support for physical machines in virt-v2v. They are converted in the same way as foreign VMs. </p>
 <p> <i>Running virt-p2v</i> </p>
-<p> You can run the <i>p2v/virt-p2v</i> binary directly, but it will try to convert your machine’s real <i>/dev/sda</i> which is unlikely to work well. However virt-p2v also has a test mode in which you can supply a test disk: </p>
+<p> You can run the <i>p2v/virt-p2v</i> binary directly, but it will try to convert your machine's real <i>/dev/sda</i> which is unlikely to work well. However virt-p2v also has a test mode in which you can supply a test disk: </p>
 <pre>
  make -C p2v run-virt-p2v-directly
 </pre>
@@ -524,10 +524,10 @@ In libguestfs, indent with spaces everywhere(not TABs).;
  conversion.c ──────&#x25b6; ssh.c ──────&#x25b6; miniexpect.c
 </pre>
 <p> where <i>ssh.c</i> is responsible for managing ssh connections overall, and <i>miniexpect.c</i> implements &#8220;expect-like&#8221; functionality for talking interactively to the remote virt-v2v conversion server. </p>
-<p> (Note that miniexpect is a separate library with its own upstream, so if you patch miniexpect.c, then please make sure the changes get reflected in miniexpect’s upstream too: <i><a rel="nofollow" href="http://git.annexia.org/?p=miniexpect.git;a=summary">http://git.annexia.org/?p=miniexpect.git;a=summary</a></i>)</p>
+<p> (Note that miniexpect is a separate library with its own upstream, so if you patch miniexpect.c, then please make sure the changes get reflected in miniexpect's upstream too: <i><a rel="nofollow" href="http://git.annexia.org/?p=miniexpect.git;a=summary">http://git.annexia.org/?p=miniexpect.git;a=summary</a></i>)</p>
 <h2>MAINTAINER TASKS</h2>
 <h3>MAINTAINER MAKEFILE TARGETS</h3>
-<p> These <tt>&quot;make&quot;</tt> targets probably won’t work and aren&#8217;t useful unless you are a libguestfs maintainer. </p>
+<p> These <tt>&quot;make&quot;</tt> targets probably won't work and aren&#8217;t useful unless you are a libguestfs maintainer. </p>
 <p> <i>make maintainer-commit</i> </p>
 <p> This commits everything in the working directory with the commit message <tt>&quot;Version $(VERSION).&quot;</tt>. You must update <i>configure.ac</i>, clean and rebuild first. </p>
 <p> <i>make maintainer-tag</i> </p>

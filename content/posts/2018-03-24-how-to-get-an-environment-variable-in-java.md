@@ -10,7 +10,7 @@ canonical: /how-to-get-an-environment-variable-in-java/
 url: /how-to-get-an-environment-variable-in-java/
 ---
 
-There are two primary ways to access environment variables in Java: `System.getenv()` for reading variables and `System.getProperty()` for reading system properties. They’re different things, so understanding which one you need matters.
+There are two primary ways to access environment variables in Java: `System.getenv()` for reading variables and `System.getProperty()` for reading system properties. They're different things, so understanding which one you need matters.
 
 ### Reading Environment Variables with System.getenv()
 
@@ -39,7 +39,7 @@ if (dbUrl != null) {
 }
 ```
 
-Or use `getOrDefault()` if you’re using a custom wrapper:
+Or use `getOrDefault()` if you're using a custom wrapper:
 
 ``` java
 String port = System.getenv("APP_PORT");
@@ -48,7 +48,7 @@ int portNumber = Integer.parseInt(port != null ? port : "8080");
 
 ### Reading System Properties with System.getProperty()
 
-System properties are different from environment variables. They’re set via `-D` flags at JVM startup:
+System properties are different from environment variables. They're set via `-D` flags at JVM startup:
 
 ``` java
 String javaVersion = System.getProperty("java.version");

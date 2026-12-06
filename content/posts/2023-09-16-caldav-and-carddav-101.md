@@ -10,7 +10,7 @@ canonical: /caldav-and-carddav-101/
 url: /caldav-and-carddav-101/
 ---
 
-CalDAV and CardDAV are open, internet-based standards for syncing calendar and contact data across different devices and services. They’re built on WebDAV and the iCalendar/vCard formats, making them vendor-agnostic and suitable for both personal deployments and enterprise environments.
+CalDAV and CardDAV are open, internet-based standards for syncing calendar and contact data across different devices and services. They're built on WebDAV and the iCalendar/vCard formats, making them vendor-agnostic and suitable for both personal deployments and enterprise environments.
 
 ## What CalDAV Does
 
@@ -24,13 +24,13 @@ CardDAV synchronizes contacts and address books. Update a phone number once on y
 
 **Privacy and data control**: Unlike Google Calendar or Apple iCloud, hosting your own server keeps personal data on hardware you control. No algorithmic analysis, no data mining, no surprise policy changes.
 
-**Interoperability across ecosystems**: CalDAV and CardDAV work natively on iOS, Android, Windows, macOS, and Linux. You’re not locked into a single vendor’s client ecosystem. Desktop applications like GNOME Evolution, Thunderbird, and KDE Kontact all support these protocols.
+**Interoperability across ecosystems**: CalDAV and CardDAV work natively on iOS, Android, Windows, macOS, and Linux. You're not locked into a single vendor's client ecosystem. Desktop applications like GNOME Evolution, Thunderbird, and KDE Kontact all support these protocols.
 
-**Enterprise and team use**: Organizations need calendars and contacts that don’t depend on a third-party SaaS. CalDAV/CardDAV makes sense for internal deployments where you control the server and network.
+**Enterprise and team use**: Organizations need calendars and contacts that don't depend on a third-party SaaS. CalDAV/CardDAV makes sense for internal deployments where you control the server and network.
 
 ## Common Server Options
 
-**Nextcloud** remains the most popular choice for self-hosted CalDAV/CardDAV. It’s a full collaboration platform with web UI, mobile apps, and extensive third-party integrations.
+**Nextcloud** remains the most popular choice for self-hosted CalDAV/CardDAV. It's a full collaboration platform with web UI, mobile apps, and extensive third-party integrations.
 
 **Radicale** is lightweight: a single Python application that requires minimal resources. Good for small deployments or systems with tight constraints.
 
@@ -52,15 +52,15 @@ These URLs are standardized across most servers. iOS and Android apps auto-disco
 **Desktop clients** (GNOME Evolution, Thunderbird):
 Enter the server URL and credentials. The client queries the `.well-known/caldav` and `.well-known/carddav` endpoints for auto-discovery.
 
-**Mobile apps** (iOS Calendar/Contacts apps, Android’s built-in apps, or third-party options like Davx⁵):
-Use the calendar/contact settings, add account, select “CalDAV” or “CardDAV,” enter server URL and credentials.
+**Mobile apps** (iOS Calendar/Contacts apps, Android's built-in apps, or third-party options like Davx⁵):
+Use the calendar/contact settings, add account, select "CalDAV" or "CardDAV," enter server URL and credentials.
 
 **Syncing from Google Calendar or iCloud**:
 Import your existing calendars as `.ics` files into your server, or use tools like `vdirsyncer` to bridge your existing accounts with your CalDAV server.
 
 ## Important Considerations
 
-**SSL/TLS is mandatory**: CalDAV/CardDAV transmit authentication credentials. Always use HTTPS with a valid certificate (Let’s Encrypt works fine). HTTP without encryption is a security liability.
+**SSL/TLS is mandatory**: CalDAV/CardDAV transmit authentication credentials. Always use HTTPS with a valid certificate (Let's Encrypt works fine). HTTP without encryption is a security liability.
 
 **Timezone handling**: CalDAV supports multiple timezones in a single calendar. Ensure your server and clients handle VTIMEZONE blocks correctly, especially for recurring events across DST boundaries.
 
@@ -68,4 +68,4 @@ Import your existing calendars as `.ics` files into your server, or use tools li
 
 **Backup strategy**: Your calendar and contact data becomes critical. Automate regular backups, maintain offsite copies, and test restore procedures.
 
-CalDAV and CardDAV aren’t new (they’ve been around for nearly two decades), but they’re increasingly relevant as organizations prioritize privacy and interoperability over convenience.
+CalDAV and CardDAV aren't new (they've been around for nearly two decades), but they're increasingly relevant as organizations prioritize privacy and interoperability over convenience.

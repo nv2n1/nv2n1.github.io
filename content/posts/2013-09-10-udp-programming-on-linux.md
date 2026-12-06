@@ -10,13 +10,13 @@ canonical: /udp-programming-on-linux/
 url: /udp-programming-on-linux/
 ---
 
-UDP (User Datagram Protocol) defined in RFC 768 provides a lightweight alternative to TCP. Unlike TCP’s stream-oriented approach, UDP delivers discrete packets: each `recvfrom()` or `recvmsg()` call returns one complete datagram. The tradeoff is real: you gain speed and lower overhead, but lose automatic reliability guarantees. Your application must handle packet loss, reordering, and out-of-order delivery.
+UDP (User Datagram Protocol) defined in RFC 768 provides a lightweight alternative to TCP. Unlike TCP's stream-oriented approach, UDP delivers discrete packets: each `recvfrom()` or `recvmsg()` call returns one complete datagram. The tradeoff is real: you gain speed and lower overhead, but lose automatic reliability guarantees. Your application must handle packet loss, reordering, and out-of-order delivery.
 
 ## Basic UDP Socket Implementation
 
 ### Socket Creation and Binding
 
-Here’s a working UDP server that binds to a port and receives datagrams:
+Here's a working UDP server that binds to a port and receives datagrams:
 
 ``` c
 #include <stdio.h>
@@ -70,7 +70,7 @@ int main() {
 
 ### Key Differences from TCP
 
-- **No connection phase**: You don’t call `listen()` or `accept()`. Bind directly, then start receiving with `recvfrom()`.
+- **No connection phase**: You don't call `listen()` or `accept()`. Bind directly, then start receiving with `recvfrom()`.
 - **Per-packet I/O**: Each datagram is independent and self-contained. Use `recvfrom()` on servers or `recv()` on connected sockets.
 - **Size limits**: UDP packets have a practical maximum around 65,507 bytes (accounting for headers). Anything larger gets fragmented or dropped by the network layer.
 - **No ordering**: Packets can arrive out of sequence or not at all. Your application must handle this if order matters.
@@ -92,7 +92,7 @@ After the timeout expires, `recvfrom()` returns -1 with `errno` set to `EAGAIN` 
 
 ### Packet Loss and Fragmentation
 
-UDP doesn’t retransmit lost packets automatically. If you need reliability:
+UDP doesn't retransmit lost packets automatically. If you need reliability:
 
 - Implement application-level acknowledgments: send an ACK back when data arrives.
 - Use retransmission timers on the sender side.
@@ -202,6 +202,6 @@ UDP is the right choice for low-latency, connectionless communication. However, 
 - **You need reliability**: Use TCP or implement a custom ACK/retransmission layer in your application.
 - **You need congestion control**: TCP handles this automatically; QUIC libraries like `quiche` or `quinn` add it to UDP.
 - **You need connection state and ordered delivery**: SCTP with `SOCK_SEQPACKET` offers message boundaries with reliability.
-- **Bulk transfers are critical**: TCP’s flow control and congestion algorithms are battle-tested for large volumes.
+- **Bulk transfers are critical**: TCP's flow control and congestion algorithms are battle-tested for large volumes.
 
 Most applications should default to TCP. Use UDP only when you have concrete latency constraints, multicast requirements, or connection overhead is a measurable problem.

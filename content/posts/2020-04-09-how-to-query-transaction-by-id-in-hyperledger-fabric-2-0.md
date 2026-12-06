@@ -210,7 +210,7 @@ Transaction data is identical across all peers since the ledger is immutable. En
 
 ## Automated Query Script
 
-Here’s a production-ready bash script for querying transactions:
+Here's a production-ready bash script for querying transactions:
 
 ``` bash
 #!/bin/bash
@@ -262,11 +262,11 @@ Usage:
 
 **Invalid or Non-existent Transaction ID**
 
-The query returns an empty response or “not found” error. Verify the transaction ID is exactly 64 characters of lowercase hexadecimal. Transaction IDs are case-sensitive. Extract the txid from the original invoke command output exactly as displayed.
+The query returns an empty response or "not found" error. Verify the transaction ID is exactly 64 characters of lowercase hexadecimal. Transaction IDs are case-sensitive. Extract the txid from the original invoke command output exactly as displayed.
 
 **Ledger Not Synchronized**
 
-Peers haven’t yet committed the transaction when you query. Always use the `--waitForEvent` flag during the invoke command to ensure the transaction commits before querying:
+Peers haven't yet committed the transaction when you query. Always use the `--waitForEvent` flag during the invoke command to ensure the transaction commits before querying:
 
 ``` bash
 peer chaincode invoke ... --waitForEvent
@@ -285,7 +285,7 @@ Read-only transactions or those with no write set generate minimal payloads. Ver
 
 **TLS Certificate Errors**
 
-In production, always enable TLS. Ensure the `--cafile` path points to the correct orderer CA certificate. Verify the `--ordererTLSHostnameOverride` matches your orderer’s DNS name:
+In production, always enable TLS. Ensure the `--cafile` path points to the correct orderer CA certificate. Verify the `--ordererTLSHostnameOverride` matches your orderer's DNS name:
 
 ``` bash
 export ORDERER_CA=../organizations/ordererOrganizations/example.com/orderers/orderer.example.com/msp/tlscacerts/tlsca.example.com-cert.pem

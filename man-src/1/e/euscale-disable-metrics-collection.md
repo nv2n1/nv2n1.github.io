@@ -5,7 +5,7 @@ name: "euscale-disable-metrics-collection"
 section: "1"
 letter: "e"
 url: "/docs/linux/man/1-euscale-disable-metrics-collection/"
-description: "euscale-disable-metrics-collection – Disable monitoring of an auto-scaling group’s group metrics"
+description: "euscale-disable-metrics-collection – Disable monitoring of an auto-scaling group's group metrics"
 ---
 
 <p> euscale-disable-metrics-collection &#8211; Disable monitoring of an auto-scaling group&#8217;s group metrics</p>

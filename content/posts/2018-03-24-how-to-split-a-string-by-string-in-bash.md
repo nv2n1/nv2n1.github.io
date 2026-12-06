@@ -10,7 +10,7 @@ canonical: /how-to-split-a-string-by-string-in-bash/
 url: /how-to-split-a-string-by-string-in-bash/
 ---
 
-Bash doesn’t have a built-in split function, but you can achieve string splitting through several methods. The most common approach uses IFS (Internal Field Separator), though other techniques exist depending on your needs. If a single-character delimiter would do, see [using a string as the cut delimiter](/cut-using-a-string-as-the-delimiter/) for the `cut`-based alternative and its limitation.
+Bash doesn't have a built-in split function, but you can achieve string splitting through several methods. The most common approach uses IFS (Internal Field Separator), though other techniques exist depending on your needs. If a single-character delimiter would do, see [using a string as the cut delimiter](/cut-using-a-string-as-the-delimiter/) for the `cut`-based alternative and its limitation.
 
 ## IFS with read
 
@@ -71,7 +71,7 @@ IFS=' ' read -ra fruits <<< "$string"
 # This handles multiple spaces correctly
 ```
 
-**Multi-character delimiters:** IFS treats each character as a separate delimiter, so `IFS="::"` won’t work as expected. Use a loop instead:
+**Multi-character delimiters:** IFS treats each character as a separate delimiter, so `IFS="::"` won't work as expected. Use a loop instead:
 
 ``` bash
 string="apple::banana::cherry"
@@ -109,7 +109,7 @@ echo "apple,banana,cherry" | awk -F',' '{print $2}'  # banana
 echo "apple,banana,cherry" | cut -d',' -f2  # banana
 ```
 
-These spawn subprocesses, so they’re slower for simple cases but cleaner for complex logic.
+These spawn subprocesses, so they're slower for simple cases but cleaner for complex logic.
 
 ## Performance Considerations
 

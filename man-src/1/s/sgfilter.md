@@ -5,7 +5,7 @@ name: "sgfilter"
 section: "1"
 letter: "s"
 url: "/docs/linux/man/1-sgfilter/"
-description: "sgfilter – scan something for viruses/spams over sagator’s filterd() service"
+description: "sgfilter – scan something for viruses/spams over sagator's filterd() service"
 ---
 
 <p> sgfilter &#8211; scan something for viruses/spams over sagator&#8217;s filterd() service</p>

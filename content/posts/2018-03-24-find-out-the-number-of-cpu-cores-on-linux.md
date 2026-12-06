@@ -21,7 +21,7 @@ $ nproc
 8
 ```
 
-This reports the number of logical processors available to the current process. It’s typically what you want for application threading or container resource limits.
+This reports the number of logical processors available to the current process. It's typically what you want for application threading or container resource limits.
 
 ### Detailed CPU information: /proc/cpuinfo
 
@@ -72,7 +72,7 @@ $ nproc
 2
 ```
 
-However, `/proc/cpuinfo` may still show the host’s full CPU count. For containers, `nproc` is the correct value to use since it reflects what the application can actually access.
+However, `/proc/cpuinfo` may still show the host's full CPU count. For containers, `nproc` is the correct value to use since it reflects what the application can actually access.
 
 ### Checking hyperthreading status
 

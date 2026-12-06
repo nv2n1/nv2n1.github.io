@@ -31,11 +31,11 @@ The colons separate four sections:
 1.  **Assembly instructions**: what code to emit
 2.  **Output operands**: variables modified by the assembly
 3.  **Input operands**: variables read by the assembly
-4.  **Clobber list**: registers or flags the assembly modifies that aren’t explicit outputs
+4.  **Clobber list**: registers or flags the assembly modifies that aren't explicit outputs
 
 ## Simple Example
 
-Here’s a basic example that adds two numbers in assembly:
+Here's a basic example that adds two numbers in assembly:
 
 ``` c
 #include <stdio.h>
@@ -201,7 +201,7 @@ gcc -O2 -o inline_test inline_test.c
 objdump -d inline_test | grep -A 20 "<main>"
 ```
 
-Use `objdump` to disassemble and verify the generated code matches expectations. Check that register allocations are sensible and the compiler didn’t move your assembly unexpectedly.
+Use `objdump` to disassemble and verify the generated code matches expectations. Check that register allocations are sensible and the compiler didn't move your assembly unexpectedly.
 
 For verbose compilation output:
 

@@ -5,7 +5,7 @@ name: "g_rms"
 section: "1"
 letter: "g"
 url: "/docs/linux/man/1-g_rms/"
-description: "g_rms – calculates rmsd’s with a reference structure and rmsd matrices"
+description: "g_rms – calculates rmsd's with a reference structure and rmsd matrices"
 ---
 
 <p> g_rms &#8211; calculates rmsd&#8217;s with a reference structure and rmsd matrices </p>

@@ -37,7 +37,7 @@ xl destroy <domain-name>
 
 ## Graceful Shutdown Script
 
-For automated orchestration, here’s a more robust approach than relying on a single command:
+For automated orchestration, here's a more robust approach than relying on a single command:
 
 ``` bash
 #!/bin/bash
@@ -95,7 +95,7 @@ systemctl enable xen-shutdown-guests.service
 
 - **Guest configuration**: Some guests may have `on_shutdown = 'destroy'` in their config, causing immediate termination instead of clean shutdown. Verify your domain configs in `/etc/xen/` for proper behavior.
 
-- **Timeout handling**: Shutdown operations can hang if guests don’t respond. The script above forces termination after the graceful attempt. Adjust the systemd `TimeoutStartSec` based on your VM count and workloads.
+- **Timeout handling**: Shutdown operations can hang if guests don't respond. The script above forces termination after the graceful attempt. Adjust the systemd `TimeoutStartSec` based on your VM count and workloads.
 
 - **Monitoring shutdown state**: Guest domains transition through states (shutting down → dying → stopped). Check with `xl list` to observe this:
 
@@ -107,7 +107,7 @@ watch -n 1 'xl list'
 
 ## Migration from xm to xl
 
-If you’re maintaining legacy scripts using `xm`, the command syntax is largely compatible, but `xl` has stricter argument parsing. Replace `xm` with `xl` and test thoroughly. Key differences:
+If you're maintaining legacy scripts using `xm`, the command syntax is largely compatible, but `xl` has stricter argument parsing. Replace `xm` with `xl` and test thoroughly. Key differences:
 
 - `xm shutdown -a` → `xl shutdown -a`
 - `xm list` → `xl list`

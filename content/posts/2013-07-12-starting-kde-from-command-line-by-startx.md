@@ -16,11 +16,11 @@ If you prefer booting to a minimal environment and starting your desktop manuall
 
 The `startx` command reads configuration files to determine which desktop environment to start. On systemd-based distributions (Fedora, RHEL, Arch), the startup chain typically works through `~/.xinitrc` or system-wide xinit scripts that check environment variables to decide which desktop to load.
 
-Rather than relying on a display manager like GDM or SDDM, you’re booting to runlevel 3 (multi-user, no GUI) and starting X manually. This gives you control over when and how the display server starts.
+Rather than relying on a display manager like GDM or SDDM, you're booting to runlevel 3 (multi-user, no GUI) and starting X manually. This gives you control over when and how the display server starts.
 
 ### Fedora and RHEL Approach
 
-On Fedora and RHEL systems, the startup process checks `/etc/sysconfig/desktop` for the `DESKTOP` variable. If this file doesn’t exist, create it:
+On Fedora and RHEL systems, the startup process checks `/etc/sysconfig/desktop` for the `DESKTOP` variable. If this file doesn't exist, create it:
 
 ``` bash
 sudo nano /etc/sysconfig/desktop
@@ -84,7 +84,7 @@ Now running `startx` will launch your KDE session.
 
 ### Arch Linux and Derivatives
 
-On Arch, `startx` reads `~/.xinitrc` directly. Create the file as shown above with `exec startplasma-x11` and you’re set.
+On Arch, `startx` reads `~/.xinitrc` directly. Create the file as shown above with `exec startplasma-x11` and you're set.
 
 ### Selecting Desktop Environment at Runtime
 
@@ -138,7 +138,7 @@ If `startx` fails to launch KDE, check:
 
 ### Modern Considerations
 
-If you’re using Wayland-based KDE sessions (Plasma 5.24+), use `startplasma-wayland` instead. Check available sessions in `/usr/share/xsessions/` to see what your system supports. For most current setups, `startplasma-x11` remains the standard X11 session starter.
+If you're using Wayland-based KDE sessions (Plasma 5.24+), use `startplasma-wayland` instead. Check available sessions in `/usr/share/xsessions/` to see what your system supports. For most current setups, `startplasma-x11` remains the standard X11 session starter.
 
 ## 2026 Best Practices and Advanced Techniques
 

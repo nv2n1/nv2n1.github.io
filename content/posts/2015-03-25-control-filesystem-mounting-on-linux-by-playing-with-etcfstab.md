@@ -45,7 +45,7 @@ Always validate /etc/fstab changes before rebooting to avoid boot failures:
 sudo mount -a
 ```
 
-This mounts or remounts all entries in /etc/fstab. Use verbose output to see what’s happening:
+This mounts or remounts all entries in /etc/fstab. Use verbose output to see what's happening:
 
 ``` bash
 sudo mount -a -v
@@ -85,7 +85,7 @@ Understanding these options helps configure secure and reliable mounts:
 | `nodev` | Ignore device files |
 | `async` | Asynchronous I/O (default, faster) |
 | `sync` | Synchronous I/O (safer, slower) |
-| `nofail` | Don’t halt boot if device is missing |
+| `nofail` | Don't halt boot if device is missing |
 | `x-systemd.automount` | Mount on first access (systemd only) |
 | `x-systemd.device-timeout=10s` | Timeout waiting for device to appear |
 
@@ -116,7 +116,7 @@ This allows users to mount read-only with no execution or device access: useful 
 
 ## Handling Non-Critical Filesystems
 
-Non-critical filesystems (backups, optional storage, slow network mounts) should not block boot if they’re unavailable.
+Non-critical filesystems (backups, optional storage, slow network mounts) should not block boot if they're unavailable.
 
 ### Option 1: noauto: Manual or Scheduled Mounting
 
@@ -166,7 +166,7 @@ Systemd creates an automount unit that transparently mounts the filesystem when 
 
 ### Option 3: nofail: Continue Boot if Device Missing
 
-The `nofail` option allows boot to proceed even if the device doesn’t exist:
+The `nofail` option allows boot to proceed even if the device doesn't exist:
 
     UUID=optional-disk-uuid /mnt/backup ext4 nofail,rw,defaults 0 0
     /dev/sdc1 /mnt/usb vfat nofail,user,noauto 0 0

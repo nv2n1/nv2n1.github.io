@@ -4,7 +4,7 @@ name: "zzip_dir_real"
 section: "3"
 letter: "z"
 url: "/docs/linux/man/3-zzip_dir_real/"
-description: "zzip_file_real, zzip_dir_real, zzip_realdir, zzip_realfd – …"
+description: "zzip_file_real, zzip_dir_real, zzip_realdir, zzip_realfd – ..."
 ---
 
 <p>zzip_file_real, zzip_dir_real, zzip_realdir, zzip_realfd &#8211; &#8230;</p>

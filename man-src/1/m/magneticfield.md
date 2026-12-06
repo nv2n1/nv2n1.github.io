@@ -4,7 +4,7 @@ name: "magneticfield"
 section: "1"
 letter: "m"
 url: "/docs/linux/man/1-magneticfield/"
-description: "MagneticField — compute the earth’s magnetic field"
+description: "MagneticField — compute the earth's magnetic field"
 ---
 
 <p>MagneticField &#8212; compute the earth&#8217;s magnetic field </p>

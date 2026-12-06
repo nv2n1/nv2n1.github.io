@@ -24,7 +24,7 @@ To exclude a package from a specific repo during installation or update:
 dnf install my-package --exclude=my-package
 ```
 
-However, this excludes from *all* repos. To exclude only from a specific repository, use the `excludepkgs` directive in that repo’s configuration:
+However, this excludes from *all* repos. To exclude only from a specific repository, use the `excludepkgs` directive in that repo's configuration:
 
 ### Repository-level exclusions
 
@@ -86,7 +86,7 @@ This approach is cleaner than exclusions for packages with multiple maintained v
 
 ## Excluding with constraints
 
-For finer control, use DNF’s `--best` flag combined with version pinning:
+For finer control, use DNF's `--best` flag combined with version pinning:
 
 ``` bash
 # Install latest but exclude beta versions
@@ -107,11 +107,11 @@ priority=10
 excludepkgs=conflicting-app* old-lib*
 ```
 
-The `priority` setting (1-99, lower is higher priority) also influences which repo’s package gets selected when multiple repos provide the same package.
+The `priority` setting (1-99, lower is higher priority) also influences which repo's package gets selected when multiple repos provide the same package.
 
 ## Verifying exclusions
 
-Check what’s actually excluded:
+Check what's actually excluded:
 
 ``` bash
 dnf config-manager --dump-variable=excludepkgs
@@ -138,7 +138,7 @@ This clears all exclusions for that command only.
 - Repository-level exclusions take precedence over global settings
 - Wildcards use shell globbing (not regex): `nginx*`, `php-*`, `kernel-*`
 - Exclusions apply to both install and update operations
-- If you exclude a package that’s required as a dependency, DNF will fail: use module streams or dependency resolution instead
+- If you exclude a package that's required as a dependency, DNF will fail: use module streams or dependency resolution instead
 - Check `/var/log/dnf.log` to see which packages were skipped due to exclusions
 
 ## 2026 Comprehensive Guide: Best Practices

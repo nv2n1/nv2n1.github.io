@@ -20,9 +20,9 @@ Understanding block states in HDFS is essential for cluster health. The distinct
 
 ## Block Categories and What They Mean
 
-**Corrupt replica blocks** contain at least one replica that failed checksum validation, but the block also has at least one healthy replica available. Data isn’t currently lost, but redundancy is reduced: if another replica fails, you lose data. These blocks should trigger investigation but aren’t emergencies.
+**Corrupt replica blocks** contain at least one replica that failed checksum validation, but the block also has at least one healthy replica available. Data isn't currently lost, but redundancy is reduced: if another replica fails, you lose data. These blocks should trigger investigation but aren't emergencies.
 
-**Missing blocks** occur when none of a block’s replicas are accessible or valid. All replicas are either unavailable (DataNodes down), corrupt, or deleted. Missing blocks mean data is currently inaccessible and require immediate action.
+**Missing blocks** occur when none of a block's replicas are accessible or valid. All replicas are either unavailable (DataNodes down), corrupt, or deleted. Missing blocks mean data is currently inaccessible and require immediate action.
 
 **Under-replicated blocks** have fewer healthy replicas than the configured replication factor. HDFS automatically re-replicates these over time, but if the process stalls, it indicates underlying issues.
 
@@ -46,7 +46,7 @@ To focus on a specific directory:
 hdfs fsck /user/hive/warehouse -files -blocks
 ```
 
-The output shows block IDs, replica locations, and which replicas are corrupt. Note the pool IDs and DataNode addresses: you’ll need these.
+The output shows block IDs, replica locations, and which replicas are corrupt. Note the pool IDs and DataNode addresses: you'll need these.
 
 ## Root Causes and Diagnostics
 
@@ -66,7 +66,7 @@ hdfs dfsadmin -report | grep -A 10 "Dead datanodes"
 
 Bringing the DataNode back online often resolves missing blocks automatically as the NameNode re-replicates.
 
-**Single replica files.** Files with replication factor 1 cannot recover from a lost replica. Once the block is gone, it’s gone. Identify these:
+**Single replica files.** Files with replication factor 1 cannot recover from a lost replica. Once the block is gone, it's gone. Identify these:
 
 ``` bash
 hdfs fsck / -files -blocks | grep "Replica count: 1"
@@ -141,7 +141,7 @@ hdfs fsck / -list-corruptfileblocks | mail -s "HDFS Corruption Alert" admin@exam
 hdfs dfsadmin -report | grep "Configured Capacity"
 ```
 
-**Replace failing hardware immediately.** Don’t let degraded nodes sit in your cluster. If a DataNode is showing signs of disk failure, decomission it and replace the hardware.
+**Replace failing hardware immediately.** Don't let degraded nodes sit in your cluster. If a DataNode is showing signs of disk failure, decomission it and replace the hardware.
 
 **Run regular backups.** No amount of replication replaces actual backups. Use distcp or external tools to snapshot critical datasets.
 

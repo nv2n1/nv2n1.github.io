@@ -10,11 +10,11 @@ canonical: /splitting-a-string-by-another-string-in-cpp/
 url: /splitting-a-string-by-another-string-in-cpp/
 ---
 
-Unlike Python or JavaScript, C++ doesn’t provide a built-in `split()` method for strings. You’ll need to use library functions or write your own utility. The best approach depends on your compiler version, performance requirements, and whether you’re handling edge cases.
+Unlike Python or JavaScript, C++ doesn't provide a built-in `split()` method for strings. You'll need to use library functions or write your own utility. The best approach depends on your compiler version, performance requirements, and whether you're handling edge cases.
 
 ## The Classic Approach: find() and substr()
 
-The most straightforward method uses `std::string::find()` to locate delimiters and `std::string::substr()` to extract segments. Here’s a reliable implementation:
+The most straightforward method uses `std::string::find()` to locate delimiters and `std::string::substr()` to extract segments. Here's a reliable implementation:
 
 ``` cpp
 #include <vector>
@@ -47,7 +47,7 @@ auto parts = split("user:pass:host", ":");
 
 ## Modern C++20/23: Ranges Library
 
-If you’re using GCC 13+, Clang 16+, or MSVC 2022+, leverage `std::ranges::split()` from the Ranges library:
+If you're using GCC 13+, Clang 16+, or MSVC 2022+, leverage `std::ranges::split()` from the Ranges library:
 
 ``` cpp
 #include <ranges>
@@ -66,7 +66,7 @@ std::vector<std::string> split_ranges(const std::string& s, char delimiter) {
 }
 ```
 
-This is more concise, but note that `std::views::split()` returns a range of `std::string_view` objects, not strings. You’ll need to convert them if you need actual `std::string` objects for long-term storage.
+This is more concise, but note that `std::views::split()` returns a range of `std::string_view` objects, not strings. You'll need to convert them if you need actual `std::string` objects for long-term storage.
 
 ## Zero-Copy Approach: std::string_view
 
@@ -92,13 +92,13 @@ std::vector<std::string_view> split_view(std::string_view s, std::string_view de
 }
 ```
 
-This eliminates string copies entirely. Useful for one-pass parsing or batch processing where you don’t need to store tokens long-term.
+This eliminates string copies entirely. Useful for one-pass parsing or batch processing where you don't need to store tokens long-term.
 
 ## Handling Edge Cases
 
 The implementations above work for most cases, but consider these scenarios:
 
-**Empty tokens:** If your delimiter appears consecutively (e.g., `"a,,b"`), you’ll get empty strings in the result. If you want to skip them:
+**Empty tokens:** If your delimiter appears consecutively (e.g., `"a,,b"`), you'll get empty strings in the result. If you want to skip them:
 
 ``` cpp
 if (!token.empty()) {
@@ -123,7 +123,7 @@ std::vector<std::string> tokens;
 boost::split(tokens, "hello world example", boost::is_space());
 ```
 
-Boost’s `split()` supports predicates for delimiters (not just exact strings) and token compression options.
+Boost's `split()` supports predicates for delimiters (not just exact strings) and token compression options.
 
 ## Performance Considerations
 
@@ -131,7 +131,7 @@ For CSV parsing, log file processing, or network protocol parsing with large inp
 
 - **Prefer `std::string_view`** to avoid allocations
 - **Reserve vector capacity** if you know approximate token count: `tokens.reserve(estimated_count)`
-- **Avoid repeated allocations** by reusing a function’s return vector in tight loops
-- **Profile first** before micro-optimizing: most string splits aren’t the bottleneck
+- **Avoid repeated allocations** by reusing a function's return vector in tight loops
+- **Profile first** before micro-optimizing: most string splits aren't the bottleneck
 
 Choose the method matching your C++ standard, performance needs, and error handling requirements. For modern codebases, `std::ranges::split()` is cleaner; for maximum compatibility with older projects, the find/substr approach remains reliable.

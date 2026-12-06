@@ -4,7 +4,7 @@ name: "idmap_sss"
 section: "8"
 letter: "i"
 url: "/docs/linux/man/8-idmap_sss/"
-description: "idmap_sss – SSSSD’s idmap_sss Backend for Winbind"
+description: "idmap_sss – SSSSD's idmap_sss Backend for Winbind"
 ---
 
 <p>idmap_sss &#8211; SSSSD&#8217;s idmap_sss Backend for Winbind</p>

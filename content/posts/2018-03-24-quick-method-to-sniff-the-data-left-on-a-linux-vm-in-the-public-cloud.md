@@ -10,7 +10,7 @@ canonical: /quick-method-to-sniff-the-data-left-on-a-linux-vm-in-the-public-clou
 url: /quick-method-to-sniff-the-data-left-on-a-linux-vm-in-the-public-cloud/
 ---
 
-When deprovisioning Linux VMs in public cloud environments, disk blocks may be reallocated to other customers if the provider doesn’t properly wipe storage. This is a legitimate concern for security audits, compliance validation, and understanding data exposure risks.
+When deprovisioning Linux VMs in public cloud environments, disk blocks may be reallocated to other customers if the provider doesn't properly wipe storage. This is a legitimate concern for security audits, compliance validation, and understanding data exposure risks.
 
 ## Quick Recovery Method
 
@@ -59,7 +59,7 @@ cryptsetup open /dev/xvda suspicious_disk
 strings /dev/mapper/suspicious_disk > decrypted_strings.txt
 ```
 
-You’ll need the passphrase or keyfile, which somewhat defeats the purpose of a quick sniff.
+You'll need the passphrase or keyfile, which somewhat defeats the purpose of a quick sniff.
 
 ## Important Caveats
 
@@ -67,7 +67,7 @@ You’ll need the passphrase or keyfile, which somewhat defeats the purpose of a
 
 **Modern cloud defaults**: Major providers (AWS with EBS encryption, Azure Disk Encryption, GCP persistent disks) now encrypt storage by default. Your results will be unreadable unless you have the encryption keys.
 
-**VM lifecycle**: Check your cloud provider’s documentation: many now guarantee cryptographic erasure or secure reallocation. AWS EC2 instances, for example, go through decommissioning procedures that reduce exposure.
+**VM lifecycle**: Check your cloud provider's documentation: many now guarantee cryptographic erasure or secure reallocation. AWS EC2 instances, for example, go through decommissioning procedures that reduce exposure.
 
 **Audit trail**: Running these commands on shared infrastructure may trigger security alerts or compliance violations. Verify you have authorization before attempting recovery.
 
@@ -94,14 +94,14 @@ Using snapshots instead of live devices is safer and provides an audit record.
 
 ## Detection and Prevention
 
-If you’re concerned about data leakage in the opposite direction (protecting your own data), the proper fix is:
+If you're concerned about data leakage in the opposite direction (protecting your own data), the proper fix is:
 
 - Enable full-disk encryption before provisioning
-- Use your cloud provider’s native encryption (KMS managed keys)
+- Use your cloud provider's native encryption (KMS managed keys)
 - Securely wipe filesystems before decommissioning: `shred -vfz -n 3 /path/to/file` or use `blkdiscard` on SSDs
 - Request secure erasure certificates from your provider
 
-For compliance-critical workloads, never rely on VM deletion alone: always verify your provider’s data handling policies independently.
+For compliance-critical workloads, never rely on VM deletion alone: always verify your provider's data handling policies independently.
 
 ## 2026 Comprehensive Guide: Best Practices
 

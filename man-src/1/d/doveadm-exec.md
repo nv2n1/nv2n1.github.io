@@ -5,7 +5,7 @@ name: "doveadm-exec"
 section: "1"
 letter: "d"
 url: "/docs/linux/man/1-doveadm-exec/"
-description: "doveadm-exec – easily execute commands from Dovecot’s libexec_dir"
+description: "doveadm-exec – easily execute commands from Dovecot's libexec_dir"
 ---
 
 <p> doveadm-exec &#8211; easily execute commands from Dovecot&#8217;s libexec_dir</p>

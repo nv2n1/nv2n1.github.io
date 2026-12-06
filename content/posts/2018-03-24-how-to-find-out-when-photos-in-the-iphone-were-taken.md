@@ -10,7 +10,7 @@ canonical: /how-to-find-out-when-photos-in-the-iphone-were-taken/
 url: /how-to-find-out-when-photos-in-the-iphone-were-taken/
 ---
 
-iPhone’s Photos app doesn’t display EXIF metadata by default, but the timestamp information is embedded in every photo. You need to access the EXIF data to see when a photo was actually taken.
+iPhone's Photos app doesn't display EXIF metadata by default, but the timestamp information is embedded in every photo. You need to access the EXIF data to see when a photo was actually taken.
 
 ## Using the Photos App (Built-in)
 
@@ -80,9 +80,9 @@ On macOS, right-click a photo → Get Info shows some metadata. On Windows, righ
 
 **Edited Photos**: If you edited a photo on iPhone, the original timestamp remains in EXIF data. The modification date will be newer.
 
-**Timezone Handling**: Ensure your iPhone’s timezone matches your actual location. Photos store local time in EXIF, not UTC, so timezone mismatches can cause confusion.
+**Timezone Handling**: Ensure your iPhone's timezone matches your actual location. Photos store local time in EXIF, not UTC, so timezone mismatches can cause confusion.
 
-**Batch Verification**: If dealing with many photos, exiftool’s CSV export is far more efficient than manually checking each photo.
+**Batch Verification**: If dealing with many photos, exiftool's CSV export is far more efficient than manually checking each photo.
 
 ## Additional Tips and Best Practices
 

@@ -10,7 +10,7 @@ canonical: /why-stdvector-is-the-optimal-choice-for-data-structures-for-performa
 url: /why-stdvector-is-the-optimal-choice-for-data-structures-for-performance-in-c/
 ---
 
-std::vector is the right default choice for almost every container need in C++. It’s the foundation of high-performance applications (game engines, financial systems, data processing pipelines), because it aligns with how modern CPUs actually work.
+std::vector is the right default choice for almost every container need in C++. It's the foundation of high-performance applications (game engines, financial systems, data processing pipelines), because it aligns with how modern CPUs actually work.
 
 ## Cache Locality Drives Performance
 
@@ -42,7 +42,7 @@ for (auto& source : data_source) {
 }
 ```
 
-Calling reserve() once prevents repeated allocations. If you don’t know the final size, the doubling strategy still works: just less efficiently.
+Calling reserve() once prevents repeated allocations. If you don't know the final size, the doubling strategy still works: just less efficiently.
 
 **Reclaim memory after heavy deletion:**
 
@@ -53,7 +53,7 @@ records.erase(remove_if(records.begin(), records.end(), predicate), records.end(
 records.shrink_to_fit();  // Return excess capacity to the OS
 ```
 
-shrink_to_fit() triggers a reallocation to exact size. Use it when you’ve permanently reduced the dataset, not in tight loops.
+shrink_to_fit() triggers a reallocation to exact size. Use it when you've permanently reduced the dataset, not in tight loops.
 
 **Move semantics for zero-copy returns:**
 
@@ -70,17 +70,17 @@ Modern compilers apply return value optimization (RVO) and move semantics automa
 
 ## When to Choose Something Else
 
-std::vector isn’t always optimal. Use alternatives only when you have specific requirements:
+std::vector isn't always optimal. Use alternatives only when you have specific requirements:
 
 - **std::deque**: When you need efficient push/pop on both ends (queues). Accept ~2x iteration cost.
 - **std::list**: When you need O(1) erase in the middle from an iterator (rare). Iteration is slow; avoid for linear scans.
 - **std::unordered_map / std::map**: When you need key-value lookup. Not a sequence container.
 - **std::string**: For text (specialized vector for char with useful string operations).
 
-Don’t use std::list or std::deque “just in case”: profiling shows vector wins in the vast majority of cases.
+Don't use std::list or std::deque "just in case": profiling shows vector wins in the vast majority of cases.
 
 ## Modern CPU Architecture Matters
 
-Recent CPUs (Zen 5, Sapphire Rapids, ARM’s latest) have larger caches and better prefetchers, making contiguous memory even more important. Speculative execution, SIMD operations, and vectorization instructions all favor the linear access patterns std::vector provides.
+Recent CPUs (Zen 5, Sapphire Rapids, ARM's latest) have larger caches and better prefetchers, making contiguous memory even more important. Speculative execution, SIMD operations, and vectorization instructions all favor the linear access patterns std::vector provides.
 
-The old wisdom remains: Bjarne Stroustrup’s recommendation to “use vector by default, another container only with specific reason not to” is more relevant in 2026 than it was 20 years ago.
+The old wisdom remains: Bjarne Stroustrup's recommendation to "use vector by default, another container only with specific reason not to" is more relevant in 2026 than it was 20 years ago.

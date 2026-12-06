@@ -4,7 +4,7 @@ name: "sqback"
 section: "8"
 letter: "s"
 url: "/docs/linux/man/8-sqback/"
-description: "sqback – send sagator’s quarantined files back to mail queue"
+description: "sqback – send sagator's quarantined files back to mail queue"
 ---
 
 <p>sqback &#8211; send sagator&#8217;s quarantined files back to mail queue</p>

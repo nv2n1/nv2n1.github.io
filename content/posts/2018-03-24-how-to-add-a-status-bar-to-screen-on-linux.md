@@ -10,7 +10,7 @@ canonical: /how-to-add-a-status-bar-to-screen-on-linux/
 url: /how-to-add-a-status-bar-to-screen-on-linux/
 ---
 
-GNU Screen’s status bar (called the hardstatus line) displays useful information about your current session, which window you’re on, the time, hostname, and more. It’s especially helpful when you’re running multiple windows and need a quick visual reference without typing commands.
+GNU Screen's status bar (called the hardstatus line) displays useful information about your current session, which window you're on, the time, hostname, and more. It's especially helpful when you're running multiple windows and need a quick visual reference without typing commands.
 
 ## Basic Status Bar Setup
 
@@ -73,7 +73,7 @@ After editing `~/.screenrc`, reload the configuration:
 screen -X source ~/.screenrc
 ```
 
-Or restart your screen session. If you’re already inside a screen session, press `Ctrl+a` then `:source ~/.screenrc` to apply changes immediately.
+Or restart your screen session. If you're already inside a screen session, press `Ctrl+a` then `:source ~/.screenrc` to apply changes immediately.
 
 ## Terminal Compatibility
 
@@ -82,7 +82,7 @@ The hardstatus line works best on terminals that support:
 - 256-color mode or better
 - Extended escape sequences
 
-If colors don’t display correctly, verify your `TERM` variable:
+If colors don't display correctly, verify your `TERM` variable:
 
 ``` bash
 echo $TERM

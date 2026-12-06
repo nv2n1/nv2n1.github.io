@@ -5,7 +5,7 @@ name: "nxagent"
 section: "1"
 letter: "n"
 url: "/docs/linux/man/1-nxagent/"
-description: "nxagent – NoMachine’s NX Agent."
+description: "nxagent – NoMachine's NX Agent."
 ---
 
 <p> nxagent &#8211; NoMachine&#8217;s NX Agent.</p>

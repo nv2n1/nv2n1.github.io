@@ -4,7 +4,7 @@ name: "glutgetcolor"
 section: "3"
 letter: "g"
 url: "/docs/linux/man/3-glutgetcolor/"
-description: "glutGetColor – Gets an indexed color-mode entry’s Red, Green, or Blue value."
+description: "glutGetColor – Gets an indexed color-mode entry's Red, Green, or Blue value."
 ---
 
 <p><code>glutGetColor</code> &#8211; Gets an indexed color-mode entry&#8217;s Red, Green, or Blue value.</p>

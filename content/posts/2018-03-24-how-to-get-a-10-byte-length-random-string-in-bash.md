@@ -42,7 +42,7 @@ tr -dc "[:print:]" < /dev/urandom | head -c 10
 
 ### Custom Character Sets
 
-You’re not limited to character classes. Specify exactly which characters to use:
+You're not limited to character classes. Specify exactly which characters to use:
 
 ``` bash
 tr -dc "a-z0-9_-" < /dev/urandom | head -c 10
@@ -68,7 +68,7 @@ openssl rand -base64 10 | tr -dc "[:alnum:]" | head -c 10
 
 ### Using /dev/random vs /dev/urandom
 
-`/dev/urandom` is the standard choice for most purposes. It’s cryptographically secure on modern systems and won’t block. Use `/dev/random` only if you specifically need blocking behavior and higher entropy guarantees (rare for string generation).
+`/dev/urandom` is the standard choice for most purposes. It's cryptographically secure on modern systems and won't block. Use `/dev/random` only if you specifically need blocking behavior and higher entropy guarantees (rare for string generation).
 
 ### Using bash Built-ins
 
@@ -110,7 +110,7 @@ Generate a random UUID alternative (not RFC-compliant, but quick):
 tr -dc "a-f0-9" < /dev/urandom | head -c 32 | sed 's/\(..\)/\1:/g;s/:$//'
 ```
 
-For most shell scripting needs, stick with `tr` and `/dev/urandom`. It’s portable, reliable, and performs well.
+For most shell scripting needs, stick with `tr` and `/dev/urandom`. It's portable, reliable, and performs well.
 
 ## 2026 Best Practices and Advanced Techniques
 

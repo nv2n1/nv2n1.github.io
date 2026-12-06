@@ -31,7 +31,7 @@ int main(void) {
 }
 ```
 
-**Important:** `getenv()` returns a pointer to a string managed by the C library. Don’t modify the returned string, and don’t rely on it persisting after subsequent `getenv()` or `setenv()` calls: make a copy with `strdup()` if you need to keep it:
+**Important:** `getenv()` returns a pointer to a string managed by the C library. Don't modify the returned string, and don't rely on it persisting after subsequent `getenv()` or `setenv()` calls: make a copy with `strdup()` if you need to keep it:
 
 ``` c
 #include <stdlib.h>
@@ -100,7 +100,7 @@ int main(void) {
 
 ### Process-Scope Limitations
 
-Changes made with `setenv()` affect only the current process and its children. They don’t persist to the parent shell. If you need to modify the shell environment, use environment files or have the calling shell source them:
+Changes made with `setenv()` affect only the current process and its children. They don't persist to the parent shell. If you need to modify the shell environment, use environment files or have the calling shell source them:
 
 ``` c
 #include <stdlib.h>

@@ -10,7 +10,7 @@ canonical: /how-to-make-a-swap-partition/
 url: /how-to-make-a-swap-partition/
 ---
 
-Swap space is essential for system stability, allowing the kernel to move less-frequently-used memory pages to disk when physical RAM is exhausted. Here’s how to set up a dedicated swap partition.
+Swap space is essential for system stability, allowing the kernel to move less-frequently-used memory pages to disk when physical RAM is exhausted. Here's how to set up a dedicated swap partition.
 
 ### Step 1: Create the Partition
 
@@ -54,7 +54,7 @@ Activate the swap partition immediately:
 sudo swapon /dev/sdc1
 ```
 
-Verify it’s active:
+Verify it's active:
 
 ``` bash
 swapon -s
@@ -119,7 +119,7 @@ Lower values preserve swap for emergencies; higher values use it more readily. M
 
     vm.swappiness=10
 
-**Zram alternative**: On systems with limited storage, consider `zram` instead: compressed in-memory swap that’s faster than disk-based swap. This is configured differently and doesn’t use a partition.
+**Zram alternative**: On systems with limited storage, consider `zram` instead: compressed in-memory swap that's faster than disk-based swap. This is configured differently and doesn't use a partition.
 
 ## 2026 Best Practices and Advanced Techniques
 

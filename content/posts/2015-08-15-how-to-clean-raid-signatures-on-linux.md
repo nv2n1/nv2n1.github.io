@@ -12,7 +12,7 @@ url: /how-to-clean-raid-signatures-on-linux/
 
 When you repurpose disks from one RAID array to another system, Linux keeps the old RAID metadata intact as a safety measure. This prevents accidental data corruption, but it also blocks you from reusing the disk until the signatures are cleared.
 
-RAID metadata isn’t stored in one place: it’s scattered across the disk by controllers, making cleanup trickier than a simple format. This guide walks through practical methods to identify and remove it, from safest to most aggressive.
+RAID metadata isn't stored in one place: it's scattered across the disk by controllers, making cleanup trickier than a simple format. This guide walks through practical methods to identify and remove it, from safest to most aggressive.
 
 **Warning:** These procedures destroy all data on the target disk. Verify the correct device name multiple times before proceeding. Use `lsblk`, `fdisk -l`, or `nvme list` to confirm.
 
@@ -57,7 +57,7 @@ mdadm --manage --stop /dev/md0
 mdadm --manage --stop /dev/md*
 ```
 
-This works cleanly when nothing is using the device. If you see “Device or resource busy,” the disk is still mounted or in use: unmount it and try again.
+This works cleanly when nothing is using the device. If you see "Device or resource busy," the disk is still mounted or in use: unmount it and try again.
 
 ## Method 2: Erase Metadata with dmraid
 
@@ -81,7 +81,7 @@ When this happens, move to Method 3.
 
 ## Method 3: Zero RAID Metadata Regions with dd
 
-Most RAID metadata lives at the disk’s end. Write zeros there:
+Most RAID metadata lives at the disk's end. Write zeros there:
 
 ``` bash
 DEVICE=/dev/sdb
@@ -150,7 +150,7 @@ parted /dev/sdb mkpart primary ext4 0% 100%
 mkfs.ext4 /dev/sdb1
 ```
 
-If `mkfs` reports “apparently in use by the system,” reload the device mapper:
+If `mkfs` reports "apparently in use by the system," reload the device mapper:
 
 ``` bash
 dmsetup remove_all
@@ -190,7 +190,7 @@ fuser -m /dev/sdb
 
 Kill or close any processes holding the device, then retry removal.
 
-**mkfs fails with “Device busy”:**
+**mkfs fails with "Device busy":**
 The device might still be registered. Reload partitions:
 
 ``` bash

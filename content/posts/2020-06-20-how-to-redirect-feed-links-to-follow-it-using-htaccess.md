@@ -10,13 +10,13 @@ canonical: /how-to-redirect-feed-links-to-follow-it-using-htaccess/
 url: /how-to-redirect-feed-links-to-follow-it-using-htaccess/
 ---
 
-Google shut down Feedburner’s management interface, leaving it in indefinite maintenance mode. While RSS remains a critical format for feed distribution across platforms like WordPress and other CMS software, you need an alternative service for feed management and subscriber tracking.
+Google shut down Feedburner's management interface, leaving it in indefinite maintenance mode. While RSS remains a critical format for feed distribution across platforms like WordPress and other CMS software, you need an alternative service for feed management and subscriber tracking.
 
 follow.it is a solid Feedburner replacement that handles RSS feeds, subscriptions, and analytics. This guide shows how to redirect your feed URLs to follow.it using .htaccess: a method that works regardless of your CMS or hosting setup.
 
 ## How the Redirect Works
 
-The core strategy uses Apache’s `mod_rewrite` to detect the requesting client:
+The core strategy uses Apache's `mod_rewrite` to detect the requesting client:
 
 - **Requests from follow.it**: Pass through untouched so follow.it receives the original feed content from your server
 - **Requests from browsers or readers**: Redirect to your follow.it feed URL so users subscribe there instead
@@ -25,7 +25,7 @@ This keeps follow.it subscribed to your authoritative feed while directing human
 
 ## Implementation
 
-Add this block to your `.htaccess` file in your site’s root directory (adjust the path if your feed lives elsewhere):
+Add this block to your `.htaccess` file in your site's root directory (adjust the path if your feed lives elsewhere):
 
 ``` apache
 <IfModule mod_rewrite.c>
@@ -40,9 +40,9 @@ Replace `https://follow.it/systut` with your actual follow.it feed URL. The `[NC
 
 **Key points:**
 
-- The `RewriteCond` for `HTTP_USER_AGENT` uses `!` to negate: meaning “if the User-Agent does NOT contain follow.it”
+- The `RewriteCond` for `HTTP_USER_AGENT` uses `!` to negate: meaning "if the User-Agent does NOT contain follow.it"
 - The pattern `^feed/?.*$` matches `/feed`, `/feed/`, and any feed variants like `/feed/json`
-- Use `R=302` (temporary redirect) rather than `R=301` (permanent) until you’re confident the redirect works correctly
+- Use `R=302` (temporary redirect) rather than `R=301` (permanent) until you're confident the redirect works correctly
 
 ## Testing Your Setup
 
@@ -86,9 +86,9 @@ If you ever need to discontinue follow.it, simply comment out or remove the rewr
 
 **Redirects not working:** Verify `mod_rewrite` is enabled with `apache2ctl -M | grep rewrite`. Some hosts disable it.
 
-**Infinite loops:** This won’t happen with the User-Agent check, but if it does, your regex is probably matching something unexpected. Test patterns at regex101.com first.
+**Infinite loops:** This won't happen with the User-Agent check, but if it does, your regex is probably matching something unexpected. Test patterns at regex101.com first.
 
-**Follow.it can’t reach your feed:** Confirm your follow.it account is using the correct URL (usually your domain’s `/feed` path, not the follow.it URL itself).
+**Follow.it can't reach your feed:** Confirm your follow.it account is using the correct URL (usually your domain's `/feed` path, not the follow.it URL itself).
 
 ## 2026 Comprehensive Guide: Best Practices
 

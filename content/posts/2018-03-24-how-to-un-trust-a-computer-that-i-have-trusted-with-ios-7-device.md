@@ -10,7 +10,7 @@ canonical: /how-to-un-trust-a-computer-that-i-have-trusted-with-ios-7-device/
 url: /how-to-un-trust-a-computer-that-i-have-trusted-with-ios-7-device/
 ---
 
-When you connect an iPhone or iPad to a computer and tap “Trust,” iOS stores a pairing record that allows that computer to communicate with the device without asking for permission again. If you want to revoke that trust relationship, you need to delete the pairing data on both the device and the computer.
+When you connect an iPhone or iPad to a computer and tap "Trust," iOS stores a pairing record that allows that computer to communicate with the device without asking for permission again. If you want to revoke that trust relationship, you need to delete the pairing data on both the device and the computer.
 
 ## On the iOS Device
 
@@ -39,13 +39,13 @@ This deletes all pairing records for all iOS devices. If you want to target a sp
 ls -la ~/Library/Lockdown/
 ```
 
-Each UUID folder corresponds to a device’s pairing record. You can delete a specific device’s folder:
+Each UUID folder corresponds to a device's pairing record. You can delete a specific device's folder:
 
 ``` bash
 rm -rf ~/Library/Lockdown/<device_uuid>
 ```
 
-After deletion, disconnect your iOS device and reconnect it. You’ll see the “Trust This Computer?” prompt again.
+After deletion, disconnect your iOS device and reconnect it. You'll see the "Trust This Computer?" prompt again.
 
 ## On Linux
 
@@ -61,7 +61,7 @@ Or for system-wide pairings:
 sudo rm -rf /var/lib/lockdown/
 ```
 
-If you’re using usbmuxd, the directory might also be under `/var/lib/usbmux/`. After clearing this directory, reconnect your device to trigger a new pairing.
+If you're using usbmuxd, the directory might also be under `/var/lib/usbmux/`. After clearing this directory, reconnect your device to trigger a new pairing.
 
 ## On Windows
 
@@ -73,7 +73,7 @@ or
 
     C:\Users\<username>\AppData\Roaming\Apple Computer\Lockdown
 
-You’ll need administrator privileges to delete these folders. Right-click the folder, select **Delete**, and confirm. Disconnect and reconnect your device afterward.
+You'll need administrator privileges to delete these folders. Right-click the folder, select **Delete**, and confirm. Disconnect and reconnect your device afterward.
 
 ## Verify Trust Was Removed
 
@@ -81,14 +81,14 @@ After clearing the pairing data:
 
 1.  Disconnect your iOS device from the computer
 2.  Reconnect it
-3.  You should see the “Trust This Computer?” prompt on your device again
+3.  You should see the "Trust This Computer?" prompt on your device again
 
-If the prompt doesn’t appear, try restarting both the device and computer, then reconnecting.
+If the prompt doesn't appear, try restarting both the device and computer, then reconnecting.
 
 ## Additional Notes
 
 - Clearing lockdown folders also revokes trust for any backup software (like iTunes or Finder) that relies on pairing
-- If you’re concerned about a lost or stolen computer accessing your device remotely, also change your iCloud password and enable two-factor authentication
+- If you're concerned about a lost or stolen computer accessing your device remotely, also change your iCloud password and enable two-factor authentication
 - On modern iOS versions (14+), you can also manage trusted devices through **Settings \> Privacy \> Bluetooth** if the device was paired as a Bluetooth accessory
 
 ## Additional Tips and Best Practices

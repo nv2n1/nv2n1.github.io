@@ -49,13 +49,13 @@ If your filters reference custom headers, also copy that setting from `prefs.js`
 grep mailnews.customHeaders ~/.thunderbird/[profile].default/prefs.js
 ```
 
-Add the output to the destination profile’s `prefs.js` if the setting doesn’t already exist.
+Add the output to the destination profile's `prefs.js` if the setting doesn't already exist.
 
 ## Using Symbolic Links for Unified Filters
 
 For a cleaner approach that keeps all accounts synchronized without manual duplication, use symbolic links. This way, editing filters in one place affects all linked accounts.
 
-Choose a source filter file (Local Folders works well if you don’t use it for mail storage):
+Choose a source filter file (Local Folders works well if you don't use it for mail storage):
 
 ``` bash
 SOURCE="$HOME/.thunderbird/[profile].default/Mail/Local Folders/msgFilterRules.dat"
@@ -146,11 +146,11 @@ For multiple profiles on the same machine, replicate the symlink approach for ea
 
 ## Troubleshooting
 
-If filters don’t appear after importing, check:
+If filters don't appear after importing, check:
 
 - The destination account folder exists
 - Thunderbird was closed before copying files
 - File permissions are readable by your user
 - The folder paths in filter actions exist and are accessible
 
-Restart Thunderbird after any manual changes to `msgFilterRules.dat`. The application caches filter rules in memory, so it won’t recognize direct file edits until restart.
+Restart Thunderbird after any manual changes to `msgFilterRules.dat`. The application caches filter rules in memory, so it won't recognize direct file edits until restart.

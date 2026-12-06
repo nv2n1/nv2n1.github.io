@@ -51,7 +51,7 @@ Here, partition 1 starts at sector 4096 and ends at sector 1229064191.
 
 ## Using the interactive shell
 
-You can also enter parted’s interactive mode and change units there:
+You can also enter parted's interactive mode and change units there:
 
 ``` bash
 parted /dev/sda

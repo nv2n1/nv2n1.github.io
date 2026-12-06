@@ -4,7 +4,7 @@ name: "jbd2_journal_errno"
 section: "9"
 letter: "j"
 url: "/docs/linux/man/9-jbd2_journal_errno/"
-description: "jbd2_journal_errno – returns the journal’s error state."
+description: "jbd2_journal_errno – returns the journal's error state."
 ---
 
 <p>jbd2_journal_errno &#8211; returns the journal&#8217;s error state.</p>

@@ -4,7 +4,7 @@ name: "tcl_staticpackage"
 section: "3"
 letter: "t"
 url: "/docs/linux/man/3-tcl_staticpackage/"
-description: "Tcl_StaticPackage – make a statically linked package available via the ‘load’ command"
+description: "Tcl_StaticPackage – make a statically linked package available via the 'load' command"
 ---
 
 <p>Tcl_StaticPackage &#8211; make a statically linked package available via the &#8216;load&#8217; command </p>

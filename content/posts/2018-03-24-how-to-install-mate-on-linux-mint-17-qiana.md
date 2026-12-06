@@ -10,7 +10,7 @@ canonical: /how-to-install-mate-on-linux-mint-17-qiana/
 url: /how-to-install-mate-on-linux-mint-17-qiana/
 ---
 
-MATE Desktop provides a traditional GNOME 2-style interface that many users prefer over modern GNOME Shell. Here’s how to install it on Linux Mint 17 Qiana.
+MATE Desktop provides a traditional GNOME 2-style interface that many users prefer over modern GNOME Shell. Here's how to install it on Linux Mint 17 Qiana.
 
 ## Install MATE Desktop
 
@@ -72,7 +72,7 @@ For a modern look with traditional layout, try these themes:
 
 Linux Mint 17 offers three desktop environments:
 
-- **Cinnamon**: Modern, GNOME 3-based, Mint’s default. Best for users who want a contemporary desktop with traditional elements.
+- **Cinnamon**: Modern, GNOME 3-based, Mint's default. Best for users who want a contemporary desktop with traditional elements.
 - **MATE**: GNOME 2 fork, lightweight, traditional. Best for users who prefer the classic GNOME 2 layout or have older hardware.
 - **Xfce**: Even lighter than MATE, good for very old hardware or minimal resource usage.
 
@@ -103,11 +103,11 @@ Configure shortcuts in **System → Preferences → Hardware → Keyboard Shortc
 - `Ctrl+Alt+Arrow`: Switch workspaces
 - `Alt+Tab`: Switch windows
 
-Note: Linux Mint 17 is based on Ubuntu 14.04 LTS and reached end-of-life in 2019. If you’re still running it, consider upgrading to a current Linux Mint version for security updates and continued package support.
+Note: Linux Mint 17 is based on Ubuntu 14.04 LTS and reached end-of-life in 2019. If you're still running it, consider upgrading to a current Linux Mint version for security updates and continued package support.
 
 ## Upgrading from Linux Mint 17
 
-If you’re still on Mint 17 with MATE, the upgrade path goes through several intermediate versions:
+If you're still on Mint 17 with MATE, the upgrade path goes through several intermediate versions:
 
 ```wp-block-code
 # Mint 17 -> 18 -> 19 -> 20 -> 21 -> 22

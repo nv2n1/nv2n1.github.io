@@ -10,7 +10,7 @@ canonical: /syntactical-difference-among-ocaml-scala-f-and-haskell/
 url: /syntactical-difference-among-ocaml-scala-f-and-haskell/
 ---
 
-These four languages share functional programming roots but diverge significantly in syntax and design philosophy. Here’s a practical reference for anyone transitioning between them or evaluating which to use.
+These four languages share functional programming roots but diverge significantly in syntax and design philosophy. Here's a practical reference for anyone transitioning between them or evaluating which to use.
 
 ## Basic Function Definition
 

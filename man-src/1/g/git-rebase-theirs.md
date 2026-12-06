@@ -5,7 +5,7 @@ name: "git-rebase-theirs"
 section: "1"
 letter: "g"
 url: "/docs/linux/man/1-git-rebase-theirs/"
-description: "git-rebase-theirs – Resolve rebase conflicts and failed cherry-picks by favoring ‘theirs’ version"
+description: "git-rebase-theirs – Resolve rebase conflicts and failed cherry-picks by favoring 'theirs' version"
 ---
 
 <p> git-rebase-theirs &#8211; Resolve rebase conflicts and failed cherry-picks by favoring &#8216;theirs&#8217; version </p>

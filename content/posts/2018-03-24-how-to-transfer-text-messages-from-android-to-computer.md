@@ -21,7 +21,7 @@ The simplest method for most users is Google Messages, which syncs SMS and RCS m
 3.  Scan the QR code on your phone to verify the device
 4.  Messages appear in real-time on your desktop
 
-This gives you a working copy on the web but doesn’t create a local backup file. If you need an offline archive, use one of the methods below.
+This gives you a working copy on the web but doesn't create a local backup file. If you need an offline archive, use one of the methods below.
 
 ## Local Backup via ADB
 
@@ -30,9 +30,9 @@ ADB (Android Debug Bridge) lets you extract the SMS database directly from your 
 First, enable Developer Options on your phone:
 
 - Go to Settings \> About Phone
-- Tap “Build Number” seven times
+- Tap "Build Number" seven times
 - Go back to Settings \> System \> Developer Options
-- Enable “USB Debugging”
+- Enable "USB Debugging"
 
 On your computer, install ADB, connect your phone via USB, then pull the SMS database:
 
@@ -57,7 +57,7 @@ Apps like SMS Backup & Restore and Super Backup provide GUI alternatives:
 - **Super Backup**: Creates encrypted backups, syncs to Google Drive or local storage
 - **Titanium Backup**: Full-featured backup tool (requires root for complete SMS extraction)
 
-Install from Google Play Store, grant permissions, then use the app’s export function to save messages to your computer via USB transfer, cloud sync, or email.
+Install from Google Play Store, grant permissions, then use the app's export function to save messages to your computer via USB transfer, cloud sync, or email.
 
 ## Bulk Export to Email or Cloud
 
@@ -75,7 +75,7 @@ If you have hundreds of messages, exporting through cloud storage avoids USB cab
 - **Automated ongoing backups**: Google One, Samsung Cloud (if using Samsung), or third-party app with cloud sync
 - **Maximum control**: ADB database extraction (advanced users, may need root)
 
-Most users won’t need root access or complex database tools: Google Messages covers daily needs, and SMS Backup & Restore handles occasional full backups without any technical hassle.
+Most users won't need root access or complex database tools: Google Messages covers daily needs, and SMS Backup & Restore handles occasional full backups without any technical hassle.
 
 ## 2026 Comprehensive Guide: Best Practices
 

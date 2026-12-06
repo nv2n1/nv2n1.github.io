@@ -11,17 +11,17 @@ url: /how-to-open-the-preferences-dialog-in-gthumb-3-4-on-linux/
 ---
 
 \[md\]
-gThumb’s preferences aren’t always obvious when you’re looking through the traditional menu bar. The location depends on your desktop environment and gThumb version.
+gThumb's preferences aren't always obvious when you're looking through the traditional menu bar. The location depends on your desktop environment and gThumb version.
 
 \## GNOME Desktop
 
 On GNOME 3 and later, preferences are accessed through the application menu rather than the window menu:
 
 1\. Open gThumb
-2\. Click the application name (“gThumb”) in the top bar
+2\. Click the application name ("gThumb") in the top bar
 3\. Select \*\*Preferences\*\* from the dropdown
 
-In GNOME’s Activities overview, you can also search for “Preferences” while gThumb has focus.
+In GNOME's Activities overview, you can also search for "Preferences" while gThumb has focus.
 
 \## Older Desktop Environments
 
@@ -32,13 +32,13 @@ On GNOME 2, Xfce, MATE, or other traditional desktop environments, the preferenc
 
 \## KDE Plasma
 
-On KDE, gThumb follows the GNOME convention since it’s a GTK application:
+On KDE, gThumb follows the GNOME convention since it's a GTK application:
 
 1\. Open gThumb
 2\. Look for the hamburger menu (☰) or the application menu in the title bar
 3\. Select \*\*Preferences\*\*
 
-If you don’t see the menu, press \*\*F10\*\* to show it, or right-click the title bar.
+If you don't see the menu, press \*\*F10\*\* to show it, or right-click the title bar.
 
 \## What You Can Configure
 
@@ -71,7 +71,7 @@ Instead of navigating menus, you can use keyboard shortcuts:
 
 \## gThumb Extensions
 
-Beyond the preferences dialog, gThumb’s real power comes from its extensions. Access them via \*\*Edit\*\* → \*\*Extensions\*\* (or the equivalent menu path for your version):
+Beyond the preferences dialog, gThumb's real power comes from its extensions. Access them via \*\*Edit\*\* → \*\*Extensions\*\* (or the equivalent menu path for your version):
 
 \*\*Useful extensions to enable:\*\*
 – \*\*Image Viewer\*\*: Enhanced zoom and pan controls
@@ -96,17 +96,17 @@ sudo apt install gthumb-plugins
 
 \## Troubleshooting Missing Preferences
 
-If you can’t find the preferences dialog:
+If you can't find the preferences dialog:
 
 \*\*Menu bar is hidden:\*\* Press \*\*F10\*\* or look for a hamburger menu icon (☰) in the header bar. GNOME applications often hide the traditional menu bar by default.
 
-\*\*Running under Wayland:\*\* Some menu integrations behave differently under Wayland compared to X11. If menus don’t appear correctly, try:
+\*\*Running under Wayland:\*\* Some menu integrations behave differently under Wayland compared to X11. If menus don't appear correctly, try:
 
 ```wp-block-code
 GDK_BACKEND=x11 gthumb
 ```
 
-\*\*gThumb won’t start:\*\* Check for configuration file corruption:
+\*\*gThumb won't start:\*\* Check for configuration file corruption:
 
 ```wp-block-code
 # Backup and reset gThumb config
@@ -114,7 +114,7 @@ mv ~/.config/gthumb ~/.config/gthumb.bak
 gthumb
 ```
 
-This resets all preferences to defaults. Your image files are not affected: only gThumb’s settings.
+This resets all preferences to defaults. Your image files are not affected: only gThumb's settings.
 
 \## Version Differences
 

@@ -11,9 +11,9 @@ perlop - Perl operators and precedence
 
 <h2>DESCRIPTION</h2>
 
- In Perl, the operator determines what operation is performed, independent of the type of the operands. For example <tt>&quot;$x + $y&quot;</tt> is always a numeric addition, and if <tt>$x</tt> or <tt>$y</tt> do not contain numbers, an attempt is made to convert them to numbers first. 
+ In Perl, the operator determines what operation is performed, independent of the type of the operands. For example <tt>&quot;$x + $y&quot;</tt> is always a numeric addition, and if <tt>$x</tt> or <tt>$y</tt> do not contain numbers, an attempt is made to convert them to numbers first. 
 
- This is in contrast to many other dynamic languages, where the operation is determined by the type of the first argument. It also means that Perl has two versions of some operators, one for numeric and one for string comparison. For example <tt>&quot;$x == $y&quot;</tt> compares two numbers for equality, and <tt>&quot;$x eq $y&quot;</tt> compares two strings. 
+ This is in contrast to many other dynamic languages, where the operation is determined by the type of the first argument. It also means that Perl has two versions of some operators, one for numeric and one for string comparison. For example <tt>&quot;$x == $y&quot;</tt> compares two numbers for equality, and <tt>&quot;$x eq $y&quot;</tt> compares two strings. 
 
  There are a few exceptions though: <tt>&quot;x&quot;</tt> can be either string repetition or list repetition, depending on the type of the left operand, and <tt>&quot;&amp;&quot;</tt>, <tt>&quot;|&quot;</tt>, <tt>&quot;^&quot;</tt> and <tt>&quot;~&quot;</tt> can be either string or numeric bit operations.
 
@@ -88,7 +88,7 @@ print($foo, exit);
     print ($foo &amp; 255) + 1, &quot;\n&quot;;
 </pre> 
 
- probably doesn't do what you expect at first glance. The parentheses enclose the argument list for <tt>&quot;print&quot;</tt> which is evaluated (printing the result of <tt>&quot;$foo &amp; 255&quot;</tt>). Then one is added to the return value of <tt>&quot;print&quot;</tt> (usually 1). The result is something like this: 
+ probably doesn't do what you expect at first glance. The parentheses enclose the argument list for <tt>&quot;print&quot;</tt> which is evaluated (printing the result of <tt>&quot;$foo &amp; 255&quot;</tt>). Then one is added to the return value of <tt>&quot;print&quot;</tt> (usually 1). The result is something like this: 
 
  <pre>
     1 + 1, &quot;\n&quot;;    # Obviously not what you meant.
@@ -102,7 +102,7 @@ print($foo, exit);
 
  See ``Named Unary Operators'' for more discussion of this. 
 
- Also parsed as terms are the <tt>&quot;do {}&quot;</tt> and <tt>&quot;eval {}&quot;</tt> constructs, as well as subroutine and method calls, and the anonymous constructors <tt>&quot;[]&quot;</tt> and <tt>&quot;{}&quot;</tt>. 
+ Also parsed as terms are the <tt>&quot;do {}&quot;</tt> and <tt>&quot;eval {}&quot;</tt> constructs, as well as subroutine and method calls, and the anonymous constructors <tt>&quot;[]&quot;</tt> and <tt>&quot;{}&quot;</tt>. 
 
  See also ``Quote and Quote-like Operators'' toward the end of this section, as well as ``I/O Operators''.
 
@@ -161,11 +161,11 @@ print++($foo = "99");
 
  Unary <tt>&quot;-&quot;</tt> performs arithmetic negation if the operand is numeric, including any string that looks like a number. If the operand is an identifier, a string consisting of a minus sign concatenated with the identifier is returned. Otherwise, if the string starts with a plus or minus, a string starting with the opposite sign is returned. One effect of these rules is that <tt>&quot;-bareword&quot;</tt> is equivalent to the string <tt>&quot;-bareword&quot;</tt>. If, however, the string begins with a non-alphabetic character (excluding <tt>&quot;+&quot;</tt> or <tt>&quot;-&quot;</tt>), Perl will attempt to convert the string to a numeric, and the arithmetic negation is performed. If the string cannot be cleanly converted to a numeric, Perl will give the warning <b>Argument ``the string'' isn't numeric in negation (-) at ...</b>. 
 
- Unary <tt>&quot;~&quot;</tt> performs bitwise negation, that is, 1's complement. For example, <tt>&quot;0666 &amp; ~027&quot;</tt> is 0640. (See also ``Integer Arithmetic'' and ``Bitwise String Operators''.) Note that the width of the result is platform-dependent: <tt>&quot;~0&quot;</tt> is 32 bits wide on a 32-bit platform, but 64 bits wide on a 64-bit platform, so if you are expecting a certain bit width, remember to use the <tt>&quot;&amp;&quot;</tt> operator to mask off the excess bits. 
+ Unary <tt>&quot;~&quot;</tt> performs bitwise negation, that is, 1's complement. For example, <tt>&quot;0666 &amp; ~027&quot;</tt> is 0640. (See also ``Integer Arithmetic'' and ``Bitwise String Operators''.) Note that the width of the result is platform-dependent: <tt>&quot;~0&quot;</tt> is 32 bits wide on a 32-bit platform, but 64 bits wide on a 64-bit platform, so if you are expecting a certain bit width, remember to use the <tt>&quot;&amp;&quot;</tt> operator to mask off the excess bits. 
 
  Starting in Perl 5.28, it is a fatal error to try to complement a string containing a character with an ordinal value above 255. 
 
- If the ``bitwise'' feature is enabled via <tt>&quot;use feature 'bitwise'&quot;</tt> or <tt>&quot;use v5.28&quot;</tt>, then unary <tt>&quot;~&quot;</tt> always treats its argument as a number, and an alternate form of the operator, <tt>&quot;~.&quot;</tt>, always treats its argument as a string. So <tt>&quot;~0&quot;</tt> and <tt>&quot;~&quot;0&quot;&quot;</tt> will both give 2**32-1 on 32-bit platforms, whereas <tt>&quot;~.0&quot;</tt> and <tt>&quot;~.&quot;0&quot;&quot;</tt> will both yield <tt>&quot;\xff&quot;</tt>. Until Perl 5.28, this feature produced a warning in the <tt>&quot;experimental::bitwise&quot;</tt> category. 
+ If the ``bitwise'' feature is enabled via <tt>&quot;use feature 'bitwise'&quot;</tt> or <tt>&quot;use v5.28&quot;</tt>, then unary <tt>&quot;~&quot;</tt> always treats its argument as a number, and an alternate form of the operator, <tt>&quot;~.&quot;</tt>, always treats its argument as a string. So <tt>&quot;~0&quot;</tt> and <tt>&quot;~&quot;0&quot;&quot;</tt> will both give 2**32-1 on 32-bit platforms, whereas <tt>&quot;~.0&quot;</tt> and <tt>&quot;~.&quot;0&quot;&quot;</tt> will both yield <tt>&quot;\xff&quot;</tt>. Until Perl 5.28, this feature produced a warning in the <tt>&quot;experimental::bitwise&quot;</tt> category. 
 
  Unary <tt>&quot;+&quot;</tt> has no effect whatsoever, even on strings. It is useful syntactically for separating a function name from a parenthesized expression that would otherwise be interpreted as the complete list of function arguments. (See examples above under ``Terms and List Operators (Leftward)''.) 
 
@@ -193,7 +193,7 @@ print++($foo = "99");
 
  Binary <tt>&quot;/&quot;</tt> divides two numbers. 
 
- Binary <tt>&quot;%&quot;</tt> is the modulo operator, which computes the division remainder of its first argument with respect to its second argument. Given integer operands <tt>$m</tt> and <tt>$n</tt>: If <tt>$n</tt> is positive, then <tt>&quot;$m % $n&quot;</tt> is <tt>$m</tt> minus the largest multiple of <tt>$n</tt> less than or equal to <tt>$m</tt>. If <tt>$n</tt> is negative, then <tt>&quot;$m % $n&quot;</tt> is <tt>$m</tt> minus the smallest multiple of <tt>$n</tt> that is not less than <tt>$m</tt> (that is, the result will be less than or equal to zero). If the operands <tt>$m</tt> and <tt>$n</tt> are floating point values and the absolute value of <tt>$n</tt> (that is <tt>&quot;abs($n)&quot;</tt>) is less than <tt>&quot;(UV_MAX + 1)&quot;</tt>, only the integer portion of <tt>$m</tt> and <tt>$n</tt> will be used in the operation (Note: here <tt>&quot;UV_MAX&quot;</tt> means the maximum of the unsigned integer type). If the absolute value of the right operand (<tt>&quot;abs($n)&quot;</tt>) is greater than or equal to <tt>&quot;(UV_MAX + 1)&quot;</tt>, <tt>&quot;%&quot;</tt> computes the floating-point remainder <tt>$r</tt> in the equation <tt>&quot;($r = $m - $i*$n)&quot;</tt> where <tt>$i</tt> is a certain integer that makes <tt>$r</tt> have the same sign as the right operand <tt>$n</tt> (<b>not</b> as the left operand <tt>$m</tt> like C function <tt>&quot;fmod()&quot;</tt>) and the absolute value less than that of <tt>$n</tt>. Note that when <tt>&quot;use integer&quot;</tt> is in scope, <tt>&quot;%&quot;</tt> gives you direct access to the modulo operator as implemented by your C compiler. This operator is not as well defined for negative operands, but it will execute faster. 
+ Binary <tt>&quot;%&quot;</tt> is the modulo operator, which computes the division remainder of its first argument with respect to its second argument. Given integer operands <tt>$m</tt> and <tt>$n</tt>: If <tt>$n</tt> is positive, then <tt>&quot;$m % $n&quot;</tt> is <tt>$m</tt> minus the largest multiple of <tt>$n</tt> less than or equal to <tt>$m</tt>. If <tt>$n</tt> is negative, then <tt>&quot;$m % $n&quot;</tt> is <tt>$m</tt> minus the smallest multiple of <tt>$n</tt> that is not less than <tt>$m</tt> (that is, the result will be less than or equal to zero). If the operands <tt>$m</tt> and <tt>$n</tt> are floating point values and the absolute value of <tt>$n</tt> (that is <tt>&quot;abs($n)&quot;</tt>) is less than <tt>&quot;(UV_MAX + 1)&quot;</tt>, only the integer portion of <tt>$m</tt> and <tt>$n</tt> will be used in the operation (Note: here <tt>&quot;UV_MAX&quot;</tt> means the maximum of the unsigned integer type). If the absolute value of the right operand (<tt>&quot;abs($n)&quot;</tt>) is greater than or equal to <tt>&quot;(UV_MAX + 1)&quot;</tt>, <tt>&quot;%&quot;</tt> computes the floating-point remainder <tt>$r</tt> in the equation <tt>&quot;($r = $m - $i*$n)&quot;</tt> where <tt>$i</tt> is a certain integer that makes <tt>$r</tt> have the same sign as the right operand <tt>$n</tt> (<b>not</b> as the left operand <tt>$m</tt> like C function <tt>&quot;fmod()&quot;</tt>) and the absolute value less than that of <tt>$n</tt>. Note that when <tt>&quot;use integer&quot;</tt> is in scope, <tt>&quot;%&quot;</tt> gives you direct access to the modulo operator as implemented by your C compiler. This operator is not as well defined for negative operands, but it will execute faster. 
 
  Binary <tt>&quot;x&quot;</tt> is the repetition operator. In scalar context, or if the left operand is neither enclosed in parentheses nor a <tt>&quot;qw//&quot;</tt> list, it performs a string repetition. In that case it supplies scalar context to the left operand, and returns a string consisting of the left operand string repeated the number of times specified by the right operand. If the <tt>&quot;x&quot;</tt> is in list context, and the left operand is either enclosed in parentheses or a <tt>&quot;qw//&quot;</tt> list, it performs a list repetition. In that case it supplies list context to the left operand, and returns a list consisting of the left operand list repeated the number of times specified by the right operand. If the right operand is zero or negative (raising a warning on negative), it returns an empty string or an empty list, depending on the context. 
 
@@ -223,13 +223,13 @@ print '-' x 80;
 
  Binary <tt>&quot;&gt;&gt;&quot;</tt> returns the value of its left argument shifted right by the number of bits specified by the right argument. Arguments should be integers. (See also ``Integer Arithmetic''.) 
 
- If <tt>&quot;use integer&quot;</tt> (see ``Integer Arithmetic'') is in force then signed C integers are used (<i>arithmetic shift</i>), otherwise unsigned C integers are used (<i>logical shift</i>), even for negative shiftees. In arithmetic right shift the sign bit is replicated on the left, in logical shift zero bits come in from the left. 
+ If <tt>&quot;use integer&quot;</tt> (see ``Integer Arithmetic'') is in force then signed C integers are used (<i>arithmetic shift</i>), otherwise unsigned C integers are used (<i>logical shift</i>), even for negative shiftees. In arithmetic right shift the sign bit is replicated on the left, in logical shift zero bits come in from the left. 
 
  Either way, the implementation isn't going to generate results larger than the size of the integer type Perl was built with (32 bits or 64 bits). 
 
  Shifting by negative number of bits means the reverse shift: left shift becomes right shift, right shift becomes left shift. This is unlike in C, where negative shift is undefined. 
 
- Shifting by more bits than the size of the integers means most of the time zero (all bits fall off), except that under <tt>&quot;use integer&quot;</tt> right overshifting a negative shiftee results in -1. This is unlike in C, where shifting by too many bits is undefined. A common C behavior is ``shift by modulo wordbits'', so that for example 
+ Shifting by more bits than the size of the integers means most of the time zero (all bits fall off), except that under <tt>&quot;use integer&quot;</tt> right overshifting a negative shiftee results in -1. This is unlike in C, where shifting by too many bits is undefined. A common C behavior is ``shift by modulo wordbits'', so that for example 
 
  <pre>
     1 &gt;&gt; 64 == 1 &gt;&gt; (64 % 64) == 1 &gt;&gt; 0 == 1  # Common C behavior.
@@ -237,7 +237,7 @@ print '-' x 80;
 
  but that is completely accidental. 
 
- If you get tired of being subject to your platform's native integers, the <tt>&quot;use bigint&quot;</tt> pragma neatly sidesteps the issue altogether: 
+ If you get tired of being subject to your platform's native integers, the <tt>&quot;use bigint&quot;</tt> pragma neatly sidesteps the issue altogether: 
 
  
 print 20 &lt;&lt; 20;
@@ -283,13 +283,13 @@ chdir $foo * 20;
 #rand(10 * 20)
  
 
- Regarding precedence, the filetest operators, like <tt>&quot;-f&quot;</tt>, <tt>&quot;-M&quot;</tt>, etc. are treated like named unary operators, but they don't follow this functional parenthesis rule. That means, for example, that <tt>&quot;-f($file).&quot;.bak&quot;&quot;</tt> is equivalent to <tt>&quot;-f &quot;$file.bak&quot;&quot;</tt>. 
+ Regarding precedence, the filetest operators, like <tt>&quot;-f&quot;</tt>, <tt>&quot;-M&quot;</tt>, etc. are treated like named unary operators, but they don't follow this functional parenthesis rule. That means, for example, that <tt>&quot;-f($file).&quot;.bak&quot;&quot;</tt> is equivalent to <tt>&quot;-f &quot;$file.bak&quot;&quot;</tt>. 
 
  See also ``Terms and List Operators (Leftward)''.
 
 <h3>Relational Operators</h3>
 
- Perl operators that return true or false generally return values that can be safely used as numbers. For example, the relational operators in this section and the equality operators in the next one return <tt>1</tt> for true and a special version of the defined empty string, <tt>&quot;&quot;</tt>, which counts as a zero but is exempt from warnings about improper numeric conversions, just as <tt>&quot;0 but true&quot;</tt> is. 
+ Perl operators that return true or false generally return values that can be safely used as numbers. For example, the relational operators in this section and the equality operators in the next one return <tt>1</tt> for true and a special version of the defined empty string, <tt>&quot;&quot;</tt>, which counts as a zero but is exempt from warnings about improper numeric conversions, just as <tt>&quot;0 but true&quot;</tt> is. 
 
  Binary <tt>&quot;&lt;&quot;</tt> returns true if the left argument is numerically less than the right argument. 
 
@@ -313,7 +313,7 @@ chdir $foo * 20;
 
  Binary <tt>&quot;!=&quot;</tt> returns true if the left argument is numerically not equal to the right argument. 
 
- Binary <tt>&quot;&lt;=&gt;&quot;</tt> returns -1, 0, or 1 depending on whether the left argument is numerically less than, equal to, or greater than the right argument. If your platform supports <tt>&quot;NaN&quot;</tt>'s (not-a-numbers) as numeric values, using them with <tt>&quot;&lt;=&gt;&quot;</tt> returns undef. <tt>&quot;NaN&quot;</tt> is not <tt>&quot;&lt;&quot;</tt>, <tt>&quot;==&quot;</tt>, <tt>&quot;&gt;&quot;</tt>, <tt>&quot;&lt;=&quot;</tt> or <tt>&quot;&gt;=&quot;</tt> anything (even <tt>&quot;NaN&quot;</tt>), so those 5 return false. <tt>&quot;NaN != NaN&quot;</tt> returns true, as does <tt>&quot;NaN !=&quot;</tt> <i>anything else</i>. If your platform doesn't support <tt>&quot;NaN&quot;</tt>'s then <tt>&quot;NaN&quot;</tt> is just a string with numeric value 0. 
+ Binary <tt>&quot;&lt;=&gt;&quot;</tt> returns -1, 0, or 1 depending on whether the left argument is numerically less than, equal to, or greater than the right argument. If your platform supports <tt>&quot;NaN&quot;</tt>'s (not-a-numbers) as numeric values, using them with <tt>&quot;&lt;=&gt;&quot;</tt> returns undef. <tt>&quot;NaN&quot;</tt> is not <tt>&quot;&lt;&quot;</tt>, <tt>&quot;==&quot;</tt>, <tt>&quot;&gt;&quot;</tt>, <tt>&quot;&lt;=&quot;</tt> or <tt>&quot;&gt;=&quot;</tt> anything (even <tt>&quot;NaN&quot;</tt>), so those 5 return false. <tt>&quot;NaN != NaN&quot;</tt> returns true, as does <tt>&quot;NaN !=&quot;</tt> <i>anything else</i>. If your platform doesn't support <tt>&quot;NaN&quot;</tt>'s then <tt>&quot;NaN&quot;</tt> is just a string with numeric value 0. 
 
  
 $ perl - le '$x = "NaN"; print "No NaN support here" if $x == $x' $ perl - le '$x = "NaN"; print "NaN support here" if $x != $x'
@@ -329,7 +329,7 @@ $ perl - le '$x = "NaN"; print "No NaN support here" if $x == $x' $ perl - le '$
 
  Binary <tt>&quot;~~&quot;</tt> does a smartmatch between its arguments. Smart matching is described in the next section. 
 
- <tt>&quot;lt&quot;</tt>, <tt>&quot;le&quot;</tt>, <tt>&quot;ge&quot;</tt>, <tt>&quot;gt&quot;</tt> and <tt>&quot;cmp&quot;</tt> use the collation (sort) order specified by the current <tt>&quot;LC_COLLATE&quot;</tt> locale if a <tt>&quot;use locale&quot;</tt> form that includes collation is in effect. See perllocale. Do not mix these with Unicode, only use them with legacy 8-bit locale encodings. The standard <tt>&quot;Unicode::Collate&quot;</tt> and <tt>&quot;Unicode::Collate::Locale&quot;</tt> modules offer much more powerful solutions to collation issues. 
+ <tt>&quot;lt&quot;</tt>, <tt>&quot;le&quot;</tt>, <tt>&quot;ge&quot;</tt>, <tt>&quot;gt&quot;</tt> and <tt>&quot;cmp&quot;</tt> use the collation (sort) order specified by the current <tt>&quot;LC_COLLATE&quot;</tt> locale if a <tt>&quot;use locale&quot;</tt> form that includes collation is in effect. See perllocale. Do not mix these with Unicode, only use them with legacy 8-bit locale encodings. The standard <tt>&quot;Unicode::Collate&quot;</tt> and <tt>&quot;Unicode::Collate::Locale&quot;</tt> modules offer much more powerful solutions to collation issues. 
 
  For case-insensitive comparisons, look at the ``fc'' in perlfunc case-folding function, available in Perl v5.16 or later: 
 
@@ -509,7 +509,7 @@ else
 }
  
 
- If you were to set <tt>&quot;$b[3] = 4&quot;</tt>, then instead of reporting that ``a and b are deep copies of each other'', it now reports that <tt>&quot;b smartmatches in a&quot;</tt>. That's because the corresponding position in <tt>@a</tt> contains an array that (eventually) has a 4 in it. 
+ If you were to set <tt>&quot;$b[3] = 4&quot;</tt>, then instead of reporting that ``a and b are deep copies of each other'', it now reports that <tt>&quot;b smartmatches in a&quot;</tt>. That's because the corresponding position in <tt>@a</tt> contains an array that (eventually) has a 4 in it. 
 
  Smartmatching one hash against another reports whether both contain the same keys, no more and no less. This could be used to see whether two records have the same field names, without caring what values those fields might have. For example: 
 
@@ -575,7 +575,7 @@ if ($fh ~~ /\bIO\b /) {
     print &quot;Even\n&quot; if ($x &amp; 1) == 0;
 </pre> 
 
- If the ``bitwise'' feature is enabled via <tt>&quot;use feature 'bitwise'&quot;</tt> or <tt>&quot;use v5.28&quot;</tt>, then this operator always treats its operands as numbers. Before Perl 5.28 this feature produced a warning in the <tt>&quot;experimental::bitwise&quot;</tt> category.
+ If the ``bitwise'' feature is enabled via <tt>&quot;use feature 'bitwise'&quot;</tt> or <tt>&quot;use v5.28&quot;</tt>, then this operator always treats its operands as numbers. Before Perl 5.28 this feature produced a warning in the <tt>&quot;experimental::bitwise&quot;</tt> category.
 
 <h3>Bitwise Or and Exclusive Or</h3>
 
@@ -591,7 +591,7 @@ if ($fh ~~ /\bIO\b /) {
     print &quot;false\n&quot; if (8 | 2) != 10;
 </pre> 
 
- If the ``bitwise'' feature is enabled via <tt>&quot;use feature 'bitwise'&quot;</tt> or <tt>&quot;use v5.28&quot;</tt>, then this operator always treats its operands as numbers. Before Perl 5.28. this feature produced a warning in the <tt>&quot;experimental::bitwise&quot;</tt> category.
+ If the ``bitwise'' feature is enabled via <tt>&quot;use feature 'bitwise'&quot;</tt> or <tt>&quot;use v5.28&quot;</tt>, then this operator always treats its operands as numbers. Before Perl 5.28. this feature produced a warning in the <tt>&quot;experimental::bitwise&quot;</tt> category.
 
 <h3>C-style Logical And</h3>
 
@@ -603,7 +603,7 @@ if ($fh ~~ /\bIO\b /) {
 
 <h3>Logical Defined-Or</h3>
 
- Although it has no direct equivalent in C, Perl's <tt>&quot;//&quot;</tt> operator is related to its C-style ``or''. In fact, it's exactly the same as <tt>&quot;||&quot;</tt>, except that it tests the left hand side's definedness instead of its truth. Thus, <tt>&quot;EXPR1 // EXPR2&quot;</tt> returns the value of <tt>&quot;EXPR1&quot;</tt> if it's defined, otherwise, the value of <tt>&quot;EXPR2&quot;</tt> is returned. (<tt>&quot;EXPR1&quot;</tt> is evaluated in scalar context, <tt>&quot;EXPR2&quot;</tt> in the context of <tt>&quot;//&quot;</tt> itself). Usually, this is the same result as <tt>&quot;defined(EXPR1) ? EXPR1 : EXPR2&quot;</tt> (except that the ternary-operator form can be used as a lvalue, while <tt>&quot;EXPR1 // EXPR2&quot;</tt> cannot). This is very useful for providing default values for variables. If you actually want to test if at least one of <tt>$x</tt> and <tt>$y</tt> is defined, use <tt>&quot;defined($x // $y)&quot;</tt>. 
+ Although it has no direct equivalent in C, Perl's <tt>&quot;//&quot;</tt> operator is related to its C-style ``or''. In fact, it's exactly the same as <tt>&quot;||&quot;</tt>, except that it tests the left hand side's definedness instead of its truth. Thus, <tt>&quot;EXPR1 // EXPR2&quot;</tt> returns the value of <tt>&quot;EXPR1&quot;</tt> if it's defined, otherwise, the value of <tt>&quot;EXPR2&quot;</tt> is returned. (<tt>&quot;EXPR1&quot;</tt> is evaluated in scalar context, <tt>&quot;EXPR2&quot;</tt> in the context of <tt>&quot;//&quot;</tt> itself). Usually, this is the same result as <tt>&quot;defined(EXPR1) ? EXPR1 : EXPR2&quot;</tt> (except that the ternary-operator form can be used as a lvalue, while <tt>&quot;EXPR1 // EXPR2&quot;</tt> cannot). This is very useful for providing default values for variables. If you actually want to test if at least one of <tt>$x</tt> and <tt>$y</tt> is defined, use <tt>&quot;defined($x // $y)&quot;</tt>. 
 
  The <tt>&quot;||&quot;</tt>, <tt>&quot;//&quot;</tt> and <tt>&quot;&amp;&amp;&quot;</tt> operators return the last value evaluated (unlike C's <tt>&quot;||&quot;</tt> and <tt>&quot;&amp;&amp;&quot;</tt>, which return 0 or 1). Thus, a reasonably portable way to find out the home directory might be: 
 
@@ -657,7 +657,7 @@ unless(unlink("alpha", "beta", "gamma"))
 
 <h3>Range Operators</h3>
 
- Binary <tt>&quot;..&quot;</tt> is the range operator, which is really two different operators depending on the context. In list context, it returns a list of values counting (up by ones) from the left value to the right value. If the left value is greater than the right value then it returns the empty list. The range operator is useful for writing <tt>&quot;foreach (1..10)&quot;</tt> loops and for doing slice operations on arrays. In the current implementation, no temporary array is created when the range operator is used as the expression in <tt>&quot;foreach&quot;</tt> loops, but older versions of Perl might burn a lot of memory when you write something like this: 
+ Binary <tt>&quot;..&quot;</tt> is the range operator, which is really two different operators depending on the context. In list context, it returns a list of values counting (up by ones) from the left value to the right value. If the left value is greater than the right value then it returns the empty list. The range operator is useful for writing <tt>&quot;foreach (1..10)&quot;</tt> loops and for doing slice operations on arrays. In the current implementation, no temporary array is created when the range operator is used as the expression in <tt>&quot;foreach&quot;</tt> loops, but older versions of Perl might burn a lot of memory when you write something like this: 
 
  <pre>
     for (1 .. 1_000_000) {
@@ -673,7 +673,7 @@ unless(unlink("alpha", "beta", "gamma"))
 
  If either operand of scalar <tt>&quot;..&quot;</tt> is a constant expression, that operand is considered true if it is equal (<tt>&quot;==&quot;</tt>) to the current input line number (the <tt>$.</tt> variable). 
 
- To be pedantic, the comparison is actually <tt>&quot;int(EXPR) == int(EXPR)&quot;</tt>, but that is only an issue if you use a floating point expression; when implicitly using <tt>$.</tt> as described in the previous paragraph, the comparison is <tt>&quot;int(EXPR) == int($.)&quot;</tt> which is only an issue when <tt>$.</tt> is set to a floating point value and you are not reading from a file. Furthermore, <tt>&quot;span&quot; .. &quot;spat&quot;</tt> or <tt>&quot;2.18 .. 3.14&quot;</tt> will not do what you want in scalar context because each of the operands are evaluated using their integer representation. 
+ To be pedantic, the comparison is actually <tt>&quot;int(EXPR) == int(EXPR)&quot;</tt>, but that is only an issue if you use a floating point expression; when implicitly using <tt>$.</tt> as described in the previous paragraph, the comparison is <tt>&quot;int(EXPR) == int($.)&quot;</tt> which is only an issue when <tt>$.</tt> is set to a floating point value and you are not reading from a file. Furthermore, <tt>&quot;span&quot; .. &quot;spat&quot;</tt> or <tt>&quot;2.18 .. 3.14&quot;</tt> will not do what you want in scalar context because each of the operands are evaluated using their integer representation. 
 
  Examples: 
 
@@ -763,7 +763,7 @@ print $z2[$mday];
 
  If the final value specified is not in the sequence that the magical increment would produce, the sequence goes until the next value would be longer than the final value specified. 
 
- As of Perl 5.26, the list-context range operator on strings works as expected in the scope of <tt>&quot;use feature 'unicode_strings&quot;</tt>. In previous versions, and outside the scope of that feature, it exhibits ``The ''Unicode Bug&quot;&quot; in perlunicode: its behavior depends on the internal encoding of the range endpoint. 
+ As of Perl 5.26, the list-context range operator on strings works as expected in the scope of <tt>&quot;use feature 'unicode_strings&quot;</tt>. In previous versions, and outside the scope of that feature, it exhibits ``The ''Unicode Bug&quot;&quot; in perlunicode: its behavior depends on the internal encoding of the range endpoint. 
 
  If the initial value specified isn't part of a magical increment sequence (that is, a non-empty string matching <tt>&quot;/^[a-zA-Z]*[0-9]*\z/&quot;</tt>), only the initial value will be returned. So the following will only return an alpha: 
 
@@ -780,9 +780,9 @@ my @greek_small = map{chr}(ord("\N{alpha}")
                                ..ord("\N{omega}"));
  
 
- However, because there are <i>many</i> other lowercase Greek characters than just those, to match lowercase Greek characters in a regular expression, you could use the pattern <tt>&quot;/(?:(?=\p{Greek})\p{Lower})+/&quot;</tt> (or the experimental feature <tt>&quot;/(?[ \p{Greek} &amp; \p{Lower} ])+/&quot;</tt>). 
+ However, because there are <i>many</i> other lowercase Greek characters than just those, to match lowercase Greek characters in a regular expression, you could use the pattern <tt>&quot;/(?:(?=\p{Greek})\p{Lower})+/&quot;</tt> (or the experimental feature <tt>&quot;/(?[ \p{Greek} &amp; \p{Lower} ])+/&quot;</tt>). 
 
- Because each operand is evaluated in integer form, <tt>&quot;2.18 .. 3.14&quot;</tt> will return two elements in list context. 
+ Because each operand is evaluated in integer form, <tt>&quot;2.18 .. 3.14&quot;</tt> will return two elements in list context. 
 
  <pre>
     @list = (2.18 .. 3.14); # same as @list = (2 .. 3);
@@ -1082,7 +1082,7 @@ $s = q
 
  is a syntax error. The <tt>&quot;Text::Balanced&quot;</tt> module (standard as of v5.8, and from CPAN before then) is able to do this properly. 
 
- There can (and in some cases, must) be whitespace between the operator and the quoting characters, except when <tt>&quot;#&quot;</tt> is being used as the quoting character. <tt>&quot;q#foo#&quot;</tt> is parsed as the string <tt>&quot;foo&quot;</tt>, while <tt>&quot;q #foo#&quot;</tt> is the operator <tt>&quot;q&quot;</tt> followed by a comment. Its argument will be taken from the next line. This allows you to write: 
+ There can (and in some cases, must) be whitespace between the operator and the quoting characters, except when <tt>&quot;#&quot;</tt> is being used as the quoting character. <tt>&quot;q#foo#&quot;</tt> is parsed as the string <tt>&quot;foo&quot;</tt>, while <tt>&quot;q #foo#&quot;</tt> is the operator <tt>&quot;q&quot;</tt> followed by a comment. Its argument will be taken from the next line. This allows you to write: 
 
  
 s{foo} #Replace foo
@@ -1136,7 +1136,7 @@ s{foo} #Replace foo
 </dd><dt>[3]
 </dt><dd> The result is the Unicode character or character sequence given by <i>name</i>. See charnames.
 </dd><dt>[4]
-</dt><dd> <tt>&quot;\N{U+</tt>hexadecimal number<tt>}&quot;</tt> means the Unicode character whose Unicode code point is <i>hexadecimal number</i>.
+</dt><dd> <tt>&quot;\N{U+</tt>hexadecimal number<tt>}&quot;</tt> means the Unicode character whose Unicode code point is <i>hexadecimal number</i>.
 </dd><dt>[5]
 </dt><dd> The character following <tt>&quot;\c&quot;</tt> is mapped to some other character as shown in the table: 
 Sequence Value
@@ -1154,8 +1154,8 @@ Sequence Value
    \c_ chr(31)
    \c ? chr(127) #(on ASCII platforms; see below for link to
 #EBCDIC discussion)
- In other words, it's the character whose code point has had 64 xor'd with its uppercase. <tt>&quot;\c?&quot;</tt> is DELETE on ASCII platforms because <tt>&quot;ord(&quot;?&quot;) ^ 64&quot;</tt> is 127, and <tt>&quot;\c@&quot;</tt> is NULL because the ord of <tt>&quot;@&quot;</tt> is 64, so xor'ing 64 itself produces 0. 
- Also, <tt>&quot;\c\</tt>X<tt>&quot;</tt> yields <tt>&quot; chr(28) . &quot;</tt>X<tt>&quot;&quot;</tt> for any <i>X</i>, but cannot come at the end of a string, because the backslash would be parsed as escaping the end quote. 
+ In other words, it's the character whose code point has had 64 xor'd with its uppercase. <tt>&quot;\c?&quot;</tt> is DELETE on ASCII platforms because <tt>&quot;ord(&quot;?&quot;) ^ 64&quot;</tt> is 127, and <tt>&quot;\c@&quot;</tt> is NULL because the ord of <tt>&quot;@&quot;</tt> is 64, so xor'ing 64 itself produces 0. 
+ Also, <tt>&quot;\c\</tt>X<tt>&quot;</tt> yields <tt>&quot; chr(28) . &quot;</tt>X<tt>&quot;&quot;</tt> for any <i>X</i>, but cannot come at the end of a string, because the backslash would be parsed as escaping the end quote. 
  On ASCII platforms, the resulting characters from the list above are the complete set of ASCII controls. This isn't the case on EBCDIC platforms; see ``OPERATOR DIFFERENCES'' in perlebcdic for a full discussion of the differences between these for ASCII versus EBCDIC platforms. 
  Use of any other character following the <tt>&quot;c&quot;</tt> besides those listed above is discouraged, and as of Perl v5.20, the only characters actually allowed are the printable ASCII ones, minus the left brace <tt>&quot;{&quot;</tt>. What happens for any of the allowed other characters is that the value is derived by xor'ing with the seventh bit, which is 64, and a warning raised if enabled. Using the non-allowed characters generates a fatal error. 
  To get platform independent controls, you can use <tt>&quot;\N{...}&quot;</tt>.
@@ -1167,7 +1167,7 @@ Sequence Value
  Some contexts allow 2 or even 1 digit, but any usage without exactly three digits, the first being a zero, may give unintended results. (For example, in a regular expression it may be confused with a backreference; see ``Octal escapes'' in perlrebackslash.) Starting in Perl 5.14, you may use <tt>&quot;\o{}&quot;</tt> instead, which avoids all these problems. Otherwise, it is best to use this construct only for ordinals <tt>&quot;\077&quot;</tt> and below, remembering to pad to the left with zeros to make three digits. For larger ordinals, either use <tt>&quot;\o{}&quot;</tt>, or convert to something else, such as to hex and use <tt>&quot;\N{U+}&quot;</tt> (which is portable between platforms with different character sets) or <tt>&quot;\x{}&quot;</tt> instead.
 </dd><dt>[8]
 </dt><dd> Several constructs above specify a character by a number. That number gives the character's position in the character set encoding (indexed from 0). This is called synonymously its ordinal, code position, or code point. Perl works on platforms that have a native encoding currently of either ASCII/Latin1 or EBCDIC, each of which allow specification of 256 characters. In general, if the number is 255 (0xFF, 0377) or below, Perl interprets this in the platform's native encoding. If the number is 256 (0x100, 0400) or above, Perl interprets it as a Unicode code point and the result is the corresponding Unicode character. For example <tt>&quot;\x{50}&quot;</tt> and <tt>&quot;\o{120}&quot;</tt> both are the number 80 in decimal, which is less than 256, so the number is interpreted in the native character set encoding. In ASCII the character in the 80th position (indexed from 0) is the letter <tt>&quot;P&quot;</tt>, and in EBCDIC it is the ampersand symbol <tt>&quot;&amp;&quot;</tt>. <tt>&quot;\x{100}&quot;</tt> and <tt>&quot;\o{400}&quot;</tt> are both 256 in decimal, so the number is interpreted as a Unicode code point no matter what the native encoding is. The name of the character in the 256th position (indexed by 0) in Unicode is <tt>&quot;LATIN CAPITAL LETTER A WITH MACRON&quot;</tt>. 
- An exception to the above rule is that <tt>&quot;\N{U+</tt>hex number<tt>}&quot;</tt> is always interpreted as a Unicode code point, so that <tt>&quot;\N{U+0050}&quot;</tt> is <tt>&quot;P&quot;</tt> even on EBCDIC platforms.</dd></dl>
+ An exception to the above rule is that <tt>&quot;\N{U+</tt>hex number<tt>}&quot;</tt> is always interpreted as a Unicode code point, so that <tt>&quot;\N{U+0050}&quot;</tt> is <tt>&quot;P&quot;</tt> even on EBCDIC platforms.</dd></dl>
  
 
  <b>NOTE</b>: Unlike C and other languages, Perl has no <tt>&quot;\v&quot;</tt> escape sequence for the vertical tab (VT, which is 11 in both ASCII and EBCDIC), but you may use <tt>&quot;\N{VT}&quot;</tt>, <tt>&quot;\ck&quot;</tt>, <tt>&quot;\N{U+0b}&quot;</tt>, or <tt>&quot;\x0b&quot;</tt>. (<tt>&quot;\v&quot;</tt> does have meaning in regular expression patterns in Perl, see perlre.) 
@@ -1195,13 +1195,13 @@ Sequence Value
  This quoting\ Business\ HERE\ ISN\'T\ QUITE\ done\ yet\, is it?
 </pre> 
 
- If a <tt>&quot;use locale&quot;</tt> form that includes <tt>&quot;LC_CTYPE&quot;</tt> is in effect (see perllocale), the case map used by <tt>&quot;\l&quot;</tt>, <tt>&quot;\L&quot;</tt>, <tt>&quot;\u&quot;</tt>, and <tt>&quot;\U&quot;</tt> is taken from the current locale. If Unicode (for example, <tt>&quot;\N{}&quot;</tt> or code points of 0x100 or beyond) is being used, the case map used by <tt>&quot;\l&quot;</tt>, <tt>&quot;\L&quot;</tt>, <tt>&quot;\u&quot;</tt>, and <tt>&quot;\U&quot;</tt> is as defined by Unicode. That means that case-mapping a single character can sometimes produce a sequence of several characters. Under <tt>&quot;use locale&quot;</tt>, <tt>&quot;\F&quot;</tt> produces the same results as <tt>&quot;\L&quot;</tt> for all locales but a UTF-8 one, where it instead uses the Unicode definition. 
+ If a <tt>&quot;use locale&quot;</tt> form that includes <tt>&quot;LC_CTYPE&quot;</tt> is in effect (see perllocale), the case map used by <tt>&quot;\l&quot;</tt>, <tt>&quot;\L&quot;</tt>, <tt>&quot;\u&quot;</tt>, and <tt>&quot;\U&quot;</tt> is taken from the current locale. If Unicode (for example, <tt>&quot;\N{}&quot;</tt> or code points of 0x100 or beyond) is being used, the case map used by <tt>&quot;\l&quot;</tt>, <tt>&quot;\L&quot;</tt>, <tt>&quot;\u&quot;</tt>, and <tt>&quot;\U&quot;</tt> is as defined by Unicode. That means that case-mapping a single character can sometimes produce a sequence of several characters. Under <tt>&quot;use locale&quot;</tt>, <tt>&quot;\F&quot;</tt> produces the same results as <tt>&quot;\L&quot;</tt> for all locales but a UTF-8 one, where it instead uses the Unicode definition. 
 
  All systems use the virtual <tt>&quot;\n&quot;</tt> to represent a line terminator, called a ``newline''. There is no such thing as an unvarying, physical newline character. It is only an illusion that the operating system, device drivers, C libraries, and Perl all conspire to preserve. Not all systems read <tt>&quot;\r&quot;</tt> as ASCII CR and <tt>&quot;\n&quot;</tt> as ASCII LF. For example, on the ancient Macs (pre-MacOS X) of yesteryear, these used to be reversed, and on systems without a line terminator, printing <tt>&quot;\n&quot;</tt> might emit no actual data. In general, use <tt>&quot;\n&quot;</tt> when you mean a ``newline'' for your system, but use the literal ASCII when you need an exact character. For example, most networking protocols expect and prefer a CR+LF (<tt>&quot;\015\012&quot;</tt> or <tt>&quot;\cM\cJ&quot;</tt>) for line terminators, and although they often accept just <tt>&quot;\012&quot;</tt>, they seldom tolerate just <tt>&quot;\015&quot;</tt>. If you get in the habit of using <tt>&quot;\n&quot;</tt> for networking, you may be burned some day. 
 
  For constructs that do interpolate, variables beginning with &quot;<tt>&quot;$&quot;</tt>`` or ''<tt>&quot;@&quot;</tt>&quot; are interpolated. Subscripted variables such as <tt>$a[3]</tt> or <tt>&quot;$href-&gt;{key}[0]&quot;</tt> are also interpolated, as are array and hash slices. But method calls such as <tt>&quot;$obj-&gt;meth&quot;</tt> are not. 
 
- Interpolating an array or slice interpolates the elements in order, separated by the value of <tt>$&quot;</tt>, so is equivalent to interpolating <tt>&quot;join $&quot;, @array&quot;</tt>. ``Punctuation'' arrays such as <tt>&quot;@*&quot;</tt> are usually interpolated only if the name is enclosed in braces <tt>&quot;@{*}&quot;</tt>, but the arrays <tt>@_</tt>, <tt>&quot;@+&quot;</tt>, and <tt>&quot;@-&quot;</tt> are interpolated even without braces. 
+ Interpolating an array or slice interpolates the elements in order, separated by the value of <tt>$&quot;</tt>, so is equivalent to interpolating <tt>&quot;join $&quot;, @array&quot;</tt>. ``Punctuation'' arrays such as <tt>&quot;@*&quot;</tt> are usually interpolated only if the name is enclosed in braces <tt>&quot;@{*}&quot;</tt>, but the arrays <tt>@_</tt>, <tt>&quot;@+&quot;</tt>, and <tt>&quot;@-&quot;</tt> are interpolated even without braces. 
 
  For double-quoted strings, the quoting from <tt>&quot;\Q&quot;</tt> is applied after interpolation and escapes are processed. 
 
@@ -1327,7 +1327,7 @@ specifying two a's adds the further restriction that no ASCII character will mat
 <dt>The empty pattern &quot;//&quot;
 </dt><dd> If the <i></i><i>PATTERN</i><i></i> evaluates to the empty string, the last <i>successfully</i> matched regular expression is used instead. In this case, only the <tt>&quot;g&quot;</tt> and <tt>&quot;c&quot;</tt> flags on the empty pattern are honored; the other flags are taken from the original pattern. If no match has previously succeeded, this will (silently) act instead as a genuine empty pattern (which will always match). 
 
- Note that it's possible to confuse Perl into thinking <tt>&quot;//&quot;</tt> (the empty regex) is really <tt>&quot;//&quot;</tt> (the defined-or operator). Perl is usually pretty good about this, but some pathological cases might trigger this, such as <tt>&quot;$x///&quot;</tt> (is that <tt>&quot;($x) / (//)&quot;</tt> or <tt>&quot;$x // /&quot;</tt>?) and <tt>&quot;print $fh //&quot;</tt> (<tt>&quot;print $fh(//&quot;</tt> or <tt>&quot;print($fh //&quot;</tt>?). In all of these examples, Perl will assume you meant defined-or. If you meant the empty regex, just use parentheses or spaces to disambiguate, or even prefix the empty regex with an <tt>&quot;m&quot;</tt> (so <tt>&quot;//&quot;</tt> becomes <tt>&quot;m//&quot;</tt>).
+ Note that it's possible to confuse Perl into thinking <tt>&quot;//&quot;</tt> (the empty regex) is really <tt>&quot;//&quot;</tt> (the defined-or operator). Perl is usually pretty good about this, but some pathological cases might trigger this, such as <tt>&quot;$x///&quot;</tt> (is that <tt>&quot;($x) / (//)&quot;</tt> or <tt>&quot;$x // /&quot;</tt>?) and <tt>&quot;print $fh //&quot;</tt> (<tt>&quot;print $fh(//&quot;</tt> or <tt>&quot;print($fh //&quot;</tt>?). In all of these examples, Perl will assume you meant defined-or. If you meant the empty regex, just use parentheses or spaces to disambiguate, or even prefix the empty regex with an <tt>&quot;m&quot;</tt> (so <tt>&quot;//&quot;</tt> becomes <tt>&quot;m//&quot;</tt>).
 </dd><dt>Matching in list context
 </dt><dd> If the <tt>&quot;/g&quot;</tt> option is not used, <tt>&quot;m//&quot;</tt> in list context returns a list consisting of the subexpressions matched by the parentheses in the pattern, that is, (<tt>$1</tt>, <tt>$2</tt>, <tt>$3</tt>...) (Note that here <tt>$1</tt> etc. are also set). When there are no parentheses in the pattern, the return value is the list <tt>&quot;(1)&quot;</tt> for success. With or without parentheses, an empty list is returned upon failure. 
 
@@ -1691,7 +1691,7 @@ $perl_info = qx(ps $$);
     use POSIX qw( setlocale localeconv )
     @EXPORT = qw( foo bar baz );
 </pre> 
- A common mistake is to try to separate the words with commas or to put comments into a multi-line <tt>&quot;qw&quot;</tt>-string. For this reason, the <tt>&quot;use warnings&quot;</tt> pragma and the <b>-w</b> switch (that is, the <tt>$^W</tt> variable) produces warnings if the <i></i><i>STRING</i><i></i> contains the <tt>&quot;,&quot;</tt> or the <tt>&quot;#&quot;</tt> character.
+ A common mistake is to try to separate the words with commas or to put comments into a multi-line <tt>&quot;qw&quot;</tt>-string. For this reason, the <tt>&quot;use warnings&quot;</tt> pragma and the <b>-w</b> switch (that is, the <tt>$^W</tt> variable) produces warnings if the <i></i><i>STRING</i><i></i> contains the <tt>&quot;,&quot;</tt> or the <tt>&quot;#&quot;</tt> character.
 </dd><dt>&quot;tr/<i>SEARCHLIST</i>/<i>REPLACEMENTLIST</i>/cdsr&quot;
 </dt><dd>
 </dd><dt>&quot;y/<i>SEARCHLIST</i>/<i>REPLACEMENTLIST</i>/cdsr&quot;
@@ -1972,39 +1972,39 @@ Here's a line or two.THIS
 </dd><dt>&quot;tr///&quot;, &quot;y///&quot;
 </dt><dd> No variable interpolation occurs. String modifying combinations for case and quoting such as <tt>&quot;\Q&quot;</tt>, <tt>&quot;\U&quot;</tt>, and <tt>&quot;\E&quot;</tt> are not recognized. The other escape sequences such as <tt>&quot;\200&quot;</tt> and <tt>&quot;\t&quot;</tt> and backslashed characters such as <tt>&quot;\\&quot;</tt> and <tt>&quot;\-&quot;</tt> are converted to appropriate literals. The character <tt>&quot;-&quot;</tt> is treated specially and therefore <tt>&quot;\-&quot;</tt> is treated as a literal <tt>&quot;-&quot;</tt>.
 </dd><dt>&quot;&quot;, &quot;``&quot;, &quot;qq//&quot;, &quot;qx//&quot;, &quot;&lt;file*glob&gt;&quot;, &quot;&lt;&lt;&quot;EOF&quot;&quot;
-</dt><dd> <tt>&quot;\Q&quot;</tt>, <tt>&quot;\U&quot;</tt>, <tt>&quot;\u&quot;</tt>, <tt>&quot;\L&quot;</tt>, <tt>&quot;\l&quot;</tt>, <tt>&quot;\F&quot;</tt> (possibly paired with <tt>&quot;\E&quot;</tt>) are converted to corresponding Perl constructs. Thus, <tt>&quot;$foo\Qbaz$bar&quot;</tt> is converted to <tt>&quot;$foo . (quotemeta(&quot;baz&quot; . $bar))&quot;</tt> internally. The other escape sequences such as <tt>&quot;\200&quot;</tt> and <tt>&quot;\t&quot;</tt> and backslashed characters such as <tt>&quot;\\&quot;</tt> and <tt>&quot;\-&quot;</tt> are replaced with appropriate expansions. 
+</dt><dd> <tt>&quot;\Q&quot;</tt>, <tt>&quot;\U&quot;</tt>, <tt>&quot;\u&quot;</tt>, <tt>&quot;\L&quot;</tt>, <tt>&quot;\l&quot;</tt>, <tt>&quot;\F&quot;</tt> (possibly paired with <tt>&quot;\E&quot;</tt>) are converted to corresponding Perl constructs. Thus, <tt>&quot;$foo\Qbaz$bar&quot;</tt> is converted to <tt>&quot;$foo . (quotemeta(&quot;baz&quot; . $bar))&quot;</tt> internally. The other escape sequences such as <tt>&quot;\200&quot;</tt> and <tt>&quot;\t&quot;</tt> and backslashed characters such as <tt>&quot;\\&quot;</tt> and <tt>&quot;\-&quot;</tt> are replaced with appropriate expansions. 
  Let it be stressed that <i>whatever falls between </i>&quot;\Q&quot;<i> and </i>&quot;\E&quot;<i></i> is interpolated in the usual way. Something like <tt>&quot;\Q\\E&quot;</tt> has no <tt>&quot;\E&quot;</tt> inside. Instead, it has <tt>&quot;\Q&quot;</tt>, <tt>&quot;\\&quot;</tt>, and <tt>&quot;E&quot;</tt>, so the result is the same as for <tt>&quot;\\\\E&quot;</tt>. As a general rule, backslashes between <tt>&quot;\Q&quot;</tt> and <tt>&quot;\E&quot;</tt> may lead to counterintuitive results. So, <tt>&quot;\Q\t\E&quot;</tt> is converted to <tt>&quot;quotemeta(&quot;\t&quot;)&quot;</tt>, which is the same as <tt>&quot;\\\t&quot;</tt> (since TAB is not alphanumeric). Note also that: 
  <pre>
   $str = '\t';
   return &quot;\Q$str&quot;;
 </pre> 
  may be closer to the conjectural <i>intention</i> of the writer of <tt>&quot;\Q\t\E&quot;</tt>. 
- Interpolated scalars and arrays are converted internally to the <tt>&quot;join&quot;</tt> and <tt>&quot;.&quot;</tt> catenation operations. Thus, <tt>&quot;$foo XXX '@arr'&quot;</tt> becomes: 
+ Interpolated scalars and arrays are converted internally to the <tt>&quot;join&quot;</tt> and <tt>&quot;.&quot;</tt> catenation operations. Thus, <tt>&quot;$foo XXX '@arr'&quot;</tt> becomes: 
  <pre>
   $foo . &quot; XXX '&quot; . (join $&quot;, @arr) . &quot;'&quot;;
 </pre> 
  All operations above are performed simultaneously, left to right. 
- Because the result of <tt>&quot;\Q </tt>STRING<tt> \E&quot;</tt> has all metacharacters quoted, there is no way to insert a literal <tt>&quot;$&quot;</tt> or <tt>&quot;@&quot;</tt> inside a <tt>&quot;\Q\E&quot;</tt> pair. If protected by <tt>&quot;\&quot;</tt>, <tt>&quot;$&quot;</tt> will be quoted to become <tt>&quot;\\\$&quot;</tt>; if not, it is interpreted as the start of an interpolated scalar. 
- Note also that the interpolation code needs to make a decision on where the interpolated scalar ends. For instance, whether <tt>&quot;a $x -&gt; {c}&quot;</tt> really means: 
+ Because the result of <tt>&quot;\Q </tt>STRING<tt> \E&quot;</tt> has all metacharacters quoted, there is no way to insert a literal <tt>&quot;$&quot;</tt> or <tt>&quot;@&quot;</tt> inside a <tt>&quot;\Q\E&quot;</tt> pair. If protected by <tt>&quot;\&quot;</tt>, <tt>&quot;$&quot;</tt> will be quoted to become <tt>&quot;\\\$&quot;</tt>; if not, it is interpreted as the start of an interpolated scalar. 
+ Note also that the interpolation code needs to make a decision on where the interpolated scalar ends. For instance, whether <tt>&quot;a $x -&gt; {c}&quot;</tt> really means: 
 "a ".$x." -&gt; {c}";
  or: 
 "a ".$x-&gt;{c};
  Most of the time, the longest possible text that does not include spaces between components and which contains matching braces or brackets. because the outcome may be determined by voting based on heuristic estimators, the result is not strictly predictable. Fortunately, it's usually correct for ambiguous cases.
 </dd><dt>the replacement of &quot;s///&quot;
 </dt><dd> Processing of <tt>&quot;\Q&quot;</tt>, <tt>&quot;\U&quot;</tt>, <tt>&quot;\u&quot;</tt>, <tt>&quot;\L&quot;</tt>, <tt>&quot;\l&quot;</tt>, <tt>&quot;\F&quot;</tt> and interpolation happens as with <tt>&quot;qq//&quot;</tt> constructs. 
- It is at this step that <tt>&quot;\1&quot;</tt> is begrudgingly converted to <tt>$1</tt> in the replacement text of <tt>&quot;s///&quot;</tt>, in order to correct the incorrigible <i>sed</i> hackers who haven't picked up the saner idiom yet. A warning is emitted if the <tt>&quot;use warnings&quot;</tt> pragma or the <b>-w</b> command-line flag (that is, the <tt>$^W</tt> variable) was set.
+ It is at this step that <tt>&quot;\1&quot;</tt> is begrudgingly converted to <tt>$1</tt> in the replacement text of <tt>&quot;s///&quot;</tt>, in order to correct the incorrigible <i>sed</i> hackers who haven't picked up the saner idiom yet. A warning is emitted if the <tt>&quot;use warnings&quot;</tt> pragma or the <b>-w</b> command-line flag (that is, the <tt>$^W</tt> variable) was set.
 </dd><dt>&quot;RE&quot; in &quot;m?RE?&quot;, &quot;/RE/&quot;, &quot;m/RE/&quot;, &quot;s/RE/foo/&quot;,
 </dt><dd> Processing of <tt>&quot;\Q&quot;</tt>, <tt>&quot;\U&quot;</tt>, <tt>&quot;\u&quot;</tt>, <tt>&quot;\L&quot;</tt>, <tt>&quot;\l&quot;</tt>, <tt>&quot;\F&quot;</tt>, <tt>&quot;\E&quot;</tt>, and interpolation happens (almost) as with <tt>&quot;qq//&quot;</tt> constructs. 
  Processing of <tt>&quot;\N{...}&quot;</tt> is also done here, and compiled into an intermediate form for the regex compiler. (This is because, as mentioned below, the regex compilation may be done at execution time, and <tt>&quot;\N{...}&quot;</tt> is a compile-time construct.) 
  However any other combinations of <tt>&quot;\&quot;</tt> followed by a character are not substituted but only skipped, in order to parse them as regular expressions at the following step. As <tt>&quot;\c&quot;</tt> is skipped at this step, <tt>&quot;@&quot;</tt> of <tt>&quot;\c@&quot;</tt> in RE is possibly treated as an array symbol (for example <tt>@foo</tt>), even though the same text in <tt>&quot;qq//&quot;</tt> gives interpolation of <tt>&quot;\c@&quot;</tt>. 
  Code blocks such as <tt>&quot;(?{BLOCK})&quot;</tt> are handled by temporarily passing control back to the perl parser, in a similar way that an interpolated array subscript expression such as <tt>&quot;foo$array[1+f(&quot;[xyz&quot;)]bar&quot;</tt> would be. 
- Moreover, inside <tt>&quot;(?{BLOCK})&quot;</tt>, <tt>&quot;(?# comment )&quot;</tt>, and a <tt>&quot;#&quot;</tt>-comment in a <tt>&quot;/x&quot;</tt>-regular expression, no processing is performed whatsoever. This is the first step at which the presence of the <tt>&quot;/x&quot;</tt> modifier is relevant. 
+ Moreover, inside <tt>&quot;(?{BLOCK})&quot;</tt>, <tt>&quot;(?# comment )&quot;</tt>, and a <tt>&quot;#&quot;</tt>-comment in a <tt>&quot;/x&quot;</tt>-regular expression, no processing is performed whatsoever. This is the first step at which the presence of the <tt>&quot;/x&quot;</tt> modifier is relevant. 
  Interpolation in patterns has several quirks: <tt>$|</tt>, <tt>$(</tt>, <tt>$)</tt>, <tt>&quot;@+&quot;</tt> and <tt>&quot;@-&quot;</tt> are not interpolated, and constructs <tt>$var[SOMETHING]</tt> are voted (by several different estimators) to be either an array element or <tt>$var</tt> followed by an RE alternative. This is where the notation <tt>&quot;${arr[$bar]}&quot;</tt> comes handy: <tt>&quot;/${arr[0-9]}/&quot;</tt> is interpreted as array element <tt>&quot;-9&quot;</tt>, not as a regular expression from the variable <tt>$arr</tt> followed by a digit, which would be the interpretation of <tt>&quot;/$arr[0-9]/&quot;</tt>. Since voting among different estimators may occur, the result is not predictable. 
  The lack of processing of <tt>&quot;\\&quot;</tt> creates specific restrictions on the post-processed text. If the delimiter is <tt>&quot;/&quot;</tt>, one cannot get the combination <tt>&quot;\/&quot;</tt> into the result of this step. <tt>&quot;/&quot;</tt> will finish the regular expression, <tt>&quot;\/&quot;</tt> will be stripped to <tt>&quot;/&quot;</tt> on the previous step, and <tt>&quot;\\/&quot;</tt> will be left as is. Because <tt>&quot;/&quot;</tt> is equivalent to <tt>&quot;\/&quot;</tt> inside a regular expression, this does not matter unless the delimiter happens to be character special to the RE engine, such as in <tt>&quot;s*foo*bar*&quot;</tt>, <tt>&quot;m[foo]&quot;</tt>, or <tt>&quot;m?foo?&quot;</tt>; or an alphanumeric char, as in: 
  <pre>
   m m ^ a \s* b mmx;
 </pre> 
- In the RE above, which is intentionally obfuscated for illustration, the delimiter is <tt>&quot;m&quot;</tt>, the modifier is <tt>&quot;mx&quot;</tt>, and after delimiter-removal the RE is the same as for <tt>&quot;m/ ^ a \s* b /mx&quot;</tt>. There's more than one reason you're encouraged to restrict your delimiters to non-alphanumeric, non-whitespace choices.</dd></dl>
+ In the RE above, which is intentionally obfuscated for illustration, the delimiter is <tt>&quot;m&quot;</tt>, the modifier is <tt>&quot;mx&quot;</tt>, and after delimiter-removal the RE is the same as for <tt>&quot;m/ ^ a \s* b /mx&quot;</tt>. There's more than one reason you're encouraged to restrict your delimiters to non-alphanumeric, non-whitespace choices.</dd></dl>
 </dl>
 
 <dl>
@@ -2025,7 +2025,7 @@ Here's a line or two.THIS
 
  The terminator of runtime <tt>&quot;(?{...})&quot;</tt> is found by temporarily switching control to the perl parser, which should stop at the point where the logically balancing terminating <tt>&quot;}&quot;</tt> is found. 
 
- It is possible to inspect both the string given to RE engine and the resulting finite automaton. See the arguments <tt>&quot;debug&quot;</tt>/<tt>&quot;debugcolor&quot;</tt> in the <tt>&quot;use re&quot;</tt> pragma, as well as Perl's <b>-Dr</b> command-line switch documented in ``Command Switches'' in perlrun.
+ It is possible to inspect both the string given to RE engine and the resulting finite automaton. See the arguments <tt>&quot;debug&quot;</tt>/<tt>&quot;debugcolor&quot;</tt> in the <tt>&quot;use re&quot;</tt> pragma, as well as Perl's <b>-Dr</b> command-line switch documented in ``Command Switches'' in perlrun.
 </dd><dt>Optimization of regular expressions
 </dt><dd> This step is listed for completeness only. Since it does not change semantics, details of this step are not documented and are subject to change without notice. This step is performed over the finite automaton that was generated during the previous pass. 
 
@@ -2039,7 +2039,7 @@ Here's a line or two.THIS
 
  In scalar context, evaluating a filehandle in angle brackets yields the next line from that file (the newline, if any, included), or <tt>&quot;undef&quot;</tt> at end-of-file or on error. When <tt>$/</tt> is set to <tt>&quot;undef&quot;</tt> (sometimes known as file-slurp mode) and the file is empty, it returns <tt>''</tt> the first time, followed by <tt>&quot;undef&quot;</tt> subsequently. 
 
- Ordinarily you must assign the returned value to a variable, but there is one situation where an automatic assignment happens. If and only if the input symbol is the only thing inside the conditional of a <tt>&quot;while&quot;</tt> statement (even if disguised as a <tt>&quot;for(;;)&quot;</tt> loop), the value is automatically assigned to the global variable <tt>$_</tt>, destroying whatever was there previously. (This may seem like an odd thing to you, but you'll use the construct in almost every Perl script you write.) The <tt>$_</tt> variable is not implicitly localized. You'll have to put a <tt>&quot;local $_;&quot;</tt> before the loop if you want that to happen. Furthermore, if the input symbol or an explicit assignment of the input symbol to a scalar is used as a <tt>&quot;while&quot;</tt>/<tt>&quot;for&quot;</tt> condition, then the condition actually tests for definedness of the expression's value, not for its regular truth value. 
+ Ordinarily you must assign the returned value to a variable, but there is one situation where an automatic assignment happens. If and only if the input symbol is the only thing inside the conditional of a <tt>&quot;while&quot;</tt> statement (even if disguised as a <tt>&quot;for(;;)&quot;</tt> loop), the value is automatically assigned to the global variable <tt>$_</tt>, destroying whatever was there previously. (This may seem like an odd thing to you, but you'll use the construct in almost every Perl script you write.) The <tt>$_</tt> variable is not implicitly localized. You'll have to put a <tt>&quot;local $_;&quot;</tt> before the loop if you want that to happen. Furthermore, if the input symbol or an explicit assignment of the input symbol to a scalar is used as a <tt>&quot;while&quot;</tt>/<tt>&quot;for&quot;</tt> condition, then the condition actually tests for definedness of the expression's value, not for its regular truth value. 
 
  Thus the following lines are equivalent: 
 
@@ -2079,7 +2079,7 @@ while (&lt;STDIN&gt;) {
 }
  
 
- In other boolean contexts, <tt>&quot;&lt;</tt>FILEHANDLE<tt>&gt;&quot;</tt> without an explicit <tt>&quot;defined&quot;</tt> test or comparison elicits a warning if the <tt>&quot;use warnings&quot;</tt> pragma or the <b>-w</b> command-line switch (the <tt>$^W</tt> variable) is in effect. 
+ In other boolean contexts, <tt>&quot;&lt;</tt>FILEHANDLE<tt>&gt;&quot;</tt> without an explicit <tt>&quot;defined&quot;</tt> test or comparison elicits a warning if the <tt>&quot;use warnings&quot;</tt> pragma or the <b>-w</b> command-line switch (the <tt>$^W</tt> variable) is in effect. 
 
  The filehandles STDIN, STDOUT, and STDERR are predefined. (The filehandles <tt>&quot;stdin&quot;</tt>, <tt>&quot;stdout&quot;</tt>, and <tt>&quot;stderr&quot;</tt> will also work except in packages, where they would be interpreted as local identifiers rather than global.) Additional filehandles may be created with the <tt>&quot;open()&quot;</tt> function, amongst others. See perlopentut and ``open'' in perlfunc for details on this. 
 
@@ -2117,7 +2117,7 @@ while (&lt;&gt;) {
 }
  
 
- and call it with <tt>&quot;perl dangerous.pl 'rm -rfv *|'&quot;</tt>, it actually opens a pipe, executes the <tt>&quot;rm&quot;</tt> command and reads <tt>&quot;rm&quot;</tt>'s output from that pipe. If you want all items in <tt>@ARGV</tt> to be interpreted as file names, you can use the module <tt>&quot;ARGV::readonly&quot;</tt> from CPAN, or use the double bracket: 
+ and call it with <tt>&quot;perl dangerous.pl 'rm -rfv *|'&quot;</tt>, it actually opens a pipe, executes the <tt>&quot;rm&quot;</tt> command and reads <tt>&quot;rm&quot;</tt>'s output from that pipe. If you want all items in <tt>@ARGV</tt> to be interpreted as file names, you can use the module <tt>&quot;ARGV::readonly&quot;</tt> from CPAN, or use the double bracket: 
 
  
 while (&lt;&lt; &gt;&gt;) {
@@ -2280,7 +2280,7 @@ $foo = 150 | 105;
 #both ops explicitly stringy
  
 
- This somewhat unpredictable behavior can be avoided with the ``bitwise'' feature, new in Perl 5.22. You can enable it via <tt>&quot;use feature 'bitwise'&quot;</tt> or <tt>&quot;use v5.28&quot;</tt>. Before Perl 5.28, it used to emit a warning in the <tt>&quot;experimental::bitwise&quot;</tt> category. Under this feature, the four standard bitwise operators (<tt>&quot;~ | &amp; ^&quot;</tt>) are always numeric. Adding a dot after each operator (<tt>&quot;~. |. &amp;. ^.&quot;</tt>) forces it to treat its operands as strings: 
+ This somewhat unpredictable behavior can be avoided with the ``bitwise'' feature, new in Perl 5.22. You can enable it via <tt>&quot;use feature 'bitwise'&quot;</tt> or <tt>&quot;use v5.28&quot;</tt>. Before Perl 5.28, it used to emit a warning in the <tt>&quot;experimental::bitwise&quot;</tt> category. Under this feature, the four standard bitwise operators (<tt>&quot;~ | &amp; ^&quot;</tt>) are always numeric. Adding a dot after each operator (<tt>&quot;~. |. &amp;. ^.&quot;</tt>) forces it to treat its operands as strings: 
 
  
 use feature "bitwise";
@@ -2319,9 +2319,9 @@ $foo = 150 | 105;
     no integer;
 </pre> 
 
- which lasts until the end of that BLOCK. Note that this doesn't mean everything is an integer, merely that Perl will use integer operations for arithmetic, comparison, and bitwise operators. For example, even under <tt>&quot;use integer&quot;</tt>, if you take the <tt>sqrt(2)</tt>, you'll still get <tt>1.4142135623731</tt> or so. 
+ which lasts until the end of that BLOCK. Note that this doesn't mean everything is an integer, merely that Perl will use integer operations for arithmetic, comparison, and bitwise operators. For example, even under <tt>&quot;use integer&quot;</tt>, if you take the <tt>sqrt(2)</tt>, you'll still get <tt>1.4142135623731</tt> or so. 
 
- Used on numbers, the bitwise operators (<tt>&quot;&amp;&quot;</tt> <tt>&quot;|&quot;</tt> <tt>&quot;^&quot;</tt> <tt>&quot;~&quot;</tt> <tt>&quot;&lt;&lt;&quot;</tt> <tt>&quot;&gt;&gt;&quot;</tt>) always produce integral results. (But see also ``Bitwise String Operators''.) However, <tt>&quot;use integer&quot;</tt> still has meaning for them. By default, their results are interpreted as unsigned integers, but if <tt>&quot;use integer&quot;</tt> is in effect, their results are interpreted as signed integers. For example, <tt>&quot;~0&quot;</tt> usually evaluates to a large integral value. However, <tt>&quot;use integer; ~0&quot;</tt> is <tt>&quot;-1&quot;</tt> on two's-complement machines.
+ Used on numbers, the bitwise operators (<tt>&quot;&amp;&quot;</tt> <tt>&quot;|&quot;</tt> <tt>&quot;^&quot;</tt> <tt>&quot;~&quot;</tt> <tt>&quot;&lt;&lt;&quot;</tt> <tt>&quot;&gt;&gt;&quot;</tt>) always produce integral results. (But see also ``Bitwise String Operators''.) However, <tt>&quot;use integer&quot;</tt> still has meaning for them. By default, their results are interpreted as unsigned integers, but if <tt>&quot;use integer&quot;</tt> is in effect, their results are interpreted as signed integers. For example, <tt>&quot;~0&quot;</tt> usually evaluates to a large integral value. However, <tt>&quot;use integer; ~0&quot;</tt> is <tt>&quot;-1&quot;</tt> on two's-complement machines.
 
 <h3>Floating-point Arithmetic</h3>
 
@@ -2329,7 +2329,7 @@ $foo = 150 | 105;
 
  
 
- While <tt>&quot;use integer&quot;</tt> provides integer-only arithmetic, there is no analogous mechanism to provide automatic rounding or truncation to a certain number of decimal places. For rounding to a certain number of digits, <tt>&quot;sprintf()&quot;</tt> or <tt>&quot;printf()&quot;</tt> is usually the easiest route. See perlfaq4. 
+ While <tt>&quot;use integer&quot;</tt> provides integer-only arithmetic, there is no analogous mechanism to provide automatic rounding or truncation to a certain number of decimal places. For rounding to a certain number of digits, <tt>&quot;sprintf()&quot;</tt> or <tt>&quot;printf()&quot;</tt> is usually the easiest route. See perlfaq4. 
 
  Floating-point numbers are only approximations to what a mathematician would call real numbers. There are infinitely more reals than floats, so some corners must be cut. For example: 
 

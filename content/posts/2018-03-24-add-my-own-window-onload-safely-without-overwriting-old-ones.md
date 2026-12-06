@@ -44,7 +44,7 @@ window.onload = function() {
 }
 ```
 
-This works but becomes fragile when you have multiple scripts doing the same thing: you’re only preserving one level of nesting.
+This works but becomes fragile when you have multiple scripts doing the same thing: you're only preserving one level of nesting.
 
 ## Solution 2: Use addEventListener (Recommended)
 
@@ -79,7 +79,7 @@ window.addEventListener('load', doMyWork);
 
 ## Solution 3: Handle Legacy Code
 
-If you’re integrating with older code that uses direct `window.onload` assignment, combine both approaches:
+If you're integrating with older code that uses direct `window.onload` assignment, combine both approaches:
 
 ``` javascript
 var oldOnload = window.onload;
@@ -141,7 +141,7 @@ This is often preferable for initialization since it runs earlier.
 | Integrating with legacy plugins | Combine manual chaining with `addEventListener` |
 | Handler runs once then unregisters | `addEventListener('load', ..., { once: true })` |
 
-For any new code, **use `addEventListener`**. It’s cleaner, scales better, and is the standard way to handle this in modern JavaScript.
+For any new code, **use `addEventListener`**. It's cleaner, scales better, and is the standard way to handle this in modern JavaScript.
 
 ## 2026 Comprehensive Guide: Best Practices
 

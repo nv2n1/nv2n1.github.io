@@ -63,7 +63,7 @@ ssh hadoop@snell hostname
 ssh hadoop@biot hostname
 ```
 
-Both commands should return the node’s hostname without prompting for a password.
+Both commands should return the node's hostname without prompting for a password.
 
 ## Java Installation
 

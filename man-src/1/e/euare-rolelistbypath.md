@@ -5,7 +5,7 @@ name: "euare-rolelistbypath"
 section: "1"
 letter: "e"
 url: "/docs/linux/man/1-euare-rolelistbypath/"
-description: "euare-rolelistbypath – List your account’s roles"
+description: "euare-rolelistbypath – List your account's roles"
 ---
 
 <p> euare-rolelistbypath &#8211; List your account&#8217;s roles</p>

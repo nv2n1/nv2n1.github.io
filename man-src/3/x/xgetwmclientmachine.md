@@ -4,7 +4,7 @@ name: "xgetwmclientmachine"
 section: "3"
 letter: "x"
 url: "/docs/linux/man/3-xgetwmclientmachine/"
-description: "XSetWMClientMachine, XGetWMClientMachine – set or read a window’s WM_CLIENT_MACHINE property"
+description: "XSetWMClientMachine, XGetWMClientMachine – set or read a window's WM_CLIENT_MACHINE property"
 ---
 
 <p>XSetWMClientMachine, XGetWMClientMachine &#8211; set or read a window&#8217;s WM_CLIENT_MACHINE property </p>

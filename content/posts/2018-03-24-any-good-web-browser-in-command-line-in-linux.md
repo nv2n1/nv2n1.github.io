@@ -10,11 +10,11 @@ canonical: /any-good-web-browser-in-command-line-in-linux/
 url: /any-good-web-browser-in-command-line-in-linux/
 ---
 
-When you need to browse the web over SSH or in a headless environment, graphical browsers aren’t an option. Several terminal-based browsers exist that actually handle modern websites reasonably well, though with limitations around JavaScript and CSS.
+When you need to browse the web over SSH or in a headless environment, graphical browsers aren't an option. Several terminal-based browsers exist that actually handle modern websites reasonably well, though with limitations around JavaScript and CSS.
 
 ## Lynx
 
-Lynx is the oldest and most established terminal browser, first released in 1992. It’s still actively maintained and available in most Linux distributions.
+Lynx is the oldest and most established terminal browser, first released in 1992. It's still actively maintained and available in most Linux distributions.
 
 Install it:
 
@@ -30,13 +30,13 @@ Basic usage:
 lynx https://example.com
 ```
 
-Navigate with arrow keys, press `Enter` to follow links, `d` to download, `g` to go to a new URL, and `q` to quit. Lynx renders HTML cleanly and handles basic tables and forms. It doesn’t execute JavaScript, so many modern sites will be degraded but still readable.
+Navigate with arrow keys, press `Enter` to follow links, `d` to download, `g` to go to a new URL, and `q` to quit. Lynx renders HTML cleanly and handles basic tables and forms. It doesn't execute JavaScript, so many modern sites will be degraded but still readable.
 
 View the full keybindings with `?` while in Lynx.
 
 ## w3m
 
-w3m is more modern than Lynx and handles inline images in terminals that support it (using sixel or other protocols). It’s generally faster and has better CSS support.
+w3m is more modern than Lynx and handles inline images in terminals that support it (using sixel or other protocols). It's generally faster and has better CSS support.
 
 ``` bash
 sudo apt install w3m
@@ -64,7 +64,7 @@ Usage:
 elinks https://example.com
 ```
 
-Press `?` for help. elinks supports tabs (`t` for new tab), bookmarks, and history. It’s a good middle ground between Lynx’s simplicity and feature-rich browsers.
+Press `?` for help. elinks supports tabs (`t` for new tab), bookmarks, and history. It's a good middle ground between Lynx's simplicity and feature-rich browsers.
 
 ## Comparing the three
 
@@ -118,7 +118,7 @@ curl -s https://example.com | html2text
 - **w3m**: When you need image support or better rendering
 - **elinks**: When you want tabs and more modern browser features in a terminal
 
-None of these handle modern JavaScript-heavy sites well. For those, you’d need a headless browser like Chromium in headless mode or Selenium, but that’s outside the scope of terminal browsing.
+None of these handle modern JavaScript-heavy sites well. For those, you'd need a headless browser like Chromium in headless mode or Selenium, but that's outside the scope of terminal browsing.
 
 Install a couple and try them against your use case: terminal browsers have different strengths depending on the sites you visit.
 

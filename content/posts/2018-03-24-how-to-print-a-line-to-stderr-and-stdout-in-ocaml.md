@@ -42,11 +42,11 @@ prerr_endline "error: something went wrong"
 prerr_string "warning: "
 ```
 
-The “prerr” prefix consistently indicates stderr output across the standard library.
+The "prerr" prefix consistently indicates stderr output across the standard library.
 
 \## Printf-Style Formatted Output
 
-OCaml’s `Printf` module provides type-safe formatted printing:
+OCaml's `Printf` module provides type-safe formatted printing:
 
 ```wp-block-code
 (* To stdout *)
@@ -70,7 +70,7 @@ The compiler checks that the number and types of arguments match the format stri
 
 \## Using Format for Pretty-Printing
 
-For structured output with indentation and alignment, OCaml’s `Format` module is the standard approach:
+For structured output with indentation and alignment, OCaml's `Format` module is the standard approach:
 
 ```wp-block-code
 let print_person name age =
@@ -78,7 +78,7 @@ let print_person name age =
     name age
 ```
 
-The `Format` module uses “pretty-print boxes” to manage layout:
+The `Format` module uses "pretty-print boxes" to manage layout:
 
 – `@[`: open a box
 – `@]`: close a box

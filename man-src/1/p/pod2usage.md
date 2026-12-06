@@ -12,7 +12,7 @@ description: "pod2usage – print usage messages from embedded pod docs in files
 <h2>SYNOPSIS</h2>
 <dl>
 <dt><code>pod2usage</code></dt>
-<dd> [<code>-help</code>] [<code>-man</code>] [<code>-exit</code> <i>exitval</i>] [<code>-output</code> <i>outfile</i>] [<code>-verbose</code> <i>level</i>] [<code>-pathlist</code> <i>dirlist</i>] [<code>-formatter</code> <i>module</i>] [<code>-utf8</code>] <i>file</i></dd></dl>
+<dd> [<code>-help</code>] [<code>-man</code>] [<code>-exit</code> <i>exitval</i>] [<code>-output</code> <i>outfile</i>] [<code>-verbose</code> <i>level</i>] [<code>-pathlist</code> <i>dirlist</i>] [<code>-formatter</code> <i>module</i>] [<code>-utf8</code>] <i>file</i></dd></dl>
 <h2>OPTIONS AND ARGUMENTS</h2>
 <dl>
 <dt><code>-help</code></dt>

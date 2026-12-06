@@ -14,13 +14,13 @@ As C++ projects grow, understanding the web of dependencies between libraries an
 
 ## How It Works
 
-CMake can generate `.dot` files that describe relationships between targets (libraries, executables, and custom targets). These files use Graphviz’s DOT language, a human-readable format for describing directed graphs. You can then convert these files to PNG, SVG, or other formats for inspection.
+CMake can generate `.dot` files that describe relationships between targets (libraries, executables, and custom targets). These files use Graphviz's DOT language, a human-readable format for describing directed graphs. You can then convert these files to PNG, SVG, or other formats for inspection.
 
 ## Generating Dependency Graphs
 
 ### Basic Setup
 
-CMake’s graphviz support is built-in and requires no additional configuration. Simply run:
+CMake's graphviz support is built-in and requires no additional configuration. Simply run:
 
 ``` bash
 cmake --graphviz=project.dot .
@@ -68,7 +68,7 @@ Before converting to an image, examine the `.dot` file directly:
 cat project.dot | head -20
 ```
 
-You’ll see output like:
+You'll see output like:
 
     digraph "project_dependencies" {
       node [shape=box];
@@ -82,7 +82,7 @@ Each arrow represents a dependency: `A -> B` means A depends on B.
 
 ### Identifying Bottleneck Libraries
 
-Libraries with many incoming arrows are bottlenecks. They’re built early and block parallel compilation if they change frequently. Use `grep` to count:
+Libraries with many incoming arrows are bottlenecks. They're built early and block parallel compilation if they change frequently. Use `grep` to count:
 
 ``` bash
 grep -o '-> "lib_core"' project.dot | wc -l
@@ -118,10 +118,10 @@ Include the SVG in your project documentation. Update it when adding new targets
 Many IDEs provide interactive dependency visualization:
 
 - **CLion**: Built-in CMake dependency viewer (no extra setup needed)
-- **VS Code with CMake Tools**: Right-click a target → “Show Dependency Graph”
+- **VS Code with CMake Tools**: Right-click a target → "Show Dependency Graph"
 - **Visual Studio**: Project dependency viewer (native, not Graphviz-based)
 
-For CI/CD pipelines that don’t have GUI access, the command-line approach remains the standard. Generate graphs automatically on each build and store them as artifacts for review.
+For CI/CD pipelines that don't have GUI access, the command-line approach remains the standard. Generate graphs automatically on each build and store them as artifacts for review.
 
 ## Performance Considerations
 

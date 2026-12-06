@@ -162,8 +162,8 @@ public class StreamTest {
 - Use `System.out.println()` for normal output and `System.err.println()` for errors
 - Both are PrintStreams with identical methods; the distinction is semantic and functional
 - In production applications, use a logging framework (SLF4J, Log4j2, or java.util.logging) instead of direct stream access
-- Logging frameworks provide filtering, formatting, and multiple handlers that System streams don’t offer
-- Redirect streams at runtime only when necessary; it’s typically a code smell indicating missing abstraction
+- Logging frameworks provide filtering, formatting, and multiple handlers that System streams don't offer
+- Redirect streams at runtime only when necessary; it's typically a code smell indicating missing abstraction
 
 ## 2026 Comprehensive Guide: Best Practices
 

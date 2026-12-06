@@ -12,13 +12,13 @@ url: /using-the-latest-version-of-flash-on-firefox-for-fedora-linux-by-the-fresh
 
 Flash is dead on the web. Adobe ended support on December 31, 2020, and all modern browsers removed plugin support years ago. If you need to view Flash content in 2026, you have two practical options: the Ruffle emulator or running legacy applications in isolated environments.
 
-## Why Fresh Player Plugin and PPAPI Don’t Work Anymore
+## Why Fresh Player Plugin and PPAPI Don't Work Anymore
 
-The Fresh Player Plugin was a translation layer that converted Firefox’s NPAPI calls to Chrome’s PPAPI interface, letting you run Flash in Firefox. It’s completely non-functional now:
+The Fresh Player Plugin was a translation layer that converted Firefox's NPAPI calls to Chrome's PPAPI interface, letting you run Flash in Firefox. It's completely non-functional now:
 
 - **Firefox 109+ removed all plugin support**: The browser no longer loads .so files from `~/.mozilla/plugins/` or any external plugins
-- **Chrome dropped Flash in 2020**: Google removed Pepper Flash entirely, so there’s nothing for Fresh Player to wrap
-- **The project is abandoned**: No commits since 2017; it’s unmaintained and incompatible with current systems
+- **Chrome dropped Flash in 2020**: Google removed Pepper Flash entirely, so there's nothing for Fresh Player to wrap
+- **The project is abandoned**: No commits since 2017; it's unmaintained and incompatible with current systems
 - **Security liability**: Running decade-old closed-source binary plugins creates significant attack surface
 
 ## Option 1: Ruffle Emulator (Recommended)
@@ -60,7 +60,7 @@ ruffle flashfile.swf
 firefox flashfile.swf
 ```
 
-### What Works and What Doesn’t
+### What Works and What Doesn't
 
 Ruffle supports approximately 95% of Flash content, including:
 
@@ -70,7 +70,7 @@ Ruffle supports approximately 95% of Flash content, including:
 
 Limitations:
 
-- Complex Stage3D (3D graphics) doesn’t work
+- Complex Stage3D (3D graphics) doesn't work
 - RTMP streaming content fails
 - Some advanced ActionScript 3 features may behave differently
 - Certain video codecs may not be supported
@@ -160,7 +160,7 @@ pdf2swf document.pdf output.swf
 
 ## Checking If Content Really Uses Flash
 
-Before spending effort on workarounds, verify what you’re actually dealing with:
+Before spending effort on workarounds, verify what you're actually dealing with:
 
 ``` bash
 # Check HTML source for Flash references

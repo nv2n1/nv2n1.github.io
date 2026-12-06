@@ -10,7 +10,7 @@ canonical: /how-to-get-the-hostname-of-the-node-in-c/
 url: /how-to-get-the-hostname-of-the-node-in-c/
 ---
 
-The `gethostname()` function is the standard POSIX way to retrieve the system’s hostname. It’s straightforward to use and works across Unix-like systems.
+The `gethostname()` function is the standard POSIX way to retrieve the system's hostname. It's straightforward to use and works across Unix-like systems.
 
 ### Basic Implementation
 
@@ -36,7 +36,7 @@ The function takes two arguments: a character buffer and its size. It returns 0 
 
 ### Buffer Size Considerations
 
-While `gethostname()` won’t exceed the `HOSTNAME_MAX` limit (typically 255 bytes), using a hardcoded size like 1024 is defensive programming:
+While `gethostname()` won't exceed the `HOSTNAME_MAX` limit (typically 255 bytes), using a hardcoded size like 1024 is defensive programming:
 
 ``` c
 #include <unistd.h>
@@ -60,7 +60,7 @@ Using `HOST_NAME_MAX` from `<limits.h>` is more portable than guessing buffer si
 
 ### Containerized Environments
 
-In Docker, Kubernetes, and other container orchestration systems, the OS-level hostname might be a random container ID that’s not useful for application logic. Many containerized applications now retrieve their identity from environment variables instead:
+In Docker, Kubernetes, and other container orchestration systems, the OS-level hostname might be a random container ID that's not useful for application logic. Many containerized applications now retrieve their identity from environment variables instead:
 
 ``` c
 #include <stdio.h>
@@ -151,7 +151,7 @@ int main() {
 }
 ```
 
-Note that `getaddrinfo()` may perform DNS lookups, so it’s slower and can fail if DNS is unavailable. Use it only when you actually need the FQDN.
+Note that `getaddrinfo()` may perform DNS lookups, so it's slower and can fail if DNS is unavailable. Use it only when you actually need the FQDN.
 
 ## 2026 Comprehensive Guide: Best Practices
 

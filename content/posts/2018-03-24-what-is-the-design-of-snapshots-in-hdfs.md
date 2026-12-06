@@ -25,7 +25,7 @@ The NameNode stores snapshot metadata in memory, tracking:
 - Snapshot IDs and timestamps
 - Directory tree state at snapshot creation time
 - Inode references for files and directories included in the snapshot
-- Block references to ensure blocks aren’t prematurely deleted
+- Block references to ensure blocks aren't prematurely deleted
 
 This metadata overhead is proportional to the number of snapshots and the filesystem size, so monitor your NameNode heap usage if you maintain many concurrent snapshots.
 
@@ -81,6 +81,6 @@ This is valuable for understanding filesystem mutations between recovery points.
 
 ## Limitations and Constraints
 
-Snapshots don’t work with encryption zones in the same way as regular directories: verify your security model when combining these features. Additionally, snapshots provide point-in-time recovery at the filesystem level but don’t guarantee application-level consistency for databases or other stateful services.
+Snapshots don't work with encryption zones in the same way as regular directories: verify your security model when combining these features. Additionally, snapshots provide point-in-time recovery at the filesystem level but don't guarantee application-level consistency for databases or other stateful services.
 
 You cannot take snapshots of snapshots, and the `.snapshot` directory hierarchy has specific access restrictions. Regular users can only view snapshots they have permission to access based on the underlying directory permissions.

@@ -4,7 +4,7 @@ name: "pci_find_next_ht_capability"
 section: "9"
 letter: "p"
 url: "/docs/linux/man/9-pci_find_next_ht_capability/"
-description: "pci_find_next_ht_capability – query a device’s Hypertransport capabilities"
+description: "pci_find_next_ht_capability – query a device's Hypertransport capabilities"
 ---
 
 <p>pci_find_next_ht_capability &#8211; query a device&#8217;s Hypertransport capabilities</p>

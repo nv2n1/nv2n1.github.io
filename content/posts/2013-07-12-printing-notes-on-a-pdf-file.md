@@ -10,7 +10,7 @@ canonical: /printing-notes-on-a-pdf-file/
 url: /printing-notes-on-a-pdf-file/
 ---
 
-Printing PDF annotations with fidelity across different readers requires understanding each tool’s specific workflow. The fundamentals haven’t changed much, but modern versions offer more reliable options than they did years ago.
+Printing PDF annotations with fidelity across different readers requires understanding each tool's specific workflow. The fundamentals haven't changed much, but modern versions offer more reliable options than they did years ago.
 
 ## Adobe Acrobat (Full Version)
 
@@ -27,11 +27,11 @@ Acrobat provides the most control over annotation printing, but requires explici
 
 **Adjust note positioning correctly:**
 
-Acrobat doesn’t guarantee screen-to-print accuracy across zoom levels. View your document at 75% zoom while positioning annotations for the most predictable printed output. Individual sticky notes may require manual adjustment since different zoom levels and page scaling affect final placement.
+Acrobat doesn't guarantee screen-to-print accuracy across zoom levels. View your document at 75% zoom while positioning annotations for the most predictable printed output. Individual sticky notes may require manual adjustment since different zoom levels and page scaling affect final placement.
 
 **Print with markups enabled:**
 
-Go to File → Print and ensure the print dialog shows “Document and Markups” selected. Selecting “Document only” will skip all annotations entirely.
+Go to File → Print and ensure the print dialog shows "Document and Markups" selected. Selecting "Document only" will skip all annotations entirely.
 
 ## Adobe Reader (Free Version)
 
@@ -39,25 +39,25 @@ Adobe Reader DC and later support comment printing through the summarization wor
 
 1.  Add all comments and notes to the PDF
 2.  Open File → Print
-3.  Locate the “Summarize Comments” option in the print dialog
+3.  Locate the "Summarize Comments" option in the print dialog
 4.  Complete the print job
 
-This generates a summary page containing all comments that prints after the document. Individual note positioning isn’t preserved, but this method works reliably across systems for review workflows.
+This generates a summary page containing all comments that prints after the document. Individual note positioning isn't preserved, but this method works reliably across systems for review workflows.
 
 ## Foxit Reader
 
 Foxit Reader (available free on Linux, Windows, and macOS) handles comment printing similarly:
 
-1.  Add annotations using Foxit’s comment tools
+1.  Add annotations using Foxit's comment tools
 2.  Open File → Print
-3.  Click “Summarize Comments”
+3.  Click "Summarize Comments"
 4.  Complete the print job
 
-Foxit’s lightweight footprint makes it a practical choice on Linux systems where full Acrobat isn’t available, though its summarization output works the same way as Adobe Reader.
+Foxit's lightweight footprint makes it a practical choice on Linux systems where full Acrobat isn't available, though its summarization output works the same way as Adobe Reader.
 
 ## Flattening Annotations for Reliable Printing
 
-For absolute certainty that annotations print correctly regardless of reader, flatten them into the PDF before printing. This converts all comments to static content that can’t be lost in translation between applications.
+For absolute certainty that annotations print correctly regardless of reader, flatten them into the PDF before printing. This converts all comments to static content that can't be lost in translation between applications.
 
 **Using pdftk:**
 
@@ -103,4 +103,4 @@ This flattens all PDFs in the current directory and sends them to the default pr
 - **Verify flattening** by opening the output file in a different PDF reader to confirm annotations are now part of the document layer
 - **Use pdfdiff or similar tools** to compare annotated and flattened versions when dealing with sensitive documents
 
-The Summarize Comments feature provides the most portable cross-reader approach, though it doesn’t preserve on-screen positioning of individual notes. For mission-critical documents where visual consistency matters, flattening eliminates reader dependency entirely and ensures annotations always print exactly as intended.
+The Summarize Comments feature provides the most portable cross-reader approach, though it doesn't preserve on-screen positioning of individual notes. For mission-critical documents where visual consistency matters, flattening eliminates reader dependency entirely and ensures annotations always print exactly as intended.

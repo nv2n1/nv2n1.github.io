@@ -14,7 +14,7 @@ Writing a master thesis means protecting years of work. You need to handle three
 
 The solution is version control with remote backup. Git provides local history and recovery, while a private remote repository ensures your thesis survives disk failures. This approach gives you both safety and redundancy without relying on a single storage device.
 
-## What You’ll Need
+## What You'll Need
 
 - **Git for Windows**: the Git version control system with Windows integration
 - **A code hosting platform**: GitHub (free private repos), GitLab (free private repos), or Gitea (self-hosted)
@@ -44,7 +44,7 @@ git config --global user.email "your.email@example.com"
 
 ## Working With Your Files
 
-Use any text editor you’re comfortable with. VS Code handles UTF-8 and Chinese text well. If you prefer Notepad++, ensure you set encoding to UTF-8 without BOM in the Encoding menu.
+Use any text editor you're comfortable with. VS Code handles UTF-8 and Chinese text well. If you prefer Notepad++, ensure you set encoding to UTF-8 without BOM in the Encoding menu.
 
 Create or add your thesis files to the repository. After each writing session, stage and commit your changes:
 
@@ -127,6 +127,6 @@ git push backup main
 
 ## Why This Works
 
-Git provides version control and local recovery from accidental deletions or corruption. A private remote repository protects against hardware failure and gives you access from any device. You maintain full privacy until you’re ready to publish. The entire history of your work stays available, allowing you to audit changes and recover anything.
+Git provides version control and local recovery from accidental deletions or corruption. A private remote repository protects against hardware failure and gives you access from any device. You maintain full privacy until you're ready to publish. The entire history of your work stays available, allowing you to audit changes and recover anything.
 
-This setup scales with your thesis, whether you’re writing plain text, Markdown, or LaTeX files, Git handles them all efficiently.
+This setup scales with your thesis, whether you're writing plain text, Markdown, or LaTeX files, Git handles them all efficiently.

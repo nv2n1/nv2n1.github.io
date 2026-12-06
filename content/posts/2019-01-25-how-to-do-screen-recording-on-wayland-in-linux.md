@@ -80,7 +80,7 @@ Launch and add a screen source. OBS supports:
 When you launch OBS on Wayland for the first time, it may prompt for screen access permissions. Grant them. Then:
 
 1.  Click the `+` button under Sources
-2.  Select “Screen Capture (PipeWire)”
+2.  Select "Screen Capture (PipeWire)"
 3.  Choose your monitor
 4.  Adjust resolution and bitrate in Settings \> Output
 
@@ -116,11 +116,11 @@ sudo dnf install kooha
 sudo pacman -S kooha
 ```
 
-Kooha is faster to set up than OBS and uses less CPU. Useful for quick recordings when you don’t need streaming or advanced editing.
+Kooha is faster to set up than OBS and uses less CPU. Useful for quick recordings when you don't need streaming or advanced editing.
 
-## Programmatic Recording with GNOME’s Screencast API
+## Programmatic Recording with GNOME's Screencast API
 
-For automation or scripts, trigger GNOME’s recorder via D-Bus:
+For automation or scripts, trigger GNOME's recorder via D-Bus:
 
 ``` bash
 dbus-send --session \
@@ -135,17 +135,17 @@ This starts recording without opening a GUI window. Useful in CI/CD pipelines or
 
 **PipeWire for Audio**
 
-Modern recorders use PipeWire instead of PulseAudio for audio capture. If audio doesn’t record, check that PipeWire is running:
+Modern recorders use PipeWire instead of PulseAudio for audio capture. If audio doesn't record, check that PipeWire is running:
 
 ``` bash
 pactl info | grep "Server Name"
 ```
 
-Output should include “PipeWire”. If it shows PulseAudio, your distro hasn’t migrated yet. Check your distro’s documentation for enabling PipeWire.
+Output should include "PipeWire". If it shows PulseAudio, your distro hasn't migrated yet. Check your distro's documentation for enabling PipeWire.
 
 **Multi-Monitor Recording**
 
-Wayland doesn’t expose monitors via simple X11-style APIs. Most tools capture only the focused monitor. To record a different display:
+Wayland doesn't expose monitors via simple X11-style APIs. Most tools capture only the focused monitor. To record a different display:
 
 - OBS: Add multiple screen sources, one per monitor
 - GNOME built-in: Move the window to the target monitor before recording
@@ -165,4 +165,4 @@ GNOME handles permissions automatically. Flatpak apps (including Kooha) may prom
 | OBS | Moderate | Streaming, multi-source, complex encoding | 5 minutes |
 | Kooha | Minimal | Lightweight standalone app, MP4 export | 1 minute |
 
-Use GNOME built-in for quick clips and demos. Use OBS if you’re streaming or need fine-grained control over quality and encoding. Use Kooha if you want a lightweight app with MP4 output out of the box.
+Use GNOME built-in for quick clips and demos. Use OBS if you're streaming or need fine-grained control over quality and encoding. Use Kooha if you want a lightweight app with MP4 output out of the box.

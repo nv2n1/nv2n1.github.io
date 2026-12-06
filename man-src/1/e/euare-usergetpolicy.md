@@ -5,7 +5,7 @@ name: "euare-usergetpolicy"
 section: "1"
 letter: "e"
 url: "/docs/linux/man/1-euare-usergetpolicy/"
-description: "euare-usergetpolicy – Display a user’s policy"
+description: "euare-usergetpolicy – Display a user's policy"
 ---
 
 <p> euare-usergetpolicy &#8211; Display a user&#8217;s policy</p>

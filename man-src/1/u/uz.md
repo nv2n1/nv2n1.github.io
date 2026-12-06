@@ -5,7 +5,7 @@ name: "uz"
 section: "1"
 letter: "u"
 url: "/docs/linux/man/1-uz/"
-description: "uz – gunzips and extracts a gzip’d tar’d archive"
+description: "uz – gunzips and extracts a gzip'd tar'd archive"
 ---
 
 <p> uz &#8211; gunzips and extracts a gzip&#8217;d tar&#8217;d archive </p>

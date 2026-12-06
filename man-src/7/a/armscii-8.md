@@ -30,7 +30,7 @@ description: "armscii-8 – Armenian character set encoded in octal, decimal, an
 <td>240</td>
 <td>160</td>
 <td>A0</td>
-<td ALIGN=center> </td>
+<td ALIGN=center> </td>
 <td>NO-BREAK SPACE
 </td>
 </tr>
@@ -134,7 +134,7 @@ description: "armscii-8 – Armenian character set encoded in octal, decimal, an
 <td>256</td>
 <td>174</td>
 <td>AE</td>
-<td ALIGN=center>…</td>
+<td ALIGN=center>...</td>
 <td>HORIZONTAL ELLIPSIS
 </td>
 </tr>

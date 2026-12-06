@@ -23,13 +23,13 @@ sudo apt install gnome-tweaks    # Ubuntu
 Open GNOME Tweaks and navigate to:
 
 1.  **Appearance** section
-2.  Under “Fonts”, you’ll find options for:
+2.  Under "Fonts", you'll find options for:
     - **Interface Text**: Font used in GNOME Shell UI elements
     - **Document Text**: Default font for documents
     - **Monospace Text**: Fixed-width font for terminal and code
     - **Legacy Window Title Text**: Title bar font (for non-headerbar apps)
 
-Change the Interface Text font to affect GNOME Shell’s top bar, calendar, notifications, and system dialogs.
+Change the Interface Text font to affect GNOME Shell's top bar, calendar, notifications, and system dialogs.
 
 ## Using dconf for Direct Configuration
 

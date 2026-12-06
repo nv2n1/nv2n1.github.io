@@ -16,7 +16,7 @@ VMware Player and VirtualBox are two free virtualization platforms that run on L
 
 ### Install VMware Player
 
-Download the installer bundle from <a href="https://www.vmware.com/products/player/" rel="nofollow noopener" target="_blank">VMware’s website</a>. The filename follows the pattern `VMware-Player-<version>.x86_64.bundle`.
+Download the installer bundle from <a href="https://www.vmware.com/products/player/" rel="nofollow noopener" target="_blank">VMware's website</a>. The filename follows the pattern `VMware-Player-<version>.x86_64.bundle`.
 
 Before running the installer, install the kernel headers and development packages:
 
@@ -46,11 +46,11 @@ To open a specific virtual machine directly:
 vmplayer /path/to/virtual/machine/config.vmx
 ```
 
-The `.vmx` file is the virtual machine configuration file located in the VM’s directory.
+The `.vmx` file is the virtual machine configuration file located in the VM's directory.
 
 ### Uninstall VMware Player
 
-Use VMware’s installer tool to remove the application:
+Use VMware's installer tool to remove the application:
 
 ``` bash
 sudo vmware-installer --uninstall-product vmware-player
@@ -62,7 +62,7 @@ This provides a GUI-based uninstall process that handles kernel module cleanup.
 
 ### Install VirtualBox
 
-VirtualBox is available through Fedora’s official repositories and through Oracle’s repository. The official Fedora packages are preferred for most users.
+VirtualBox is available through Fedora's official repositories and through Oracle's repository. The official Fedora packages are preferred for most users.
 
 Install directly with DNF:
 
@@ -88,7 +88,7 @@ Log out and back in for group membership to take effect.
 
 ### Important: UEFI Secure Boot
 
-On Fedora systems with UEFI Secure Boot enabled, you may see “Kernel driver not installed” errors. If VirtualBox complains about the kernel driver, you’ll need to either disable Secure Boot in your BIOS/UEFI firmware or sign the VirtualBox kernel modules. Most users find disabling Secure Boot for local VMs is the simpler approach.
+On Fedora systems with UEFI Secure Boot enabled, you may see "Kernel driver not installed" errors. If VirtualBox complains about the kernel driver, you'll need to either disable Secure Boot in your BIOS/UEFI firmware or sign the VirtualBox kernel modules. Most users find disabling Secure Boot for local VMs is the simpler approach.
 
 ### Run VirtualBox
 
@@ -104,7 +104,7 @@ To start a specific virtual machine from the command line:
 VBoxManage startvm "name_of_the_virtual_machine"
 ```
 
-Use the exact VM name as shown in VirtualBox’s VM list. Add `--type headless` to run without a GUI window:
+Use the exact VM name as shown in VirtualBox's VM list. Add `--type headless` to run without a GUI window:
 
 ``` bash
 VBoxManage startvm "name_of_the_virtual_machine" --type headless
@@ -132,7 +132,7 @@ sudo dnf remove VirtualBox-guest-additions VirtualBox-extpack
 
 ## Performance and Feature Comparison
 
-VMware Player generally delivers better performance on CPU-intensive workloads, particularly with nested virtualization. VirtualBox offers easier setup, better integration with open-source ecosystems, and simpler VM management through both GUI and command line. VirtualBox’s VBoxManage CLI tool is more flexible than VMware’s equivalents for scripting and automation.
+VMware Player generally delivers better performance on CPU-intensive workloads, particularly with nested virtualization. VirtualBox offers easier setup, better integration with open-source ecosystems, and simpler VM management through both GUI and command line. VirtualBox's VBoxManage CLI tool is more flexible than VMware's equivalents for scripting and automation.
 
 For most Linux-based development and testing, VirtualBox is the practical choice. For production workloads or performance-critical applications, VMware Player (or VMware Workstation Pro on supported systems) may be worth considering.
 

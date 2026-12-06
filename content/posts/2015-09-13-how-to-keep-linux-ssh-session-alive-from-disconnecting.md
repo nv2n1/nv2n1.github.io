@@ -22,7 +22,7 @@ Add to `~/.ssh/config`:
         ServerAliveInterval 60
         ServerAliveCountMax 3
 
-`ServerAliveInterval 60` sends a keep-alive packet every 60 seconds. `ServerAliveCountMax 3` means the connection drops after 3 missed responses (180 seconds total), preventing hung sessions. Adjust the interval based on your firewall’s idle timeout: common values are 60, 120, or 300 seconds.
+`ServerAliveInterval 60` sends a keep-alive packet every 60 seconds. `ServerAliveCountMax 3` means the connection drops after 3 missed responses (180 seconds total), preventing hung sessions. Adjust the interval based on your firewall's idle timeout: common values are 60, 120, or 300 seconds.
 
 For a single connection without editing config:
 
@@ -71,13 +71,13 @@ Existing connections retain their original parameters: only new connections pick
 
 **Less stable connections** (VPN, mobile, wireless): Use `ServerAliveInterval 60` or `120`. Shorter intervals catch disconnects faster but increase bandwidth usage slightly.
 
-**Long-running commands**: Keep-alive messages don’t interfere with active sessions. The interval only matters during idle time.
+**Long-running commands**: Keep-alive messages don't interfere with active sessions. The interval only matters during idle time.
 
-**Jump hosts/bastion servers**: Configure keep-alive on both the bastion’s sshd and your client config: multiple network hops compound connection instability.
+**Jump hosts/bastion servers**: Configure keep-alive on both the bastion's sshd and your client config: multiple network hops compound connection instability.
 
 ## Troubleshooting
 
-**Connection still drops despite configuration**: Your firewall or NAT gateway may have a lower idle timeout than your SSH keep-alive interval. Lower the interval below the gateway’s timeout: if it’s 5 minutes, use 4 minutes (240 seconds).
+**Connection still drops despite configuration**: Your firewall or NAT gateway may have a lower idle timeout than your SSH keep-alive interval. Lower the interval below the gateway's timeout: if it's 5 minutes, use 4 minutes (240 seconds).
 
 **TCPKeepAlive vs ServerAliveInterval**: `TCPKeepAlive` (enabled by default) relies on OS-level TCP keep-alive, which varies across networks. `ServerAliveInterval` sends SSH-level packets and is more reliable. Use `ServerAliveInterval` for predictable results across different environments.
 

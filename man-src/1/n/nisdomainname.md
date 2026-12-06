@@ -5,7 +5,7 @@ name: "nisdomainname"
 section: "1"
 letter: "n"
 url: "/docs/linux/man/1-nisdomainname/"
-description: "hostname – show or set the system’s host name domainname – show or set the system’s NIS/YP domain name ypdomainname – show or set the system’s NIS/YP domain name nisdomainname – show or set the sys..."
+description: "hostname – show or set the system's host name domainname – show or set the system's NIS/YP domain name ypdomainname – show or set the system's NIS/YP domain name nisdomainname – show or set the sys..."
 ---
 
 <p> hostname &#8211; show or set the system&#8217;s host name<br/>

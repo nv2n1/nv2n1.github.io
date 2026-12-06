@@ -163,8 +163,8 @@ int main() {
 
 **Process reparenting**: If a parent process exits before its children, the kernel automatically reparents those children to PID 1 (systemd on modern systems). Subsequent `getppid()` calls will return 1.
 
-**Containerized environments**: Within containers, PID 1 is typically the container init process (often `dumb-init` or the application itself), not the host’s systemd. `getppid()` will return the actual parent within the container namespace.
+**Containerized environments**: Within containers, PID 1 is typically the container init process (often `dumb-init` or the application itself), not the host's systemd. `getppid()` will return the actual parent within the container namespace.
 
 **Performance**: `getppid()` is a system call and adds minimal overhead. Reading from `/proc` involves disk I/O and is slower for bulk queries across many processes.
 
-For simple cases where you need the current process’s parent, `getppid()` is the right choice. For querying multiple processes or integrating with system monitoring, consider eBPF or `/proc` parsing approaches.
+For simple cases where you need the current process's parent, `getppid()` is the right choice. For querying multiple processes or integrating with system monitoring, consider eBPF or `/proc` parsing approaches.

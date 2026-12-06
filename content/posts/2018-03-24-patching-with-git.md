@@ -115,7 +115,7 @@ git apply --whitespace=error my-patch.patch
 
 ## Handling patch conflicts
 
-When patches don’t apply cleanly due to conflicting changes, resolve them manually:
+When patches don't apply cleanly due to conflicting changes, resolve them manually:
 
 ``` bash
 # After resolving conflicts in your editor
@@ -142,7 +142,7 @@ git add .
 git commit
 ```
 
-If you’re applying a series of patches and one fails, you have options:
+If you're applying a series of patches and one fails, you have options:
 
 ``` bash
 # Skip just that one patch and continue with the rest
@@ -227,4 +227,4 @@ git diff < my-patch.patch
 git apply --stat my-patch.patch
 ```
 
-If `git apply --check` reports errors, the patch won’t apply cleanly and you’ll need to manually adjust it or resolve conflicts during `git am`.
+If `git apply --check` reports errors, the patch won't apply cleanly and you'll need to manually adjust it or resolve conflicts during `git am`.

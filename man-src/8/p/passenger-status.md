@@ -4,7 +4,7 @@ name: "passenger-status"
 section: "8"
 letter: "p"
 url: "/docs/linux/man/8-passenger-status/"
-description: "passenger-status – inspect Phusion Passenger’s internal status"
+description: "passenger-status – inspect Phusion Passenger's internal status"
 ---
 
 <p>passenger-status &#8211; inspect Phusion Passenger&#8217;s internal status</p>

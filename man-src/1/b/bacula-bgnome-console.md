@@ -5,7 +5,7 @@ name: "bacula-bgnome-console"
 section: "1"
 letter: "b"
 url: "/docs/linux/man/1-bacula-bgnome-console/"
-description: "bgnome-console – Bacula’s management Console, GUI version."
+description: "bgnome-console – Bacula's management Console, GUI version."
 ---
 
 <p>&nbsp;<wbr>bgnome-console &#8211; Bacula&#8217;s management Console, GUI version. </p>

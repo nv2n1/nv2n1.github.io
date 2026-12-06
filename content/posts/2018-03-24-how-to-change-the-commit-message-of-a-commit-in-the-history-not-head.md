@@ -10,7 +10,7 @@ canonical: /how-to-change-the-commit-message-of-a-commit-in-the-history-not-head
 url: /how-to-change-the-commit-message-of-a-commit-in-the-history-not-head/
 ---
 
-When you need to change the commit message of a past commit that isn’t HEAD, `git commit --amend` alone won’t help. You’ll need to use interactive rebase to stop at that commit, amend it, and then continue. For the just-pushed HEAD case, see [changing a git commit message after pushing](/changing-a-git-commit-message-after-i-have-pushed-it-to-the-server/).
+When you need to change the commit message of a past commit that isn't HEAD, `git commit --amend` alone won't help. You'll need to use interactive rebase to stop at that commit, amend it, and then continue. For the just-pushed HEAD case, see [changing a git commit message after pushing](/changing-a-git-commit-message-after-i-have-pushed-it-to-the-server/).
 
 ## Interactive Rebase to Edit a Commit
 
@@ -20,7 +20,7 @@ The core approach is `git rebase -i` with the commit hash. Say your target commi
 git rebase -i 2b8ed^
 ```
 
-The `^` means “the parent of this commit”: rebase will start from there and let you modify `2b8ed` itself.
+The `^` means "the parent of this commit": rebase will start from there and let you modify `2b8ed` itself.
 
 Your editor will open with a list of commits. Find the line with `2b8ed` and change `pick` to `edit`:
 
@@ -42,7 +42,7 @@ Edit the message in your editor, save, and exit. Then resume the rebase:
 git rebase --continue
 ```
 
-Git will replay all commits that came after `2b8ed` on top of your amended version. If there are no conflicts, the rebase completes automatically and you’re done.
+Git will replay all commits that came after `2b8ed` on top of your amended version. If there are no conflicts, the rebase completes automatically and you're done.
 
 ## Handling Conflicts
 

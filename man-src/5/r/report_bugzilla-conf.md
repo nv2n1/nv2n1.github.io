@@ -4,7 +4,7 @@ name: "report_bugzilla-conf"
 section: "5"
 letter: "r"
 url: "/docs/linux/man/5-report_bugzilla-conf/"
-description: "report_Bugzilla.conf – libreport’s configuration file for ‘report_Bugzilla’ events."
+description: "report_Bugzilla.conf – libreport's configuration file for 'report_Bugzilla' events."
 ---
 
 <p>report_Bugzilla.conf &#8211; libreport&#8217;s configuration file for &#8216;report_Bugzilla&#8217; events.</p>

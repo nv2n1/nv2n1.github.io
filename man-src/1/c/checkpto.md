@@ -5,7 +5,7 @@ name: "checkpto"
 section: "1"
 letter: "c"
 url: "/docs/linux/man/1-checkpto/"
-description: "checkpto – Helper program for Hugin’s Makefile assistant"
+description: "checkpto – Helper program for Hugin's Makefile assistant"
 ---
 
 <p> checkpto &#8211; Helper program for Hugin&#8217;s Makefile assistant </p>

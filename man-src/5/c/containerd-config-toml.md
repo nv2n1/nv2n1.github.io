@@ -15,7 +15,7 @@ description: "containerd-config.toml – configuration file for containerd"
 <h2>Format</h2>
 <dl>
 <dt><code>version</code></dt>
-<dd>The version field in the config file specifies the config’s version. If no version number is specified inside the config file then it is assumed to be a version 1 config and parsed as such. Please use version = 2 to enable version 2 config as version 1 has been deprecated. </dd>
+<dd>The version field in the config file specifies the config's version. If no version number is specified inside the config file then it is assumed to be a version 1 config and parsed as such. Please use version = 2 to enable version 2 config as version 1 has been deprecated. </dd>
 <dt><code>root</code></dt>
 <dd>The root directory for containerd metadata. (Default: &quot;/var/lib/containerd&quot;) </dd>
 <dt><code>state</code></dt>

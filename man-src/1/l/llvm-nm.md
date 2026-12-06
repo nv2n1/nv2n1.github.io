@@ -5,7 +5,7 @@ name: "llvm-nm"
 section: "1"
 letter: "l"
 url: "/docs/linux/man/1-llvm-nm/"
-description: "llvm-nm – list LLVM bitcode file’s symbol table"
+description: "llvm-nm – list LLVM bitcode file's symbol table"
 ---
 
 <p> llvm-nm &#8211; list LLVM bitcode file&#8217;s symbol table </p>

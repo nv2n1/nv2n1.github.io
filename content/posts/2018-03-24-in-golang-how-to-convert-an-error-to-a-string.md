@@ -10,7 +10,7 @@ canonical: /in-golang-how-to-convert-an-error-to-a-string/
 url: /in-golang-how-to-convert-an-error-to-a-string/
 ---
 
-Error handling is fundamental to Go development. Often you’ll need to convert an error to a string for logging, displaying to users, or including in API responses. Go provides several straightforward approaches.
+Error handling is fundamental to Go development. Often you'll need to convert an error to a string for logging, displaying to users, or including in API responses. Go provides several straightforward approaches.
 
 ### Using the Error() Method
 
@@ -74,7 +74,7 @@ func main() {
 }
 ```
 
-This produces structured JSON output that’s easy to parse in log aggregation systems:
+This produces structured JSON output that's easy to parse in log aggregation systems:
 
 ``` json
 {"time":"2026-01-15T10:30:45.123Z","level":"ERROR","msg":"Failed to open file","error":"open missing.txt: no such file or directory"}

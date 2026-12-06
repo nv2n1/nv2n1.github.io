@@ -4,7 +4,7 @@ name: "xkbchangedeviceinfo"
 section: "3"
 letter: "x"
 url: "/docs/linux/man/3-xkbchangedeviceinfo/"
-description: "XkbChangeDeviceInfo – Update the server’s description of a device with the changes noted in an XkbDeviceChangesRec"
+description: "XkbChangeDeviceInfo – Update the server's description of a device with the changes noted in an XkbDeviceChangesRec"
 ---
 
 <p>XkbChangeDeviceInfo &#8211; Update the server&#8217;s description of a device with the changes noted in an XkbDeviceChangesRec </p>

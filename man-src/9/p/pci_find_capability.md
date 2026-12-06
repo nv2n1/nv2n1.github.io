@@ -4,7 +4,7 @@ name: "pci_find_capability"
 section: "9"
 letter: "p"
 url: "/docs/linux/man/9-pci_find_capability/"
-description: "pci_find_capability – query for devices’ capabilities"
+description: "pci_find_capability – query for devices' capabilities"
 ---
 
 <p>pci_find_capability &#8211; query for devices&#8217; capabilities</p>

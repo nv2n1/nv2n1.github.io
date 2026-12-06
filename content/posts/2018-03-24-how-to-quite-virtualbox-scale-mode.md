@@ -10,7 +10,7 @@ canonical: /how-to-quite-virtualbox-scale-mode/
 url: /how-to-quite-virtualbox-scale-mode/
 ---
 
-VirtualBox’s scaled mode stretches the guest display to fill your host window, but it can distort the image or make it harder to work with. If you need to switch back to normal windowed mode, you have a few options.
+VirtualBox's scaled mode stretches the guest display to fill your host window, but it can distort the image or make it harder to work with. If you need to switch back to normal windowed mode, you have a few options.
 
 ## Using the Keyboard Shortcut
 
@@ -22,7 +22,7 @@ Press and release the right Ctrl key, then press C. This toggles you out of scal
 
 ## Using the Menu
 
-If the keyboard shortcut doesn’t work or you prefer menus, go to:
+If the keyboard shortcut doesn't work or you prefer menus, go to:
 
     View > Scaled Mode
 
@@ -41,14 +41,14 @@ Scaled mode is useful when you want to see more of your guest desktop, but it ca
 
 ## Troubleshooting
 
-If you’re stuck in scaled mode and the keyboard shortcut isn’t working:
+If you're stuck in scaled mode and the keyboard shortcut isn't working:
 
-1.  Make sure you’re using the correct Ctrl key (right side of keyboard)
+1.  Make sure you're using the correct Ctrl key (right side of keyboard)
 2.  Ensure the VM window has focus before trying the shortcut
-3.  Try the View menu instead: it’s always accessible
-4.  If Guest Additions aren’t installed, some shortcuts may not work properly; install them for better integration
+3.  Try the View menu instead: it's always accessible
+4.  If Guest Additions aren't installed, some shortcuts may not work properly; install them for better integration
 
-Guest Additions also improve mouse integration and allow seamless mode, so it’s worth installing even if you’re just using basic windowed mode.
+Guest Additions also improve mouse integration and allow seamless mode, so it's worth installing even if you're just using basic windowed mode.
 
 ## Preventing Accidental Entry
 

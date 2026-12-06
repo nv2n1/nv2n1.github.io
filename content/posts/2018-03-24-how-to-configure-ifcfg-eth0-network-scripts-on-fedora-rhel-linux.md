@@ -14,7 +14,7 @@ The `/etc/sysconfig/network-scripts/` directory contains network configuration f
 
 ## Basic Static IP Configuration
 
-Here’s a typical `ifcfg-eth0` file for a static IP setup:
+Here's a typical `ifcfg-eth0` file for a static IP setup:
 
     DEVICE=eth0
     TYPE=Ethernet
@@ -131,7 +131,7 @@ Modern RHEL 9+ and recent Fedora versions default to NetworkManager. However, if
 - Used in certain enterprise deployments with strict configuration management
 - Necessary for complex bonding or bridging setups in some environments
 
-For new deployments, prefer NetworkManager’s nmcli or YAML-based netplan configurations, but understanding ifcfg files remains important for system administration across RHEL/Fedora infrastructure.
+For new deployments, prefer NetworkManager's nmcli or YAML-based netplan configurations, but understanding ifcfg files remains important for system administration across RHEL/Fedora infrastructure.
 
 ## Troubleshooting Common Issues
 

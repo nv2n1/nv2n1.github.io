@@ -10,7 +10,7 @@ canonical: /how-to-set-internet-explorers-proxy-in-command-line-on-windows-7/
 url: /how-to-set-internet-explorers-proxy-in-command-line-on-windows-7/
 ---
 
-For any current Windows system, `netsh winhttp` is the standard command-line tool for proxy configuration. WinHTTP handles system-level proxy settings used by Windows Update, built-in applications, and services that don’t rely on browser-specific configuration.
+For any current Windows system, `netsh winhttp` is the standard command-line tool for proxy configuration. WinHTTP handles system-level proxy settings used by Windows Update, built-in applications, and services that don't rely on browser-specific configuration.
 
 ### Set a proxy with bypass list
 
@@ -38,7 +38,7 @@ This removes all proxy configuration and routes traffic directly.
 
 ## Legacy Internet Explorer Configuration (Registry-Based)
 
-If you’re maintaining older systems with Internet Explorer, direct registry modification is the most reliable approach. Modern `SetProxy` utilities are unsupported.
+If you're maintaining older systems with Internet Explorer, direct registry modification is the most reliable approach. Modern `SetProxy` utilities are unsupported.
 
 ### Enable proxy in IE
 
@@ -71,7 +71,7 @@ On Windows 7 or later, import existing IE proxy configuration into WinHTTP:
 netsh winhttp import proxy source=ie
 ```
 
-This copies IE’s proxy settings to the system-wide WinHTTP configuration. Useful when transitioning from browser-level to system-level proxy handling.
+This copies IE's proxy settings to the system-wide WinHTTP configuration. Useful when transitioning from browser-level to system-level proxy handling.
 
 ## Verifying Proxy Configuration
 
@@ -99,7 +99,7 @@ reg query "HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Internet 
 
 ### Authenticated proxies
 
-Command-line tools don’t directly support proxy authentication credentials. Instead, use one of these approaches:
+Command-line tools don't directly support proxy authentication credentials. Instead, use one of these approaches:
 
 - **PAC files**: Deploy a proxy auto-config file and point to it via `netsh`:
 

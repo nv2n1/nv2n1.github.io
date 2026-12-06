@@ -115,7 +115,7 @@ The file loading order differs between login and non-login shells:
 
 \*\*Non-login shell\*\* (e.g. script execution) reads: `/etc/csh.cshrc` → `~/.cshrc`
 
-Put environment variables in `~/.cshrc` to ensure they’re available in all shell types. Put login-specific setup (like terminal configuration) in `~/.login`.
+Put environment variables in `~/.cshrc` to ensure they're available in all shell types. Put login-specific setup (like terminal configuration) in `~/.login`.
 
 \## Unsetting Variables
 
@@ -133,14 +133,14 @@ unset prompt
 
 \## Important Differences from Bash
 
-If you’re coming from bash, these differences catch people out:
+If you're coming from bash, these differences catch people out:
 
 – csh uses `setenv` instead of `export`
 – csh uses `unsetenv` instead of `unset` (for env vars)
-– csh syntax doesn’t support `VARIABLE=value` at the shell prompt (that’s a POSIX shell feature)
+– csh syntax doesn't support `VARIABLE=value` at the shell prompt (that's a POSIX shell feature)
 – Variable references require `$` prefix
 – No `export` command: use `setenv` directly
-– No inline variable assignment like bash’s `VAR=val command`
+– No inline variable assignment like bash's `VAR=val command`
 
 Quick reference for common bash-to-csh translations:
 
@@ -175,4 +175,4 @@ alias gs 'git status'
 
 \## Why Still Use csh?
 
-While csh and tcsh are less common than bash in modern deployments, they’re still present on BSD systems (FreeBSD and OpenBSD default to csh/tcsh) and some legacy Unix environments. tcsh offers improved features like history expansion and command-line editing compared to original csh, making it a reasonable choice for interactive use despite its scripting limitations. For scripting, bash or sh is generally preferred due to better POSIX compliance.
+While csh and tcsh are less common than bash in modern deployments, they're still present on BSD systems (FreeBSD and OpenBSD default to csh/tcsh) and some legacy Unix environments. tcsh offers improved features like history expansion and command-line editing compared to original csh, making it a reasonable choice for interactive use despite its scripting limitations. For scripting, bash or sh is generally preferred due to better POSIX compliance.

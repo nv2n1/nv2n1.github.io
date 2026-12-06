@@ -13,7 +13,7 @@ rmdtovbox - isdn voice box (converter backend)
 
  
 
- This is the real converter, the backend. Don’t call it directly; call it by one of its other names: autovbox, vboxtoau or vboxmode.
+ This is the real converter, the backend. Don't call it directly; call it by one of its other names: autovbox, vboxtoau or vboxmode.
 
 <h2>SEE ALSO</h2>
 

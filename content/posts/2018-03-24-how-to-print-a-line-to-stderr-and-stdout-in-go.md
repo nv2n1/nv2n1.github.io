@@ -102,7 +102,7 @@ This approach is useful when you need to bypass the buffering or formatting of h
 
 ## Practical Example: Error Handling
 
-Here’s a real-world pattern that separates informational and error output:
+Here's a real-world pattern that separates informational and error output:
 
 ``` go
 package main
@@ -148,9 +148,9 @@ When running this in a shell, you can capture each stream separately:
 
 **Use STDOUT for normal operation output**: data your application intentionally produces that users or downstream processes need. In container environments, this flows to standard logging systems (Docker logs, Kubernetes logs, journald).
 
-**Use STDERR for diagnostics and errors**: warnings, errors, debug information, and status messages that don’t belong in application output. Separating these streams allows operators to filter or handle them differently.
+**Use STDERR for diagnostics and errors**: warnings, errors, debug information, and status messages that don't belong in application output. Separating these streams allows operators to filter or handle them differently.
 
-**Avoid mixing concerns**: don’t write error messages to STDOUT. This breaks log parsing and makes it harder for monitoring systems to distinguish problems from normal operation.
+**Avoid mixing concerns**: don't write error messages to STDOUT. This breaks log parsing and makes it harder for monitoring systems to distinguish problems from normal operation.
 
 **Consider structured logging**: for production applications, use packages like `slog` (Go 1.21+) or third-party libraries like `zap` or `logrus`. They support JSON output, structured fields, and log levels, which are critical in cloud and containerized deployments:
 

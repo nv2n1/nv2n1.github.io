@@ -20,7 +20,7 @@ The standard approach combines awk to calculate line length with sort to order t
 awk '{ print length(), $0 | "sort -n" }' /path/to/text/file
 ```
 
-This pipes each line’s length followed by the line itself to sort, which orders them numerically by the length prefix.
+This pipes each line's length followed by the line itself to sort, which orders them numerically by the length prefix.
 
 To output only the original lines without the length numbers:
 

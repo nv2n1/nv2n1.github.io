@@ -54,19 +54,19 @@ USB technology continues evolving with each generation delivering significant sp
 
 ## Identifying USB Versions
 
-USB version can often be identified visually by connector color, though this isn’t always reliable:
+USB version can often be identified visually by connector color, though this isn't always reliable:
 
 | Standard | Connector Color | Notes |
 |----|----|----|
 | USB 2.0 | Black interior | Legacy |
 | USB 3.0/3.1 Gen 1 | Blue interior | Type-A only |
-| USB 3.1 Gen 2 | Red interior | Type-A only, often labeled “SuperSpeed+” |
+| USB 3.1 Gen 2 | Red interior | Type-A only, often labeled "SuperSpeed+" |
 | USB 3.2 | Teal interior | Type-A, rare in practice |
 | USB-C | Flat, reversible | Can carry any USB 3.x or USB4 standard |
 
 **Always verify against device specifications and labeling rather than relying solely on connector color.**
 
-## Checking Your System’s USB Capabilities
+## Checking Your System's USB Capabilities
 
 ### List USB Controllers and Devices
 
@@ -121,7 +121,7 @@ Example tree view:
         |__ Port 1: Dev 2, If 0, Class=Mass Storage, Driver=usb-storage, 5000M
         |__ Port 5: Dev 3, If 0, Class=Wireless, Driver=bluetooth, 480M
 
-Check a specific device’s negotiated speed:
+Check a specific device's negotiated speed:
 
 ``` bash
 lsusb -v -d 0951:1666 | grep -A 2 "bcdUSB"
@@ -249,9 +249,9 @@ Common quirks and their effects:
 
 Older server BIOS versions may have incomplete or buggy xHCI implementations. Firmware updates often resolve speed negotiation issues:
 
-1.  Check your motherboard manufacturer’s support page for BIOS/firmware updates
+1.  Check your motherboard manufacturer's support page for BIOS/firmware updates
 2.  Download the firmware file
-3.  Flash via BIOS menu (typically F2, Del, or F12 at boot: check your system’s prompt)
+3.  Flash via BIOS menu (typically F2, Del, or F12 at boot: check your system's prompt)
 4.  Reboot and verify with `dmesg | grep xhci` that initialization messages have changed
 
 ### Test with Different Port

@@ -4,7 +4,7 @@ name: "pmunitsstr"
 section: "3"
 letter: "p"
 url: "/docs/linux/man/3-pmunitsstr/"
-description: "pmUnitsStr, pmUnitsStr_r – convert a performance metric’s units into a string"
+description: "pmUnitsStr, pmUnitsStr_r – convert a performance metric's units into a string"
 ---
 
 <p><code>pmUnitsStr</code>, <code>pmUnitsStr_r &#8211; convert a performance metric&#8217;s units into a string </code></p>

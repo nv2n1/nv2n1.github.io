@@ -20,7 +20,7 @@ SET column_name = REPLACE(column_name, 'old_string', 'new_string')
 WHERE column_name LIKE '%old_string%';
 ```
 
-The `WHERE` clause isn’t required, but including it significantly improves performance by limiting the scan to rows that actually contain the target string.
+The `WHERE` clause isn't required, but including it significantly improves performance by limiting the scan to rows that actually contain the target string.
 
 ## Practical Examples
 
@@ -57,7 +57,7 @@ Run this query repeatedly until no rows are affected.
 
 **Case-insensitive replacement:**
 
-MySQL’s `REPLACE()` is case-sensitive by default. For case-insensitive matching, combine with `BINARY` or use `COLLATE`:
+MySQL's `REPLACE()` is case-sensitive by default. For case-insensitive matching, combine with `BINARY` or use `COLLATE`:
 
 ``` sql
 UPDATE pages
@@ -115,7 +115,7 @@ WHERE id IN (SELECT id FROM inventory WHERE status = 'inactive');
 
 ## JSON/Structured Data
 
-If you’re working with JSON columns in MySQL 5.7+, `REPLACE()` still works on the entire JSON string, but use `JSON_SET()` or `JSON_REPLACE()` for targeted updates within JSON objects:
+If you're working with JSON columns in MySQL 5.7+, `REPLACE()` still works on the entire JSON string, but use `JSON_SET()` or `JSON_REPLACE()` for targeted updates within JSON objects:
 
 ``` sql
 UPDATE config

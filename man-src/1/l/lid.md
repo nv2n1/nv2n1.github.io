@@ -5,7 +5,7 @@ name: "lid"
 section: "1"
 letter: "l"
 url: "/docs/linux/man/1-lid/"
-description: "lid – Display user’s groups or group’s users"
+description: "lid – Display user's groups or group's users"
 ---
 
 <p> lid &#8211; Display user&#8217;s groups or group&#8217;s users</p>

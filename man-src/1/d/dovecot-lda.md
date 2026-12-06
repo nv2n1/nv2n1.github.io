@@ -5,7 +5,7 @@ name: "dovecot-lda"
 section: "1"
 letter: "d"
 url: "/docs/linux/man/1-dovecot-lda/"
-description: "dovecot-lda – Dovecot’s local mail delivery agent"
+description: "dovecot-lda – Dovecot's local mail delivery agent"
 ---
 
 <p> dovecot-lda &#8211; Dovecot&#8217;s local mail delivery agent</p>

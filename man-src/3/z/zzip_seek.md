@@ -4,7 +4,7 @@ name: "zzip_seek"
 section: "3"
 letter: "z"
 url: "/docs/linux/man/3-zzip_seek/"
-description: "zzip_seek, zzip_seek32 – …"
+description: "zzip_seek, zzip_seek32 – ..."
 ---
 
 <p>zzip_seek, zzip_seek32 &#8211; &#8230;</p>

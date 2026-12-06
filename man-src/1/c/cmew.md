@@ -5,7 +5,7 @@ name: "cmew"
 section: "1"
 letter: "c"
 url: "/docs/linux/man/1-cmew/"
-description: "cmew – create Mew’s database file"
+description: "cmew – create Mew's database file"
 ---
 
 <p> cmew &#8211; create Mew&#8217;s database file</p>

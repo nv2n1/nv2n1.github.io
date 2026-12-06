@@ -41,7 +41,7 @@ chmod -R 755 /path/to/your/q2a/qa-plugins/q2a-share
 After installation, log in to your Q2A admin panel:
 
 1.  Navigate to **Admin → Plugins**
-2.  Locate the “Q2A Share” plugin in the list
+2.  Locate the "Q2A Share" plugin in the list
 3.  Click the plugin name or settings icon to configure it
 4.  Select which social networks to enable (typically Facebook, Twitter/X, LinkedIn, WhatsApp, Email, etc.)
 5.  Configure display options if available (position, styling, which post types show sharing)
@@ -49,7 +49,7 @@ After installation, log in to your Q2A admin panel:
 
 ## Verifying Installation
 
-Clear your site’s cache after installing or updating the plugin:
+Clear your site's cache after installing or updating the plugin:
 
 - If using Redis or Memcached, flush from your cache backend
 - Clear browser cache or check the site in incognito mode
@@ -69,19 +69,19 @@ Visit a question or answer page and verify the social share icons appear in the 
 **Styling issues:**
 
 - Some Q2A themes may have CSS conflicts with plugin styles
-- Check your browser’s developer console (F12) for JavaScript errors
+- Check your browser's developer console (F12) for JavaScript errors
 - Try a different theme temporarily to isolate the issue
 
 **Missing social networks:**
 
 - Some networks may require additional configuration or API keys depending on plugin version
-- Check the plugin’s GitHub repository issues for network-specific requirements
+- Check the plugin's GitHub repository issues for network-specific requirements
 
 ## Alternative Approaches
 
-If the Q2A Share plugin doesn’t meet your needs or is incompatible with your Q2A version, consider:
+If the Q2A Share plugin doesn't meet your needs or is incompatible with your Q2A version, consider:
 
-- **Custom social buttons via theme**: Add HTML/CSS directly to your theme’s template files for simple share buttons
+- **Custom social buttons via theme**: Add HTML/CSS directly to your theme's template files for simple share buttons
 - **AddToAny plugin**: A more feature-rich alternative with extensive social network support
 - **Manual implementation**: Use social network SDKs directly if you need fine-grained control
 

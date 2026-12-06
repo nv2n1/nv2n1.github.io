@@ -4,7 +4,7 @@ name: "bconsole"
 section: "8"
 letter: "b"
 url: "/docs/linux/man/8-bconsole/"
-description: "bconsole – Bacula’s management Console"
+description: "bconsole – Bacula's management Console"
 ---
 
 <p>&nbsp;<wbr>bconsole &#8211; Bacula&#8217;s management Console</p>

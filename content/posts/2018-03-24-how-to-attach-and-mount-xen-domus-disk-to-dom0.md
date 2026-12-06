@@ -10,11 +10,11 @@ canonical: /how-to-attach-and-mount-xen-domus-disk-to-dom0/
 url: /how-to-attach-and-mount-xen-domus-disk-to-dom0/
 ---
 
-There are times when you need direct access to a DomU’s disk from Dom0, for recovery, backup, or maintenance. This is straightforward with Xen’s block device tools, though the commands have evolved depending on your Xen version.
+There are times when you need direct access to a DomU's disk from Dom0, for recovery, backup, or maintenance. This is straightforward with Xen's block device tools, though the commands have evolved depending on your Xen version.
 
 ### Attaching the Disk
 
-The method depends on which Xen toolstack you’re using.
+The method depends on which Xen toolstack you're using.
 
 **With xl (Xen 4.1+, recommended):**
 
@@ -47,7 +47,7 @@ fdisk -l /dev/xvda
 parted /dev/xvda print
 ```
 
-For example, if the DomU had `/dev/xvda1` as /boot and `/dev/xvda2` as /, you’ll see:
+For example, if the DomU had `/dev/xvda1` as /boot and `/dev/xvda2` as /, you'll see:
 
 ``` bash
 xvda
@@ -72,7 +72,7 @@ fsck /dev/xvda2     # Fix errors
 mount /dev/xvda2 /mnt/xvda2
 ```
 
-For read-only access (safer when you’re just examining):
+For read-only access (safer when you're just examining):
 
 ``` bash
 mount -o ro /dev/xvda2 /mnt/xvda2
@@ -86,7 +86,7 @@ When done, unmount cleanly:
 umount /mnt/xvda2
 ```
 
-If the device is busy, find what’s using it:
+If the device is busy, find what's using it:
 
 ``` bash
 lsof /mnt/xvda2
@@ -148,7 +148,7 @@ vgs
 lvs
 ```
 
-If the VG isn’t visible, activate it:
+If the VG isn't visible, activate it:
 
 ``` bash
 vgchange -ay vg_xen
@@ -156,7 +156,7 @@ vgchange -ay vg_xen
 
 ## 2026 Best Practices
 
-This article extends “How to Attach and Mount a Xen DomU Disk in Dom0” with practical guidance. Modern development practices emphasize security, performance, and maintainability. Follow these guidelines to build robust, production-ready systems.
+This article extends "How to Attach and Mount a Xen DomU Disk in Dom0" with practical guidance. Modern development practices emphasize security, performance, and maintainability. Follow these guidelines to build robust, production-ready systems.
 
 ### Additional Resources
 

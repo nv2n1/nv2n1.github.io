@@ -10,7 +10,7 @@ canonical: /release-notes-for-linux-v1-0/
 url: /release-notes-for-linux-v1-0/
 ---
 
-This document preserves the original Linux 1.0 release notes (source: linux-1.0.tar.gz), released in March 1994. It’s a snapshot of early Linux kernel development and shows the rapid pace of improvement during the pre-1.0 era. The original ASCII formatted version appears at the end of this post.
+This document preserves the original Linux 1.0 release notes (source: linux-1.0.tar.gz), released in March 1994. It's a snapshot of early Linux kernel development and shows the rapid pace of improvement during the pre-1.0 era. The original ASCII formatted version appears at the end of this post.
 
 ## Changes since 0.99 patchlevel 15
 
@@ -58,7 +58,7 @@ This document preserves the original Linux 1.0 release notes (source: linux-1.0.
 **Driver updates**:
 
 - Network drivers updated (Donald Becker)
-- Serial drivers updated (Theodore Ts’o)
+- Serial drivers updated (Theodore Ts'o)
 - 387 FPU emulation with improved trigonometric functions and exception handling, approaching real 486 behavior (Bill Metzenthen)
 - Network timer fixes and race condition elimination (Florian La Roche)
 - SCSI code improvements (Eric Youngdale, others)

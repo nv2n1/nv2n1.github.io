@@ -10,7 +10,7 @@ canonical: /how-to-get-file-size-in-python/
 url: /how-to-get-file-size-in-python/
 ---
 
-Getting a file’s size is a common task in Python. There are several ways to do it, depending on what you need and how much detail you want about the file.
+Getting a file's size is a common task in Python. There are several ways to do it, depending on what you need and how much detail you want about the file.
 
 ## Using os.path.getsize()
 
@@ -24,7 +24,7 @@ size_bytes = os.path.getsize(file_path)
 print(f"File size: {size_bytes} bytes")
 ```
 
-This returns the size in bytes. It raises `OSError` if the file doesn’t exist or isn’t accessible.
+This returns the size in bytes. It raises `OSError` if the file doesn't exist or isn't accessible.
 
 ## Using pathlib (Recommended)
 
@@ -42,7 +42,7 @@ This also raises `OSError` if the file is inaccessible, but gives you access to 
 
 ## Handling Errors
 
-Always handle the case where a file doesn’t exist:
+Always handle the case where a file doesn't exist:
 
 ``` python
 from pathlib import Path

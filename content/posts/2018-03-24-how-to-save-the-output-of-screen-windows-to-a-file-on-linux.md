@@ -30,11 +30,11 @@ screen -L -Logfile /var/log/myapp.log -S mysession
 
 ### Enable logging in an existing session
 
-If you’re already inside a screen session, toggle logging with `Ctrl+A` followed by `H`:
+If you're already inside a screen session, toggle logging with `Ctrl+A` followed by `H`:
 
     Ctrl+A H
 
-You’ll see a message like “Creating logfile ‘/path/to/screenlog.0′”. Press the same keys again to stop logging.
+You'll see a message like "Creating logfile '/path/to/screenlog.0′". Press the same keys again to stop logging.
 
 ### Configure logging in ~/.screenrc
 
@@ -60,7 +60,7 @@ To log only certain windows, toggle logging per-window. Enter a screen window an
 
 ### Rotation and cleanup
 
-Screen doesn’t handle log rotation automatically. Use `logrotate` to manage large log files:
+Screen doesn't handle log rotation automatically. Use `logrotate` to manage large log files:
 
 ``` bash
 cat > /etc/logrotate.d/screen <<EOF
@@ -77,7 +77,7 @@ EOF
 
 ### Alternative: Use tmux with logging
 
-If you’re considering `tmux` instead, capture pane output to a file:
+If you're considering `tmux` instead, capture pane output to a file:
 
 ``` bash
 tmux capture-pane -p -S -30 -t sessionname > /tmp/pane_output.txt
@@ -123,7 +123,7 @@ Logging adds minor disk I/O overhead but is negligible on modern systems. For hi
 du -sh /var/log/screen/
 ```
 
-Screen buffers output in memory before writing, so even rapid output doesn’t cause excessive writes. If you need real-time, line-by-line capture, pipe screen’s output to external tools like `tee` instead:
+Screen buffers output in memory before writing, so even rapid output doesn't cause excessive writes. If you need real-time, line-by-line capture, pipe screen's output to external tools like `tee` instead:
 
 ``` bash
 screen -S mysession -d -m bash -c "mycommand | tee /var/log/output.log"

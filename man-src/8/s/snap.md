@@ -221,7 +221,7 @@ description: "snap – Tool to interact with snaps"
 <dt><code>&#8211;private</code></dt>
 <dd>Search private snaps.</dd>
 <dt><code>&#8211;narrow</code></dt>
-<dd>Only search for snaps in “stable”.</dd>
+<dd>Only search for snaps in "stable".</dd>
 <dt><code>&#8211;section</code> [<i>=&quot;show-all-sections-please&quot;</i>] &lt;default: <i>&quot;no-section-specified&quot;</i>&gt;</dt>
 <dd>Restrict the search to a given section.</dd>
 <dt><code>&#8211;color</code> &lt;default: <i>&quot;auto&quot;</i>&gt;</dt>

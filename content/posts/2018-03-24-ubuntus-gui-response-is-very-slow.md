@@ -102,9 +102,9 @@ Return to the GUI:
 
 ## If performance is still poor
 
-For Ubuntu 24.04 LTS and newer, if the above doesn’t resolve the issue, consider these alternatives:
+For Ubuntu 24.04 LTS and newer, if the above doesn't resolve the issue, consider these alternatives:
 
-**Use XFCE instead of GNOME**: it’s significantly lighter on legacy hardware:
+**Use XFCE instead of GNOME**: it's significantly lighter on legacy hardware:
 
 ``` bash
 sudo apt install xubuntu-desktop

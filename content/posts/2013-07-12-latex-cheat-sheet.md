@@ -10,7 +10,7 @@ canonical: /latex-cheat-sheet/
 url: /latex-cheat-sheet/
 ---
 
-Every LaTeX document requires a basic framework. Here’s the minimum viable structure:
+Every LaTeX document requires a basic framework. Here's the minimum viable structure:
 
 ``` latex
 \documentclass{article}
@@ -77,7 +77,7 @@ For unnumbered sections, append an asterisk:
 \subsection*{Unnumbered Subsection}
 ```
 
-This applies to all heading levels. Unnumbered sections won’t appear in the table of contents by default.
+This applies to all heading levels. Unnumbered sections won't appear in the table of contents by default.
 
 ## Lists
 

@@ -4,7 +4,7 @@ name: "usb_deregister_dev"
 section: "9"
 letter: "u"
 url: "/docs/linux/man/9-usb_deregister_dev/"
-description: "usb_deregister_dev – deregister a USB device’s dynamic minor."
+description: "usb_deregister_dev – deregister a USB device's dynamic minor."
 ---
 
 <p>usb_deregister_dev &#8211; deregister a USB device&#8217;s dynamic minor.</p>

@@ -4,7 +4,7 @@ name: "idmap_ldap"
 section: "8"
 letter: "i"
 url: "/docs/linux/man/8-idmap_ldap/"
-description: "idmap_ldap – Samba’s idmap_ldap Backend for Winbind"
+description: "idmap_ldap – Samba's idmap_ldap Backend for Winbind"
 ---
 
 <p>idmap_ldap &#8211; Samba&#8217;s idmap_ldap Backend for Winbind</p>

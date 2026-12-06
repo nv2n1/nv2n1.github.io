@@ -20,7 +20,7 @@ Generate a CSR from your existing private key:
 openssl req -new -key ssl.key -out req.pem
 ```
 
-This creates `req.pem` containing your CSR, signed with the private key `ssl.key`. You’ll be prompted to enter certificate details interactively.
+This creates `req.pem` containing your CSR, signed with the private key `ssl.key`. You'll be prompted to enter certificate details interactively.
 
 ### Non-Interactive CSR Generation
 
@@ -93,7 +93,7 @@ Both commands should produce identical MD5 hashes if the CSR was generated from 
 
 ### Common Issues
 
-**CSR generation fails with “No such file or directory”**: Verify your private key path is correct and readable by your user.
+**CSR generation fails with "No such file or directory"**: Verify your private key path is correct and readable by your user.
 
 **CA rejects CSR for missing SANs**: Always include Subject Alternative Names, even if only specifying the primary domain. Most modern CAs require them.
 

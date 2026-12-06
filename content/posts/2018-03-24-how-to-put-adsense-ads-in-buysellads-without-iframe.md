@@ -10,11 +10,11 @@ canonical: /how-to-put-adsense-ads-in-buysellads-without-iframe/
 url: /how-to-put-adsense-ads-in-buysellads-without-iframe/
 ---
 
-BuySellAds wraps backfill ads in iframes by default, which violates Google AdSense’s terms of service. If you’re using AdSense as your backfill network, you need to inline the ad code directly on the page instead.
+BuySellAds wraps backfill ads in iframes by default, which violates Google AdSense's terms of service. If you're using AdSense as your backfill network, you need to inline the ad code directly on the page instead.
 
 ## The Problem
 
-Google AdSense explicitly prohibits serving ads within iframes on most placements. BuySellAds’ default behavior of wrapping backfill ads in iframes creates a direct conflict with this policy. Violating this can result in account suspension or permanent bans.
+Google AdSense explicitly prohibits serving ads within iframes on most placements. BuySellAds' default behavior of wrapping backfill ads in iframes creates a direct conflict with this policy. Violating this can result in account suspension or permanent bans.
 
 ## The Solution
 
@@ -37,7 +37,7 @@ This single line tells BuySellAds to render the backfill ad directly into the pa
 
 ## Example
 
-Here’s what your backfill ad code should look like:
+Here's what your backfill ad code should look like:
 
 ``` html
 <!--INLINE-->
@@ -56,15 +56,15 @@ Here’s what your backfill ad code should look like:
 
 ## Important Considerations
 
-**Verify compliance**: After implementing this change, test thoroughly to confirm the ads render inline and not in iframes. Use browser developer tools (F12) to inspect the DOM and verify there’s no iframe wrapper around your AdSense code.
+**Verify compliance**: After implementing this change, test thoroughly to confirm the ads render inline and not in iframes. Use browser developer tools (F12) to inspect the DOM and verify there's no iframe wrapper around your AdSense code.
 
-**AdSense policies**: Check Google AdSense’s current policies for your specific ad format. Responsive ads, fixed-size units, and native ads may have different requirements. Review the <a href="https://support.google.com/adsense/answer/48182" rel="nofollow noopener" target="_blank">AdSense program policies</a> directly.
+**AdSense policies**: Check Google AdSense's current policies for your specific ad format. Responsive ads, fixed-size units, and native ads may have different requirements. Review the <a href="https://support.google.com/adsense/answer/48182" rel="nofollow noopener" target="_blank">AdSense program policies</a> directly.
 
-**BuySellAds support**: If the `<!--INLINE-->` method doesn’t work or behaves unexpectedly, contact BuySellAds support directly. Ad network implementations change frequently, and they can confirm the current method for your account.
+**BuySellAds support**: If the `<!--INLINE-->` method doesn't work or behaves unexpectedly, contact BuySellAds support directly. Ad network implementations change frequently, and they can confirm the current method for your account.
 
-**Performance**: Inlining ads means they’ll execute in the main thread rather than an isolated iframe context. Monitor your page load performance to ensure this doesn’t cause cumulative layout shift or other Core Web Vitals issues.
+**Performance**: Inlining ads means they'll execute in the main thread rather than an isolated iframe context. Monitor your page load performance to ensure this doesn't cause cumulative layout shift or other Core Web Vitals issues.
 
-**Testing**: Use Google’s Ad Experience Report and PageSpeed Insights to verify your implementation complies with current policies before rolling out to production traffic.
+**Testing**: Use Google's Ad Experience Report and PageSpeed Insights to verify your implementation complies with current policies before rolling out to production traffic.
 
 ## Additional Tips and Best Practices
 

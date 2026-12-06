@@ -192,7 +192,7 @@ fi
 
 ## Best Practices
 
-**Prefer `[[ ]]` over `[ ]`:** The `[[ ]]` compound command is safer with unquoted variables, supports pattern matching, and handles special characters correctly. It’s bash-specific but standard in modern scripts:
+**Prefer `[[ ]]` over `[ ]`:** The `[[ ]]` compound command is safer with unquoted variables, supports pattern matching, and handles special characters correctly. It's bash-specific but standard in modern scripts:
 
 ``` bash
 # Safe: works even if $var contains spaces or special characters

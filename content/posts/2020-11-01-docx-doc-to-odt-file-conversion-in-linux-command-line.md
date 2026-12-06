@@ -36,7 +36,7 @@ LibreOffice runs in headless mode for command-line conversion without displaying
 libreoffice --headless --convert-to odt input.docx
 ```
 
-This produces `input.odt` in the same directory. The conversion leverages LibreOffice’s writer8 filter, which preserves formatting, styles, embedded objects, and metadata.
+This produces `input.odt` in the same directory. The conversion leverages LibreOffice's writer8 filter, which preserves formatting, styles, embedded objects, and metadata.
 
 ## Batch Converting Multiple Files
 

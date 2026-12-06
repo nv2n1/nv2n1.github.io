@@ -4,7 +4,7 @@ name: "ec2-converter"
 section: "8"
 letter: "e"
 url: "/docs/linux/man/8-ec2-converter/"
-description: "ec2-converter, creates ready to bundle EC2 AMI disk images for Amazon’s EC2."
+description: "ec2-converter, creates ready to bundle EC2 AMI disk images for Amazon's EC2."
 ---
 
 <p>ec2-converter, creates ready to bundle EC2 AMI disk images for Amazon&#8217;s EC2.</p>

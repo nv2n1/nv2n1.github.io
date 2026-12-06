@@ -66,11 +66,11 @@ For simple video files hosted directly (not embedded players), use Chrome DevToo
 2.  Go to the Network tab
 3.  Refresh the page or play the video
 4.  Look for video file requests (filter by media type)
-5.  Right-click and select “Open in new tab” or copy the URL
+5.  Right-click and select "Open in new tab" or copy the URL
 
 ### Desktop Video Capture
 
-If you need to capture video playing in Chrome and the above methods don’t work, use `ffmpeg`:
+If you need to capture video playing in Chrome and the above methods don't work, use `ffmpeg`:
 
 ``` bash
 # Record your entire screen for 60 seconds
@@ -91,8 +91,8 @@ For testing or legitimate use cases, check if the platform offers official downl
 
 ### Best Practices
 
-- **Respect bandwidth**: Don’t hammer servers with bulk downloads
-- **Check ToS**: Verify the site’s terms of service permit downloads
+- **Respect bandwidth**: Don't hammer servers with bulk downloads
+- **Check ToS**: Verify the site's terms of service permit downloads
 - **Use reasonable formats**: Download the quality you actually need to save bandwidth and storage
 - **Automate responsibly**: Use `yt-dlp` with rate limiting for batch jobs: `--ratelimit 100K`
 

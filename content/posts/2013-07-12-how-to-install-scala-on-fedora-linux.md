@@ -10,17 +10,17 @@ canonical: /how-to-install-scala-on-fedora-linux/
 url: /how-to-install-scala-on-fedora-linux/
 ---
 
-Scala runs on the Java Virtual Machine, so you’ll need Java 11 or later installed first. Check your current version:
+Scala runs on the Java Virtual Machine, so you'll need Java 11 or later installed first. Check your current version:
 
 ``` bash
 java -version
 ```
 
-If you don’t have Java installed, install it through your distribution’s package manager or use a tool like SDKMAN.
+If you don't have Java installed, install it through your distribution's package manager or use a tool like SDKMAN.
 
 ### Installing via SDKMAN (Recommended)
 
-SDKMAN is the most reliable way to manage Scala and other JVM tools. Install SDKMAN first if you haven’t:
+SDKMAN is the most reliable way to manage Scala and other JVM tools. Install SDKMAN first if you haven't:
 
 ``` bash
 curl -s "https://get.sdkman.io" | bash
@@ -119,7 +119,7 @@ Launch the interactive REPL:
 scala
 ```
 
-You’ll see the Scala prompt. Try a simple command:
+You'll see the Scala prompt. Try a simple command:
 
 ``` scala
 scala> println("Hello, Scala")
@@ -154,7 +154,7 @@ scala HelloScala
 
 ### Troubleshooting
 
-If `scala` command isn’t found after installation, verify the PATH is set correctly:
+If `scala` command isn't found after installation, verify the PATH is set correctly:
 
 ``` bash
 echo $PATH
@@ -167,7 +167,7 @@ Ensure the directory containing the `scala` binary is in your PATH. If using the
 ls -la /opt/scala/bin/scala
 ```
 
-If you’re behind a corporate proxy, configure it for SDKMAN:
+If you're behind a corporate proxy, configure it for SDKMAN:
 
 ``` bash
 export SDKMAN_CURL_CONNECT_TIMEOUT=15
@@ -187,7 +187,7 @@ sudo dnf install sbt        # Fedora
 sudo apt install sbt        # Debian/Ubuntu
 ```
 
-SDKMAN remains the cleanest approach for development since it isolates versions per-user and doesn’t require sudo.
+SDKMAN remains the cleanest approach for development since it isolates versions per-user and doesn't require sudo.
 
 ## Troubleshooting Common Issues
 

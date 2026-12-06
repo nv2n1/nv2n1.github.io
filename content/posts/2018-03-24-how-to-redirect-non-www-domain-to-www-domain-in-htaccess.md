@@ -10,7 +10,7 @@ canonical: /how-to-redirect-non-www-domain-to-www-domain-in-htaccess/
 url: /how-to-redirect-non-www-domain-to-www-domain-in-htaccess/
 ---
 
-The most common approach is using Apache’s `mod_rewrite` module. Add this to your `.htaccess` file in your document root:
+The most common approach is using Apache's `mod_rewrite` module. Add this to your `.htaccess` file in your document root:
 
 ``` apache
 <IfModule mod_rewrite.c>
@@ -21,7 +21,7 @@ The most common approach is using Apache’s `mod_rewrite` module. Add this to y
 </IfModule>
 ```
 
-This uses a 301 permanent redirect, which tells browsers and search engines that the www version is canonical. The conditions ensure you’re not rewriting:
+This uses a 301 permanent redirect, which tells browsers and search engines that the www version is canonical. The conditions ensure you're not rewriting:
 
 - Requests that already have `www.`
 - Requests with an empty host (prevents malformed redirects)
@@ -66,7 +66,7 @@ The `%{HTTP_HOST:4}` strips the first 4 characters (`www.`) from the hostname.
 
 ## Modern alternative: Server configuration
 
-For better performance and clearer intent, use your web server configuration instead of `.htaccess`. In Apache’s `httpd.conf` or a site config file:
+For better performance and clearer intent, use your web server configuration instead of `.htaccess`. In Apache's `httpd.conf` or a site config file:
 
 ``` apache
 <VirtualHost *:443>
@@ -81,11 +81,11 @@ For better performance and clearer intent, use your web server configuration ins
 </VirtualHost>
 ```
 
-This is faster than `.htaccess` since the file isn’t parsed on every request.
+This is faster than `.htaccess` since the file isn't parsed on every request.
 
 ## For Nginx users
 
-If you’re running Nginx, use a server block instead:
+If you're running Nginx, use a server block instead:
 
 ``` nginx
 server {
@@ -116,7 +116,7 @@ Look for a `301 Moved Permanently` response header and check the `Location` head
 
 **Redirect loops**: Ensure your `.htaccess` condition excludes `www.` correctly. If you see a 310-redirect limit exceeded error, double-check the rewrite conditions.
 
-**mod_rewrite not enabled**: The `<IfModule>` wrapper prevents errors if the module isn’t loaded, but the rule won’t execute. Enable it with:
+**mod_rewrite not enabled**: The `<IfModule>` wrapper prevents errors if the module isn't loaded, but the rule won't execute. Enable it with:
 
 ``` bash
 sudo a2enmod rewrite

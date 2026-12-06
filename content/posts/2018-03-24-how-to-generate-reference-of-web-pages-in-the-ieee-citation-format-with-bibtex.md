@@ -10,7 +10,7 @@ canonical: /how-to-generate-reference-of-web-pages-in-the-ieee-citation-format-w
 url: /how-to-generate-reference-of-web-pages-in-the-ieee-citation-format-with-bibtex/
 ---
 
-IEEE requires a specific format for web citations, and BibTeX handles this cleanly with the `@online` entry type. Here’s how to get it right.
+IEEE requires a specific format for web citations, and BibTeX handles this cleanly with the `@online` entry type. Here's how to get it right.
 
 ## IEEE Web Citation Format
 
@@ -24,7 +24,7 @@ A complete example looks like:
 
 ## Using @online Entry Type
 
-The `@online` entry type is the modern standard. Here’s the basic structure:
+The `@online` entry type is the modern standard. Here's the basic structure:
 
 ``` bibtex
 @online{networks,
@@ -168,19 +168,19 @@ author = "First Author and Second Author and Third Author"
 ## Essential Guidelines
 
 - **Use HTTPS URLs only**: IEEE no longer accepts unsecured HTTP links
-- **Don’t use URL shorteners**: Always provide the full, canonical URL
+- **Don't use URL shorteners**: Always provide the full, canonical URL
 - **Verify access dates**: For volatile content (wikis, blogs), include the date you accessed it
 - **Title capitalization**: Use sentence case (capitalize only the first word and proper nouns)
 - **Special characters**: Escape dollar signs and underscores if not using braces: `\$` and `\_`
 
 ## Troubleshooting
 
-If your citations don’t render correctly:
+If your citations don't render correctly:
 
 1.  Verify the `.bib` file is in the same directory or referenced with the full path
 2.  Check that `IEEEtran.bst` is installed (part of most modern TeX distributions)
-3.  Ensure you’re running the full compile cycle: pdflatex → bibtex/biber → pdflatex → pdflatex
+3.  Ensure you're running the full compile cycle: pdflatex → bibtex/biber → pdflatex → pdflatex
 4.  Look for warnings in the `.blg` file: `bibtex document.aux` will show issues
 5.  Validate your BibTeX syntax with an online checker if entries are complex
 
-IEEE formatting is strict about punctuation and field order. When in doubt, check your compiled output against IEEE’s official style guide examples.
+IEEE formatting is strict about punctuation and field order. When in doubt, check your compiled output against IEEE's official style guide examples.

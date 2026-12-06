@@ -4,7 +4,7 @@ name: "glutwiresierpinskisponge"
 section: "3"
 letter: "g"
 url: "/docs/linux/man/3-glutwiresierpinskisponge/"
-description: "glutWireSierpinskiSponge – Draw a wireframe Spierspinski’s sponge."
+description: "glutWireSierpinskiSponge – Draw a wireframe Spierspinski's sponge."
 ---
 
 <p><code>glutWireSierpinskiSponge</code> &#8211; Draw a wireframe Spierspinski&#8217;s sponge.</p>

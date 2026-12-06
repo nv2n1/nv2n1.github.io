@@ -14,13 +14,13 @@ Xen remains a solid hypervisor choice for specific workloads, though KVM dominat
 
 ## Why Paravirtualization Matters
 
-Paravirtualized guests communicate directly with the hypervisor rather than emulating hardware, resulting in better performance for I/O-bound workloads. Network throughput and disk I/O latency both improve significantly with paravirtualized drivers. However, this requires explicit kernel support and careful configuration during installation: the standard installation flow won’t work without additional parameters.
+Paravirtualized guests communicate directly with the hypervisor rather than emulating hardware, resulting in better performance for I/O-bound workloads. Network throughput and disk I/O latency both improve significantly with paravirtualized drivers. However, this requires explicit kernel support and careful configuration during installation: the standard installation flow won't work without additional parameters.
 
-You trade flexibility (the guest must know it’s virtualized) for performance, which makes sense for dedicated server workloads but less so for general-purpose VMs.
+You trade flexibility (the guest must know it's virtualized) for performance, which makes sense for dedicated server workloads but less so for general-purpose VMs.
 
 ## Download Installation Media
 
-Download the PXE boot images for Rocky Linux 9. You’ll need the kernel and initial ramdisk to bootstrap the installer:
+Download the PXE boot images for Rocky Linux 9. You'll need the kernel and initial ramdisk to bootstrap the installer:
 
 ``` bash
 mkdir -p /home/xen/rocky9
@@ -71,7 +71,7 @@ This allocates the file faster than `dd` on systems with sparse file support. Ve
 ls -lh /home/xen/rocky9/vmdisk0
 ```
 
-If you’re using LVM volumes instead of raw files, the configuration remains identical: just reference the logical volume path in the disk line:
+If you're using LVM volumes instead of raw files, the configuration remains identical: just reference the logical volume path in the disk line:
 
     disk=['phy:/dev/vg0/rocky9,xvda,w']
 
@@ -175,7 +175,7 @@ If the guest still hangs, use `xl destroy <domain>` from Dom0 to force shutdown.
 
 ### Disk performance is poor
 
-Verify you’re using paravirtualized block device names (`xvda` not `sda`). Check that the guest kernel has xen-blkfront drivers loaded:
+Verify you're using paravirtualized block device names (`xvda` not `sda`). Check that the guest kernel has xen-blkfront drivers loaded:
 
 ``` bash
 lsmod | grep xen

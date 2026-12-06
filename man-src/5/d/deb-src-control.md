@@ -4,7 +4,7 @@ name: "deb-src-control"
 section: "5"
 letter: "d"
 url: "/docs/linux/man/5-deb-src-control/"
-description: "deb-src-control – Debian source packages’ master control file format"
+description: "deb-src-control – Debian source packages' master control file format"
 ---
 
 <p>deb-src-control &#8211; Debian source packages&#8217; master control file format</p>

@@ -11,14 +11,14 @@ url: /dd-command-cannot-support-calculation-for-its-parameters/
 ---
 
 \[md\]
-The `dd` command doesn’t evaluate arithmetic expressions in its parameters. If you try this: (For background on choosing `bs` values, see [Optimizing dd performance on Linux](/how-to-make-dd-faster-on-linux/).)
+The `dd` command doesn't evaluate arithmetic expressions in its parameters. If you try this: (For background on choosing `bs` values, see [Optimizing dd performance on Linux](/how-to-make-dd-faster-on-linux/).)
 
 ```wp-block-code
 $ dd if=/dev/zero of=./4Ktest100M bs=4KB count=25000*9
 dd: invalid number '25000*9'
 ```
 
-You’ll get an error because `dd` expects literal numeric values, not expressions. The shell doesn’t expand `25000*9` as arithmetic: it’s passed to `dd` as a literal string.
+You'll get an error because `dd` expects literal numeric values, not expressions. The shell doesn't expand `25000*9` as arithmetic: it's passed to `dd` as a literal string.
 
 \## Using Shell Arithmetic Expansion
 
@@ -111,7 +111,7 @@ COUNT=$(echo "1.5 * 1024 * 1024" | bc | cut -d. -f1)
 dd if=/dev/zero of=file bs=1K count=$COUNT
 ```
 
-\## Why dd Doesn’t Do Math
+\## Why dd Doesn't Do Math
 
 `dd` is designed as a low-level byte-copy tool. It intentionally accepts only numeric literals for its operands (`bs`, `count`, `skip`, `seek`). This keeps the tool simple and predictable. All expression evaluation should happen in the shell before the value reaches `dd`.
 

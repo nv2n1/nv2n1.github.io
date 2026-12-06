@@ -16,7 +16,7 @@ The central challenge in DBT is `translation overhead`: a single source instruct
 
 This post presents a concrete, hands-on walkthrough of optimizing a cross-ISA binary translator, based on work from the `DVM (Distributed Virtual Machine)` project. DVM is a datacenter-scale virtual machine for cloud computing that uses binary translation as a core mechanism to provide a single-system abstraction across a cluster of machines. The binary translator in DVM must be efficient enough that translated code runs at near-native speed, since compute-intensive workloads spend most of their time in hot loops like the one we examine here.
 
-> Z. Ma, Z. Sheng, and L. Gu, *“<a href="https://www.computer.org/csdl/journal/tc/2014/09/06509870/13rRUxBa55r" rel="nofollow noopener" target="_blank">DVM: A Big Virtual Machine for Cloud Computing</a>,”* IEEE Transactions on Computers, vol. 63, no. 9, pp. 2245–2258, Sept. 2014. DVM aggregates a cluster of physical machines into a single large virtual machine, presenting a unified memory space and computing interface to applications. Binary translation is used to intercept and redirect system calls and memory operations across the distributed system.
+> Z. Ma, Z. Sheng, and L. Gu, *"<a href="https://www.computer.org/csdl/journal/tc/2014/09/06509870/13rRUxBa55r" rel="nofollow noopener" target="_blank">DVM: A Big Virtual Machine for Cloud Computing</a>,"* IEEE Transactions on Computers, vol. 63, no. 9, pp. 2245–2258, Sept. 2014. DVM aggregates a cluster of physical machines into a single large virtual machine, presenting a unified memory space and computing interface to applications. Binary translation is used to intercept and redirect system calls and memory operations across the distributed system.
 
 Using a simple CPU integer benchmark, we show how an unoptimized translation runs `4.7× slower` than native code, and then apply a series of incremental optimizations (each targeting a specific source of overhead) to bring performance to within `2% of native speed`.
 
@@ -24,11 +24,11 @@ Using a simple CPU integer benchmark, we show how an unoptimized translation run
 
 In a cross-ISA binary translator, the guest (source) ISA differs from the host (target) ISA. For example, translating from a custom or embedded ISA to x86-64. The translator must:
 
-- `Map guest registers to host resources`: Guest ISA registers may not have a 1:1 correspondence with host registers. A common approach maps guest registers to a memory structure (an “operand register file”) and loads/stores them as needed.
+- `Map guest registers to host resources`: Guest ISA registers may not have a 1:1 correspondence with host registers. A common approach maps guest registers to a memory structure (an "operand register file") and loads/stores them as needed.
 - `Resolve branch targets dynamically`: At translation time, the target of a branch may not yet be translated. A `trampoline` mechanism handles this by routing unresolved branches through a system handler that translates the target on demand.
 - `Handle code discovery`: Unlike compilers, a binary translator discovers code as it executes. It must maintain a mapping from guest addresses to translated host code blocks.
 
-Systems like QEMU use a Tiny Code Generator (TCG) that goes through an intermediate representation (IR). DVM’s translator takes a different approach: it generates host code directly, then applies targeted peephole optimizations to the *already-translated native code* to eliminate redundant instructions. The optimizations described below are examples of the kind of post-translation improvements used in DVM to achieve near-native performance.
+Systems like QEMU use a Tiny Code Generator (TCG) that goes through an intermediate representation (IR). DVM's translator takes a different approach: it generates host code directly, then applies targeted peephole optimizations to the *already-translated native code* to eliminate redundant instructions. The optimizations described below are examples of the kind of post-translation improvements used in DVM to achieve near-native performance.
 
 ## The Benchmark
 
@@ -61,7 +61,7 @@ This is about as efficient as it gets: two instructions for the loop body (add +
 
 ## Unoptimized Binary Translation (147 seconds)
 
-The source architecture uses its own ISA. The unoptimized binary translator maps each source instruction to native x86-64 code through a generic, memory-based dispatch mechanism. Here’s what the loop looks like in the source ISA:
+The source architecture uses its own ISA. The unoptimized binary translator maps each source instruction to native x86-64 code through a generic, memory-based dispatch mechanism. Here's what the loop looks like in the source ISA:
 
     br:le   test_limit, i, exit     # branch if test_limit <= i
     add:sq  a, i, a                 # a += i
@@ -102,7 +102,7 @@ The `add:sq` instruction fares no better. Loading operands from memory, computin
 
 Four native instructions for a single addition, and two of them are memory loads/stores through an operand register map.
 
-### Why It’s Slow
+### Why It's Slow
 
 The unoptimized translation runs in `147 seconds`: 4.7× slower than native. The overhead comes from:
 
@@ -198,11 +198,11 @@ With all optimizations combined, the final runtime is `32 seconds`: within 2% of
 
 - `Count your instructions`: In hot loops, every instruction matters. The difference between 4 and 1 instruction for an add operation is 3× in a tight loop.
 - `Eliminate indirection`: Trampolines are necessary for correctness (targets may not be translated yet), but they must be patched to direct jumps on the hot path.
-- `Use the ISA effectively`: x86-64’s rich addressing modes (`leaq`) and conditional branches can replace multi-instruction sequences with single instructions.
+- `Use the ISA effectively`: x86-64's rich addressing modes (`leaq`) and conditional branches can replace multi-instruction sequences with single instructions.
 - `Profile-guided optimization`: Many of these optimizations only apply after the first execution reveals branch targets and register usage patterns.
 - `32 seconds from 147 seconds` (a 4.6× speedup) brings binary-translated code to within 2% of native performance, demonstrating that careful instruction-level optimization can nearly eliminate translation overhead.
 
 ## References
 
-- Z. Ma, Z. Sheng, and L. Gu, <a href="https://www.computer.org/csdl/journal/tc/2014/09/06509870/13rRUxBa55r" rel="nofollow noopener" target="_blank">“DVM: A Big Virtual Machine for Cloud Computing”</a>, IEEE Transactions on Computers, vol. 63, no. 9, pp. 2245–2258, Sept. 2014.
-- F. Bellard, <a href="https://wiki.qemu.org/Documentation/TCG" rel="nofollow noopener" target="_blank">“QEMU, a Fast and Portable Dynamic Translator”</a>, USENIX Annual Technical Conference, 2005.
+- Z. Ma, Z. Sheng, and L. Gu, <a href="https://www.computer.org/csdl/journal/tc/2014/09/06509870/13rRUxBa55r" rel="nofollow noopener" target="_blank">"DVM: A Big Virtual Machine for Cloud Computing"</a>, IEEE Transactions on Computers, vol. 63, no. 9, pp. 2245–2258, Sept. 2014.
+- F. Bellard, <a href="https://wiki.qemu.org/Documentation/TCG" rel="nofollow noopener" target="_blank">"QEMU, a Fast and Portable Dynamic Translator"</a>, USENIX Annual Technical Conference, 2005.

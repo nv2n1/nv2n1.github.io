@@ -15,7 +15,7 @@ Remove the **first h2 heading** of the body only when **both** hold:
 1. Its text is one of (case-insensitive): `NAME`, `INTRO`, `INTRODUCTION`, `DESCRIPTION`, `SYNOPSIS`
 2. The body does **not** already start with meaningful text before that heading — i.e. the heading is the very first content
 
-**Pages whose body already begins with a text paragraph keep all their headings.** In those pages the leading paragraph *is* the subtitle (previously under a `NAME` heading, removed in pass 1), and the following `SYNOPSIS`/`DESCRIPTION`/… headings are informative section headers that must stay.
+**Pages whose body already begins with a text paragraph keep all their headings.** In those pages the leading paragraph *is* the subtitle (previously under a `NAME` heading, removed in pass 1), and the following `SYNOPSIS`/`DESCRIPTION`/... headings are informative section headers that must stay.
 
 Non-exact variants (e.g. `DETAILED DESCRIPTION`, `SYNTAX`, `C SYNOPSIS`) are intentionally kept.
 

@@ -62,7 +62,7 @@ To create a system group (typically for daemons, uses a lower GID):
 # groupdel groupname
 ```
 
-Note: You cannot delete a group if it’s a user’s primary group. Remove or reassign that user first.
+Note: You cannot delete a group if it's a user's primary group. Remove or reassign that user first.
 
 ### Delete a group and reassign its files
 
@@ -81,7 +81,7 @@ If you need to delete a group and transfer ownership of its files:
 # usermod -aG groupname username
 ```
 
-The `-a` flag (append) ensures you’re adding to existing groups, not replacing them. The `-G` flag specifies supplementary groups.
+The `-a` flag (append) ensures you're adding to existing groups, not replacing them. The `-G` flag specifies supplementary groups.
 
 Alternative (older method, not recommended for multiple groups):
 
@@ -117,7 +117,7 @@ To keep a user only in their primary group:
 # getent group groupname
 ```
 
-The output format is `groupname:password:gid:user1,user2,user3`. Note that members listed here are only users explicitly added to the group; users whose primary group is this group won’t appear.
+The output format is `groupname:password:gid:user1,user2,user3`. Note that members listed here are only users explicitly added to the group; users whose primary group is this group won't appear.
 
 To see all users with a specific group as primary or secondary:
 
@@ -144,7 +144,7 @@ $ newgrp groupname
 
 This starts a new shell where your primary group context is `groupname`. Any files you create will be owned by this group. Exit the subshell with `exit` or `Ctrl+d` to return to your original group context.
 
-Note: You can only switch to groups you’re already a member of.
+Note: You can only switch to groups you're already a member of.
 
 ## Managing file group ownership
 

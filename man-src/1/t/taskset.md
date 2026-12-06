@@ -5,7 +5,7 @@ name: "taskset"
 section: "1"
 letter: "t"
 url: "/docs/linux/man/1-taskset/"
-description: "taskset – set or retrieve a process’s CPU affinity"
+description: "taskset – set or retrieve a process's CPU affinity"
 ---
 
 <p> taskset &#8211; set or retrieve a process&#8217;s CPU affinity </p>

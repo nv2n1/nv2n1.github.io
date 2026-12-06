@@ -5,7 +5,7 @@ name: "sched_setaffinity"
 section: "2"
 letter: "s"
 url: "/docs/linux/man/2-sched_setaffinity/"
-description: "sched_setaffinity, sched_getaffinity – set and get a thread’s CPU affinity mask"
+description: "sched_setaffinity, sched_getaffinity – set and get a thread's CPU affinity mask"
 ---
 
 <p> sched_setaffinity, sched_getaffinity &#8211; set and get a thread&#8217;s CPU affinity mask </p>

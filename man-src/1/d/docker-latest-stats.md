@@ -5,7 +5,7 @@ name: "docker-latest-stats"
 section: "1"
 letter: "d"
 url: "/docs/linux/man/1-docker-latest-stats/"
-description: "docker-stats – Display a live stream of one or more containers’ resource usage statistics"
+description: "docker-stats – Display a live stream of one or more containers' resource usage statistics"
 ---
 
 <p> docker-stats &#8211; Display a live stream of one or more containers&#8217; resource usage statistics </p>

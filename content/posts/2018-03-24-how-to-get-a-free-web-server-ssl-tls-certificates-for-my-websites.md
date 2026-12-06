@@ -10,7 +10,7 @@ canonical: /how-to-get-a-free-web-server-ssl-tls-certificates-for-my-websites/
 url: /how-to-get-a-free-web-server-ssl-tls-certificates-for-my-websites/
 ---
 
-Securing your website with HTTPS is no longer optional: it’s essential for SEO, user trust, and browser compatibility. The good news: Let’s Encrypt provides free certificates, and the tooling has matured significantly.
+Securing your website with HTTPS is no longer optional: it's essential for SEO, user trust, and browser compatibility. The good news: Let's Encrypt provides free certificates, and the tooling has matured significantly.
 
 ## Using Certbot with Nginx or Apache
 
@@ -32,7 +32,7 @@ Certbot handles the renewal automatically with a timer that runs daily: no manua
 
 ## Manual Certificate Installation
 
-If you’re running a custom web server or need more control, use the standalone mode to obtain a certificate:
+If you're running a custom web server or need more control, use the standalone mode to obtain a certificate:
 
 ``` bash
 sudo certbot certonly --standalone -d example.com -d www.example.com
@@ -47,13 +47,13 @@ Always use `fullchain.pem`, not `cert.pem`, to ensure proper certificate chain v
 
 ## Wildcard Certificates
 
-ACME v2 makes wildcard certificates straightforward. You’ll need DNS-based challenge validation:
+ACME v2 makes wildcard certificates straightforward. You'll need DNS-based challenge validation:
 
 ``` bash
 sudo certbot certonly --dns-cloudflare -d example.com -d '*.example.com'
 ```
 
-Replace `dns-cloudflare` with your DNS provider’s plugin (digitalocean, route53, etc.). This is ideal for multiple subdomains or dynamic infrastructure.
+Replace `dns-cloudflare` with your DNS provider's plugin (digitalocean, route53, etc.). This is ideal for multiple subdomains or dynamic infrastructure.
 
 ## Renewal and Automation
 
@@ -92,13 +92,13 @@ Most modern platforms handle certificates automatically:
 - **Cloudflare**: Free edge certificates with one-click HTTPS
 - **Vercel/Netlify**: Automatic certificate provisioning for deployed sites
 - **AWS**: ACM for free certificate management with ALB/CloudFront
-- **DigitalOcean/Linode**: Built-in Let’s Encrypt integration
+- **DigitalOcean/Linode**: Built-in Let's Encrypt integration
 
-If your hosting provider supports Let’s Encrypt, use their dashboard instead of manual Certbot management.
+If your hosting provider supports Let's Encrypt, use their dashboard instead of manual Certbot management.
 
 ## Common Issues
 
-**Port 80/443 blocked**: Certbot’s standalone mode needs these ports open during validation. Use DNS validation if your firewall blocks them.
+**Port 80/443 blocked**: Certbot's standalone mode needs these ports open during validation. Use DNS validation if your firewall blocks them.
 
 **Permission errors**: Run Certbot with `sudo`. If using unprivileged containers, configure the ACME challenge differently (DNS or HTTP proxy).
 
@@ -113,13 +113,13 @@ sudo journalctl -u certbot.timer -n 50
 - Always redirect HTTP to HTTPS in your web server config
 - Use `--hsts` headers (set max-age to at least 31536000)
 - Restrict private key permissions: `chmod 600 /etc/letsencrypt/live/*/privkey.pem`
-- Rotate certificates on server migrations; don’t reuse keys
+- Rotate certificates on server migrations; don't reuse keys
 
-Let’s Encrypt certificates expire every 90 days, but Certbot handles renewal transparently. Most deployments never manually interact with expiration after initial setup.
+Let's Encrypt certificates expire every 90 days, but Certbot handles renewal transparently. Most deployments never manually interact with expiration after initial setup.
 
 ## 2026 Best Practices and Advanced Techniques
 
-For Free SSL/TLS Certificates: Let’s Encrypt and Alternatives, understanding both the fundamentals and modern practices ensures you can work efficiently and avoid common pitfalls. This guide extends the core article with practical advice for 2026 workflows.
+For Free SSL/TLS Certificates: Let's Encrypt and Alternatives, understanding both the fundamentals and modern practices ensures you can work efficiently and avoid common pitfalls. This guide extends the core article with practical advice for 2026 workflows.
 
 ## Troubleshooting and Debugging
 

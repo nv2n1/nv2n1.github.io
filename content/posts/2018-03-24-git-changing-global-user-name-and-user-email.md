@@ -10,7 +10,7 @@ canonical: /git-changing-global-user-name-and-user-email/
 url: /git-changing-global-user-name-and-user-email/
 ---
 
-When you first use git on a machine, you’ll need to configure your identity. Git uses these credentials to author your commits. The next step is usually wiring up a remote: see [configuring a git remote server on Bitbucket or GitHub](/how-to-config-git-remote-server-on-bitbucket-or-github/).
+When you first use git on a machine, you'll need to configure your identity. Git uses these credentials to author your commits. The next step is usually wiring up a remote: see [configuring a git remote server on Bitbucket or GitHub](/how-to-config-git-remote-server-on-bitbucket-or-github/).
 
 ``` bash
 git config --global user.name "Your Name"
@@ -21,7 +21,7 @@ These settings are stored in `~/.gitconfig` and apply to all repositories on you
 
 ## Verifying your configuration
 
-Check what you’ve set:
+Check what you've set:
 
 ``` bash
 git config --global user.name
@@ -36,7 +36,7 @@ git config --global --list
 
 ## Changing existing credentials
 
-To update credentials you’ve already configured, use the same commands. They’ll overwrite the previous values:
+To update credentials you've already configured, use the same commands. They'll overwrite the previous values:
 
 ``` bash
 git config --global user.name "New Name"
@@ -57,7 +57,7 @@ This creates `.git/config` in that repo with local overrides. Repository-level s
 
 ## Fixing commits with wrong authorship
 
-If you’ve already committed with the wrong identity, amend the most recent commit:
+If you've already committed with the wrong identity, amend the most recent commit:
 
 ``` bash
 git commit --amend --author='Your Name <you@example.com>' --no-edit
@@ -73,7 +73,7 @@ git rebase -i HEAD~3
 
 Change `pick` to `exec git commit --amend --author='Your Name <you@example.com>' --no-edit` for each commit you need to fix, or use `git rebase --root --exec "git commit --amend --author='Your Name <you@example.com>' --no-edit"` to fix all commits.
 
-**Warning:** Amending rewrites commit history. Only do this on branches you haven’t pushed, or coordinate with your team if you have. After amending, you’ll need to force-push: `git push --force-with-lease`.
+**Warning:** Amending rewrites commit history. Only do this on branches you haven't pushed, or coordinate with your team if you have. After amending, you'll need to force-push: `git push --force-with-lease`.
 
 ## Automating email selection
 

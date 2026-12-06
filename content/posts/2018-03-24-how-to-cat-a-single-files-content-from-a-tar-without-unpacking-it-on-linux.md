@@ -10,7 +10,7 @@ canonical: /how-to-cat-a-single-files-content-from-a-tar-without-unpacking-it-on
 url: /how-to-cat-a-single-files-content-from-a-tar-without-unpacking-it-on-linux/
 ---
 
-You can extract and display a single file’s content from a tar archive without unpacking the entire archive using `tar`‘s standard output option.
+You can extract and display a single file's content from a tar archive without unpacking the entire archive using `tar`'s standard output option.
 
 ### Basic Syntax
 
@@ -58,7 +58,7 @@ tar -xOf tools.tar.gz README.txt
 
 ### Finding Files in the Archive
 
-If you’re unsure of the exact path, list archive contents first:
+If you're unsure of the exact path, list archive contents first:
 
 ``` bash
 tar -tf tools.tar.gz

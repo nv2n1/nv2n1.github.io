@@ -72,4 +72,4 @@ Choose based on your requirements:
 
 For implementation, study existing systems: etcd and Consul for Raft, Zookeeper for Paxos variants, or Redis Cluster for quorum-based approaches.
 
-The best way to understand these algorithms is through papers combined with reading production implementations. Start with Raft’s paper and the etcd codebase: both are more accessible than classical Paxos literature.
+The best way to understand these algorithms is through papers combined with reading production implementations. Start with Raft's paper and the etcd codebase: both are more accessible than classical Paxos literature.

@@ -10,7 +10,7 @@ canonical: /how-to-add-google-to-firefox-in-linux-mint-as-default-search-engine/
 url: /how-to-add-google-to-firefox-in-linux-mint-as-default-search-engine/
 ---
 
-Firefox on Linux Mint doesn’t include Google in its default search engine list. Linux Mint deliberately curates search engines based on revenue-sharing agreements: only search engines that share ad revenue with Linux Mint appear by default. Google doesn’t participate in this arrangement, so you need to add it manually if you prefer it over the included options. The step-by-step Firefox settings route is in [adding Google as the search engine in Firefox](/how-to-add-google-as-the-search-engine-in-firefox-on-linux-mint/).
+Firefox on Linux Mint doesn't include Google in its default search engine list. Linux Mint deliberately curates search engines based on revenue-sharing agreements: only search engines that share ad revenue with Linux Mint appear by default. Google doesn't participate in this arrangement, so you need to add it manually if you prefer it over the included options. The step-by-step Firefox settings route is in [adding Google as the search engine in Firefox](/how-to-add-google-as-the-search-engine-in-firefox-on-linux-mint/).
 
 ## Adding Google to Firefox
 
@@ -19,16 +19,16 @@ The fastest way is to use the Linux Mint Search Engines page, which hosts search
 1.  Open Firefox and navigate to `https://linuxmint.com/searchengines.php`
 2.  Locate the Google option and click it
 3.  Firefox will display a dropdown or popup prompting you to add Google
-4.  Click **“Add Google”** to confirm
+4.  Click **"Add Google"** to confirm
 
-You’ll see a small green plus icon appear in the Firefox search bar once the engine is added successfully.
+You'll see a small green plus icon appear in the Firefox search bar once the engine is added successfully.
 
 ## Setting Google as Default
 
 After adding Google, make it your default search engine:
 
 1.  Open Firefox preferences in a new tab: `about:preferences#search`
-2.  Under **“Default Search Engine,”** select **Google** from the dropdown menu
+2.  Under **"Default Search Engine,"** select **Google** from the dropdown menu
 3.  Your changes save automatically
 
 ## Alternative: Manual Search Engine Addition
@@ -36,7 +36,7 @@ After adding Google, make it your default search engine:
 If you prefer not to use the Linux Mint page, you can add Google directly:
 
 1.  Visit `https://www.google.com` in Firefox
-2.  Right-click the address bar and select **“Add Search Engine”**
+2.  Right-click the address bar and select **"Add Search Engine"**
 3.  Firefox will prompt you to confirm: click **Add**
 
 This works for any website with a searchable interface. Google will then appear in your search engine list.
@@ -50,17 +50,17 @@ To confirm Google is now your default:
 
 ## Why Remove Other Search Engines?
 
-Linux Mint’s defaults include DuckDuckGo, Ecosia, and others. If you want to clean up your search engine list and only keep Google:
+Linux Mint's defaults include DuckDuckGo, Ecosia, and others. If you want to clean up your search engine list and only keep Google:
 
 1.  Go to `about:preferences#search` again
 2.  Hover over unwanted engines: a trash icon appears
 3.  Click the trash icon to remove them
 
-## Note on Linux Mint’s Philosophy
+## Note on Linux Mint's Philosophy
 
-Linux Mint prioritizes search engines that contribute revenue back to the project. This funds development and keeps the distribution free. If you’re comfortable with alternatives like DuckDuckGo (privacy-focused) or Ecosia (environmental), consider keeping them in rotation. However, Google remains fully functional and available in Linux Mint’s Firefox: there’s no restriction preventing its use.
+Linux Mint prioritizes search engines that contribute revenue back to the project. This funds development and keeps the distribution free. If you're comfortable with alternatives like DuckDuckGo (privacy-focused) or Ecosia (environmental), consider keeping them in rotation. However, Google remains fully functional and available in Linux Mint's Firefox: there's no restriction preventing its use.
 
-Your choice of search engine doesn’t affect Firefox’s performance or Linux Mint’s functionality either way.
+Your choice of search engine doesn't affect Firefox's performance or Linux Mint's functionality either way.
 
 ## Troubleshooting Common Issues
 

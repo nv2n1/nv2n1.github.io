@@ -124,7 +124,7 @@ Output:
 
 ## Handling Negative and Large Values
 
-Negative integers output as two’s complement in hexadecimal:
+Negative integers output as two's complement in hexadecimal:
 
 ``` cpp
 #include <iostream>

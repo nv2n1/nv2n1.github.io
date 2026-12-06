@@ -103,7 +103,7 @@ def partition(arr, low, high):
     return i + 1
 ```
 
-For production code, use Python’s built-in `sorted()` (Timsort) unless you need in-place sorting or specific memory constraints. The `sorted()` function handles edge cases and performs optimizations automatically.
+For production code, use Python's built-in `sorted()` (Timsort) unless you need in-place sorting or specific memory constraints. The `sorted()` function handles edge cases and performs optimizations automatically.
 
 ## String Searching with KMP Algorithm
 
@@ -143,11 +143,11 @@ def strstr(haystack, needle):
     return -1
 ```
 
-The failure table encodes how to skip comparisons when mismatches occur, eliminating backtracking. This is superior to Python’s built-in `str.find()` for interview contexts where you need to demonstrate algorithmic knowledge, though in production code `str.find()` is preferable.
+The failure table encodes how to skip comparisons when mismatches occur, eliminating backtracking. This is superior to Python's built-in `str.find()` for interview contexts where you need to demonstrate algorithmic knowledge, though in production code `str.find()` is preferable.
 
 ## String Reversal
 
-For standard use, Python’s slice notation is idiomatic and optimal:
+For standard use, Python's slice notation is idiomatic and optimal:
 
 ``` python
 def reverse_string(s):
@@ -171,7 +171,7 @@ The slice approach creates O(n) temporary space for immutable strings: unavoidab
 
 ## Cycle Detection in Linked Lists
 
-Floyd’s cycle detection (tortoise and hare) uses O(1) space and O(n) time:
+Floyd's cycle detection (tortoise and hare) uses O(1) space and O(n) time:
 
 ``` python
 def has_cycle(head):
@@ -263,7 +263,7 @@ def parse_int(s):
     return result * sign
 ```
 
-Handle leading whitespace and optional sign. For production code, prefer Python’s built-in `int(s)` with exception handling for robustness. This implementation demonstrates manual parsing logic expected in interviews.
+Handle leading whitespace and optional sign. For production code, prefer Python's built-in `int(s)` with exception handling for robustness. This implementation demonstrates manual parsing logic expected in interviews.
 
 ## Generating All Permutations
 

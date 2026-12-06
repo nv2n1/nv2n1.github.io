@@ -20,7 +20,7 @@ When you run:
 grep menuentry /boot/grub2/grub.cfg | cut -d "'" -f2
 ```
 
-You’ll see entries like “Fedora” and “Advanced options for Fedora”, but not the individual kernel versions. The older kernels live as submenu items under “Advanced options for Fedora”. The full entry name isn’t visible with that grep command alone.
+You'll see entries like "Fedora" and "Advanced options for Fedora", but not the individual kernel versions. The older kernels live as submenu items under "Advanced options for Fedora". The full entry name isn't visible with that grep command alone.
 
 To see the complete structure including submenus, use:
 
@@ -42,7 +42,7 @@ Replace the kernel version with the actual version you want. The `>` character s
 
 ### Finding the exact kernel entry name
 
-If you’re unsure of the exact kernel version string, view the configuration directly:
+If you're unsure of the exact kernel version string, view the configuration directly:
 
 ``` bash
 cat /boot/grub2/grub.cfg | grep -A 1 "submenu 'Advanced"
@@ -65,7 +65,7 @@ This should show `saved_entry=Advanced options for Fedora>Fedora, with Linux X.X
 If you only want to boot an old kernel once without changing the default:
 
 1.  Reboot and hold Shift during startup to see the GRUB2 menu
-2.  Navigate to “Advanced options for Fedora”
+2.  Navigate to "Advanced options for Fedora"
 3.  Select your desired kernel version
 4.  Press Enter
 
@@ -73,7 +73,7 @@ On EFI systems, you may need to press Escape instead of Shift to access the menu
 
 ### Making changes persistent across updates
 
-When Fedora updates your kernel, it automatically regenerates `/boot/grub2/grub.cfg`. If you’ve set an old kernel as default and a new kernel is installed, GRUB2 will respect your `grub2-set-default` choice, but you may want to return to booting the latest kernel eventually.
+When Fedora updates your kernel, it automatically regenerates `/boot/grub2/grub.cfg`. If you've set an old kernel as default and a new kernel is installed, GRUB2 will respect your `grub2-set-default` choice, but you may want to return to booting the latest kernel eventually.
 
 To switch back to the newest kernel:
 

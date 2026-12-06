@@ -65,7 +65,7 @@ description: "guestfs-testing – manual testing of libguestfs, you can help!"
 <pre>
  guestfish --ro -a /path/to/disk.img -i
 </pre>
-<p> If the command is successful, it should print out the guest operating system name and put you at the guestfish <tt>&quot;&gt;&lt;fs&gt;&quot;</tt> prompt. You can use guestfish commands like <tt>&quot;ll /&quot;</tt> to look inside the disk image. To exit, type <tt>&quot;exit&quot;</tt>. </p>
+<p> If the command is successful, it should print out the guest operating system name and put you at the guestfish <tt>&quot;&gt;&lt;fs&gt;&quot;</tt> prompt. You can use guestfish commands like <tt>&quot;ll /&quot;</tt> to look inside the disk image. To exit, type <tt>&quot;exit&quot;</tt>. </p>
 <p> If you get an error, try enabling debugging (add <tt>&quot;-v&quot;</tt> to the command line). Also make sure that <code><a href="/docs/linux/man/1-libguestfs-test-tool/">libguestfs-test-tool</a></code>(1) succeeds.</p>
 <h3>Try to open a remote guest image with guestfish.</h3>
 <p> You may also have to disable libvirt by setting this: </p>
@@ -132,7 +132,7 @@ description: "guestfs-testing – manual testing of libguestfs, you can help!"
 <dd> The guest disks must be synched using <code><a href="/docs/linux/man/1-sync/">sync</a></code>(1).</dd>
 <dt>&bull;</dt>
 <dd> Any action such as booting the guest will write log files causing the numbers to change.</dd></dl>
-<p> We don’t guarantee that the numbers will be identical even under these circumstances. They should be similar. It would indicate a bug if you saw greatly differing numbers.</p>
+<p> We don't guarantee that the numbers will be identical even under these circumstances. They should be similar. It would indicate a bug if you saw greatly differing numbers.</p>
 <h3>Try importing virt-df CSV output into a spreadsheet or database.</h3>
 <p> Run: </p>
 <pre>
@@ -184,7 +184,7 @@ description: "guestfs-testing – manual testing of libguestfs, you can help!"
 <pre>
  virt-ls -lR -d Guest / | grep '^s'
 </pre>
-<p> List all regular files with filenames ending in ‘.png’: </p>
+<p> List all regular files with filenames ending in '.png': </p>
 <pre>
  virt-ls -lR -d Guest / | grep -i '^-.*\.png$'
 </pre>
@@ -206,7 +206,7 @@ description: "guestfs-testing – manual testing of libguestfs, you can help!"
 <pre>
  virt-make-fs --partition=mbr --type=vfat /any/tarball.tar.gz output.img
 </pre>
-<p> Add ‘output.img’ as a raw disk to an existing guest. Check the guest can see the files. This test is particularly useful if you try it with a Windows guest. </p>
+<p> Add 'output.img' as a raw disk to an existing guest. Check the guest can see the files. This test is particularly useful if you try it with a Windows guest. </p>
 <p> Try other partitioning schemes, eg. <i>&#8211;partition=gpt</i>. </p>
 <p> Try other filesystem formats, eg. <i>&#8211;type=ntfs</i>, <i>&#8211;type=ext2</i>.</p>
 <h3><code>*</code> Run virt-rescue on a <code>shut off</code> disk image or guest.</h3>

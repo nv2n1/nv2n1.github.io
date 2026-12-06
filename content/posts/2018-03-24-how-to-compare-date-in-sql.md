@@ -10,7 +10,7 @@ canonical: /how-to-compare-date-in-sql/
 url: /how-to-compare-date-in-sql/
 ---
 
-Date comparison is one of the most common operations in SQL queries, whether you’re filtering orders, analyzing logs, or generating reports. The approach varies slightly across database systems, but the underlying principles remain consistent.
+Date comparison is one of the most common operations in SQL queries, whether you're filtering orders, analyzing logs, or generating reports. The approach varies slightly across database systems, but the underlying principles remain consistent.
 
 ## Basic Date Comparison
 
@@ -20,7 +20,7 @@ The simplest form uses standard comparison operators against a date string in `Y
 SELECT * FROM orders WHERE order_date > '2025-01-01';
 ```
 
-This works across most SQL databases, but there’s an important performance caveat: comparing directly against a string allows the database query planner to use indexes on the `order_date` column. However, if you need to extract or manipulate the date component, wrapping the column in a function can prevent index usage.
+This works across most SQL databases, but there's an important performance caveat: comparing directly against a string allows the database query planner to use indexes on the `order_date` column. However, if you need to extract or manipulate the date component, wrapping the column in a function can prevent index usage.
 
 ## Database-Specific Approaches
 
@@ -54,7 +54,7 @@ SELECT * FROM orders WHERE DATE(order_date) = '2025-01-01';
 SELECT * FROM orders WHERE order_date >= '2025-01-01 00:00:00';
 ```
 
-With MySQL, wrapping a column in `DATE()` creates a function call that may prevent index usage. If you’re filtering by a full date range, use explicit timestamp boundaries instead.
+With MySQL, wrapping a column in `DATE()` creates a function call that may prevent index usage. If you're filtering by a full date range, use explicit timestamp boundaries instead.
 
 ### SQLite
 

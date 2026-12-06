@@ -10,7 +10,7 @@ canonical: /how-to-make-eclipse-to-highlight-changed-lines-compared-to-git-commi
 url: /how-to-make-eclipse-to-highlight-changed-lines-compared-to-git-commit/
 ---
 
-Eclipse’s IDE capabilities make it useful for managing larger codebases, especially those version-controlled with Git. The Quick Diff feature lets you see at a glance which lines differ from your last commit: essential when reviewing your work before staging changes. To see per-line history instead, see [showing git revision information in Eclipse](/configure-eclipse-to-show-git-revision-information-in-editor/).
+Eclipse's IDE capabilities make it useful for managing larger codebases, especially those version-controlled with Git. The Quick Diff feature lets you see at a glance which lines differ from your last commit: essential when reviewing your work before staging changes. To see per-line history instead, see [showing git revision information in Eclipse](/configure-eclipse-to-show-git-revision-information-in-editor/).
 
 ## Enable Quick Diff in Eclipse
 
@@ -20,7 +20,7 @@ From the left navigation panel, go to **General → Editors → Text Editors →
 
 Check the **Enable quick diff** option. This activates the feature immediately for all open editors.
 
-In the **Use this reference source** dropdown, select **A Git Revision**. If your project isn’t yet initialized as a Git repository, do that first:
+In the **Use this reference source** dropdown, select **A Git Revision**. If your project isn't yet initialized as a Git repository, do that first:
 
 ``` bash
 cd /path/to/project
@@ -37,24 +37,24 @@ To make changes even more obvious, you can have Eclipse display symbols (`+` for
 
 Go to **Window → Preferences → General → Editors → Text Editors → Accessibility** and check **Use characters to show changes in the vertical ruler**.
 
-Now modified lines will display a `~` character, and newly added lines will show a `+` character in the left margin. This is particularly useful when working with diffs across multiple files or when color alone isn’t sufficient for accessibility.
+Now modified lines will display a `~` character, and newly added lines will show a `+` character in the left margin. This is particularly useful when working with diffs across multiple files or when color alone isn't sufficient for accessibility.
 
 ## Practical Tips
 
-The Quick Diff feature respects your Git index. If you stage changes with `git add`, those staged lines won’t appear as modified: only unstaged changes highlight. To see all uncommitted changes (staged and unstaged), ensure your reference is set to the current HEAD.
+The Quick Diff feature respects your Git index. If you stage changes with `git add`, those staged lines won't appear as modified: only unstaged changes highlight. To see all uncommitted changes (staged and unstaged), ensure your reference is set to the current HEAD.
 
-If you’re working with multiple branches, Quick Diff references HEAD of your current branch. Switch branches with `git checkout`, and the highlighting updates automatically the next time the editor refreshes.
+If you're working with multiple branches, Quick Diff references HEAD of your current branch. Switch branches with `git checkout`, and the highlighting updates automatically the next time the editor refreshes.
 
 You can also customize the colors used for highlighting. Go to **Window → Preferences → General → Editors → Text Editors → Quick Diff** and adjust the color scheme under **Decoration color options** to match your theme or accessibility needs.
 
-For large files with many changes, the Quick Diff feature can occasionally impact editor responsiveness. If performance degrades noticeably, disable the feature temporarily or increase Eclipse’s heap memory allocation by editing `eclipse.ini`:
+For large files with many changes, the Quick Diff feature can occasionally impact editor responsiveness. If performance degrades noticeably, disable the feature temporarily or increase Eclipse's heap memory allocation by editing `eclipse.ini`:
 
     -Xms512m
     -Xmx2048m
 
 ## Comparing Against Previous Commits
 
-By default, Quick Diff shows changes against HEAD. To compare against a specific earlier commit, you’ll need to manually stage or stash changes and check out different commits, then use Quick Diff alongside standard `git diff` output in a terminal for precise comparisons.
+By default, Quick Diff shows changes against HEAD. To compare against a specific earlier commit, you'll need to manually stage or stash changes and check out different commits, then use Quick Diff alongside standard `git diff` output in a terminal for precise comparisons.
 
 The Quick Diff feature works across all text-based editors in Eclipse: not just source code. You can use it for configuration files, documentation, and any other text files tracked in Git.
 

@@ -16,7 +16,7 @@ The `usermod` command is the standard tool for modifying user accounts. To chang
 sudo usermod -l user1 u1
 ```
 
-This changes the login name from `u1` to `user1`. However, there’s an important caveat: `usermod` only updates the `/etc/passwd` file. The user’s home directory, mail spool, and other resources tied to the old username remain unchanged. Related: [finding and changing a user's UID](/how-to-find-and-change-a-users-uid-on-linux/).
+This changes the login name from `u1` to `user1`. However, there's an important caveat: `usermod` only updates the `/etc/passwd` file. The user's home directory, mail spool, and other resources tied to the old username remain unchanged. Related: [finding and changing a user's UID](/how-to-find-and-change-a-users-uid-on-linux/).
 
 ## Complete User Rename (Including Home Directory)
 
@@ -63,7 +63,7 @@ sudo pkill -u u1
 ps aux | grep u1
 ```
 
-**Update cron jobs**: If the user has crontab entries, they won’t automatically update:
+**Update cron jobs**: If the user has crontab entries, they won't automatically update:
 
 ``` bash
 sudo crontab -u u1 -l > /tmp/cron_backup.txt
@@ -89,7 +89,7 @@ id user1
 sudo usermod -G group1,group2 user1
 ```
 
-**ACLs and file permissions**: If ACLs reference the old username, they won’t automatically update:
+**ACLs and file permissions**: If ACLs reference the old username, they won't automatically update:
 
 ``` bash
 getfacl /path/to/resource | grep u1

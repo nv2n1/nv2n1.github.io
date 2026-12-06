@@ -21,14 +21,14 @@ git submodule deinit -f .
 git submodule update --init --recursive
 ```
 
-What’s happening:
+What's happening:
 
 - `git submodule deinit -f .` forcefully removes all submodule registrations from `.git/config` and clears working directories
 - `git submodule update --init --recursive` reinitializes every submodule and checks out the exact commit pinned in your parent repository
 
 The `-f` flag is necessary if submodules have uncommitted changes. Without it, Git will refuse to deinit and ask you to clean up first.
 
-This approach is best when submodules are in a genuinely broken state: refs you can’t reason about, corrupted metadata, or you just want a guaranteed clean checkout.
+This approach is best when submodules are in a genuinely broken state: refs you can't reason about, corrupted metadata, or you just want a guaranteed clean checkout.
 
 ## The update-only method
 
@@ -84,7 +84,7 @@ git subtree add --prefix path/to/dep https://github.com/user/repo.git branch
 
 ## Checking submodule status
 
-Before resetting, see what state you’re in:
+Before resetting, see what state you're in:
 
 ``` bash
 git submodule status

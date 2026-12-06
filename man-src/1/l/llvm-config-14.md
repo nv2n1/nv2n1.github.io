@@ -10,7 +10,7 @@ description: "llvm-config – Print LLVM compilation options"
 
 <p> llvm-config &#8211; Print LLVM compilation options </p>
 <h2>SYNOPSIS</h2>
-<p> <code>llvm-config</code> <i>option</i> [<i>components</i>…]</p>
+<p> <code>llvm-config</code> <i>option</i> [<i>components</i>...]</p>
 <h2>DESCRIPTION</h2>
 <p> <code>llvm-config</code> makes it easier to build applications that use LLVM. It can print the compiler flags, linker flags and object libraries needed to link against LLVM.</p>
 <h2>EXAMPLES</h2>
@@ -37,7 +37,7 @@ g++ `llvm - config-- cxxflags` - o HowToUseJIT.o - c HowToUseJIT.cpp g++ `llvm -
 <p> <code>–targets-built</code> Print the component names for all targets supported by this copy of LLVM. </p>
 <p> <code>–build-mode</code> Print the build mode used when LLVM was built (e.g. Debug or Release)</p>
 <h2>COMPONENTS</h2>
-<p> To print a list of all available components, run <code>llvm-config –components</code>. In most cases, components correspond directly to LLVM libraries. Useful “virtual” components include: </p>
+<p> To print a list of all available components, run <code>llvm-config –components</code>. In most cases, components correspond directly to LLVM libraries. Useful "virtual" components include: </p>
 <p> <code>all</code> Includes all LLVM libraries. The default if no components are specified. </p>
 <p> <code>backend</code> Includes either a native backend or the C backend. </p>
 <p> <code>engine</code> Includes either a native JIT or the bitcode interpreter.</p>

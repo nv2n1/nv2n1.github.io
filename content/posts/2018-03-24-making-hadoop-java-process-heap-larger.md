@@ -10,11 +10,11 @@ canonical: /making-hadoop-java-process-heap-larger/
 url: /making-hadoop-java-process-heap-larger/
 ---
 
-When running Hadoop on systems with substantial memory, the default 1GB heap size is often inadequate. If you check running processes with `ps aux` and see `-Xmx1000m`, you’re working with the default configuration that doesn’t scale to modern hardware.
+When running Hadoop on systems with substantial memory, the default 1GB heap size is often inadequate. If you check running processes with `ps aux` and see `-Xmx1000m`, you're working with the default configuration that doesn't scale to modern hardware.
 
 ## Understanding Hadoop Heap Configuration
 
-Hadoop’s Java process memory is controlled by environment variables set in configuration files. The three main components that benefit from heap tuning are:
+Hadoop's Java process memory is controlled by environment variables set in configuration files. The three main components that benefit from heap tuning are:
 
 - **NameNode**: manages the file system namespace
 - **DataNode**: handles block storage and I/O operations

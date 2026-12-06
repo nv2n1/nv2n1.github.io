@@ -10,7 +10,7 @@ canonical: /running-ephemeral-docker-containers-automatically-remove-a-docker-co
 url: /running-ephemeral-docker-containers-automatically-remove-a-docker-container-after-running-it/
 ---
 
-Docker containers persist on disk even after they exit. For quick testing and one-off tasks, you don’t need that leftover cruft. Use the `--rm` flag to automatically delete containers when they stop.
+Docker containers persist on disk even after they exit. For quick testing and one-off tasks, you don't need that leftover cruft. Use the `--rm` flag to automatically delete containers when they stop.
 
 ## The --rm Flag
 
@@ -27,7 +27,7 @@ Basic usage:
 docker run --rm [other-options] image command
 ```
 
-Here’s a practical example:
+Here's a practical example:
 
 ``` bash
 docker run -it --rm ubuntu:24.04 bash
@@ -55,13 +55,13 @@ Exit the container:
 root@a1b2c3d4e5f6:/# exit
 ```
 
-Verify it’s gone: even with `-a` to show stopped containers:
+Verify it's gone: even with `-a` to show stopped containers:
 
 ``` bash
 docker ps -a
 ```
 
-The container list will be empty (or won’t include your removed container).
+The container list will be empty (or won't include your removed container).
 
 ## Important Constraints
 
@@ -110,13 +110,13 @@ The PostgreSQL container exits and removes itself after the dump completes.
 
 ## Combining with Detached Mode
 
-You can use `--rm` with `-d` (detached) mode, though it’s less common:
+You can use `--rm` with `-d` (detached) mode, though it's less common:
 
 ``` bash
 docker run -d --rm my-batch-job
 ```
 
-The container runs in the background and removes itself when done. This works for long-running background tasks where you don’t need the container to persist afterward.
+The container runs in the background and removes itself when done. This works for long-running background tasks where you don't need the container to persist afterward.
 
 ## Verifying Cleanup
 
@@ -137,7 +137,7 @@ No increase in container count means `--rm` cleaned up correctly.
 
 ## When NOT to Use --rm
 
-Don’t use `--rm` if you need to:
+Don't use `--rm` if you need to:
 
 - Inspect logs or filesystem after the container exits
 - Debug a failed process

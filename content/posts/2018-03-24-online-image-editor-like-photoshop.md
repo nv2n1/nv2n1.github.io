@@ -10,7 +10,7 @@ canonical: /online-image-editor-like-photoshop/
 url: /online-image-editor-like-photoshop/
 ---
 
-If you need basic image editing without installing software or paying Photoshop’s subscription, several solid online options exist. Here’s what works well in 2026.
+If you need basic image editing without installing software or paying Photoshop's subscription, several solid online options exist. Here's what works well in 2026.
 
 ### Pixlr
 
@@ -20,7 +20,7 @@ Access it at pixlr.com: no installation required.
 
 ### Photopea
 
-Photopea is arguably the strongest Photoshop alternative available online. It supports PSD files natively, understands Photoshop’s layer model, adjustment layers, and most standard filters. If you’re familiar with Photoshop’s workflow, Photopea will feel immediately comfortable.
+Photopea is arguably the strongest Photoshop alternative available online. It supports PSD files natively, understands Photoshop's layer model, adjustment layers, and most standard filters. If you're familiar with Photoshop's workflow, Photopea will feel immediately comfortable.
 
 Visit photopea.com. Free tier is functional; paid removes ads and adds cloud storage.
 
@@ -34,7 +34,7 @@ If you want GIMP-level power without local installation, some projects offer GIM
 
 ### Affinity Designer Online
 
-Affinity’s web version provides vector and raster tools in one interface. Familiar to anyone using desktop design software.
+Affinity's web version provides vector and raster tools in one interface. Familiar to anyone using desktop design software.
 
 ### Comparison Table
 
@@ -53,7 +53,7 @@ Affinity’s web version provides vector and raster tools in one interface. Fami
 
 **Offline fallback**: Browser-based editors need internet. If connectivity matters for your workflow, consider installing GIMP or Krita locally instead.
 
-**Layer support**: All listed tools support layers, but Photopea handles them most faithfully to Photoshop’s model.
+**Layer support**: All listed tools support layers, but Photopea handles them most faithfully to Photoshop's model.
 
 **Mobile**: Touch-based editing on these tools works, but precision suffers. Desktop or tablet with stylus is better.
 
@@ -61,7 +61,7 @@ Affinity’s web version provides vector and raster tools in one interface. Fami
 
 For serious, repetitive work: local GIMP, Krita, or Affinity Photo offer better performance and keyboard shortcuts. For one-off edits without setup friction, online tools win.
 
-If you’re doing batch processing or automation, GIMP’s scripting or ImageMagick/FFmpeg command-line tools are more efficient than any web interface.
+If you're doing batch processing or automation, GIMP's scripting or ImageMagick/FFmpeg command-line tools are more efficient than any web interface.
 
 ## Additional Tips and Best Practices
 

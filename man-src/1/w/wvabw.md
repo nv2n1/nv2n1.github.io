@@ -4,7 +4,7 @@ name: "wvabw"
 section: "1"
 letter: "w"
 url: "/docs/linux/man/1-wvabw/"
-description: "wvHtml – convert msword documents to Abiword’s format"
+description: "wvHtml – convert msword documents to Abiword's format"
 ---
 
 <p>wvHtml &#8211; convert msword documents to Abiword&#8217;s format</p>

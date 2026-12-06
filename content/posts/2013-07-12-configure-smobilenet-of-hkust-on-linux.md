@@ -10,7 +10,7 @@ canonical: /configure-smobilenet-of-hkust-on-linux/
 url: /configure-smobilenet-of-hkust-on-linux/
 ---
 
-To connect to HKUST’s sMobileNet wireless network via NetworkManager, you’ll need to configure WPA2 Enterprise authentication with PEAP. This guide covers the required settings.
+To connect to HKUST's sMobileNet wireless network via NetworkManager, you'll need to configure WPA2 Enterprise authentication with PEAP. This guide covers the required settings.
 
 ## Network Settings
 
@@ -37,10 +37,10 @@ Configure the following parameters in NetworkManager:
 ## Configuring via GUI
 
 1.  Open NetworkManager settings (system settings or `nmtui` in terminal)
-2.  Select “Add” or “+” to create a new connection
-3.  Choose “Wi-Fi” as the connection type
+2.  Select "Add" or "+" to create a new connection
+3.  Choose "Wi-Fi" as the connection type
 4.  Enter SSID: `sMobileNet`
-5.  Under Security, select “WPA & WPA2 Enterprise”
+5.  Under Security, select "WPA & WPA2 Enterprise"
 6.  Configure the EAP method:
     - EAP method: PEAP
     - Anonymous identity: (leave blank)
@@ -74,7 +74,7 @@ If you prefer the terminal UI:
 nmtui
 ```
 
-Navigate to “Edit a connection” → “Add” → “Wi-Fi”, then enter the settings listed above.
+Navigate to "Edit a connection" → "Add" → "Wi-Fi", then enter the settings listed above.
 
 ## Troubleshooting
 
@@ -82,7 +82,7 @@ Navigate to “Edit a connection” → “Add” → “Wi-Fi”, then enter th
 
 - Verify your HKUST username format is correct (`username@ust.hk`, not just `username`)
 - Confirm your password is current
-- Check that PEAP is set to “Automatic” and inner auth is “MSCHAPv2”
+- Check that PEAP is set to "Automatic" and inner auth is "MSCHAPv2"
 
 **CA certificate warning:**
 This is expected behavior with sMobileNet. The warning is safe to ignore: the connection will still function properly.
@@ -102,7 +102,7 @@ sudo pacman -S wpa_supplicant networkmanager
 ```
 
 **Connection drops or reconnects frequently:**
-Check your system’s power management settings. Disable wireless power saving if needed:
+Check your system's power management settings. Disable wireless power saving if needed:
 
 ``` bash
 sudo iw wlan0 set power_save off

@@ -47,7 +47,7 @@ ss -tnp | grep <PID>
 
 ## Using lsof
 
-`lsof` (list open files) also works, though it’s typically slower on systems with many connections:
+`lsof` (list open files) also works, though it's typically slower on systems with many connections:
 
 ``` bash
 lsof -i -P -n | grep <PID>
@@ -66,7 +66,7 @@ lsof -i :8080
 lsof -i TCP:3306
 ```
 
-This approach is useful when you know the port and want to find what’s using it.
+This approach is useful when you know the port and want to find what's using it.
 
 ## Checking Ports by Name
 
@@ -107,7 +107,7 @@ kubectl exec <pod_name> -- ss -tlnp
 
 ## Common Scenarios
 
-**Find what’s using a specific port:**
+**Find what's using a specific port:**
 
 ``` bash
 ss -tlnp | grep :8080
@@ -134,11 +134,11 @@ watch -n 1 'ss -tnp | grep :8080'
 
 ## Why ss Over netstat
 
-`ss` is significantly faster than the deprecated `netstat` on systems with thousands of connections. It queries `/proc` directly and scales better with modern workloads. If you’re still using `netstat`, migrate to `ss`: the command syntax is nearly identical.
+`ss` is significantly faster than the deprecated `netstat` on systems with thousands of connections. It queries `/proc` directly and scales better with modern workloads. If you're still using `netstat`, migrate to `ss`: the command syntax is nearly identical.
 
 ## 2026 Best Practices and Advanced Techniques
 
-For How to Get a Process’s Port Number, understanding both the fundamentals and modern practices ensures you can work efficiently and avoid common pitfalls. This guide extends the core article with practical advice for 2026 workflows.
+For How to Get a Process's Port Number, understanding both the fundamentals and modern practices ensures you can work efficiently and avoid common pitfalls. This guide extends the core article with practical advice for 2026 workflows.
 
 ## Troubleshooting and Debugging
 

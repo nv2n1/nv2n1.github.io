@@ -28,7 +28,7 @@ Compare this to a normal terminal session:
 xterm-256color
 ```
 
-The `TERM` value will vary depending on your terminal emulator (xterm, xterm-256color, rxvt, gnome-terminal, etc.), but inside screen it’s specifically `screen`.
+The `TERM` value will vary depending on your terminal emulator (xterm, xterm-256color, rxvt, gnome-terminal, etc.), but inside screen it's specifically `screen`.
 
 ### Checking in a Script
 
@@ -60,7 +60,7 @@ fi
 
 This is cleaner than relying on `TERM` because:
 
-- `STY` is explicitly set by screen and won’t be affected by terminal emulator configuration
+- `STY` is explicitly set by screen and won't be affected by terminal emulator configuration
 - `TERM` can be manually overridden with `TERM=screen` in a regular terminal
 - `STY` uniquely identifies the screen session (format: `pid.tty.host`)
 
@@ -74,7 +74,7 @@ fi
 
 ### Practical Example
 
-Here’s a bashrc snippet that adjusts behavior based on the multiplexer:
+Here's a bashrc snippet that adjusts behavior based on the multiplexer:
 
 ``` bash
 if [ -n "$STY" ]; then
@@ -98,7 +98,7 @@ Detecting multiplexer sessions is useful when:
 - Scripts that need to behave differently inside vs. outside multiplexed environments
 - Debugging terminal issues and confirming your execution context
 
-The `STY` or `TMUX` variable approach is preferred in modern practice because it’s more reliable and explicit than checking `TERM`.
+The `STY` or `TMUX` variable approach is preferred in modern practice because it's more reliable and explicit than checking `TERM`.
 
 ## Quick Reference
 

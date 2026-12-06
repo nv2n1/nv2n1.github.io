@@ -10,7 +10,7 @@ canonical: /how-to-force-umount-a-nfs-directory-on-linux/
 url: /how-to-force-umount-a-nfs-directory-on-linux/
 ---
 
-When an NFS server goes down or becomes unreachable, client mounts can end up in a “Stale NFS file handle” state. Standard `umount` and `umount -f` commands fail, leaving you stuck with an unusable mount point and no clean way to recover without rebooting. For making NFS firewall-friendly in the first place, see [fixing the ports used by the NFS server](/fixing-ports-used-by-nfs-server/).
+When an NFS server goes down or becomes unreachable, client mounts can end up in a "Stale NFS file handle" state. Standard `umount` and `umount -f` commands fail, leaving you stuck with an unusable mount point and no clean way to recover without rebooting. For making NFS firewall-friendly in the first place, see [fixing the ports used by the NFS server](/fixing-ports-used-by-nfs-server/).
 
 The solution is to use `umount -l` (lazy unmount), which immediately detaches the mount from the filesystem namespace even if the NFS server is unresponsive. This allows the system to continue operating normally while the NFS client daemon handles cleanup in the background.
 
@@ -20,7 +20,7 @@ The solution is to use `umount -l` (lazy unmount), which immediately detaches th
 umount -l /mnt/store
 ```
 
-The `-l` flag tells the kernel to remove the mount immediately from the namespace, even though the actual cleanup happens asynchronously. This is safe and won’t cause data loss for any open file handles: the kernel manages the transition gracefully.
+The `-l` flag tells the kernel to remove the mount immediately from the namespace, even though the actual cleanup happens asynchronously. This is safe and won't cause data loss for any open file handles: the kernel manages the transition gracefully.
 
 ## Verify the unmount worked
 
@@ -32,7 +32,7 @@ If the output is empty, the mount is gone from your active filesystem. You can n
 
 ## Alternative: lazy unmount with force
 
-If lazy unmount alone doesn’t work (rare), combine it with the force flag:
+If lazy unmount alone doesn't work (rare), combine it with the force flag:
 
 ``` bash
 umount -lf /mnt/store
@@ -71,13 +71,13 @@ For modern deployments, NFS v4 with these settings provides more reliable recove
 
 ## When lazy unmount still fails
 
-If `umount -l` doesn’t work, the mount point may be truly stuck in the kernel. Check if the NFS server process itself needs restarting:
+If `umount -l` doesn't work, the mount point may be truly stuck in the kernel. Check if the NFS server process itself needs restarting:
 
 ``` bash
 systemctl restart nfs-client
 ```
 
-Or, if you have direct access to the server that’s causing problems, check its NFS daemon status:
+Or, if you have direct access to the server that's causing problems, check its NFS daemon status:
 
 ``` bash
 systemctl status nfs-server

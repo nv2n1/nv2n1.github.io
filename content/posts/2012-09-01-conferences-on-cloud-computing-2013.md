@@ -16,9 +16,9 @@ This post lists important conferences related to Cloud Computing in year 2013.
 
 ## **SOSP 2013**
 
-SOSP’13: The 24th ACM Symposium on Operating Systems Principles. November 3-6, 2013, Nemacolin Woodlands Resort, Pennsylvania.
+SOSP'13: The 24th ACM Symposium on Operating Systems Principles. November 3-6, 2013, Nemacolin Woodlands Resort, Pennsylvania.
 
-> The biennial ACM Symposium on Operating Systems Principles is the world’s premier forum for researchers, developers, programmers, and teachers of computer systems technology. Academic and industrial participants present research and experience papers that cover the full range of theory and practice of computer systems software.
+> The biennial ACM Symposium on Operating Systems Principles is the world's premier forum for researchers, developers, programmers, and teachers of computer systems technology. Academic and industrial participants present research and experience papers that cover the full range of theory and practice of computer systems software.
 
 Link: <a href="http://sigops.org/sosp/sosp13/" rel="nofollow noopener" target="_blank" title="http://sigops.org/sosp/sosp13/">http://sigops.org/sosp/sosp13/</a>
 
@@ -27,11 +27,11 @@ Deadline to register abstracts: March 21, 2013, 11:59 PM GMT
 Submission deadline: March 28, 2013, 11:59 PM GMT
 Acceptance notification: July 1, 2013
 
-## **USENIX ATC ’13**
+## **USENIX ATC '13**
 
 The 2013 USENIX Annual Technical Conference. San Jose, CA, June 26–28, 2013.
 
-> USENIX ATC ’13 will again bring together leading systems researchers for cutting-edge systems research and unlimited opportunities to gain insight into a variety of must-know topics, including virtualization, system administration, cloud computing, security, and networking.
+> USENIX ATC '13 will again bring together leading systems researchers for cutting-edge systems research and unlimited opportunities to gain insight into a variety of must-know topics, including virtualization, system administration, cloud computing, security, and networking.
 
 Link: <a href="https://www.usenix.org/conference/atc13" rel="nofollow noopener" target="_blank" title="https://www.usenix.org/conference/atc13">https://www.usenix.org/conference/atc13</a>
 
@@ -86,7 +86,7 @@ Ninth Annual International Conference on Virtual Execution Environments (VEE 201
 
 > Virtualization has a central role in modern systems, being a key aspect of system development, operation, and management in a wide range of environments, from mobile computing devices to large-scale data centers. Virtualization techniques are applied at many interfaces, from hardware, to OS system calls, to high-level language run times, to cloud management stacks. While these approaches differ dramatically in implementation, they target similar benefits and often must tackle related challenges.
 >
-> The 2013 ACM SIGPLAN/SIGOPS International Conference on Virtual Execution Environments brings together researchers across the many applications of virtualization in today’s systems. We invite original papers on topics relating to virtualization, especially those that will have broad appeal across these approaches.
+> The 2013 ACM SIGPLAN/SIGOPS International Conference on Virtual Execution Environments brings together researchers across the many applications of virtualization in today's systems. We invite original papers on topics relating to virtualization, especially those that will have broad appeal across these approaches.
 
 Link: [http://labs.vmware.com/vee2013](http://labs.vmware.com/vee2013)
 
@@ -107,11 +107,11 @@ Link: <a href="https://sites.google.com/site/2013socc/" rel="nofollow noopener" 
 
 Papers due (call for papers): *July 2, 2013*
 
-## **Workshop: HotCloud ’13**
+## **Workshop: HotCloud '13**
 
 The 5th USENIX Workshop on Hot Topics in Cloud Computing. June 25–26, 2013, San Jose, CA.
 
-> HotCloud brings together researchers and practitioners from academia and industry working on cloud computing technologies. The workshop provides a forum for both academics and practitioners to share their experience, leverage each other’s perspectives, and identify new/emerging “hot” trends in this important area.
+> HotCloud brings together researchers and practitioners from academia and industry working on cloud computing technologies. The workshop provides a forum for both academics and practitioners to share their experience, leverage each other's perspectives, and identify new/emerging "hot" trends in this important area.
 
 Link: <a href="http://www.usenix.org/conference/hotcloud13" rel="nofollow noopener" target="_blank">https: //www.usenix.org/conference/hotcloud13</a>
 

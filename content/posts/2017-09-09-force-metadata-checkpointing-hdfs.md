@@ -10,7 +10,7 @@ canonical: /force-metadata-checkpointing-hdfs/
 url: /force-metadata-checkpointing-hdfs/
 ---
 
-The Secondary NameNode periodically merges the fsimage and edits log files to keep the edits log manageable and consolidate metadata. When this checkpointing fails, you’ll see errors like:
+The Secondary NameNode periodically merges the fsimage and edits log files to keep the edits log manageable and consolidate metadata. When this checkpointing fails, you'll see errors like:
 
     ERROR org.apache.hadoop.hdfs.server.namenode.SecondaryNameNode: Exception in doCheckpoint
     java.io.IOException: Inconsistent checkpoint fields.
@@ -154,9 +154,9 @@ tail -f /var/log/hadoop-hdfs/hadoop-hdfs-secondarynamenode-*.log | grep -i "load
 
 Check the Secondary NameNode web UI (default port 50090) to see the number of transactions processed.
 
-**“Cannot get image” or “No valid image found” errors:**
+**"Cannot get image" or "No valid image found" errors:**
 
-This suggests the fsimage on the NameNode is corrupted. Check the NameNode’s metadata directory:
+This suggests the fsimage on the NameNode is corrupted. Check the NameNode's metadata directory:
 
 ``` bash
 ls -lh /var/lib/hadoop-hdfs/dfs/name/current/
@@ -166,7 +166,7 @@ If the fsimage is missing or corrupted, you may need to restore from backup or f
 
 **Large edits log slowing checkpoints:**
 
-If the NameNode’s edits log consistently grows beyond 1GB, adjust the checkpoint frequency in `hdfs-site.xml`:
+If the NameNode's edits log consistently grows beyond 1GB, adjust the checkpoint frequency in `hdfs-site.xml`:
 
 ``` xml
 <property>

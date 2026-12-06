@@ -5,7 +5,7 @@ name: "disco"
 section: "1"
 letter: "d"
 url: "/docs/linux/man/1-disco/"
-description: "disco – Mono’s Web Service Discovery Tool"
+description: "disco – Mono's Web Service Discovery Tool"
 ---
 
 <p> disco &#8211; Mono&#8217;s Web Service Discovery Tool</p>

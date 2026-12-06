@@ -14,7 +14,7 @@ The NAS Parallel Benchmarks (NPB) remain a standard tool for evaluating HPC syst
 
 ## Prerequisites
 
-Before installing NPB, you’ll need:
+Before installing NPB, you'll need:
 
 - **Fortran compiler**: gfortran is the standard choice on most systems
 - **MPI implementation**: OpenMPI or Intel MPI (MPICH works but is less common in modern clusters)
@@ -166,7 +166,7 @@ gcc -O2 -fopenmp stream.c -o stream
 
 ## Troubleshooting
 
-**“mpif77: command not found”**: Ensure MPI is in PATH:
+**"mpif77: command not found"**: Ensure MPI is in PATH:
 
 ``` bash
 export PATH=$PATH:/usr/lib64/openmpi/bin

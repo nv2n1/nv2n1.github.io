@@ -10,11 +10,11 @@ canonical: /profiling-vim-to-find-out-which-plugin-makes-vim-slow/
 url: /profiling-vim-to-find-out-which-plugin-makes-vim-slow/
 ---
 
-Vim is generally fast, but dozens of plugins can create noticeable slowdowns. Since Vim’s core remains single-threaded, any blocking operation in a loaded plugin will freeze your editor until it completes. Rather than disable plugins randomly, use Vim’s built-in profiling tools to identify the actual culprit.
+Vim is generally fast, but dozens of plugins can create noticeable slowdowns. Since Vim's core remains single-threaded, any blocking operation in a loaded plugin will freeze your editor until it completes. Rather than disable plugins randomly, use Vim's built-in profiling tools to identify the actual culprit.
 
 ## Profile Vim Startup Time
 
-The fastest way to find slow plugins is to profile Vim’s startup sequence:
+The fastest way to find slow plugins is to profile Vim's startup sequence:
 
 ``` bash
 vim --startuptime profile.log
@@ -141,9 +141,9 @@ If Vim is fast this way, re-enable plugins one at a time until the slowdown reap
 
 ## Practical Solutions
 
-Once you’ve identified a slow plugin:
+Once you've identified a slow plugin:
 
-**Disable it entirely**: If you don’t use it often, remove it from your config entirely.
+**Disable it entirely**: If you don't use it often, remove it from your config entirely.
 
 **Disable for specific filetypes**: Many plugins support per-filetype configuration:
 
@@ -180,13 +180,13 @@ use {
 
 ## Neovim-Specific Profiling
 
-Neovim’s async architecture makes blocking operations less common, but profiling works similarly. Use `:profile` the same way, but also check for plugin conflicts:
+Neovim's async architecture makes blocking operations less common, but profiling works similarly. Use `:profile` the same way, but also check for plugin conflicts:
 
 ```vim
 :checkhealth
 ```
 
-This command verifies your LSP setup, treesitter parsers, and common configuration issues. For more granular profiling, consider using `nvim-dap` with a debugger or Neovim’s native profiling via `:profile debug` for startup-time analysis.
+This command verifies your LSP setup, treesitter parsers, and common configuration issues. For more granular profiling, consider using `nvim-dap` with a debugger or Neovim's native profiling via `:profile debug` for startup-time analysis.
 
 ## Keep Performance in Check
 

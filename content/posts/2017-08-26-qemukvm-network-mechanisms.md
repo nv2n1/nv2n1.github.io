@@ -10,7 +10,7 @@ canonical: /qemukvm-network-mechanisms/
 url: /qemukvm-network-mechanisms/
 ---
 
-QEMU/KVM networking operates across multiple layers: TAP devices, QEMU’s packet queuing, virtio descriptors, and kernel bypass mechanisms. Understanding this stack is essential for debugging connectivity issues and tuning performance in production environments.
+QEMU/KVM networking operates across multiple layers: TAP devices, QEMU's packet queuing, virtio descriptors, and kernel bypass mechanisms. Understanding this stack is essential for debugging connectivity issues and tuning performance in production environments.
 
 ## TAP Device Fundamentals
 
@@ -79,7 +79,7 @@ The reverse path follows a similar pattern:
 
 1.  Guest writes packet data to its virtqueue
 2.  Guest signals QEMU via eventfd (irqfd mechanism)
-3.  QEMU’s `virtio_net_handle_tx` processes the descriptor
+3.  QEMU's `virtio_net_handle_tx` processes the descriptor
 4.  `qemu_sendv_packet_async` transmits to the TAP device
 5.  Host kernel receives the packet on tap0
 
@@ -87,7 +87,7 @@ This asynchronous design decouples guest and host processing, allowing both to o
 
 ## Advanced: Hubs and Multiple NICs
 
-For multi-NIC or VLAN setups, use QEMU’s virtual hub to route packets between guests or between a guest and the host:
+For multi-NIC or VLAN setups, use QEMU's virtual hub to route packets between guests or between a guest and the host:
 
 ``` bash
 qemu-system-x86_64 \
@@ -113,7 +113,7 @@ Hubs are useful for lab environments but add latency; for production multi-guest
 
 ## Performance Optimization: vhost-net and vhost-user
 
-By default, all packet processing happens in QEMU’s user-space process. For high-throughput workloads, offload the virtio data path to the kernel with **vhost-net**:
+By default, all packet processing happens in QEMU's user-space process. For high-throughput workloads, offload the virtio data path to the kernel with **vhost-net**:
 
 ``` bash
 -netdev tap,id=hn0,vhost=on,script=no,downscript=no
@@ -129,7 +129,7 @@ For even more control, **vhost-user** runs network processing in a separate user
 -device virtio-net-pci,netdev=hn0
 ```
 
-vhost-user enables custom packet filtering, QoS, or acceleration outside QEMU’s scope.
+vhost-user enables custom packet filtering, QoS, or acceleration outside QEMU's scope.
 
 ## Bridge Mode for Simplified Setup
 
@@ -162,7 +162,7 @@ The guest receives an address from the same subnet as the host. This is simpler 
 
 **Virtio Para-virtualization**: VirtIO outperforms full device emulation (e.g., e1000) because:
 
-- Guest knows it’s virtualized and cooperates with the hypervisor
+- Guest knows it's virtualized and cooperates with the hypervisor
 - Minimal instruction emulation overhead
 - Shared memory rings reduce context switches
 - Batch processing amortizes interrupt costs
@@ -177,7 +177,7 @@ ip addr show tap0
 tcpdump -i tap0 -n
 ```
 
-Inspect QEMU’s network configuration:
+Inspect QEMU's network configuration:
 
 ``` bash
 virsh qemu-monitor-command myvm --hmp "info network"

@@ -18,11 +18,11 @@ UWP app data lives here:
 
     C:\Users\<YourUsername>\AppData\Local\Packages\<AppPackageName>
 
-The `<AppPackageName>` is a unique identifier assigned by Windows: typically a long alphanumeric string like `Microsoft.WindowsCalculator_8wekyb3d8bbwe`. This naming convention ensures apps from different publishers don’t collide.
+The `<AppPackageName>` is a unique identifier assigned by Windows: typically a long alphanumeric string like `Microsoft.WindowsCalculator_8wekyb3d8bbwe`. This naming convention ensures apps from different publishers don't collide.
 
 ## Directory Structure Within Packages
 
-Inside each package folder, you’ll typically find:
+Inside each package folder, you'll typically find:
 
 - **LocalState/**: app settings, caches, and local data
 - **RoamingState/**: data that syncs across devices (if the app supports it)
@@ -33,7 +33,7 @@ Some apps create additional subdirectories for specific data types (databases, l
 
 ## Accessing Protected Folders
 
-These directories are permission-locked by default. File Explorer will show “Access Denied” errors. To browse them:
+These directories are permission-locked by default. File Explorer will show "Access Denied" errors. To browse them:
 
 **Option 1: Take Ownership via Properties**
 
@@ -54,11 +54,11 @@ This recursively takes ownership and grants full permissions.
 Get-ChildItem -Path "C:\Users\$env:USERNAME\AppData\Local\Packages" | Where-Object {$_.PSChildName -like "*Calculator*"} | Select-Object FullName
 ```
 
-Replace `Calculator` with the app name you’re looking for. This helps locate the exact package folder if you’re unsure of the full package name.
+Replace `Calculator` with the app name you're looking for. This helps locate the exact package folder if you're unsure of the full package name.
 
-## Finding Your App’s Package Name
+## Finding Your App's Package Name
 
-If you don’t know the exact package name, use PowerShell:
+If you don't know the exact package name, use PowerShell:
 
 ``` powershell
 Get-AppxPackage | Where-Object {$_.Name -like "*YourAppName*"} | Select-Object Name, PackageFullName
@@ -68,7 +68,7 @@ This lists all installed packages matching your search term with their full name
 
 ## Backup and Restore
 
-To back up an app’s data:
+To back up an app's data:
 
 ``` bash
 robocopy "C:\Users\<YourUsername>\AppData\Local\Packages\<AppPackageName>" "D:\backup\<AppPackageName>" /E /COPYALL
@@ -91,7 +91,7 @@ $packagePath = "C:\Users\$env:USERNAME\AppData\Local\Packages\<AppPackageName>"
 Remove-Item -Path $packagePath -Recurse -Force
 ```
 
-**Caution:** Only remove packages you’ve verified are uninstalled. Removing active app data breaks the app.
+**Caution:** Only remove packages you've verified are uninstalled. Removing active app data breaks the app.
 
 ## Important Notes
 

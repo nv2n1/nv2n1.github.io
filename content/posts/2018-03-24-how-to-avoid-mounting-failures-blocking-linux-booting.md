@@ -10,7 +10,7 @@ canonical: /how-to-avoid-mounting-failures-blocking-linux-booting/
 url: /how-to-avoid-mounting-failures-blocking-linux-booting/
 ---
 
-When a filesystem listed in `/etc/fstab` fails to mount during boot, the system can hang or drop to an emergency shell, preventing normal startup. This happens because the kernel treats all mount entries equally by default. Non-critical filesystems (network shares, external drives, or optional data partitions) shouldn’t block your entire system from booting.
+When a filesystem listed in `/etc/fstab` fails to mount during boot, the system can hang or drop to an emergency shell, preventing normal startup. This happens because the kernel treats all mount entries equally by default. Non-critical filesystems (network shares, external drives, or optional data partitions) shouldn't block your entire system from booting.
 
 ## Understanding fstab mount options
 
@@ -23,11 +23,11 @@ The sixth field in `/etc/fstab` controls mount behavior via flags. The most impo
 
 ## Adding nofail to your fstab
 
-Here’s a typical problematic entry:
+Here's a typical problematic entry:
 
     /dev/sdb1  /mnt/data  ext4  defaults  0  2
 
-If `/dev/sdb1` isn’t present or fails to mount, boot hangs. Add `nofail`:
+If `/dev/sdb1` isn't present or fails to mount, boot hangs. Add `nofail`:
 
     /dev/sdb1  /mnt/data  ext4  defaults,nofail  0  2
 

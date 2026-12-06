@@ -81,7 +81,7 @@ description: "llvm-pdbutil – PDB File forensics and diagnostics"
 <h2>SYNOPSIS</h2>
 <p> <code>llvm-pdbutil</code> [<i>subcommand</i>] [<i>options</i>]</p>
 <h2>DESCRIPTION</h2>
-<p> Display types, symbols, CodeView records, and other information from a PDB file, as well as manipulate and create PDB files. <code>llvm-pdbutil</code> is normally used by FileCheck-based tests to test LLVM’s PDB reading and writing functionality, but can also be used for general PDB file investigation and forensics, or as a replacement for cvdump.</p>
+<p> Display types, symbols, CodeView records, and other information from a PDB file, as well as manipulate and create PDB files. <code>llvm-pdbutil</code> is normally used by FileCheck-based tests to test LLVM's PDB reading and writing functionality, but can also be used for general PDB file investigation and forensics, or as a replacement for cvdump.</p>
 <h2>SUBCOMMANDS</h2>
 <p> <code>llvm-pdbutil</code> is separated into several subcommands each tailored to a different purpose. A brief summary of each command follows, with more detail in the sections that follow.</p>
 <dl>
@@ -90,7 +90,7 @@ description: "llvm-pdbutil – PDB File forensics and diagnostics"
 <dt>&bull;</dt>
 <dd> <i>dump</i> &#8211; Dump low level types and structures from the PDB file, including CodeView records, hash tables, PDB streams, etc.</dd>
 <dt>&bull;</dt>
-<dd> <i>bytes</i> &#8211; Dump data from the PDB file’s streams, records, types, symbols, etc as raw bytes.</dd>
+<dd> <i>bytes</i> &#8211; Dump data from the PDB file's streams, records, types, symbols, etc as raw bytes.</dd>
 <dt>&bull;</dt>
 <dd> <i>yaml2pdb</i> &#8211; Given a yaml description of a PDB file, produce a valid PDB file that matches that description.</dd>
 <dt>&bull;</dt>
@@ -101,7 +101,7 @@ description: "llvm-pdbutil – PDB File forensics and diagnostics"
 <p> <code>IMPORTANT:</code> The <code>pretty</code> subcommand is built on the Windows DIA SDK, and as such is not supported on non-Windows platforms. </p>
 <p> USAGE: <code>llvm-pdbutil</code> pretty [<i>options</i>] &lt;input PDB file&gt;</p>
 <h3>Summary</h3>
-<p> The <i>pretty</i> subcommand displays a very high level representation of your program’s debug info. Since it is built on the Windows DIA SDK which is the standard API that Windows tools and debuggers query debug information, it presents a more authoritative view of how a debugger is going to interpret your debug information than a mode which displays low-level CodeView records.</p>
+<p> The <i>pretty</i> subcommand displays a very high level representation of your program's debug info. Since it is built on the Windows DIA SDK which is the standard API that Windows tools and debuggers query debug information, it presents a more authoritative view of how a debugger is going to interpret your debug information than a mode which displays low-level CodeView records.</p>
 <h3>Options</h3>
 <h3>Filtering and Sorting Options</h3>
 <p> <code>NOTE:</code> <i>exclude</i> filters take priority over <i>include</i> filters. So if a filter matches both an include and an exclude rule, then it is excluded.</p>
@@ -125,11 +125,11 @@ description: "llvm-pdbutil – PDB File forensics and diagnostics"
 <dt><code>-min-type-size=&lt;uint&gt;</code></dt>
 <dd> Only display types T where sizeof(T) is greater than or equal to the specified amount.</dd>
 <dt><code>-no-compiler-generated</code></dt>
-<dd> Don’t show compiler generated types and symbols</dd>
+<dd> Don't show compiler generated types and symbols</dd>
 <dt><code>-no-enum-definitions</code></dt>
-<dd> When dumping an enum, don’t show the full enum (e.g. the individual enumerator values).</dd>
+<dd> When dumping an enum, don't show the full enum (e.g. the individual enumerator values).</dd>
 <dt><code>-no-system-libs</code></dt>
-<dd> Don’t show symbols from system libraries</dd></dl>
+<dd> Don't show symbols from system libraries</dd></dl>
 <h3>Symbol Type Options</h3>
 <dl>
 <dt><code>-all</code></dt>
@@ -196,7 +196,7 @@ description: "llvm-pdbutil – PDB File forensics and diagnostics"
 <h3>dump</h3>
 <p> USAGE: <code>llvm-pdbutil</code> dump [<i>options</i>] &lt;input PDB file&gt;</p>
 <h3>Summary</h3>
-<p> The <code>dump</code> subcommand displays low level information about the structure of a PDB file. It is used heavily by LLVM’s testing infrastructure, but can also be used for PDB forensics. It serves a role similar to that of Microsoft’s <i>cvdump</i> tool. </p>
+<p> The <code>dump</code> subcommand displays low level information about the structure of a PDB file. It is used heavily by LLVM's testing infrastructure, but can also be used for PDB forensics. It serves a role similar to that of Microsoft's <i>cvdump</i> tool. </p>
 <p> <code>NOTE:</code> The <code>dump</code> subcommand exposes internal details of the file format. As such, the reader should be familiar with /PDB/index before using this command.</p>
 <h3>Options</h3>
 <h3>MSF Container Options</h3>
@@ -272,7 +272,7 @@ description: "llvm-pdbutil – PDB File forensics and diagnostics"
 <h3>bytes</h3>
 <p> USAGE: <code>llvm-pdbutil</code> bytes [<i>options</i>] &lt;input PDB file&gt;</p>
 <h3>Summary</h3>
-<p> Like the <code>dump</code> subcommand, the <code>bytes</code> subcommand displays low level information about the structure of a PDB file, but it is used for even deeper forensics. The <code>bytes</code> subcommand finds various structures in a PDB file based on the command line options specified, and dumps them in hex. Someone working on support for emitting PDBs would use this heavily, for example, to compare one PDB against another PDB to ensure byte-for-byte compatibility. It is not enough to simply compare the bytes of an entire file, or an entire stream because it’s perfectly fine for the same structure to exist at different locations in two different PDBs, and “finding” the structure is half the battle.</p>
+<p> Like the <code>dump</code> subcommand, the <code>bytes</code> subcommand displays low level information about the structure of a PDB file, but it is used for even deeper forensics. The <code>bytes</code> subcommand finds various structures in a PDB file based on the command line options specified, and dumps them in hex. Someone working on support for emitting PDBs would use this heavily, for example, to compare one PDB against another PDB to ensure byte-for-byte compatibility. It is not enough to simply compare the bytes of an entire file, or an entire stream because it's perfectly fine for the same structure to exist at different locations in two different PDBs, and "finding" the structure is half the battle.</p>
 <h3>Options</h3>
 <h3>MSF File Options</h3>
 <dl>
@@ -307,7 +307,7 @@ description: "llvm-pdbutil – PDB File forensics and diagnostics"
 <dt><code>-mod=&lt;uint&gt;</code></dt>
 <dd> Limit all options in this category to the specified module index. By default, options in this category will dump bytes from all modules.</dd>
 <dt><code>-chunks</code></dt>
-<dd> Dump the bytes of each module’s C13 debug subsection.</dd>
+<dd> Dump the bytes of each module's C13 debug subsection.</dd>
 <dt><code>-split-chunks</code></dt>
 <dd> When specified with <i>-chunks</i>, split the C13 debug subsection into a separate chunk for each subsection type, and dump them separately.</dd>
 <dt><code>-syms</code></dt>

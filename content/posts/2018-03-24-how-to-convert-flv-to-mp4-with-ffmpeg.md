@@ -26,12 +26,12 @@ If you want to skip re-encoding and copy the streams as-is, use the `copy` codec
 ffmpeg -i input.flv -vcodec copy -acodec copy output.mp4
 ```
 
-This is much faster since it doesn’t re-encode. However, it only works if the codecs inside the FLV are compatible with MP4 containers. Common issues include:
+This is much faster since it doesn't re-encode. However, it only works if the codecs inside the FLV are compatible with MP4 containers. Common issues include:
 
 - FLV with Sorenson Spark video codec (incompatible with MP4): requires re-encoding
 - FLV with unusual audio codecs: may need conversion
 
-If the copy method fails, FFmpeg will tell you and you’ll need to re-encode.
+If the copy method fails, FFmpeg will tell you and you'll need to re-encode.
 
 ## Common scenarios
 
@@ -61,13 +61,13 @@ The `-movflags +faststart` moves the MP4 metadata to the beginning of the file, 
 
 ## Checking codec compatibility
 
-Before converting, check what’s actually in your FLV file:
+Before converting, check what's actually in your FLV file:
 
 ``` bash
 ffprobe input.flv
 ```
 
-Look for the `Video:` and `Audio:` lines. If you see codecs like `flv1` (Sorenson Spark), you’ll need to re-encode rather than copy.
+Look for the `Video:` and `Audio:` lines. If you see codecs like `flv1` (Sorenson Spark), you'll need to re-encode rather than copy.
 
 ## Performance tips
 

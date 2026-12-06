@@ -10,7 +10,7 @@ canonical: /how-to-print-a-line-to-stderr-and-stdout-in-python/
 url: /how-to-print-a-line-to-stderr-and-stdout-in-python/
 ---
 
-By default, `print()` writes to STDOUT. Both STDOUT and STDERR go to your terminal unless you redirect them. Here’s how to send output to each stream explicitly. For the shell-side equivalent, see [printing to stderr and stdout in bash](/how-to-print-a-line-to-stderr-and-stdout-in-bash/).
+By default, `print()` writes to STDOUT. Both STDOUT and STDERR go to your terminal unless you redirect them. Here's how to send output to each stream explicitly. For the shell-side equivalent, see [printing to stderr and stdout in bash](/how-to-print-a-line-to-stderr-and-stdout-in-bash/).
 
 ### Printing to STDOUT
 
@@ -48,7 +48,7 @@ python script.py 2>/tmp/stderr
 cat /tmp/stderr
 ```
 
-You’ll see only the STDERR message in `/tmp/stderr`, while the STDOUT messages appear on your terminal.
+You'll see only the STDERR message in `/tmp/stderr`, while the STDOUT messages appear on your terminal.
 
 ### Redirecting both streams separately
 
@@ -130,7 +130,7 @@ If you encounter Python 2 code, it uses the older print statement syntax:
 print >> sys.stderr, "your message"
 ```
 
-Python 2 reached end-of-life in 2020. All new code should use Python 3’s `print()` function with the `file` parameter. If you’re maintaining legacy Python 2 code, migrate it to Python 3.
+Python 2 reached end-of-life in 2020. All new code should use Python 3's `print()` function with the `file` parameter. If you're maintaining legacy Python 2 code, migrate it to Python 3.
 
 ## Quick Reference
 

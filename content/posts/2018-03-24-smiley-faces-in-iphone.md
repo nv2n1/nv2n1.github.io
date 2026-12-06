@@ -10,7 +10,7 @@ canonical: /smiley-faces-in-iphone/
 url: /smiley-faces-in-iphone/
 ---
 
-iPhones have built-in emoji support that doesn’t require any third-party apps. The emoji keyboard is part of iOS and can be enabled directly through system settings.
+iPhones have built-in emoji support that doesn't require any third-party apps. The emoji keyboard is part of iOS and can be enabled directly through system settings.
 
 ### Enable the Emoji Keyboard
 
@@ -23,7 +23,7 @@ Once enabled, you can switch to the emoji keyboard while typing by tapping the g
 
 ### Access Emoji Quickly
 
-After adding the emoji keyboard, you’ll see a keyboard selector button in the bottom-left corner of your keyboard:
+After adding the emoji keyboard, you'll see a keyboard selector button in the bottom-left corner of your keyboard:
 
 - Tap the **globe icon** (or **smiley icon**) to cycle through your available keyboards
 - If you have multiple keyboards, hold the button to see all of them at once
@@ -35,14 +35,14 @@ iOS includes an emoji search feature that makes finding the right symbol much fa
 
 1.  Switch to the emoji keyboard
 2.  Tap the **magnifying glass icon** at the bottom
-3.  Type what you’re looking for (e.g., “heart”, “fire”, “smile”)
+3.  Type what you're looking for (e.g., "heart", "fire", "smile")
 4.  Select the emoji you want from the results
 
 This works for emotional expressions, objects, animals, symbols, and more.
 
 ### Frequently Used Emoji Tab
 
-The emoji keyboard displays your most recently used emoji in the first tab (the clock icon). This is useful for emoji you use regularly: they’ll appear at the top for quick access.
+The emoji keyboard displays your most recently used emoji in the first tab (the clock icon). This is useful for emoji you use regularly: they'll appear at the top for quick access.
 
 You can also tap and hold on an emoji to see variations. For example, holding a thumbs up lets you choose different skin tones if applicable.
 
@@ -70,11 +70,11 @@ Practice in a test environment before making changes on production systems. Keep
 
 ## 2026 Best Practices
 
-This article extends “Emoji Support on iPhone: How to Use Smileys” with practical guidance. Modern development practices emphasize security, performance, and maintainability. Follow these guidelines to build robust, production-ready systems.
+This article extends "Emoji Support on iPhone: How to Use Smileys" with practical guidance. Modern development practices emphasize security, performance, and maintainability. Follow these guidelines to build robust, production-ready systems.
 
 ## 2026 Comprehensive Guide for iPhone
 
-This article extends “Emoji Support on iPhone: How to Use Smileys” with advanced techniques and best practices for 2026. Following modern guidelines ensures reliable, maintainable, and secure systems.
+This article extends "Emoji Support on iPhone: How to Use Smileys" with advanced techniques and best practices for 2026. Following modern guidelines ensures reliable, maintainable, and secure systems.
 
 ### Advanced Implementation Strategies
 

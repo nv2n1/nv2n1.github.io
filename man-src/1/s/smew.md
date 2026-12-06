@@ -5,7 +5,7 @@ name: "smew"
 section: "1"
 letter: "s"
 url: "/docs/linux/man/1-smew/"
-description: "smew – search related messages from Mew’s database file"
+description: "smew – search related messages from Mew's database file"
 ---
 
 <p> smew &#8211; search related messages from Mew&#8217;s database file</p>

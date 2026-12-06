@@ -5,7 +5,7 @@ name: "euare-servercertlistbypath"
 section: "1"
 letter: "e"
 url: "/docs/linux/man/1-euare-servercertlistbypath/"
-description: "euare-servercertlistbypath – List your account’s server certificates"
+description: "euare-servercertlistbypath – List your account's server certificates"
 ---
 
 <p> euare-servercertlistbypath &#8211; List your account&#8217;s server certificates</p>

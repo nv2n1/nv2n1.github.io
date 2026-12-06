@@ -10,7 +10,7 @@ description: "dh_installinit – install service init files into package build d
 
 <p> dh_installinit &#8211; install service init files into package build directories </p>
 <h2>SYNOPSIS</h2>
-<p> <code>dh_installinit</code> [<i>debhelper options</i>] [<code>&#8211;name=</code><i>name</i>] [<code>-n</code>] [<code>-R</code>] [<code>-r</code>] [<code>-d</code>] [<code>&#8212;</code> <i>params</i>]</p>
+<p> <code>dh_installinit</code> [<i>debhelper options</i>] [<code>&#8211;name=</code><i>name</i>] [<code>-n</code>] [<code>-R</code>] [<code>-r</code>] [<code>-d</code>] [<code>&#8212;</code> <i>params</i>]</p>
 <h2>DESCRIPTION</h2>
 <p> <code>dh_installinit</code> is a debhelper program that is responsible for installing init scripts with associated defaults files. In compatibility levels up to 11, <code>dh_installinit</code> also handled upstart job files and systemd service files. </p>
 <p> It also automatically generates the <i>postinst</i> and <i>postrm</i> and <i>prerm</i> commands needed to set up the symlinks in <i>/etc/rc*.d/</i> to start and stop the init scripts. </p>

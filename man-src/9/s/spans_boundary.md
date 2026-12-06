@@ -4,7 +4,7 @@ name: "spans_boundary"
 section: "9"
 letter: "s"
 url: "/docs/linux/man/9-spans_boundary/"
-description: "spans_boundary – Check a packet can be ISA DMA’d"
+description: "spans_boundary – Check a packet can be ISA DMA'd"
 ---
 
 <p>spans_boundary &#8211; Check a packet can be ISA DMA&#8217;d</p>

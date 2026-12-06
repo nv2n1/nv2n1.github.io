@@ -20,7 +20,7 @@ Edit `/etc/ssh/sshd_config`:
 sudo nano /etc/ssh/sshd_config
 ```
 
-Find the line `#UseDNS yes` (or add one if it doesn’t exist) and change it to:
+Find the line `#UseDNS yes` (or add one if it doesn't exist) and change it to:
 
     UseDNS no
 
@@ -40,23 +40,23 @@ Test a new connection to ensure everything works as expected. You should notice 
 
 ## Why This Matters
 
-Reverse DNS lookups (`in-addr.arpa` queries) happen for every client connection. When DNS is slow or the PTR records don’t exist, sshd waits for a timeout before proceeding. In environments with hundreds of failed login attempts, this adds up quickly.
+Reverse DNS lookups (`in-addr.arpa` queries) happen for every client connection. When DNS is slow or the PTR records don't exist, sshd waits for a timeout before proceeding. In environments with hundreds of failed login attempts, this adds up quickly.
 
-Modern security practices don’t rely on DNS for authentication anyway. SSH key-based authentication and fail2ban work independently of reverse DNS, making this setting safe to disable.
+Modern security practices don't rely on DNS for authentication anyway. SSH key-based authentication and fail2ban work independently of reverse DNS, making this setting safe to disable.
 
 ## When to Keep UseDNS Enabled
 
 There are rare cases where you might want reverse DNS:
 
-- If you’re logging client hostnames (rather than IPs) and need human-readable records
+- If you're logging client hostnames (rather than IPs) and need human-readable records
 - If you have security policies that explicitly require hostname verification
-- If you’re using PAM modules that depend on hostname resolution
+- If you're using PAM modules that depend on hostname resolution
 
 For most deployments, disabling it is the right call.
 
 ## Related Performance Optimizations
 
-Once you’ve disabled DNS lookups, consider these additional SSH optimizations:
+Once you've disabled DNS lookups, consider these additional SSH optimizations:
 
 **Reduce connection delays with connection multiplexing** on the client side by adding to `~/.ssh/config`:
 
@@ -64,7 +64,7 @@ Once you’ve disabled DNS lookups, consider these additional SSH optimizations:
     ControlPath ~/.ssh/control-%h-%p-%r
     ControlPersist 600
 
-**Disable GSSAPI authentication** if you’re not using Kerberos. Edit `/etc/ssh/sshd_config`:
+**Disable GSSAPI authentication** if you're not using Kerberos. Edit `/etc/ssh/sshd_config`:
 
     GSSAPIAuthentication no
 

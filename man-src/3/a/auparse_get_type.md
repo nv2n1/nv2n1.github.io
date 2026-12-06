@@ -5,7 +5,7 @@ name: "auparse_get_type"
 section: "3"
 letter: "a"
 url: "/docs/linux/man/3-auparse_get_type/"
-description: "auparse_get_type – get record’s type"
+description: "auparse_get_type – get record's type"
 ---
 
 <p> auparse_get_type &#8211; get record&#8217;s type</p>

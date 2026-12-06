@@ -4,7 +4,7 @@ name: "collectd-unixsock"
 section: "5"
 letter: "c"
 url: "/docs/linux/man/5-collectd-unixsock/"
-description: "collectd-unixsock – Documentation of collectd’s \"unixsock plugin\""
+description: "collectd-unixsock – Documentation of collectd's \"unixsock plugin\""
 ---
 
 <p>collectd-unixsock &#8211; Documentation of collectd&#8217;s &quot;unixsock plugin&quot;</p>

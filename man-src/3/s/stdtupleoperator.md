@@ -4,7 +4,7 @@ name: "stdtupleoperator"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdtupleoperator/"
-description: "std::tuple<Types…>::operator= – std::tuple<Types…>::operator="
+description: "std::tuple<Types...>::operator= – std::tuple<Types...>::operator="
 ---
 
 <p>std::tuple&lt;Types&#8230;&gt;::operator= &#8211; std::tuple&lt;Types&#8230;&gt;::operator=</p>

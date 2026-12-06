@@ -10,11 +10,11 @@ canonical: /sending-emails-securely/
 url: /sending-emails-securely/
 ---
 
-Sending sensitive information via email requires careful consideration. Whether you’re sharing financial details, credentials, or confidential documents, there’s no single “secure email” solution that eliminates all risk: you need to match the method to your threat model.
+Sending sensitive information via email requires careful consideration. Whether you're sharing financial details, credentials, or confidential documents, there's no single "secure email" solution that eliminates all risk: you need to match the method to your threat model.
 
 ## Understand the Risk
 
-Standard email transmits in plaintext across multiple servers. Even with TLS in transit, your email provider can read your messages, and they’re stored indefinitely on servers in jurisdictions where law enforcement can compel access. There’s no escaping this without encryption on your end.
+Standard email transmits in plaintext across multiple servers. Even with TLS in transit, your email provider can read your messages, and they're stored indefinitely on servers in jurisdictions where law enforcement can compel access. There's no escaping this without encryption on your end.
 
 ## Encrypt Before Sending
 
@@ -39,7 +39,7 @@ gpg --decrypt sensitive-data.txt.asc
 
 Exchange public keys through a trusted channel first (phone call, in-person, existing verified contact). This prevents man-in-the-middle attacks.
 
-**Symmetric encryption** if the recipient doesn’t use GPG:
+**Symmetric encryption** if the recipient doesn't use GPG:
 
 ``` bash
 # Encrypt with a shared passphrase using OpenSSL
@@ -57,7 +57,7 @@ Services like **Send** (formerly Sendinc) let recipients access encrypted messag
 
     https://www.send.proton.me/
 
-These work well for one-time sensitive shares, but you’re trusting the provider’s infrastructure and privacy claims. Verify their encryption happens client-side (in your browser) before transmission.
+These work well for one-time sensitive shares, but you're trusting the provider's infrastructure and privacy claims. Verify their encryption happens client-side (in your browser) before transmission.
 
 ## Secure Email Providers
 
@@ -67,7 +67,7 @@ If you need ongoing encrypted email:
 - **Tutanota**: German-based, encrypted by default, open-source
 - **Disroot**: Community-run, privacy-focused
 
-These protect message content from the provider, but metadata (sender, recipient, timestamps) remains visible. They’re suitable for general private communication, not covert operations.
+These protect message content from the provider, but metadata (sender, recipient, timestamps) remains visible. They're suitable for general private communication, not covert operations.
 
 ## Temporary Share Links
 
@@ -95,7 +95,7 @@ Files transfer directly peer-to-peer with encryption, no server involvement.
 
 - Sending credentials or sensitive data in plaintext email: ever
 - Relying solely on HTTPS/TLS encryption in transit
-- Assuming “deleted” emails are actually deleted from provider backups
+- Assuming "deleted" emails are actually deleted from provider backups
 - Using email for secrets that should use a secrets manager (Bitwarden, Vault) instead
 
 The strongest security comes from encrypting on your machine with keys only you control, then sending the ciphertext through whatever channel is convenient.

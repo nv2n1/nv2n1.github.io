@@ -4,7 +4,7 @@ name: "autosupport"
 section: "8"
 letter: "a"
 url: "/docs/linux/man/8-autosupport/"
-description: "autosupport — interactive script to provide Digium[tm]’s support with information"
+description: "autosupport — interactive script to provide Digium[tm]'s support with information"
 ---
 
 <p><code>autosupport</code> &#8212; interactive script to provide Digium[tm]&#8217;s support with information</p>

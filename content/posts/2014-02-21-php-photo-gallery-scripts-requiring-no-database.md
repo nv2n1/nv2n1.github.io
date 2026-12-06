@@ -10,7 +10,7 @@ canonical: /php-photo-gallery-scripts-requiring-no-database/
 url: /php-photo-gallery-scripts-requiring-no-database/
 ---
 
-Self-hosting a photo gallery gives you control over your content. If you want to skip database management entirely, a handful of PHP solutions still work, though most are unmaintained. This post covers what’s still functional, where the limits are, and when you should choose something else instead.
+Self-hosting a photo gallery gives you control over your content. If you want to skip database management entirely, a handful of PHP solutions still work, though most are unmaintained. This post covers what's still functional, where the limits are, and when you should choose something else instead.
 
 ## Static File-Based Gallery Scripts
 
@@ -132,7 +132,7 @@ Resize source images before uploading:
 mogrify -resize 2500x2500 -quality 85 -strip *.jpg
 ```
 
-Stripping EXIF reduces file size; keep it only if you’re displaying metadata.
+Stripping EXIF reduces file size; keep it only if you're displaying metadata.
 
 ### Web Server Caching
 
@@ -158,7 +158,7 @@ location ~* \.(jpg|jpeg|png|gif)$ {
 File-based galleries work if you:
 
 - Host personal collections under 500 images
-- Don’t need user comments, ratings, or authentication
+- Don't need user comments, ratings, or authentication
 - Have limited hosting options (shared hosting with no database access)
 - Want zero maintenance overhead
 

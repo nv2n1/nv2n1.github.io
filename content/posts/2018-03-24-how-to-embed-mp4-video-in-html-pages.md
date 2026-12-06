@@ -10,7 +10,7 @@ canonical: /how-to-embed-mp4-video-in-html-pages/
 url: /how-to-embed-mp4-video-in-html-pages/
 ---
 
-The HTML5 `<video>` element is the standard for embedding video content without plugins. It’s supported across all modern browsers and provides native playback controls, accessibility features, and performance benefits. To get videos into a web-friendly state first, see [concatenating multiple video files on Linux](/how-to-concatenate-multiple-video-file-together-on-linux/).
+The HTML5 `<video>` element is the standard for embedding video content without plugins. It's supported across all modern browsers and provides native playback controls, accessibility features, and performance benefits. To get videos into a web-friendly state first, see [concatenating multiple video files on Linux](/how-to-concatenate-multiple-video-file-together-on-linux/).
 
 ## Basic Video Embedding
 
@@ -38,7 +38,7 @@ Use `<source>` tags instead of the `src` attribute on the `<video>` element itse
 
 ## Responsive Video Implementation
 
-Fixed dimensions don’t work well across devices. Use CSS to scale videos responsively:
+Fixed dimensions don't work well across devices. Use CSS to scale videos responsively:
 
 ``` html
 <video id="player" controls poster="thumbnail.jpg">
@@ -180,7 +180,7 @@ The `<track>` element references WebVTT caption files, improving accessibility f
 
 ## Common Issues and Solutions
 
-**Video doesn’t autoplay:** Verify the `muted` attribute is present. Check browser autoplay policies: some browsers require user interaction or specific user settings.
+**Video doesn't autoplay:** Verify the `muted` attribute is present. Check browser autoplay policies: some browsers require user interaction or specific user settings.
 
 **Poor mobile performance:** Add `playsinline` to prevent fullscreen behavior on iOS, which can improve perceived performance.
 

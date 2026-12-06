@@ -10,7 +10,7 @@ canonical: /how-to-synchronize-onedrive-and-onedrive-for-business-files-in-linux
 url: /how-to-synchronize-onedrive-and-onedrive-for-business-files-in-linux-using-insync/
 ---
 
-Insync is a third-party sync client that fills the gap left by Microsoft’s lack of native Linux support for OneDrive. It handles both personal OneDrive and OneDrive for Business accounts reliably and integrates cleanly with your desktop environment.
+Insync is a third-party sync client that fills the gap left by Microsoft's lack of native Linux support for OneDrive. It handles both personal OneDrive and OneDrive for Business accounts reliably and integrates cleanly with your desktop environment.
 
 ## Installation
 
@@ -57,13 +57,13 @@ Launch the daemon:
 insync start
 ```
 
-Insync runs as a background daemon and appears in your system tray. Verify it’s running:
+Insync runs as a background daemon and appears in your system tray. Verify it's running:
 
 ``` bash
 insync status
 ```
 
-You can also autostart Insync on login by adding it to your desktop environment’s startup applications, or by creating a systemd user service:
+You can also autostart Insync on login by adding it to your desktop environment's startup applications, or by creating a systemd user service:
 
 ``` bash
 mkdir -p ~/.config/systemd/user
@@ -88,7 +88,7 @@ systemctl --user start insync
 
 ## Adding Your Account
 
-Click the Insync tray icon or launch the GUI. A browser window opens redirecting you to Microsoft’s OAuth authorization page. Log in with your Microsoft account: this works for both personal OneDrive and Office 365 accounts.
+Click the Insync tray icon or launch the GUI. A browser window opens redirecting you to Microsoft's OAuth authorization page. Log in with your Microsoft account: this works for both personal OneDrive and Office 365 accounts.
 
 After authorizing, the browser redirects back to confirm successful authentication. Your account is now linked to the Insync daemon.
 
@@ -96,7 +96,7 @@ After authorizing, the browser redirects back to confirm successful authenticati
 
 Once authenticated, Insync prompts you to configure sync settings:
 
-- **Local base folder**: Choose where files sync locally (e.g., `~/OneDrive`). Insync creates the directory if it doesn’t exist.
+- **Local base folder**: Choose where files sync locally (e.g., `~/OneDrive`). Insync creates the directory if it doesn't exist.
 - **Selective sync**: Choose to sync your entire OneDrive or only specific folders. This is essential if you have limited disk space.
 
 To modify sync folders after setup, right-click the Insync tray icon, select **Preferences** → **Accounts** → your account, then toggle individual folders on or off.
@@ -171,7 +171,7 @@ OneDrive for Business (SharePoint-backed storage) works identically to personal 
 
 If you have both personal and business accounts, add multiple accounts to Insync: each syncs independently with its own base folder and selective sync settings.
 
-**Important**: Business accounts may have sync restrictions enforced by your organization’s admin policies. If sync fails, is slow, or behaves unexpectedly, contact your IT department to check tenant-level sync policies. They may have disabled certain sync features or rate-limited your account.
+**Important**: Business accounts may have sync restrictions enforced by your organization's admin policies. If sync fails, is slow, or behaves unexpectedly, contact your IT department to check tenant-level sync policies. They may have disabled certain sync features or rate-limited your account.
 
 ## Handling Large Syncs
 
@@ -184,4 +184,4 @@ For large OneDrive folders (10GB+), consider these strategies:
 
 ## Licensing
 
-Insync offers a free trial with full functionality. After the trial expires, a perpetual license costs around \$30 USD. Premium support is available separately. The license is perpetual: you own it, and don’t need an annual renewal.
+Insync offers a free trial with full functionality. After the trial expires, a perpetual license costs around \$30 USD. Premium support is available separately. The license is perpetual: you own it, and don't need an annual renewal.

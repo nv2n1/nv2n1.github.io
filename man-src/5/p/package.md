@@ -4,7 +4,7 @@ name: "package"
 section: "5"
 letter: "p"
 url: "/docs/linux/man/5-package/"
-description: "The most important things in your package.json are the name and version fields. Those are actually required, and your package won’t install without them. The name and version together form an ident..."
+description: "The most important things in your package.json are the name and version fields. Those are actually required, and your package won't install without them. The name and version together form an ident..."
 ---
 
 <p><code>package.json</code> &#8212; Specifics of npm&#8217;s package.json handling</p>

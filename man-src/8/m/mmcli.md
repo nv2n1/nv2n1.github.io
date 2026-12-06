@@ -368,7 +368,7 @@ description: "mmcli – Control and monitor the ModemManager"
  21401 - vodafone ES (umts, forbidden)
  21403 - Orange (umts, forbidden)</pre>
 <h3>Creating a new SMS message &amp; storing it</h3>
-<p>Using the “sm” (SIM), you can do this using: </p>
+<p>Using the "sm" (SIM), you can do this using: </p>
 <pre> $ mmcli -m 0 --messaging-create-sms=&quot;text='Hello world',number='+1234567890'&quot;
  Successfully created new SMS:
  /org/freedesktop/ModemManager1/SMS/21 (unknown)
@@ -409,14 +409,14 @@ description: "mmcli – Control and monitor the ModemManager"
  /org/freedesktop/ModemManager1/SMS/0 (received)
  $&gt; sudo mmcli -s 0 --create-file-with-data=/path/to/the/output/file</pre>
 <h3>GPS location status</h3>
-<p>You first need to check whether the modem has GPS-specific location capabilities. Note that we’ll assume the modem is exposed as index 0; if you have more than one modem, just use &#8211;list-modems to check the proper modem index: </p>
+<p>You first need to check whether the modem has GPS-specific location capabilities. Note that we'll assume the modem is exposed as index 0; if you have more than one modem, just use &#8211;list-modems to check the proper modem index: </p>
 <pre> $ mmcli -m 0 --location-status
  /org/freedesktop/ModemManager1/Modem/0
  ----------------------------
  Location | capabilities: '3gpp-lac-ci, gps-raw, gps-nmea'
  | enabled: 'none'
  | signals: 'no'</pre>
-<p>The output says that the modem supports 3GPP Location area code/Cell ID, GPS raw and GPS-NMEA location sources. None is enabled yet, as we didn’t enable the modem, which we can do issuing: </p>
+<p>The output says that the modem supports 3GPP Location area code/Cell ID, GPS raw and GPS-NMEA location sources. None is enabled yet, as we didn't enable the modem, which we can do issuing: </p>
 <pre> $ sudo mmcli -m 0 --enable
  successfully enabled the modem
  $ mmcli -m 0 --location-status
@@ -431,7 +431,7 @@ description: "mmcli – Control and monitor the ModemManager"
  --location-enable-gps-raw \
  --location-enable-gps-nmea
  successfully setup location gathering</pre>
-<p>If we do check again the status, we’ll see the GPS-specific locations are enabled: </p>
+<p>If we do check again the status, we'll see the GPS-specific locations are enabled: </p>
 <pre> $ mmcli -m 0 --location-status
  /org/freedesktop/ModemManager1/Modem/0
  ----------------------------

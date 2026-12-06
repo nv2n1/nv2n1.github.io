@@ -334,7 +334,7 @@ django-admin makemessages --locale=en_US --ignore=apps/* --ignore=secret/*.html
 <p> Use the <code>&#8211;no-wrap</code> option to disable breaking long message lines into several lines in language files.</p>
 </dd><dt><code>&#8211;no-location</code></dt>
 <dd>
-<p> Use the <code>&#8211;no-location</code> option to not write &#8216;<code>#: filename:line</code>’ comment lines in language files. Note that using this option makes it harder for technically skilled translators to understand each message&#8217;s context.</p>
+<p> Use the <code>&#8211;no-location</code> option to not write &#8216;<code>#: filename:line</code>' comment lines in language files. Note that using this option makes it harder for technically skilled translators to understand each message&#8217;s context.</p>
 </dd><dt><code>&#8211;keep-pot</code></dt>
 <dd>
 <p> Use the <code>&#8211;keep-pot</code> option to prevent Django from deleting the temporary debugging errors which may prevent the final language files from being created. </p>

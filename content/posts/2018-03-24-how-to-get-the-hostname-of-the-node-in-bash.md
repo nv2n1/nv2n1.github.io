@@ -28,7 +28,7 @@ host=$HOSTNAME
 echo "Running on: $host"
 ```
 
-**Caveat:** `$HOSTNAME` may not reflect the actual system hostname if it’s been manually modified in the current shell session or inherited from a parent process. In containers or restricted environments, this variable might not be set at all, returning an empty string.
+**Caveat:** `$HOSTNAME` may not reflect the actual system hostname if it's been manually modified in the current shell session or inherited from a parent process. In containers or restricted environments, this variable might not be set at all, returning an empty string.
 
 ## Using the hostname Command
 
@@ -39,7 +39,7 @@ host=$(hostname)
 echo "Running on: $host"
 ```
 
-Use modern command substitution syntax `$()` instead of backticks: it’s cleaner, nests better, and is POSIX-compliant:
+Use modern command substitution syntax `$()` instead of backticks: it's cleaner, nests better, and is POSIX-compliant:
 
 ``` bash
 # Good
@@ -73,14 +73,14 @@ echo "IP: $ip"
 
 ## Reading from /proc/sys/kernel/hostname
 
-Access the kernel’s hostname directly via the `/proc` filesystem:
+Access the kernel's hostname directly via the `/proc` filesystem:
 
 ``` bash
 cat /proc/sys/kernel/hostname
 host01
 ```
 
-This method bypasses the hostname command entirely, making it useful in minimal environments or when you need to verify the kernel’s actual hostname value. It’s slightly faster for single reads but offers no advantage in typical scripts.
+This method bypasses the hostname command entirely, making it useful in minimal environments or when you need to verify the kernel's actual hostname value. It's slightly faster for single reads but offers no advantage in typical scripts.
 
 Store it in a variable:
 
@@ -96,7 +96,7 @@ host=$(<proc/sys/kernel/hostname)
 | `hostname` command | High | Fast | Most scripts and production systems |
 | `/proc/sys/kernel/hostname` | High | Very Fast | Minimal environments, verification |
 
-**Best practice:** Use `hostname` command in production scripts. It’s reliable, portable across Unix-like systems, and offers useful variations like `-f` and `-s`. Reserve `$HOSTNAME` for interactive shell work and `/proc` access for specific troubleshooting scenarios.
+**Best practice:** Use `hostname` command in production scripts. It's reliable, portable across Unix-like systems, and offers useful variations like `-f` and `-s`. Reserve `$HOSTNAME` for interactive shell work and `/proc` access for specific troubleshooting scenarios.
 
 ## Practical Example: Conditional Logic Based on Hostname
 

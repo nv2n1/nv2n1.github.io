@@ -10,7 +10,7 @@ canonical: /how-to-make-wordpress-regenerate-the-thumbnails-after-i-changing-the
 url: /how-to-make-wordpress-regenerate-the-thumbnails-after-i-changing-the-media-aspects/
 ---
 
-When you change thumbnail dimensions in WordPress, existing images won’t automatically resize to match. You need to regenerate them: either through a plugin or command line.
+When you change thumbnail dimensions in WordPress, existing images won't automatically resize to match. You need to regenerate them: either through a plugin or command line.
 
 ## Using a Plugin
 
@@ -50,7 +50,7 @@ The `--skip-delete` flag keeps original files if regeneration fails, useful for 
 
 ## Manual Regeneration via Code
 
-If you need custom logic, add this to your theme’s `functions.php` or a custom plugin:
+If you need custom logic, add this to your theme's `functions.php` or a custom plugin:
 
 ``` php
 // Regenerate all thumbnails
@@ -96,7 +96,7 @@ The third parameter `true` enables hard cropping to exact dimensions.
 
 - **Large media libraries** (10,000+ images): Use WP-CLI with batch processing
 - **Shared hosting**: Run regeneration during off-peak hours to avoid resource limits
-- **Custom image sizes**: Make sure you’ve defined them before regenerating, or they’ll generate with default dimensions
+- **Custom image sizes**: Make sure you've defined them before regenerating, or they'll generate with default dimensions
 
 ## Troubleshooting
 

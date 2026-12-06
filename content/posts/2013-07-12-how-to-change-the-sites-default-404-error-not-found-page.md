@@ -10,7 +10,7 @@ canonical: /how-to-change-the-sites-default-404-error-not-found-page/
 url: /how-to-change-the-sites-default-404-error-not-found-page/
 ---
 
-Apache’s default 404 error page is generic and often displays hosting provider branding. Customizing it gives you control over the user experience when they land on missing pages. The same applies to other HTTP error responses like 403 Forbidden or 500 Internal Server Error. For redirecting traffic rather than serving error pages, see [redirecting an old domain with htaccess](/how-to-redirect-old-domain-to-new-domain-using-htaccess-redirect/).
+Apache's default 404 error page is generic and often displays hosting provider branding. Customizing it gives you control over the user experience when they land on missing pages. The same applies to other HTTP error responses like 403 Forbidden or 500 Internal Server Error. For redirecting traffic rather than serving error pages, see [redirecting an old domain with htaccess](/how-to-redirect-old-domain-to-new-domain-using-htaccess-redirect/).
 
 ## Apache: Using ErrorDocument Directive
 
@@ -99,7 +99,7 @@ chmod 644 /var/www/html/errors/handler.php
 
 ## Nginx Configuration
 
-If you’re running Nginx, use the `error_page` directive in your server block:
+If you're running Nginx, use the `error_page` directive in your server block:
 
 ``` nginx
 server {
@@ -144,7 +144,7 @@ sudo systemctl reload nginx
 
 ## Common Pitfalls
 
-**Redirect loops**: Don’t point an `ErrorDocument` to a page that itself returns an error. If `/404.html` doesn’t exist, you’ll trigger an infinite loop. Always verify the error page file exists before deploying.
+**Redirect loops**: Don't point an `ErrorDocument` to a page that itself returns an error. If `/404.html` doesn't exist, you'll trigger an infinite loop. Always verify the error page file exists before deploying.
 
 **File permissions**: Ensure your error page files are readable by the web server process:
 
@@ -152,7 +152,7 @@ sudo systemctl reload nginx
 chmod 644 /var/www/html/404.html
 ```
 
-On Debian/Ubuntu, Apache runs as `www-data`. On RHEL/CentOS, it’s `apache`. Wrong permissions will trigger a 500 error instead of your custom page.
+On Debian/Ubuntu, Apache runs as `www-data`. On RHEL/CentOS, it's `apache`. Wrong permissions will trigger a 500 error instead of your custom page.
 
 **Absolute paths required**: Use paths relative to your document root with a leading slash:
 
@@ -169,4 +169,4 @@ tail -f /var/log/apache2/access.log | grep 404
 
 Modern web frameworks (Django, Laravel, Express.js, FastAPI) handle error pages more elegantly than web server configuration. They give you access to request context, session data, application state, and logging. This approach scales better and is easier to maintain.
 
-If you’re building a new application, implement error handling at the application layer. Use web server directives only for static sites or as a fallback.
+If you're building a new application, implement error handling at the application layer. Use web server directives only for static sites or as a fallback.

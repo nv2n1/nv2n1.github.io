@@ -21,27 +21,27 @@ Evolution stores sort preferences individually per folder by default. If you wan
 5.  Select your **Sort order** (Ascending or Descending)
 6.  Click **Close** to apply
 
-This sets the default sort behavior, but Evolution will still remember individual folder customizations if you’ve already modified them. To reset a folder to use the global default, right-click the folder, select **Properties**, and choose **Use Default Sort Order** if available, or manually reapply your preferred sort in that folder’s view menu.
+This sets the default sort behavior, but Evolution will still remember individual folder customizations if you've already modified them. To reset a folder to use the global default, right-click the folder, select **Properties**, and choose **Use Default Sort Order** if available, or manually reapply your preferred sort in that folder's view menu.
 
 ## Understanding Folder-Specific Overrides
 
 Even after setting a global default, Evolution allows per-folder sort overrides. This is useful when you want most folders sorted by Date but need a specific archive folder sorted by Subject. However, if you want uniform sorting everywhere:
 
 - Right-click any folder and check its **Properties**
-- If you’ve previously set a custom sort for that folder, Evolution prioritizes it over the global default
-- Change the sort setting in the folder’s toolbar (via **View → Sort**)
+- If you've previously set a custom sort for that folder, Evolution prioritizes it over the global default
+- Change the sort setting in the folder's toolbar (via **View → Sort**)
 
 ## Performance Considerations
 
 Modern mailboxes often contain hundreds of thousands of emails. Evolution uses SQLite for local indexing, which handles large-scale sorting efficiently. However:
 
-- Sorting by Date Received is fastest since it’s indexed
+- Sorting by Date Received is fastest since it's indexed
 - Sorting by Subject or Sender requires additional database operations
 - If you notice slowdowns with deeply nested folder structures, consolidate folders or archive older mail to a separate Evolution profile
 
 ## Alternative: Using Search Instead of Sort
 
-For large mailboxes, instead of relying on folder sort order, use Evolution’s search functionality:
+For large mailboxes, instead of relying on folder sort order, use Evolution's search functionality:
 
 - Press **Ctrl+F** to open the search bar
 - Filter by sender, date range, or keywords
@@ -51,7 +51,7 @@ Search Folders act as virtual folders showing results across multiple locations,
 
 ## Resetting All Sort Preferences
 
-If you want to completely reset Evolution’s sort configuration:
+If you want to completely reset Evolution's sort configuration:
 
 1.  Close Evolution
 

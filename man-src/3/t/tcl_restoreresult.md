@@ -4,7 +4,7 @@ name: "tcl_restoreresult"
 section: "3"
 letter: "t"
 url: "/docs/linux/man/3-tcl_restoreresult/"
-description: "Tcl_SaveInterpState, Tcl_RestoreInterpState, Tcl_DiscardInterpState, Tcl_SaveResult, Tcl_RestoreResult, Tcl_DiscardResult – save and restore an interpreter’s state"
+description: "Tcl_SaveInterpState, Tcl_RestoreInterpState, Tcl_DiscardInterpState, Tcl_SaveResult, Tcl_RestoreResult, Tcl_DiscardResult – save and restore an interpreter's state"
 ---
 
 <p>Tcl_SaveInterpState, Tcl_RestoreInterpState, Tcl_DiscardInterpState, Tcl_SaveResult, Tcl_RestoreResult, Tcl_DiscardResult &#8211; save and restore an interpreter&#8217;s state </p>

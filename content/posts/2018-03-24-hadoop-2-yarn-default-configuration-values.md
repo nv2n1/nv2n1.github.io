@@ -72,7 +72,7 @@ Hadoop loads configuration in this order: later sources override earlier ones:
 4.  System properties (`-D` flags on command line)
 5.  Environment variables (for certain settings)
 
-This means your `*-site.xml` customizations always take precedence over Apache’s published defaults. Understanding this hierarchy helps you track down unexpected configuration behavior.
+This means your `*-site.xml` customizations always take precedence over Apache's published defaults. Understanding this hierarchy helps you track down unexpected configuration behavior.
 
 ## Verifying Your Configuration Setup
 
@@ -119,7 +119,7 @@ Note: The default NameNode web UI port changed from `50070` to `9870` in Hadoop 
 
 **Memory misconfigurations**: Common issues arise from `yarn.nodemanager.resource.memory-mb` and `mapreduce.map.memory.mb` mismatches. Ensure MapReduce task memory never exceeds available YARN memory.
 
-**Port conflicts**: If you can’t access the web UI, verify ports in `mapred-site.xml` and `yarn-site.xml` aren’t blocked by firewall rules or already in use.
+**Port conflicts**: If you can't access the web UI, verify ports in `mapred-site.xml` and `yarn-site.xml` aren't blocked by firewall rules or already in use.
 
 Configuration tuning is essential when sizing clusters for production workloads, adjusting replication factors, managing memory allocation, or troubleshooting resource contention. Always cross-reference your active settings with the official defaults for your version to catch configuration drift and unintended overrides.
 

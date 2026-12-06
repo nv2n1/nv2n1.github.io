@@ -4,7 +4,7 @@ name: "vbin_printf"
 section: "9"
 letter: "v"
 url: "/docs/linux/man/9-vbin_printf/"
-description: "vbin_printf – Parse a format string and place args’ binary value in a buffer"
+description: "vbin_printf – Parse a format string and place args' binary value in a buffer"
 ---
 
 <p>vbin_printf &#8211; Parse a format string and place args&#8217; binary value in a buffer</p>

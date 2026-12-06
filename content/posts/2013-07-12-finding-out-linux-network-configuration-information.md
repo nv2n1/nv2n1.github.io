@@ -59,7 +59,7 @@ $ resolvectl status
 
 This shows active DNS servers, search domains, and DNSSEC status.
 
-Legacy `/etc/resolv.conf` may still exist but is often a symlink to systemd’s managed configuration:
+Legacy `/etc/resolv.conf` may still exist but is often a symlink to systemd's managed configuration:
 
 ``` bash
 $ cat /etc/resolv.conf
@@ -126,7 +126,7 @@ Add a static route:
 $ sudo ip route add 192.168.1.0/24 via 10.0.0.1 dev eth0
 ```
 
-For persistence across reboots, use your distribution’s network configuration tool (NetworkManager, netplan, systemd-networkd) rather than manual route commands.
+For persistence across reboots, use your distribution's network configuration tool (NetworkManager, netplan, systemd-networkd) rather than manual route commands.
 
 ## Hostname Configuration
 

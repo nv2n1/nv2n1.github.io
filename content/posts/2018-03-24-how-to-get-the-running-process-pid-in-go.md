@@ -10,7 +10,7 @@ canonical: /how-to-get-the-running-process-pid-in-go/
 url: /how-to-get-the-running-process-pid-in-go/
 ---
 
-The standard way to get your running process’s PID in Go is through the `os` package:
+The standard way to get your running process's PID in Go is through the `os` package:
 
 ``` go
 package main
@@ -26,11 +26,11 @@ func main() {
 }
 ```
 
-`os.Getpid()` returns an `int` representing the current process’s ID. This works across all platforms: Linux, macOS, Windows, and others.
+`os.Getpid()` returns an `int` representing the current process's ID. This works across all platforms: Linux, macOS, Windows, and others.
 
 ## Getting the Parent Process ID
 
-You can also retrieve the parent process’s PID with `os.Getppid()`:
+You can also retrieve the parent process's PID with `os.Getppid()`:
 
 ``` go
 package main
@@ -132,7 +132,7 @@ Then access these in your Go application via `os.Getenv()` as shown above.
 
 ## Platform-Specific Behavior
 
-The `os.Getpid()` call is portable across all operating systems. On Windows, it returns the process handle; on Unix-like systems, it returns the kernel’s process ID. Both are what you’d expect when checking `ps` output or task manager.
+The `os.Getpid()` call is portable across all operating systems. On Windows, it returns the process handle; on Unix-like systems, it returns the kernel's process ID. Both are what you'd expect when checking `ps` output or task manager.
 
 ## 2026 Best Practices and Advanced Techniques
 

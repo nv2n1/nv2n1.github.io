@@ -5,7 +5,7 @@ name: "mid3v2"
 section: "1"
 letter: "m"
 url: "/docs/linux/man/1-mid3v2/"
-description: "mid3v2 – audio tag editor similar to ‘id3v2’"
+description: "mid3v2 – audio tag editor similar to 'id3v2'"
 ---
 
 <p> mid3v2 &#8211; audio tag editor similar to &#8216;id3v2&#8217;</p>

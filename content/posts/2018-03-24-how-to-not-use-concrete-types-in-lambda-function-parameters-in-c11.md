@@ -83,7 +83,7 @@ double b = multiply(2.5, 4.0);     // 10.0
 
 ## Deduction Guides and Complex Scenarios
 
-For more complex scenarios, you might need explicit template parameters. While lambdas don’t support template parameters directly in older standards, you can use `std::function` or write a template wrapper:
+For more complex scenarios, you might need explicit template parameters. While lambdas don't support template parameters directly in older standards, you can use `std::function` or write a template wrapper:
 
 ``` cpp
 // For C++23 and beyond, explicit lambda template parameters are available
@@ -123,7 +123,7 @@ auto safe_op = [](std::integral auto a, std::integral auto b) {
 };
 ```
 
-**Lambda type identity:** Each lambda expression has a unique, unnamed type. You can’t write it explicitly, but `auto` captures it:
+**Lambda type identity:** Each lambda expression has a unique, unnamed type. You can't write it explicitly, but `auto` captures it:
 
 ``` cpp
 auto lambda1 = [](auto x) { return x * 2; };

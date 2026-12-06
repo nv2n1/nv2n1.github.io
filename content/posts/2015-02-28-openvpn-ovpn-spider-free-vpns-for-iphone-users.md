@@ -27,7 +27,7 @@ Note: These apps may be blocked in certain regions (mainland China, some corpora
 
 1.  Open Ovpn Spider and let it download and parse available profiles: this takes 30–60 seconds initially.
 2.  Browse the list and select a profile. Check the connection success rate and uptime statistics if displayed; higher percentages indicate better reliability.
-3.  Tap the profile, then select “Open in OpenVPN” from the share sheet.
+3.  Tap the profile, then select "Open in OpenVPN" from the share sheet.
 4.  OpenVPN will prompt you to add the configuration. Tap the **+** icon to confirm.
 5.  The profile now appears in your OpenVPN app. Select it and toggle the connection.
 
@@ -39,7 +39,7 @@ Once connected, check that your IP has changed:
 curl ifconfig.me
 ```
 
-Compare the returned IP against the VPN server’s stated location. You can also cross-check with `https://what-is-my-ipaddress.com` or a geolocation API.
+Compare the returned IP against the VPN server's stated location. You can also cross-check with `https://what-is-my-ipaddress.com` or a geolocation API.
 
 If the connection times out or drops within seconds, try another profile. Free server stability varies significantly: testing 3–5 profiles before finding a stable one is normal.
 
@@ -48,7 +48,7 @@ If the connection times out or drops within seconds, try another profile. Free s
 - **Slow speeds**: High user counts per server
 - **Frequent disconnections**: Maintenance windows, server overload
 - **No availability guarantee**: Servers can disappear or become unusable
-- **Potential logging**: Check the upstream provider’s privacy policy if accessible
+- **Potential logging**: Check the upstream provider's privacy policy if accessible
 - **IP reputation**: Some free VPN IP ranges are blacklisted by services like Cloudflare or AWS, blocking access to certain sites
 
 ## Method 2: Pre-Built Free VPN Apps
@@ -57,7 +57,7 @@ If managing individual profiles feels tedious, use standalone free VPN apps with
 
 ### ProtonVPN (Free Tier)
 
-ProtonVPN’s free plan offers:
+ProtonVPN's free plan offers:
 
 - 3 VPN server locations (US, Netherlands, Japan)
 - No bandwidth limits
@@ -83,7 +83,7 @@ Suitable for light, occasional use. More stable than aggregated free profiles si
 
 ## DNS Leaks and Privacy
 
-Even inside a VPN tunnel, DNS queries can leak. Your iPhone may bypass the VPN tunnel and query your ISP’s DNS servers, leaking which domains you visit.
+Even inside a VPN tunnel, DNS queries can leak. Your iPhone may bypass the VPN tunnel and query your ISP's DNS servers, leaking which domains you visit.
 
 ### Fix DNS Leaks
 
@@ -113,7 +113,7 @@ curl -s https://ifconfig.me
 curl -s https://1.1.1.1/dns-query?name=example.com
 ```
 
-Compare the IP and location against what the VPN claims. If they mismatch, the connection isn’t routing correctly.
+Compare the IP and location against what the VPN claims. If they mismatch, the connection isn't routing correctly.
 
 ## When to Use (and Avoid)
 

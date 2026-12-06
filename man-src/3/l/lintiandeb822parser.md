@@ -4,7 +4,7 @@ name: "lintiandeb822parser"
 section: "3"
 letter: "l"
 url: "/docs/linux/man/3-lintiandeb822parser/"
-description: "Lintian::Deb822Parser – Lintian’s generic Deb822 parser functions"
+description: "Lintian::Deb822Parser – Lintian's generic Deb822 parser functions"
 ---
 
 <p>Lintian::Deb822Parser &#8211; Lintian&#8217;s generic Deb822 parser functions </p>

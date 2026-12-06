@@ -10,11 +10,11 @@ canonical: /new-mingle-forum-class/
 url: /new-mingle-forum-class/
 ---
 
-If you’re working with Mingle Forum and need to remove canonical links from forum pages while preserving them elsewhere, you’ll need to locate the specific code in your theme’s class file.
+If you're working with Mingle Forum and need to remove canonical links from forum pages while preserving them elsewhere, you'll need to locate the specific code in your theme's class file.
 
 ### Finding the Code Reference
 
-The line numbers (like `-1260`) in a diff refer to specific locations within the file being modified. In this case, you’re looking for code in your Mingle Forum class file: typically named something like `wpf.class.php` or a similar forum-related class file in your theme directory.
+The line numbers (like `-1260`) in a diff refer to specific locations within the file being modified. In this case, you're looking for code in your Mingle Forum class file: typically named something like `wpf.class.php` or a similar forum-related class file in your theme directory.
 
 To locate the canonical link logic:
 
@@ -55,7 +55,7 @@ Replace `is_forum_page()` with whatever function your forum plugin provides to d
 
 ### Alternative: Remove via wp_head Hook
 
-If you can’t locate the class file easily, use WordPress hooks in your `functions.php`:
+If you can't locate the class file easily, use WordPress hooks in your `functions.php`:
 
 ``` php
 add_action( 'wp_head', function() {

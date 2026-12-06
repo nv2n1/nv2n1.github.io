@@ -14,7 +14,7 @@ WordPress Twenty Thirteen theme shows full post content on archive pages by defa
 
 ## Enable Excerpts on Archive Pages
 
-Add this to your theme’s `functions.php` or a custom plugin:
+Add this to your theme's `functions.php` or a custom plugin:
 
 ```wp-block-code
 function twentythirteen_excerpts_on_archives($content) {
@@ -58,10 +58,10 @@ add_filter('excerpt_more', 'custom_excerpt_more');
 
 WordPress supports two types of excerpts:
 
-- **Auto-generated**: WordPress takes the first 55 words of the post and adds \[…\] at the end
+- **Auto-generated**: WordPress takes the first 55 words of the post and adds \[...\] at the end
 - **Manual**: You write a custom summary in the Excerpt meta box on the post editor screen
 
-To enable the Excerpt meta box: Screen Options (top right of post editor) → check “Excerpt”. Write a hand-crafted summary for important posts.
+To enable the Excerpt meta box: Screen Options (top right of post editor) → check "Excerpt". Write a hand-crafted summary for important posts.
 
 ## Using the WordPress REST API
 
@@ -86,7 +86,7 @@ Two different approaches to truncating content:
 - **Excerpts**: Automatic or manual summaries, stripped of HTML formatting, consistent length across all posts
 - **Read More tag**: Manual placement with `<!--more-->` in the editor, preserves HTML formatting, shows the content up to the tag
 
-For archive pages, excerpts are generally better because they’re consistent in length and don’t break layouts with unexpected HTML.
+For archive pages, excerpts are generally better because they're consistent in length and don't break layouts with unexpected HTML.
 
 ## Adding Featured Images to Excerpts
 
@@ -107,7 +107,7 @@ Style the thumbnail with CSS to float it left or right of the excerpt text.
 
 ## Modern Theme Approaches (2026)
 
-If you’re using a block theme (Full Site Editing), use the Query Loop block with Post Excerpt blocks instead of modifying PHP templates. The block editor provides built-in excerpt display options without code changes.
+If you're using a block theme (Full Site Editing), use the Query Loop block with Post Excerpt blocks instead of modifying PHP templates. The block editor provides built-in excerpt display options without code changes.
 
 For classic themes still in use, the PHP approach above works on Twenty Thirteen and most other themes derived from it.
 

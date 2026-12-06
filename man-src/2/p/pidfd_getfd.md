@@ -5,7 +5,7 @@ name: "pidfd_getfd"
 section: "2"
 letter: "p"
 url: "/docs/linux/man/2-pidfd_getfd/"
-description: "pidfd_getfd – obtain a duplicate of another process’s file descriptor"
+description: "pidfd_getfd – obtain a duplicate of another process's file descriptor"
 ---
 
 <p> pidfd_getfd &#8211; obtain a duplicate of another process&#8217;s file descriptor </p>

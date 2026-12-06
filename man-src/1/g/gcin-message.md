@@ -5,7 +5,7 @@ name: "gcin-message"
 section: "1"
 letter: "g"
 url: "/docs/linux/man/1-gcin-message/"
-description: "gcin-message – gcin’s notification tool"
+description: "gcin-message – gcin's notification tool"
 ---
 
 <p> gcin-message &#8211; gcin&#8217;s notification tool</p>

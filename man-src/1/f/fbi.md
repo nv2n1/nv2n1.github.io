@@ -130,7 +130,7 @@ description: "fbi – Linux framebuffer imageviewer # #"
 <dd> Mirror image vertically (top / bottom).</dd>
 <dt><code>y</code></dt>
 <dd> Mirror image horizontally (left to right).</dd></dl>
-<p> The delete function actually wants a capital letter <code>D</code>, thus you have to type <code>Shift+d</code>. This is done to avoid deleting images by mistake because there are no safety bells: If you ask <code>Â fbi</code> to delete the image, it will be deleted without questions asked. </p>
+<p> The delete function actually wants a capital letter <code>D</code>, thus you have to type <code>Shift+d</code>. This is done to avoid deleting images by mistake because there are no safety bells: If you ask <code>Â fbi</code> to delete the image, it will be deleted without questions asked. </p>
 <p> The rotate function actually works for <i>JPEG</i> images only. It does a lossless transformation of the image. # #</p>
 <h2>BUGS</h2>
 <p> <code>Fbi</code> needs rw access to the framebuffer devices (<i>/dev/fbN</i>), i.e you (our your admin) have to make sure <code>fbi</code> can open the devices in rw mode. The IMHO most elegant way is to use <code><a href="/docs/linux/man/7-pam/">PAM</a></code>(7) to chown the devices to the user logged in on the console. Another way is to create some group, chown the special files to that group and put the users which are allowed to use the framebuffer device into the group. You can also make the special files world writable, but be aware of the security implications this has. On a private box it might be fine to handle it this way though. </p>

@@ -5,7 +5,7 @@ name: "upldif"
 section: "1"
 letter: "u"
 url: "/docs/linux/man/1-upldif/"
-description: "upldif – Barry Project’s LDIF contact uploader"
+description: "upldif – Barry Project's LDIF contact uploader"
 ---
 
 <p> <code>upldif</code> &#8211; Barry Project&#8217;s LDIF contact uploader </p>

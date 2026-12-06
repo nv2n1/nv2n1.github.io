@@ -10,7 +10,7 @@ canonical: /change-systemd-boot-target-linux/
 url: /change-systemd-boot-target-linux/
 ---
 
-Systemd replaced traditional init on most modern Linux distributions, shifting terminology from “runlevels” to “targets.” If you’re migrating from older systems, here’s the mapping:
+Systemd replaced traditional init on most modern Linux distributions, shifting terminology from "runlevels" to "targets." If you're migrating from older systems, here's the mapping:
 
 | Runlevel | Systemd Target      | Purpose             |
 |----------|---------------------|---------------------|
@@ -20,7 +20,7 @@ Systemd replaced traditional init on most modern Linux distributions, shifting t
 | 5        | `graphical.target`  | Multi-user with GUI |
 | 6        | `reboot.target`     | Reboot              |
 
-The two targets you’ll use most are `multi-user.target` (CLI only) and `graphical.target` (desktop environment).
+The two targets you'll use most are `multi-user.target` (CLI only) and `graphical.target` (desktop environment).
 
 Distro-specific walk-throughs: [Fedora runlevels](/changing-systemd-runlevel-on-fedora-linux/), [booting straight to console (runlevel 3)](/how-to-configure-systemd-to-boot-linux-to-console-mode-runlevel-3/), [Ubuntu text mode](/how-to-make-ubuntu-linux-boot-to-text-mode/), and [Linux Mint console mode](/how-to-boot-linux-mint-to-the-console-by-default/).
 
@@ -82,7 +82,7 @@ Verify the change:
 systemctl get-default
 ```
 
-This creates or updates a symlink at `/etc/systemd/system/default.target`. Run it once: systemd handles all necessary setup. The `enable` command isn’t needed for targets.
+This creates or updates a symlink at `/etc/systemd/system/default.target`. Run it once: systemd handles all necessary setup. The `enable` command isn't needed for targets.
 
 ## Rescue and Emergency Targets
 
@@ -116,7 +116,7 @@ sudo systemctl isolate graphical.target
 
 ### Emergency Mode
 
-For severe troubleshooting when rescue mode isn’t sufficient:
+For severe troubleshooting when rescue mode isn't sufficient:
 
 ``` bash
 sudo systemctl isolate emergency.target
@@ -124,9 +124,9 @@ sudo systemctl isolate emergency.target
 
 Emergency mode provides only the root filesystem (mounted read-only) with virtually no services running. The root password is required. Use this only when:
 
-- `rescue.target` won’t boot
+- `rescue.target` won't boot
 - You need maximum isolation to diagnose filesystem or boot issues
-- You can’t mount additional filesystems
+- You can't mount additional filesystems
 
 After emergency repairs, reboot cleanly:
 
@@ -134,7 +134,7 @@ After emergency repairs, reboot cleanly:
 sudo systemctl reboot
 ```
 
-Don’t isolate back to graphical mode after emergency repairs; a clean reboot ensures filesystem checks run properly.
+Don't isolate back to graphical mode after emergency repairs; a clean reboot ensures filesystem checks run properly.
 
 ## Understanding the Default Target Symlink
 
@@ -144,7 +144,7 @@ Systemd manages the default target via a symlink. View it with:
 ls -l /etc/systemd/system/default.target
 ```
 
-This symlink points to a file in `/usr/lib/systemd/system/`. Never manually edit this symlink: always use `systemctl set-default`. This command is idempotent, integrates with systemd’s management layer, and prevents configuration errors.
+This symlink points to a file in `/usr/lib/systemd/system/`. Never manually edit this symlink: always use `systemctl set-default`. This command is idempotent, integrates with systemd's management layer, and prevents configuration errors.
 
 ## Common Workflows
 
@@ -183,11 +183,11 @@ This recursively shows every service, socket, and timer that a target depends on
 
 ## Troubleshooting
 
-If you accidentally set the wrong default target and can’t reach the GUI:
+If you accidentally set the wrong default target and can't reach the GUI:
 
-1.  Boot the system (you’ll land at a CLI login)
+1.  Boot the system (you'll land at a CLI login)
 2.  Log in as root or a sudoer
 3.  Run `sudo systemctl set-default graphical.target`
 4.  Reboot
 
-If the system won’t boot to rescue mode, interrupt the boot process at the GRUB menu (hold Shift during boot on many systems) and append `systemd.unit=rescue.target` to the kernel command line. This forces the kernel to boot into rescue mode for one boot cycle.
+If the system won't boot to rescue mode, interrupt the boot process at the GRUB menu (hold Shift during boot on many systems) and append `systemd.unit=rescue.target` to the kernel command line. This forces the kernel to boot into rescue mode for one boot cycle.

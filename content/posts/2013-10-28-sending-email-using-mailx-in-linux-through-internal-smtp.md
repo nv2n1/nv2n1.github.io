@@ -10,7 +10,7 @@ canonical: /sending-email-using-mailx-in-linux-through-internal-smtp/
 url: /sending-email-using-mailx-in-linux-through-internal-smtp/
 ---
 
-mailx (heirloom-mailx) and s-nail are lightweight CLI tools for sending email from scripts, cron jobs, and system alerts. They’re especially useful in corporate or campus networks with internal SMTP servers that don’t require authentication.
+mailx (heirloom-mailx) and s-nail are lightweight CLI tools for sending email from scripts, cron jobs, and system alerts. They're especially useful in corporate or campus networks with internal SMTP servers that don't require authentication.
 
 ## Installation
 

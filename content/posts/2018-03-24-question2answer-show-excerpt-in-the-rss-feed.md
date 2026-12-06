@@ -10,7 +10,7 @@ canonical: /question2answer-show-excerpt-in-the-rss-feed/
 url: /question2answer-show-excerpt-in-the-rss-feed/
 ---
 
-Question2Answer’s RSS feed configuration includes a toggle for “Include full text in feeds” but offers no built-in option to display excerpts instead of full content. If you need excerpt functionality, you’ll need to modify the feed generation code.
+Question2Answer's RSS feed configuration includes a toggle for "Include full text in feeds" but offers no built-in option to display excerpts instead of full content. If you need excerpt functionality, you'll need to modify the feed generation code.
 
 This approach works with Question2Answer 1.5.4+. The method involves creating a custom feed handler that truncates content to a specified length.
 
@@ -103,7 +103,7 @@ The excerpt length is controlled by the second parameter to `qa_feed_excerpt()`.
 
 ## Important considerations
 
-This modification creates a non-standard fork of Question2Answer. You’ll need to:
+This modification creates a non-standard fork of Question2Answer. You'll need to:
 
 - Reapply this change after any Question2Answer updates
 - Test thoroughly in staging before production deployment

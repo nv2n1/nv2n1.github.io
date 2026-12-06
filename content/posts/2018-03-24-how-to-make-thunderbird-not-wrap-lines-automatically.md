@@ -10,7 +10,7 @@ canonical: /how-to-make-thunderbird-not-wrap-lines-automatically/
 url: /how-to-make-thunderbird-not-wrap-lines-automatically/
 ---
 
-Thunderbird wraps lines at a fixed character width by default during composition, which interferes with code snippets, preformatted text, and any content where line breaks matter. Here’s how to turn it off.
+Thunderbird wraps lines at a fixed character width by default during composition, which interferes with code snippets, preformatted text, and any content where line breaks matter. Here's how to turn it off.
 
 ## Via Preferences
 
@@ -50,7 +50,7 @@ This gives you predictable line breaks for plain text recipients without forcing
 
 Thunderbird uses RFC 2646 format=flowed for plain text emails, which allows soft line breaks that receiving clients can reflow. Disabling wrapping in Thunderbird only prevents *your client* from inserting breaks: receiving mail clients may still reflow your text for display.
 
-If you need hard line breaks that won’t be reflowed by recipients:
+If you need hard line breaks that won't be reflowed by recipients:
 
 - Send as HTML email instead
 - Keep plain text lines intentionally short (under 72 characters) to avoid triggering reflow behavior

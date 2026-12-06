@@ -5,7 +5,7 @@ name: "ntlm_auth"
 section: "1"
 letter: "n"
 url: "/docs/linux/man/1-ntlm_auth/"
-description: "ntlm_auth – tool to allow external access to Winbind’s NTLM authentication function"
+description: "ntlm_auth – tool to allow external access to Winbind's NTLM authentication function"
 ---
 
 <p> ntlm_auth &#8211; tool to allow external access to Winbind&#8217;s NTLM authentication function </p>

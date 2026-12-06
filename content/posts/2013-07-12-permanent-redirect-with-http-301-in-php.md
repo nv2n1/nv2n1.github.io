@@ -14,7 +14,7 @@ HTTP 301 (Moved Permanently) redirects tell browsers and search engines that a r
 
 ## Basic Implementation
 
-The simplest approach uses PHP’s `header()` function with an explicit 301 status code:
+The simplest approach uses PHP's `header()` function with an explicit 301 status code:
 
 ``` php
 <?php
@@ -132,7 +132,7 @@ Server-level redirects are faster because they occur before your application run
 - Output from included files
 - HTML or spaces before `<?php`
 
-If you hit “headers already sent” errors, check these first.
+If you hit "headers already sent" errors, check these first.
 
 **Status code selection:**
 
@@ -168,6 +168,6 @@ The `-L` flag follows redirects. Chains should resolve in 2-3 hops maximum; anyt
 
 ## When to Avoid PHP Redirects
 
-If your site handles significant traffic, move redirect logic to your web server. Use PHP redirects only when the redirect target requires database lookups, user context, or complex business logic. Otherwise, you’re wasting application resources on every request.
+If your site handles significant traffic, move redirect logic to your web server. Use PHP redirects only when the redirect target requires database lookups, user context, or complex business logic. Otherwise, you're wasting application resources on every request.
 
 For WordPress sites, use the Redirection plugin or built-in REST endpoint redirects rather than manual PHP code. They integrate with the admin interface and maintain redirect logs across updates.

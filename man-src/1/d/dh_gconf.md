@@ -10,7 +10,7 @@ description: "dh_gconf – install GConf defaults files and register schemas"
 
 <p> dh_gconf &#8211; install GConf defaults files and register schemas </p>
 <h2>SYNOPSIS</h2>
-<p> <code>dh_gconf</code> [<i>debhelper options</i>] [<code>&#8211;priority=</code><i>priority</i>]</p>
+<p> <code>dh_gconf</code> [<i>debhelper options</i>] [<code>&#8211;priority=</code><i>priority</i>]</p>
 <h2>DESCRIPTION</h2>
 <p> <code>dh_gconf</code> is a debhelper program that is responsible for installing GConf defaults files and registering GConf schemas. </p>
 <p> An appropriate dependency on gconf2 will be generated in <code>${misc:Depends}</code>.</p>

@@ -10,7 +10,7 @@ canonical: /proof-of-ownership-for-btc-addresses-a-detailed-guide/
 url: /proof-of-ownership-for-btc-addresses-a-detailed-guide/
 ---
 
-Proof of Ownership is a cryptographic method to demonstrate control over a Bitcoin address’s private keys without moving funds or exposing the key itself. It’s essential for withdrawals to new addresses, OTC trades, collateral verification, and exchange account recovery. For addresses controlled by several keys, see [Proving Ownership of Bitcoin Multisig Addresses](/proving-ownership-of-btc-multisig-addresses/).
+Proof of Ownership is a cryptographic method to demonstrate control over a Bitcoin address's private keys without moving funds or exposing the key itself. It's essential for withdrawals to new addresses, OTC trades, collateral verification, and exchange account recovery. For addresses controlled by several keys, see [Proving Ownership of Bitcoin Multisig Addresses](/proving-ownership-of-btc-multisig-addresses/).
 
 ## How Digital Signatures Work
 
@@ -20,7 +20,7 @@ The mechanism relies on public-key cryptography, in practice [ECDSA](/ecdsa-elli
 2.  **Signing**: You sign the nonce with your private key using your wallet or signing tool.
 3.  **Verification**: The verifier uses your public address to validate the signature cryptographically. A valid signature proves you control the private key.
 
-The signature is a mathematical proof: it can’t be forged without the private key, and it’s specific to both the message and the key that signed it.
+The signature is a mathematical proof: it can't be forged without the private key, and it's specific to both the message and the key that signed it.
 
 ## BIP-322: The Current Standard
 
@@ -40,7 +40,7 @@ BIP-322 unified this into a single, compatible framework. Most modern wallets an
 
 **Loan Collateral**: DeFi protocols and lending platforms require signature proof before accepting BTC as collateral or initiating liquidation procedures.
 
-**Account Recovery**: If you’ve lost access to an exchange account, proving ownership of associated addresses can facilitate recovery.
+**Account Recovery**: If you've lost access to an exchange account, proving ownership of associated addresses can facilitate recovery.
 
 **Regulatory Compliance**: Some custodians and institutional services use proof of ownership for KYC/AML verification when funds move between platforms.
 
@@ -70,7 +70,7 @@ Many software wallets (Electrum, BlueWallet, Sparrow) have built-in signing:
 
 1.  Go to Tools or Settings → Sign/Verify Message
 2.  Paste the message/nonce
-3.  The wallet signs automatically with the address’s private key
+3.  The wallet signs automatically with the address's private key
 4.  Copy the signature
 
 ## Verifying a Signature
@@ -94,7 +94,7 @@ Web services often provide verification tools. For example:
 
 **The signature is message-specific.** A signature for one nonce is useless for another. This prevents replay attacks: an attacker cannot reuse a signature captured in one transaction for a different purpose.
 
-**Signatures don’t move funds.** No BTC changes hands. This is purely cryptographic proof.
+**Signatures don't move funds.** No BTC changes hands. This is purely cryptographic proof.
 
 **Keep your private key secure.** The tools performing the signing must be trustworthy. Always sign offline or on air-gapped devices when possible. Never sign arbitrary messages from untrusted sources: they might contain hidden data or be used maliciously.
 
@@ -104,6 +104,6 @@ Web services often provide verification tools. For example:
 
 ## Avoiding Scams
 
-Legitimate services won’t ask you to sign messages outside their official platforms. If someone sends you a message requesting a signature via email or chat, verify it’s actually from the service before proceeding. Scammers may try to trick you into signing messages that grant them control or access.
+Legitimate services won't ask you to sign messages outside their official platforms. If someone sends you a message requesting a signature via email or chat, verify it's actually from the service before proceeding. Scammers may try to trick you into signing messages that grant them control or access.
 
 Always confirm the exact challenge text. Any change to the text produces a different signature, so a verifier rejects a signature made for other text. The real risk is approving a challenge whose content you did not intend to endorse.

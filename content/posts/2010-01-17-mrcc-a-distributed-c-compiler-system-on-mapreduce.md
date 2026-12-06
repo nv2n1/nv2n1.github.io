@@ -29,7 +29,7 @@ Despite the age, the principles of parallelizing independent tasks (like compili
 
 ------------------------------------------------------------------------
 
-The mrcc project’s homepage is here: **<a href="https://www.ericzma.com/projects/mrcc/" rel="nofollow noopener" target="_blank">mrcc project</a>**.
+The mrcc project's homepage is here: **<a href="https://www.ericzma.com/projects/mrcc/" rel="nofollow noopener" target="_blank">mrcc project</a>**.
 
 ### Abstract
 
@@ -49,9 +49,9 @@ The system of mrcc consists of one master server that controls the job and many 
 
 Figure 1: The architecture of mrcc
 
-*mrcc* runs as a front end of *cc*. When compiling one project, the user only need to add *“-jN”* parameter and *“CC=mrcc”* at the end of the normal *“make”* arguments and make the project on the master server. make will build a dependency tree of the project source files and then fork multiple *mrcc* instances when several source files can be compiled in parallel.
+*mrcc* runs as a front end of *cc*. When compiling one project, the user only need to add *"-jN"* parameter and *"CC=mrcc"* at the end of the normal *"make"* arguments and make the project on the master server. make will build a dependency tree of the project source files and then fork multiple *mrcc* instances when several source files can be compiled in parallel.
 
-*mrcc* will first do preprocessing such as expanding the options and inserting the header files into the source file. Then *mrcc* will determines whether the job can be done on MapReduce depending on the compiler’s options. For ensuring the correctness of the compilation, mrcc only distributes the jobs to slaves when they are safe. The other jobs are done on the master server locally.
+*mrcc* will first do preprocessing such as expanding the options and inserting the header files into the source file. Then *mrcc* will determines whether the job can be done on MapReduce depending on the compiler's options. For ensuring the correctness of the compilation, mrcc only distributes the jobs to slaves when they are safe. The other jobs are done on the master server locally.
 
 When doing remote compilation, *mrcc* first put the preprocessed source file into the network file system which is HDFS when using Hadoop, then it runs the job on MapReduce. Only the mapper which is called *mrcc-map* is used in this system. *mrcc-map* first gets the source file from the network file system, and then it calls the compiler locally on the slave. After the compilation finished, *mrcc-map* puts the object file which is the result of the compilation back into the network file system. After *mrcc-map* finished, *mrcc* on the master server get the object file from network file system and puts it into the local file system on the master node. By now, the compilation of one source file is finished. *make* can go on to compile the other files that depends on the completed one.
 
@@ -79,9 +79,9 @@ The work flow is shown as Figure 2. There are five time lines in the process: mr
 
 Figure 2: Work flow of mrcc
 
-When mrcc is called, it first preprocesses the compiler options by functions such as *expand_preprocessor_options()* which expands the arguments passed to preprocessor. Then\* make_tmpnam()\* is called to creates a temporary file inside the temporary directory and registers it for later cleanup. In *make_tmpnam()* a random number is generated for the temporary file. We use this random number as the id of the job and the object file name. The temporary output directory of the MapReduce job will be generated from this id to avoid name conflict ion. For example, if the temporary file name for storing a preprocessed source file is “/tmp/mrcc_36994a30.i”, the object file name and the output directory name are “/tmp/mrcc_36994a30.o” and “/tmp/mrcc_36994a30.odir” on the network file system.
+When mrcc is called, it first preprocesses the compiler options by functions such as *expand_preprocessor_options()* which expands the arguments passed to preprocessor. Then\* make_tmpnam()\* is called to creates a temporary file inside the temporary directory and registers it for later cleanup. In *make_tmpnam()* a random number is generated for the temporary file. We use this random number as the id of the job and the object file name. The temporary output directory of the MapReduce job will be generated from this id to avoid name conflict ion. For example, if the temporary file name for storing a preprocessed source file is "/tmp/mrcc_36994a30.i", the object file name and the output directory name are "/tmp/mrcc_36994a30.o" and "/tmp/mrcc_36994a30.odir" on the network file system.
 
-mrcc then scans the options to determine whether this job can be done on remote server by calling scan_args*()*. While scanning the arguments, mrcc should also determine the default output file name according to the input source name. It is a little hard because the cc option rules are pretty complex. After that, mrcc calls the *cpp_maybe()* function to fork another process to run the preprocessor. The preprocessor insert header files into the source file. So the compiler version on the master and slaves needn’t to be identical since the remote server needn’t to do preprocessing.
+mrcc then scans the options to determine whether this job can be done on remote server by calling scan_args*()*. While scanning the arguments, mrcc should also determine the default output file name according to the input source name. It is a little hard because the cc option rules are pretty complex. After that, mrcc calls the *cpp_maybe()* function to fork another process to run the preprocessor. The preprocessor insert header files into the source file. So the compiler version on the master and slaves needn't to be identical since the remote server needn't to do preprocessing.
 
 Then *mrcc* compiles the source remotely or locally depending on the compiler options. Local compilation is straight forward. mrcc wait for the preprocessor process to complete and fork another process to do the compilation.
 
@@ -95,7 +95,7 @@ As soon as mrcc gets the object file, it returns so that *make* can continue to 
 
 mrcc-map is put in local directories on all the slaves servers. We doing this to avoid distributing the mrcc-map when the job is called because the mrcc-map does not changed during compiling one project. The flow of mrcc-map is simpler than mrcc as shown in Figure 3.
 
-mrcc-map first parse it’s arguments and finds out the file id generated by mrcc and the compilation options and arguments. Then mrcc-map gets the preprocessed file from net file system according to the id. After getting the preprocessed file, mrcc-map calls the local gcc/cc compiler and passes the compilation options and arguments to it. Then mrcc-map puts the object file to the netwrok file system and returns immediately. The clean up work is done after mrcc-map finishes to parallel I/O operation and the compilation in the same way that mrcc does.
+mrcc-map first parse it's arguments and finds out the file id generated by mrcc and the compilation options and arguments. Then mrcc-map gets the preprocessed file from net file system according to the id. After getting the preprocessed file, mrcc-map calls the local gcc/cc compiler and passes the compilation options and arguments to it. Then mrcc-map puts the object file to the netwrok file system and returns immediately. The clean up work is done after mrcc-map finishes to parallel I/O operation and the compilation in the same way that mrcc does.
 
 <img src="/files/2010/01/mrcc_f31.png" decoding="async" />
 
@@ -105,7 +105,7 @@ Figure 3: mrcc-map work flow
 
 Please refer to this paper for the evaluation experiments and results:
 
-**Z. Ma** and L. Gu.*The Limitation of MapReduce: A Probing Case and a Lightweight Solution*. In Proc. of the 1st Intl. Conf. on Cloud Computing, GRIDs, and Virtualization (CLOUD COMPUTING 2010). Nov. 21-26, 2010, Lisbon, Portugal. (<a href="https://www.ericzma.com/homepage/publication/ma2010mrlite.pdf" rel="nofollow noopener" target="_blank">PDF</a> from one author’s homepage)
+**Z. Ma** and L. Gu.*The Limitation of MapReduce: A Probing Case and a Lightweight Solution*. In Proc. of the 1st Intl. Conf. on Cloud Computing, GRIDs, and Virtualization (CLOUD COMPUTING 2010). Nov. 21-26, 2010, Lisbon, Portugal. (<a href="https://www.ericzma.com/homepage/publication/ma2010mrlite.pdf" rel="nofollow noopener" target="_blank">PDF</a> from one author's homepage)
 
 ### Installation and configuration
 
@@ -119,22 +119,22 @@ Please refer to this tutorial for how to install and start Hadoop:
 
 **In netfsutils.c:**
 
-As an example, we assume hadoop command’s full path is: /lhome/zma/hadoop/bin/hadoop
+As an example, we assume hadoop command's full path is: /lhome/zma/hadoop/bin/hadoop
 
 Set the variables as follows (We use the full path to avoid bad PATH environment).
 
-const char\* put_file_fs_cmd = "/lhome/zma/hadoop/bin/hadoop dfs -put";
-const char\* get_file_fs_cmd = "/lhome/zma/hadoop/bin/hadoop dfs -get";
-const char\* del_file_fs_cmd = "/lhome/zma/hadoop/bin/hadoop dfs -rm";
-const char\* del_dir_fs_cmd = "/lhome/zma/hadoop/bin/hadoop dfs -rmr";
+const char\* put_file_fs_cmd = "/lhome/zma/hadoop/bin/hadoop dfs -put";
+const char\* get_file_fs_cmd = "/lhome/zma/hadoop/bin/hadoop dfs -get";
+const char\* del_file_fs_cmd = "/lhome/zma/hadoop/bin/hadoop dfs -rm";
+const char\* del_dir_fs_cmd = "/lhome/zma/hadoop/bin/hadoop dfs -rmr";
 
 **In mrutils.c**
 
 Set the variables and We also use the full path.
 
-const char\* mr_exec_cmd_prefix = "/lhome/zma/hadoop/bin/hadoop jar /lhome/zma/hadoop/contrib/streaming/hadoop-0.20.2-streaming.jar -mapper ";
-const char\* mr_exec_cmd_mapper = "/home/zma/bin/mrcc-map ";
-const char\* mr_exec_cmd_parameter = "-numReduceTasks 0 -input null -output ";
+const char\* mr_exec_cmd_prefix = "/lhome/zma/hadoop/bin/hadoop jar /lhome/zma/hadoop/contrib/streaming/hadoop-0.20.2-streaming.jar -mapper ";
+const char\* mr_exec_cmd_mapper = "/home/zma/bin/mrcc-map ";
+const char\* mr_exec_cmd_parameter = "-numReduceTasks 0 -input null -output ";
 
 #### Compile and install:
 
@@ -147,7 +147,7 @@ const char\* mr_exec_cmd_parameter = "-numReduceTasks 0 -input null -out
 
 As building a project:
 
-\$ make -j16 CC=mrcc
+\$ make -j16 CC=mrcc
 
 -jN: N is the maximum parallel compilation number. N may be set to the number of CPUs in the cluster.
 
@@ -155,18 +155,18 @@ As building a project:
 
 On master node in the same shell where mrcc runs:
 
-\$ . docs/mrcc.export
+\$ . docs/mrcc.export
 
 Or set environment variables:
 
 MRCC_LOG=./mrcc.log
 MRCC_VERBOSE=1
-export MRCC_LOG
-export MRCC_VERBOSE
+export MRCC_LOG
+export MRCC_VERBOSE
 
 ### Related work
 
-GNU make can execute many commands simultaneously by using “-j” option. But make can only execute many commands on local machine. mrcc makes use of this feature of make and distributed these commands (compilation) across servers on MapReduce.
+GNU make can execute many commands simultaneously by using "-j" option. But make can only execute many commands on local machine. mrcc makes use of this feature of make and distributed these commands (compilation) across servers on MapReduce.
 
 distcc is a program to distribute compilation of C/C++/Objective code between several machines on a network. distcc must use a daemon on every slaves and the master must controls all the jobs details such as load balance and failure tolerance. distcc is easy to set up and fast in a cluster with a small amount of machines, but it will be hard to manage this system when distcc is running on a computing platform with thousands of machines.
 

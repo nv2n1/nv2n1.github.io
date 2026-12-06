@@ -10,11 +10,11 @@ canonical: /installing-fedora-19-error-you-have-not-created-a-bootloader-stage1-
 url: /installing-fedora-19-error-you-have-not-created-a-bootloader-stage1-target-device/
 ---
 
-This error occurs when Fedora’s Anaconda installer cannot properly configure the bootloader, typically when it encounters conflicts between EFI and legacy boot modes or when the partition table format doesn’t match the system firmware expectations.
+This error occurs when Fedora's Anaconda installer cannot properly configure the bootloader, typically when it encounters conflicts between EFI and legacy boot modes or when the partition table format doesn't match the system firmware expectations.
 
 ## Root Cause
 
-The error “you have not created a bootloader stage1 target device” usually indicates one of these issues:
+The error "you have not created a bootloader stage1 target device" usually indicates one of these issues:
 
 - UEFI firmware trying to boot from an MBR partition table (or vice versa)
 - Conflicting EFI variables from previous installations
@@ -40,7 +40,7 @@ The installation should proceed without bootloader configuration errors.
 
 **Option 1: Fix Firmware/Partition Table Mismatch**
 
-Determine your system’s actual boot mode:
+Determine your system's actual boot mode:
 
 ``` bash
 # During live boot, check if EFI is detected
@@ -49,7 +49,7 @@ ls /sys/firmware/efi
 
 If the directory exists, you have UEFI firmware. Create a GPT partition table instead of MBR.
 
-If using Anaconda’s manual partitioning:
+If using Anaconda's manual partitioning:
 
 - For UEFI systems: Create a GPT partition table and an EFI System Partition (512 MB, FAT32, `/boot/efi`)
 - For legacy BIOS systems: Use MBR partition table with a `/boot` partition
@@ -76,12 +76,12 @@ For repeatable installations without manual bootloader configuration, create a K
 
 ## Prevention Tips
 
-- **Check BIOS/UEFI settings**: Ensure “Boot Mode” matches your install media (not “Legacy + UEFI” at the same time)
+- **Check BIOS/UEFI settings**: Ensure "Boot Mode" matches your install media (not "Legacy + UEFI" at the same time)
 - **Use modern installation media**: Download current Fedora ISO to avoid bootloader mismatches
 - **Disable Secure Boot temporarily**: Can interfere with bootloader installation on some hardware
 - **Single boot mode**: If dual-booting, complete one OS installation fully before attempting the other
 
-## If Fedora Installs But Won’t Boot
+## If Fedora Installs But Won't Boot
 
 After installation with `noefi nogpt`, you may have a system that boots but lacks proper EFI support. To fix this post-install:
 

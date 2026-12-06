@@ -10,7 +10,7 @@ canonical: /how-to-set-linux-date-and-time-in-commands/
 url: /how-to-set-linux-date-and-time-in-commands/
 ---
 
-Accurate system time is critical for log timestamps, security operations, certificate validation, and coordinating across distributed systems. Modern Linux distributions handle time synchronization automatically, but you’ll occasionally need to set the time manually.
+Accurate system time is critical for log timestamps, security operations, certificate validation, and coordinating across distributed systems. Modern Linux distributions handle time synchronization automatically, but you'll occasionally need to set the time manually.
 
 ## Using timedatectl
 
@@ -93,7 +93,7 @@ Chrony handles clock synchronization better on systems with intermittent network
 
 ## Time in Containers and VMs
 
-Container and VM clocks inherit the host’s system time. Setting time inside a container won’t persist and will reset when the container restarts. Always set time on the host:
+Container and VM clocks inherit the host's system time. Setting time inside a container won't persist and will reset when the container restarts. Always set time on the host:
 
 ``` bash
 # On the host machine

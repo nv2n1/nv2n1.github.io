@@ -104,7 +104,7 @@ jq -n --arg timestamp "$(date -u '+%Y-%m-%dT%H:%M:%S.%3NZ')" \
 
 ## Performance considerations
 
-If you’re executing timestamps in tight loops:
+If you're executing timestamps in tight loops:
 
 **Cache the timestamp outside the loop:**
 
@@ -150,7 +150,7 @@ cat /proc/sys/kernel/clocksource
 timedatectl status
 ```
 
-On most modern systems with NTP synchronization, you’ll get microsecond or better precision. Virtual machines may have coarser resolution depending on hypervisor configuration.
+On most modern systems with NTP synchronization, you'll get microsecond or better precision. Virtual machines may have coarser resolution depending on hypervisor configuration.
 
 ## 2026 Best Practices and Advanced Techniques
 

@@ -5,7 +5,7 @@ name: "euscale-execute-policy"
 section: "1"
 letter: "e"
 url: "/docs/linux/man/1-euscale-execute-policy/"
-description: "euscale-execute-policy – Manually set an auto-scaling instance’s health status"
+description: "euscale-execute-policy – Manually set an auto-scaling instance's health status"
 ---
 
 <p> euscale-execute-policy &#8211; Manually set an auto-scaling instance&#8217;s health status</p>

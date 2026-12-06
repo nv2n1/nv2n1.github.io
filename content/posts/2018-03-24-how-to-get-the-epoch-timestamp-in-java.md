@@ -10,7 +10,7 @@ canonical: /how-to-get-the-epoch-timestamp-in-java/
 url: /how-to-get-the-epoch-timestamp-in-java/
 ---
 
-Java provides multiple ways to get the current time as an epoch value. The right approach depends on whether you need milliseconds, seconds, or nanosecond precision, and whether you’re working with UTC or time zones. To format epoch values as dates on the command line, see [converting epoch timestamps to human-readable dates](/how-to-convert-epoch-timestamp-to-human-readable-date-format-in-bash/).
+Java provides multiple ways to get the current time as an epoch value. The right approach depends on whether you need milliseconds, seconds, or nanosecond precision, and whether you're working with UTC or time zones. To format epoch values as dates on the command line, see [converting epoch timestamps to human-readable dates](/how-to-convert-epoch-timestamp-to-human-readable-date-format-in-bash/).
 
 ## Using Instant for UTC timestamps
 
@@ -22,7 +22,7 @@ long epochSeconds = now.getEpochSecond();
 long epochMillis = now.toEpochMilli();
 ```
 
-`Instant` represents a moment in time as UTC, making it ideal for timestamps you’ll store, transmit, or compare across systems. `getEpochSecond()` returns seconds since the Unix epoch (January 1, 1970 00:00:00 UTC), while `toEpochMilli()` returns milliseconds.
+`Instant` represents a moment in time as UTC, making it ideal for timestamps you'll store, transmit, or compare across systems. `getEpochSecond()` returns seconds since the Unix epoch (January 1, 1970 00:00:00 UTC), while `toEpochMilli()` returns milliseconds.
 
 ## Using System.currentTimeMillis()
 
@@ -48,7 +48,7 @@ long epochSeconds = zdt.toEpochSecond();
 long epochMillis = zdt.toInstant().toEpochMilli();
 ```
 
-`ZonedDateTime.now()` captures the current time in your system’s time zone. Call `toInstant()` or `toEpochSecond()` to convert to UTC-based epoch values. This is necessary if you’re reading local time from user input or system clocks that aren’t UTC.
+`ZonedDateTime.now()` captures the current time in your system's time zone. Call `toInstant()` or `toEpochSecond()` to convert to UTC-based epoch values. This is necessary if you're reading local time from user input or system clocks that aren't UTC.
 
 ## Nanosecond precision
 
@@ -60,7 +60,7 @@ long nanoStart = System.nanoTime();
 long nanoElapsed = System.nanoTime() - nanoStart;
 ```
 
-Note that `System.nanoTime()` is strictly for measuring elapsed time: it doesn’t return an epoch value and isn’t comparable across system reboots.
+Note that `System.nanoTime()` is strictly for measuring elapsed time: it doesn't return an epoch value and isn't comparable across system reboots.
 
 ## Parsing epoch values
 
@@ -78,7 +78,7 @@ System.out.println(zdt); // 2023-12-31T19:00:00-05:00[America/New_York]
 
 ## What to avoid
 
-Don’t use the legacy `Date` or `Calendar` classes for new code. They’re confusing (Date’s month is 0-indexed, for example) and have been superseded by `java.time`. If you must work with old APIs, convert immediately:
+Don't use the legacy `Date` or `Calendar` classes for new code. They're confusing (Date's month is 0-indexed, for example) and have been superseded by `java.time`. If you must work with old APIs, convert immediately:
 
 ``` java
 long epochMillis = new Date().getTime(); // legacy, avoid

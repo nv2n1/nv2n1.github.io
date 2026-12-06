@@ -10,7 +10,7 @@ canonical: /how-to-use-vnc-to-connect-remote-server-with-gui-desktop/
 url: /how-to-use-vnc-to-connect-remote-server-with-gui-desktop/
 ---
 
-VNC (Virtual Network Computing) provides a graphical remote desktop connection to Linux servers. It’s straightforward to set up and useful when you need GUI access to a headless or distant system.
+VNC (Virtual Network Computing) provides a graphical remote desktop connection to Linux servers. It's straightforward to set up and useful when you need GUI access to a headless or distant system.
 
 ## Installation
 
@@ -57,7 +57,7 @@ Start by creating a VNC password and initial configuration. Run `vncpasswd` as t
 vncpasswd
 ```
 
-Edit the VNC server configuration file at `~/.vnc/config` (create it if it doesn’t exist):
+Edit the VNC server configuration file at `~/.vnc/config` (create it if it doesn't exist):
 
     session=gnome
     geometry=1920x1080
@@ -75,7 +75,7 @@ Launch the VNC server manually:
 vncserver :1 -geometry 1920x1080 -depth 24
 ```
 
-The `:1` assigns it to display 1. Check that it’s running:
+The `:1` assigns it to display 1. Check that it's running:
 
 ``` bash
 vncserver -list
@@ -135,7 +135,7 @@ Or use a graphical client pointing to `localhost:5901`.
 
 **Display issues:** Verify the desktop environment is installed (`gnome`, `kde`, `xfce`, etc.) and set correctly in `~/.vnc/config`.
 
-**Connection refused:** Check that `vncserver` is running with `vncserver -list` and verify the port isn’t blocked by the firewall.
+**Connection refused:** Check that `vncserver` is running with `vncserver -list` and verify the port isn't blocked by the firewall.
 
 **Slow performance:** Reduce geometry or color depth. Lower `depth` to 16 for faster rendering over slow networks.
 

@@ -5,7 +5,7 @@ name: "tilp"
 section: "1"
 letter: "t"
 url: "/docs/linux/man/1-tilp/"
-description: "TiLP2 – a communication program for TI calculators (‘Tilp Is a Linking Program’)"
+description: "TiLP2 – a communication program for TI calculators ('Tilp Is a Linking Program')"
 ---
 
 <p> TiLP2 &#8211; a communication program for TI calculators (&#8216;Tilp Is a Linking Program&#8217;)</p>

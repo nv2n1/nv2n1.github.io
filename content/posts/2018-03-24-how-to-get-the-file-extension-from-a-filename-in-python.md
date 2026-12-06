@@ -34,7 +34,7 @@ print(ext)   # '.pdf'
 
 ## Using pathlib (Modern Approach)
 
-For Python 3.4+, `pathlib.Path` is the preferred approach. It’s more object-oriented and platform-agnostic:
+For Python 3.4+, `pathlib.Path` is the preferred approach. It's more object-oriented and platform-agnostic:
 
 ``` python
 from pathlib import Path
@@ -78,7 +78,7 @@ print(ext)  # '.gz' (only the last extension)
 print(Path(filename).suffix)  # '.gz'
 ```
 
-If you need to extract `.tar.gz` as a unit, you’ll need custom logic:
+If you need to extract `.tar.gz` as a unit, you'll need custom logic:
 
 ``` python
 from pathlib import Path
@@ -131,7 +131,7 @@ print(Path('.bashrc').stem)    # '.bashrc'
 
 ## Recommendation
 
-Use `pathlib.Path` for new code targeting Python 3.6+. It’s more readable, safer for cross-platform work, and the standard library approach. Use `os.path.splitext()` if you need compatibility with older Python versions or are already working heavily with the `os` module.
+Use `pathlib.Path` for new code targeting Python 3.6+. It's more readable, safer for cross-platform work, and the standard library approach. Use `os.path.splitext()` if you need compatibility with older Python versions or are already working heavily with the `os` module.
 
 ``` python
 # Modern style

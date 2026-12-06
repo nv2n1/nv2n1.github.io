@@ -101,7 +101,7 @@ Be aware that:
 - First run may be slower due to JIT compilation or cache effects
 - Wall-clock time includes garbage collection pauses; use profiling tools for detailed analysis
 
-For serious profiling, consider using OCaml’s built-in profiling with `ocamlfind ocamlopt -p` or external tools like perf.
+For serious profiling, consider using OCaml's built-in profiling with `ocamlfind ocamlopt -p` or external tools like perf.
 
 ## 2026 Best Practices and Advanced Techniques
 

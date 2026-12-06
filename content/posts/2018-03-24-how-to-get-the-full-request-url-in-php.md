@@ -106,7 +106,7 @@ Frameworks like Laravel handle this automatically with the `TrustProxies` middle
 ## Security Notes
 
 - Never trust `HTTP_HOST` directly in security-critical contexts without validation
-- Use your application’s configuration to define canonical hosts
+- Use your application's configuration to define canonical hosts
 - When generating redirect URLs or canonical headers, use framework helpers or validated server configuration
 - Log any suspicious Host headers for monitoring
 

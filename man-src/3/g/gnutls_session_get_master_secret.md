@@ -5,7 +5,7 @@ name: "gnutls_session_get_master_secret"
 section: "3"
 letter: "g"
 url: "/docs/linux/man/3-gnutls_session_get_master_secret/"
-description: "gnutls_session_get_master_secret – get the session’s master secret value"
+description: "gnutls_session_get_master_secret – get the session's master secret value"
 ---
 
 <p> gnutls_session_get_master_secret &#8211; get the session&#8217;s master secret value</p>

@@ -10,7 +10,7 @@ canonical: /get-error-message-on-usb2-stick-read-only-file-system-what-should-i-
 url: /get-error-message-on-usb2-stick-read-only-file-system-what-should-i-do-linux-systutorials-qa/
 ---
 
-A USB drive that’s mounted as read-only is frustrating: you can read files but can’t write, delete, or modify anything. This usually happens due to filesystem issues, hardware problems, or missing drivers.
+A USB drive that's mounted as read-only is frustrating: you can read files but can't write, delete, or modify anything. This usually happens due to filesystem issues, hardware problems, or missing drivers.
 
 ## Check the Current State
 
@@ -28,13 +28,13 @@ Get detailed error messages from the kernel:
 dmesg | tail -50
 ```
 
-Look for lines mentioning your USB device: they’ll often indicate why it’s read-only.
+Look for lines mentioning your USB device: they'll often indicate why it's read-only.
 
 ## Common Causes and Fixes
 
 **NTFS Filesystem on Linux**
 
-If your drive uses NTFS (common with Windows), Linux can’t write to it without the proper driver:
+If your drive uses NTFS (common with Windows), Linux can't write to it without the proper driver:
 
 ``` bash
 sudo apt install ntfs-3g

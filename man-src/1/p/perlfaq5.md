@@ -741,7 +741,7 @@ def&quot;</tt>, for instance, gets treated as two paragraphs and not three), or 
 
 &quot;</tt> to accept empty paragraphs. </p>
 <p> Note that a blank line must have no blanks in it. Thus <tt>&quot;fred
- 
+
 stuff
 
 &quot;</tt> is one paragraph, but <tt>&quot;fred

@@ -10,19 +10,19 @@ canonical: /how-to-config-network-in-host-wireless-network-for-qemu-guest-os/
 url: /how-to-config-network-in-host-wireless-network-for-qemu-guest-os/
 ---
 
-When your host machine connects to the network via WiFi, giving QEMU guests network access requires a different approach than traditional bridged networking. Since wireless interfaces typically don’t support bridge mode, you’ll need to use NAT (Network Address Translation) or a tap device with masquerading.
+When your host machine connects to the network via WiFi, giving QEMU guests network access requires a different approach than traditional bridged networking. Since wireless interfaces typically don't support bridge mode, you'll need to use NAT (Network Address Translation) or a tap device with masquerading.
 
 ## Understanding your options
 
-**NAT mode** is the simplest approach: the host acts as a router, translating between guest traffic and the wireless network. This works out of the box with modern QEMU but has limitations: guests can’t be reached from the host or other machines on the network, and port forwarding becomes necessary for inbound connections.
+**NAT mode** is the simplest approach: the host acts as a router, translating between guest traffic and the wireless network. This works out of the box with modern QEMU but has limitations: guests can't be reached from the host or other machines on the network, and port forwarding becomes necessary for inbound connections.
 
-**User mode networking** is even simpler and requires no setup, but it’s slower and has stricter limitations on what protocols work.
+**User mode networking** is even simpler and requires no setup, but it's slower and has stricter limitations on what protocols work.
 
 **Tap with masquerading** gives guests direct network access while using the wireless interface as the uplink. This is more complex to configure but more flexible.
 
 ## Setting up NAT with tap devices
 
-NAT is usually your best choice. You’ll need a helper script and proper iptables rules.
+NAT is usually your best choice. You'll need a helper script and proper iptables rules.
 
 Create `/etc/qemu-ifup`:
 
@@ -115,7 +115,7 @@ This automatically configures NAT, DHCP, and DNS for your guests without manual 
 
 ## Troubleshooting
 
-If guests can’t reach the network:
+If guests can't reach the network:
 
 - Verify IP forwarding is enabled: `cat /proc/sys/net/ipv4/ip_forward` should return `1`
 - Check iptables rules: `sudo iptables -L -n` and `sudo iptables -t nat -L -n`

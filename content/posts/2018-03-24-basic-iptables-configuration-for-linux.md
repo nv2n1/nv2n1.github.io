@@ -20,11 +20,11 @@ iptables operates on three main chains:
 - **FORWARD**: rules for traffic passing through the system
 - **OUTPUT**: rules for outgoing traffic
 
-Each chain has a default policy (DROP, ACCEPT, or REJECT). Once a packet matches a rule, it’s acted upon immediately: no further rules in that chain are checked.
+Each chain has a default policy (DROP, ACCEPT, or REJECT). Once a packet matches a rule, it's acted upon immediately: no further rules in that chain are checked.
 
 ## Basic Firewall Setup
 
-Here’s a practical starting configuration that allows SSH and outgoing traffic while blocking unexpected inbound connections:
+Here's a practical starting configuration that allows SSH and outgoing traffic while blocking unexpected inbound connections:
 
 ``` bash
 for tables in iptables ip6tables ; do

@@ -44,7 +44,7 @@ echo "Your text here" | tee file.txt
 
 The `tee` command writes to both STDOUT and the file, useful if you need the output displayed as well.
 
-If you’re working with multi-line content in scripts, a here-document is cleaner:
+If you're working with multi-line content in scripts, a here-document is cleaner:
 
 ``` bash
 cat > file.txt << 'EOF'
@@ -76,7 +76,7 @@ For Wayland systems (increasingly common on modern desktops), use `wl-paste` fro
 wl-paste > file.txt
 ```
 
-These methods are useful in scripts or remote sessions where you can’t use GUI paste, or when you want to manipulate clipboard content before saving.
+These methods are useful in scripts or remote sessions where you can't use GUI paste, or when you want to manipulate clipboard content before saving.
 
 ## When to Use Each Method
 
@@ -85,7 +85,7 @@ These methods are useful in scripts or remote sessions where you can’t use GUI
 - **`tee`**: When you need to see output and save it simultaneously
 - **`xclip`/`xsel`/`wl-paste`**: Scripting clipboard operations, remote sessions, or piping clipboard to other commands
 
-The `cat >` method remains the fastest for interactive use because it skips editor overhead entirely. You’re directly capturing what’s in your clipboard without touching a text editor.
+The `cat >` method remains the fastest for interactive use because it skips editor overhead entirely. You're directly capturing what's in your clipboard without touching a text editor.
 
 ## Common Pitfalls and Best Practices
 

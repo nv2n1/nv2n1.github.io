@@ -10,7 +10,7 @@ canonical: /how-to-attach-and-mount-xen-domus-disk-partitions-on-linux-without-x
 url: /how-to-attach-and-mount-xen-domus-disk-partitions-on-linux-without-xen/
 ---
 
-When you need to access files from a Xen guest’s disk image without booting the VM, you can attach and mount its partitions directly on the host using `kpartx`. This is useful for recovery, forensics, backup verification, or migrating data between systems.
+When you need to access files from a Xen guest's disk image without booting the VM, you can attach and mount its partitions directly on the host using `kpartx`. This is useful for recovery, forensics, backup verification, or migrating data between systems.
 
 ## Using kpartx to expose partitions
 
@@ -91,7 +91,7 @@ This cleans up all the loop device mappings and frees associated resources.
 
 ## Troubleshooting
 
-If `kpartx` fails with “No loop devices available,” ensure the loop module is loaded:
+If `kpartx` fails with "No loop devices available," ensure the loop module is loaded:
 
 ``` bash
 modprobe loop
@@ -104,7 +104,7 @@ qemu-nbd -c /dev/nbd0 guest.qcow2
 kpartx -av /dev/nbd0
 ```
 
-Don’t forget to disconnect the NBD device when done:
+Don't forget to disconnect the NBD device when done:
 
 ``` bash
 qemu-nbd -d /dev/nbd0

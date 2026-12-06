@@ -22,7 +22,7 @@ Other related shortcuts worth knowing:
 
 ## Configuring Formatter Profiles
 
-Default Eclipse formatting rarely matches every team’s standards. Configure rules through **Window → Preferences → Java → Code Style → Formatter** (substitute Java with C/C++, PHP, or your language).
+Default Eclipse formatting rarely matches every team's standards. Configure rules through **Window → Preferences → Java → Code Style → Formatter** (substitute Java with C/C++, PHP, or your language).
 
 From the Formatter preferences panel, you can:
 
@@ -42,7 +42,7 @@ mkdir -p .eclipse
 # Export your profile and place it here as format.xml
 ```
 
-Configure Eclipse to automatically use this profile by adding the following to your project’s `.classpath` or creating a `.settings/org.eclipse.jdt.core.prefs` file:
+Configure Eclipse to automatically use this profile by adding the following to your project's `.classpath` or creating a `.settings/org.eclipse.jdt.core.prefs` file:
 
 ```properties
 org.eclipse.jdt.core.formatter.profile=_<project_profile_name>
@@ -70,7 +70,7 @@ Some projects disable automatic formatting on save to avoid unrelated whitespace
 
 **Formatting appears to have no effect**: Verify your formatter profile is active. Open Window → Preferences → Java → Code Style → Formatter and confirm the correct profile is selected as default.
 
-**Conflicts with language syntax**: If custom formatter rules conflict with valid code, temporarily switch to a built-in profile (like “Eclipse” or “Google Style”) to test whether the issue is profile-specific or a genuine code problem.
+**Conflicts with language syntax**: If custom formatter rules conflict with valid code, temporarily switch to a built-in profile (like "Eclipse" or "Google Style") to test whether the issue is profile-specific or a genuine code problem.
 
 **Inconsistent results across team members**: Ensure everyone is using the same formatter profile version. Export your profile, commit it to the repository, and have team members import it rather than relying on local IDE defaults.
 

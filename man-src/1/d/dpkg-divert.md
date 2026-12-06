@@ -5,7 +5,7 @@ name: "dpkg-divert"
 section: "1"
 letter: "d"
 url: "/docs/linux/man/1-dpkg-divert/"
-description: "dpkg-divert – override a package’s version of a file"
+description: "dpkg-divert – override a package's version of a file"
 ---
 
 <p> dpkg-divert &#8211; override a package&#8217;s version of a file </p>

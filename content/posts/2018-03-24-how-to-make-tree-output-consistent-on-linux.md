@@ -10,11 +10,11 @@ canonical: /how-to-make-tree-output-consistent-on-linux/
 url: /how-to-make-tree-output-consistent-on-linux/
 ---
 
-When running `tree` across multiple servers or sharing output with teammates, you’ll notice the formatting can vary significantly. Some systems display box-drawing characters while others use ASCII pipes and dashes, making diff comparisons and documentation inconsistent.
+When running `tree` across multiple servers or sharing output with teammates, you'll notice the formatting can vary significantly. Some systems display box-drawing characters while others use ASCII pipes and dashes, making diff comparisons and documentation inconsistent.
 
 ## Understanding the Charset Differences
 
-The `tree` command respects the system’s locale and character encoding settings. By default, it will output Unicode box-drawing characters on UTF-8 systems and ASCII on legacy systems:
+The `tree` command respects the system's locale and character encoding settings. By default, it will output Unicode box-drawing characters on UTF-8 systems and ASCII on legacy systems:
 
 **UTF-8 output (default on modern systems):**
 
@@ -104,7 +104,7 @@ tree --charset=ascii | head -n -2 > tree_output.txt
 
 ## Checking Your tree Version
 
-Some older `tree` installations don’t support the `--charset` option. Verify support:
+Some older `tree` installations don't support the `--charset` option. Verify support:
 
 ``` bash
 tree --help | grep charset

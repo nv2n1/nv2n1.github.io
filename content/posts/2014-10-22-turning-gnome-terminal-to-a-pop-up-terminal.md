@@ -110,7 +110,7 @@ Choose your keybinding and configure it in your desktop environment.
 
 1.  Open Settings → Keyboard → Custom Shortcuts
 2.  Click **+** to add a new shortcut
-3.  Name: “Toggle Terminal”
+3.  Name: "Toggle Terminal"
 4.  Command: `/home/youruser/.local/bin/toggle-terminal.sh`
 5.  Press your desired key (F12, Super+\`, Ctrl+Alt+T, etc.)
 
@@ -150,7 +150,7 @@ On each invocation:
 
 **Stale window IDs:** If the user closes the terminal manually, the next hotkey press triggers window validation. The script detects the closed window and creates a fresh one.
 
-**Multiple GNOME Terminal windows:** This script manages only one terminal per hotkey. If you manually open additional terminals, they won’t interfere. The `tail -1` in `xdotool search` ensures the newest window is selected.
+**Multiple GNOME Terminal windows:** This script manages only one terminal per hotkey. If you manually open additional terminals, they won't interfere. The `tail -1` in `xdotool search` ensures the newest window is selected.
 
 **Timing issues:** On slower systems, the terminal window may take longer to register. Increase `WAIT_SEC` or `MAX_WAIT_CNT` if creation fails consistently.
 

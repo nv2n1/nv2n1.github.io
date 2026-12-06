@@ -5,7 +5,7 @@ name: "git-sh-i18n"
 section: "1"
 letter: "g"
 url: "/docs/linux/man/1-git-sh-i18n/"
-description: "git-sh-i18n – Git’s i18n setup code for shell scripts"
+description: "git-sh-i18n – Git's i18n setup code for shell scripts"
 ---
 
 <p> git-sh-i18n &#8211; Git&#8217;s i18n setup code for shell scripts </p>

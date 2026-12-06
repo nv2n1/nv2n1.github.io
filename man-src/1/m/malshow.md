@@ -5,7 +5,7 @@ name: "malshow"
 section: "1"
 letter: "m"
 url: "/docs/linux/man/1-malshow/"
-description: "malshow – show Malaga’s results and/or debugging state"
+description: "malshow – show Malaga's results and/or debugging state"
 ---
 
 <p> malshow &#8211; show Malaga&#8217;s results and/or debugging state</p>

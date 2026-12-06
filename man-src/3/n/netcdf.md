@@ -4,7 +4,7 @@ name: "netcdf"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-netcdf/"
-description: "netcdf – Unidata’s Network Common Data Form (netCDF) library interface"
+description: "netcdf – Unidata's Network Common Data Form (netCDF) library interface"
 ---
 
 <p>netcdf &#8211; Unidata&#8217;s Network Common Data Form (netCDF) library interface</p>

@@ -14,7 +14,7 @@ iPhone videos often play rotated 90 degrees when opened in non-Apple software on
 
 ## Understanding the Transpose Filter
 
-FFmpeg’s transpose filter supports four transposition modes that combine rotation with optional flips:
+FFmpeg's transpose filter supports four transposition modes that combine rotation with optional flips:
 
 - `0` = 90° counter-clockwise + vertical flip
 - `1` = 90° clockwise
@@ -123,7 +123,7 @@ If you see rotation metadata, you can copy the video without re-encoding and onl
 ffmpeg -i input.mov -c copy -metadata:s:v rotate=0 output.mp4
 ```
 
-However, this only modifies the metadata tag: it doesn’t visually rotate the frames. Many players still won’t display it correctly. The transpose filter method is more reliable because it performs actual frame rotation that works everywhere.
+However, this only modifies the metadata tag: it doesn't visually rotate the frames. Many players still won't display it correctly. The transpose filter method is more reliable because it performs actual frame rotation that works everywhere.
 
 ## Arbitrary Rotation Angles
 
@@ -137,7 +137,7 @@ ffmpeg -i input.mov -vf "rotate=PI/4" output.mp4
 ffmpeg -i input.mov -vf "rotate=PI/6" output.mp4
 ```
 
-Angles are specified in radians. The rotate filter uses interpolation, so it’s slower than transpose for 90° increments. Stick with transpose when rotating by multiples of 90 degrees.
+Angles are specified in radians. The rotate filter uses interpolation, so it's slower than transpose for 90° increments. Stick with transpose when rotating by multiples of 90 degrees.
 
 For 270° rotation (equivalent to counter-clockwise), use transpose=2:
 

@@ -10,7 +10,7 @@ canonical: /howto-ssh-to-linux-hosts-for-beginners/
 url: /howto-ssh-to-linux-hosts-for-beginners/
 ---
 
-SSH (Secure Shell) is the standard way to remotely access Linux systems. Whether you’re administering servers, deploying code, or managing infrastructure, SSH is essential knowledge.
+SSH (Secure Shell) is the standard way to remotely access Linux systems. Whether you're administering servers, deploying code, or managing infrastructure, SSH is essential knowledge.
 
 ## Windows Clients
 
@@ -28,7 +28,7 @@ No installation needed. This is the simplest approach for most users.
 
 ### Alternative Clients
 
-If native SSH isn’t available or you prefer a GUI:
+If native SSH isn't available or you prefer a GUI:
 
 - **PuTTY**: Lightweight, portable SSH client. Download from <a href="https://www.putty.org/" rel="nofollow noopener" target="_blank">putty.org</a>
 - **Windows Terminal**: Modern terminal emulator with built-in SSH support
@@ -47,7 +47,7 @@ ssh username@hostname
 
 ## Connecting to a Host
 
-You’ll need three things from your administrator:
+You'll need three things from your administrator:
 
 - **Hostname** or IP address
 - **Username**
@@ -71,7 +71,7 @@ ssh -p 2222 username@hostname
 ssh -p 22 user@192.168.1.50
 ```
 
-The system will prompt for your password. Type it carefully: characters won’t display for security.
+The system will prompt for your password. Type it carefully: characters won't display for security.
 
 ## SSH Key Authentication (Recommended)
 
@@ -142,21 +142,21 @@ ssh production
 
 ## Troubleshooting
 
-**“Connection refused”**: Host is down, wrong port, or SSH service not running.
+**"Connection refused"**: Host is down, wrong port, or SSH service not running.
 
 ``` bash
 # Check if SSH is listening
 nc -zv hostname 22
 ```
 
-**“Permission denied”**: Wrong username, wrong key, or server doesn’t accept your public key.
+**"Permission denied"**: Wrong username, wrong key, or server doesn't accept your public key.
 
 ``` bash
 # Debug connection
 ssh -vv username@hostname
 ```
 
-**“Host key verification failed”**: First connection to a host. SSH asks to accept the host’s public key. Type `yes` to continue.
+**"Host key verification failed"**: First connection to a host. SSH asks to accept the host's public key. Type `yes` to continue.
 
 ## Security Best Practices
 
@@ -167,7 +167,7 @@ ssh -vv username@hostname
 - Keep SSH client and server software updated
 - Restrict SSH access with firewall rules where possible
 
-Once connected, you’ll have access to a shell (bash, zsh, sh) with full command-line control over the remote system.
+Once connected, you'll have access to a shell (bash, zsh, sh) with full command-line control over the remote system.
 
 ## 2026 Comprehensive Guide: Best Practices
 

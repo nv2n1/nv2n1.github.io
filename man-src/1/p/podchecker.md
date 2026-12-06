@@ -10,7 +10,7 @@ description: "podchecker – check the syntax of POD format documentation files"
 
 <p> podchecker &#8211; check the syntax of POD format documentation files </p>
 <h2>SYNOPSIS</h2>
-<p> <code>podchecker</code> [<code>-help</code>] [<code>-man</code>] [<code>-(no)warnings</code>] [<i>file</i> &#8230;]</p>
+<p> <code>podchecker</code> [<code>-help</code>] [<code>-man</code>] [<code>-(no)warnings</code>] [<i>file</i> &#8230;]</p>
 <h2>OPTIONS AND ARGUMENTS</h2>
 <dl>
 <dt><code>-help</code></dt>

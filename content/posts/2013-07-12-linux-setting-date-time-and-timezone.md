@@ -10,7 +10,7 @@ canonical: /linux-setting-date-time-and-timezone/
 url: /linux-setting-date-time-and-timezone/
 ---
 
-Understanding and managing system time is crucial for logging, cron jobs, SSL certificates, and system synchronization. Here’s how to handle it properly on modern Linux systems.
+Understanding and managing system time is crucial for logging, cron jobs, SSL certificates, and system synchronization. Here's how to handle it properly on modern Linux systems.
 
 ## Unix Time (POSIX Time)
 
@@ -87,7 +87,7 @@ $ timedatectl
 
 ### Manual Method (Legacy Systems)
 
-If `timedatectl` isn’t available, manually manage `/etc/localtime`:
+If `timedatectl` isn't available, manually manage `/etc/localtime`:
 
 ``` bash
 $ sudo ln -sf /usr/share/zoneinfo/Asia/Hong_Kong /etc/localtime

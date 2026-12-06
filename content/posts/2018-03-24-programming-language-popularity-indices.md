@@ -18,7 +18,7 @@ The TIOBE Index ranks languages based on search engine results, counting hits ac
 
 **Strengths:** Long historical data (since 2001), consistent methodology, simple to understand.
 
-**Weaknesses:** Search volume doesn’t correlate directly with actual usage. A language with extensive documentation or active flame wars may rank higher than quietly productive languages.
+**Weaknesses:** Search volume doesn't correlate directly with actual usage. A language with extensive documentation or active flame wars may rank higher than quietly productive languages.
 
 **Access:** <a href="https://www.tiobe.com/tiobe-index/" rel="nofollow noopener" target="_blank">https://www.tiobe.com/tiobe-index/</a>
 
@@ -30,7 +30,7 @@ RedMonk analyzes GitHub repository activity and Stack Overflow question frequenc
 
 **Weaknesses:** Skews toward open-source communities; enterprise languages like COBOL or SAS appear lower despite significant production usage.
 
-**Access:** <a href="https://redmonk.com/sogrady/" rel="nofollow noopener" target="_blank">https://redmonk.com/sogrady/</a> (search for “language rankings”)
+**Access:** <a href="https://redmonk.com/sogrady/" rel="nofollow noopener" target="_blank">https://redmonk.com/sogrady/</a> (search for "language rankings")
 
 ### Stack Overflow Survey
 
@@ -44,11 +44,11 @@ The annual Stack Overflow Developer Survey gathers responses from 90,000+ develo
 
 ### GitHub Trends
 
-GitHub’s Octoverse reports annual statistics on repository growth, pull request activity, and emerging languages. You can also query GitHub directly via their API to analyze repository statistics for specific languages.
+GitHub's Octoverse reports annual statistics on repository growth, pull request activity, and emerging languages. You can also query GitHub directly via their API to analyze repository statistics for specific languages.
 
 **Strengths:** Measures active contribution, captures emerging languages early, granular filtering possible.
 
-**Weaknesses:** Heavily weighted toward open-source; corporate code doesn’t register.
+**Weaknesses:** Heavily weighted toward open-source; corporate code doesn't register.
 
 **Access:** <a href="https://github.blog/octoverse/" rel="nofollow noopener" target="_blank">https://github.blog/octoverse/</a> + GitHub API (<a href="https://docs.github.com/en/graphql" rel="nofollow noopener" target="_blank">https://docs.github.com/en/graphql</a>)
 
@@ -56,7 +56,7 @@ GitHub’s Octoverse reports annual statistics on repository growth, pull reques
 
 Language-specific package registries provide direct adoption signals. PyPI tracks Python packages, npm tracks JavaScript, crates.io tracks Rust, and similar registries exist for Go, Ruby, and others.
 
-Check package download statistics to see real consumption. Tools like npm’s `npm trends` compare downloads across packages, while PyPI’s JSON API allows querying package statistics directly.
+Check package download statistics to see real consumption. Tools like npm's `npm trends` compare downloads across packages, while PyPI's JSON API allows querying package statistics directly.
 
 ### Choosing the Right Index
 

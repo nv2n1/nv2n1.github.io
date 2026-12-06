@@ -65,7 +65,7 @@ For the footer:
 </div>
 ```
 
-Use inline styles instead of external stylesheets to avoid CORS or CSP policy issues. The header and footer HTML fragments are injected directly into Apache’s auto-generated listing page.
+Use inline styles instead of external stylesheets to avoid CORS or CSP policy issues. The header and footer HTML fragments are injected directly into Apache's auto-generated listing page.
 
 ## Directory-Specific Headers
 
@@ -76,7 +76,7 @@ HeaderName /subdir-header.html
 ReadmeName /subdir-footer.html
 ```
 
-This overrides the parent directory’s settings for that branch only.
+This overrides the parent directory's settings for that branch only.
 
 ## Production Setup with Virtual Host Configuration
 
@@ -112,7 +112,7 @@ sudo systemctl reload httpd
 - Check that `AllowOverride Indexes` is set in your Apache configuration (or remove `.htaccess` and use virtual host config instead)
 - Confirm the HTML files exist at the specified absolute paths
 - Check Apache error logs: `sudo tail -f /var/log/apache2/error.log`
-- Verify Options +Indexes isn’t disabled by a parent `<Directory>` block with `-Indexes`
+- Verify Options +Indexes isn't disabled by a parent `<Directory>` block with `-Indexes`
 
 **File paths not working:**
 

@@ -16,7 +16,7 @@ There are three practical reasons.
 
 ## Short-form technical tips
 
-Some knowledge doesn’t warrant a full blog post. A 2000-word article dilutes what should be a focused tip. Q&A format works better for these bite-sized solutions: something like “How do I check if a port is in use without netstat?” or “What’s the difference between `sudo -u` and `su -`?” These fit naturally into questions and answers without padding.
+Some knowledge doesn't warrant a full blog post. A 2000-word article dilutes what should be a focused tip. Q&A format works better for these bite-sized solutions: something like "How do I check if a port is in use without netstat?" or "What's the difference between `sudo -u` and `su -`?" These fit naturally into questions and answers without padding.
 
 A blog demands narrative structure. A Q&A site lets you get straight to the point.
 
@@ -28,19 +28,19 @@ This is especially useful when you notice patterns. The same three questions app
 
 ## Documenting problems you solve later
 
-Sometimes you encounter an issue without an immediate answer. Write the question down anyway. When you eventually solve it (whether through research, experimentation, or community help) add the answer to the same post. You’ve created a permanent reference.
+Sometimes you encounter an issue without an immediate answer. Write the question down anyway. When you eventually solve it (whether through research, experimentation, or community help) add the answer to the same post. You've created a permanent reference.
 
 This approach works better than email threads or chat logs, which disappear. A public Q&A post becomes searchable documentation. The next person with the identical problem finds it instantly.
 
 ## Discoverability matters
 
-A dedicated Q&A site also provides something generic platforms can’t: topical focus. Stack Overflow is excellent, but finding answers specific to your workflow takes filtering through thousands of questions. A smaller, focused Q&A site for specific topics means less noise.
+A dedicated Q&A site also provides something generic platforms can't: topical focus. Stack Overflow is excellent, but finding answers specific to your workflow takes filtering through thousands of questions. A smaller, focused Q&A site for specific topics means less noise.
 
 Search engines also favor fresh content. New Q&A posts signal ongoing activity, which can improve visibility for related topics across your entire site.
 
 ## The bottom line
 
-You’re not competing with Stack Overflow or trying to replace existing platforms. You’re creating a better tool for the specific knowledge you share and the community you serve. Use Q&A where it fits, blog posts where they make sense, and let the format serve the content.
+You're not competing with Stack Overflow or trying to replace existing platforms. You're creating a better tool for the specific knowledge you share and the community you serve. Use Q&A where it fits, blog posts where they make sense, and let the format serve the content.
 
 ## Additional Tips and Best Practices
 

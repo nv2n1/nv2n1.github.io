@@ -4,7 +4,7 @@ name: "usb_autopm_put_interface_async"
 section: "9"
 letter: "u"
 url: "/docs/linux/man/9-usb_autopm_put_interface_async/"
-description: "usb_autopm_put_interface_async – decrement a USB interface’s PM-usage counter"
+description: "usb_autopm_put_interface_async – decrement a USB interface's PM-usage counter"
 ---
 
 <p>usb_autopm_put_interface_async &#8211; decrement a USB interface&#8217;s PM-usage counter</p>

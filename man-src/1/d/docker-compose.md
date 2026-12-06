@@ -12,7 +12,7 @@ description: "docker-compose – Define and run multi-container applications wit
 <h2>SYNOPSIS</h2>
 <p> <code>docker-compose </code> [<i>OPTIONS</i>] [<i>COMMAND</i>] [<i>ARGS</i>]&#8230;</p>
 <h2>DESCRIPTION</h2>
-<p> docker-compose allows you to define a multi-container application with all of its dependencies in a single file, then spin the application up in a single command. The application’s structure and configuration are held in a single place, which makes spinning up applications simple and repeatable everywhere.</p>
+<p> docker-compose allows you to define a multi-container application with all of its dependencies in a single file, then spin the application up in a single command. The application's structure and configuration are held in a single place, which makes spinning up applications simple and repeatable everywhere.</p>
 <h2>OPTIONS</h2>
 <dl>
 <dt><code>-f</code>, <code>&#8211;file</code> FILE</dt>

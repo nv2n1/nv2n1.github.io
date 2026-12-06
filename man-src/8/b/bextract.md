@@ -4,7 +4,7 @@ name: "bextract"
 section: "8"
 letter: "b"
 url: "/docs/linux/man/8-bextract/"
-description: "bextract – Bacula’s ‘Extract from tape’"
+description: "bextract – Bacula's 'Extract from tape'"
 ---
 
 <p>&nbsp;<wbr>bextract &#8211; Bacula&#8217;s&nbsp;<wbr>&#8216;Extract from tape&#8217;</p>

@@ -10,7 +10,7 @@ canonical: /getting-rid-dts-ac3-audio-using-ffmpeg-linux-play-mkv-files-ios-andr
 url: /getting-rid-dts-ac3-audio-using-ffmpeg-linux-play-mkv-files-ios-android/
 ---
 
-MKV files encoded with AC3 or DTS audio won’t play sound on most iOS and Android devices. These are proprietary formats with licensing restrictions: mobile players either don’t support them or refuse to decode them by default. The video plays fine, but you get silence.
+MKV files encoded with AC3 or DTS audio won't play sound on most iOS and Android devices. These are proprietary formats with licensing restrictions: mobile players either don't support them or refuse to decode them by default. The video plays fine, but you get silence.
 
 The solution is straightforward: re-encode the audio track to AAC or MP3 while keeping the video stream intact. This takes just a few seconds per file.
 
@@ -36,7 +36,7 @@ ffmpeg -i input.mkv -c:v copy -c:a libmp3lame -b:a 192k output.mkv
 
 ## Check the Audio Codec First
 
-Before converting, verify what codec you’re dealing with:
+Before converting, verify what codec you're dealing with:
 
 ``` bash
 ffprobe -v error -select_streams a:0 -show_entries stream=codec_name -of default=noprint_wrappers=1:nokey=1 input.mkv
@@ -95,7 +95,7 @@ To copy all audio tracks without re-encoding:
 ffmpeg -i input.mkv -c:v copy -c:a copy output.mkv
 ```
 
-This is fast but won’t solve AC3/DTS compatibility issues.
+This is fast but won't solve AC3/DTS compatibility issues.
 
 To see all audio tracks before processing:
 
@@ -131,13 +131,13 @@ Then test playback on your target device. Modern Android players (MX Player, VLC
 
 ## If Playback Still Fails
 
-If the file still won’t play after audio conversion, the video codec itself may be incompatible. Check the video codec:
+If the file still won't play after audio conversion, the video codec itself may be incompatible. Check the video codec:
 
 ``` bash
 ffprobe -v error -select_streams v:0 -show_entries stream=codec_name input.mkv
 ```
 
-If it’s HEVC/H.265 and your device is older, re-encode to H.264:
+If it's HEVC/H.265 and your device is older, re-encode to H.264:
 
 ``` bash
 ffmpeg -i input.mkv -c:v libx264 -preset medium -crf 23 -c:a aac -b:a 128k output.mkv

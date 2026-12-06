@@ -5,7 +5,7 @@ name: "bon_csv2html"
 section: "1"
 letter: "b"
 url: "/docs/linux/man/1-bon_csv2html/"
-description: "bon_csv2html program to convert CSV format Bonnie++ data to a HTML form using tables suitable for display on a web page. NB Lynx can’t display this properly, and due to the size it probably require..."
+description: "bon_csv2html program to convert CSV format Bonnie++ data to a HTML form using tables suitable for display on a web page. NB Lynx can't display this properly, and due to the size it probably require..."
 ---
 
 <p> <code>bon_csv2html</code> program to convert CSV format Bonnie++ data to a HTML form using tables suitable for display on a web page. NB Lynx can&#8217;t display this properly, and due to the size it probably requires 1024&#215;768 monitor to display properly. </p>

@@ -114,9 +114,9 @@ sudo systemctl status httpd
 
 **Domain vs. www subdomain**: `example1.com` and `www.example1.com` are technically different domains. Use `ServerAlias` to handle both from a single VirtualHost block, as shown above. Without the alias, requests to the non-www version will fail.
 
-**DNS Configuration**: Ensure both domain names point to your server’s IP address via A records in your DNS provider’s control panel.
+**DNS Configuration**: Ensure both domain names point to your server's IP address via A records in your DNS provider's control panel.
 
-**SSL/HTTPS**: If using HTTPS (which you should), you need separate virtual host blocks for port 443 with `SSLEngine on` and certificate paths. Let’s Encrypt with Certbot makes this straightforward:
+**SSL/HTTPS**: If using HTTPS (which you should), you need separate virtual host blocks for port 443 with `SSLEngine on` and certificate paths. Let's Encrypt with Certbot makes this straightforward:
 
 ``` bash
 sudo certbot --apache -d example1.com -d www.example1.com
@@ -128,11 +128,11 @@ sudo certbot --apache -d example1.com -d www.example1.com
 
 ## Scaling to Many Domains
 
-For servers hosting dozens of domains, template-based approaches with configuration management tools (Ansible, Puppet) reduce manual work. Alternatively, use a control panel like cPanel or Plesk if you’re providing hosting services.
+For servers hosting dozens of domains, template-based approaches with configuration management tools (Ansible, Puppet) reduce manual work. Alternatively, use a control panel like cPanel or Plesk if you're providing hosting services.
 
 ## Troubleshooting
 
-If a domain isn’t working:
+If a domain isn't working:
 
 1.  Verify DNS points to the correct IP: `dig example1.com`
 2.  Check the error log: `sudo tail -f /var/log/httpd/example1.com_error.log`

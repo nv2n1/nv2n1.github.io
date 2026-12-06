@@ -30,7 +30,7 @@ libreoffice --headless --convert-to pdf --outdir /path/to/output presentation.pp
 
 ## Convert PDF to Image Files
 
-Once you have a PDF, use ImageMagick’s `convert` command to rasterize each page as a separate image:
+Once you have a PDF, use ImageMagick's `convert` command to rasterize each page as a separate image:
 
 ``` bash
 convert -density 400 -resize 3000 presentation.pdf presentation-%d.jpg

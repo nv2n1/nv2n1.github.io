@@ -10,7 +10,7 @@ description: "dh_installcatalogs – install and register SGML Catalogs"
 
 <p> dh_installcatalogs &#8211; install and register SGML Catalogs </p>
 <h2>SYNOPSIS</h2>
-<p> <code>dh_installcatalogs</code> [<i>debhelper options</i>] [<code>-n</code>]</p>
+<p> <code>dh_installcatalogs</code> [<i>debhelper options</i>] [<code>-n</code>]</p>
 <h2>DESCRIPTION</h2>
 <p> <code>dh_installcatalogs</code> is a debhelper program that installs and registers SGML catalogs. It complies with the Debian XML/SGML policy. </p>
 <p> Catalogs will be registered in a supercatalog, in <i>/etc/sgml/package.cat</i>. </p>

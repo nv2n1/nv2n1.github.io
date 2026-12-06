@@ -10,7 +10,7 @@ canonical: /how-to-test-a-file-or-directory-exists-in-go/
 url: /how-to-test-a-file-or-directory-exists-in-go/
 ---
 
-Go doesn’t have a dedicated `FileExists()` function. Instead, use `os.Stat()` to retrieve file metadata and inspect the error type to determine what actually happened.
+Go doesn't have a dedicated `FileExists()` function. Instead, use `os.Stat()` to retrieve file metadata and inspect the error type to determine what actually happened.
 
 ## Basic File Existence Check
 
@@ -23,18 +23,18 @@ func fileExists(path string) bool {
 }
 ```
 
-`os.Stat()` returns an error only if something goes wrong. The key is using `os.IsNotExist()` to distinguish between “file not found” and other errors like permission denied or I/O failures.
+`os.Stat()` returns an error only if something goes wrong. The key is using `os.IsNotExist()` to distinguish between "file not found" and other errors like permission denied or I/O failures.
 
 ## Why Check Error Type Instead of Just err != nil?
 
 `os.Stat()` can fail for several reasons:
 
-- File doesn’t exist
+- File doesn't exist
 - Permission denied
 - Disk read errors
 - Invalid path
 
-If you only check `err != nil`, permission errors and missing files both return `false`. That’s wrong: they’re different conditions:
+If you only check `err != nil`, permission errors and missing files both return `false`. That's wrong: they're different conditions:
 
 ``` go
 // Wrong: treats all errors the same
@@ -50,7 +50,7 @@ func fileExists(path string) bool {
 }
 ```
 
-With the correct approach, if you lack read permissions, the function returns `true` (the file exists, but you can’t access it). If the file is actually missing, it returns `false`.
+With the correct approach, if you lack read permissions, the function returns `true` (the file exists, but you can't access it). If the file is actually missing, it returns `false`.
 
 ## Checking Directories vs Regular Files
 
@@ -156,7 +156,7 @@ filepath.WalkDir(".", func(path string, d fs.DirEntry, err error) error {
 
 ## Handling Race Conditions
 
-A file can be deleted between your existence check and when you actually use it. Don’t rely on a separate existence check: attempt the operation and handle the error:
+A file can be deleted between your existence check and when you actually use it. Don't rely on a separate existence check: attempt the operation and handle the error:
 
 ``` go
 // Bad: TOCTOU (time-of-check to time-of-use) race

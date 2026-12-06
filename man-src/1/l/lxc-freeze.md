@@ -5,7 +5,7 @@ name: "lxc-freeze"
 section: "1"
 letter: "l"
 url: "/docs/linux/man/1-lxc-freeze/"
-description: "lxc-freeze – freeze all the container’s processes"
+description: "lxc-freeze – freeze all the container's processes"
 ---
 
 <p> lxc-freeze &#8211; freeze all the container&#8217;s processes</p>

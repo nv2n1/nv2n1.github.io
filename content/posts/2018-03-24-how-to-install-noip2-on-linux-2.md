@@ -10,11 +10,11 @@ canonical: /how-to-install-noip2-on-linux-2/
 url: /how-to-install-noip2-on-linux-2/
 ---
 
-No-IP provides dynamic DNS service for systems that don’t have static IP addresses. The `noip2` client daemon monitors your system’s IP and automatically updates your No-IP domain when changes occur. Here’s how to set it up properly.
+No-IP provides dynamic DNS service for systems that don't have static IP addresses. The `noip2` client daemon monitors your system's IP and automatically updates your No-IP domain when changes occur. Here's how to set it up properly.
 
 ## Prerequisites
 
-You’ll need:
+You'll need:
 
 - A No-IP account with at least one hostname configured
 - Root or sudo access
@@ -91,7 +91,7 @@ sudo systemctl enable noip2
 sudo systemctl start noip2
 ```
 
-Verify it’s running:
+Verify it's running:
 
 ``` bash
 sudo systemctl status noip2
@@ -152,7 +152,7 @@ sudo service noip2 start
 
 ## Cron-Based Approach (Alternative)
 
-If you prefer not to run a daemon, use cron to periodically restart noip2. Add this to root’s crontab:
+If you prefer not to run a daemon, use cron to periodically restart noip2. Add this to root's crontab:
 
 ``` bash
 sudo crontab -e
@@ -186,7 +186,7 @@ sudo journalctl -u noip2 -f
 
 ## Troubleshooting
 
-**Service won’t start**: Verify the configuration file exists and has correct permissions:
+**Service won't start**: Verify the configuration file exists and has correct permissions:
 
 ``` bash
 sudo ls -la /etc/noip2.conf

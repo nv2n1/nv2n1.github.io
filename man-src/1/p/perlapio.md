@@ -5,7 +5,7 @@ name: "perlapio"
 section: "1"
 letter: "p"
 url: "/docs/linux/man/1-perlapio/"
-description: "perlapio – perl’s IO abstraction interface."
+description: "perlapio – perl's IO abstraction interface."
 ---
 
 <p> perlapio &#8211; perl&#8217;s IO abstraction interface. </p>

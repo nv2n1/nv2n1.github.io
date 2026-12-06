@@ -39,7 +39,7 @@ Dpkg::Deps - parse and manipulate dependencies of Debian packages
 </dd><dt>union (defaults to 0)
 </dt><dd>If set to 1, returns a Dpkg::Deps::Union instead of a Dpkg::Deps::AND. Use this when parsing non-dependency fields like Conflicts.
 </dd><dt>build_dep (defaults to 0)
-</dt><dd>If set to 1, allow build-dep only arch qualifiers, that is “:native”. This should be set whenever working with build-deps.</dd></dl></dl><dl COMPACT><dd></dd></dl><dt>my $bool = deps_iterate($deps, $callback_func)
+</dt><dd>If set to 1, allow build-dep only arch qualifiers, that is ":native". This should be set whenever working with build-deps.</dd></dl></dl><dl COMPACT><dd></dd></dl><dt>my $bool = deps_iterate($deps, $callback_func)
 </dt><dd>This function visits all elements of the dependency object, calling the callback function for each element. 
 
  The callback function is expected to return true when everything is fine, or false if something went wrong, in which case the iteration will stop. 

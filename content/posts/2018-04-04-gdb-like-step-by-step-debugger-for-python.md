@@ -10,7 +10,7 @@ canonical: /gdb-like-step-by-step-debugger-for-python/
 url: /gdb-like-step-by-step-debugger-for-python/
 ---
 
-The built-in pdb module is Python’s equivalent to gdb: a command-line debugger that lets you step through code, set breakpoints, inspect variables, and control execution flow. It’s essential for server-side debugging and situations where IDE graphical debuggers aren’t available.
+The built-in pdb module is Python's equivalent to gdb: a command-line debugger that lets you step through code, set breakpoints, inspect variables, and control execution flow. It's essential for server-side debugging and situations where IDE graphical debuggers aren't available.
 
 ## Starting a pdb Session
 
@@ -33,7 +33,7 @@ The `breakpoint()` call (Python 3.7+) is the modern standard. Older code uses `i
 
 ## Essential Commands
 
-Type `help` at the pdb prompt to list all commands. Here are the ones you’ll use constantly:
+Type `help` at the pdb prompt to list all commands. Here are the ones you'll use constantly:
 
 | Command | Shortcut | Purpose |
 |----|----|----|
@@ -95,7 +95,7 @@ Inspect variables at this point:
     (Pdb) p value
     NameError: name 'value' is not defined
 
-The variable `value` doesn’t exist yet because we haven’t executed the assignment. Step forward:
+The variable `value` doesn't exist yet because we haven't executed the assignment. Step forward:
 
     (Pdb) n
     > /path/to/script.py(5)process_data()
@@ -198,6 +198,6 @@ For long-running processes, add breakpoints in code rather than starting under p
 - Use `pp` for dictionaries and lists instead of `p` for cleaner output
 - Set multiple breakpoints before running (`b 10`, `b 20`, `b my_func`) rather than setting them interactively
 - Use `until` to skip over loops when you only care about the next line after the loop exits
-- Leverage `condition` to avoid manually resuming past breakpoints you don’t need
+- Leverage `condition` to avoid manually resuming past breakpoints you don't need
 
 pdb is straightforward but powerful. Mastery of these commands makes debugging Python far faster than adding print statements and re-running code repeatedly.

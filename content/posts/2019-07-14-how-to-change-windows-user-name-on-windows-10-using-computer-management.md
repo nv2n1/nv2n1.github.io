@@ -10,7 +10,7 @@ canonical: /how-to-change-windows-user-name-on-windows-10-using-computer-managem
 url: /how-to-change-windows-user-name-on-windows-10-using-computer-management/
 ---
 
-The Windows user account name can be changed through several methods, but Computer Management’s Local Users and Groups tool is the most reliable approach: its interface remains stable across Windows updates, unlike Settings which frequently changes.
+The Windows user account name can be changed through several methods, but Computer Management's Local Users and Groups tool is the most reliable approach: its interface remains stable across Windows updates, unlike Settings which frequently changes.
 
 ## Open Local Users and Groups
 
@@ -20,7 +20,7 @@ In the left navigation panel, navigate to:
 
 - System Tools → Local Users and Groups → Users
 
-You’ll see a list of all local user accounts on the system.
+You'll see a list of all local user accounts on the system.
 
 ## Rename the User Account
 
@@ -31,7 +31,7 @@ Right-click the user account you want to rename and select **Rename** from the c
 - The new name takes effect on the next login
 - Only administrators can rename user accounts
 - You can rename any local user account, not just the current one
-- This changes only the display name used in the user list, not the user’s home directory folder path (which remains unchanged)
+- This changes only the display name used in the user list, not the user's home directory folder path (which remains unchanged)
 
 ## Alternative: Using Command Line
 
@@ -47,7 +47,7 @@ For example:
 net user "john" "john_smith"
 ```
 
-Run Command Prompt as Administrator for this method. You’ll receive confirmation that the command executed successfully.
+Run Command Prompt as Administrator for this method. You'll receive confirmation that the command executed successfully.
 
 ## Alternative: Using PowerShell
 
@@ -67,11 +67,11 @@ Run PowerShell as Administrator. This method provides error handling and is suit
 
 ## When Home Directory Path Matters
 
-If you need the home directory folder to match the new account name, you’ll need to manually rename the folder at `C:\Users\OldUsername` to `C:\Users\NewUsername`. Do this after renaming the account, then update the registry path at:
+If you need the home directory folder to match the new account name, you'll need to manually rename the folder at `C:\Users\OldUsername` to `C:\Users\NewUsername`. Do this after renaming the account, then update the registry path at:
 
     HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows NT\CurrentVersion\ProfileList
 
-Find the registry key corresponding to your user’s Security Identifier (SID) and update the ProfilePath value. This is complex: only do this if necessary for specific applications.
+Find the registry key corresponding to your user's Security Identifier (SID) and update the ProfilePath value. This is complex: only do this if necessary for specific applications.
 
 ## Considerations
 

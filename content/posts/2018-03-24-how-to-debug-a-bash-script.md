@@ -42,7 +42,7 @@ This catches missing quotes, unmatched brackets, and other parse-time errors. Co
 bash -xn script.sh
 ```
 
-**Verbose mode (-v):** Prints each line as it’s read, before expansion.
+**Verbose mode (-v):** Prints each line as it's read, before expansion.
 
 ``` bash
 bash -v script.sh
@@ -118,7 +118,7 @@ This adds the filename and line number to each traced command, making logs much 
 
 ## Debugging Arrays and Complex Variables
 
-Arrays don’t expand nicely with `-x`. Use explicit debugging statements:
+Arrays don't expand nicely with `-x`. Use explicit debugging statements:
 
 ``` bash
 declare -a myarray=("one" "two" "three")

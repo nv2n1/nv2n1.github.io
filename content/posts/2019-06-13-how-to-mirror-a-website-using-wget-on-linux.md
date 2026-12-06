@@ -24,7 +24,7 @@ wget --mirror --convert-links --adjust-extension --page-requisites --no-parent h
 
 - `--mirror`: Enables recursive downloading with time-stamping to avoid re-downloading unchanged files
 - `--convert-links`: Rewrites links in downloaded files to work locally instead of pointing to the live site
-- `--adjust-extension`: Adds proper file extensions (.html, .css) based on content type, fixing issues where servers don’t return extensions
+- `--adjust-extension`: Adds proper file extensions (.html, .css) based on content type, fixing issues where servers don't return extensions
 - `--page-requisites`: Downloads CSS, JavaScript, images, and other assets required to render pages
 - `--no-parent`: Restricts downloading to the specified directory and subdirectories, preventing crawl-up attacks
 
@@ -62,7 +62,7 @@ wget --mirror --convert-links --adjust-extension --page-requisites --no-parent \
 - `--random-wait`: Varies wait time by 0–2 seconds (more respectful to servers)
 - `--limit-rate=500k`: Caps bandwidth at 500 KB/s
 
-Always check the site’s `robots.txt` and terms of service before mirroring. For sites you don’t own, request permission first.
+Always check the site's `robots.txt` and terms of service before mirroring. For sites you don't own, request permission first.
 
 ### Exclude File Types
 
@@ -71,7 +71,7 @@ wget --mirror --convert-links --adjust-extension --page-requisites --no-parent \
   --reject=pdf,mp4,zip,exe https://example.com
 ```
 
-Useful for skipping large media files or formats you don’t need. You can also use reject patterns:
+Useful for skipping large media files or formats you don't need. You can also use reject patterns:
 
 ``` bash
 wget --mirror --convert-links --adjust-extension --page-requisites --no-parent \
@@ -106,7 +106,7 @@ wget --mirror --convert-links --adjust-extension --page-requisites --no-parent \
   https://example.com
 ```
 
-Some sites block the default wget user-agent. Spoofing a browser user-agent can help, but always respect the site’s intentions.
+Some sites block the default wget user-agent. Spoofing a browser user-agent can help, but always respect the site's intentions.
 
 ### Resume Interrupted Downloads
 
@@ -121,7 +121,7 @@ The `-c` flag continues a partial download instead of starting over.
 
 ### Links Still Broken After Mirroring
 
-If `--convert-links` isn’t catching all links, the site likely uses JavaScript for navigation. Wget doesn’t execute JavaScript, so it can’t discover dynamically generated links.
+If `--convert-links` isn't catching all links, the site likely uses JavaScript for navigation. Wget doesn't execute JavaScript, so it can't discover dynamically generated links.
 
 **Solution**: Use tools designed for dynamic content:
 
@@ -156,7 +156,7 @@ Wget loads entire pages into memory, which can cause issues with very large site
 
 - Use depth limits (`-l 2` or `-l 3`) to download in chunks
 - Split downloads by subdirectory over multiple runs
-- Use `--delete-after` to discard files after link conversion (only useful if you’re filtering during the mirror)
+- Use `--delete-after` to discard files after link conversion (only useful if you're filtering during the mirror)
 
 ### Robots.txt Blocking Your Mirror
 

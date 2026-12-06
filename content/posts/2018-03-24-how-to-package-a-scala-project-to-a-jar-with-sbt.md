@@ -10,7 +10,7 @@ canonical: /how-to-package-a-scala-project-to-a-jar-with-sbt/
 url: /how-to-package-a-scala-project-to-a-jar-with-sbt/
 ---
 
-The simplest approach creates a JAR with just your project’s compiled classes:
+The simplest approach creates a JAR with just your project's compiled classes:
 
 ``` bash
 sbt package
@@ -24,7 +24,7 @@ For iterative development, use watch mode:
 sbt ~package
 ```
 
-This rebuilds the JAR after every source change. However, this JAR only contains your project’s code: not its dependencies. Use it for publishing to repositories where dependency management is handled separately.
+This rebuilds the JAR after every source change. However, this JAR only contains your project's code: not its dependencies. Use it for publishing to repositories where dependency management is handled separately.
 
 ## Standalone JAR with Dependencies
 
@@ -64,7 +64,7 @@ Then the JAR runs without specifying the class name:
 java -jar projectname-assembly-x.y.jar
 ```
 
-If you don’t set a main class and want to run a specific one, use:
+If you don't set a main class and want to run a specific one, use:
 
 ``` bash
 java -cp projectname-assembly-x.y.jar com.example.Main [arguments]
@@ -160,7 +160,7 @@ du -h projectname-assembly-x.y.jar
 
 Use plain `sbt package` when publishing to Maven Central or a private repository: the dependency manager will resolve transitive dependencies at install time.
 
-Use `sbt assembly` when building a final application for distribution, especially if the end user doesn’t manage Scala dependencies themselves or when you need a standalone executable.
+Use `sbt assembly` when building a final application for distribution, especially if the end user doesn't manage Scala dependencies themselves or when you need a standalone executable.
 
 For reproducible builds, pin the sbt-assembly version in `project/plugins.sbt` and consider using `assembly / assemblyJarName` to control output naming:
 

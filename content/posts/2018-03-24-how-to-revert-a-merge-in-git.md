@@ -10,11 +10,11 @@ canonical: /how-to-revert-a-merge-in-git/
 url: /how-to-revert-a-merge-in-git/
 ---
 
-If you’ve merged a branch and want to undo it, Git provides several approaches depending on your situation. The key difference is whether you have uncommitted local changes and whether the merge has already been pushed.
+If you've merged a branch and want to undo it, Git provides several approaches depending on your situation. The key difference is whether you have uncommitted local changes and whether the merge has already been pushed.
 
 ## Using git reset for unpushed merges
 
-If the merge is only in your local repository and hasn’t been pushed, `git reset` is the quickest option:
+If the merge is only in your local repository and hasn't been pushed, `git reset` is the quickest option:
 
 ``` bash
 git reset --hard ORIG_HEAD
@@ -30,7 +30,7 @@ git reset --merge ORIG_HEAD
 
 This achieves the same result but preserves any uncommitted changes in your working directory.
 
-## Reverting a merge that’s already pushed
+## Reverting a merge that's already pushed
 
 Once a merge is pushed to a shared branch, using `git reset` rewrites history and causes problems for other developers. Instead, use `git revert`:
 
@@ -87,7 +87,7 @@ git reset --hard ORIG_HEAD
 
 The `git clean -fd` removes untracked files and directories that might interfere with the reset.
 
-## When ORIG_HEAD isn’t available
+## When ORIG_HEAD isn't available
 
 If ORIG_HEAD has been overwritten by subsequent operations, identify the commit before the merge manually:
 

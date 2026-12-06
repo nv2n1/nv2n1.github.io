@@ -10,7 +10,7 @@ canonical: /fs-handle-seek_hole-seek_data-properly-in-all-fss-that-define-their-
 url: /fs-handle-seek_hole-seek_data-properly-in-all-fss-that-define-their-own-llseek/
 ---
 
-The kernel commit “fs: handle SEEK_HOLE/SEEK_DATA properly in all fs’s that define their own llseek” (06222e4) by Josef Bacik ensures that all filesystems with custom `llseek` implementations properly handle the `SEEK_HOLE` and `SEEK_DATA` whence values introduced in Linux 3.1.
+The kernel commit "fs: handle SEEK_HOLE/SEEK_DATA properly in all fs's that define their own llseek" (06222e4) by Josef Bacik ensures that all filesystems with custom `llseek` implementations properly handle the `SEEK_HOLE` and `SEEK_DATA` whence values introduced in Linux 3.1.
 
 ### Why This Matters
 
@@ -31,14 +31,14 @@ The commit introduces three patterns across different filesystems:
 
 **Pattern 1: Return -EINVAL**
 
-Filesystems that don’t support sparse file semantics return `EINVAL`:
+Filesystems that don't support sparse file semantics return `EINVAL`:
 
 ``` c
 if (whence == SEEK_DATA || whence == SEEK_HOLE)
     return -EINVAL;
 ```
 
-HPFS used this approach since it doesn’t track holes.
+HPFS used this approach since it doesn't track holes.
 
 **Pattern 2: Revalidate File Size First**
 

@@ -10,11 +10,11 @@ canonical: /video-player-for-iphone-for-uploading-video-files-and-watching-them/
 url: /video-player-for-iphone-for-uploading-video-files-and-watching-them/
 ---
 
-Getting video files from your Linux machine to an iPhone for offline viewing doesn’t require iTunes or complex workarounds. Here are the practical methods that actually work in 2026.
+Getting video files from your Linux machine to an iPhone for offline viewing doesn't require iTunes or complex workarounds. Here are the practical methods that actually work in 2026.
 
-## Quick Upload via VLC’s WiFi Interface
+## Quick Upload via VLC's WiFi Interface
 
-VLC for iOS remains the most straightforward approach for occasional transfers. It’s free, open-source, and handles virtually any codec you throw at it.
+VLC for iOS remains the most straightforward approach for occasional transfers. It's free, open-source, and handles virtually any codec you throw at it.
 
 **Setup:**
 
@@ -37,7 +37,7 @@ Replace the IP with your actual device address. This works reliably over local W
 
 ## Transcode First if Needed
 
-Not all codecs work smoothly on iOS. If videos won’t play, transcode to H.264 + AAC (the universal combo for Apple devices) using FFmpeg.
+Not all codecs work smoothly on iOS. If videos won't play, transcode to H.264 + AAC (the universal combo for Apple devices) using FFmpeg.
 
 **Single file:**
 
@@ -45,7 +45,7 @@ Not all codecs work smoothly on iOS. If videos won’t play, transcode to H.264 
 ffmpeg -i input.mkv -c:v libx264 -preset medium -crf 23 -c:a aac -b:a 128k output.mp4
 ```
 
-The `-crf` value controls quality (18-20 for high quality, 26-28 for smaller files; 23 is middle ground). `-preset medium` balances speed and compression: use `fast` if you’re in a hurry or `slow` for maximum compression.
+The `-crf` value controls quality (18-20 for high quality, 26-28 for smaller files; 23 is middle ground). `-preset medium` balances speed and compression: use `fast` if you're in a hurry or `slow` for maximum compression.
 
 **Batch convert a directory:**
 
@@ -73,7 +73,7 @@ This is simpler for occasional use but requires internet access and may have ban
 
 **Plex** (freemium) is worth considering if you have multiple devices or a growing video library. It acts as a media server, letting you stream or download to any device. Setup takes more time upfront but scales well.
 
-**Jellyfin** (free, open-source) is the self-hosted alternative to Plex. Full control, no subscriptions, and you own your data. Steeper learning curve but powerful if you’re comfortable running services on Linux.
+**Jellyfin** (free, open-source) is the self-hosted alternative to Plex. Full control, no subscriptions, and you own your data. Steeper learning curve but powerful if you're comfortable running services on Linux.
 
 ## Media Server Setup (Jellyfin/Plex)
 

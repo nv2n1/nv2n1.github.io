@@ -195,7 +195,7 @@ Note: Reverse debugging requires compilation with debug symbols and works best w
 
 ### Expression Evaluation
 
-Evaluate complex expressions in the program’s context:
+Evaluate complex expressions in the program's context:
 
 ``` bash
 print array[index]

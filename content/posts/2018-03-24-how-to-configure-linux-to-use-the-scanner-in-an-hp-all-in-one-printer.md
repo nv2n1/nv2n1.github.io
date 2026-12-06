@@ -36,7 +36,7 @@ Check if your device is recognized:
 sudo scanimage -L
 ```
 
-This lists all detected scanners. If your HP device appears with a valid URI (like `hp:/net/...`), move to the next step. If nothing appears, your device may not be on the network or SANE doesn’t have permissions yet.
+This lists all detected scanners. If your HP device appears with a valid URI (like `hp:/net/...`), move to the next step. If nothing appears, your device may not be on the network or SANE doesn't have permissions yet.
 
 ## Configure SANE Permissions
 
@@ -46,19 +46,19 @@ SANE requires proper permissions to access USB and network devices. Add your use
 sudo usermod -aG scanner $USER
 ```
 
-You’ll need to log out and back in for group membership to take effect, or use:
+You'll need to log out and back in for group membership to take effect, or use:
 
 ``` bash
 newgrp scanner
 ```
 
-For network scanners, also check `/etc/sane.d/net.conf` and ensure the HP device’s IP isn’t blocked. For wireless HP printers, this is usually not an issue, but verify:
+For network scanners, also check `/etc/sane.d/net.conf` and ensure the HP device's IP isn't blocked. For wireless HP printers, this is usually not an issue, but verify:
 
 ``` bash
 sudo nano /etc/sane.d/net.conf
 ```
 
-Make sure the file doesn’t have a blanket `deny` rule that would block your subnet.
+Make sure the file doesn't have a blanket `deny` rule that would block your subnet.
 
 ## Test the Scanner
 
@@ -90,11 +90,11 @@ or on Ubuntu:
 sudo apt install simple-scan
 ```
 
-Open Simple Scan, and your HP device should appear in the device menu. If it doesn’t, restart the application after confirming `scanimage -L` shows your device.
+Open Simple Scan, and your HP device should appear in the device menu. If it doesn't, restart the application after confirming `scanimage -L` shows your device.
 
 ## Troubleshooting Wireless HP Devices
 
-If `scanimage -L` doesn’t detect your wireless scanner:
+If `scanimage -L` doesn't detect your wireless scanner:
 
 **Check HP device discovery:**
 
@@ -112,7 +112,7 @@ Edit `/etc/sane.d/hp.conf`:
 sudo nano /etc/sane.d/hp.conf
 ```
 
-Add the line (replace with your printer’s actual IP):
+Add the line (replace with your printer's actual IP):
 
     #/dev/usb/lp0
     #192.168.1.100
@@ -121,7 +121,7 @@ Then test again with `scanimage -L`.
 
 **Verify network connectivity:**
 
-Ping your printer to ensure it’s reachable:
+Ping your printer to ensure it's reachable:
 
 ``` bash
 ping 192.168.1.100
@@ -131,7 +131,7 @@ If it times out, check your WiFi connection and router settings.
 
 ## Restart SANE Services
 
-If you’ve made configuration changes, restart the SANE daemon:
+If you've made configuration changes, restart the SANE daemon:
 
 ``` bash
 sudo systemctl restart saned.socket
@@ -155,12 +155,12 @@ Then retest with `scanimage -L`.
 
   This requires ImageMagick (`sudo dnf install imagemagick`).
 
-- **Batch scanning:** Use Simple Scan’s batch feature for multi-page documents, or script `scanimage` calls with pauses between pages.
+- **Batch scanning:** Use Simple Scan's batch feature for multi-page documents, or script `scanimage` calls with pauses between pages.
 
-- **AirPrint/Bonjour:** Modern HP printers use mDNS discovery. If your printer doesn’t appear, check that Avahi is running:
+- **AirPrint/Bonjour:** Modern HP printers use mDNS discovery. If your printer doesn't appear, check that Avahi is running:
 
   ``` bash
   sudo systemctl status avahi-daemon
   ```
 
-If the scanner still isn’t detected after these steps, verify the printer model is SANE-compatible at the <a href="http://www.sane-project.org/lists/sane-backends-cvs.html" rel="nofollow noopener" target="_blank">SANE device list</a>, and check logs with `journalctl -u saned -n 50` for error details.
+If the scanner still isn't detected after these steps, verify the printer model is SANE-compatible at the <a href="http://www.sane-project.org/lists/sane-backends-cvs.html" rel="nofollow noopener" target="_blank">SANE device list</a>, and check logs with `journalctl -u saned -n 50` for error details.

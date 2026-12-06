@@ -10,7 +10,7 @@ canonical: /utop-key-bindings-key-shortcuts/
 url: /utop-key-bindings-key-shortcuts/
 ---
 
-utop is an improved OCaml REPL with line editing, history, context-sensitive completion, and syntax highlighting. While powerful, its key bindings differ from standard GNU readline, which can be jarring if you’re used to standard shell behavior.
+utop is an improved OCaml REPL with line editing, history, context-sensitive completion, and syntax highlighting. While powerful, its key bindings differ from standard GNU readline, which can be jarring if you're used to standard shell behavior.
 
 ## Getting the key bindings list
 
@@ -20,7 +20,7 @@ The simplest way to see all available bindings is to run the `#utop_bindings` di
 #utop_bindings;;
 ```
 
-This will output the complete binding table with descriptions. Here’s a reference of the most commonly used bindings:
+This will output the complete binding table with descriptions. Here's a reference of the most commonly used bindings:
 
 ## Essential navigation
 
@@ -105,7 +105,7 @@ utop supports recording and replaying command macros:
 
 **Search mode**: Use `Ctrl-R` to search your history backward. Keep typing to narrow results, or press `Ctrl-R` again to find the next match. Press `Escape` to exit search mode.
 
-**Customizing bindings**: You can customize utop’s key bindings by editing the configuration file at `~/.config/utop/utoprc`. Create this file if it doesn’t exist. The syntax uses the same key binding format as Lambda Term (the underlying terminal library).
+**Customizing bindings**: You can customize utop's key bindings by editing the configuration file at `~/.config/utop/utoprc`. Create this file if it doesn't exist. The syntax uses the same key binding format as Lambda Term (the underlying terminal library).
 
 Example customization to add a common Emacs-style binding:
 
@@ -113,7 +113,7 @@ Example customization to add a common Emacs-style binding:
     key = "C-s"
     command = "next-search"
 
-**Word vs character navigation**: Note that `Alt-F` and `Alt-B` consider word boundaries differently than bash. A “word” in utop is any sequence of alphanumeric characters and underscores, which matters when editing OCaml identifiers.
+**Word vs character navigation**: Note that `Alt-F` and `Alt-B` consider word boundaries differently than bash. A "word" in utop is any sequence of alphanumeric characters and underscores, which matters when editing OCaml identifiers.
 
 ## 2026 Comprehensive Guide: Best Practices
 

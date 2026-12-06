@@ -10,7 +10,7 @@ canonical: /how-to-configure-systemd-to-boot-linux-to-console-mode-runlevel-3/
 url: /how-to-configure-systemd-to-boot-linux-to-console-mode-runlevel-3/
 ---
 
-systemd uses *targets* instead of the old sysvinit runlevels. Runlevel 3 (console mode) maps to `multi-user.target`. Here’s how to boot directly to console on Fedora, RHEL, Debian, Ubuntu, and other systemd-based distributions. For the runlevel-to-target mapping behind this, see [Changing systemd boot targets](/change-systemd-boot-target-linux/).
+systemd uses *targets* instead of the old sysvinit runlevels. Runlevel 3 (console mode) maps to `multi-user.target`. Here's how to boot directly to console on Fedora, RHEL, Debian, Ubuntu, and other systemd-based distributions. For the runlevel-to-target mapping behind this, see [Changing systemd boot targets](/change-systemd-boot-target-linux/).
 
 ## Switch to Console Mode Immediately
 
@@ -68,7 +68,7 @@ sudo update-grub  # Debian/Ubuntu
 
 ## Disable the Display Manager Service
 
-If you’ve set the default to `multi-user.target` but graphical mode still loads, the display manager service may be enabled independently. Check and disable it:
+If you've set the default to `multi-user.target` but graphical mode still loads, the display manager service may be enabled independently. Check and disable it:
 
 ``` bash
 systemctl list-unit-files | grep -E 'gdm|lightdm|sddm|lxdm'
@@ -101,7 +101,7 @@ systemctl list-dependencies multi-user.target
 
 This shows all units pulled in by the console target. Services like SSH, networking, and system daemons should appear here.
 
-To see what’s currently running:
+To see what's currently running:
 
 ``` bash
 systemctl list-units --type=service --state=running

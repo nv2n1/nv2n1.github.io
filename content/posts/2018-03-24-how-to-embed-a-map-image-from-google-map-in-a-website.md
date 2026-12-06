@@ -14,7 +14,7 @@ Google Maps integration is straightforward, but the approach depends on whether 
 
 ## Static Map Images
 
-For a simple, lightweight solution, use Google’s Static Maps API. This generates a single PNG image without requiring JavaScript or API interactions.
+For a simple, lightweight solution, use Google's Static Maps API. This generates a single PNG image without requiring JavaScript or API interactions.
 
 ``` html
 <img src="https://maps.googleapis.com/maps/api/staticmap?center=40.714728,-73.998672&zoom=12&size=600x400&key=YOUR_API_KEY" alt="Map of New York">

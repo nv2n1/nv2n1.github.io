@@ -14,11 +14,11 @@ Converting raster images to EPS format is necessary when working with LaTeX docu
 
 ## Why EPS Still Matters
 
-EPS (Encapsulated PostScript) embeds images with precise positioning metadata and works reliably with LaTeX, traditional publishing systems, and print workflows. Modern alternatives like PDF are better for screen viewing, but many academic publishers and print vendors still require EPS submissions. It’s also the only format some legacy publishing pipelines accept without conversion.
+EPS (Encapsulated PostScript) embeds images with precise positioning metadata and works reliably with LaTeX, traditional publishing systems, and print workflows. Modern alternatives like PDF are better for screen viewing, but many academic publishers and print vendors still require EPS submissions. It's also the only format some legacy publishing pipelines accept without conversion.
 
 ## Quick Conversion with ImageMagick
 
-The standard approach on Linux uses ImageMagick’s `convert` command:
+The standard approach on Linux uses ImageMagick's `convert` command:
 
 ``` bash
 convert input.jpg output.eps
@@ -93,7 +93,7 @@ GraphicsMagick (gm) is a faster fork of ImageMagick with identical syntax:
 gm convert input.jpg output.eps
 ```
 
-Use this for large batch conversions: it’s noticeably faster on I/O-heavy operations without sacrificing quality.
+Use this for large batch conversions: it's noticeably faster on I/O-heavy operations without sacrificing quality.
 
 ## Installation
 
@@ -154,9 +154,9 @@ pdflatex document.tex
 
 ## Common Gotchas
 
-- **Embedding fonts**: EPS doesn’t embed fonts by default. If text in images must be preserved, ensure fonts are installed on the system where EPS will be rendered.
-- **Transparency**: EPS doesn’t handle transparency the same way raster formats do. Ghostscript converts transparency to white background; set a background color explicitly with ImageMagick: `convert input.png -background white output.eps`
+- **Embedding fonts**: EPS doesn't embed fonts by default. If text in images must be preserved, ensure fonts are installed on the system where EPS will be rendered.
+- **Transparency**: EPS doesn't handle transparency the same way raster formats do. Ghostscript converts transparency to white background; set a background color explicitly with ImageMagick: `convert input.png -background white output.eps`
 - **Color profiles**: CMYK JPGs may shift colors. Use `-colorspace RGB` before conversion if targeting sRGB outputs: `convert input.jpg -colorspace RGB output.eps`
 - **Large files**: EPS files are uncompressed PostScript by default, resulting in much larger files than the source JPG. For LaTeX, consider using PDF instead unless EPS is explicitly required.
 
-Command-line tools offer reproducibility and automation that online converters can’t match. Keep ImageMagick and Ghostscript installed for production workflows.
+Command-line tools offer reproducibility and automation that online converters can't match. Keep ImageMagick and Ghostscript installed for production workflows.

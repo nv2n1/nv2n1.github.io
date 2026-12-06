@@ -28,7 +28,7 @@ On Arch:
 sudo pacman -S mupdf
 ```
 
-mupdf is a lightweight, fast PDF and XPS viewer written in C. It’s significantly faster than heavier alternatives like Evince or Okular, making it ideal for quick document inspection.
+mupdf is a lightweight, fast PDF and XPS viewer written in C. It's significantly faster than heavier alternatives like Evince or Okular, making it ideal for quick document inspection.
 
 ## Viewing XPS files
 
@@ -57,7 +57,7 @@ Evince (the GNOME document viewer) has inconsistent XPS support. It frequently f
 - Vector graphics rendering
 - Large or multi-resource XPS files
 
-mupdf handles these cases reliably because it includes native XPS parsing and rendering. It’s also more responsive with large documents and uses significantly less memory.
+mupdf handles these cases reliably because it includes native XPS parsing and rendering. It's also more responsive with large documents and uses significantly less memory.
 
 ## Batch converting XPS to PDF
 
@@ -97,7 +97,7 @@ mutool draw -F text input.xps > output.txt
 
 ## Troubleshooting
 
-**mupdf won’t open the XPS file**: Verify the file isn’t corrupted. Try converting it on Windows first, or check if it’s actually an XPS file:
+**mupdf won't open the XPS file**: Verify the file isn't corrupted. Try converting it on Windows first, or check if it's actually an XPS file:
 
 ``` bash
 file document.xps
@@ -109,7 +109,7 @@ file document.xps
 
 ## Alternative viewers
 
-If mupdf doesn’t work for your use case:
+If mupdf doesn't work for your use case:
 
 - **Okular** (KDE): Full-featured but heavier. Install with `sudo apt install okular` or equivalent.
 - **qpdfview**: Lightweight Qt-based viewer, good XPS support. Install with `sudo apt install qpdfview`.
@@ -119,11 +119,11 @@ mupdf remains the best choice for quick, reliable XPS viewing on Linux.
 
 ## 2026 Best Practices
 
-This article extends “Opening XPS Files on Linux” with practical guidance. Modern development practices emphasize security, performance, and maintainability. Follow these guidelines to build robust, production-ready systems.
+This article extends "Opening XPS Files on Linux" with practical guidance. Modern development practices emphasize security, performance, and maintainability. Follow these guidelines to build robust, production-ready systems.
 
 ## 2026 Comprehensive Guide for Linux
 
-This article extends “Opening XPS Files on Linux” with advanced techniques and best practices for 2026. Following modern guidelines ensures reliable, maintainable, and secure systems.
+This article extends "Opening XPS Files on Linux" with advanced techniques and best practices for 2026. Following modern guidelines ensures reliable, maintainable, and secure systems.
 
 ### Advanced Implementation Strategies
 

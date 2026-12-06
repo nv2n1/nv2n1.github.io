@@ -4,7 +4,7 @@ name: "ecryptfs-migrate-home"
 section: "8"
 letter: "e"
 url: "/docs/linux/man/8-ecryptfs-migrate-home/"
-description: "ecryptfs-migrate-home – migrate a user’s home directory to an encrypted home setup"
+description: "ecryptfs-migrate-home – migrate a user's home directory to an encrypted home setup"
 ---
 
 <p>ecryptfs-migrate-home &#8211; migrate a user&#8217;s home directory to an encrypted home setup</p>

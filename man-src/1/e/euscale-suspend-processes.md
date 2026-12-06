@@ -5,7 +5,7 @@ name: "euscale-suspend-processes"
 section: "1"
 letter: "e"
 url: "/docs/linux/man/1-euscale-suspend-processes/"
-description: "euscale-suspend-processes – Suspend an auto-scaling group’s auto-scaling processes"
+description: "euscale-suspend-processes – Suspend an auto-scaling group's auto-scaling processes"
 ---
 
 <p> euscale-suspend-processes &#8211; Suspend an auto-scaling group&#8217;s auto-scaling processes</p>

@@ -4,7 +4,7 @@ name: "bacula-sd"
 section: "8"
 letter: "b"
 url: "/docs/linux/man/8-bacula-sd/"
-description: "bacula-sd – Bacula’s Storage Daemon"
+description: "bacula-sd – Bacula's Storage Daemon"
 ---
 
 <p><code>bacula-sd</code> &#8211; Bacula&#8217;s Storage Daemon</p>

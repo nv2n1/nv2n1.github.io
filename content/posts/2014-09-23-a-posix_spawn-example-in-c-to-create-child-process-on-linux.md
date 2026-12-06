@@ -10,10 +10,10 @@ canonical: /a-posix_spawn-example-in-c-to-create-child-process-on-linux/
 url: /a-posix_spawn-example-in-c-to-create-child-process-on-linux/
 ---
 
-The traditional fork-exec pattern works, but it’s error-prone. `posix_spawn()` handles process creation in a single call with several advantages:
+The traditional fork-exec pattern works, but it's error-prone. `posix_spawn()` handles process creation in a single call with several advantages:
 
 - **Atomic operation**: Spawn and exec happen atomically, eliminating race conditions between fork and exec
-- **No fork quirks**: You don’t need conditional logic for parent vs. child code paths: exec happens immediately in the child
+- **No fork quirks**: You don't need conditional logic for parent vs. child code paths: exec happens immediately in the child
 - **Direct error handling**: Errors from exec are returned as errno values directly to the parent, not buried in exit status
 - **Clearer control flow**: One function call beats fork/exec/wait logic and reduces accidental parent code execution in children
 
@@ -21,7 +21,7 @@ Avoid `system()` entirely. It spawns a shell, introduces shell injection vulnera
 
 ## Basic Example: Running a Command
 
-Here’s a practical example that runs a command via `/bin/sh -c`:
+Here's a practical example that runs a command via `/bin/sh -c`:
 
 ``` c
 #include <stdlib.h>
@@ -279,7 +279,7 @@ Common errno values include:
 - `ENOMEM`: out of memory
 - `E2BIG`: argument list too long
 
-Always use the `WIFEXITED()` and `WEXITSTATUS()` macros to safely extract the child’s exit status:
+Always use the `WIFEXITED()` and `WEXITSTATUS()` macros to safely extract the child's exit status:
 
 ``` c
 int child_status;
@@ -297,7 +297,7 @@ if (WIFEXITED(child_status)) {
 }
 ```
 
-Don’t confuse the `posix_spawn()` return value with the child’s exit code: they’re completely separate values.
+Don't confuse the `posix_spawn()` return value with the child's exit code: they're completely separate values.
 
 ## Practical Considerations
 
@@ -322,4 +322,4 @@ status = posix_spawn(&pid, "/bin/sh", NULL, NULL, argv, custom_env);
 
 - Use `posix_spawn()` with absolute paths for system utilities where you control the location
 - Use `posix_spawnp()` for user-provided commands or when searching `$PATH` is required
-- Always check return values; spawning can fail for many reasons beyond “command not found”
+- Always check return values; spawning can fail for many reasons beyond "command not found"

@@ -10,7 +10,7 @@ canonical: /setting-default-entry-in-grub2-and-grub/
 url: /setting-default-entry-in-grub2-and-grub/
 ---
 
-Modern Linux systems use GRUB2 as the bootloader. You’ll set the default boot entry either through the configuration file or via command-line tools.
+Modern Linux systems use GRUB2 as the bootloader. You'll set the default boot entry either through the configuration file or via command-line tools.
 
 Related GRUB2 guides: [regenerating the GRUB2 config file](/how-to-regenerate-grub2-config-file-on-linux/), [booting an old kernel on Fedora](/grub2-how-to-boot-fedora-to-an-old-kernel/), [booting an older kernel on Ubuntu 20.04](/how-to-make-grub2-boot-to-older-kernel-version-in-ubuntu-20-04/), [manually booting Windows](/how-to-manually-set-the-boot-entry-for-windows-in-grub2/), and [adding nomodeset](/how-to-add-nomodeset-to-grub2-in-fedora-and-ubuntu/).
 
@@ -22,7 +22,7 @@ First, list all available GRUB2 menu entries:
 grep ^menuentry /etc/grub2.cfg | cut -d "'" -f2
 ```
 
-On UEFI systems, use `/etc/grub2-efi.cfg` instead. If you’re unsure which mode your system uses:
+On UEFI systems, use `/etc/grub2-efi.cfg` instead. If you're unsure which mode your system uses:
 
 ``` bash
 [ -d /sys/firmware/efi ] && echo "UEFI" || echo "BIOS"
@@ -94,7 +94,7 @@ For submenu entries, use the format:
 GRUB_DEFAULT="Submenu Name>Entry Name"
 ```
 
-For example, if you have a submenu called “Advanced options for Ubuntu” with an entry “Ubuntu, with Linux 5.15.0-56-generic”:
+For example, if you have a submenu called "Advanced options for Ubuntu" with an entry "Ubuntu, with Linux 5.15.0-56-generic":
 
     GRUB_DEFAULT="Advanced options for Ubuntu>Ubuntu, with Linux 5.15.0-56-generic"
 
@@ -108,7 +108,7 @@ This gives users 5 seconds to interrupt the boot and choose a different entry.
 
 ### Troubleshooting
 
-**Issue: Changes don’t persist after reboot**
+**Issue: Changes don't persist after reboot**
 
 Check if `/boot/grub2/grubenv` is corrupted:
 
@@ -128,7 +128,7 @@ sudo grub2-set-default 'Windows Boot Manager (on /dev/sda1)'
 
 **Issue: GRUB2 not detecting all entries**
 
-Regenerate the configuration if you’ve added new kernels or OS installations:
+Regenerate the configuration if you've added new kernels or OS installations:
 
 ``` bash
 sudo grub2-mkconfig -o /etc/grub2.cfg
@@ -145,7 +145,7 @@ Older systems using legacy GRUB (rarely encountered now) store settings in `/boo
         root (hd0,0)
         kernel /vmlinuz
 
-The `default=0` means boot the first entry. Edit this file directly and don’t regenerate: legacy GRUB doesn’t use mkconfig.
+The `default=0` means boot the first entry. Edit this file directly and don't regenerate: legacy GRUB doesn't use mkconfig.
 
 ## 2026 Best Practices and Advanced Techniques
 

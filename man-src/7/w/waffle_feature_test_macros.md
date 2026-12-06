@@ -4,7 +4,7 @@ name: "waffle_feature_test_macros"
 section: "7"
 letter: "w"
 url: "/docs/linux/man/7-waffle_feature_test_macros/"
-description: "waffle_feature_test_macros – Macros to control definitions exposed by Waffle’s headers"
+description: "waffle_feature_test_macros – Macros to control definitions exposed by Waffle's headers"
 ---
 
 <p>waffle_feature_test_macros &#8211; Macros to control definitions exposed by Waffle&#8217;s headers</p>

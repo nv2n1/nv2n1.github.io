@@ -30,11 +30,11 @@ The three-instruction sequence is faster on contemporary CPUs, despite being lar
 
 ## Why Alignment and Decoded Instruction Cache Matter
 
-Modern x86-64 CPUs don’t execute raw bytes: they execute decoded micro-operations (µops). The instruction decoder itself is a bottleneck. When instructions are misaligned or tightly packed, the decoder must work harder:
+Modern x86-64 CPUs don't execute raw bytes: they execute decoded micro-operations (µops). The instruction decoder itself is a bottleneck. When instructions are misaligned or tightly packed, the decoder must work harder:
 
 - **Instruction boundaries become ambiguous**: The decoder must track where one instruction ends and the next begins, consuming decode cycles
 - **Decoded µop cache misses increase**: CPUs like recent Intel and AMD designs cache decoded instructions. Poor alignment reduces hit rates
-- **Front-end stalls occur**: When the decoder can’t keep up, the pipeline stalls waiting for the next batch of µops
+- **Front-end stalls occur**: When the decoder can't keep up, the pipeline stalls waiting for the next batch of µops
 
 The `inc [foo]` instruction, while shorter, requires a memory read-modify-write cycle with additional complexity. The three-instruction sequence allows the CPU to:
 
@@ -107,4 +107,4 @@ If stalled-cycles-frontend is high relative to total cycles, you likely have fro
 
 On processors from the last decade onward, code density is rarely the limiting factor. The instruction decoder and µop cache are far more constrained than instruction bandwidth. Larger, well-aligned code that respects instruction boundaries outperforms shorter, tightly-packed alternatives in real workloads.
 
-This principle applies beyond interrupts: it matters for any latency-sensitive code path where front-end efficiency determines throughput. When optimizing, measure with `perf`, profile with hardware counters, and don’t assume smaller is faster.
+This principle applies beyond interrupts: it matters for any latency-sensitive code path where front-end efficiency determines throughput. When optimizing, measure with `perf`, profile with hardware counters, and don't assume smaller is faster.

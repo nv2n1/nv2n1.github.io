@@ -14,7 +14,7 @@ When processing text data, you often need to extract everything from a certain f
 
 ## Basic Syntax
 
-The fundamental approach uses awk’s field variables and looping:
+The fundamental approach uses awk's field variables and looping:
 
 ``` bash
 awk '{for(i=N;i<=NF;i++) printf "%s ", $i; print ""}' file.txt
@@ -106,7 +106,7 @@ This zeros out the first two fields, then prints from position 3 onward, maintai
 
 ## Performance Considerations
 
-For large files with many fields, the loop approach is efficient. However, if you’re only extracting a few specific fields, direct field references are faster:
+For large files with many fields, the loop approach is efficient. However, if you're only extracting a few specific fields, direct field references are faster:
 
 ``` bash
 # Extract fields 3-5 directly

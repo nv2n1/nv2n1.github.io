@@ -10,7 +10,7 @@ description: "dh_installdebconf – install files used by debconf in package bui
 
 <p> dh_installdebconf &#8211; install files used by debconf in package build directories </p>
 <h2>SYNOPSIS</h2>
-<p> <code>dh_installdebconf</code> [<i>debhelper options</i>] [<code>-n</code>] [<code>&#8212;</code> <i>params</i>]</p>
+<p> <code>dh_installdebconf</code> [<i>debhelper options</i>] [<code>-n</code>] [<code>&#8212;</code> <i>params</i>]</p>
 <h2>DESCRIPTION</h2>
 <p> <code>dh_installdebconf</code> is a debhelper program that is responsible for installing files used by debconf into package build directories. </p>
 <p> It also automatically generates the <i>postrm</i> commands needed to interface with debconf. The commands are added to the maintainer scripts by <code>dh_installdeb</code>. See <i><a href="/docs/linux/man/1-dh_installdeb/">dh_installdeb</a></i>(1) for an explanation of how that works. </p>

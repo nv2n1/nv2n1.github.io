@@ -10,7 +10,7 @@ canonical: /how-to-install-aclocal-on-fedora-linux/
 url: /how-to-install-aclocal-on-fedora-linux/
 ---
 
-aclocal is part of GNU Autotools and generates `aclocal.m4` files needed by the autoconf build system. It’s typically required when working with projects that use traditional Autotools-based builds.
+aclocal is part of GNU Autotools and generates `aclocal.m4` files needed by the autoconf build system. It's typically required when working with projects that use traditional Autotools-based builds.
 
 ## Quick Install
 
@@ -32,17 +32,17 @@ You should see output showing the automake version and aclocal support.
 
 ## When You Actually Need aclocal
 
-Before installing, consider whether you genuinely need Autotools. Many modern projects have moved to CMake or Meson for better performance and simpler configuration. You’ll need aclocal if:
+Before installing, consider whether you genuinely need Autotools. Many modern projects have moved to CMake or Meson for better performance and simpler configuration. You'll need aclocal if:
 
-- You’re building from a git clone of a project that uses Autotools (not a release tarball)
-- You’re maintaining an Autotools-based project
-- A project’s build instructions explicitly require running `autoreconf`
+- You're building from a git clone of a project that uses Autotools (not a release tarball)
+- You're maintaining an Autotools-based project
+- A project's build instructions explicitly require running `autoreconf`
 
-If the project provides a `configure` script in the tarball, you don’t need aclocal: just run `./configure && make`.
+If the project provides a `configure` script in the tarball, you don't need aclocal: just run `./configure && make`.
 
 ## Working with Autotools Projects
 
-If you’re actually building a legacy Autotools project from source:
+If you're actually building a legacy Autotools project from source:
 
 ``` bash
 # Install the full Autotools suite
@@ -61,14 +61,14 @@ The `autoreconf -i` command runs autoconf, automake, and aclocal in the correct 
 
 ## Troubleshooting Missing Macros
 
-If you get errors like “macro not found” during autoreconf, you likely need additional development packages. Install build-essential-like tools:
+If you get errors like "macro not found" during autoreconf, you likely need additional development packages. Install build-essential-like tools:
 
 ``` bash
 sudo dnf groupinstall "Development Tools"
 sudo dnf groupinstall "Development Libraries"
 ```
 
-Some projects also require specific `-devel` packages. Check the project’s documentation or `README` for build dependencies.
+Some projects also require specific `-devel` packages. Check the project's documentation or `README` for build dependencies.
 
 ## Modern Alternative: CMake
 
@@ -80,7 +80,7 @@ sudo dnf install cmake
 
 CMake projects are easier to maintain and typically configure faster than Autotools. Most major projects (LLVM, Qt, etc.) have migrated away from Autotools entirely.
 
-If you’re only hitting this because a dependency needs Autotools, the `automake` package remains reliable and well-maintained on current Fedora releases.
+If you're only hitting this because a dependency needs Autotools, the `automake` package remains reliable and well-maintained on current Fedora releases.
 
 ## Troubleshooting Common Issues
 

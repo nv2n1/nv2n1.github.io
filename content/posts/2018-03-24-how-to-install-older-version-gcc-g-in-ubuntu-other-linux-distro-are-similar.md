@@ -14,13 +14,13 @@ Many legacy projects require specific GCC versions that differ from your system 
 
 ## Check available GCC versions
 
-First, see what versions are available in your distribution’s repositories:
+First, see what versions are available in your distribution's repositories:
 
 ``` bash
 apt-cache search ^gcc- | grep -E '^\s*gcc-[0-9]'
 ```
 
-For Ubuntu 20.04 and later, you’ll typically find GCC 7 through the current version. Older versions like GCC 4.4 are no longer in standard repositories but may be available in the Ubuntu Toolchain Test PPA for some releases.
+For Ubuntu 20.04 and later, you'll typically find GCC 7 through the current version. Older versions like GCC 4.4 are no longer in standard repositories but may be available in the Ubuntu Toolchain Test PPA for some releases.
 
 ## Install multiple GCC versions
 
@@ -90,7 +90,7 @@ sudo apt-get update
 sudo apt-get install gcc-7 g++-7
 ```
 
-Alternatively, compile GCC from source if the version isn’t packaged. Avoid creating manual symlinks in `/usr/bin` as shown in older guides: `update-alternatives` handles this correctly and tracks changes properly.
+Alternatively, compile GCC from source if the version isn't packaged. Avoid creating manual symlinks in `/usr/bin` as shown in older guides: `update-alternatives` handles this correctly and tracks changes properly.
 
 ## Project-specific approach
 

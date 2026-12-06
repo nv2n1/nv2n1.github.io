@@ -5,7 +5,7 @@ name: "lookup_dcookie"
 section: "2"
 letter: "l"
 url: "/docs/linux/man/2-lookup_dcookie/"
-description: "lookup_dcookie – return a directory entry’s path"
+description: "lookup_dcookie – return a directory entry's path"
 ---
 
 <p> lookup_dcookie &#8211; return a directory entry&#8217;s path </p>

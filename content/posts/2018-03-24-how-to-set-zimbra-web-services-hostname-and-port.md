@@ -10,7 +10,7 @@ canonical: /how-to-set-zimbra-web-services-hostname-and-port/
 url: /how-to-set-zimbra-web-services-hostname-and-port/
 ---
 
-Zimbra’s web interface needs proper hostname and port configuration to function correctly, especially when you’re deploying behind load balancers, reverse proxies, or in clustered environments.
+Zimbra's web interface needs proper hostname and port configuration to function correctly, especially when you're deploying behind load balancers, reverse proxies, or in clustered environments.
 
 ## Viewing Current Configuration
 
@@ -36,7 +36,7 @@ To set the hostname that clients will use to connect to your Zimbra server:
 zmprov modifyServer $(zmhostname) zimbraServiceHostname mail.example.com
 ```
 
-Replace `mail.example.com` with your actual hostname. This value appears in Zimbra’s auto-discovery responses and client configuration.
+Replace `mail.example.com` with your actual hostname. This value appears in Zimbra's auto-discovery responses and client configuration.
 
 ## Changing the Web Service Port
 
@@ -118,11 +118,11 @@ curl -v http://localhost:8080/
 
 ## Common Issues
 
-**SSL certificate mismatches**: Ensure your certificate matches the hostname in `zimbraServiceHostname`. Zimbra’s auto-discovery checks this.
+**SSL certificate mismatches**: Ensure your certificate matches the hostname in `zimbraServiceHostname`. Zimbra's auto-discovery checks this.
 
 **Firewall rules**: Verify ports are open between clients and the Zimbra server. If running behind a proxy, ensure the proxy port is open externally.
 
-**CAfile errors**: If using a custom certificate, ensure it’s properly installed in Zimbra’s keystore and the configuration points to it correctly.
+**CAfile errors**: If using a custom certificate, ensure it's properly installed in Zimbra's keystore and the configuration points to it correctly.
 
 Document any non-standard port assignments in your runbooks: future troubleshooting will be easier when ports are explicitly noted rather than assumed.
 

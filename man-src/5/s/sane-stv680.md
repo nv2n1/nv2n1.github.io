@@ -4,7 +4,7 @@ name: "sane-stv680"
 section: "5"
 letter: "s"
 url: "/docs/linux/man/5-sane-stv680/"
-description: "sane-stv680 – SANE backend for STV680 camera’s"
+description: "sane-stv680 – SANE backend for STV680 camera's"
 ---
 
 <p>sane-stv680 &#8211; SANE backend for STV680 camera&#8217;s</p>

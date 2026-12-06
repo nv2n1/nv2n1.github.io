@@ -33,7 +33,7 @@ hadoop jar hadoop-*-examples.jar sort rand rand-sort
 
 The first command generates random data into the `rand` directory. The second command sorts the contents of `rand` and writes the sorted output to `rand-sort`.
 
-If you’re running from outside the Hadoop directory, provide the full or relative path to the jar file:
+If you're running from outside the Hadoop directory, provide the full or relative path to the jar file:
 
 ``` bash
 hadoop jar /opt/hadoop/share/hadoop/tools/hadoop-*-examples.jar randomwriter rand
@@ -85,7 +85,7 @@ hdfs dfs -ls -lh rand-sort/
 hdfs dfs -head rand-sort/part-r-00000 | od -c
 ```
 
-The `od -c` output shows the sorted BytesWritable format isn’t human-readable, but you can confirm the sort executed successfully by checking for output files.
+The `od -c` output shows the sorted BytesWritable format isn't human-readable, but you can confirm the sort executed successfully by checking for output files.
 
 ## Performance Considerations
 
@@ -102,4 +102,4 @@ For larger-scale testing, scale both `test.randomwrite.bytes_per_map` and the nu
 
 ## Modern Alternatives
 
-If you’re deploying new systems, consider managed Hadoop distributions like AWS EMR, Google Dataproc, or Azure HDInsight. These handle cluster provisioning, patching, and scaling automatically. For stream processing, Apache Flink or Spark may better suit modern workloads. Traditional MapReduce benchmarking is less common today, but Sort remains useful for validating base Hadoop cluster health.
+If you're deploying new systems, consider managed Hadoop distributions like AWS EMR, Google Dataproc, or Azure HDInsight. These handle cluster provisioning, patching, and scaling automatically. For stream processing, Apache Flink or Spark may better suit modern workloads. Traditional MapReduce benchmarking is less common today, but Sort remains useful for validating base Hadoop cluster health.

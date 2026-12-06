@@ -103,7 +103,7 @@ For static strings without variable expansion, wrapping in single quotes is simp
 ssh user@host 'grep "error" /var/log/*.log'
 ```
 
-Single quotes prevent all expansions at both the local and remote shell level. However, you can’t include single quotes themselves without ending the quote, breaking the string.
+Single quotes prevent all expansions at both the local and remote shell level. However, you can't include single quotes themselves without ending the quote, breaking the string.
 
 ## When not to use printf %q
 

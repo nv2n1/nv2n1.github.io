@@ -54,7 +54,7 @@ This uses HTML5 output with shell-escape enabled (useful if your document includ
 
 ### Using latex2html
 
-`latex2html` is an older but still functional tool. It’s particularly good for documents with extensive mathematical notation.
+`latex2html` is an older but still functional tool. It's particularly good for documents with extensive mathematical notation.
 
 **Installation:**
 
@@ -109,7 +109,7 @@ This places output in the `output/` directory and targets HTML 4.0 (use `-html_v
 
 ### Practical tips
 
-If your document includes images, ensure they’re in a format LaTeX can process (PDF, PNG, or JPG). Both tools will embed images in the output.
+If your document includes images, ensure they're in a format LaTeX can process (PDF, PNG, or JPG). Both tools will embed images in the output.
 
 For complex LaTeX with custom packages, test both converters. If one fails, the other might succeed:
 

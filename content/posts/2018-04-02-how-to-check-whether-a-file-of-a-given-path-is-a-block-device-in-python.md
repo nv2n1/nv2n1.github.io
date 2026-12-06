@@ -26,11 +26,11 @@ else:
     print("Not a block device")
 ```
 
-This returns `True` only if the path exists and is a block device. It returns `False` if the path doesn’t exist, is a regular file, directory, or another device type. `pathlib` handles path operations consistently across platforms and integrates better with contemporary Python code.
+This returns `True` only if the path exists and is a block device. It returns `False` if the path doesn't exist, is a regular file, directory, or another device type. `pathlib` handles path operations consistently across platforms and integrates better with contemporary Python code.
 
 ## Using os.path (Legacy)
 
-If you’re maintaining older code, `os.path.isblockdev()` works but is less flexible:
+If you're maintaining older code, `os.path.isblockdev()` works but is less flexible:
 
 ``` python
 import os
@@ -175,6 +175,6 @@ if size:
 
 **Container orchestration**: When mounting devices into containers or passing through specialized hardware, validating the device type prevents runtime failures.
 
-**Device configuration**: Automation tools for partition management, encryption setup, or device formatting must verify they’re operating on actual block devices before executing destructive operations.
+**Device configuration**: Automation tools for partition management, encryption setup, or device formatting must verify they're operating on actual block devices before executing destructive operations.
 
 **Safety**: Always validate device paths and check mounted status before performing I/O operations, especially in automated scripts or tools running with elevated privileges. A simple typo in a device path could destroy data on the wrong disk.

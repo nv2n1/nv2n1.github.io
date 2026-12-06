@@ -36,7 +36,7 @@ Look for a wireless interface (usually `wlan0` or `wlp...`). If it appears, try 
 
 ## Building the driver from source
 
-If the automatic driver doesn’t work or isn’t loaded, you’ll need to compile it manually. The most reliable source is the modified MediaTek driver.
+If the automatic driver doesn't work or isn't loaded, you'll need to compile it manually. The most reliable source is the modified MediaTek driver.
 
 ### Install build dependencies
 
@@ -62,7 +62,7 @@ cd mt7610u_wifi_sta_v3002_dpo_20130916
 make
 ```
 
-If you encounter compilation errors related to newer kernels, you may need to apply patches. Check the repository’s issues section for kernel-specific fixes.
+If you encounter compilation errors related to newer kernels, you may need to apply patches. Check the repository's issues section for kernel-specific fixes.
 
 ### Install the compiled driver
 
@@ -91,7 +91,7 @@ Create a configuration file to load the module at boot:
 echo "mt7610u_sta" | sudo tee /etc/modules-load.d/mt7610u.conf
 ```
 
-Alternatively, if you’re using an older kernel version, the module name might be `mt7650u_sta`:
+Alternatively, if you're using an older kernel version, the module name might be `mt7650u_sta`:
 
 ``` bash
 echo "mt7650u_sta" | sudo tee /etc/modules-load.d/mt7650u.conf
@@ -99,7 +99,7 @@ echo "mt7650u_sta" | sudo tee /etc/modules-load.d/mt7650u.conf
 
 ## Troubleshooting
 
-**Module fails to load or compile errors:** Your kernel may have introduced API changes. Check the driver repository’s GitHub issues for patches matching your kernel version. You can also try:
+**Module fails to load or compile errors:** Your kernel may have introduced API changes. Check the driver repository's GitHub issues for patches matching your kernel version. You can also try:
 
 ``` bash
 uname -r
@@ -107,7 +107,7 @@ uname -r
 
 to identify your kernel and search for compatible driver versions.
 
-**No wireless interface appears after loading:** The module loaded but the device isn’t being recognized. Check kernel logs:
+**No wireless interface appears after loading:** The module loaded but the device isn't being recognized. Check kernel logs:
 
 ``` bash
 sudo dmesg | tail -20
@@ -135,7 +135,7 @@ For new systems, consider these alternatives:
 - **Netgear A6210**: Uses MT7612U with better maintained drivers
 - **Built-in WiFi**: If your laptop supports it, internal WiFi is always more reliable than USB adapters
 
-If you’re purchasing a new adapter, check the <a href="https://wireless.wiki.kernel.org/" rel="nofollow noopener" target="_blank">Linux Wireless</a> wiki for current driver status before buying.
+If you're purchasing a new adapter, check the <a href="https://wireless.wiki.kernel.org/" rel="nofollow noopener" target="_blank">Linux Wireless</a> wiki for current driver status before buying.
 
 ## 2026 Comprehensive Guide: Best Practices
 

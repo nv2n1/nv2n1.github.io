@@ -10,7 +10,7 @@ canonical: /pkill-and-pgrep-process-management-commands/
 url: /pkill-and-pgrep-process-management-commands/
 ---
 
-`pgrep` and `pkill` are essential tools for finding and signaling processes by name and attributes. They’re far more precise than grepping `ps` output and should be your go-to for process management scripts and one-liners.
+`pgrep` and `pkill` are essential tools for finding and signaling processes by name and attributes. They're far more precise than grepping `ps` output and should be your go-to for process management scripts and one-liners.
 
 ## pgrep: Find Process IDs
 
@@ -112,7 +112,7 @@ pgrep -o java           # oldest Java process
 
 ## Avoid Common Mistakes
 
-**Don’t use bare process names with common tools:**
+**Don't use bare process names with common tools:**
 
 ``` bash
 # BAD: might match unexpected processes
@@ -146,7 +146,7 @@ pgrep -u root,daemon   # owned by root OR daemon
 
 - `ps(1)`: detailed process listing
 - `kill(1)`: signal a process by PID
-- `killall(1)`: similar to pkill but doesn’t support regex
+- `killall(1)`: similar to pkill but doesn't support regex
 - `systemctl(1)`: preferred for managing services on systemd systems
 
-`pgrep` and `pkill` outperform grepping `ps` output because they’re atomic operations that avoid race conditions and handle edge cases properly. Use them consistently in scripts rather than shell pipelines for robustness.
+`pgrep` and `pkill` outperform grepping `ps` output because they're atomic operations that avoid race conditions and handle edge cases properly. Use them consistently in scripts rather than shell pipelines for robustness.

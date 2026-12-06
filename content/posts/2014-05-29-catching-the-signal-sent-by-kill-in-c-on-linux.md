@@ -26,7 +26,7 @@ The `sigaction()` system call is the modern, portable way to install signal hand
 
 ### Key rules for signal handlers
 
-**Only call async-signal-safe functions.** These functions won’t corrupt internal state if called during another function’s execution. Safe functions include: `write()`, `exit()`, `_Exit()`, `signal()`, `sigaction()`, `atomic` operations. Unsafe functions: `printf()`, `malloc()`, `pthread_*`, `syslog()`, most library functions.
+**Only call async-signal-safe functions.** These functions won't corrupt internal state if called during another function's execution. Safe functions include: `write()`, `exit()`, `_Exit()`, `signal()`, `sigaction()`, `atomic` operations. Unsafe functions: `printf()`, `malloc()`, `pthread_*`, `syslog()`, most library functions.
 
 **Keep handlers short and simple.** Do minimal work in the handler itself: typically just setting a flag.
 

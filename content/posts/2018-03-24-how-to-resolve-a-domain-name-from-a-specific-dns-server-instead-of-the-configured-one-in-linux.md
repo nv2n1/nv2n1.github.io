@@ -22,7 +22,7 @@ Replace `DNS_SERVER` with the IP address of the nameserver you want to query, an
 
 ## Practical Example
 
-Query Google’s public DNS (8.8.8.8) for example.com:
+Query Google's public DNS (8.8.8.8) for example.com:
 
 ``` bash
 dig @8.8.8.8 example.com

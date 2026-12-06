@@ -4,7 +4,7 @@ name: "sdl_semtrywait"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-sdl_semtrywait/"
-description: "SDL_SemTryWait – Attempt to lock a semaphore but don’t suspend the thread."
+description: "SDL_SemTryWait – Attempt to lock a semaphore but don't suspend the thread."
 ---
 
 <p>SDL_SemTryWait &#8211; Attempt to lock a semaphore but don&#8217;t suspend the thread.</p>

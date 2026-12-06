@@ -4,7 +4,7 @@ name: "shorewall6-stoppedrules"
 section: "5"
 letter: "s"
 url: "/docs/linux/man/5-shorewall6-stoppedrules/"
-description: "stoppedrules – The Shorewall file that governs what traffic flows through the firewall while it is in the ‘stopped’ state."
+description: "stoppedrules – The Shorewall file that governs what traffic flows through the firewall while it is in the 'stopped' state."
 ---
 
 <p>stoppedrules &#8211; The Shorewall file that governs what traffic flows through the firewall while it is in the &#8216;stopped&#8217; state.</p>

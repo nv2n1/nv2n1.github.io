@@ -10,9 +10,9 @@ canonical: /web2-icons-icons-of-social-networking-in-iphone-style/
 url: /web2-icons-icons-of-social-networking-in-iphone-style/
 ---
 
-Web2 Icons is a free, unencumbered icon set designed with a clean, iPhone-inspired aesthetic that works well for social media links. It’s straightforward to integrate and requires no licensing overhead: useful when you need social icons fast without design work.
+Web2 Icons is a free, unencumbered icon set designed with a clean, iPhone-inspired aesthetic that works well for social media links. It's straightforward to integrate and requires no licensing overhead: useful when you need social icons fast without design work.
 
-## What’s in the Package
+## What's in the Package
 
 The set includes icons for major platforms: RSS, Twitter, Facebook, LinkedIn, YouTube, and others depending on which version you download. Icons typically come in multiple raster sizes (16×16, 32×32, 64×64, and sometimes larger), though the exact coverage varies by source and update frequency.
 
@@ -22,7 +22,7 @@ Web2 Icons is genuinely free for personal and commercial use. No attribution req
 
 ## Setting Up Web2 Icons
 
-Download the package from a source like IconArchive or the original project repository. Extract the files: you’ll get PNG images organized by size.
+Download the package from a source like IconArchive or the original project repository. Extract the files: you'll get PNG images organized by size.
 
 For a basic HTML implementation:
 
@@ -75,7 +75,7 @@ Web2 Icons delivers raster PNGs, which has trade-offs in 2026 workflows:
 - Easier to colorize or animate with CSS/JavaScript
 - Better performance on high-DPI displays
 
-If you’re committed to Web2 Icons but want SVG, tools like Inkscape or online converters (Convertio, CloudConvert) can convert PNGs to SVG, though results may require manual cleanup.
+If you're committed to Web2 Icons but want SVG, tools like Inkscape or online converters (Convertio, CloudConvert) can convert PNGs to SVG, though results may require manual cleanup.
 
 **For production sites:**
 
@@ -91,8 +91,8 @@ Most modern projects should evaluate these instead:
 - **Font Awesome**: Comprehensive library, excellent documentation, free SVG version available
 - **Feather Icons**: Minimal, consistent 24×24 design, pure SVG, ~280 icons
 - **Bootstrap Icons**: Well-designed SVG set, 2000+ icons, strong community support
-- **Heroicons**: Tailwind’s icon set, clean aesthetic, open source
-- **Material Icons**: Google’s offering, extensive coverage, SVG and font formats
+- **Heroicons**: Tailwind's icon set, clean aesthetic, open source
+- **Material Icons**: Google's offering, extensive coverage, SVG and font formats
 
 All of these are maintained actively and provide native SVG support.
 

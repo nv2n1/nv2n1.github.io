@@ -5,7 +5,7 @@ name: "bg5conv"
 section: "1"
 letter: "b"
 url: "/docs/linux/man/1-bg5conv/"
-description: "bg5conv – convert a TeX document in Big 5 encoding into `preprocessed’ form."
+description: "bg5conv – convert a TeX document in Big 5 encoding into `preprocessed' form."
 ---
 
 <p> bg5conv &#8211; convert a TeX document in Big 5 encoding into `preprocessed&#8217; form. </p>

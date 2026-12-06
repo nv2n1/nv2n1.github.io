@@ -12,14 +12,14 @@ url: /git-merging-faqs/
 
 `git merge` and `git rebase` both integrate changes from one branch into another, but they handle history differently. For creating the branches that lead up to a merge, see [creating a git branch on the remote server](/how-to-create-a-git-branch-on-remote-git-server/).
 
-**Merge** creates a new commit that ties together the histories of both branches. Your feature branch history remains intact, and the main branch gains a merge commit. This is safer for shared branches because it doesn’t rewrite history.
+**Merge** creates a new commit that ties together the histories of both branches. Your feature branch history remains intact, and the main branch gains a merge commit. This is safer for shared branches because it doesn't rewrite history.
 
 ``` bash
 git checkout main
 git merge feature-branch
 ```
 
-**Rebase** replays your commits on top of the target branch, rewriting history. It produces a linear timeline but should only be used on branches you haven’t shared yet.
+**Rebase** replays your commits on top of the target branch, rewriting history. It produces a linear timeline but should only be used on branches you haven't shared yet.
 
 ``` bash
 git checkout feature-branch
@@ -34,7 +34,7 @@ git rebase main
 
 ## Fast-Forward Merges
 
-When your main branch hasn’t changed since you created your feature branch, Git can fast-forward: it simply moves the main branch pointer forward without creating a merge commit.
+When your main branch hasn't changed since you created your feature branch, Git can fast-forward: it simply moves the main branch pointer forward without creating a merge commit.
 
 ``` bash
 git merge feature-branch
@@ -82,7 +82,7 @@ git commit -m "Resolve merge conflict"
 
 ### Using Merge Tools
 
-For a more visual approach, use your editor’s built-in merge tool:
+For a more visual approach, use your editor's built-in merge tool:
 
 ``` bash
 # Use VS Code, Neovim, or your configured merge tool
@@ -135,7 +135,7 @@ git commit
 
 ## Undoing a Merge
 
-If you’ve already merged but want to undo it, the approach depends on whether it’s been pushed.
+If you've already merged but want to undo it, the approach depends on whether it's been pushed.
 
 **For unpushed merges:**
 
@@ -214,7 +214,7 @@ Force-push this change (only if you own the branch):
 git push origin feature-branch --force-with-lease
 ```
 
-Always use `--force-with-lease` instead of `--force`: it’s safer because it checks that no one else pushed changes in the meantime.
+Always use `--force-with-lease` instead of `--force`: it's safer because it checks that no one else pushed changes in the meantime.
 
 ## Practical Feature Branch Workflow
 
@@ -242,7 +242,7 @@ git push origin main
 git branch -d feature/new-api
 ```
 
-This approach keeps main’s history clean, makes bisecting easier with `git bisect`, and ensures every feature merge is explicitly documented in the log.
+This approach keeps main's history clean, makes bisecting easier with `git bisect`, and ensures every feature merge is explicitly documented in the log.
 
 ## Rebasing Multiple Commits Interactively
 

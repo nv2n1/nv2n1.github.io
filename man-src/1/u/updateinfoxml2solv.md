@@ -5,7 +5,7 @@ name: "updateinfoxml2solv"
 section: "1"
 letter: "u"
 url: "/docs/linux/man/1-updateinfoxml2solv/"
-description: "updateinfoxml2solv – convert rpm-md’s updateinfo.xml format into a solv file"
+description: "updateinfoxml2solv – convert rpm-md's updateinfo.xml format into a solv file"
 ---
 
 <p> updateinfoxml2solv &#8211; convert rpm-md&#8217;s updateinfo.xml format into a solv file </p>

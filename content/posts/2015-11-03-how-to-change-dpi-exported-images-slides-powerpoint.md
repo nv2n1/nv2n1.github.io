@@ -10,7 +10,7 @@ canonical: /how-to-change-dpi-exported-images-slides-powerpoint/
 url: /how-to-change-dpi-exported-images-slides-powerpoint/
 ---
 
-PowerPoint exports slides at 96 DPI by default, which is too low for professional printing. Print shops typically require 150 DPI for acceptable quality or 300 DPI for high-quality output. The UI export options in PowerPoint don’t reliably control the actual output DPI: you need to change a registry setting on Windows or use alternative methods on macOS.
+PowerPoint exports slides at 96 DPI by default, which is too low for professional printing. Print shops typically require 150 DPI for acceptable quality or 300 DPI for high-quality output. The UI export options in PowerPoint don't reliably control the actual output DPI: you need to change a registry setting on Windows or use alternative methods on macOS.
 
 ## Windows: Registry-Based DPI Control
 
@@ -79,14 +79,14 @@ For multiple Office versions, add separate registry sections:
 
 ## macOS: Alternative Approach
 
-macOS doesn’t expose this registry setting. Instead, export at standard resolution and use command-line tools to adjust metadata, or export directly to PDF and convert:
+macOS doesn't expose this registry setting. Instead, export at standard resolution and use command-line tools to adjust metadata, or export directly to PDF and convert:
 
 ``` bash
 # Using sips (built-in on macOS) to set DPI metadata
 sips -s dpiWidth 300 -s dpiHeight 300 input.png -o output.png
 ```
 
-Note: This adjusts metadata only and doesn’t improve actual pixel quality.
+Note: This adjusts metadata only and doesn't improve actual pixel quality.
 
 ## Exporting at the New DPI
 
@@ -100,7 +100,7 @@ After applying the registry change:
 
 ## Verify the DPI
 
-Check the exported image’s DPI using ImageMagick’s `identify` command:
+Check the exported image's DPI using ImageMagick's `identify` command:
 
 ``` bash
 identify -verbose exported-slide.png | grep Resolution
@@ -118,13 +118,13 @@ You should see output like:
 
 ## Post-Processing with ImageMagick
 
-If you can’t or don’t want to change the registry, export at default resolution and re-sample afterward:
+If you can't or don't want to change the registry, export at default resolution and re-sample afterward:
 
 ``` bash
 convert slide-96dpi.png -density 300 -units PixelsPerInch slide-300dpi.png
 ```
 
-Be aware this only changes the DPI metadata: it doesn’t improve actual image quality. The pixel count stays the same. For genuine quality improvement, export at higher DPI directly from PowerPoint.
+Be aware this only changes the DPI metadata: it doesn't improve actual image quality. The pixel count stays the same. For genuine quality improvement, export at higher DPI directly from PowerPoint.
 
 ## Revert to Default
 
@@ -133,4 +133,4 @@ To restore 96 DPI, either:
 1.  Set `ExportBitmapResolution` to `0x60` in the registry
 2.  Delete the `ExportBitmapResolution` key entirely (PowerPoint will use the default)
 
-If you’re bulk-exporting slides, consider exporting to PDF first at high quality, then converting the PDF to images using `ghostscript` or `pdfimages` for better control.
+If you're bulk-exporting slides, consider exporting to PDF first at high quality, then converting the PDF to images using `ghostscript` or `pdfimages` for better control.

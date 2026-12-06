@@ -10,11 +10,11 @@ canonical: /linux-boots-failed-with-sulogin-can-not-open-password-database-while
 url: /linux-boots-failed-with-sulogin-can-not-open-password-database-while-the-etc-passwd-and-etc-shadow-files-look-fine/
 ---
 
-When Linux fails to boot with the error message “sulogin: can not open password database” despite `/etc/passwd` and `/etc/shadow` appearing intact, SELinux is often the culprit. The files exist and have correct content, but SELinux context labels are missing or corrupted, preventing the login process from reading them.
+When Linux fails to boot with the error message "sulogin: can not open password database" despite `/etc/passwd` and `/etc/shadow` appearing intact, SELinux is often the culprit. The files exist and have correct content, but SELinux context labels are missing or corrupted, preventing the login process from reading them.
 
 ## Diagnose the Problem
 
-Boot into the initramfs emergency shell to confirm the issue. The error typically occurs during the early boot phase when systemd tries to spawn the sulogin session. You’ll see the error repeatedly without getting a login prompt.
+Boot into the initramfs emergency shell to confirm the issue. The error typically occurs during the early boot phase when systemd tries to spawn the sulogin session. You'll see the error repeatedly without getting a login prompt.
 
 ## Solution: Boot into Read-Write Mode and Fix SELinux
 
@@ -83,7 +83,7 @@ sudo setenforce 1
 
 ## Check for Filesystem Issues
 
-If relabeling doesn’t resolve the problem, verify the filesystem itself:
+If relabeling doesn't resolve the problem, verify the filesystem itself:
 
 ``` bash
 sudo fsck -n /

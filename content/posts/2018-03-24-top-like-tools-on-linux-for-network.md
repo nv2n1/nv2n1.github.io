@@ -54,7 +54,7 @@ sudo nethogs eth0
 sudo iftop -i eth0
 ```
 
-This is excellent when you need to see which remote IPs/hosts are consuming traffic rather than which processes. It’s useful for identifying external network behavior without caring about the local process.
+This is excellent when you need to see which remote IPs/hosts are consuming traffic rather than which processes. It's useful for identifying external network behavior without caring about the local process.
 
 ``` bash
 # Install
@@ -70,7 +70,7 @@ For a one-time snapshot without a live dashboard, use `ss` to list socket statis
 ss -tunap | grep ESTAB
 ```
 
-This shows established connections per process. It’s faster than `netstat` and preferred on modern systems. Use it for auditing or scripting rather than real-time monitoring.
+This shows established connections per process. It's faster than `netstat` and preferred on modern systems. Use it for auditing or scripting rather than real-time monitoring.
 
 ## nettop (systemd-based)
 
@@ -102,7 +102,7 @@ For daily network troubleshooting:
 3.  **Connection audit**: `ss -tunap`: list all listening sockets and their owners
 4.  **Scripted monitoring**: Parse `/proc/net/dev` or use `vnstat` for historical traffic without live overhead
 
-`nethogs` handles most use cases. It’s lightweight, doesn’t require deep kernel knowledge, and mirrors the experience of using `top` for CPU/memory. If you need to see remote host traffic instead of process ownership, switch to `iftop`. For automation or scripting, combine `ss` output with standard Unix tools.
+`nethogs` handles most use cases. It's lightweight, doesn't require deep kernel knowledge, and mirrors the experience of using `top` for CPU/memory. If you need to see remote host traffic instead of process ownership, switch to `iftop`. For automation or scripting, combine `ss` output with standard Unix tools.
 
 ## 2026 Best Practices and Advanced Techniques
 

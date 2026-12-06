@@ -10,11 +10,11 @@ canonical: /what-are-the-ddl-and-dml-of-shark-spark-sql/
 url: /what-are-the-ddl-and-dml-of-shark-spark-sql/
 ---
 
-Spark SQL doesn’t have a separate DDL/DML specification distinct from Hive QL: it inherits its SQL dialect directly from Hive. If you’re designing a SQL engine or looking to understand Spark SQL’s data definition and manipulation capabilities, you need to reference Hive’s DDL and DML documentation.
+Spark SQL doesn't have a separate DDL/DML specification distinct from Hive QL: it inherits its SQL dialect directly from Hive. If you're designing a SQL engine or looking to understand Spark SQL's data definition and manipulation capabilities, you need to reference Hive's DDL and DML documentation.
 
 ## Why Spark SQL Uses Hive QL
 
-Spark SQL was built on top of Hive’s query execution layer, so it adopted HiveQL as its primary SQL dialect. This decision meant developers could leverage existing Hive metadata, tables, and ecosystem tools. While Spark SQL has since evolved with its own optimizer and execution engine, the SQL syntax remains fundamentally compatible with HiveQL.
+Spark SQL was built on top of Hive's query execution layer, so it adopted HiveQL as its primary SQL dialect. This decision meant developers could leverage existing Hive metadata, tables, and ecosystem tools. While Spark SQL has since evolved with its own optimizer and execution engine, the SQL syntax remains fundamentally compatible with HiveQL.
 
 ## DDL Operations in Spark SQL
 
@@ -73,7 +73,7 @@ UPDATE users SET last_login = CURRENT_TIMESTAMP WHERE id = 1;
 
 ## Key Differences from Standard SQL
 
-Spark SQL’s HiveQL dialect has some quirks worth knowing:
+Spark SQL's HiveQL dialect has some quirks worth knowing:
 
 - **String concatenation** uses `CONCAT()` function rather than `||` operator
 - **LIMIT clause** is required for certain operations when running on distributed data
@@ -83,13 +83,13 @@ Spark SQL’s HiveQL dialect has some quirks worth knowing:
 
 ## Modern Alternatives and Extensions
 
-If you’re implementing a new SQL engine, consider that Spark SQL has evolved significantly. Modern Spark (3.x+) supports:
+If you're implementing a new SQL engine, consider that Spark SQL has evolved significantly. Modern Spark (3.x+) supports:
 
 - **Delta Lake syntax** for ACID transactions (UPDATE, DELETE, MERGE)
 - **Apache Iceberg** and **Apache Hudi** table formats with richer semantics
 - **Structured Streaming** with incremental processing
 - **Python/Scala/SQL unified APIs** via DataFrame operations
 
-For current reference material, check the official <a href="https://spark.apache.org/docs/latest/sql-ref.html" rel="nofollow noopener" target="_blank">Apache Spark SQL documentation</a> rather than the older Shark paper. The Spark SQL reference has been maintained and updated far beyond Shark’s original design.
+For current reference material, check the official <a href="https://spark.apache.org/docs/latest/sql-ref.html" rel="nofollow noopener" target="_blank">Apache Spark SQL documentation</a> rather than the older Shark paper. The Spark SQL reference has been maintained and updated far beyond Shark's original design.
 
-If you’re building a SQL language implementation, study both Spark SQL’s execution model and the broader SQL standardization efforts. Spark’s approach prioritizes distributed execution over strict SQL compliance, which is a deliberate trade-off worth understanding for your own design decisions.
+If you're building a SQL language implementation, study both Spark SQL's execution model and the broader SQL standardization efforts. Spark's approach prioritizes distributed execution over strict SQL compliance, which is a deliberate trade-off worth understanding for your own design decisions.

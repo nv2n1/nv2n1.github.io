@@ -10,17 +10,17 @@ canonical: /how-to-config-git-remote-server-on-bitbucket-or-github/
 url: /how-to-config-git-remote-server-on-bitbucket-or-github/
 ---
 
-When you initialize a new repository locally and try to push to GitHub or Bitbucket for the first time, you’ll likely encounter errors like the ones below. For 403 errors during push, see [git push 403 errors](/git-push-error/).
+When you initialize a new repository locally and try to push to GitHub or Bitbucket for the first time, you'll likely encounter errors like the ones below. For 403 errors during push, see [git push 403 errors](/git-push-error/).
 
     No refs in common and none specified; doing nothing.
     Perhaps you should specify a branch such as 'master'.
     fatal: The remote end hung up unexpectedly
 
-This happens because your local repository has no upstream tracking branch configured. Git doesn’t know which remote branch to push to.
+This happens because your local repository has no upstream tracking branch configured. Git doesn't know which remote branch to push to.
 
 ## Configure Your Remote
 
-First, add your remote repository if you haven’t already:
+First, add your remote repository if you haven't already:
 
 ``` bash
 git remote add origin https://github.com/username/repo.git
@@ -52,7 +52,7 @@ Or use the shorter syntax:
 git push -u origin master
 ```
 
-If you’re using `main` instead of `master` (the current GitHub default):
+If you're using `main` instead of `master` (the current GitHub default):
 
 ``` bash
 git push -u origin main

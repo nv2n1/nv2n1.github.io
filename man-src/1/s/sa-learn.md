@@ -5,7 +5,7 @@ name: "sa-learn"
 section: "1"
 letter: "s"
 url: "/docs/linux/man/1-sa-learn/"
-description: "sa-learn – train SpamAssassin’s Bayesian classifier"
+description: "sa-learn – train SpamAssassin's Bayesian classifier"
 ---
 
 <p> sa-learn &#8211; train SpamAssassin&#8217;s Bayesian classifier </p>

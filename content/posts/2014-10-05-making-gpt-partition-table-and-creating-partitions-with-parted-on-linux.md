@@ -10,7 +10,7 @@ canonical: /making-gpt-partition-table-and-creating-partitions-with-parted-on-li
 url: /making-gpt-partition-table-and-creating-partitions-with-parted-on-linux/
 ---
 
-GPT (GUID Partition Table) is required for disks larger than 2TB. The older MBR format maxes out at 2.2TB due to 32-bit sector addressing. Tools like `fdisk` will refuse to work properly with large drives and recommend switching to GPT. While `parted` has a steeper learning curve than some alternatives, it’s the standard for GPT manipulation on Linux.
+GPT (GUID Partition Table) is required for disks larger than 2TB. The older MBR format maxes out at 2.2TB due to 32-bit sector addressing. Tools like `fdisk` will refuse to work properly with large drives and recommend switching to GPT. While `parted` has a steeper learning curve than some alternatives, it's the standard for GPT manipulation on Linux.
 
 ## Why GPT Matters
 
@@ -18,7 +18,7 @@ Any disk over 2TB needs GPT. This includes modern SSDs, large RAID arrays, and c
 
 ## Basic Workflow: Creating a Single Partition
 
-Here’s how to partition a new 6TB disk at `/dev/sdc`:
+Here's how to partition a new 6TB disk at `/dev/sdc`:
 
 ``` bash
 sudo parted /dev/sdc
@@ -28,7 +28,7 @@ This launches the interactive `parted` shell. First, create a GPT label:
 
     (parted) mklabel gpt
 
-You’ll see a warning that all data will be destroyed. Confirm with `Yes` if the disk is empty or you’ve backed up everything.
+You'll see a warning that all data will be destroyed. Confirm with `Yes` if the disk is empty or you've backed up everything.
 
 Now create a partition:
 
@@ -110,7 +110,7 @@ Misaligned partitions reduce I/O performance on SSDs and RAID arrays.
 sudo gdisk /dev/sdc
 ```
 
-Install it with `apt install gdisk` (Debian/Ubuntu) or `dnf install gdisk` (RHEL/Fedora). It’s easier to learn if you’re uncomfortable with `parted` syntax, though `parted` is more widely available.
+Install it with `apt install gdisk` (Debian/Ubuntu) or `dnf install gdisk` (RHEL/Fedora). It's easier to learn if you're uncomfortable with `parted` syntax, though `parted` is more widely available.
 
 ## Formatting and Mounting
 
@@ -147,7 +147,7 @@ Then add to `/etc/fstab` for automatic mounting at boot. Use the partition label
 sudo fuser -k /dev/sdc
 ```
 
-**Partition table not recognized after creation**: If the kernel doesn’t see the new partitions, reload the partition table:
+**Partition table not recognized after creation**: If the kernel doesn't see the new partitions, reload the partition table:
 
 ``` bash
 sudo partprobe /dev/sdc
@@ -155,7 +155,7 @@ sudo partprobe /dev/sdc
 sudo blockdev --rereadpt /dev/sdc
 ```
 
-**Losing data during resizing**: Always back up before modifying partitions. `parted` can resize partitions, but it’s risky:
+**Losing data during resizing**: Always back up before modifying partitions. `parted` can resize partitions, but it's risky:
 
 ``` bash
 sudo parted /dev/sdc resizepart 1 5TB

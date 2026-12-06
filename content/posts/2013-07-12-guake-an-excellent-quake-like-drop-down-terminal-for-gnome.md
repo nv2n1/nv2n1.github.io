@@ -10,7 +10,7 @@ canonical: /guake-an-excellent-quake-like-drop-down-terminal-for-gnome/
 url: /guake-an-excellent-quake-like-drop-down-terminal-for-gnome/
 ---
 
-Guake is a drop-down terminal emulator for GNOME that brings the Quake-style console experience to Linux desktops. When you press a hotkey (F12 by default), a terminal slides down from the top of the screen. Press it again and it retracts. It’s fast, minimal, and designed purely around keyboard efficiency.
+Guake is a drop-down terminal emulator for GNOME that brings the Quake-style console experience to Linux desktops. When you press a hotkey (F12 by default), a terminal slides down from the top of the screen. Press it again and it retracts. It's fast, minimal, and designed purely around keyboard efficiency.
 
 ### Installation
 
@@ -80,11 +80,11 @@ nano ~/.config/guake/guake.json
 
 ### Comparison with Alternatives
 
-**Yakuake** (KDE Plasma) works similarly but is heavier and slower. It’s tied to KDE’s infrastructure.
+**Yakuake** (KDE Plasma) works similarly but is heavier and slower. It's tied to KDE's infrastructure.
 
 **Tilda** is another drop-down terminal but is less stable and receives infrequent updates. Guake is actively maintained and more reliable.
 
-**Kitty** with tmux or shell aliases can replicate some functionality but requires more setup and doesn’t provide the same seamless drop-down experience.
+**Kitty** with tmux or shell aliases can replicate some functionality but requires more setup and doesn't provide the same seamless drop-down experience.
 
 ### Common Use Cases
 
@@ -126,14 +126,14 @@ If F12 conflicts with your application, reconfigure it in preferences. Common al
 
 **Session Persistence**
 
-Guake doesn’t automatically restore tabs on restart. Use `tmux` or `screen` within Guake tabs for persistent session management across reboots.
+Guake doesn't automatically restore tabs on restart. Use `tmux` or `screen` within Guake tabs for persistent session management across reboots.
 
 ### When NOT to Use Guake
 
-Guake works best in GNOME and Wayland-aware systems (GNOME 40+). On other desktop environments, Yakuake (KDE), Tint2 with a terminal plugin, or WezTerm with your window manager’s keybindings may be better choices.
+Guake works best in GNOME and Wayland-aware systems (GNOME 40+). On other desktop environments, Yakuake (KDE), Tint2 with a terminal plugin, or WezTerm with your window manager's keybindings may be better choices.
 
 If you regularly need terminal windows alongside desktop applications (not overlaid), a traditional terminal emulator is more practical than a drop-down terminal.
 
 ### Bottom Line
 
-Guake delivers exactly what it promises: instant terminal access without window clutter. It won’t replace your main terminal, but it eliminates friction for quick commands, monitoring, and multi-tasking. The simplicity is the feature.
+Guake delivers exactly what it promises: instant terminal access without window clutter. It won't replace your main terminal, but it eliminates friction for quick commands, monitoring, and multi-tasking. The simplicity is the feature.

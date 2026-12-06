@@ -10,7 +10,7 @@ canonical: /how-to-set-up-hp-printer-drivers-on-linux-mint/
 url: /how-to-set-up-hp-printer-drivers-on-linux-mint/
 ---
 
-HP printers work reasonably well on Linux, though the setup process varies depending on whether you have a network printer or a USB-connected device. Here’s what you need to know.
+HP printers work reasonably well on Linux, though the setup process varies depending on whether you have a network printer or a USB-connected device. Here's what you need to know.
 
 ## Install HPLIP
 
@@ -21,7 +21,7 @@ sudo apt update
 sudo apt install hplip hplip-gui
 ```
 
-Note: `aptitude` still works but `apt` is the standard in modern Mint and Ubuntu. Aptitude also isn’t installed by default anymore.
+Note: `aptitude` still works but `apt` is the standard in modern Mint and Ubuntu. Aptitude also isn't installed by default anymore.
 
 ## Configure Your Printer
 
@@ -63,17 +63,17 @@ This shows all configured printers and which one is default. Test printing:
 echo "Test print" | lp -d PrinterName
 ```
 
-Replace `PrinterName` with your actual printer’s name from `lpstat` output.
+Replace `PrinterName` with your actual printer's name from `lpstat` output.
 
 ## Network Printer Setup
 
-For network printers, ensure your printer is on the same subnet and has a stable IP address (set a static IP in your printer’s web interface if possible). The HP setup tool will find it automatically, but you can also add it manually through the CUPS web interface:
+For network printers, ensure your printer is on the same subnet and has a stable IP address (set a static IP in your printer's web interface if possible). The HP setup tool will find it automatically, but you can also add it manually through the CUPS web interface:
 
 ``` bash
 sudo cupsctl --remote-admin --share-printers
 ```
 
-Then navigate to `http://localhost:631` in your browser and add the printer via the “Administration” tab.
+Then navigate to `http://localhost:631` in your browser and add the printer via the "Administration" tab.
 
 ## Troubleshooting
 
@@ -97,10 +97,10 @@ Ensure your user is in the `lp` and `lpadmin` groups:
 sudo usermod -aG lp,lpadmin $USER
 ```
 
-You’ll need to log out and back in for group changes to take effect.
+You'll need to log out and back in for group changes to take effect.
 
 **Printer queue stuck:**
-Clear the print queue if jobs won’t process:
+Clear the print queue if jobs won't process:
 
 ``` bash
 sudo cancel -a

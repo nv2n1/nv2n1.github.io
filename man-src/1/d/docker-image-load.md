@@ -22,11 +22,11 @@ $ docker images
     REPOSITORY TAG IMAGE ID CREATED SIZE
         busybox latest 769b9341d937 7 weeks ago 2.489 MB
             $ docker load-- input fedora.tar
-#[…]
+#[...]
                 Loaded image : fedora : rawhide
-#[…]
+#[...]
                                             Loaded image : fedora : 20
-#[…]
+#[...]
                                                            $ docker images
                                                                REPOSITORY TAG IMAGE ID CREATED SIZE
                                                                    busybox latest 769b9341d937 7 weeks ago 2.489 MB

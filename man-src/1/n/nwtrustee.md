@@ -5,7 +5,7 @@ name: "nwtrustee"
 section: "1"
 letter: "n"
 url: "/docs/linux/man/1-nwtrustee/"
-description: "nwtrustee – List an object’s trustee directory assignments"
+description: "nwtrustee – List an object's trustee directory assignments"
 ---
 
 <p> nwtrustee &#8211; List an object&#8217;s trustee directory assignments</p>

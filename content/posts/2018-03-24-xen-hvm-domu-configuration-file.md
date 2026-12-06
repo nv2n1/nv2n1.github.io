@@ -85,7 +85,7 @@ After OS installation, remove the ISO from the disk list:
 
 **vif**: Virtual network interfaces. `bridge=xenbr0` connects to the host bridge. For multiple NICs: `vif=['bridge=xenbr0','bridge=xenbr1']`.
 
-**kernel/builder/device_model**: Standard HVM boot configuration. Don’t modify unless using custom Xen builds.
+**kernel/builder/device_model**: Standard HVM boot configuration. Don't modify unless using custom Xen builds.
 
 **vnc**: Enable VNC console. Set to 1 for enabled.
 
@@ -112,7 +112,7 @@ ln -s /etc/xen/vm-10.0.1.235.cfg /etc/xen/auto/
 
 ## Common Adjustments
 
-**For higher performance**: Use QEMU’s native backend for disk I/O and enable vcpu pinning in domain configuration.
+**For higher performance**: Use QEMU's native backend for disk I/O and enable vcpu pinning in domain configuration.
 
 **For live migration**: Ensure storage is accessible from all Xen hosts (NFS, iSCSI, or shared block device).
 

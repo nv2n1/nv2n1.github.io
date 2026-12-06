@@ -91,7 +91,7 @@ Ensure `~/.local/bin` is in your `$PATH`. Check with:
 echo $PATH
 ```
 
-If it’s missing, add it to your shell profile (`~/.bashrc`, `~/.zshrc`, or `~/.config/fish/config.fish`):
+If it's missing, add it to your shell profile (`~/.bashrc`, `~/.zshrc`, or `~/.config/fish/config.fish`):
 
 ``` bash
 export PATH="$HOME/.local/bin:$PATH"

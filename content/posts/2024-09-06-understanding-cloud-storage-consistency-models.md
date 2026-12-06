@@ -10,7 +10,7 @@ canonical: /understanding-cloud-storage-consistency-models/
 url: /understanding-cloud-storage-consistency-models/
 ---
 
-Cloud storage systems face a fundamental trade-off: you can’t have everything at once. The consistency model you choose directly impacts latency, availability, and how complex your application logic needs to be. Here’s what you actually need to know to pick the right one.
+Cloud storage systems face a fundamental trade-off: you can't have everything at once. The consistency model you choose directly impacts latency, availability, and how complex your application logic needs to be. Here's what you actually need to know to pick the right one.
 
 ### Strong Consistency
 
@@ -22,9 +22,9 @@ Guarantees that any read returns the most recent write. After you write data, ev
 
 - Google Cloud Spanner uses atomic clocks (TrueTime) to enforce global ordering
 - PostgreSQL in synchronous replication mode
-- etcd (Kubernetes’ config store) with default settings
+- etcd (Kubernetes' config store) with default settings
 
-**The cost:** Write latency increases because you’re waiting for acknowledgment across multiple nodes. During network partitions, you lose availability: writes may fail rather than risk inconsistency.
+**The cost:** Write latency increases because you're waiting for acknowledgment across multiple nodes. During network partitions, you lose availability: writes may fail rather than risk inconsistency.
 
 ### Eventual Consistency
 
@@ -71,7 +71,7 @@ Operations that are causally related appear in the same order across all nodes. 
 
 Once you read a value, you never see an older version in future reads. Prevents regression but allows gaps.
 
-**When to use:** Analytics dashboards, time-series data, any scenario where “going backwards” is worse than being slightly behind.
+**When to use:** Analytics dashboards, time-series data, any scenario where "going backwards" is worse than being slightly behind.
 
 **Implementation:** Track version numbers per object; if a read returns version 5, subsequent reads must return ≥5.
 
@@ -90,7 +90,7 @@ Writes from a single process are applied in the order issued. The first write la
 
 ## CAP Theorem
 
-Brewer’s theorem states any distributed system can guarantee only two of:
+Brewer's theorem states any distributed system can guarantee only two of:
 
 - **Consistency (C):** Every read reflects the latest write or you get an error
 - **Availability (A):** Every request gets a response (even if stale)
@@ -117,7 +117,7 @@ Brewer’s theorem states any distributed system can guarantee only two of:
 Start with the question: **What breaks if the data is wrong for 5 seconds?**
 
 - **Financial ledgers, payments:** Strong consistency. Latency is acceptable; errors are not.
-- **User feeds, notifications:** Eventual consistency. Latency matters; a few stale items don’t.
+- **User feeds, notifications:** Eventual consistency. Latency matters; a few stale items don't.
 - **Shopping cart, profile updates:** Read-your-writes. Users see their own changes instantly.
 - **Comments with replies:** Causal consistency. Thread order matters.
 - **Logs and events:** Monotonic writes. Order is critical.

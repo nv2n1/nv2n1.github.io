@@ -5,7 +5,7 @@ name: "euare-accountlist"
 section: "1"
 letter: "e"
 url: "/docs/linux/man/1-euare-accountlist/"
-description: "euare-accountlist – [Eucalyptus cloud admin only] List all of the cloud’s accounts"
+description: "euare-accountlist – [Eucalyptus cloud admin only] List all of the cloud's accounts"
 ---
 
 <p> euare-accountlist &#8211; [Eucalyptus cloud admin only] List all of the cloud&#8217;s accounts</p>

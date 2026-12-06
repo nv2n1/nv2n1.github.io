@@ -57,7 +57,7 @@ description: "rustc – The Rust compiler"
 <dt><code>&#8211;test</code></dt>
 <dd> Build a test harness.</dd>
 <dt><code>&#8211;target</code> <i>TARGET</i></dt>
-<dd> Target triple for which the code is compiled. This option defaults to the host’s target triple. The target triple has the general format &lt;arch&gt;&lt;sub&gt;-&lt;vendor&gt;-&lt;sys&gt;-&lt;abi&gt;, where:</dd>
+<dd> Target triple for which the code is compiled. This option defaults to the host's target triple. The target triple has the general format &lt;arch&gt;&lt;sub&gt;-&lt;vendor&gt;-&lt;sys&gt;-&lt;abi&gt;, where:</dd>
 <dl>
 <dl>
 <dt><code>&lt;arch&gt;</code></dt>

@@ -10,11 +10,11 @@ canonical: /how-to-resize-a-batch-of-images-on-linux/
 url: /how-to-resize-a-batch-of-images-on-linux/
 ---
 
-Resizing a single image is straightforward, but processing dozens or hundreds requires automation. ImageMagick’s `convert` command (or the modern `magick` command) paired with a bash loop is the standard approach for batch image resizing on Linux.
+Resizing a single image is straightforward, but processing dozens or hundreds requires automation. ImageMagick's `convert` command (or the modern `magick` command) paired with a bash loop is the standard approach for batch image resizing on Linux.
 
 ## Using ImageMagick
 
-ImageMagick remains the most reliable tool for this task. Here’s a practical script to resize all images in a directory:
+ImageMagick remains the most reliable tool for this task. Here's a practical script to resize all images in a directory:
 
 ``` bash
 mkdir -p resize
@@ -43,7 +43,7 @@ The backslash-escaped `!` forces exact dimensions.
 
 ## Handling Filenames with Spaces
 
-The script above already handles spaces correctly because we’re using proper quoting. The old `IFS` trick is unnecessary with modern bash:
+The script above already handles spaces correctly because we're using proper quoting. The old `IFS` trick is unnecessary with modern bash:
 
 ``` bash
 mkdir -p resize
@@ -109,9 +109,9 @@ Use `identify` to verify the output dimensions and confirm quality settings prod
 ## Common Gotchas
 
 - **Progressive JPEG**: Use `magick -interlace Plane` for web-optimized JPEGs
-- **Transparency**: PNG resizing preserves alpha channels by default; JPEGs don’t support them
+- **Transparency**: PNG resizing preserves alpha channels by default; JPEGs don't support them
 - **Disk space**: Keep the original directory and verify the resize folder has enough space before running large batches
-- **ImageMagick policies**: Some systems restrict ImageMagick’s functionality via `/etc/ImageMagick-6/policy.xml`; adjust if needed
+- **ImageMagick policies**: Some systems restrict ImageMagick's functionality via `/etc/ImageMagick-6/policy.xml`; adjust if needed
 
 ImageMagick remains the standard because it handles edge cases well, produces consistent output, and integrates seamlessly with shell scripts.
 

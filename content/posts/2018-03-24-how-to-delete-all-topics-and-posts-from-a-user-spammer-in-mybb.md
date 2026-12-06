@@ -21,26 +21,26 @@ Download the Goodbye Spammer plugin from the MyBB Mods site, then:
 3.  Navigate to **ACP \> Plugins** and activate the plugin
 4.  Go to **ACP \> Configuration \> Goodbye Spammer Settings** to configure the plugin options and save your changes
 
-The plugin respects MyBB’s permission system: only users with appropriate moderator or administrator privileges (or users in a group specifically configured with access in the plugin settings) can use this tool.
+The plugin respects MyBB's permission system: only users with appropriate moderator or administrator privileges (or users in a group specifically configured with access in the plugin settings) can use this tool.
 
 ## Using the Tool
 
 To remove all content from a spammer:
 
-1.  Open the user’s profile editing page in the ACP (go to **ACP \> Users & Groups \> Users**, find the user, and click edit)
+1.  Open the user's profile editing page in the ACP (go to **ACP \> Users & Groups \> Users**, find the user, and click edit)
 2.  Navigate to the **Moderator Options** tab
-3.  Click the **“Use the Goodbye Spammer tool on this user”** link
+3.  Click the **"Use the Goodbye Spammer tool on this user"** link
 4.  Confirm the action when prompted
 
-The tool will ban the user account and delete all posts and topics they created. This operation is **permanent and cannot be undone**, so verify you’re targeting the correct account before confirming.
+The tool will ban the user account and delete all posts and topics they created. This operation is **permanent and cannot be undone**, so verify you're targeting the correct account before confirming.
 
 ## Important Considerations
 
-**Backup first.** Before running this tool on any significant account, back up your forum database. While the plugin is generally reliable, data loss is possible and you’ll want a recovery point.
+**Backup first.** Before running this tool on any significant account, back up your forum database. While the plugin is generally reliable, data loss is possible and you'll want a recovery point.
 
 **Check post count.** Use the ACP user search to see how many posts the target user has created. If the number is extremely high (thousands), the operation may take time to complete and could temporarily impact forum performance.
 
-**Review recent activity.** Check the user’s post history before deletion. Some users initially flagged as spammers may have legitimate posts mixed in: the tool deletes everything without filtering.
+**Review recent activity.** Check the user's post history before deletion. Some users initially flagged as spammers may have legitimate posts mixed in: the tool deletes everything without filtering.
 
 **Spam moderation logs.** After running the tool, check your forum logs for confirmation that posts were removed and the user was banned. This provides an audit trail for your records.
 
@@ -50,7 +50,7 @@ If you want more granular control, you can delete posts without using a plugin:
 
 1.  Go to **ACP \> Users & Groups \> Users** and find the spammer
 2.  Click **View Posts** to see all their content
-3.  Select posts individually and delete them, or check “Select all” for bulk deletion
+3.  Select posts individually and delete them, or check "Select all" for bulk deletion
 4.  Ban the user separately via **ACP \> Users & Groups \> Users \> \[User\] \> Ban User**
 
 This approach takes longer but lets you exclude certain posts if needed.

@@ -10,7 +10,7 @@ canonical: /how-to-merge-a-commit-from-another-branch-to-my-current-branch-in-gi
 url: /how-to-merge-a-commit-from-another-branch-to-my-current-branch-in-git/
 ---
 
-You have two branches with diverging histories and need to apply only certain commits from one branch to another. Git’s `cherry-pick` command lets you do exactly that.
+You have two branches with diverging histories and need to apply only certain commits from one branch to another. Git's `cherry-pick` command lets you do exactly that.
 
 ### The scenario
 
@@ -95,21 +95,21 @@ To cherry-pick multiple consecutive commits, use a range:
 git cherry-pick c2^..c3
 ```
 
-This picks c2 and c3 (the `^..` syntax excludes c2’s parent but includes c2). Alternatively:
+This picks c2 and c3 (the `^..` syntax excludes c2's parent but includes c2). Alternatively:
 
 ``` bash
 git cherry-pick c2..c4
 ```
 
-This picks c3 and c4 but excludes c2. Be careful with ranges: verify which commits you’re including.
+This picks c3 and c4 but excludes c2. Be careful with ranges: verify which commits you're including.
 
 ### When to avoid cherry-pick
 
 Cherry-pick is useful for targeted bug fixes, but overusing it can create maintenance headaches:
 
-- **Repeated history:** If you cherry-pick the same commit to multiple branches, you’ll have duplicate logic spread across the codebase.
+- **Repeated history:** If you cherry-pick the same commit to multiple branches, you'll have duplicate logic spread across the codebase.
 - **Diverging branches:** If dev and master drift significantly, cherry-picking becomes error-prone.
-- **Better alternative: merge:** If you’re bringing over related features or larger changesets, merge the entire branch instead and selectively revert unwanted commits.
+- **Better alternative: merge:** If you're bringing over related features or larger changesets, merge the entire branch instead and selectively revert unwanted commits.
 
 For ongoing development, prefer merging entire branches to keep history clean and make it easier to understand dependencies between code.
 

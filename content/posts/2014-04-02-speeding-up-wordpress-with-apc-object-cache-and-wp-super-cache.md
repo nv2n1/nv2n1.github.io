@@ -10,11 +10,11 @@ canonical: /speeding-up-wordpress-with-apc-object-cache-and-wp-super-cache/
 url: /speeding-up-wordpress-with-apc-object-cache-and-wp-super-cache/
 ---
 
-WordPress performance depends on three complementary caching layers: PHP bytecode caching (OPcache), page caching (WP Super Cache), and asset optimization (Autoptimize). Combined properly, they’ll cut your Time to First Byte in half and significantly improve Core Web Vitals.
+WordPress performance depends on three complementary caching layers: PHP bytecode caching (OPcache), page caching (WP Super Cache), and asset optimization (Autoptimize). Combined properly, they'll cut your Time to First Byte in half and significantly improve Core Web Vitals.
 
 ## Enable OPcache in PHP
 
-OPcache caches compiled PHP bytecode in shared memory, eliminating parse and compile overhead on every request. It’s bundled with PHP 7.0+ and is often enabled by default, but verify it’s active:
+OPcache caches compiled PHP bytecode in shared memory, eliminating parse and compile overhead on every request. It's bundled with PHP 7.0+ and is often enabled by default, but verify it's active:
 
 ``` bash
 php -i | grep -i opcache
@@ -85,7 +85,7 @@ Aim for 95%+ hit rate. Low hit rates indicate insufficient memory or frequent fi
 
 WP Super Cache stores static HTML versions of pages, bypassing PHP execution for repeat visitors.
 
-Go to **Plugins → Add New**, search for “WP Super Cache”, install, and activate. Then navigate to **Settings → WP Super Cache**.
+Go to **Plugins → Add New**, search for "WP Super Cache", install, and activate. Then navigate to **Settings → WP Super Cache**.
 
 Enable caching with these configurations:
 
@@ -108,7 +108,7 @@ curl -I https://yoursite.com/sample-post/
 # Look for Cache-Control or X-Cache-* headers indicating cached response
 ```
 
-Add cache-busting on content updates by editing your theme’s `functions.php`:
+Add cache-busting on content updates by editing your theme's `functions.php`:
 
 ``` php
 function flush_wp_super_cache_on_publish($post_id) {
@@ -128,24 +128,24 @@ Install from **Plugins → Add New**, activate, and configure under **Settings �
 
 **JavaScript optimization:**
 
-- Enable “Optimize JavaScript code”
-- Check “Defer JavaScript” to defer non-critical scripts (prevents render-blocking)
-- Enable “Inline small JS” to embed tiny scripts directly in HTML
+- Enable "Optimize JavaScript code"
+- Check "Defer JavaScript" to defer non-critical scripts (prevents render-blocking)
+- Enable "Inline small JS" to embed tiny scripts directly in HTML
 
 **CSS optimization:**
 
-- Enable “Optimize CSS code”
-- Check “Inline and defer CSS” only if your critical CSS is \<10 KB
-- Enable “Inline critical CSS” and configure which CSS should load immediately for above-the-fold content
-- Skip “Generate data: URIs” unless you have \<5 KB images in CSS
+- Enable "Optimize CSS code"
+- Check "Inline and defer CSS" only if your critical CSS is \<10 KB
+- Enable "Inline critical CSS" and configure which CSS should load immediately for above-the-fold content
+- Skip "Generate data: URIs" unless you have \<5 KB images in CSS
 
 **HTML optimization:**
 
-- Enable “Optimize HTML code” to remove comments and whitespace
-- Disable “Keep HTML comments” in production (safe in development for debugging)
+- Enable "Optimize HTML code" to remove comments and whitespace
+- Disable "Keep HTML comments" in production (safe in development for debugging)
 
 **Image optimization:**
-Autoptimize doesn’t handle images well: use a dedicated plugin:
+Autoptimize doesn't handle images well: use a dedicated plugin:
 
 - **ShortPixel** (free tier: 100 images/month)
 - **Imagify** (free tier: up to 25 MB/month)

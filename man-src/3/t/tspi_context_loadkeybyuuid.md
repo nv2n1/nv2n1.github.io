@@ -4,7 +4,7 @@ name: "tspi_context_loadkeybyuuid"
 section: "3"
 letter: "t"
 url: "/docs/linux/man/3-tspi_context_loadkeybyuuid/"
-description: "Tspi_Context_LoadKeyByUUID – load a key that’s been registered in persistent storage."
+description: "Tspi_Context_LoadKeyByUUID – load a key that's been registered in persistent storage."
 ---
 
 <p>Tspi_Context_LoadKeyByUUID &#8211; load a key that&#8217;s been registered in persistent storage.</p>

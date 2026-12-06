@@ -141,4 +141,4 @@ echo "node_thermal_max_celsius $max_temp"
 - **Thresholds**: Check your hardware documentation for safe operating temperatures (typically 80-95°C for CPUs)
 - **Cooling verification**: High sustained temperatures indicate cooling issues; check for dust, thermal paste degradation, or fan failures
 
-Always validate temperature readings match your system’s actual load and ambient conditions.
+Always validate temperature readings match your system's actual load and ambient conditions.

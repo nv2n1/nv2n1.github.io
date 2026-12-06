@@ -10,7 +10,7 @@ description: "dh_installman – install man pages into package build directories
 
 <p> dh_installman &#8211; install man pages into package build directories </p>
 <h2>SYNOPSIS</h2>
-<p> <code>dh_installman</code> [<i>debhelper options</i>] [<i>manpage</i> &#8230;]</p>
+<p> <code>dh_installman</code> [<i>debhelper options</i>] [<i>manpage</i> &#8230;]</p>
 <h2>DESCRIPTION</h2>
 <p> <code>dh_installman</code> is a debhelper program that handles installing man pages into the correct locations in package build directories. </p>
 <p> In compat 10 and earlier, this program was primarily for when upstream&#8217;s build system does not properly install them as a part of its install step (or it does not have an install step). In compat 11 and later, it supports the same features of <i><a href="/docs/linux/man/1-dh_install/">dh_install</a></i>(1) and has the advantage that it respects the <code>nodoc</code> build profile (unlike <i><a href="/docs/linux/man/1-dh_install/">dh_install</a></i>(1)). </p>

@@ -36,7 +36,7 @@ GCC 4.8.x and early 5.x versions report:
 
     error: sorry, unimplemented: non-trivial designated initializers not supported
 
-This happens because the compiler can’t properly handle designated initializers when:
+This happens because the compiler can't properly handle designated initializers when:
 
 - The struct contains non-trivial types (containers, strings, etc.)
 - The initialization order differs from the member declaration order
@@ -53,7 +53,7 @@ The key difference: `.vec` is listed first because `vec` is the first member in 
 
 ### Better Alternatives
 
-If you’re stuck with an old compiler or want more robust code, consider these approaches:
+If you're stuck with an old compiler or want more robust code, consider these approaches:
 
 **1. Use a constructor (most portable)**
 
@@ -96,7 +96,7 @@ Stat init_stat {{init}, 0, {tv}};
 - **GCC 6.0+**: Improved support; designated initializers work more reliably
 - **GCC 7.0+**: Full C++17 designated initializer support
 
-If you’re targeting modern systems, upgrade your compiler. GCC 4.8 reached end-of-life in 2014. Most production environments use GCC 9.x or later, which handle this syntax reliably.
+If you're targeting modern systems, upgrade your compiler. GCC 4.8 reached end-of-life in 2014. Most production environments use GCC 9.x or later, which handle this syntax reliably.
 
 ### Prevention
 

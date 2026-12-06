@@ -5,7 +5,7 @@ name: "ac"
 section: "1"
 letter: "a"
 url: "/docs/linux/man/1-ac/"
-description: "ac – print statistics about users’ connect time"
+description: "ac – print statistics about users' connect time"
 ---
 
 <p> ac &#8211; print statistics about users&#8217; connect time</p>

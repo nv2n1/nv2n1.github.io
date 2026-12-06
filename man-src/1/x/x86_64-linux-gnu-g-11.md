@@ -1464,7 +1464,7 @@ description: "gcc – GNU project C and C++ compiler"
  }
  }
  ],
- &quot;message&quot;: &quot;this ‘if’ clause does not guard...&quot;,
+ &quot;message&quot;: &quot;this 'if' clause does not guard...&quot;,
  &quot;option&quot;: &quot;-Wmisleading-indentation&quot;,
  &quot;option_url&quot;: &quot;<a rel="nofollow" href="https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html#index-Wmisleading-indentation">https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html#index-Wmisleading-indentation</a>&quot;,
  &quot;children&quot;: [
@@ -1581,7 +1581,7 @@ description: "gcc – GNU project C and C++ compiler"
  }
  }
  ],
- &quot;message&quot;: &quot;‘struct s’ has no member named ...&quot;
+ &quot;message&quot;: &quot;'struct s' has no member named ...&quot;
  }</pre>
 <p>where the fix-it hint suggests replacing the text from <tt>&quot;start&quot;</tt> up to but not including <tt>&quot;next&quot;</tt> with <tt>&quot;string&quot;</tt>&#8216;s value. Deletions are expressed via an empty value for <tt>&quot;string&quot;</tt>, insertions by having <tt>&quot;start&quot;</tt> equal <tt>&quot;next&quot;</tt>. </p>
 <p> If the diagnostic has a path of control-flow events associated with it, it has a <tt>&quot;path&quot;</tt> array of objects representing the events. Each event object has a <tt>&quot;description&quot;</tt> string, a <tt>&quot;location&quot;</tt> object, along with a <tt>&quot;function&quot;</tt> string and a <tt>&quot;depth&quot;</tt> number for representing interprocedural paths. The <tt>&quot;function&quot;</tt> represents the current function at that event, and the <tt>&quot;depth&quot;</tt> represents the stack depth relative to some baseline: the higher, the more frames are within the stack. </p>

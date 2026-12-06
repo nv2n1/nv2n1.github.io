@@ -10,11 +10,11 @@ canonical: /synchronizing-home-directories/
 url: /synchronizing-home-directories/
 ---
 
-Keeping home directories synchronized across multiple machines is a practical problem for anyone managing several laptops, workstations, or servers. You need something that handles bidirectional sync, understands which changes win when conflicts occur, and doesn’t destroy data on either side.
+Keeping home directories synchronized across multiple machines is a practical problem for anyone managing several laptops, workstations, or servers. You need something that handles bidirectional sync, understands which changes win when conflicts occur, and doesn't destroy data on either side.
 
 ### Unison
 
-Unison remains a solid choice for this. It’s a bidirectional file synchronizer that works over SSH, handles conflicts gracefully, and lets you exclude directories selectively. It’s available in most distros (`apt install unison` on Debian/Ubuntu, `pacman -S unison` on Arch).
+Unison remains a solid choice for this. It's a bidirectional file synchronizer that works over SSH, handles conflicts gracefully, and lets you exclude directories selectively. It's available in most distros (`apt install unison` on Debian/Ubuntu, `pacman -S unison` on Arch).
 
 Basic local sync:
 
@@ -34,7 +34,7 @@ Unison will sync from your local home directory to `~/` on `example.org`. You ca
 
 ### Excluding Directories
 
-You’ll want to skip cache, build artifacts, and temporary data. Use `-ignore` patterns:
+You'll want to skip cache, build artifacts, and temporary data. Use `-ignore` patterns:
 
 ``` bash
 unison -batch -ui text \
@@ -85,11 +85,11 @@ rsync -avz --delete \
   ~/ user@example.org:~/backup/
 ```
 
-This is useful for automated backups but doesn’t handle bidirectional updates the way Unison does.
+This is useful for automated backups but doesn't handle bidirectional updates the way Unison does.
 
 ### Syncthing for Continuous Sync
 
-For always-on synchronization across multiple machines, consider Syncthing. It continuously watches directories and syncs changes automatically, works over untrusted networks, and handles conflicts by versioning. It’s more resource-intensive than unison but eliminates the need for manual sync runs.
+For always-on synchronization across multiple machines, consider Syncthing. It continuously watches directories and syncs changes automatically, works over untrusted networks, and handles conflicts by versioning. It's more resource-intensive than unison but eliminates the need for manual sync runs.
 
 ### Practical Considerations
 

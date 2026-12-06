@@ -10,11 +10,11 @@ canonical: /how-to-find-which-program-or-process-is-listening-on-a-certain-port-
 url: /how-to-find-which-program-or-process-is-listening-on-a-certain-port-in-linux/
 ---
 
-When your application fails to bind to a port, you need to identify what’s already using it. This is one of the most common debugging tasks in Linux system administration.
+When your application fails to bind to a port, you need to identify what's already using it. This is one of the most common debugging tasks in Linux system administration.
 
 ## Using ss (Modern Approach)
 
-The `ss` command has largely replaced `netstat` in modern Linux distributions. It’s faster, more efficient, and provides clearer output:
+The `ss` command has largely replaced `netstat` in modern Linux distributions. It's faster, more efficient, and provides clearer output:
 
 ``` bash
 ss -ltnp | grep :9999
@@ -39,7 +39,7 @@ For a specific port without grep:
 ss -ltnp sport = :9999
 ```
 
-You’ll typically need `sudo` to see process names and PIDs for sockets owned by other users:
+You'll typically need `sudo` to see process names and PIDs for sockets owned by other users:
 
 ``` bash
 sudo ss -ltnp | grep :9999
@@ -78,7 +78,7 @@ This gives you the process name, PID, user, and connection status in an easy-to-
 
 ## Practical Examples
 
-Check what’s listening on port 80:
+Check what's listening on port 80:
 
 ``` bash
 sudo ss -ltnp | grep :80
@@ -108,11 +108,11 @@ sudo ss -ltnup | grep :53
 
 ## Permission Notes
 
-If you run these commands without `sudo`, you’ll only see processes owned by your current user. System services and processes owned by other users will show as `(-)` in the output. Always use `sudo` for complete visibility when troubleshooting port conflicts.
+If you run these commands without `sudo`, you'll only see processes owned by your current user. System services and processes owned by other users will show as `(-)` in the output. Always use `sudo` for complete visibility when troubleshooting port conflicts.
 
 ## Why ss Over netstat
 
-The `netstat` command is deprecated in many distributions. `ss` is part of the `iproute2` package and provides superior performance, especially on systems with many connections. If you’re writing scripts or automation for modern systems, prefer `ss`.
+The `netstat` command is deprecated in many distributions. `ss` is part of the `iproute2` package and provides superior performance, especially on systems with many connections. If you're writing scripts or automation for modern systems, prefer `ss`.
 
 ## Troubleshooting Common Issues
 

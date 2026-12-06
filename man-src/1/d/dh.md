@@ -10,7 +10,7 @@ description: "dh – debhelper command sequencer"
 
 <p> dh &#8211; debhelper command sequencer </p>
 <h2>SYNOPSIS</h2>
-<p> <code>dh</code> <i>sequence</i> [<code>&#8211;with</code> <i>addon</i>[<code>,</code><i>addon</i> &#8230;]] [<code>&#8211;list</code>] [<i>debhelper options</i>]</p>
+<p> <code>dh</code> <i>sequence</i> [<code>&#8211;with</code> <i>addon</i>[<code>,</code><i>addon</i> &#8230;]] [<code>&#8211;list</code>] [<i>debhelper options</i>]</p>
 <h2>DESCRIPTION</h2>
 <p> <code>dh</code> runs a sequence of debhelper commands. The supported <i>sequence</i>s correspond to the targets of a <i>debian/rules</i> file: <code>build-arch</code>, <code>build-indep</code>, <code>build</code>, <code>clean</code>, <code>install-indep</code>, <code>install-arch</code>, <code>install</code>, <code>binary-arch</code>, <code>binary-indep</code>, and <code>binary</code>.</p>
 <h2>OVERRIDE TARGETS</h2>

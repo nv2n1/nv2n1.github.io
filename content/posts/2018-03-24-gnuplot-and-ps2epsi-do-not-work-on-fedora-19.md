@@ -10,11 +10,11 @@ canonical: /gnuplot-and-ps2epsi-do-not-work-on-fedora-19/
 url: /gnuplot-and-ps2epsi-do-not-work-on-fedora-19/
 ---
 
-If gnuplot or ps2epsi fails to run or produces excessive warnings on modern Fedora systems, you’re likely hitting a fontconfig deprecation issue. The symptom is repeated warnings like:
+If gnuplot or ps2epsi fails to run or produces excessive warnings on modern Fedora systems, you're likely hitting a fontconfig deprecation issue. The symptom is repeated warnings like:
 
     Fontconfig warning: "/etc/fonts/conf.d/50-user.conf", line 14: reading configurations from ~/.fonts.conf is deprecated.
 
-This happens because `/etc/fonts/conf.d/50-user.conf` still includes a deprecated reference to `~/.fonts.conf`. While the warning alone doesn’t break functionality in all cases, it can cause gnuplot to hang, fail silently, or produce corrupted output, especially when generating PostScript or EPS files.
+This happens because `/etc/fonts/conf.d/50-user.conf` still includes a deprecated reference to `~/.fonts.conf`. While the warning alone doesn't break functionality in all cases, it can cause gnuplot to hang, fail silently, or produce corrupted output, especially when generating PostScript or EPS files.
 
 ## The Fix
 
@@ -46,22 +46,22 @@ The warnings should disappear and gnuplot should function normally.
 
 ## Why This Happens
 
-Fontconfig deprecated the `~/.fonts.conf` user configuration file in favor of `~/.config/fontconfig/fonts.conf`. The old include statement remains in the default Fedora fontconfig for backward compatibility, but modern versions of fontconfig (2.13+) emit warnings when processing it. These warnings can interfere with tools that parse gnuplot’s output or expect clean stdout/stderr.
+Fontconfig deprecated the `~/.fonts.conf` user configuration file in favor of `~/.config/fontconfig/fonts.conf`. The old include statement remains in the default Fedora fontconfig for backward compatibility, but modern versions of fontconfig (2.13+) emit warnings when processing it. These warnings can interfere with tools that parse gnuplot's output or expect clean stdout/stderr.
 
 ## Preventing This on Fresh Installs
 
-If you’re setting up a new Fedora system, you can avoid this issue entirely by creating a proper modern fontconfig setup:
+If you're setting up a new Fedora system, you can avoid this issue entirely by creating a proper modern fontconfig setup:
 
 ``` bash
 mkdir -p ~/.config/fontconfig
 touch ~/.config/fontconfig/fonts.conf
 ```
 
-Then add your custom font settings to `~/.config/fontconfig/fonts.conf` instead of `~/.fonts.conf`. Fedora’s default configuration will skip the deprecated file if it doesn’t exist.
+Then add your custom font settings to `~/.config/fontconfig/fonts.conf` instead of `~/.fonts.conf`. Fedora's default configuration will skip the deprecated file if it doesn't exist.
 
 ## Related Issues
 
-If you’re using ps2epsi specifically and still encounter problems after fixing fontconfig, verify that Ghostscript is installed and up-to-date:
+If you're using ps2epsi specifically and still encounter problems after fixing fontconfig, verify that Ghostscript is installed and up-to-date:
 
 ``` bash
 dnf install ghostscript

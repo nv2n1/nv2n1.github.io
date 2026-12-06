@@ -5,7 +5,7 @@ name: "euca-describe-instance-attribute"
 section: "1"
 letter: "e"
 url: "/docs/linux/man/1-euca-describe-instance-attribute/"
-description: "euca-describe-instance-attribute – Show one of an instance’s attributes."
+description: "euca-describe-instance-attribute – Show one of an instance's attributes."
 ---
 
 <p> euca-describe-instance-attribute &#8211; Show one of an instance&#8217;s attributes.</p>

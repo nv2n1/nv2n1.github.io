@@ -10,11 +10,11 @@ canonical: /how-to-delete-multiple-items-from-kindle-library/
 url: /how-to-delete-multiple-items-from-kindle-library/
 ---
 
-Amazon’s Kindle Library web interface forces you to delete books one at a time through the UI. If you’ve accumulated hundreds of items, this becomes tedious. Here are practical approaches to bulk-delete from your Kindle Library.
+Amazon's Kindle Library web interface forces you to delete books one at a time through the UI. If you've accumulated hundreds of items, this becomes tedious. Here are practical approaches to bulk-delete from your Kindle Library.
 
 ### Browser Console Method
 
-The most straightforward approach uses your browser’s developer console to run deletion scripts directly against Amazon’s library page.
+The most straightforward approach uses your browser's developer console to run deletion scripts directly against Amazon's library page.
 
 **Steps:**
 
@@ -43,7 +43,7 @@ const interval = setInterval(() => {
 }, 500); // 500ms delay between deletions to avoid rate limiting
 ```
 
-The delay between clicks is important: Amazon’s interface needs time to process each deletion and reload the list. If you get errors, increase the delay to 800 or 1000ms.
+The delay between clicks is important: Amazon's interface needs time to process each deletion and reload the list. If you get errors, increase the delay to 800 or 1000ms.
 
 ### Selective Deletion
 
@@ -70,9 +70,9 @@ items.forEach((item, index) => {
 
 ### Important Considerations
 
-**Backup first.** Before bulk-deleting, verify you’re not removing anything you want to keep. Amazon doesn’t provide an easy recovery process for library items.
+**Backup first.** Before bulk-deleting, verify you're not removing anything you want to keep. Amazon doesn't provide an easy recovery process for library items.
 
-**Rate limiting.** The 500ms delay is conservative and works for most users. If you’re deleting 1000+ items, expect the process to take 10+ minutes. Don’t close the tab or browser during execution.
+**Rate limiting.** The 500ms delay is conservative and works for most users. If you're deleting 1000+ items, expect the process to take 10+ minutes. Don't close the tab or browser during execution.
 
 **Pagination.** The Kindle Library loads items in batches. Scripts only affect currently visible items. If you have thousands of books, you may need to run the script multiple times as new batches load.
 
@@ -80,17 +80,17 @@ items.forEach((item, index) => {
 
 ### Troubleshooting
 
-**“Uncaught TypeError: Cannot read property ‘click’ of undefined”**
-The DOM selectors may have changed. Inspect the delete buttons with right-click → Inspect and verify the data attributes match what’s in the script.
+**"Uncaught TypeError: Cannot read property 'click' of undefined"**
+The DOM selectors may have changed. Inspect the delete buttons with right-click → Inspect and verify the data attributes match what's in the script.
 
 **Script runs but nothing happens**
 Amazon may be rate-limiting your account. Increase the delay to 1500ms and try again after waiting an hour.
 
 **Items reappear after deletion**
-This usually means the deletion didn’t complete. Check your internet connection and try again with a longer delay.
+This usually means the deletion didn't complete. Check your internet connection and try again with a longer delay.
 
 ### Alternative: Manage from Device
 
-If you have a Kindle device, you can delete items directly from the device’s library menu, which sometimes feels faster for small purges. Navigate to Library → \[book\] → Menu → Delete.
+If you have a Kindle device, you can delete items directly from the device's library menu, which sometimes feels faster for small purges. Navigate to Library → \[book\] → Menu → Delete.
 
 For large-scale library management, consider archiving items instead of deleting them. Amazon keeps archived items in your account but removes them from your active library, giving you recovery options later.

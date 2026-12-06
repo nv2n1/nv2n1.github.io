@@ -5,7 +5,7 @@ name: "dar_cp"
 section: "1"
 letter: "d"
 url: "/docs/linux/man/1-dar_cp/"
-description: "dar_cp – ‘cp’ clone command that is able to copy data located after an I/O error"
+description: "dar_cp – 'cp' clone command that is able to copy data located after an I/O error"
 ---
 
 <p> dar_cp &#8211; &#8216;cp&#8217; clone command that is able to copy data located after an I/O error </p>

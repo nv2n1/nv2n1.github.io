@@ -49,7 +49,7 @@ Replace `https://feeds.feedburner.com/systutorials` with your actual Feedburner 
 ### Rule Breakdown
 
 - `RewriteCond %{REQUEST_URI}`: matches feed and XML URLs
-- `RewriteCond %{HTTP_USER_AGENT} !FeedBurner`: excludes FeedBurner’s crawler
+- `RewriteCond %{HTTP_USER_AGENT} !FeedBurner`: excludes FeedBurner's crawler
 - `RewriteRule ^(.*)$`: redirects everything else to Feedburner
 - `[L,R=301]`: use permanent (301) redirects for proper SEO and caching
 
@@ -136,7 +136,7 @@ add_action( 'template_redirect', function() {
 This approach:
 
 - Works in restricted hosting environments
-- Integrates with WordPress’s hook system
+- Integrates with WordPress's hook system
 - Avoids .htaccess complexity
 - Performs slightly slower than server-level redirects on high traffic
 
@@ -144,7 +144,7 @@ The `.htaccess` method remains more efficient for high-traffic sites since redir
 
 ## Important: Feedburner Deprecation
 
-Google deprecated standalone Feedburner in 2021 and fully shut it down in 2024. If you’re still relying on it, migrate to:
+Google deprecated standalone Feedburner in 2021 and fully shut it down in 2024. If you're still relying on it, migrate to:
 
 - **Substack**: built-in newsletter distribution and paid content support
 - **Ghost**: self-hosted or managed, native email lists and analytics

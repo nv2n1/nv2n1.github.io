@@ -121,7 +121,7 @@ For large datasets, this approach is efficient. The pattern:
 - Performs O(n log n) comparison sorting
 - Unpacks in O(n) time
 
-If you’re repeatedly sorting the same data with different keys, consider storing the data structure differently, like a list of named tuples or a Pandas DataFrame.
+If you're repeatedly sorting the same data with different keys, consider storing the data structure differently, like a list of named tuples or a Pandas DataFrame.
 
 ``` python
 from collections import namedtuple
@@ -145,7 +145,7 @@ new_y = sorted_df['y'].tolist()
 
 ## 2026 Best Practices and Advanced Techniques
 
-For Sorting One List Based on Another List’s Order in Python, understanding both the fundamentals and modern practices ensures you can work efficiently and avoid common pitfalls. This guide extends the core article with practical advice for 2026 workflows.
+For Sorting One List Based on Another List's Order in Python, understanding both the fundamentals and modern practices ensures you can work efficiently and avoid common pitfalls. This guide extends the core article with practical advice for 2026 workflows.
 
 ## Troubleshooting and Debugging
 

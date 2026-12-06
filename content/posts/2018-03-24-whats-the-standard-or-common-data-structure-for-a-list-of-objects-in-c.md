@@ -10,7 +10,7 @@ canonical: /whats-the-standard-or-common-data-structure-for-a-list-of-objects-in
 url: /whats-the-standard-or-common-data-structure-for-a-list-of-objects-in-c/
 ---
 
-In C++, **std::vector** is the standard go-to container for managing sequences of objects. It’s a dynamically resizable array that combines efficient random access with automatic memory management.
+In C++, **std::vector** is the standard go-to container for managing sequences of objects. It's a dynamically resizable array that combines efficient random access with automatic memory management.
 
 A vector stores elements contiguously in memory, supporting:
 
@@ -23,7 +23,7 @@ Bjarne Stroustrup recommends vector as your first choice for sequence problems d
 
 ## Basic Vector Usage
 
-Here’s a simple example:
+Here's a simple example:
 
 ``` cpp
 #include <iostream>
@@ -60,7 +60,7 @@ int main()
 **std::list** (doubly-linked list) is better if you:
 
 - Frequently insert/erase in the middle
-- Don’t need random access
+- Don't need random access
 - Can tolerate pointer-chasing overhead
 
 **std::deque** works well when you:
@@ -116,7 +116,7 @@ auto it = std::find(v.begin(), v.end(), 42);
 
 ## Performance Considerations
 
-When a vector’s capacity is exceeded, it reallocates and copies all elements. To minimize this overhead:
+When a vector's capacity is exceeded, it reallocates and copies all elements. To minimize this overhead:
 
 - Use `reserve()` if you know the approximate final size
 - Prefer `emplace_back()` over `push_back()` for complex objects to avoid temporary copies

@@ -10,7 +10,7 @@ canonical: /how-to-make-emacs-start-up-faster/
 url: /how-to-make-emacs-start-up-faster/
 ---
 
-Emacs startup time matters when you’re opening files frequently from the command line or in scripts. A few targeted optimizations can reduce perceived startup overhead from seconds to near-instant.
+Emacs startup time matters when you're opening files frequently from the command line or in scripts. A few targeted optimizations can reduce perceived startup overhead from seconds to near-instant.
 
 ## Run Emacs as a daemon with emacsclient
 
@@ -66,7 +66,7 @@ systemctl --user enable emacs
 systemctl --user start emacs
 ```
 
-If you don’t use systemd, add this to your shell rc file (`.bashrc`, `.zshrc`, etc.):
+If you don't use systemd, add this to your shell rc file (`.bashrc`, `.zshrc`, etc.):
 
 ``` bash
 if ! pgrep -x emacs > /dev/null; then
@@ -74,7 +74,7 @@ if ! pgrep -x emacs > /dev/null; then
 fi
 ```
 
-This spawns the daemon only if it’s not already running, avoiding duplicate processes across shell sessions.
+This spawns the daemon only if it's not already running, avoiding duplicate processes across shell sessions.
 
 ## Lazy-load packages in your configuration
 
@@ -114,7 +114,7 @@ Even with a daemon running, your initial startup time matters when you first sta
 
 The `:mode` keyword automatically defers loading until a file matching that extension is opened.
 
-**Disable unnecessary default packages** if you don’t use them:
+**Disable unnecessary default packages** if you don't use them:
 
 ```elisp
 (setq package-load-list '(all (eglot . nil) (python . nil)))
@@ -174,7 +174,7 @@ make install
 
 The `--with-tree-sitter` flag is also recommended for modern syntax highlighting performance.
 
-If you’re using a distribution package, check whether it’s already built with native compilation:
+If you're using a distribution package, check whether it's already built with native compilation:
 
 ``` bash
 emacs --version | grep native

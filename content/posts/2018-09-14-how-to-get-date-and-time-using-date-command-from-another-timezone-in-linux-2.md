@@ -166,7 +166,7 @@ done
 
 ## Checking and Updating System Timezone
 
-View your system’s current timezone:
+View your system's current timezone:
 
 ``` bash
 timedatectl status

@@ -5,7 +5,7 @@ name: "byobu-ctrl-a"
 section: "1"
 letter: "b"
 url: "/docs/linux/man/1-byobu-ctrl-a/"
-description: "byobu-ctrl-a – Configure Byobu’s ctrl-a behavior"
+description: "byobu-ctrl-a – Configure Byobu's ctrl-a behavior"
 ---
 
 <p> byobu-ctrl-a &#8211; Configure Byobu&#8217;s ctrl-a behavior </p>

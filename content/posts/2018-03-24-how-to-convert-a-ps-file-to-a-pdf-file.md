@@ -41,7 +41,7 @@ To check whether fonts are properly embedded in the resulting PDF:
 pdffonts file.pdf
 ```
 
-Look for fonts marked with “embedded” in the output. If fonts show “no” under the embedded column, they may not display correctly on systems lacking those fonts.
+Look for fonts marked with "embedded" in the output. If fonts show "no" under the embedded column, they may not display correctly on systems lacking those fonts.
 
 ## Using Ghostscript Directly
 
@@ -64,7 +64,7 @@ This provides explicit control over PDF compatibility levels (useful if you need
 
 **Large file size after conversion**: The `/printer` setting produces larger files. If file size is critical, use `/ebook` instead, though this may reduce quality slightly.
 
-**Missing fonts in output**: If the PS file references system fonts not available during conversion, they won’t embed. Ensure all fonts are either embedded in the PS file itself or installed on the system performing the conversion.
+**Missing fonts in output**: If the PS file references system fonts not available during conversion, they won't embed. Ensure all fonts are either embedded in the PS file itself or installed on the system performing the conversion.
 
 **Transparency not rendering**: PostScript has limited transparency support. Complex transparency effects may not convert cleanly to PDF. Test the output thoroughly.
 
@@ -86,11 +86,11 @@ Practice in a test environment before making changes on production systems. Keep
 
 ## 2026 Best Practices
 
-This article extends “Converting PostScript Files to PDF” with practical guidance. Modern development practices emphasize security, performance, and maintainability. Follow these guidelines to build robust, production-ready systems.
+This article extends "Converting PostScript Files to PDF" with practical guidance. Modern development practices emphasize security, performance, and maintainability. Follow these guidelines to build robust, production-ready systems.
 
 ## 2026 Comprehensive Guide for Linux
 
-This article extends “Converting PostScript Files to PDF” with advanced techniques and best practices for 2026. Following modern guidelines ensures reliable, maintainable, and secure systems.
+This article extends "Converting PostScript Files to PDF" with advanced techniques and best practices for 2026. Following modern guidelines ensures reliable, maintainable, and secure systems.
 
 ### Advanced Implementation Strategies
 

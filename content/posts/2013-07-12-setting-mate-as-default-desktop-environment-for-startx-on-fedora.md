@@ -10,7 +10,7 @@ canonical: /setting-mate-as-default-desktop-environment-for-startx-on-fedora/
 url: /setting-mate-as-default-desktop-environment-for-startx-on-fedora/
 ---
 
-The `startx` command launches an X session without a display manager, reading configuration from `$HOME/.xinitrc`. By default, this file doesn’t exist: startx falls back to system defaults that typically only recognize GNOME or KDE. If you’ve installed MATE and want to use it with `startx`, you need to create a user-level configuration.
+The `startx` command launches an X session without a display manager, reading configuration from `$HOME/.xinitrc`. By default, this file doesn't exist: startx falls back to system defaults that typically only recognize GNOME or KDE. If you've installed MATE and want to use it with `startx`, you need to create a user-level configuration.
 
 ## Understanding startx Initialization
 
@@ -36,11 +36,11 @@ Set proper permissions:
 chmod +x $HOME/.xinitrc
 ```
 
-That’s sufficient. When you run `startx`, it will execute `mate-session`, which handles all window manager and session initialization.
+That's sufficient. When you run `startx`, it will execute `mate-session`, which handles all window manager and session initialization.
 
 ## Booting to Virtual Console
 
-If you’re running Fedora without a display manager:
+If you're running Fedora without a display manager:
 
 ``` bash
 systemctl set-default multi-user.target
@@ -53,7 +53,7 @@ Log in at the console and run:
 startx
 ```
 
-MATE should start. If it doesn’t, verify the session is installed:
+MATE should start. If it doesn't, verify the session is installed:
 
 ``` bash
 which mate-session
@@ -105,7 +105,7 @@ The display manager will auto-select available sessions from `/usr/share/xsessio
 
 ## Troubleshooting
 
-**Session won’t start:** Check `/var/log/Xorg.0.log` for errors:
+**Session won't start:** Check `/var/log/Xorg.0.log` for errors:
 
 ``` bash
 tail -n 50 /var/log/Xorg.0.log

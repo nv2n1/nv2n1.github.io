@@ -10,7 +10,7 @@ canonical: /how-to-get-an-environment-variable-in-bash/
 url: /how-to-get-an-environment-variable-in-bash/
 ---
 
-Environment variables store configuration settings for your shell and applications. They’re essential for configuring containers, serverless functions, application runtime behavior, and system services. To define one, see [setting an environment variable in bash](/how-to-set-an-environment-variable-in-bash/).
+Environment variables store configuration settings for your shell and applications. They're essential for configuring containers, serverless functions, application runtime behavior, and system services. To define one, see [setting an environment variable in bash](/how-to-set-an-environment-variable-in-bash/).
 
 ## Retrieving an environment variable
 
@@ -20,7 +20,7 @@ Use the dollar sign prefix to access a variable:
 echo $VARIABLE_NAME
 ```
 
-This prints the variable’s value to stdout. If the variable doesn’t exist, it prints an empty line.
+This prints the variable's value to stdout. If the variable doesn't exist, it prints an empty line.
 
 ## Checking if a variable is set
 
@@ -38,7 +38,7 @@ if [[ -z ${VARIABLE_NAME} ]]; then
 fi
 ```
 
-For stricter checking that requires the variable to be set (regardless of whether it’s empty):
+For stricter checking that requires the variable to be set (regardless of whether it's empty):
 
 ``` bash
 if [[ -v VARIABLE_NAME ]]; then
@@ -75,7 +75,7 @@ Set a variable for a single command:
 MY_VAR="value" some_command
 ```
 
-The variable is only available during that command’s execution.
+The variable is only available during that command's execution.
 
 ## Managing variables across sessions
 
@@ -142,7 +142,7 @@ Display only exported variables:
 declare -p
 ```
 
-Check a specific variable’s value with quotes to see whitespace:
+Check a specific variable's value with quotes to see whitespace:
 
 ``` bash
 printf '%s\n' "$MY_VAR"

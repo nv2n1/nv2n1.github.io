@@ -28,17 +28,17 @@ int main() {
 }
 ```
 
-This is the preferred approach for modern C++ codebases. It’s clear, efficient, and readable.
+This is the preferred approach for modern C++ codebases. It's clear, efficient, and readable.
 
 ## Using std::string::compare() for C++11/C++14
 
-If you’re working with C++11 or C++14, use `compare()` with the following signature:
+If you're working with C++11 or C++14, use `compare()` with the following signature:
 
 ``` cpp
 int compare(size_type pos, size_type count, const basic_string& str) const;
 ```
 
-The function returns 0 if the substring matches, and non-zero otherwise. Set `pos` to 0 and `count` to the length of the prefix you’re checking:
+The function returns 0 if the substring matches, and non-zero otherwise. Set `pos` to 0 and `count` to the length of the prefix you're checking:
 
 ``` cpp
 #include <iostream>
@@ -62,7 +62,7 @@ Note: `compare()` safely handles edge cases where the prefix is longer than the 
 
 ## Using find() as an Alternative
 
-You can also use `find()` with position 0, though it’s less idiomatic:
+You can also use `find()` with position 0, though it's less idiomatic:
 
 ``` cpp
 bool startswith(const std::string& str, const std::string& prefix) {
@@ -70,7 +70,7 @@ bool startswith(const std::string& str, const std::string& prefix) {
 }
 ```
 
-This works but has a potential gotcha: if the prefix is empty, `find()` returns 0 (a match), which is technically correct behavior. However, `find()` is less efficient than `compare()` for this use case since it’s optimized for searching anywhere in the string.
+This works but has a potential gotcha: if the prefix is empty, `find()` returns 0 (a match), which is technically correct behavior. However, `find()` is less efficient than `compare()` for this use case since it's optimized for searching anywhere in the string.
 
 ## Checking for Case-Insensitive Prefixes
 
@@ -136,7 +136,7 @@ This is the correct and expected behavior.
 
 ## Recommendation
 
-Use `std::string::starts_with()` for C++20 and later projects. For older codebases, `compare()` is the reliable workhorse. Avoid `find()` for prefix checking unless you have a specific reason: it’s not semantically clear and performs unnecessary work.
+Use `std::string::starts_with()` for C++20 and later projects. For older codebases, `compare()` is the reliable workhorse. Avoid `find()` for prefix checking unless you have a specific reason: it's not semantically clear and performs unnecessary work.
 
 ## 2026 Comprehensive Guide: Best Practices
 

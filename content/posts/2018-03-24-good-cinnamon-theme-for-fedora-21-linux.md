@@ -10,7 +10,7 @@ canonical: /good-cinnamon-theme-for-fedora-21-linux/
 url: /good-cinnamon-theme-for-fedora-21-linux/
 ---
 
-Cinnamon on Fedora offers solid theming options through the official repositories. Here’s a practical approach to building a cohesive desktop environment with matching window borders, icons, controls, and cursor themes.
+Cinnamon on Fedora offers solid theming options through the official repositories. Here's a practical approach to building a cohesive desktop environment with matching window borders, icons, controls, and cursor themes.
 
 ## Installing Theme Packages
 
@@ -26,7 +26,7 @@ The Papirus icon theme is particularly well-maintained and works consistently ac
 
 ## Applying Window Borders and Controls
 
-Open Cinnamon Settings (accessible via the system menu or `cinnamon-settings` from the terminal) and navigate to **Themes**. You’ll see separate sections for:
+Open Cinnamon Settings (accessible via the system menu or `cinnamon-settings` from the terminal) and navigate to **Themes**. You'll see separate sections for:
 
 - **Window borders**: Controls the titlebar and window decoration style
 - **Icons**: Sets the icon theme system-wide
@@ -38,14 +38,14 @@ Select matching variants within each category. Papirus pairs well with Adwaita c
 
 ## Configuring Qt Application Cursors
 
-Qt applications like some versions of Google Chrome or Qt-based tools won’t automatically use your GTK cursor theme. Configure them by editing `~/.icons/default/index.theme`:
+Qt applications like some versions of Google Chrome or Qt-based tools won't automatically use your GTK cursor theme. Configure them by editing `~/.icons/default/index.theme`:
 
 ``` ini
 [Icon Theme]
 Inherits=Breeze
 ```
 
-Replace `Breeze` with whichever cursor theme you selected in Cinnamon Settings. Create the directory structure if it doesn’t exist:
+Replace `Breeze` with whichever cursor theme you selected in Cinnamon Settings. Create the directory structure if it doesn't exist:
 
 ``` bash
 mkdir -p ~/.icons/default
@@ -59,7 +59,7 @@ gsettings set org.cinnamon.desktop.interface cursor-theme 'Breeze'
 
 ## Font Configuration and Rendering
 
-Font rendering on Linux has improved significantly, but Fedora’s defaults are generally solid. Fine-tune rendering by accessing **Settings \> Appearance \> Fonts** in Cinnamon Settings, or by editing `~/.config/cinnamon/cinnamon.css` directly for advanced control.
+Font rendering on Linux has improved significantly, but Fedora's defaults are generally solid. Fine-tune rendering by accessing **Settings \> Appearance \> Fonts** in Cinnamon Settings, or by editing `~/.config/cinnamon/cinnamon.css` directly for advanced control.
 
 For better subpixel rendering on LCD displays, ensure you have fontconfig configured:
 
@@ -67,7 +67,7 @@ For better subpixel rendering on LCD displays, ensure you have fontconfig config
 cat ~/.config/fontconfig/fonts.conf | grep -A 5 "antialias"
 ```
 
-If the file doesn’t exist or lacks antialiasing settings, create `~/.config/fontconfig/fonts.conf`:
+If the file doesn't exist or lacks antialiasing settings, create `~/.config/fontconfig/fonts.conf`:
 
 ``` xml
 <?xml version="1.0"?>
@@ -87,7 +87,7 @@ If the file doesn’t exist or lacks antialiasing settings, create `~/.config/fo
 </fontconfig>
 ```
 
-Install high-quality system fonts if you haven’t already:
+Install high-quality system fonts if you haven't already:
 
 ``` bash
 sudo dnf install liberation-fonts dejavu-fonts noto-sans-fonts noto-serif-fonts

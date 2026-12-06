@@ -5,7 +5,7 @@ name: "brlapi_fd_mutex"
 section: "3"
 letter: "b"
 url: "/docs/linux/man/3-brlapi_fd_mutex/"
-description: "BrlAPI’s protocol –"
+description: "BrlAPI's protocol –"
 ---
 
 <p> BrlAPI&#8217;s protocol &#8211; </p>

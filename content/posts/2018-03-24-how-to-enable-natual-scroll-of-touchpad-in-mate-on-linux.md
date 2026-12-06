@@ -10,7 +10,7 @@ canonical: /how-to-enable-natual-scroll-of-touchpad-in-mate-on-linux/
 url: /how-to-enable-natual-scroll-of-touchpad-in-mate-on-linux/
 ---
 
-MATE’s mouse settings don’t include a graphical toggle for natural (or inverted) scrolling on touchpads, unlike GNOME or Cinnamon. You’ll need to configure it through the command line or configuration files.
+MATE's mouse settings don't include a graphical toggle for natural (or inverted) scrolling on touchpads, unlike GNOME or Cinnamon. You'll need to configure it through the command line or configuration files.
 
 ## Using synclient
 
@@ -82,7 +82,7 @@ If you prefer not to modify Xorg configs, add synclient or xinput commands to yo
 mate-session-properties
 ```
 
-Click “Add” and enter:
+Click "Add" and enter:
 
     /usr/bin/synclient VertScrollDelta=-111 HorizScrollDelta=-111
 
@@ -90,11 +90,11 @@ Or for libinput:
 
     xinput set-prop "Touchpad Name" "libinput Natural Scrolling Enabled" 1
 
-Replace “Touchpad Name” with the actual device name from `xinput list`.
+Replace "Touchpad Name" with the actual device name from `xinput list`.
 
 ## Troubleshooting
 
-If `synclient` isn’t installed, install it:
+If `synclient` isn't installed, install it:
 
 ``` bash
 sudo apt install xserver-xorg-input-synaptics

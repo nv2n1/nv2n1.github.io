@@ -56,7 +56,7 @@ Alternatively, use parted (less recommended but simpler):
 sudo parted /dev/sdX mklabel gpt
 ```
 
-This will erase all partitions. Only use this if you’re willing to repartition from scratch.
+This will erase all partitions. Only use this if you're willing to repartition from scratch.
 
 ## Step 2: Create an EFI System Partition
 
@@ -127,7 +127,7 @@ Save and exit. The system should boot into Linux via UEFI.
 
 ## Verify UEFI Boot
 
-Once booted, confirm you’re in UEFI mode:
+Once booted, confirm you're in UEFI mode:
 
 ``` bash
 [ -d /sys/firmware/efi ] && echo "UEFI" || echo "BIOS"
@@ -140,14 +140,14 @@ The `efibootmgr` output should show your Linux entry in the boot order.
 
 **Black screen after reboot:** Your firmware may not recognize the GRUB UEFI entry. Reboot into firmware, select the EFI partition directly, or use UEFI shell to manually locate and run the bootloader.
 
-**Windows won’t boot:** Ensure the Windows EFI partition is still intact. Boot into Windows recovery and run:
+**Windows won't boot:** Ensure the Windows EFI partition is still intact. Boot into Windows recovery and run:
 
 ``` bash
 bootrec /fixboot
 bootrec /rebuildbcd
 ```
 
-**GRUB doesn’t show Windows:** Update GRUB and rerun detection:
+**GRUB doesn't show Windows:** Update GRUB and rerun detection:
 
 ``` bash
 sudo update-grub

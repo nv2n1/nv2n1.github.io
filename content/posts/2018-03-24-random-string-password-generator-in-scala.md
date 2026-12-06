@@ -10,11 +10,11 @@ canonical: /random-string-password-generator-in-scala/
 url: /random-string-password-generator-in-scala/
 ---
 
-When managing user accounts on a cluster or application, you’ll often need to generate temporary passwords programmatically. Here’s a practical approach using Scala’s built-in utilities.
+When managing user accounts on a cluster or application, you'll often need to generate temporary passwords programmatically. Here's a practical approach using Scala's built-in utilities.
 
 ## Basic implementation with scala.util.Random
 
-For non-security-critical use cases, here’s a straightforward generator:
+For non-security-critical use cases, here's a straightforward generator:
 
 ``` scala
 def randomString(len: Int): String = {
@@ -29,7 +29,7 @@ println(randomString(12))  // Example output: "aB3xKp9mN2Lq"
 
 This pulls random characters from the alphanumeric set and concatenates them. You can easily modify the `chars` string to include or exclude specific character types: add special characters like `!@#$%` if your system requires them, or restrict to lowercase only if needed.
 
-**Why not use nanoTime seeding?** The original example seeded with `System.nanoTime`, but `scala.util.Random()` already seeds itself adequately for non-cryptographic purposes. Don’t add custom seeding unless you have a specific reason.
+**Why not use nanoTime seeding?** The original example seeded with `System.nanoTime`, but `scala.util.Random()` already seeds itself adequately for non-cryptographic purposes. Don't add custom seeding unless you have a specific reason.
 
 ## Secure password generation with SecureRandom
 
@@ -53,7 +53,7 @@ object PasswordGenerator {
 println(PasswordGenerator.generate(16))
 ```
 
-This uses `SecureRandom.getInstanceStrong()`, which accesses the OS-level entropy source. On Linux, this typically reads from `/dev/urandom`. The performance overhead is negligible for password generation, which doesn’t happen at high frequency.
+This uses `SecureRandom.getInstanceStrong()`, which accesses the OS-level entropy source. On Linux, this typically reads from `/dev/urandom`. The performance overhead is negligible for password generation, which doesn't happen at high frequency.
 
 ## Alternative: entropy-based generation
 
@@ -77,13 +77,13 @@ object PasswordGenerator {
 }
 ```
 
-This generates raw random bytes and converts them to base-36 (alphanumeric). It’s slightly different from character-by-character selection: useful if you want maximum entropy density.
+This generates raw random bytes and converts them to base-36 (alphanumeric). It's slightly different from character-by-character selection: useful if you want maximum entropy density.
 
 ## Practical considerations
 
-**Length:** For temporary passwords assigned to users who’ll change them immediately, 12–16 characters suffices. For system accounts or service tokens, use 24+ characters.
+**Length:** For temporary passwords assigned to users who'll change them immediately, 12–16 characters suffices. For system accounts or service tokens, use 24+ characters.
 
-**Character restrictions:** Some systems don’t accept certain characters in passwords. If you need to exclude similar-looking characters (like `0` and `O`), filter them:
+**Character restrictions:** Some systems don't accept certain characters in passwords. If you need to exclude similar-looking characters (like `0` and `O`), filter them:
 
 ``` scala
 private val charset = "23456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghjkmnpqrstuvwxyz"

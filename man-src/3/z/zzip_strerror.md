@@ -4,7 +4,7 @@ name: "zzip_strerror"
 section: "3"
 letter: "z"
 url: "/docs/linux/man/3-zzip_strerror/"
-description: "zzip_strerror, zzip_strerror_of – …"
+description: "zzip_strerror, zzip_strerror_of – ..."
 ---
 
 <p>zzip_strerror, zzip_strerror_of &#8211; &#8230;</p>

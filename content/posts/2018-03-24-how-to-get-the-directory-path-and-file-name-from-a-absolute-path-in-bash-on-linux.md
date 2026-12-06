@@ -76,8 +76,8 @@ echo "$noext"           # /foo/bar/baz
 Use `dirname` and `basename` when:
 
 - Your script prioritizes readability
-- Performance isn’t critical
-- You’re working with simple, well-formed paths
+- Performance isn't critical
+- You're working with simple, well-formed paths
 
 Use parameter expansion when:
 

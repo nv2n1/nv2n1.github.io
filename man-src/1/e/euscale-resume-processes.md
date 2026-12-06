@@ -5,7 +5,7 @@ name: "euscale-resume-processes"
 section: "1"
 letter: "e"
 url: "/docs/linux/man/1-euscale-resume-processes/"
-description: "euscale-resume-processes – Resume an auto-scaling group’s auto-scaling processes"
+description: "euscale-resume-processes – Resume an auto-scaling group's auto-scaling processes"
 ---
 
 <p> euscale-resume-processes &#8211; Resume an auto-scaling group&#8217;s auto-scaling processes</p>

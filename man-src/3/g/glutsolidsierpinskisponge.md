@@ -4,7 +4,7 @@ name: "glutsolidsierpinskisponge"
 section: "3"
 letter: "g"
 url: "/docs/linux/man/3-glutsolidsierpinskisponge/"
-description: "glutSolidSierpinskiSponge – Draw a solid Spierspinski’s sponge."
+description: "glutSolidSierpinskiSponge – Draw a solid Spierspinski's sponge."
 ---
 
 <p><code>glutSolidSierpinskiSponge</code> &#8211; Draw a solid Spierspinski&#8217;s sponge.</p>

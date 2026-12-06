@@ -4,7 +4,7 @@ name: "srp_remove_host"
 section: "9"
 letter: "s"
 url: "/docs/linux/man/9-srp_remove_host/"
-description: "srp_remove_host – tear down a Scsi_Host’s SRP data structures"
+description: "srp_remove_host – tear down a Scsi_Host's SRP data structures"
 ---
 
 <p>srp_remove_host &#8211; tear down a Scsi_Host&#8217;s SRP data structures</p>

@@ -60,7 +60,7 @@ mlx5_core
 EOF
 ```
 
-The filename doesn’t matter, only the `.conf` extension. systemd processes all files in the directory, so you can organize them however makes sense for your infrastructure.
+The filename doesn't matter, only the `.conf` extension. systemd processes all files in the directory, so you can organize them however makes sense for your infrastructure.
 
 ## Module dependencies and ordering
 
@@ -100,7 +100,7 @@ Verify the module exists and is available for your kernel:
 modprobe -l | grep ixgbe
 ```
 
-If the module isn’t found, you may need to install a dkms package or verify the driver is available for your kernel version.
+If the module isn't found, you may need to install a dkms package or verify the driver is available for your kernel version.
 
 Test loading the module manually first:
 

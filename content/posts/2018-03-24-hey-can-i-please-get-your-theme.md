@@ -10,7 +10,7 @@ canonical: /hey-can-i-please-get-your-theme/
 url: /hey-can-i-please-get-your-theme/
 ---
 
-systutorials.com runs on WordPress with the Twenty Fourteen theme (now legacy) and a custom Q2A installation for the Q&A section. If you’re rebuilding something similar, the approach differs between the two platforms.
+systutorials.com runs on WordPress with the Twenty Fourteen theme (now legacy) and a custom Q2A installation for the Q&A section. If you're rebuilding something similar, the approach differs between the two platforms.
 
 ## WordPress Theme Strategy
 
@@ -79,7 +79,7 @@ register_post_type('tutorial', [
 ]);
 ```
 
-This loads before regular plugins and doesn’t appear in the admin plugin list.
+This loads before regular plugins and doesn't appear in the admin plugin list.
 
 ## Maintenance Strategy
 

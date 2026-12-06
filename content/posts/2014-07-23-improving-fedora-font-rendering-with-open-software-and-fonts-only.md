@@ -10,7 +10,7 @@ canonical: /improving-fedora-font-rendering-with-open-software-and-fonts-only/
 url: /improving-fedora-font-rendering-with-open-software-and-fonts-only/
 ---
 
-Fedora’s default font rendering works but benefits significantly from installing current font versions and tuning fontconfig. This guide covers practical font configuration using only free software and fonts available in standard repositories.
+Fedora's default font rendering works but benefits significantly from installing current font versions and tuning fontconfig. This guide covers practical font configuration using only free software and fonts available in standard repositories.
 
 ## Installing fonts
 

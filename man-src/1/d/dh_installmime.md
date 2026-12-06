@@ -10,7 +10,7 @@ description: "dh_installmime – install mime files into package build directori
 
 <p> dh_installmime &#8211; install mime files into package build directories </p>
 <h2>SYNOPSIS</h2>
-<p> <code>dh_installmime</code> [<i>debhelper options</i>]</p>
+<p> <code>dh_installmime</code> [<i>debhelper options</i>]</p>
 <h2>DESCRIPTION</h2>
 <p> <code>dh_installmime</code> is a debhelper program that is responsible for installing mime files into package build directories.</p>
 <h2>FILES</h2>

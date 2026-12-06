@@ -5,7 +5,7 @@ name: "ssh-import-id"
 section: "1"
 letter: "s"
 url: "/docs/linux/man/1-ssh-import-id/"
-description: "ssh-import-id – retrieve one or more public keys from a public keyserver and append them to the current user’s authorized_keys file (or some other specified file)"
+description: "ssh-import-id – retrieve one or more public keys from a public keyserver and append them to the current user's authorized_keys file (or some other specified file)"
 ---
 
 <p> <code>ssh-import-id</code> &#8211; retrieve one or more public keys from a public keyserver and append them to the current user&#8217;s authorized_keys file (or some other specified file)</p>

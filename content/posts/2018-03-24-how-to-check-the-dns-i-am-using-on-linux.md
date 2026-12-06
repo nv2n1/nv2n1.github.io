@@ -10,7 +10,7 @@ canonical: /how-to-check-the-dns-i-am-using-on-linux/
 url: /how-to-check-the-dns-i-am-using-on-linux/
 ---
 
-When you run `cat /etc/resolv.conf` on a modern Linux system, you’ll often see `nameserver 127.0.0.1` or `127.0.1.1` pointing to localhost. This doesn’t mean you’re actually using your ISP’s DNS directly: it usually means your system is running a local DNS stub resolver or caching service like systemd-resolved or dnsmasq. To find out which actual upstream DNS servers you’re using, you need to look elsewhere.
+When you run `cat /etc/resolv.conf` on a modern Linux system, you'll often see `nameserver 127.0.0.1` or `127.0.1.1` pointing to localhost. This doesn't mean you're actually using your ISP's DNS directly: it usually means your system is running a local DNS stub resolver or caching service like systemd-resolved or dnsmasq. To find out which actual upstream DNS servers you're using, you need to look elsewhere.
 
 ## Using systemd-resolved (Most Common)
 
@@ -34,7 +34,7 @@ resolvectl statistics
 
 ## Using NetworkManager
 
-If you’re on a system with NetworkManager (common on Ubuntu, Fedora, and Mint):
+If you're on a system with NetworkManager (common on Ubuntu, Fedora, and Mint):
 
 ``` bash
 nmcli device show | grep IP4.DNS
@@ -56,7 +56,7 @@ Check what DNS servers systemd-resolved is actually using:
 cat /etc/systemd/resolved.conf
 ```
 
-Look for the `DNS=` and `FallbackDNS=` lines. If they’re commented out, your system uses DHCP-provided DNS servers (set by your network).
+Look for the `DNS=` and `FallbackDNS=` lines. If they're commented out, your system uses DHCP-provided DNS servers (set by your network).
 
 ## Checking DHCP-Provided DNS
 
@@ -113,7 +113,7 @@ dig @8.8.8.8 example.com
 - **unbound**: A validating, recursive, and caching DNS resolver
 - **bind**: Full-featured DNS server (overkill for most desktops)
 
-Most desktop systems run a local stub resolver that caches queries and forwards unknown records to your ISP’s DNS or a public resolver like Cloudflare (1.1.1.1) or Google (8.8.8.8).
+Most desktop systems run a local stub resolver that caches queries and forwards unknown records to your ISP's DNS or a public resolver like Cloudflare (1.1.1.1) or Google (8.8.8.8).
 
 ## Troubleshooting Common Issues
 

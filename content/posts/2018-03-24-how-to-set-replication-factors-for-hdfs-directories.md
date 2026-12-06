@@ -10,7 +10,7 @@ canonical: /how-to-set-replication-factors-for-hdfs-directories/
 url: /how-to-set-replication-factors-for-hdfs-directories/
 ---
 
-HDFS doesn’t natively support directory-level replication factor inheritance. Even if you set a specific replication factor on a directory and its files, new files created in that directory will default to the cluster’s global `dfs.replication` setting (typically 3).
+HDFS doesn't natively support directory-level replication factor inheritance. Even if you set a specific replication factor on a directory and its files, new files created in that directory will default to the cluster's global `dfs.replication` setting (typically 3).
 
 This limitation can complicate multi-tier storage strategies where you want temporary or low-priority data on fewer replicas to save space, while keeping critical data at higher replication.
 
@@ -30,7 +30,7 @@ To set replication recursively on a directory tree:
 hdfs dfs -setrep -R -w 2 /tmp/
 ```
 
-## The Problem: New Files Don’t Inherit Directory Settings
+## The Problem: New Files Don't Inherit Directory Settings
 
 Any newly written files to `/tmp/` will still use the default cluster replication factor, not the 2 replicas you set on existing files. This is a known limitation documented in <a href="https://issues.apache.org/jira/browse/HDFS-199" rel="nofollow noopener" target="_blank">HDFS-199</a>, which remains unresolved.
 

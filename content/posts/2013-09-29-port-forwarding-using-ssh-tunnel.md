@@ -14,7 +14,7 @@ SSH port forwarding lets you tunnel network traffic through an encrypted connect
 
 ## Local Forwarding
 
-Local forwarding listens on your local machine and relays connections through the SSH tunnel to a remote service. The SSH server acts as a relay: the destination service can be any machine reachable from the SSH server’s network.
+Local forwarding listens on your local machine and relays connections through the SSH tunnel to a remote service. The SSH server acts as a relay: the destination service can be any machine reachable from the SSH server's network.
 
 ``` bash
 ssh -L 8080:remote-server:3306 user@ssh-server
@@ -52,7 +52,7 @@ When the target host is only reachable through a bastion, dedicated connection m
 
 ## Remote Forwarding
 
-Remote forwarding works in reverse: the SSH server listens on a remote port and forwards connections back to your local machine. This is essential when you’re behind a firewall and need to expose local services to remote machines.
+Remote forwarding works in reverse: the SSH server listens on a remote port and forwards connections back to your local machine. This is essential when you're behind a firewall and need to expose local services to remote machines.
 
 ``` bash
 ssh -R 9000:localhost:8080 user@ssh-server
@@ -66,7 +66,7 @@ ssh -R 8888:localhost:3000 deploy@prod-server
 
 Now anyone accessing `prod-server:8888` reaches your local port 3000.
 
-By default, remote forwards only bind to loopback on the SSH server (accessible locally as `localhost:9000`). To allow remote machines to connect, configure the SSH server’s `/etc/ssh/sshd_config`:
+By default, remote forwards only bind to loopback on the SSH server (accessible locally as `localhost:9000`). To allow remote machines to connect, configure the SSH server's `/etc/ssh/sshd_config`:
 
     GatewayPorts yes
 
@@ -166,7 +166,7 @@ autossh -M 20000 -f -N -O ChecksumHost=yes tunnel-db
 
 ## Performance Considerations
 
-SSH tunneling adds encryption overhead. For typical use cases (database access, web services), it’s adequate. For high-throughput scenarios:
+SSH tunneling adds encryption overhead. For typical use cases (database access, web services), it's adequate. For high-throughput scenarios:
 
 - Enable compression with `-C` for high-latency links (trade CPU for bandwidth)
 - Use persistent connections with multiplexing to avoid repeated handshakes
@@ -190,7 +190,7 @@ ss -tnp | grep ssh
 
 The `restrict` keyword disables port/agent/X11 forwarding for that key (OpenSSH 8.2+). `command="/bin/false"` prevents command execution.
 
-- **Only forward what you need.** The SSH server can see unencrypted traffic between itself and the destination: don’t over-expose services
+- **Only forward what you need.** The SSH server can see unencrypted traffic between itself and the destination: don't over-expose services
 - **Avoid binding to 0.0.0.0** unless absolutely necessary
 - **Audit active tunnels regularly:**
 

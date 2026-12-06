@@ -10,11 +10,11 @@ canonical: /how-to-delete-or-get-the-number-in-the-tail-from-a-string-in-shell-s
 url: /how-to-delete-or-get-the-number-in-the-tail-from-a-string-in-shell-script/
 ---
 
-Extracting or removing trailing numbers from strings is a common task in shell scripting. Whether you’re parsing log files, processing configuration values, or cleaning up filenames, you’ll need reliable methods to handle these operations.
+Extracting or removing trailing numbers from strings is a common task in shell scripting. Whether you're parsing log files, processing configuration values, or cleaning up filenames, you'll need reliable methods to handle these operations.
 
 ## Using Parameter Expansion
 
-The cleanest approach uses bash parameter expansion, which doesn’t require external commands and works in all POSIX-compliant shells.
+The cleanest approach uses bash parameter expansion, which doesn't require external commands and works in all POSIX-compliant shells.
 
 ### Remove trailing digits
 
@@ -139,7 +139,7 @@ if [[ -z "$name" ]]; then
 fi
 ```
 
-When working with filenames containing multiple dots or dashes, be explicit about what constitutes the “tail”:
+When working with filenames containing multiple dots or dashes, be explicit about what constitutes the "tail":
 
 ``` bash
 filename="archive-2024.01.15.tar.gz"

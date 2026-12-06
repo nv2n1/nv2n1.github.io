@@ -10,7 +10,7 @@ canonical: /what-is-the-vruntime-of-one-process-after-it-is-moved-into-another-r
 url: /what-is-the-vruntime-of-one-process-after-it-is-moved-into-another-run-queue-in-linux-kernel/
 ---
 
-When the kernel migrates a process from one CPU’s runqueue to another, the Completely Fair Scheduler (CFS) must adjust the process’s virtual runtime (vruntime) to account for the different scheduling histories of each CPU. This prevents fairness issues where a migrated process could gain an unfair advantage on the destination CPU.
+When the kernel migrates a process from one CPU's runqueue to another, the Completely Fair Scheduler (CFS) must adjust the process's virtual runtime (vruntime) to account for the different scheduling histories of each CPU. This prevents fairness issues where a migrated process could gain an unfair advantage on the destination CPU.
 
 ## How vruntime Adjustment Works
 
@@ -18,9 +18,9 @@ The kernel stores `min_vruntime` for each runqueue: a monotonically increasing v
 
 When a process migrates:
 
-1.  **On dequeue (source CPU)**: The process’s vruntime is adjusted downward by subtracting the source runqueue’s `min_vruntime`. This normalizes the vruntime relative to that CPU’s scheduling baseline.
+1.  **On dequeue (source CPU)**: The process's vruntime is adjusted downward by subtracting the source runqueue's `min_vruntime`. This normalizes the vruntime relative to that CPU's scheduling baseline.
 
-2.  **On enqueue (destination CPU)**: The process’s vruntime is adjusted upward by adding the destination runqueue’s `min_vruntime`. This places the process into the destination CPU’s scheduling timeline.
+2.  **On enqueue (destination CPU)**: The process's vruntime is adjusted upward by adding the destination runqueue's `min_vruntime`. This places the process into the destination CPU's scheduling timeline.
 
 This two-step normalization ensures the process maintains its fair share position relative to local processes while preventing starvation or unfair scheduling advantages.
 
@@ -56,7 +56,7 @@ When P migrates from CPU0 to CPU1:
 1.  Dequeue from CPU0: `vruntime = 1000500 - 1000000 = 500`
 2.  Enqueue to CPU1: `vruntime = 500 + 500000 = 500500`
 
-Process P now enters CPU1’s runqueue with a normalized vruntime of 500500, which is fair relative to CPU1’s scheduling baseline.
+Process P now enters CPU1's runqueue with a normalized vruntime of 500500, which is fair relative to CPU1's scheduling baseline.
 
 ## Why This Matters
 
@@ -65,11 +65,11 @@ Without this adjustment, two problems occur:
 - **Starvation risk**: A migrated process with a high vruntime (in absolute terms) would be starved because it appears to have had more CPU time than local processes
 - **Unfair advantage**: A migrated process with a low vruntime would monopolize the CPU because it appears underserved
 
-The normalization ensures migrated processes are scheduled fairly based on their actual CPU consumption, not their position in a different CPU’s timeline.
+The normalization ensures migrated processes are scheduled fairly based on their actual CPU consumption, not their position in a different CPU's timeline.
 
 ## Load Balancing Context
 
-Process migration typically occurs during load balancing operations handled by the kernel’s load balancer (scheduler_tick, newidle_balance, idle_balance). The scheduler attempts to distribute processes evenly across CPUs to maximize throughput and minimize latency. The vruntime adjustment is transparent to these load-balancing decisions but critical for maintaining CFS invariants.
+Process migration typically occurs during load balancing operations handled by the kernel's load balancer (scheduler_tick, newidle_balance, idle_balance). The scheduler attempts to distribute processes evenly across CPUs to maximize throughput and minimize latency. The vruntime adjustment is transparent to these load-balancing decisions but critical for maintaining CFS invariants.
 
 Modern kernels (5.10+) also consider cache locality and CPU topology during migration decisions, so not all runqueue imbalances trigger immediate migrations. The vruntime adjustment still applies whenever migration occurs, regardless of the trigger.
 

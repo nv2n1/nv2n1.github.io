@@ -5,7 +5,7 @@ name: "eulb-set-lb-listener-ssl-cert"
 section: "1"
 letter: "e"
 url: "/docs/linux/man/1-eulb-set-lb-listener-ssl-cert/"
-description: "eulb-set-lb-listener-ssl-cert – Change the certificate that terminates a load balancer’slistener’s SSL connections"
+description: "eulb-set-lb-listener-ssl-cert – Change the certificate that terminates a load balancer'slistener's SSL connections"
 ---
 
 <p> eulb-set-lb-listener-ssl-cert &#8211; Change the certificate that terminates a load balancer&#8217;slistener&#8217;s SSL connections</p>

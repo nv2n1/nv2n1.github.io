@@ -10,7 +10,7 @@ canonical: /svn-how-to-clean-up-my-repository-directory/
 url: /svn-how-to-clean-up-my-repository-directory/
 ---
 
-Working in an SVN repository often leaves behind temporary build artifacts, compiled outputs, and editor cache files. Unlike Git’s `git clean` command, SVN has no built-in cleanup mechanism for untracked files.
+Working in an SVN repository often leaves behind temporary build artifacts, compiled outputs, and editor cache files. Unlike Git's `git clean` command, SVN has no built-in cleanup mechanism for untracked files.
 
 ## Using svn st to Identify Untracked Files
 
@@ -27,7 +27,7 @@ This pipeline:
 3.  Extracts the filepath from each line
 4.  Passes each filepath to `rm -rf` for deletion
 
-This works, but it’s fragile if filenames contain spaces or special characters. A safer approach uses `find` with null-terminated output:
+This works, but it's fragile if filenames contain spaces or special characters. A safer approach uses `find` with null-terminated output:
 
 ``` bash
 svn st | grep '^?' | awk '{print $2}' | tr '\n' '\0' | xargs -0 rm -rf
@@ -73,7 +73,7 @@ svn propget svn:ignore .
 
 ## Checking Before Deletion
 
-Always review what you’re about to delete:
+Always review what you're about to delete:
 
 ``` bash
 svn st | grep '^?'
@@ -97,9 +97,9 @@ Add these to your `svn:ignore` configuration based on your project type:
 
 ## Limitations
 
-SVN’s approach differs fundamentally from Git. While Git tracks ignored files and can selectively clean them, SVN simply doesn’t version untracked files. There’s no equivalent to `git clean -fd` with interactive mode. You must manually verify deletions or maintain careful `svn:ignore` policies from the start.
+SVN's approach differs fundamentally from Git. While Git tracks ignored files and can selectively clean them, SVN simply doesn't version untracked files. There's no equivalent to `git clean -fd` with interactive mode. You must manually verify deletions or maintain careful `svn:ignore` policies from the start.
 
-For teams, document the `svn:ignore` patterns in your repository’s root or a `CONTRIBUTING.md` file to ensure consistency across developers.
+For teams, document the `svn:ignore` patterns in your repository's root or a `CONTRIBUTING.md` file to ensure consistency across developers.
 
 ## 2026 Best Practices and Advanced Techniques
 

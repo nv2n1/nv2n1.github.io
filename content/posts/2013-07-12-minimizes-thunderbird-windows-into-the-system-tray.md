@@ -12,11 +12,11 @@ url: /minimizes-thunderbird-windows-into-the-system-tray/
 
 Keeping Thunderbird running constantly makes sense for monitoring incoming mail, but leaving it on the taskbar consumes screen real estate. System tray integration is cleaner: minimize to a small icon and optionally display unread message counts.
 
-Thunderbird’s addon ecosystem provides platform-specific solutions for this. Note that addon availability and compatibility can vary; check the Mozilla Addons site for current status and reviews before installing.
+Thunderbird's addon ecosystem provides platform-specific solutions for this. Note that addon availability and compatibility can vary; check the Mozilla Addons site for current status and reviews before installing.
 
 ## Linux
 
-For Linux, **Firetray** (if still maintained) or similar minimization addons offer system tray integration. Check your distribution’s package manager and the Mozilla Addons repository for current options, as addon maintenance varies.
+For Linux, **Firetray** (if still maintained) or similar minimization addons offer system tray integration. Check your distribution's package manager and the Mozilla Addons repository for current options, as addon maintenance varies.
 
 Key features to look for:
 
@@ -25,7 +25,7 @@ Key features to look for:
 - Unread message count display in the tray icon
 - Optional double-click to restore
 
-If addons aren’t available or you prefer a more system-level approach, consider using your desktop environment’s native minimize-to-tray functionality (available in GNOME, KDE, XFCE) or third-party tools like `stalonetray` or `trayer`.
+If addons aren't available or you prefer a more system-level approach, consider using your desktop environment's native minimize-to-tray functionality (available in GNOME, KDE, XFCE) or third-party tools like `stalonetray` or `trayer`.
 
 ## Windows
 
@@ -44,7 +44,7 @@ Newer Thunderbird versions include some minimize-to-tray functionality natively 
 
 1.  Open **Edit → Preferences** (or **Thunderbird → Settings** on macOS)
 2.  Navigate to **General**
-3.  Look for options under “Thunderbird Start” or “On Startup” regarding minimize behavior
+3.  Look for options under "Thunderbird Start" or "On Startup" regarding minimize behavior
 4.  Some themes and configurations support tray integration without addons
 
 Additionally, your OS may handle this automatically: check your system settings for minimize behavior or tray management tools.
@@ -58,7 +58,7 @@ Additionally, your OS may handle this automatically: check your system settings 
 
 ## Avoiding Taskbar Clutter
 
-If you use Firefox alongside Thunderbird, note that Firefox benefits less from tray minimization since you’ll access it frequently. Keeping it on the taskbar is practical. Reserve tray integration for background services like Thunderbird, where you want notification capability without persistent taskbar presence.
+If you use Firefox alongside Thunderbird, note that Firefox benefits less from tray minimization since you'll access it frequently. Keeping it on the taskbar is practical. Reserve tray integration for background services like Thunderbird, where you want notification capability without persistent taskbar presence.
 
 ## Additional Tips and Best Practices
 

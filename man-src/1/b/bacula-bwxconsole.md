@@ -5,7 +5,7 @@ name: "bacula-bwxconsole"
 section: "1"
 letter: "b"
 url: "/docs/linux/man/1-bacula-bwxconsole/"
-description: "bwx-console – Bacula’s management Console"
+description: "bwx-console – Bacula's management Console"
 ---
 
 <p>&nbsp;<wbr>bwx-console &#8211; Bacula&#8217;s management Console </p>

@@ -10,7 +10,7 @@ canonical: /how-to-get-a-paths-mtime-in-c-on-linux/
 url: /how-to-get-a-paths-mtime-in-c-on-linux/
 ---
 
-The `stat()` system call is the standard way to retrieve file metadata on Linux, including modification time (mtime). It’s fast, portable, and gives you access to nanosecond-precision timestamps.
+The `stat()` system call is the standard way to retrieve file metadata on Linux, including modification time (mtime). It's fast, portable, and gives you access to nanosecond-precision timestamps.
 
 ## Basic Approach with stat()
 
@@ -32,7 +32,7 @@ The `st_mtime` field gives you seconds since epoch. For nanosecond precision, us
 
 ## Modern C++ Approach
 
-If you’re writing C++ (not C), `std::filesystem` is the cleaner option:
+If you're writing C++ (not C), `std::filesystem` is the cleaner option:
 
 ``` cpp
 #include <filesystem>
@@ -101,7 +101,7 @@ if (lstat("path/to/symlink", &st) == -1) {
 
 ## Performance Notes
 
-`stat()` involves a system call, which has overhead. If you’re checking mtimes frequently in a loop, cache the results or use inotify for change notifications instead:
+`stat()` involves a system call, which has overhead. If you're checking mtimes frequently in a loop, cache the results or use inotify for change notifications instead:
 
 ``` c
 #include <sys/inotify.h>

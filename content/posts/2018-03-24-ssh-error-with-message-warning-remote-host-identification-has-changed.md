@@ -10,7 +10,7 @@ canonical: /ssh-error-with-message-warning-remote-host-identification-has-change
 url: /ssh-error-with-message-warning-remote-host-identification-has-changed/
 ---
 
-When you SSH to a server and see the warning below, your SSH client has detected that the server’s host key doesn’t match what’s stored locally:
+When you SSH to a server and see the warning below, your SSH client has detected that the server's host key doesn't match what's stored locally:
 
     @@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
     @    WARNING: REMOTE HOST IDENTIFICATION HAS CHANGED!     @
@@ -19,15 +19,15 @@ When you SSH to a server and see the warning below, your SSH client has detected
     Someone could be eavesdropping on you right now (man-in-the-middle attack)!
     It is also possible that a host key has just been changed.
 
-This happens when the server’s host key changes, which is legitimate in certain scenarios but also a potential security concern.
+This happens when the server's host key changes, which is legitimate in certain scenarios but also a potential security concern.
 
 ## Why the Host Key Changes
 
 Host keys change when:
 
-- You’ve reinstalled the OS on the server
+- You've reinstalled the OS on the server
 - The SSH daemon was reconfigured or regenerated
-- You’re connecting to a different server with the same hostname or IP
+- You're connecting to a different server with the same hostname or IP
 - A load balancer is routing traffic to different backend servers
 - The server was restored from an old snapshot
 
@@ -57,17 +57,17 @@ Type `yes` to accept and cache the new key.
 
 ## Verify the Host Key Before Accepting
 
-Before blindly accepting the new key, verify it matches what the server operator provided. Ask your admin for the server’s host key fingerprint:
+Before blindly accepting the new key, verify it matches what the server operator provided. Ask your admin for the server's host key fingerprint:
 
 ``` bash
 ssh-keyscan -t ed25519 gpu1.example.com 2>/dev/null | ssh-keygen -lf -
 ```
 
-This shows the fingerprint of the current key on the server. Compare it to what your admin gave you. If it matches, you’re safe to proceed.
+This shows the fingerprint of the current key on the server. Compare it to what your admin gave you. If it matches, you're safe to proceed.
 
 ## Remove Multiple Hosts at Once
 
-If you’re rebuilding several servers, use a loop:
+If you're rebuilding several servers, use a loop:
 
 ``` bash
 for host in gpu1.example.com gpu2.example.com gpu3.example.com; do
@@ -75,7 +75,7 @@ for host in gpu1.example.com gpu2.example.com gpu3.example.com; do
 done
 ```
 
-Or remove by IP range if you’re working with many servers:
+Or remove by IP range if you're working with many servers:
 
 ``` bash
 for i in {1..10}; do
@@ -85,7 +85,7 @@ done
 
 ## Handling Automated SSH Connections
 
-If you’re running scripts or automation that SSH to servers, add this to your SSH command to skip the host key verification prompt (use cautiously):
+If you're running scripts or automation that SSH to servers, add this to your SSH command to skip the host key verification prompt (use cautiously):
 
 ``` bash
 ssh -o StrictHostKeyChecking=accept-new user@host
@@ -101,18 +101,18 @@ ssh-keyscan -t ed25519,rsa gpu1.example.com >> ~/.ssh/known_hosts 2>/dev/null
 
 ## When to Be Concerned
 
-If you weren’t expecting the key to change, investigate:
+If you weren't expecting the key to change, investigate:
 
 - Confirm the server was intentionally rebuilt or reconfigured
-- Check if DNS changed or if you’re hitting a different server
+- Check if DNS changed or if you're hitting a different server
 - Verify the hostname/IP is correct: typos are common
 - Contact your infrastructure team to confirm
 
-If you can’t explain why the key changed and weren’t notified of maintenance, treat it as a potential security incident and escalate before connecting.
+If you can't explain why the key changed and weren't notified of maintenance, treat it as a potential security incident and escalate before connecting.
 
 ## 2026 Comprehensive Guide: Best Practices
 
-This extended guide covers Resolving SSH “Remote Host Identification Has Changed” Errors with advanced techniques and troubleshooting tips for 2026. Following modern best practices ensures reliable, maintainable, and secure systems.
+This extended guide covers Resolving SSH "Remote Host Identification Has Changed" Errors with advanced techniques and troubleshooting tips for 2026. Following modern best practices ensures reliable, maintainable, and secure systems.
 
 ## Advanced Implementation Strategies
 
@@ -150,4 +150,4 @@ Modern operations emphasize automation, observability, and version control. Use 
 
 ## Quick Reference Summary
 
-This comprehensive guide provides extended knowledge for Resolving SSH “Remote Host Identification Has Changed” Errors. For specialized requirements, refer to official documentation. Practice in test environments before production deployment. Keep backups of critical configurations and data.
+This comprehensive guide provides extended knowledge for Resolving SSH "Remote Host Identification Has Changed" Errors. For specialized requirements, refer to official documentation. Practice in test environments before production deployment. Keep backups of critical configurations and data.

@@ -45,7 +45,7 @@ Windows clients can request synchronous writes via the `FILE_FLAG_WRITE_THROUGH`
 
 ### Practical Considerations
 
-**For general file sharing:** Leave both options at defaults. The kernel’s dirty page writeback (typically every 5-30 seconds) provides reasonable safety without sacrificing performance.
+**For general file sharing:** Leave both options at defaults. The kernel's dirty page writeback (typically every 5-30 seconds) provides reasonable safety without sacrificing performance.
 
 **For databases or critical data:** Use `strict sync = yes` with `sync always = no`. This allows clients to opt-in to synchronous writes via the `FILE_FLAG_WRITE_THROUGH` flag when they need guarantees. Most database applications set this flag automatically.
 
@@ -77,7 +77,7 @@ Look for high `await` times when sync is enabled. Compare with async baselines t
 
 ### Kernel-Level Considerations
 
-Modern Linux uses `noatime` and `relatime` mount options to reduce metadata writes. Verify your Samba share’s underlying filesystem mount options:
+Modern Linux uses `noatime` and `relatime` mount options to reduce metadata writes. Verify your Samba share's underlying filesystem mount options:
 
 ``` bash
 mount | grep samba_mount
@@ -85,11 +85,11 @@ mount | grep samba_mount
 
 Consider `nodiratime` as well to prevent directory timestamp updates on reads.
 
-Also be aware that `sync always = yes` forces synchronous writes at the system call level, bypassing kernel optimizations. This is much slower than relying on the kernel’s intelligent writeback strategy.
+Also be aware that `sync always = yes` forces synchronous writes at the system call level, bypassing kernel optimizations. This is much slower than relying on the kernel's intelligent writeback strategy.
 
 ## 2026 Best Practices and Advanced Techniques
 
-For Understanding Samba’s Write Behavior: Sync vs Async, understanding both fundamentals and modern practices ensures you can work efficiently and avoid common pitfalls. This guide extends the core article with practical advice for 2026 workflows.
+For Understanding Samba's Write Behavior: Sync vs Async, understanding both fundamentals and modern practices ensures you can work efficiently and avoid common pitfalls. This guide extends the core article with practical advice for 2026 workflows.
 
 ## Troubleshooting and Debugging
 

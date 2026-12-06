@@ -10,7 +10,7 @@ canonical: /required-packages-for-building-youcompleteme-for-vim-on-fedora-21/
 url: /required-packages-for-building-youcompleteme-for-vim-on-fedora-21/
 ---
 
-YouCompleteMe’s installation script fails on Fedora with a CMake error about missing `PYTHON_LIBRARIES` and `PYTHON_INCLUDE_DIRS`, even when Python is already installed. The error looks like this:
+YouCompleteMe's installation script fails on Fedora with a CMake error about missing `PYTHON_LIBRARIES` and `PYTHON_INCLUDE_DIRS`, even when Python is already installed. The error looks like this:
 
     CMake Error at /usr/share/cmake/Modules/FindPythonLibs.cmake:201
       Could NOT find PythonLibs (missing: PYTHON_LIBRARIES PYTHON_INCLUDE_DIRS)
@@ -25,13 +25,13 @@ On Fedora, install the Python development package:
 sudo dnf install python3-devel
 ```
 
-If you’re building YouCompleteMe for Python 2 (not recommended: Python 2 reached end-of-life in 2020), you’d use:
+If you're building YouCompleteMe for Python 2 (not recommended: Python 2 reached end-of-life in 2020), you'd use:
 
 ``` bash
 sudo dnf install python2-devel
 ```
 
-Note: `dnf` is the modern package manager on current Fedora versions. Older Fedora releases used `yum`, but that’s been deprecated since Fedora 22.
+Note: `dnf` is the modern package manager on current Fedora versions. Older Fedora releases used `yum`, but that's been deprecated since Fedora 22.
 
 ## Complete Build Dependencies
 

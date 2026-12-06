@@ -5,7 +5,7 @@ name: "xsd"
 section: "1"
 letter: "x"
 url: "/docs/linux/man/1-xsd/"
-description: "xsd – Mono’s utility for generating schema or class files"
+description: "xsd – Mono's utility for generating schema or class files"
 ---
 
 <p> xsd &#8211; Mono&#8217;s utility for generating schema or class files</p>

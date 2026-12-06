@@ -144,7 +144,7 @@ It displays the commit DAG with a detailed commit view and supports searching by
 
 ## IDE integrations
 
-VS Code’s Git Graph extension provides an embedded tree view with diff viewing and branch management. GitHub Desktop and GitKraken offer graphical interfaces if you prefer mouse-driven workflows.
+VS Code's Git Graph extension provides an embedded tree view with diff viewing and branch management. GitHub Desktop and GitKraken offer graphical interfaces if you prefer mouse-driven workflows.
 
 For pure CLI workflows, combine `git log` with shell aliases and fuzzy search tools like `fzf` for the best experience.
 

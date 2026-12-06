@@ -19,14 +19,14 @@ api_key = os.getenv('API_KEY')
 print(api_key)
 ```
 
-If the variable doesn’t exist, `getenv()` returns `None`. You can provide a default value as a fallback:
+If the variable doesn't exist, `getenv()` returns `None`. You can provide a default value as a fallback:
 
 ``` python
 debug_mode = os.getenv('DEBUG', 'False')
 port = os.getenv('PORT', '8000')
 ```
 
-For variables that must exist, use `os.environ[]` instead. This raises a `KeyError` if the variable isn’t set, which is useful for catching configuration errors early:
+For variables that must exist, use `os.environ[]` instead. This raises a `KeyError` if the variable isn't set, which is useful for catching configuration errors early:
 
 ``` python
 import os

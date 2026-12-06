@@ -4,7 +4,7 @@ name: "rhsm-debug"
 section: "8"
 letter: "r"
 url: "/docs/linux/man/8-rhsm-debug/"
-description: "rhsm-debug – Compiles information about system’s entitlements, products, and identity used by Red Hat Subscription Manager."
+description: "rhsm-debug – Compiles information about system's entitlements, products, and identity used by Red Hat Subscription Manager."
 ---
 
 <p>rhsm-debug &#8211; Compiles information about system&#8217;s entitlements, products, and identity used by Red Hat Subscription Manager. </p>

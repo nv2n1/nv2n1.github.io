@@ -5,7 +5,7 @@ name: "tcexport"
 section: "1"
 letter: "t"
 url: "/docs/linux/man/1-tcexport/"
-description: "tcexport – Simple frontend to transcode’s encoding subsystem"
+description: "tcexport – Simple frontend to transcode's encoding subsystem"
 ---
 
 <p> tcexport &#8211; Simple frontend to transcode&#8217;s encoding subsystem</p>

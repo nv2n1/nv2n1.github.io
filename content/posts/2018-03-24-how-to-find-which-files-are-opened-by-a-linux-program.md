@@ -69,7 +69,7 @@ The `-f` flag is essential for build systems and daemons.
 
 ## Using lsof for running processes
 
-If the program is already running, `lsof` is faster and doesn’t require restarting:
+If the program is already running, `lsof` is faster and doesn't require restarting:
 
 ``` bash
 # Start the program in the background
@@ -108,7 +108,7 @@ lsof -p $PID | grep IPv4
 | **strace** | Shows all file operations, syscall details, includes failed attempts | Slower (5-50% overhead), requires starting the process |
 | **lsof** | Fast, shows live state, clean output | Only shows currently open files, no historical operations |
 
-Use **strace** when you need to understand what a program *tries* to do. Use **lsof** when you need to see what’s *currently* open.
+Use **strace** when you need to understand what a program *tries* to do. Use **lsof** when you need to see what's *currently* open.
 
 ## Practical examples
 
@@ -118,7 +118,7 @@ Check what files a web server actually reads:
 strace -e trace=open,openat,openat2 -f nginx -g 'daemon off;' 2>&1 | grep "\.conf\|\.html\|\.js"
 ```
 
-Monitor a database process’s file activity:
+Monitor a database process's file activity:
 
 ``` bash
 lsof -p $(pgrep postgres) | grep -E "REG|DIR"

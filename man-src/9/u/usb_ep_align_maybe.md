@@ -4,7 +4,7 @@ name: "usb_ep_align_maybe"
 section: "9"
 letter: "u"
 url: "/docs/linux/man/9-usb_ep_align_maybe/"
-description: "usb_ep_align_maybe – returns len aligned to ep’s maxpacketsize if gadget requires quirk_ep_out_aligned_size, otherwise returns len."
+description: "usb_ep_align_maybe – returns len aligned to ep's maxpacketsize if gadget requires quirk_ep_out_aligned_size, otherwise returns len."
 ---
 
 <p>usb_ep_align_maybe &#8211; returns <i>len</i> aligned to ep&#8217;s maxpacketsize if gadget requires quirk_ep_out_aligned_size, otherwise returns len.</p>

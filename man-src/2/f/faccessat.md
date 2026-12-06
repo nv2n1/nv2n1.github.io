@@ -5,7 +5,7 @@ name: "faccessat"
 section: "2"
 letter: "f"
 url: "/docs/linux/man/2-faccessat/"
-description: "access, faccessat, faccessat2 – check user’s permissions for a file"
+description: "access, faccessat, faccessat2 – check user's permissions for a file"
 ---
 
 <p> access, faccessat, faccessat2 &#8211; check user&#8217;s permissions for a file </p>

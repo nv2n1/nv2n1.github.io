@@ -11,7 +11,7 @@ description: "guestfs-faq – libguestfs Frequently Asked Questions (FAQ)"
 <p> guestfs-faq &#8211; libguestfs Frequently Asked Questions (FAQ) </p>
 <h2>ABOUT LIBGUESTFS</h2>
 <h3>What is libguestfs?</h3>
-<p> libguestfs is a way to create, access and modify disk images. You can look inside disk images, modify the files they contain, create them from scratch, resize them, and much more. It’s especially useful from scripts and programs and from the command line. </p>
+<p> libguestfs is a way to create, access and modify disk images. You can look inside disk images, modify the files they contain, create them from scratch, resize them, and much more. It's especially useful from scripts and programs and from the command line. </p>
 <p> libguestfs is a C library (hence &#8220;lib-&#8221;), and a set of tools built on this library, and bindings for many common programming languages. </p>
 <p> For more information about what libguestfs can do read the introduction on the home page (<a rel="nofollow" href="http://libguestfs.org">http://libguestfs.org</a>).</p>
 <h3>What are the virt tools?</h3>
@@ -20,13 +20,13 @@ description: "guestfs-faq – libguestfs Frequently Asked Questions (FAQ)"
 <p> No! </p>
 <p> libvirt is not a requirement for libguestfs. </p>
 <p> libguestfs works with any disk image, including ones created in VMware, KVM, qemu, VirtualBox, Xen, and many other hypervisors, and ones which you have created from scratch. </p>
-<p> Red Hat sponsors (ie. pays for) development of libguestfs and a huge number of other open source projects. But you can run libguestfs and the virt tools on many different Linux distros and Mac OS X. We try our best to support all Linux distros as first-class citizens. Some virt tools have been ported to Windows.</p>
+<p> Red Hat sponsors (ie. pays for) development of libguestfs and a huge number of other open source projects. But you can run libguestfs and the virt tools on many different Linux distros and Mac OS X. We try our best to support all Linux distros as first-class citizens. Some virt tools have been ported to Windows.</p>
 <h3>How does libguestfs compare to other tools?</h3>
 <dl>
 <dt><i>vs. kpartx</i></dt>
 <dd> Libguestfs takes a different approach from kpartx. kpartx needs root, and mounts filesystems on the host kernel (which can be insecure &#8211; see <code><a href="/docs/linux/man/1-guestfs-security/">guestfs-security</a></code>(1)). Libguestfs isolates your host kernel from guests, is more flexible, scriptable, supports LVM, doesn&#8217;t require root, is isolated from other processes, and cleans up after itself. Libguestfs is more than just file access because you can use it to create images from scratch.</dd>
 <dt><i>vs. vdfuse</i></dt>
-<dd> vdfuse is like kpartx but for VirtualBox images. See the kpartx comparison above. You can use libguestfs on the partition files exposed by vdfuse, although it’s not necessary since libguestfs can access VirtualBox images directly.</dd>
+<dd> vdfuse is like kpartx but for VirtualBox images. See the kpartx comparison above. You can use libguestfs on the partition files exposed by vdfuse, although it's not necessary since libguestfs can access VirtualBox images directly.</dd>
 <dt><i>vs. qemu-nbd</i></dt>
 <dd> NBD (Network Block Device) is a protocol for exporting block devices over the network. qemu-nbd is an NBD server which can handle any disk format supported by qemu (eg. raw, qcow2). You can use libguestfs and qemu-nbd or nbdkit together to access block devices over the network, for example: <tt>&quot;guestfish -a <a href="nbd://remote">nbd://remote</a>&quot;</tt></dd>
 <dt><i>vs. mounting filesystems in the host</i></dt>
@@ -42,7 +42,7 @@ description: "guestfs-faq – libguestfs Frequently Asked Questions (FAQ)"
 <p> Libguestfs development happens along an unstable branch and we periodically create a stable branch which we backport stable patches to. To find out more, read &#8220;LIBGUESTFS VERSION NUMBERS&#8221; in <code>guestfs</code>(3).</p>
 <h3>How can I get help?</h3>
 <h3>What mailing lists or chat rooms are available?</h3>
-<p> If you are a Red Hat customer using Red Hat Enterprise Linux, please contact Red Hat Support: <a rel="nofollow" href="http://redhat.com/support">http://redhat.com/support</a> </p>
+<p> If you are a Red Hat customer using Red Hat Enterprise Linux, please contact Red Hat Support: <a rel="nofollow" href="http://redhat.com/support">http://redhat.com/support</a> </p>
 <p> There is a mailing list, mainly for development, but users are also welcome to ask questions about libguestfs and the virt tools: <a rel="nofollow" href="https://www.redhat.com/mailman/listinfo/libguestfs">https://www.redhat.com/mailman/listinfo/libguestfs</a> </p>
 <p> You can also talk to us on IRC channel <tt>&quot;#libguestfs&quot;</tt> on FreeNode. We&#8217;re not always around, so please stay in the channel after asking your question and someone will get back to you. </p>
 <p> For other virt tools (not ones supplied with libguestfs) there is a general virt tools mailing list: <a rel="nofollow" href="https://www.redhat.com/mailman/listinfo/virt-tools-list">https://www.redhat.com/mailman/listinfo/virt-tools-list</a></p>
@@ -65,7 +65,7 @@ description: "guestfs-faq – libguestfs Frequently Asked Questions (FAQ)"
 <pre>
  libguestfs-test-tool
 </pre>
-<p> If, after using this, you still don’t understand the failure, contact us (see previous section).</p>
+<p> If, after using this, you still don't understand the failure, contact us (see previous section).</p>
 <h3>libguestfs: error: cannot find any suitable libguestfs supermin, fixed or old-style appliance on LIBGUESTFS_PATH</h3>
 <h3>febootstrap-supermin-helper: ext2: parent directory not found</h3>
 <h3>supermin-helper: ext2: parent directory not found</h3>
@@ -86,7 +86,7 @@ description: "guestfs-faq – libguestfs Frequently Asked Questions (FAQ)"
  export LIBGUESTFS_BACKEND=direct
 </pre>
 <dt>&bull;</dt>
-<dd> Don’t run libguestfs as root.</dd>
+<dd> Don't run libguestfs as root.</dd>
 <dt>&bull;</dt>
 <dd> Chmod the disk image and any parent directories so that the qemu user can access them.</dd>
 <dt>&bull;</dt>
@@ -151,7 +151,7 @@ description: "guestfs-faq – libguestfs Frequently Asked Questions (FAQ)"
 <dt>Debian Wheezy and later (7+)</dt>
 <dd> Hilko Bengen supports libguestfs on Debian. Official Debian packages are available: <a rel="nofollow" href="http://packages.debian.org/search?keywords=libguestfs">http://packages.debian.org/search?keywords=libguestfs</a></dd>
 <dt>Ubuntu</dt>
-<dd> We don’t have a full time Ubuntu maintainer, and the packages supplied by Canonical (which are outside our control) are sometimes broken. </dd>
+<dd> We don't have a full time Ubuntu maintainer, and the packages supplied by Canonical (which are outside our control) are sometimes broken. </dd>
 <p> Canonical decided to change the permissions on the kernel so that it&#8217;s not readable except by root. This is completely stupid, but they won&#8217;t change it (<a rel="nofollow" href="https://bugs.launchpad.net/ubuntu/+source/linux/+bug/759725">https://bugs.launchpad.net/ubuntu/+source/linux/+bug/759725</a>). So every user should do this: </p>
 <pre>
  sudo chmod 0644 /boot/vmlinuz*
@@ -194,7 +194,7 @@ description: "guestfs-faq – libguestfs Frequently Asked Questions (FAQ)"
 <h3>How can I compile and install libguestfs from source?</h3>
 <p> You can compile libguestfs from git or a source tarball. Read the README file before starting. </p>
 <p> Git: <a rel="nofollow" href="https://github.com/libguestfs/libguestfs">https://github.com/libguestfs/libguestfs</a> Source tarballs: <a rel="nofollow" href="http://libguestfs.org/download">http://libguestfs.org/download</a> </p>
-<p> Don’t run <tt>&quot;make install&quot;</tt>! Use the <tt>&quot;./run&quot;</tt> script instead (see README).</p>
+<p> Don't run <tt>&quot;make install&quot;</tt>! Use the <tt>&quot;./run&quot;</tt> script instead (see README).</p>
 <h3>How can I compile and install libguestfs if my distro doesn&#8217;t have new enough qemu/supermin/kernel?</h3>
 <p> Libguestfs needs supermin 5. If supermin 5 hasn&#8217;t been ported to your distro, then see the question below. </p>
 <p> First compile qemu, supermin and/or the kernel from source. You do <i>not</i> need to <tt>&quot;make install&quot;</tt> them. </p>
@@ -215,16 +215,16 @@ description: "guestfs-faq – libguestfs Frequently Asked Questions (FAQ)"
 </pre>
 <p> Uncomment and adjust these lines as required to use the alternate programs you have compiled. </p>
 <p> Use <tt>&quot;./localconfigure&quot;</tt> instead of <tt>&quot;./configure&quot;</tt>, but otherwise you compile libguestfs as usual. </p>
-<p> Don’t run <tt>&quot;make install&quot;</tt>! Use the <tt>&quot;./run&quot;</tt> script instead (see README).</p>
+<p> Don't run <tt>&quot;make install&quot;</tt>! Use the <tt>&quot;./run&quot;</tt> script instead (see README).</p>
 <h3>How can I compile and install libguestfs without supermin?</h3>
-<p> If supermin 5 supports your distro, but you don’t happen to have a new enough supermin installed, then see the previous question. </p>
+<p> If supermin 5 supports your distro, but you don't happen to have a new enough supermin installed, then see the previous question. </p>
 <p> If supermin 5 doesn&#8217;t support your distro at all, you will need to use the &#8220;fixed appliance method&#8221; where you use a pre-compiled binary appliance. To build libguestfs without supermin, you need to pass <tt>&quot;--disable-appliance --disable-daemon&quot;</tt> to either <i>./autogen.sh</i> or <i>./configure</i> (depending whether you are building respectively from git or from tarballs). Then, when using libguestfs, you <code>must</code> set the <tt>&quot;LIBGUESTFS_PATH&quot;</tt> environment variable to the directory of a pre-compiled appliance, as also described in &#8220;FIXED APPLIANCE&#8221; in <code><a href="/docs/linux/man/1-guestfs-internals/">guestfs-internals</a></code>(1). </p>
 <p> For pre-compiled appliances, see also: <a rel="nofollow" href="http://libguestfs.org/download/binaries/appliance/.">http://libguestfs.org/download/binaries/appliance/.</a> </p>
 <p> Patches to port supermin to more Linux distros are welcome.</p>
 <h3>How can I add support for sVirt?</h3>
-<p> <code>Note for Fedora/RHEL users:</code> This configuration is the default starting with Fedora 18 and RHEL 7. If you find any problems, please let us know or file a bug. </p>
+<p> <code>Note for Fedora/RHEL users:</code> This configuration is the default starting with Fedora 18 and RHEL 7. If you find any problems, please let us know or file a bug. </p>
 <p> SVirt provides a hardened appliance using SELinux, making it very hard for a rogue disk image to &#8220;escape&#8221; from the confinement of libguestfs and damage the host (it&#8217;s fair to say that even in standard libguestfs this would be hard, but sVirt provides an extra layer of protection for the host and more importantly protects virtual machines on the same host from each other). </p>
-<p> Currently to enable sVirt you will need libvirt ≥ 0.10.2 (1.0 or later preferred), libguestfs ≥ 1.20, and the SELinux policies from recent Fedora. If you are not running Fedora 18+, you will need to make changes to your SELinux policy &#8211; contact us on the mailing list. </p>
+<p> Currently to enable sVirt you will need libvirt ≥ 0.10.2 (1.0 or later preferred), libguestfs ≥ 1.20, and the SELinux policies from recent Fedora. If you are not running Fedora 18+, you will need to make changes to your SELinux policy &#8211; contact us on the mailing list. </p>
 <p> Once you have the requirements, do: </p>
 <pre><code>
 ./ configure-- with - default - backend = libvirt #libguestfs &gt;= 1.22
@@ -234,7 +234,7 @@ description: "guestfs-faq – libguestfs Frequently Asked Questions (FAQ)"
 </code></pre>
 <p> Set SELinux to Enforcing mode, and sVirt should be used automatically. </p>
 <p> All, or almost all, features of libguestfs should work under sVirt. There is one known shortcoming: <code><a href="/docs/linux/man/1-virt-rescue/">virt-rescue</a></code>(1) will not use libvirt (hence sVirt), but falls back to direct launch of qemu. So you won&#8217;t currently get the benefit of sVirt protection when using virt-rescue. </p>
-<p> You can check if sVirt is being used by enabling libvirtd logging (see <i>/etc/libvirt/libvirtd.log</i>), killing and restarting libvirtd, and checking the log files for &#8220;Setting SELinux context on &#8230;&#8221; messages. </p>
+<p> You can check if sVirt is being used by enabling libvirtd logging (see <i>/etc/libvirt/libvirtd.log</i>), killing and restarting libvirtd, and checking the log files for &#8220;Setting SELinux context on &#8230;&#8221; messages. </p>
 <p> In theory sVirt should support AppArmor, but we have not tried it. It will almost certainly require patching libvirt and writing an AppArmor policy.</p>
 <h3>Libguestfs has a really long list of dependencies!</h3>
 <p> The base library doesn&#8217;t depend on very much, but there are three causes of the long list of other dependencies:</p>
@@ -354,7 +354,7 @@ description: "guestfs-faq – libguestfs Frequently Asked Questions (FAQ)"
 <dd> If the guest is hosted on a live, reachable ESX server, then locate and download the disk image called <i>somename-flat.vmdk</i>. Despite the name, this is a raw disk image, and can be opened by anything. </dd>
 <p> If you have a recent enough version of qemu and libguestfs, then you may be able to access this disk image remotely using either HTTPS or ssh. See &#8220;REMOTE STORAGE&#8221; in <code>guestfs</code>(3).</p>
 <dt>2.</dt>
-<dd> Use VMware’s proprietary vdiskmanager tool to convert the image to raw format.</dd>
+<dd> Use VMware's proprietary vdiskmanager tool to convert the image to raw format.</dd>
 <dt>3.</dt>
 <dd> Use nbdkit with the proprietary VDDK plugin to live export the disk image as an NBD source. This should allow you to read and write the VMDK file.</dd></dl>
 <h3>UFS disks (as used by BSD) cannot be opened.</h3>
@@ -362,8 +362,8 @@ description: "guestfs-faq – libguestfs Frequently Asked Questions (FAQ)"
 <p> You have to pass the right <tt>&quot;ufstype&quot;</tt> mount option when mounting these filesystems. </p>
 <p> See <a rel="nofollow" href="https://www.kernel.org/doc/Documentation/filesystems/ufs.txt">https://www.kernel.org/doc/Documentation/filesystems/ufs.txt</a></p>
 <h3>Windows ReFS</h3>
-<p> Windows ReFS is Microsoft’s ZFS/Btrfs copy. This filesystem has not yet been reverse engineered and implemented in the Linux kernel, and therefore libguestfs doesn&#8217;t support it. At the moment it seems to be very rare &#8220;in the wild&#8221;.</p>
-<h3>Non-ASCII characters don’t appear on VFAT filesystems.</h3>
+<p> Windows ReFS is Microsoft's ZFS/Btrfs copy. This filesystem has not yet been reverse engineered and implemented in the Linux kernel, and therefore libguestfs doesn&#8217;t support it. At the moment it seems to be very rare &#8220;in the wild&#8221;.</p>
+<h3>Non-ASCII characters don't appear on VFAT filesystems.</h3>
 <p> Typical symptoms of this problem:</p>
 <dl>
 <dt>&bull;</dt>
@@ -371,7 +371,7 @@ description: "guestfs-faq – libguestfs Frequently Asked Questions (FAQ)"
 <dt>&bull;</dt>
 <dd> When you list a directory from a VFAT filesystem, filenames appear as question marks.</dd></dl>
 <p> This is a design flaw of the GNU/Linux system. </p>
-<p> VFAT stores long filenames as UTF-16 characters. When opening or returning filenames, the Linux kernel has to translate these to some form of 8 bit string. UTF-8 would be the obvious choice, except for Linux users who persist in using non-UTF-8 locales (the user’s locale is not known to the kernel because it’s a function of libc). </p>
+<p> VFAT stores long filenames as UTF-16 characters. When opening or returning filenames, the Linux kernel has to translate these to some form of 8 bit string. UTF-8 would be the obvious choice, except for Linux users who persist in using non-UTF-8 locales (the user's locale is not known to the kernel because it's a function of libc). </p>
 <p> Therefore you have to tell the kernel what translation you want done when you mount the filesystem. The two methods are the <tt>&quot;iocharset&quot;</tt> parameter (which is not relevant to libguestfs) and the <tt>&quot;utf8&quot;</tt> flag. </p>
 <p> So to use a VFAT filesystem you must add the <tt>&quot;utf8&quot;</tt> flag when mounting. From guestfish, use: </p>
 <pre>
@@ -427,7 +427,7 @@ Shell(guestfish) ln - sf target linkname
 <p> In general, yes. However this is not legal advice &#8211; read the license that comes with libguestfs, and if you have specific questions contact a lawyer. </p>
 <p> In the source tree the license is in the file <tt>&quot;COPYING.LIB&quot;</tt> (LGPLv2+ for the library and bindings) and <tt>&quot;COPYING&quot;</tt> (GPLv2+ for the standalone programs).</p>
 <h2>DEBUGGING LIBGUESTFS</h2>
-<h3>Help, it’s not working!</h3>
+<h3>Help, it's not working!</h3>
 <p> If no libguestfs program seems to work at all, run the program below and paste the <code>complete, unedited</code> output into an email to <tt>&quot;libguestfs&quot;</tt> @ <tt>&quot;redhat.com&quot;</tt>: </p>
 <pre>
  libguestfs-test-tool
@@ -503,11 +503,11 @@ Shell(guestfish) ln - sf target linkname
 </pre>
 <h2>DESIGN/INTERNALS OF LIBGUESTFS</h2>
 <p> See also <code><a href="/docs/linux/man/1-guestfs-internals/">guestfs-internals</a></code>(1).</p>
-<h3>Why don’t you do everything through the FUSE / filesystem interface?</h3>
+<h3>Why don't you do everything through the FUSE / filesystem interface?</h3>
 <p> We offer a command called <code><a href="/docs/linux/man/1-guestmount/">guestmount</a></code>(1) which lets you mount guest filesystems on the host. This is implemented as a FUSE module. Why don&#8217;t we just implement the whole of libguestfs using this mechanism, instead of having the large and rather complicated API? </p>
 <p> The reasons are twofold. Firstly, libguestfs offers API calls for doing things like creating and deleting partitions and logical volumes, which don&#8217;t fit into a filesystem model very easily. Or rather, you could fit them in: for example, creating a partition could be mapped to <tt>&quot;mkdir /fs/hda1&quot;</tt> but then you&#8217;d have to specify some method to choose the size of the partition (maybe <tt>&quot;echo 100M &gt; /fs/hda1/.size&quot;</tt>), and the partition type, start and end sectors etc., but once you&#8217;ve done that the filesystem-based API starts to look more complicated than the call-based API we currently have. </p>
 <p> The second reason is for efficiency. FUSE itself is reasonably efficient, but it does make lots of small, independent calls into the FUSE module. In guestmount these have to be translated into messages to the libguestfs appliance which has a big overhead (in time and round trips). For example, reading a file in 64 KB chunks is inefficient because each chunk would turn into a single round trip. In the libguestfs API it is much more efficient to download an entire file or directory through one of the streaming calls like <tt>&quot;guestfs_download&quot;</tt> or <tt>&quot;guestfs_tar_out&quot;</tt>.</p>
-<h3>Why don’t you do everything through GVFS?</h3>
+<h3>Why don't you do everything through GVFS?</h3>
 <p> The problems are similar to the problems with FUSE. </p>
 <p> GVFS is a better abstraction than POSIX/FUSE. There is an FTP backend for GVFS, which is encouraging because FTP is conceptually similar to the libguestfs API. However the GVFS FTP backend makes multiple simultaneous connections in order to keep interactivity, which we can&#8217;t easily do with libguestfs.</p>
 <h3>Why can I write to the disk, even though I added it read-only?</h3>
@@ -516,22 +516,22 @@ Shell(guestfish) ln - sf target linkname
 <p> There are two reasons for doing it this way: Firstly read-only disks aren&#8217;t possible in many cases (eg. IDE simply doesn&#8217;t support them, so you couldn&#8217;t have an IDE-emulated read-only disk, although this is not common in real libguestfs installations). </p>
 <p> Secondly and more importantly, even if read-only disks were possible, you wouldn&#8217;t want them. Mounting any filesystem that has a journal, even <tt>&quot;mount -o ro&quot;</tt>, causes writes to the filesystem because the journal has to be replayed and metadata updated. If the disk was truly read-only, you wouldn&#8217;t be able to mount a dirty filesystem. </p>
 <p> To make it usable, we create the overlay as a place to temporarily store these writes, and then we discard it afterwards. This ensures that the underlying disk is always untouched. </p>
-<p> Note also that there is a regression test for this when building libguestfs (in <tt>&quot;tests/qemu&quot;</tt>). This is one reason why it’s important for packagers to run the test suite.</p>
+<p> Note also that there is a regression test for this when building libguestfs (in <tt>&quot;tests/qemu&quot;</tt>). This is one reason why it's important for packagers to run the test suite.</p>
 <h3>Does &#8211;ro make all disks read-only?</h3>
 <p> <i>No!</i> The <tt>&quot;--ro&quot;</tt> option only affects disks added on the command line, ie. using <tt>&quot;-a&quot;</tt> and <tt>&quot;-d&quot;</tt> options. </p>
 <p> In guestfish, if you use the <tt>&quot;add&quot;</tt> command, then disk is added read-write (unless you specify the <tt>&quot;readonly:true&quot;</tt> flag explicitly with the command).</p>
 <h3>Can I use guestfish &#8211;ro as a way to backup my virtual machines?</h3>
 <p> Usually this is <i>not</i> a good idea. The question is answered in more detail in this mailing list posting: <a rel="nofollow" href="https://www.redhat.com/archives/libguestfs/2010-August/msg00024.html">https://www.redhat.com/archives/libguestfs/2010-August/msg00024.html</a> </p>
 <p> See also the next question.</p>
-<h3>Why can’t I run fsck on a live filesystem using guestfish &#8211;ro?</h3>
+<h3>Why can't I run fsck on a live filesystem using guestfish &#8211;ro?</h3>
 <p> This command will usually <i>not</i> work: </p>
 <pre>
  guestfish --ro -a /dev/vg/my_root_fs run : fsck /dev/sda
 </pre>
 <p> The reason for this is that qemu creates a snapshot over the original filesystem, but it doesn&#8217;t create a strict point-in-time snapshot. Blocks of data on the underlying filesystem are read by qemu at different times as the fsck operation progresses, with host writes in between. The result is that fsck sees massive corruption (imaginary, not real!) and fails. </p>
-<p> What you have to do is to create a point-in-time snapshot. If it’s a logical volume, use an LVM2 snapshot. If the filesystem is located inside something like a btrfs/ZFS file, use a btrfs/ZFS snapshot, and then run the fsck on the snapshot. In practice you don&#8217;t need to use libguestfs for this &#8212; just run <i>/sbin/fsck</i> directly. </p>
+<p> What you have to do is to create a point-in-time snapshot. If it's a logical volume, use an LVM2 snapshot. If the filesystem is located inside something like a btrfs/ZFS file, use a btrfs/ZFS snapshot, and then run the fsck on the snapshot. In practice you don&#8217;t need to use libguestfs for this &#8212; just run <i>/sbin/fsck</i> directly. </p>
 <p> Creating point-in-time snapshots of host devices and files is outside the scope of libguestfs, although libguestfs can operate on them once they are created.</p>
-<h3>What’s the difference between guestfish and virt-rescue?</h3>
+<h3>What's the difference between guestfish and virt-rescue?</h3>
 <p> A lot of people are confused by the two superficially similar tools we provide: </p>
 <pre>
  $ guestfish --ro -a guest.img
@@ -540,15 +540,15 @@ Shell(guestfish) ln - sf target linkname
  $ virt-rescue --ro guest.img
  &gt;&lt;rescue&gt; /sbin/fsck /dev/sda1
 </pre>
-<p> And the related question which then arises is why you can’t type in full shell commands with all the &#8211;options in guestfish (but you can in <code><a href="/docs/linux/man/1-virt-rescue/">virt-rescue</a></code>(1)). </p>
+<p> And the related question which then arises is why you can't type in full shell commands with all the &#8211;options in guestfish (but you can in <code><a href="/docs/linux/man/1-virt-rescue/">virt-rescue</a></code>(1)). </p>
 <p> <code><a href="/docs/linux/man/1-guestfish/">guestfish</a></code>(1) is a program providing structured access to the <code>guestfs</code>(3) API. It happens to be a nice interactive shell too, but its primary purpose is structured access from shell scripts. Think of it more like a language binding, like Python and other bindings, but for shell. The key differentiating factor of guestfish (and the libguestfs API in general) is the ability to automate changes. </p>
-<p> <code><a href="/docs/linux/man/1-virt-rescue/">virt-rescue</a></code>(1) is a free-for-all freeform way to boot the libguestfs appliance and make arbitrary changes to your VM. It’s not structured, you can&#8217;t automate it, but for making quick ad-hoc fixes to your guests, it can be quite useful. </p>
-<p> But, libguestfs also has a &#8220;backdoor&#8221; into the appliance allowing you to send arbitrary shell commands. It’s not as flexible as virt-rescue, because you can&#8217;t interact with the shell commands, but here it is anyway: </p>
+<p> <code><a href="/docs/linux/man/1-virt-rescue/">virt-rescue</a></code>(1) is a free-for-all freeform way to boot the libguestfs appliance and make arbitrary changes to your VM. It's not structured, you can&#8217;t automate it, but for making quick ad-hoc fixes to your guests, it can be quite useful. </p>
+<p> But, libguestfs also has a &#8220;backdoor&#8221; into the appliance allowing you to send arbitrary shell commands. It's not as flexible as virt-rescue, because you can&#8217;t interact with the shell commands, but here it is anyway: </p>
 <pre>
  &gt;&lt;fs&gt; debug sh &quot;cmd arg1 arg2 ...&quot;
 </pre>
 <p> Note that you should <code>not</code> rely on this. It could be removed or changed in future. If your program needs some operation, please add it to the libguestfs API instead.</p>
-<h3>What’s the deal with guestfish -i?</h3>
+<h3>What's the deal with guestfish -i?</h3>
 <h3>Why does virt-cat only work on a real VM image, but virt-df works on any disk image?</h3>
 <h3>What does no root device found in this operating system image mean?</h3>
 <p> These questions are all related at a fundamental level which may not be immediately obvious. </p>
@@ -583,15 +583,15 @@ Shell(guestfish) ln - sf target linkname
 <h2>DEVELOPERS</h2>
 <h3>Where do I send patches?</h3>
 <p> Please send patches to the libguestfs mailing list <a rel="nofollow" href="https://www.redhat.com/mailman/listinfo/libguestfs.">https://www.redhat.com/mailman/listinfo/libguestfs.</a> You don&#8217;t have to be subscribed, but there will be a delay until your posting is manually approved. </p>
-<p> <code>Please don’t use github pull requests &#8211; they will be ignored</code>. The reasons are (a) we want to discuss and dissect patches on the mailing list, and (b) github pull requests turn into merge commits but we prefer to have a linear history.</p>
+<p> <code>Please don't use github pull requests &#8211; they will be ignored</code>. The reasons are (a) we want to discuss and dissect patches on the mailing list, and (b) github pull requests turn into merge commits but we prefer to have a linear history.</p>
 <h3>How do I propose a feature?</h3>
 <p> Large new features that you intend to contribute should be discussed on the mailing list first (<a rel="nofollow" href="https://www.redhat.com/mailman/listinfo/libguestfs">https://www.redhat.com/mailman/listinfo/libguestfs</a>). This avoids disappointment and wasted work if we don&#8217;t think the feature would fit into the libguestfs project. </p>
-<p> If you want to suggest a useful feature but don’t want to write the code, you can file a bug (see &#8220;GETTING HELP AND REPORTING BUGS&#8221;) with <tt>&quot;RFE: &quot;</tt> at the beginning of the Summary line.</p>
+<p> If you want to suggest a useful feature but don't want to write the code, you can file a bug (see &#8220;GETTING HELP AND REPORTING BUGS&#8221;) with <tt>&quot;RFE: &quot;</tt> at the beginning of the Summary line.</p>
 <h3>Who can commit to libguestfs git?</h3>
 <p> About 5 people have commit access to github. Patches should be posted on the list first and ACKed. The policy for ACKing and pushing patches is outlined here: </p>
 <p> <a rel="nofollow" href="https://www.redhat.com/archives/libguestfs/2012-January/msg00023.html">https://www.redhat.com/archives/libguestfs/2012-January/msg00023.html</a></p>
 <h3>Can I fork libguestfs?</h3>
-<p> Of course you can. Git makes it easy to fork libguestfs. Github makes it even easier. It’s nice if you tell us on the mailing list about forks and the reasons for them.</p>
+<p> Of course you can. Git makes it easy to fork libguestfs. Github makes it even easier. It's nice if you tell us on the mailing list about forks and the reasons for them.</p>
 <h2>MISCELLANEOUS QUESTIONS</h2>
 <h3>Can I monitor the live disk activity of a virtual machine using libguestfs?</h3>
 <p> A common request is to be able to use libguestfs to monitor the live disk activity of a guest, for example, to get notified every time a guest creates a new file. Libguestfs does <i>not</i> work in the way some people imagine, as you can see from this diagram: </p>
@@ -627,7 +627,7 @@ Shell(guestfish) ln - sf target linkname
 <dt>&bull;</dt>
 <dd> Run an agent inside the guest.</dd></dl>
 <p> Nothing helps if the guest is making more fundamental changes (eg. deleting filesystems). For those kinds of things you must relaunch the appliance. </p>
-<p> (Note there is a third problem that you need to use consistent snapshots to really examine live disk images, but that’s a general problem with using libguestfs against any live disk image.)</p>
+<p> (Note there is a third problem that you need to use consistent snapshots to really examine live disk images, but that's a general problem with using libguestfs against any live disk image.)</p>
 <h2>SEE ALSO</h2>
 <p> <code><a href="/docs/linux/man/1-guestfish/">guestfish</a></code>(1), <code>guestfs</code>(3), <a rel="nofollow" href="http://libguestfs.org/.">http://libguestfs.org/.</a></p>
 <h2>AUTHORS</h2>

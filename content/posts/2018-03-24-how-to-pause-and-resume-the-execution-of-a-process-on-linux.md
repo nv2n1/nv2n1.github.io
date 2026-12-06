@@ -37,7 +37,7 @@ For example, to pause a long-running backup job:
 kill -STOP 4521
 ```
 
-Check that it’s stopped:
+Check that it's stopped:
 
 ``` bash
 ps aux | grep 4521
@@ -51,7 +51,7 @@ kill -CONT 4521
 
 ## Using job control from the shell
 
-If you’re running a process in your current shell session, use keyboard shortcuts:
+If you're running a process in your current shell session, use keyboard shortcuts:
 
 - **Ctrl+Z**: Suspend the foreground process (sends SIGSTOP)
 - **bg**: Move the suspended job to the background and resume it

@@ -10,7 +10,7 @@ canonical: /how-to-configure-interface-bonding-in-linux/
 url: /how-to-configure-interface-bonding-in-linux/
 ---
 
-Network bonding aggregates multiple network interfaces into a single logical interface, providing redundancy, load balancing, or increased throughput. The method you use depends on your distribution and whether you’re managing a desktop, workstation, or server environment.
+Network bonding aggregates multiple network interfaces into a single logical interface, providing redundancy, load balancing, or increased throughput. The method you use depends on your distribution and whether you're managing a desktop, workstation, or server environment.
 
 ## NetworkManager (Desktop and Some Servers)
 
@@ -126,7 +126,7 @@ Monitor link changes:
 sudo ip monitor link
 ```
 
-If an interface fails to bond, verify it’s not managed by conflicting services:
+If an interface fails to bond, verify it's not managed by conflicting services:
 
 ``` bash
 nmcli device status
@@ -137,7 +137,7 @@ ip link set eth0 down  # manually bring down if needed
 
 For standard workloads, active-backup mode is reliable and requires no switch configuration. For production clusters needing maximum throughput, 802.3ad with proper switch LACP configuration delivers better performance.
 
-If you’re building low-latency systems (HPC, financial services), consider RDMA over Converged Ethernet (RoCE) alongside bonding for specialized applications, though traditional bonding handles most use cases effectively.
+If you're building low-latency systems (HPC, financial services), consider RDMA over Converged Ethernet (RoCE) alongside bonding for specialized applications, though traditional bonding handles most use cases effectively.
 
 ## Persistent Configuration
 

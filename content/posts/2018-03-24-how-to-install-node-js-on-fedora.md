@@ -10,11 +10,11 @@ canonical: /how-to-install-node-js-on-fedora/
 url: /how-to-install-node-js-on-fedora/
 ---
 
-Node.js is available on Fedora through the DNF package manager and several alternative methods. Here’s how to install it using each approach.
+Node.js is available on Fedora through the DNF package manager and several alternative methods. Here's how to install it using each approach.
 
 ## Method 1: DNF (System Package Manager)
 
-The simplest method: install Node.js directly from Fedora’s repositories:
+The simplest method: install Node.js directly from Fedora's repositories:
 
 ```wp-block-code
 sudo dnf install nodejs npm
@@ -27,7 +27,7 @@ node --version
 npm --version
 ```
 
-Fedora’s repositories typically include a recent but not always latest version of Node.js. For the current LTS or latest release, use one of the alternative methods below.
+Fedora's repositories typically include a recent but not always latest version of Node.js. For the current LTS or latest release, use one of the alternative methods below.
 
 ## Method 2: NodeSource Repository
 
@@ -101,7 +101,7 @@ flatpak install flathub org.freedesktop.Sdk.Extension.node22
 
 ## Global npm Packages Without Sudo
 
-When using DNF-installed Node.js, global npm installs require sudo. Fix this by changing npm’s prefix:
+When using DNF-installed Node.js, global npm installs require sudo. Fix this by changing npm's prefix:
 
 ```wp-block-code
 mkdir ~/.npm-global
@@ -185,4 +185,4 @@ pm2 reload myapp
 pm2 logs myapp
 ```
 
-PM2’s cluster mode spawns multiple Node.js processes across all CPU cores, significantly improving throughput for CPU-bound workloads.
+PM2's cluster mode spawns multiple Node.js processes across all CPU cores, significantly improving throughput for CPU-bound workloads.

@@ -4,7 +4,7 @@ name: "rdrand-gen"
 section: "7"
 letter: "r"
 url: "/docs/linux/man/7-rdrand-gen/"
-description: "rdrand-gen – Generate randomness by using RdRand on Intel’s CPUs."
+description: "rdrand-gen – Generate randomness by using RdRand on Intel's CPUs."
 ---
 
 <p>rdrand-gen &#8211; Generate randomness by using RdRand on Intel&#8217;s CPUs.</p>

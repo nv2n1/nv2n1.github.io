@@ -109,7 +109,7 @@ description: "iso_8859-13 – ISO 8859-13 character set encoded in octal, decima
 <td>240</td>
 <td>160</td>
 <td>A0</td>
-<td ALIGN=center> </td>
+<td ALIGN=center> </td>
 <td>NO-BREAK SPACE
 </td>
 </tr>
@@ -117,7 +117,7 @@ description: "iso_8859-13 – ISO 8859-13 character set encoded in octal, decima
 <td>241</td>
 <td>161</td>
 <td>A1</td>
-<td ALIGN=center>”</td>
+<td ALIGN=center>"</td>
 <td>RIGHT DOUBLE QUOTATION MARK
 </td>
 </tr>
@@ -269,7 +269,7 @@ description: "iso_8859-13 – ISO 8859-13 character set encoded in octal, decima
 <td>264</td>
 <td>180</td>
 <td>B4</td>
-<td ALIGN=center>“</td>
+<td ALIGN=center>"</td>
 <td>LEFT DOUBLE QUOTATION MARK
 </td>
 </tr>
@@ -869,7 +869,7 @@ description: "iso_8859-13 – ISO 8859-13 character set encoded in octal, decima
 <td>377</td>
 <td>255</td>
 <td>FF</td>
-<td ALIGN=center>’</td>
+<td ALIGN=center>'</td>
 <td>RIGHT SINGLE QUOTATION MARK
 </td>
 </tr>

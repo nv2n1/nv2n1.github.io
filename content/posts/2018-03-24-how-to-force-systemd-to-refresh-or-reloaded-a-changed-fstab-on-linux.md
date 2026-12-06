@@ -10,7 +10,7 @@ canonical: /how-to-force-systemd-to-refresh-or-reloaded-a-changed-fstab-on-linux
 url: /how-to-force-systemd-to-refresh-or-reloaded-a-changed-fstab-on-linux/
 ---
 
-When you modify `/etc/fstab`, systemd doesn’t automatically pick up the changes. You need to explicitly tell systemd to reload its configuration and apply the new mount points.
+When you modify `/etc/fstab`, systemd doesn't automatically pick up the changes. You need to explicitly tell systemd to reload its configuration and apply the new mount points.
 
 ### The Basic Reload
 
@@ -32,11 +32,11 @@ After reloading the daemon, you have two main options depending on what you need
 sudo systemctl restart local-fs.target remote-fs.target
 ```
 
-This restarts the local and remote filesystem targets, which will mount any new entries you’ve added to `/etc/fstab`. Use this when you’ve added new mountpoints and want them immediately available.
+This restarts the local and remote filesystem targets, which will mount any new entries you've added to `/etc/fstab`. Use this when you've added new mountpoints and want them immediately available.
 
 **Option 2: Mount specific entries only**
 
-If you’ve only added one or two new entries and don’t want to risk interrupting existing mounts, you can mount them individually:
+If you've only added one or two new entries and don't want to risk interrupting existing mounts, you can mount them individually:
 
 ``` bash
 sudo mount /mountpoint
@@ -52,7 +52,7 @@ Before restarting targets, always validate the `/etc/fstab` syntax:
 sudo findmnt --verify
 ```
 
-This checks for errors in `/etc/fstab` and will report issues like missing directories, invalid options, or duplicate mount points. It’s much safer than discovering problems after a restart.
+This checks for errors in `/etc/fstab` and will report issues like missing directories, invalid options, or duplicate mount points. It's much safer than discovering problems after a restart.
 
 You can also see what systemd intends to mount:
 
@@ -63,7 +63,7 @@ systemctl list-units --type=mount
 
 ### Practical Workflow
 
-Here’s the safe sequence when modifying `/etc/fstab`:
+Here's the safe sequence when modifying `/etc/fstab`:
 
 1.  Edit `/etc/fstab` with your preferred editor
 2.  Run `sudo findmnt --verify` to catch syntax errors
@@ -76,7 +76,7 @@ Here’s the safe sequence when modifying `/etc/fstab`:
 
 **Avoid restarting targets on systems with running services**: restarting `local-fs.target` or `remote-fs.target` can interrupt active mounts and cause services that depend on those filesystems to fail. On servers in production, mount new filesystems individually with `mount` rather than restarting targets.
 
-**For NFS and remote mounts**, if you’re adding new entries to `/etc/fstab`, the `remote-fs.target` restart ensures they’re mounted during boot sequence initialization. However, if the system is already running, individual mounting is safer.
+**For NFS and remote mounts**, if you're adding new entries to `/etc/fstab`, the `remote-fs.target` restart ensures they're mounted during boot sequence initialization. However, if the system is already running, individual mounting is safer.
 
 **Use systemd mount units for better control**: instead of relying solely on `/etc/fstab`, consider creating systemd `.mount` files for complex mount scenarios. This gives you finer control over dependencies and failure handling.
 

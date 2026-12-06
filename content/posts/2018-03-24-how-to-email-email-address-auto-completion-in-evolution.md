@@ -10,26 +10,26 @@ canonical: /how-to-email-email-address-auto-completion-in-evolution/
 url: /how-to-email-email-address-auto-completion-in-evolution/
 ---
 
-GNOME Evolution’s email address auto-completion works by querying your local address books and, optionally, external sources. Here’s how to get it working properly.
+GNOME Evolution's email address auto-completion works by querying your local address books and, optionally, external sources. Here's how to get it working properly.
 
 ## Check Your Address Books
 
 Evolution pulls auto-completion suggestions from multiple sources:
 
-- Personal address book (local contacts you’ve added)
+- Personal address book (local contacts you've added)
 - On This Computer (system-wide contacts)
 - Synced contact sources (Google, CalDAV, CardDAV, LDAP)
 
-To see what address books Evolution is currently using, navigate to **Contacts** in the sidebar and verify which books appear. If you’re missing contacts, they might be in a source that’s not enabled for auto-completion.
+To see what address books Evolution is currently using, navigate to **Contacts** in the sidebar and verify which books appear. If you're missing contacts, they might be in a source that's not enabled for auto-completion.
 
 ## Enable Auto-completion in Preferences
 
 1.  Open **Edit → Preferences**
 2.  Go to the **Composer** section
-3.  Look for the option **“Check for recipients in external address books”** and ensure it’s enabled
+3.  Look for the option **"Check for recipients in external address books"** and ensure it's enabled
 4.  In the same section, you can control which address books Evolution searches during composition
 
-If you’re using Evolution 3.50 or later, there’s also a search ranking option that weights which address books to check first: useful when you have multiple sources.
+If you're using Evolution 3.50 or later, there's also a search ranking option that weights which address books to check first: useful when you have multiple sources.
 
 ## Sync Contacts from Online Accounts
 
@@ -47,7 +47,7 @@ This approach is more reliable than IMAP-only setups because Evolution maintains
 For corporate environments, Evolution can query LDAP directories during composition:
 
 1.  Go to **Preferences → Composer**
-2.  Enable **“Autocomplete from LDAP address books”**
+2.  Enable **"Autocomplete from LDAP address books"**
 3.  Configure your LDAP server details in **Preferences → Calendar and Tasks** (LDAP settings are shared across Evolution)
 
 Common LDAP configuration:
@@ -67,13 +67,13 @@ Common LDAP configuration:
 
 ## Evolution Exchange Support
 
-If you’re using Microsoft Exchange, Evolution’s native EWS (Exchange Web Services) support means auto-completion works directly from your server’s GAL (Global Address List) when properly configured. Set up your Exchange account through **Online Accounts**, and the GAL automatically becomes available during composition.
+If you're using Microsoft Exchange, Evolution's native EWS (Exchange Web Services) support means auto-completion works directly from your server's GAL (Global Address List) when properly configured. Set up your Exchange account through **Online Accounts**, and the GAL automatically becomes available during composition.
 
 ## Performance Tips
 
 - Keep your primary address book under 5000 contacts for snappy auto-completion
 - If using multiple LDAP servers, disable ones you rarely query
-- Evolution’s auto-completion is single-threaded, so very large LDAP queries can briefly freeze the compose window: this is expected behavior
+- Evolution's auto-completion is single-threaded, so very large LDAP queries can briefly freeze the compose window: this is expected behavior
 
 ## 2026 Comprehensive Guide: Best Practices
 

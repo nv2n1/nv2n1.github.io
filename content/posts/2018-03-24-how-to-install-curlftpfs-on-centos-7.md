@@ -55,7 +55,7 @@ For SFTP, use:
 curlftpfs -o allow_other sftp://username@sftp.example.com ~/ftp-mount
 ```
 
-You’ll be prompted for a password if you don’t include it in the URL.
+You'll be prompted for a password if you don't include it in the URL.
 
 List the mounted directory:
 

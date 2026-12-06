@@ -4,7 +4,7 @@ name: "deb-symbols"
 section: "5"
 letter: "d"
 url: "/docs/linux/man/5-deb-symbols/"
-description: "deb-symbols – Debian’s extended shared library information file"
+description: "deb-symbols – Debian's extended shared library information file"
 ---
 
 <p>deb-symbols &#8211; Debian&#8217;s extended shared library information file</p>

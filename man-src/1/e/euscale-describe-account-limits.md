@@ -5,7 +5,7 @@ name: "euscale-describe-account-limits"
 section: "1"
 letter: "e"
 url: "/docs/linux/man/1-euscale-describe-account-limits/"
-description: "euscale-describe-account-limits – Describe your account’s limits on auto-scaling resources"
+description: "euscale-describe-account-limits – Describe your account's limits on auto-scaling resources"
 ---
 
 <p> euscale-describe-account-limits &#8211; Describe your account&#8217;s limits on auto-scaling resources</p>

@@ -36,7 +36,7 @@ fcat[-hRsvV][-f fstype][-i imgtype][-o imgoffset][-b dev_sector_size] path_of_fi
 <dt><code>-V</code></dt>
 <dd> Display version</dd>
 <dt><i>image</i> [<i>images</i>]</dt>
-<dd> The disk or partition <i>image</i> to read, whose format is given with &#8216;<code>-i</code>&#8216;. Multiple <i>image</i> file names can be given if the <i>image</i> is split into multiple segments. If only one <i>image</i> file is given, and its name is the first in a sequence (e.g., as indicated by ending in ’.001’), subsequent <i>image</i> segments will be included automatically.</dd>
+<dd> The disk or partition <i>image</i> to read, whose format is given with &#8216;<code>-i</code>&#8216;. Multiple <i>image</i> file names can be given if the <i>image</i> is split into multiple segments. If only one <i>image</i> file is given, and its name is the first in a sequence (e.g., as indicated by ending in '.001'), subsequent <i>image</i> segments will be included automatically.</dd>
 <dt><i>path_of_file</i></dt>
 <dd> Path of file to extract the contents of. Surround the path in quotes if there is a space in a file or directory name. Use forward slashes.</dd></dl>
 <h2>AUTHOR</h2>

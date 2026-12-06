@@ -4,7 +4,7 @@ name: "scsi_flush_work"
 section: "9"
 letter: "s"
 url: "/docs/linux/man/9-scsi_flush_work/"
-description: "scsi_flush_work – Flush a Scsi_Host’s workqueue."
+description: "scsi_flush_work – Flush a Scsi_Host's workqueue."
 ---
 
 <p>scsi_flush_work &#8211; Flush a Scsi_Host&#8217;s workqueue.</p>

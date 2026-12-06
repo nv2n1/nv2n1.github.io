@@ -10,17 +10,17 @@ canonical: /gnome-3-natural-scrolling-mouse-option-does-not-work/
 url: /gnome-3-natural-scrolling-mouse-option-does-not-work/
 ---
 
-GNOME’s natural scrolling setting can be frustrating, especially when the GUI option is missing or doesn’t apply to your mouse while leaving your touchpad alone. The issue usually comes down to your session type, GNOME version, and how input devices are registered on your system.
+GNOME's natural scrolling setting can be frustrating, especially when the GUI option is missing or doesn't apply to your mouse while leaving your touchpad alone. The issue usually comes down to your session type, GNOME version, and how input devices are registered on your system.
 
 ## Check your session type first
 
-Before troubleshooting, verify whether you’re on Wayland or X11:
+Before troubleshooting, verify whether you're on Wayland or X11:
 
 ``` bash
 echo $XDG_SESSION_TYPE
 ```
 
-This matters significantly. Wayland (the default on Ubuntu 22.04+, Fedora 36+, and modern Arch installs) applies input settings immediately. X11 requires a full logout/login cycle to pick up changes. Knowing which you’re using saves time when testing fixes.
+This matters significantly. Wayland (the default on Ubuntu 22.04+, Fedora 36+, and modern Arch installs) applies input settings immediately. X11 requires a full logout/login cycle to pick up changes. Knowing which you're using saves time when testing fixes.
 
 ## Configure via GNOME Settings
 
@@ -64,14 +64,14 @@ GNOME relies on libinput for input handling. Check how your devices are recogniz
 libinput list-devices
 ```
 
-Look for entries with “Scroll” support. The output includes vendor/product IDs and capabilities:
+Look for entries with "Scroll" support. The output includes vendor/product IDs and capabilities:
 
     Device:           Logitech USB Optical Mouse
     Kernel:           /dev/input/event5
     Scroll:           wheel
       Wheel: ↑ ↓ ←→
 
-If your mouse and touchpad aren’t properly separated in this output, they may not be individually configurable through GNOME settings.
+If your mouse and touchpad aren't properly separated in this output, they may not be individually configurable through GNOME settings.
 
 ## Per-device libinput quirks for fine control
 
@@ -105,7 +105,7 @@ Order matters: libinput matches quirks top-to-bottom, so place more specific dev
 
 ## Troubleshooting common issues
 
-**Settings don’t persist after reboot**
+**Settings don't persist after reboot**
 
 Your distribution may have removed the dconf key entirely. Check if it exists:
 
@@ -113,7 +113,7 @@ Your distribution may have removed the dconf key entirely. Check if it exists:
 dconf list org.gnome.desktop.peripherals.mouse
 ```
 
-If `natural-scroll` is absent, file an issue with your distribution’s GNOME package maintainers. Some minimal builds strip less-common settings.
+If `natural-scroll` is absent, file an issue with your distribution's GNOME package maintainers. Some minimal builds strip less-common settings.
 
 **Both mouse and touchpad behave identically**
 
@@ -125,7 +125,7 @@ gsettings set org.gnome.desktop.peripherals.touchpad natural-scroll true
 gsettings set org.gnome.desktop.peripherals.mouse natural-scroll false
 ```
 
-**Changes don’t apply on Wayland**
+**Changes don't apply on Wayland**
 
 Restart GNOME Shell without logging out:
 
@@ -133,7 +133,7 @@ Restart GNOME Shell without logging out:
 killall -9 gnome-shell
 ```
 
-GNOME Shell restarts automatically. On X11, a full logout/login cycle is necessary since X11 doesn’t hot-reload input settings reliably.
+GNOME Shell restarts automatically. On X11, a full logout/login cycle is necessary since X11 doesn't hot-reload input settings reliably.
 
 **Wavy or unresponsive scrolling**
 
@@ -147,13 +147,13 @@ Look for firmware errors or device initialization failures. Try a different USB 
 
 **dconf changes revert after the next session**
 
-Ensure you’re editing the correct dconf database. Check what’s actually stored:
+Ensure you're editing the correct dconf database. Check what's actually stored:
 
 ``` bash
 dconf list org.gnome.desktop.peripherals.
 ```
 
-If keys don’t appear, rebuild the schema cache:
+If keys don't appear, rebuild the schema cache:
 
 ``` bash
 sudo glib-compile-schemas /usr/share/glib-2.0/schemas/

@@ -10,7 +10,7 @@ canonical: /flushing-iptables-on-fedora/
 url: /flushing-iptables-on-fedora/
 ---
 
-Modern Fedora (29+) uses `firewalld` by default instead of the legacy `iptables` service. If you’re working with an older system or one configured for iptables, the concepts here still apply, but you should first check what’s actually managing your firewall:
+Modern Fedora (29+) uses `firewalld` by default instead of the legacy `iptables` service. If you're working with an older system or one configured for iptables, the concepts here still apply, but you should first check what's actually managing your firewall:
 
 ``` bash
 systemctl status firewalld
@@ -21,7 +21,7 @@ If `firewalld` is active, use `firewall-cmd` instead. For iptables-based systems
 
 ## Understanding iptables tables and chains
 
-iptables organizes rules into tables (filter, nat, mangle, raw) and chains within those tables (INPUT, OUTPUT, FORWARD, etc.). When you flush rules, you’re clearing the in-memory kernel state, but you’ll lose those changes on reboot unless you persist them.
+iptables organizes rules into tables (filter, nat, mangle, raw) and chains within those tables (INPUT, OUTPUT, FORWARD, etc.). When you flush rules, you're clearing the in-memory kernel state, but you'll lose those changes on reboot unless you persist them.
 
 ## Flushing iptables rules
 
@@ -58,9 +58,9 @@ sudo iptables -F -t mangle
 sudo iptables -F -t raw
 ```
 
-## Viewing what you’re flushing
+## Viewing what you're flushing
 
-Before flushing, list the rules to see what you’re about to remove:
+Before flushing, list the rules to see what you're about to remove:
 
 ``` bash
 sudo iptables -L -n

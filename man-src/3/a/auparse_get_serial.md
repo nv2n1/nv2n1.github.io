@@ -5,7 +5,7 @@ name: "auparse_get_serial"
 section: "3"
 letter: "a"
 url: "/docs/linux/man/3-auparse_get_serial/"
-description: "auparse_get_serial – get the event’s serial number"
+description: "auparse_get_serial – get the event's serial number"
 ---
 
 <p> auparse_get_serial &#8211; get the event&#8217;s serial number</p>

@@ -57,7 +57,7 @@ Output:
         [4] => comma
     )
 
-The `+` quantifier in the regex means “one or more of the preceding character.”
+The `+` quantifier in the regex means "one or more of the preceding character."
 
 ## Removing empty strings from results
 
@@ -78,7 +78,7 @@ Output:
         [2] => separated
     )
 
-Without this flag, you’d get empty strings in the array where consecutive delimiters appear.
+Without this flag, you'd get empty strings in the array where consecutive delimiters appear.
 
 ## Splitting by multiple different delimiters
 

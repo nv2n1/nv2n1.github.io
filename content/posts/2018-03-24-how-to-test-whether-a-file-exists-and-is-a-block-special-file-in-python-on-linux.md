@@ -10,7 +10,7 @@ canonical: /how-to-test-whether-a-file-exists-and-is-a-block-special-file-in-pyt
 url: /how-to-test-whether-a-file-exists-and-is-a-block-special-file-in-python-on-linux/
 ---
 
-On Linux, block special files represent hardware devices like hard drives, SSDs, and other block devices. They’re typically found in `/dev` and can be identified using Python’s `stat` module combined with `os.stat()`.
+On Linux, block special files represent hardware devices like hard drives, SSDs, and other block devices. They're typically found in `/dev` and can be identified using Python's `stat` module combined with `os.stat()`.
 
 ## The Standard Approach
 
@@ -27,11 +27,11 @@ except FileNotFoundError:
     print("File does not exist")
 ```
 
-This works by calling `os.stat()` to retrieve file metadata, then checking the mode bits with `stat.S_ISBLK()`. The try-except block handles cases where the path doesn’t exist.
+This works by calling `os.stat()` to retrieve file metadata, then checking the mode bits with `stat.S_ISBLK()`. The try-except block handles cases where the path doesn't exist.
 
 ## Using pathlib (Python 3.4+)
 
-`pathlib.Path` is now the preferred way to handle filesystem paths in modern Python. While it doesn’t have a built-in `.is_block_device()` method, you can still combine it with `stat`:
+`pathlib.Path` is now the preferred way to handle filesystem paths in modern Python. While it doesn't have a built-in `.is_block_device()` method, you can still combine it with `stat`:
 
 ``` python
 from pathlib import Path
@@ -79,9 +79,9 @@ print(check_device_type("/home"))
 
 ## Why Use os.stat Over Alternatives
 
-`os.stat()` is efficient because it makes a single system call and returns all metadata at once. This matters when checking multiple properties, and it’s the foundation for detecting special files in Python.
+`os.stat()` is efficient because it makes a single system call and returns all metadata at once. This matters when checking multiple properties, and it's the foundation for detecting special files in Python.
 
-While `os.path.exists()` works, it doesn’t distinguish between file types. Using `os.stat()` with the `stat` module gives you full control and better performance for device detection.
+While `os.path.exists()` works, it doesn't distinguish between file types. Using `os.stat()` with the `stat` module gives you full control and better performance for device detection.
 
 ## Practical Example: Finding Block Devices
 
@@ -117,7 +117,7 @@ Note that iterating `/dev` may require elevated privileges. Wrap this in appropr
 ## Key Points
 
 - `stat.S_ISBLK()` is the standard, reliable check for block devices
-- `os.stat()` works even if the device isn’t readable, as long as you can stat the node itself
+- `os.stat()` works even if the device isn't readable, as long as you can stat the node itself
 - On systems with restrictive permissions, you may need to run as root to enumerate all devices
 - For sysadmin scripts dealing with storage, combine this check with other tools like `lsblk` or `dmsetup` for complete device information
 

@@ -10,7 +10,7 @@ canonical: /how-to-set-up-firefox-sync/
 url: /how-to-set-up-firefox-sync/
 ---
 
-Firefox Sync lets you keep bookmarks, passwords, history, open tabs, and settings synchronized across all your devices. It’s built on Mozilla’s infrastructure and doesn’t require a separate account beyond your Firefox account.
+Firefox Sync lets you keep bookmarks, passwords, history, open tabs, and settings synchronized across all your devices. It's built on Mozilla's infrastructure and doesn't require a separate account beyond your Firefox account.
 
 ### Prerequisites
 
@@ -45,7 +45,7 @@ All synced data will download automatically once authentication completes.
 By default, Firefox syncs bookmarks, history, passwords, open tabs, and settings. To adjust what syncs:
 
 1.  Go to **Settings** → **Sync** → **Manage Account**
-2.  Under “Choose what to sync,” toggle categories on or off
+2.  Under "Choose what to sync," toggle categories on or off
 3.  Changes take effect immediately
 
 If you disable password syncing but have sensitive credentials stored locally, Firefox keeps them on that device only.
@@ -55,10 +55,10 @@ If you disable password syncing but have sensitive credentials stored locally, F
 View all devices connected to your account:
 
 1.  Go to **Settings** → **Sync** → **Manage Account**
-2.  Look for the “Devices” section
+2.  Look for the "Devices" section
 3.  You can rename devices or disconnect them individually
 
-Disconnecting a device removes it from your sync chain but doesn’t delete local data on that device.
+Disconnecting a device removes it from your sync chain but doesn't delete local data on that device.
 
 ### Signing Out of Sync
 
@@ -71,11 +71,11 @@ Local data remains intact. To delete all sync data from your account entirely, y
 
 ### Troubleshooting Common Issues
 
-**Sync not starting**: Check your internet connection and ensure you’re using the correct Firefox Account credentials. Try signing out and back in.
+**Sync not starting**: Check your internet connection and ensure you're using the correct Firefox Account credentials. Try signing out and back in.
 
-**Password sync not working**: Verify that “Passwords” is enabled in sync settings. On some systems, OS-level credential managers may interfere: check Firefox’s password manager settings.
+**Password sync not working**: Verify that "Passwords" is enabled in sync settings. On some systems, OS-level credential managers may interfere: check Firefox's password manager settings.
 
-**Data not appearing on new device**: Wait a few minutes for the initial sync to complete. If devices don’t sync within 10 minutes, sign out and sign back in on the problem device.
+**Data not appearing on new device**: Wait a few minutes for the initial sync to complete. If devices don't sync within 10 minutes, sign out and sign back in on the problem device.
 
 **Device verification fails**: Check your email for verification messages. Spam filters sometimes catch these: whitelist accounts@firefox.com.
 

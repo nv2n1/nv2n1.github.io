@@ -46,7 +46,7 @@ The cleanest approach is the `hdfs dfsadmin` command:
 hdfs dfsadmin -saveNamespace
 ```
 
-This initiates a checkpoint and saves the namespace. It’s a safe operation that won’t interrupt normal cluster operations.
+This initiates a checkpoint and saves the namespace. It's a safe operation that won't interrupt normal cluster operations.
 
 For checking the current namespace state before forcing a checkpoint:
 
@@ -93,7 +93,7 @@ hdfs haadmin -getServiceState nn1
 hdfs dfsadmin -saveNamespace
 ```
 
-Ensure you’re connecting to the active NameNode before running `saveNamespace`.
+Ensure you're connecting to the active NameNode before running `saveNamespace`.
 
 ## Performance Considerations
 
@@ -107,11 +107,11 @@ If edit logs exceed 500MB, a checkpoint becomes urgent for recovery speed. Perfo
 
 ## Common Issues
 
-**“Checkpoint already in progress”**: Wait for the previous checkpoint to complete. Check Secondary NameNode status in the web UI.
+**"Checkpoint already in progress"**: Wait for the previous checkpoint to complete. Check Secondary NameNode status in the web UI.
 
 **Slow checkpoint on large clusters**: This is normal. The Secondary NameNode needs time to download, merge, and re-upload the fsimage. For multi-terabyte namespaces, expect 5-15 minutes.
 
-**Edit logs not shrinking after checkpoint**: Verify the Secondary NameNode successfully uploaded the new fsimage by checking its logs for “Upload successful” messages. If missing, check network connectivity and storage space on both NameNode and Secondary NameNode.
+**Edit logs not shrinking after checkpoint**: Verify the Secondary NameNode successfully uploaded the new fsimage by checking its logs for "Upload successful" messages. If missing, check network connectivity and storage space on both NameNode and Secondary NameNode.
 
 ## Safe Practices
 

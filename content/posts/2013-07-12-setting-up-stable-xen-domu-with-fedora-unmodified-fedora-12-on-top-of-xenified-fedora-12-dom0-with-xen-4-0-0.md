@@ -26,7 +26,7 @@ Note: Modern `dd` handles larger block sizes efficiently. Adjust `bs` based on y
 
 ## Network Installation
 
-Download the pxeboot kernel and initrd from Fedora’s archive repository:
+Download the pxeboot kernel and initrd from Fedora's archive repository:
 
 ``` bash
 cd /lhome/xen/f12install/

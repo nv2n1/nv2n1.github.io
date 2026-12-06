@@ -10,7 +10,7 @@ canonical: /vim-as-thunderbirds-external-editor-in-linux/
 url: /vim-as-thunderbirds-external-editor-in-linux/
 ---
 
-Thunderbird’s built-in compose window is functional but limited. Using Vim as an external editor gives you the full power of modal editing and your customizations for email composition.
+Thunderbird's built-in compose window is functional but limited. Using Vim as an external editor gives you the full power of modal editing and your customizations for email composition.
 
 ## Prerequisites
 
@@ -22,7 +22,7 @@ You have two main approaches: use a graphical Vim variant, or invoke Vim in a te
 
 ### Option 1: Using gvim (simpler)
 
-If you have gvim installed, configuration is straightforward. In External Editor’s preferences, set the text editor command to:
+If you have gvim installed, configuration is straightforward. In External Editor's preferences, set the text editor command to:
 
     gvim -f
 
@@ -30,7 +30,7 @@ The `-f` flag keeps gvim in the foreground, blocking Thunderbird until you save 
 
 ### Option 2: Using Vim in a terminal (recommended)
 
-If you prefer the terminal version, you’ll need a wrapper script since Vim alone won’t work reliably with Thunderbird’s IPC mechanism.
+If you prefer the terminal version, you'll need a wrapper script since Vim alone won't work reliably with Thunderbird's IPC mechanism.
 
 Create a script called `callvim` in a directory on your PATH (e.g., `~/bin/`):
 
@@ -55,11 +55,11 @@ Make it executable:
 chmod +x ~/bin/callvim
 ```
 
-Then in External Editor’s preferences, set the text editor command to:
+Then in External Editor's preferences, set the text editor command to:
 
     callvim
 
-The script uses `xterm` by default (widely available), but you can replace it with `alacritty`, `foot`, or your preferred terminal if it’s faster or better integrated with your desktop.
+The script uses `xterm` by default (widely available), but you can replace it with `alacritty`, `foot`, or your preferred terminal if it's faster or better integrated with your desktop.
 
 ## Using Vim in Thunderbird
 
@@ -125,10 +125,10 @@ endfunction
 
 ## Troubleshooting
 
-**Editor doesn’t open**: Verify the command path is correct by running it directly in a terminal with a test file.
+**Editor doesn't open**: Verify the command path is correct by running it directly in a terminal with a test file.
 
 **Thunderbird hangs**: Make sure your wrapper script blocks until Vim exits. Avoid background processes or detached terminals.
 
-**Character encoding issues**: Thunderbird defaults to UTF-8 for modern email. Vim’s default settings handle this, but if you see garbled text, check your locale and Vim’s `fileencoding` setting.
+**Character encoding issues**: Thunderbird defaults to UTF-8 for modern email. Vim's default settings handle this, but if you see garbled text, check your locale and Vim's `fileencoding` setting.
 
-**Terminal doesn’t appear**: On some X11 systems, use `gnome-terminal -- vim "$@"` instead of xterm, or switch to a lightweight terminal like Alacritty for better startup time.
+**Terminal doesn't appear**: On some X11 systems, use `gnome-terminal -- vim "$@"` instead of xterm, or switch to a lightweight terminal like Alacritty for better startup time.

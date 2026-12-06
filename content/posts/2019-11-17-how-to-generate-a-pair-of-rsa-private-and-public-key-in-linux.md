@@ -20,7 +20,7 @@ OpenSSL is bundled with virtually all distributions. Check your version:
 openssl version
 ```
 
-If it’s missing:
+If it's missing:
 
 ``` bash
 # Ubuntu/Debian
@@ -57,12 +57,12 @@ Always protect your private key with a passphrase. Add the `-aes256` flag:
 openssl genpkey -algorithm RSA -out private_key.pem -pkeyopt rsa_keygen_bits:4096 -aes256
 ```
 
-You’ll be prompted twice:
+You'll be prompted twice:
 
     Enter PEM pass phrase:
     Verifying - Enter PEM pass phrase:
 
-Without encryption, anyone with filesystem access can use your key. Store passphrases in a password manager or secure vault: you’ll need it every time you use the key.
+Without encryption, anyone with filesystem access can use your key. Store passphrases in a password manager or secure vault: you'll need it every time you use the key.
 
 ## Extract the Public Key
 
@@ -72,7 +72,7 @@ Generate the corresponding public key from your encrypted (or unencrypted) priva
 openssl pkey -in private_key.pem -pubout -out public_key.pem
 ```
 
-If your private key is encrypted, you’ll be prompted for the passphrase. The `pkey` command transparently handles both PKCS#1 and PKCS#8 formats. To remove or change the passphrase on an existing key, see [Decrypting Password-Protected RSA Private Keys](/how-to-decrypt-a-password-protected-rsa-private-key/).
+If your private key is encrypted, you'll be prompted for the passphrase. The `pkey` command transparently handles both PKCS#1 and PKCS#8 formats. To remove or change the passphrase on an existing key, see [Decrypting Password-Protected RSA Private Keys](/how-to-decrypt-a-password-protected-rsa-private-key/).
 
 ## Inspect Your Keys
 
@@ -155,7 +155,7 @@ On target servers, ensure `~/.ssh/authorized_keys` contains your public key and 
 chmod 600 ~/.ssh/authorized_keys
 ```
 
-Note: If you prefer using `ssh-keygen` instead, it generates keys in OpenSSH format by default. Either tool works, but OpenSSL’s `pkey` command integrates better with certificate and CSR workflows.
+Note: If you prefer using `ssh-keygen` instead, it generates keys in OpenSSH format by default. Either tool works, but OpenSSL's `pkey` command integrates better with certificate and CSR workflows.
 
 ## Create TLS Certificate Signing Requests
 
@@ -171,7 +171,7 @@ Create a certificate signing request (CSR) to submit to a certificate authority:
 openssl req -new -key server.key -out server.csr
 ```
 
-You’ll be prompted for certificate details: country, organization, common name (domain), and other fields. Fill them accurately: the CA will verify them.
+You'll be prompted for certificate details: country, organization, common name (domain), and other fields. Fill them accurately: the CA will verify them.
 
 ## Verify Key Pair Consistency
 
@@ -182,7 +182,7 @@ openssl rsa -in private_key.pem -noout -modulus | openssl md5
 openssl rsa -in public_key.pem -pubin -noout -modulus | openssl md5
 ```
 
-Both commands must produce identical MD5 hashes. If they differ, the keys don’t belong together and you’ve likely mixed up key files.
+Both commands must produce identical MD5 hashes. If they differ, the keys don't belong together and you've likely mixed up key files.
 
 ## Convert Between Key Formats
 
@@ -228,6 +228,6 @@ sudo dnf install rng-tools
 sudo systemctl start rngd
 ```
 
-**Incompatible format errors**: If legacy tools reject your key, try the PKCS#1 conversion above or verify the tool’s documentation for supported formats.
+**Incompatible format errors**: If legacy tools reject your key, try the PKCS#1 conversion above or verify the tool's documentation for supported formats.
 
-**Can’t read encrypted key**: Ensure the passphrase is entered correctly. If you’ve forgotten it, the key is effectively lost: generate a new one.
+**Can't read encrypted key**: Ensure the passphrase is entered correctly. If you've forgotten it, the key is effectively lost: generate a new one.

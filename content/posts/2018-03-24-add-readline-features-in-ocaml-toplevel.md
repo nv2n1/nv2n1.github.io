@@ -110,7 +110,7 @@ rlwrap -f ~/.rlwrap/ocaml_completions ocaml
 
 - **Daily development**: Use **utop**. The syntax highlighting and intelligent completion pay for themselves immediately.
 - **Quick scripts or testing**: Use **rlwrap ocaml** for lightweight line editing without extra dependencies.
-- **Vanilla toplevel**: Only if you’re constrained by environment or need exact default behavior.
+- **Vanilla toplevel**: Only if you're constrained by environment or need exact default behavior.
 
 Most modern OCaml workflows rely on utop within editor integrations (VS Code, Vim, Emacs) rather than standalone toplevel sessions anyway, but for interactive exploration, utop remains the standard choice.
 

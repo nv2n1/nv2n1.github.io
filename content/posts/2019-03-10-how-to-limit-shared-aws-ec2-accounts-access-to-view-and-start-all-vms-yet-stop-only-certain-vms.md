@@ -26,7 +26,7 @@ Users belong to groups, policies attach to groups, and policies use conditions t
 
 ## Creating the Policies
 
-You’ll need two policies: one for listing and starting instances, and one for stopping only tagged dev instances. Create these via the AWS Console (IAM → Policies → Create Policy) or using the AWS CLI.
+You'll need two policies: one for listing and starting instances, and one for stopping only tagged dev instances. Create these via the AWS Console (IAM → Policies → Create Policy) or using the AWS CLI.
 
 ### Policy 1: ListAndStartInstances
 
@@ -69,7 +69,7 @@ This policy allows describing all EC2 resources and starting any instance:
 }
 ```
 
-The first statement allows starting instances on any instance resource. The second statement grants read-only describe permissions on EC2 resources so users can see what they’re working with.
+The first statement allows starting instances on any instance resource. The second statement grants read-only describe permissions on EC2 resources so users can see what they're working with.
 
 ### Policy 2: StopDevInstances
 
@@ -135,7 +135,7 @@ Via the AWS Console:
 
 1.  Navigate to IAM → User groups → Create group
 2.  Enter group name: `developers`
-3.  Click “Add permissions” → “Attach policies”
+3.  Click "Add permissions" → "Attach policies"
 4.  Search for and select `ListAndStartInstances` and `StopDevInstances`
 5.  Create the group
 
@@ -153,7 +153,7 @@ aws iam attach-group-policy --group-name developers \
 
 ## Adding Users to the Group
 
-Create users if they don’t exist:
+Create users if they don't exist:
 
 ``` bash
 aws iam create-user --user-name alice.smith
@@ -189,13 +189,13 @@ If a user gets `UnauthorizedOperation` when stopping a production instance, the 
 
 ## Important Considerations
 
-**Tag consistency:** Tag every instance consistently. If an instance lacks the `Environment` tag, users with this policy won’t be able to stop it even if they should. Use AWS Config rules to enforce tagging at instance creation:
+**Tag consistency:** Tag every instance consistently. If an instance lacks the `Environment` tag, users with this policy won't be able to stop it even if they should. Use AWS Config rules to enforce tagging at instance creation:
 
 ``` bash
 aws configservice put-config-rule --config-rule file://tag-enforcement-rule.json
 ```
 
-**Reboot vs Stop:** This policy doesn’t allow `ec2:RebootInstances`. If users need to reboot production instances, add a third policy:
+**Reboot vs Stop:** This policy doesn't allow `ec2:RebootInstances`. If users need to reboot production instances, add a third policy:
 
 ``` json
 {
@@ -208,7 +208,7 @@ aws configservice put-config-rule --config-rule file://tag-enforcement-rule.json
 
 **Cross-region deployments:** The ARN `arn:aws:ec2:*:*:instance/*` applies to all regions. To restrict by region, use `arn:aws:ec2:us-east-1:ACCOUNT-ID:instance/*` instead.
 
-**Cross-account access:** If using cross-account access, users assume roles via the CLI with `--role-arn`. The policies attach to the IAM role the same way, but the role’s trust relationship must allow the cross-account principal.
+**Cross-account access:** If using cross-account access, users assume roles via the CLI with `--role-arn`. The policies attach to the IAM role the same way, but the role's trust relationship must allow the cross-account principal.
 
 **Deny statements for extra safety:** Consider adding an explicit deny for production instance stops at the account or organization level to catch misconfigured policies:
 

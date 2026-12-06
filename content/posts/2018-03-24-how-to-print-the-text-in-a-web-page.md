@@ -14,7 +14,7 @@ Copying webpage content directly into a document often produces poor formatting,
 
 ## Browser Print Dialog (Native)
 
-Most modern browsers have built-in print functionality that’s worth trying first:
+Most modern browsers have built-in print functionality that's worth trying first:
 
 1.  Open the page in your browser
 2.  Press `Ctrl+P` (Linux/Windows) or `Cmd+P` (macOS)
@@ -23,7 +23,7 @@ Most modern browsers have built-in print functionality that’s worth trying fir
     - **Background graphics**: Toggle to include/exclude images
     - **Scale**: Adjust to fit content properly
     - **Headers/footers**: Disable if not needed
-4.  Select “Save as PDF” instead of printing to paper: gives you a reusable file
+4.  Select "Save as PDF" instead of printing to paper: gives you a reusable file
 
 Modern browsers like Firefox and Chrome handle this reasonably well, but results vary by page structure.
 
@@ -110,7 +110,7 @@ with sync_playwright() as p:
 
 To print only specific parts of a page:
 
-- **Select manually**: Highlight the content you want, then in the print dialog select “Selection only”
+- **Select manually**: Highlight the content you want, then in the print dialog select "Selection only"
 - **Browser extensions**: Tools like Print Friendly & PDF add browser buttons for quick formatting adjustments
 - **JavaScript**: Web developers can use `window.print()` with conditional CSS to show/hide elements
 

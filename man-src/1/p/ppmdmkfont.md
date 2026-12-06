@@ -5,7 +5,7 @@ name: "ppmdmkfont"
 section: "1"
 letter: "p"
 url: "/docs/linux/man/1-ppmdmkfont/"
-description: "ppmdmkfont – Create Ppmdfont ‘standard’."
+description: "ppmdmkfont – Create Ppmdfont 'standard'."
 ---
 
 <p> ppmdmkfont &#8211; Create Ppmdfont &#8216;standard&#8217;.</p>

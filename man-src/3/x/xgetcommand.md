@@ -4,7 +4,7 @@ name: "xgetcommand"
 section: "3"
 letter: "x"
 url: "/docs/linux/man/3-xgetcommand/"
-description: "XSetCommand, XGetCommand – set or read a window’s WM_COMMAND property"
+description: "XSetCommand, XGetCommand – set or read a window's WM_COMMAND property"
 ---
 
 <p>XSetCommand, XGetCommand &#8211; set or read a window&#8217;s WM_COMMAND property </p>

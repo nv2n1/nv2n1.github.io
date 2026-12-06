@@ -271,7 +271,7 @@ description: "guestfs-release-notes – libguestfs Release Notes"
 <p> Use gnulib <tt>&quot;set_nonblocking_flag&quot;</tt> wrapper instead of calling <code><a href="/docs/linux/man/2-fcntl/">fcntl</a></code>(2) with <tt>&quot;O_NONBLOCK&quot;</tt> (Eric Blake). Similarly <tt>&quot;set_cloexec_flag&quot;</tt>. </p>
 <p> Fix memory leak in XFS version of <tt>&quot;guestfs_vfs_minimum_size&quot;</tt> (Pino Toscano). </p>
 <p> Valgrind checks now run on the virt-p2v binary. </p>
-<p> Unicode single quotes (<tt>&quot;‘’&quot;</tt>) and now used in place of <tt>''</tt> or <tt>`'</tt> throughout the code and documentation. Similarly for <tt>&quot;’s&quot;</tt> instead of <tt>&quot;'s&quot;</tt>. </p>
+<p> Unicode single quotes (<tt>&quot;''&quot;</tt>) and now used in place of <tt>''</tt> or <tt>`'</tt> throughout the code and documentation. Similarly for <tt>&quot;'s&quot;</tt> instead of <tt>&quot;'s&quot;</tt>. </p>
 <p> The <tt>&quot;is_zero&quot;</tt> function has been reimplemented for greater speed (Eric Blake). </p>
 <p> In the direct backend, virtio-blk support has been removed. Virtio-scsi is now the only supported way to add disks. </p>
 <p> Generator string parameter and return types have been rationalised so there are only two types (<tt>&quot;String&quot;</tt>, <tt>&quot;StringList&quot;</tt>) with many subtypes eg. <tt>&quot;FileIn&quot;</tt> becomes <tt>&quot;String (FileIn, ...)&quot;</tt>. </p>
@@ -281,7 +281,7 @@ description: "guestfs-release-notes – libguestfs Release Notes"
 <p> The <tt>&quot;direct&quot;</tt> backend can now run QMP queries against the QEMU binary, enhancing the kinds of information we can detect. In addition the code to query QEMU has been made more robust for handling multiple parallel queries of different versions of QEMU. </p>
 <p> OCaml Augeas bindings are bundled under <i>common/mlaugeas</i>. The long term plan is to remove this and use system ocaml-augeas when it is more widely available in distros (Pino Toscano). </p>
 <p> All OCaml modules (<tt>&quot;*.ml&quot;</tt> files) are now required to have an interface file (<tt>&quot;*.mli&quot;</tt>). If they don&#8217;t export anything then the interface will be empty except for comments. </p>
-<p> Certain OCaml features in OCaml ≥ 4.01 are used throughout the code, including replacing ‘{ field = field }’ with ‘{ field }’. </p>
+<p> Certain OCaml features in OCaml ≥ 4.01 are used throughout the code, including replacing '{ field = field }' with '{ field }'. </p>
 <p> Virt-builder <tt>&quot;make-template&quot;</tt> utility now uses the <tt>&quot;virt-install --transient&quot;</tt> option so that we should never need to clean up left over domains after a crash. It also saves kickstarts and virt-install commands, which are committed to git for future reference. </p>
 <p> <i>/dev/shm</i> is now created in the appliance (Nicolas Hicher). </p>
 <p> In verbose mode on Fedora guests, virt-customize will now use <tt>&quot;dnf --verbose&quot;</tt> enabling better debugging output. </p>
@@ -297,7 +297,7 @@ description: "guestfs-release-notes – libguestfs Release Notes"
 <dt><a rel="nofollow" href="https://bugzilla.redhat.com/1536765">https://bugzilla.redhat.com/1536765</a></dt>
 <dd> Libguestfs Perl bindings can leak a small amount of memory on error</dd>
 <dt><a rel="nofollow" href="https://bugzilla.redhat.com/1536763">https://bugzilla.redhat.com/1536763</a></dt>
-<dd> libguestfs Lua bindings use <code>strerror()</code>, which isn’t thread safe</dd>
+<dd> libguestfs Lua bindings use <code>strerror()</code>, which isn't thread safe</dd>
 <dt><a rel="nofollow" href="https://bugzilla.redhat.com/1536603">https://bugzilla.redhat.com/1536603</a></dt>
 <dd> man page makes no mention of using &#8216;&#8211;&#8216; when trying to change exit on error behavior</dd>
 <dt><a rel="nofollow" href="https://bugzilla.redhat.com/1525241">https://bugzilla.redhat.com/1525241</a></dt>
@@ -762,9 +762,9 @@ description: "guestfs-release-notes – libguestfs Release Notes"
 <p> A safe wrapper around <code><a href="/docs/linux/man/2-waitpid/">waitpid</a></code>(2) has been added which handles <tt>&quot;INTR&quot;</tt> properly. </p>
 <p> <tt>&quot;podwrapper.pl&quot;</tt> (used to generate the manual pages) now stops if any POD error is found. A new script called <tt>&quot;podcheck.pl&quot;</tt> does cross-checking of <i>&#8211;help</i> output, tool options and manual pages. </p>
 <p> All version numbers in the library (eg. versions of qemu, versions of libvirt, versions of guest operating systems) are unified in a single file <i>src/version.c</i> (Pino Toscano). </p>
-<p> On Windows guests, virt-customize will use the vendor-neutral path <tt>&quot;C:\Program Files\Guestfs\Firstboot&quot;</tt> to store firstboot scripts. Previously it used <tt>&quot;C:\Program Files\Red Hat\Firstboot&quot;</tt>. This change should be invisible to the scripts themselves. (Cédric Bosdonnat) </p>
+<p> On Windows guests, virt-customize will use the vendor-neutral path <tt>&quot;C:\Program Files\Guestfs\Firstboot&quot;</tt> to store firstboot scripts. Previously it used <tt>&quot;C:\Program Files\Red Hat\Firstboot&quot;</tt>. This change should be invisible to the scripts themselves. (Cédric Bosdonnat) </p>
 <p> On Linux guests, the firstboot services generated by virt-builder <i>&#8211;firstboot</i> etc have been renamed to <tt>&quot;guestfs-firstboot&quot;</tt> (Pino Toscano). </p>
-<p> There is now a common <tt>&quot;debug&quot;</tt> function used by all OCaml tools, replacing previous code which did <tt>&quot;if verbose () then printf ...&quot;</tt>. </p>
+<p> There is now a common <tt>&quot;debug&quot;</tt> function used by all OCaml tools, replacing previous code which did <tt>&quot;if verbose () then printf ...&quot;</tt>. </p>
 <p> virt-p2v copies files it needs over to the virt-v2v conversion server using <code><a href="/docs/linux/man/1-scp/">scp</a></code>(1), instead of trying to send them via the shell session. This should improve reliability and should be a completely transparent to end users. </p>
 <p> All code in <i>mllib</i> is now built into a single <tt>&quot;mllib.cma&quot;</tt> or <tt>&quot;mllib.cmxa&quot;</tt> library. All code in <i>customize</i> is now built into a single <tt>&quot;customize.cma&quot;</tt> or <tt>&quot;customize.cmxa&quot;</tt> library. This simplifies the build of the OCaml tools. </p>
 <p> <code><a href="/docs/linux/man/8-lvmetad/">lvmetad</a></code>(8) is now used in the appliance when available (Pino Toscano). </p>
@@ -1057,7 +1057,7 @@ description: "guestfs-release-notes – libguestfs Release Notes"
 <dt><a rel="nofollow" href="https://bugzilla.redhat.com/1256405">https://bugzilla.redhat.com/1256405</a></dt>
 <dd> virt-builder created Fedora 22 32bit disk image cannot be updated</dd>
 <dt><a rel="nofollow" href="https://bugzilla.redhat.com/1256222">https://bugzilla.redhat.com/1256222</a></dt>
-<dd> virt-p2v no GUI mode:error opening control connection to <tt>$ip:22:unexpected</tt> …rompt</dd>
+<dd> virt-p2v no GUI mode:error opening control connection to <tt>$ip:22:unexpected</tt> ...rompt</dd>
 <dt><a rel="nofollow" href="https://bugzilla.redhat.com/1251909">https://bugzilla.redhat.com/1251909</a></dt>
 <dd> Option -oa preallocated -of qcow2 of virt-v2v didn&#8217;t work efficiently</dd>
 <dt><a rel="nofollow" href="https://bugzilla.redhat.com/1250715">https://bugzilla.redhat.com/1250715</a></dt>
@@ -1313,7 +1313,7 @@ description: "guestfs-release-notes – libguestfs Release Notes"
 <dt><a rel="nofollow" href="https://bugzilla.redhat.com/1229305">https://bugzilla.redhat.com/1229305</a></dt>
 <dd> virt-sysprep at cleanup deletes /var/spool/at/.SEQ which results in failing at</dd>
 <dt><a rel="nofollow" href="https://bugzilla.redhat.com/1226794">https://bugzilla.redhat.com/1226794</a></dt>
-<dd> &#8220;Doing conversion……&#8221; still shows after cancel the conversion from virt-p2v client</dd>
+<dd> &#8220;Doing conversion......&#8221; still shows after cancel the conversion from virt-p2v client</dd>
 <dt><a rel="nofollow" href="https://bugzilla.redhat.com/1215042">https://bugzilla.redhat.com/1215042</a></dt>
 <dd> Memory leak in virNetSocketNewConnectUNIX</dd>
 <dt><a rel="nofollow" href="https://bugzilla.redhat.com/1213324">https://bugzilla.redhat.com/1213324</a></dt>
@@ -1572,7 +1572,7 @@ description: "guestfs-release-notes – libguestfs Release Notes"
 <dt><a rel="nofollow" href="https://bugzilla.redhat.com/1146275">https://bugzilla.redhat.com/1146275</a></dt>
 <dd> regression setting root password with virt-builder/virt-customize</dd>
 <dt><a rel="nofollow" href="https://bugzilla.redhat.com/1146017">https://bugzilla.redhat.com/1146017</a></dt>
-<dd> virt-v2v -v -x during windows guest conversion will hang at hivex: hivex_open: used block id ……</dd>
+<dd> virt-v2v -v -x during windows guest conversion will hang at hivex: hivex_open: used block id ......</dd>
 <dt><a rel="nofollow" href="https://bugzilla.redhat.com/1145995">https://bugzilla.redhat.com/1145995</a></dt>
 <dd> Improve the error info when converting windows guest with unclean file system</dd>
 <dt><a rel="nofollow" href="https://bugzilla.redhat.com/1145916">https://bugzilla.redhat.com/1145916</a></dt>
@@ -1586,7 +1586,7 @@ description: "guestfs-release-notes – libguestfs Release Notes"
 <dt><a rel="nofollow" href="https://bugzilla.redhat.com/1143949">https://bugzilla.redhat.com/1143949</a></dt>
 <dd> virt-customize option &#8216;&#8211;password-crypto&#8217; do not work</dd>
 <dt><a rel="nofollow" href="https://bugzilla.redhat.com/1143887">https://bugzilla.redhat.com/1143887</a></dt>
-<dd> Warning shows when converting guests to rhev:chown: changing ownership of ‘/tmp/v2v.u48xag/*.ovf’: Invalid argument</dd>
+<dd> Warning shows when converting guests to rhev:chown: changing ownership of '/tmp/v2v.u48xag/*.ovf': Invalid argument</dd>
 <dt><a rel="nofollow" href="https://bugzilla.redhat.com/1143883">https://bugzilla.redhat.com/1143883</a></dt>
 <dd> warning shows when converting rhel7 guest:virt-v2v:could not update grub2 console: aug_get: no matching node (ignored)</dd>
 <dt><a rel="nofollow" href="https://bugzilla.redhat.com/1143866">https://bugzilla.redhat.com/1143866</a></dt>
@@ -1710,7 +1710,7 @@ description: "guestfs-release-notes – libguestfs Release Notes"
 <dt>Denial of service when inspecting disk images with corrupt btrfs volumes</dt>
 <dd> It was possible to crash libguestfs (and programs that use libguestfs as a library) by presenting a disk image containing a corrupt btrfs volume. </dd>
 <p> This was caused by a NULL pointer dereference causing a denial of service, and is not thought to be exploitable any further. </p>
-<p> See commit d70ceb4cbea165c960710576efac5a5716055486 for the fix. This fix is included in libguestfs stable branches ≥ 1.26.0, ≥ 1.24.6 and ≥ 1.22.8, and also in RHEL ≥ 7.0. Earlier versions of libguestfs are not vulnerable.</p>
+<p> See commit d70ceb4cbea165c960710576efac5a5716055486 for the fix. This fix is included in libguestfs stable branches ≥ 1.26.0, ≥ 1.24.6 and ≥ 1.22.8, and also in RHEL ≥ 7.0. Earlier versions of libguestfs are not vulnerable.</p>
 <dt>Better generation of random root passwords and random seeds</dt>
 <dd> When generating random root passwords and random seeds, two bugs were fixed which are possibly security related. Firstly we no longer read excessive bytes from <i>/dev/urandom</i> (most of which were just thrown away). Secondly we changed the code to avoid modulo bias. These issues were not thought to be exploitable. (Both changes suggested by Edwin Török)</dd></dl>
 <h3>API</h3>
@@ -2013,7 +2013,7 @@ description: "guestfs-release-notes – libguestfs Release Notes"
 <p> <i>Language bindings</i> </p>
 <p> The Java API now supports events. </p>
 <p> The Python object now inherits from the <tt>&quot;object&quot;</tt> base class. </p>
-<p> Python methods which previously returned lists of tuples can now be made to return a Python dict. For backwards compatibility, you have to enable this by using the constructor option <tt>&quot;guestfs.GuestFS (python_return_dict=True)&quot;</tt>. </p>
+<p> Python methods which previously returned lists of tuples can now be made to return a Python dict. For backwards compatibility, you have to enable this by using the constructor option <tt>&quot;guestfs.GuestFS (python_return_dict=True)&quot;</tt>. </p>
 <p> The PHP bindings are now tested properly, and have had multiple fixes. </p>
 <p> The long-deprecated Perl <tt>&quot;Sys::Guestfs::Lib&quot;</tt> library has been removed. <a rel="nofollow" href="https://www.redhat.com/archives/libguestfs/2013-April/msg00001.html">https://www.redhat.com/archives/libguestfs/2013-April/msg00001.html</a> </p>
 <p> <i>Examples</i> </p>

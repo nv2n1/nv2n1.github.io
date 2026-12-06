@@ -4,7 +4,7 @@ name: "nanorc"
 section: "5"
 letter: "n"
 url: "/docs/linux/man/5-nanorc/"
-description: "nanorc – GNU nano’s configuration file"
+description: "nanorc – GNU nano's configuration file"
 ---
 
 <p>nanorc &#8211; GNU nano&#8217;s configuration file</p>

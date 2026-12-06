@@ -10,7 +10,7 @@ canonical: /remove-trailing-spaces-at-the-end-of-each-line-in-a-file/
 url: /remove-trailing-spaces-at-the-end-of-each-line-in-a-file/
 ---
 
-Trailing spaces and tabs at the end of lines are common annoyances in source code and configuration files. They’re invisible, waste space, and can cause issues with certain tools or version control systems. Here’s how to remove them efficiently.
+Trailing spaces and tabs at the end of lines are common annoyances in source code and configuration files. They're invisible, waste space, and can cause issues with certain tools or version control systems. Here's how to remove them efficiently.
 
 ### Using sed
 
@@ -66,7 +66,7 @@ find . -type f \( -name "*.py" -o -name "*.sh" -o -name "*.c" \) -exec perl -pi 
 
 ### Using git to clean up tracked files
 
-If you’re working with a Git repository, clean trailing whitespace from all tracked files:
+If you're working with a Git repository, clean trailing whitespace from all tracked files:
 
 ``` bash
 git diff --cached --diff-filter=ACM | grep -E '^\+' | sed 's/^+//' | grep -E '\s+$' && git diff-index --cached --diff-filter=ACM HEAD -- | cut -f2 | while read f; do sed -i 's/[[:space:]]*$//' "$f"; done
@@ -118,17 +118,17 @@ git diff --check
 - **sed**: Good for single files and simple patterns. Use `-i` for in-place editing.
 - **awk**: Generally faster for large files with complex operations.
 - **perl**: Powerful and often quickest for bulk operations with `-pi`.
-- **GNU tools**: Consider using `dos2unix` if you’re also dealing with Windows line endings.
+- **GNU tools**: Consider using `dos2unix` if you're also dealing with Windows line endings.
 
 Test your command on a copy of the file first, especially when using `-i` or `-exec`.
 
 ## 2026 Best Practices
 
-This article extends “Removing Trailing Spaces from Files” with practical guidance. Modern development practices emphasize security, performance, and maintainability. Follow these guidelines to build robust, production-ready systems.
+This article extends "Removing Trailing Spaces from Files" with practical guidance. Modern development practices emphasize security, performance, and maintainability. Follow these guidelines to build robust, production-ready systems.
 
 ## 2026 Comprehensive Guide for Bash
 
-This article extends “Removing Trailing Spaces from Files” with advanced techniques and best practices for 2026. Following modern guidelines ensures reliable, maintainable, and secure systems.
+This article extends "Removing Trailing Spaces from Files" with advanced techniques and best practices for 2026. Following modern guidelines ensures reliable, maintainable, and secure systems.
 
 ### Advanced Implementation Strategies
 

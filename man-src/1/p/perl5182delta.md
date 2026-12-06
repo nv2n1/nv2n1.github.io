@@ -49,7 +49,7 @@ perl5182delta - what is new for perl v5.18.2
 </dd><dt>&bull;
 </dt><dd> Perl 5.18.0 introduced a regression whereby <tt>&quot;[:^ascii:]&quot;</tt>, if used in the same character class as other qualifiers, would fail to match characters in the Latin-1 block. This has been fixed. [perl #120799]
 </dd><dt>&bull;
-</dt><dd> Perl 5.18.0 introduced a regression when using -&gt;SUPER::method with AUTOLOAD by looking up AUTOLOAD from the current package, rather than the current package’s superclass. This has been fixed. [perl #120694]
+</dt><dd> Perl 5.18.0 introduced a regression when using -&gt;SUPER::method with AUTOLOAD by looking up AUTOLOAD from the current package, rather than the current package's superclass. This has been fixed. [perl #120694]
 </dd><dt>&bull;
 </dt><dd> Perl 5.18.0 introduced a regression whereby <tt>&quot;-bareword&quot;</tt> was no longer permitted under the <tt>&quot;strict&quot;</tt> and <tt>&quot;integer&quot;</tt> pragmata when used together. This has been fixed. [perl #120288]
 </dd><dt>&bull;
@@ -57,7 +57,7 @@ perl5182delta - what is new for perl v5.18.2
 </dd><dt>&bull;
 </dt><dd> A buffer overflow with very long identifiers has been fixed.
 </dd><dt>&bull;
-</dt><dd> A regression from 5.16 in the handling of padranges led to assertion failures if a keyword plugin declined to handle the second ‘my’, but only after creating a padop. 
+</dt><dd> A regression from 5.16 in the handling of padranges led to assertion failures if a keyword plugin declined to handle the second 'my', but only after creating a padop. 
  This affected, at least, Devel::CallParser under threaded builds. 
  This has been fixed.
 </dd><dt>&bull;

@@ -10,7 +10,7 @@ canonical: /how-to-list-the-functions-in-a-a-library-on-linux/
 url: /how-to-list-the-functions-in-a-a-library-on-linux/
 ---
 
-The `nm` command displays symbolic information from object files, libraries, and executables. It’s the standard tool for inspecting what functions and variables are defined or referenced in a static library (`.a` file).
+The `nm` command displays symbolic information from object files, libraries, and executables. It's the standard tool for inspecting what functions and variables are defined or referenced in a static library (`.a` file).
 
 ### Basic usage
 
@@ -20,7 +20,7 @@ List all symbols in a library:
 nm lib.a
 ```
 
-This outputs symbol names, but the default format can be hard to parse. You’ll see output like:
+This outputs symbol names, but the default format can be hard to parse. You'll see output like:
 
     archive.a:file.o:
     0000000000000000 T function_name
@@ -88,7 +88,7 @@ If you just need clean function names without addresses or metadata:
 nm lib.a | grep ' T ' | awk '{print $3}'
 ```
 
-Or using a more modern approach with `nm`‘s output formats:
+Or using a more modern approach with `nm`'s output formats:
 
 ``` bash
 nm --format=posix lib.a | grep ' T ' | cut -d' ' -f1
@@ -113,7 +113,7 @@ When debugging linking issues, check what symbols are exported:
 nm -g lib.a
 ```
 
-The `-g` flag shows only global symbols, which is useful when a library has many static (file-scope) symbols you don’t care about.
+The `-g` flag shows only global symbols, which is useful when a library has many static (file-scope) symbols you don't care about.
 
 For detailed information on symbol versions or relocations, use:
 

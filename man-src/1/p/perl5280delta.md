@@ -1009,7 +1009,7 @@ my $a = &#8220;ab\x{100}cde&quot;; my $b = &quot;fghij&quot;; my $c = &quot;\x{1
 <dd> <p> A new API function <code>&quot;sv_rvunweaken()&quot;</code> has been added to complement <code>&quot;sv_rvweaken()&quot;</code>. The implementation was taken from ``unweaken&#8217;&#8216; in Scalar::Util. </p>
  </dd>
 <dt>&bull;</dt>
-<dd> <p> A new flag, <code>&quot;SORTf_UNSTABLE&quot;</code>, has been added. This will allow a future commit to make mergesort unstable when the user specifies ‘no sort stable’, since it has been decided that mergesort should remain stable by default. </p>
+<dd> <p> A new flag, <code>&quot;SORTf_UNSTABLE&quot;</code>, has been added. This will allow a future commit to make mergesort unstable when the user specifies 'no sort stable', since it has been decided that mergesort should remain stable by default. </p>
  </dd>
 <dt>&bull;</dt>
 <dd> <p> XS modules can now automatically get reentrant versions of system functions on threaded perls. </p>

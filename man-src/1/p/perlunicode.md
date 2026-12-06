@@ -20,14 +20,14 @@ description: "perlunicode – Unicode support in Perl"
 <p> Also, the use of Unicode may present security issues that aren&#8217;t obvious, see &#8220;Security Implications of Unicode&#8221; below.</p>
 <dl>
 <dt>Safest if you &quot;use feature &#8216;unicode_strings&#8217;&quot;</dt>
-<dd> In order to preserve backward compatibility, Perl does not turn on full internal Unicode support unless the pragma <tt>&quot;use feature 'unicode_strings'&quot;</tt> is specified. (This is automatically selected if you <tt>&quot;use 5.012&quot;</tt> or higher.) Failure to do this can trigger unexpected surprises. See &#8220;The &#8221;Unicode Bug&quot;&quot; below. </dd>
+<dd> In order to preserve backward compatibility, Perl does not turn on full internal Unicode support unless the pragma <tt>&quot;use feature 'unicode_strings'&quot;</tt> is specified. (This is automatically selected if you <tt>&quot;use 5.012&quot;</tt> or higher.) Failure to do this can trigger unexpected surprises. See &#8220;The &#8221;Unicode Bug&quot;&quot; below. </dd>
 <p> This pragma doesn&#8217;t affect I/O. Nor does it change the internal representation of strings, only their interpretation. There are still several places where Unicode isn&#8217;t fully supported, such as in filenames.</p>
 <dt>Input and Output Layers</dt>
 <dd> Use the <tt>&quot;:encoding(...)&quot;</tt> layer to read from and write to filehandles using the specified encoding. (See open.)</dd>
 <dt>You must convert your non-ASCII, non-UTF-8 Perl scripts to be UTF-8.</dt>
 <dd> The encoding module has been deprecated since perl 5.18 and the perl internals it requires have been removed with perl 5.26.</dd>
 <dt>&quot;use utf8&quot; still needed to enable UTF-8 in scripts</dt>
-<dd> If your Perl script is itself encoded in UTF-8, the <tt>&quot;use utf8&quot;</tt> pragma must be explicitly included to enable recognition of that (in string or regular expression literals, or in identifier names). <code>This is the only time when an explicit </code>&quot;use utf8&quot;<code> is needed.</code> (See utf8). </dd>
+<dd> If your Perl script is itself encoded in UTF-8, the <tt>&quot;use utf8&quot;</tt> pragma must be explicitly included to enable recognition of that (in string or regular expression literals, or in identifier names). <code>This is the only time when an explicit </code>&quot;use utf8&quot;<code> is needed.</code> (See utf8). </dd>
 <p> If a Perl script begins with the bytes that form the UTF-8 encoding of the Unicode BYTE ORDER MARK (<tt>&quot;BOM&quot;</tt>, see &#8220;Unicode Encodings&#8221;), those bytes are completely ignored.</p>
 <dt>UTF-16 scripts autodetected</dt>
 <dd> If a Perl script begins with the Unicode <tt>&quot;BOM&quot;</tt> (UTF-16LE, UTF16-BE), or if the script looks like non-<tt>&quot;BOM&quot;</tt>-marked UTF-16 of either endianness, Perl will correctly read in the script as the appropriate Unicode encoding.</dd></dl>
@@ -52,7 +52,7 @@ description: "perlunicode – Unicode support in Perl"
 <dd> some operators that interact with the platform&#8217;s operating system </dd>
 <p> Operators dealing with filenames are examples.</p>
 <dt>&bull;</dt>
-<dd> when the functions are called from within the scope of the <tt>&quot;use bytes&quot;</tt> pragma </dd>
+<dd> when the functions are called from within the scope of the <tt>&quot;use bytes&quot;</tt> pragma </dd>
 <p> Likely, you should use this only for debugging anyway.</dl>
 </dl>
 <dl>
@@ -73,21 +73,21 @@ description: "perlunicode – Unicode support in Perl"
 <dd> The bit string operators, <tt>&quot;&amp; | ^ ~&quot;</tt> and (starting in v5.22) <tt>&quot;&amp;. |. ^. ~.&quot;</tt> can operate on bit strings encoded in UTF-8, but this can give unexpected results if any of the strings contain code points above 0xFF. Starting in v5.28, it is a fatal error to have such an operand. Otherwise, the operation is performed on a non-UTF-8 copy of the operand. If you&#8217;re not sure about the encoding of a string, downgrade it before using any of these operators; you can use <tt>&quot;utf8::utf8_downgrade()&quot;</tt>.</dd></dl>
 <p> The bottom line is that Perl has always practiced &#8220;Character Semantics&#8221;, but with the advent of Unicode, that is now different than &#8220;Byte Semantics&#8221;.</p>
 <h3>ASCII Rules versus Unicode Rules</h3>
-<p> Before Unicode, when a character was a byte was a character, Perl knew only about the 128 characters defined by ASCII, code points 0 through 127 (except for under <tt>&quot;use locale&quot;</tt>). That left the code points 128 to 255 as unassigned, and available for whatever use a program might want. The only semantics they have is their ordinal numbers, and that they are members of none of the non-negative character classes. None are considered to match <tt>&quot;\w&quot;</tt> for example, but all match <tt>&quot;\W&quot;</tt>. </p>
+<p> Before Unicode, when a character was a byte was a character, Perl knew only about the 128 characters defined by ASCII, code points 0 through 127 (except for under <tt>&quot;use locale&quot;</tt>). That left the code points 128 to 255 as unassigned, and available for whatever use a program might want. The only semantics they have is their ordinal numbers, and that they are members of none of the non-negative character classes. None are considered to match <tt>&quot;\w&quot;</tt> for example, but all match <tt>&quot;\W&quot;</tt>. </p>
 <p> Unicode, of course, assigns each of those code points a particular meaning (along with ones above 255). To preserve backward compatibility, Perl only uses the Unicode meanings when there is some indication that Unicode is what is intended; otherwise the non-ASCII code points remain treated as if they are unassigned. </p>
 <p> Here are the ways that Perl knows that a string should be treated as Unicode:</p>
 <dl>
 <dt>&bull;</dt>
-<dd> Within the scope of <tt>&quot;use utf8&quot;</tt> </dd>
+<dd> Within the scope of <tt>&quot;use utf8&quot;</tt> </dd>
 <p> If the whole program is Unicode (signified by using 8-bit <code>U</code>nicode <code>T</code>ransformation <code>F</code>ormat), then all literal strings within it must be Unicode.</p>
 <dt>&bull;</dt>
-<dd> Within the scope of <tt>&quot;use feature 'unicode_strings'&quot;</tt> </dd>
+<dd> Within the scope of <tt>&quot;use feature 'unicode_strings'&quot;</tt> </dd>
 <p> This pragma was created so you can explicitly tell Perl that operations executed within its scope are to use Unicode rules. More operations are affected with newer perls. See &#8220;The &#8221;Unicode Bug&quot;&quot;.</p>
 <dt>&bull;</dt>
-<dd> Within the scope of <tt>&quot;use 5.012&quot;</tt> or higher </dd>
-<p> This implicitly turns on <tt>&quot;use feature 'unicode_strings'&quot;</tt>.</p>
+<dd> Within the scope of <tt>&quot;use 5.012&quot;</tt> or higher </dd>
+<p> This implicitly turns on <tt>&quot;use feature 'unicode_strings'&quot;</tt>.</p>
 <dt>&bull;</dt>
-<dd> Within the scope of <tt>&quot;use locale 'not_characters'&quot;</tt>, or <tt>&quot;use locale&quot;</tt> and the current locale is a UTF-8 locale. </dd>
+<dd> Within the scope of <tt>&quot;use locale 'not_characters'&quot;</tt>, or <tt>&quot;use locale&quot;</tt> and the current locale is a UTF-8 locale. </dd>
 <p> The former is defined to imply Unicode handling; and the latter indicates a Unicode locale, hence a Unicode interpretation of all strings within it.</p>
 <dt>&bull;</dt>
 <dd> When the string contains a Unicode-only code point </dd>

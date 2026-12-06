@@ -10,7 +10,7 @@ canonical: /how-to-debug-check-network-related-driver-information-on-linux/
 url: /how-to-debug-check-network-related-driver-information-on-linux/
 ---
 
-When network interfaces fail or behave unexpectedly, you need to inspect driver details, hardware state, and kernel messages. Here’s the practical toolkit for diagnosing network hardware and driver issues.
+When network interfaces fail or behave unexpectedly, you need to inspect driver details, hardware state, and kernel messages. Here's the practical toolkit for diagnosing network hardware and driver issues.
 
 ## Kernel Messages and Logs
 
@@ -191,7 +191,7 @@ cat /sys/bus/usb/devices/1-1/speed  # USB 2.0, 3.0, etc.
 
 ## Practical Debugging Workflow
 
-When a network device isn’t recognized or behaves incorrectly:
+When a network device isn't recognized or behaves incorrectly:
 
 1.  **Check kernel logs for hardware detection**
 
@@ -214,7 +214,7 @@ lsmod | grep driver_name
 ethtool -i eth0 | grep driver
 ```
 
-4.  **If the driver isn’t loaded, load it manually**
+4.  **If the driver isn't loaded, load it manually**
 
 ``` bash
 sudo modprobe driver_name
@@ -244,14 +244,14 @@ dmesg | grep -E "firmware|fw" | tail -10
 
 ## Common Issues and Solutions
 
-**Driver not loading automatically:** Check if the module exists and isn’t blacklisted:
+**Driver not loading automatically:** Check if the module exists and isn't blacklisted:
 
 ``` bash
 find /lib/modules/$(uname -r) -name "*driver_name*"
 grep -r "blacklist" /etc/modprobe.d/
 ```
 
-**Driver loads but interface doesn’t appear:** Check kernel messages and driver initialization:
+**Driver loads but interface doesn't appear:** Check kernel messages and driver initialization:
 
 ``` bash
 sudo modprobe -r driver_name

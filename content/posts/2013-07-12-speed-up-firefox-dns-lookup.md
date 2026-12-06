@@ -14,13 +14,13 @@ DNS lookups can be a bottleneck in Firefox browsing performance. Here are practi
 
 ## Disable IPv6 (if not needed)
 
-If your network doesn’t use IPv6, disabling it can eliminate unnecessary lookup delays.
+If your network doesn't use IPv6, disabling it can eliminate unnecessary lookup delays.
 
 In Firefox, navigate to `about:config` and set these preferences:
 
 - `network.dns.disableIPv6` → `true`
 
-This prevents Firefox from attempting IPv6 resolution when your system doesn’t support it, cutting DNS query time in half for IPv4-only networks.
+This prevents Firefox from attempting IPv6 resolution when your system doesn't support it, cutting DNS query time in half for IPv4-only networks.
 
 **System-level IPv6 disabling** (optional, affects all applications):
 
@@ -42,7 +42,7 @@ Avoid modifying `/etc/modprobe.conf` directly on modern distributions: use sysct
 
 ## Configure DNS Caching
 
-Firefox’s built-in DNS cache helps, but you can tune it. In `about:config`:
+Firefox's built-in DNS cache helps, but you can tune it. In `about:config`:
 
 - `network.dnsCacheExpiration` → increase to `3600` (seconds) for longer caching
 - `network.dnsCacheEntries` → increase to `1000` for more cached entries
@@ -54,7 +54,7 @@ sudo systemctl enable systemd-resolved
 sudo systemctl start systemd-resolved
 ```
 
-Verify it’s working:
+Verify it's working:
 
 ``` bash
 resolvectl status
@@ -82,7 +82,7 @@ This controls how long Firefox waits before rendering received content. Set it t
 
 ## DNS Prefetching
 
-Enable DNS prefetching for faster lookups on links before they’re clicked:
+Enable DNS prefetching for faster lookups on links before they're clicked:
 
 - `network.dns.disablePrefetch` → `false` (default is already enabled)
 - `network.dns.disablePrefetchFromHTTPS` → `false` (if you want prefetch from secure pages)
@@ -92,7 +92,7 @@ Enable DNS prefetching for faster lookups on links before they’re clicked:
 Changes take effect immediately without restarting Firefox. Test improvements by:
 
 1.  Opening DevTools (F12) and checking the Network tab
-2.  Monitoring DNS lookup times in the “Timings” section
+2.  Monitoring DNS lookup times in the "Timings" section
 3.  Comparing before/after measurements on the same website
 
 For real-world validation, test with:
@@ -103,15 +103,15 @@ curl -w "@curl-format.txt" -o /dev/null -s https://example.com
 
 This measures actual network performance independent of browser caching.
 
-## When DNS Isn’t Your Bottleneck
+## When DNS Isn't Your Bottleneck
 
-If DNS lookups aren’t slow, the bottleneck likely lies elsewhere:
+If DNS lookups aren't slow, the bottleneck likely lies elsewhere:
 
 - **High latency**: Check with `ping` or `mtr`: network latency is beyond the browser
 - **Slow server**: Confirm with `curl -I https://example.com` measuring TTFB (Time To First Byte)
 - **Bloated site**: Large JavaScript bundles or render-blocking resources cause slowness independent of DNS
 
-Use Firefox’s DevTools Performance tab to identify the actual slow component before applying these tweaks.
+Use Firefox's DevTools Performance tab to identify the actual slow component before applying these tweaks.
 
 ## 2026 Best Practices and Advanced Techniques
 

@@ -11,9 +11,9 @@ description: "perlbug – how to submit bug reports on Perl"
 <p> perlbug &#8211; how to submit bug reports on Perl </p>
 <h2>SYNOPSIS</h2>
 <p> <code>perlbug</code> </p>
-<p> <code>perlbug</code> [ <code>-v</code> ] [ <code>-a</code> <i>address</i> ] [ <code>-s</code> <i>subject</i> ] [ <code>-b</code> <i>body</i> | <code>-f</code> <i>inputfile</i> ] [ <code>-F</code> <i>outputfile</i> ] [ <code>-r</code> <i>returnaddress</i> ] [ <code>-e</code> <i>editor</i> ] [ <code>-c</code> <i>adminaddress</i> | <code>-C</code> ] [ <code>-S</code> ] [ <code>-t</code> ] [ <code>-d</code> ] [ <code>-h</code> ] [ <code>-T</code> ] </p>
-<p> <code>perlbug</code> [ <code>-v</code> ] [ <code>-r</code> <i>returnaddress</i> ]<br/>
-&nbsp;[ <code>-ok</code> | <code>-okay</code> | <code>-nok</code> | <code>-nokay</code> ] </p>
+<p> <code>perlbug</code> [ <code>-v</code> ] [ <code>-a</code> <i>address</i> ] [ <code>-s</code> <i>subject</i> ] [ <code>-b</code> <i>body</i> | <code>-f</code> <i>inputfile</i> ] [ <code>-F</code> <i>outputfile</i> ] [ <code>-r</code> <i>returnaddress</i> ] [ <code>-e</code> <i>editor</i> ] [ <code>-c</code> <i>adminaddress</i> | <code>-C</code> ] [ <code>-S</code> ] [ <code>-t</code> ] [ <code>-d</code> ] [ <code>-h</code> ] [ <code>-T</code> ] </p>
+<p> <code>perlbug</code> [ <code>-v</code> ] [ <code>-r</code> <i>returnaddress</i> ]<br/>
+&nbsp;[ <code>-ok</code> | <code>-okay</code> | <code>-nok</code> | <code>-nokay</code> ] </p>
 <p> <code>perlthanks</code></p>
 <h2>DESCRIPTION</h2>
 <p> This program is designed to help you generate bug reports (and thank-you notes) about perl5 and the modules which ship with it. </p>

@@ -10,7 +10,7 @@ canonical: /in-python-os-makedirs-with-0777-mode-does-not-give-others-write-perm
 url: /in-python-os-makedirs-with-0777-mode-does-not-give-others-write-permission/
 ---
 
-When you call `os.makedirs(path, mode=0o777)` in Python, the resulting directory often won’t have the permissions you expect. The mode argument gets masked by the process’s umask, which removes certain permission bits before applying them to the filesystem.
+When you call `os.makedirs(path, mode=0o777)` in Python, the resulting directory often won't have the permissions you expect. The mode argument gets masked by the process's umask, which removes certain permission bits before applying them to the filesystem.
 
 Your umask acts as a filter. If your umask is `0o022` (common on many systems), it removes write permissions for group and others:
 
@@ -55,7 +55,7 @@ os.makedirs('/tmp/test_dir', mode=0o777, exist_ok=True)
 os.chmod('/tmp/test_dir', 0o777)
 ```
 
-This is explicit and doesn’t manipulate your umask. Any future calls to `mkdir()` or file creation still respect your original umask.
+This is explicit and doesn't manipulate your umask. Any future calls to `mkdir()` or file creation still respect your original umask.
 
 **Create with restricted permissions, then expand**:
 
@@ -95,7 +95,7 @@ Before setting 0o777 on directories, consider:
 - **Do you actually need world-writable directories?** This is a security risk in production. Anyone can modify files there.
 - **Is this a temporary directory?** Use `/tmp` with proper naming conventions and verify ownership.
 - **Are you running in a container?** Docker and other containers can restrict capabilities regardless of permissions.
-- **What’s the principle of least privilege?** Start restrictive (0o700) and relax only when necessary.
+- **What's the principle of least privilege?** Start restrictive (0o700) and relax only when necessary.
 
 For shared development environments, prefer `0o770` (group-writable) with appropriate group membership, or `0o755` (world-readable but only owner-writable) for most cases.
 

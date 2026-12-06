@@ -22,11 +22,11 @@ Consistency models define the guarantees that a distributed system makes about t
 
 ## Weak Consistency Models
 
-**Causal Consistency** preserves causality: if operation B depends on operation A, then all processes will see A before B. This is stronger than FIFO ordering but weaker than sequential consistency. It’s useful for systems where dependency tracking is feasible.
+**Causal Consistency** preserves causality: if operation B depends on operation A, then all processes will see A before B. This is stronger than FIFO ordering but weaker than sequential consistency. It's useful for systems where dependency tracking is feasible.
 
 **FIFO Consistency** (also called PRAM consistency) guarantees that writes from a single process are seen in order by all other processes, but writes from different processes may be seen in different orders. This is a reasonable model for eventually consistent systems with per-client ordering guarantees.
 
-**Eventual Consistency** is the weakest model: if no new writes occur, all replicas will converge to the same state. There’s no bound on how long this takes. Modern distributed databases like DynamoDB, Cassandra, and Riak use eventual consistency by default to maximize availability. However, applications must handle temporary inconsistencies and read-your-own-writes guarantees typically require application logic.
+**Eventual Consistency** is the weakest model: if no new writes occur, all replicas will converge to the same state. There's no bound on how long this takes. Modern distributed databases like DynamoDB, Cassandra, and Riak use eventual consistency by default to maximize availability. However, applications must handle temporary inconsistencies and read-your-own-writes guarantees typically require application logic.
 
 **Session Consistency** is a practical middle ground that guarantees read-your-own-writes and monotonic reads within a client session. The client sees effects of its own operations immediately, but may see stale data from other clients. Many cloud databases offer this as a configurable option.
 
@@ -35,7 +35,7 @@ Consistency models define the guarantees that a distributed system makes about t
 Transaction isolation levels are related but distinct from distributed system consistency models:
 
 - **Serializable**: Transactions execute as if they ran sequentially. Equivalent to linearizable transactions.
-- **Repeatable Read**: A transaction won’t see phantom rows, but may see uncommitted data from concurrent transactions.
+- **Repeatable Read**: A transaction won't see phantom rows, but may see uncommitted data from concurrent transactions.
 - **Read Committed**: Transactions only see committed data, but may see non-repeatable reads.
 - **Read Uncommitted**: The weakest level; transactions may see uncommitted changes from other transactions.
 
@@ -47,7 +47,7 @@ Strong consistency requires coordination, reducing availability and increasing l
 
 Most production systems operate in the middle: they provide strong consistency for critical operations (user authentication, financial transactions) and eventual consistency for best-effort operations (caching, analytics, logging). Redis can offer strong consistency with Sentinel or Cluster mode, while still accepting weaker reads when appropriate.
 
-When evaluating or building systems, document which consistency model applies to each data category. A single “consistency level” setting often masks complexity: you may need linearizable consistency for one table and eventual consistency for another.
+When evaluating or building systems, document which consistency model applies to each data category. A single "consistency level" setting often masks complexity: you may need linearizable consistency for one table and eventual consistency for another.
 
 ## References
 

@@ -5,7 +5,7 @@ name: "euare-accountaliaslist"
 section: "1"
 letter: "e"
 url: "/docs/linux/man/1-euare-accountaliaslist/"
-description: "euare-accountaliaslist – List your account’s aliases"
+description: "euare-accountaliaslist – List your account's aliases"
 ---
 
 <p> euare-accountaliaslist &#8211; List your account&#8217;s aliases</p>

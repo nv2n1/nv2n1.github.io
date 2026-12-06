@@ -5,7 +5,7 @@ name: "cdeftutorial"
 section: "1"
 letter: "c"
 url: "/docs/linux/man/1-cdeftutorial/"
-description: "cdeftutorial – Alex van den Bogaerdt’s CDEF tutorial"
+description: "cdeftutorial – Alex van den Bogaerdt's CDEF tutorial"
 ---
 
 <p> cdeftutorial &#8211; Alex van den Bogaerdt&#8217;s CDEF tutorial </p>

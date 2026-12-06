@@ -25,7 +25,7 @@ The signature is a single curve point, and signing is deterministic: each messag
 
 Because pairing verification is multiplicative, signatures add:
 
-- For signatures over the same message, σ₁ + σ₂ + … + σₙ verifies as one pairing check: e(G, Σσᵢ) = e(Σpkᵢ, H(m))
+- For signatures over the same message, σ₁ + σ₂ + ... + σₙ verifies as one pairing check: e(G, Σσᵢ) = e(Σpkᵢ, H(m))
 - For distinct messages, the sum still verifies, but the check becomes e(G, Σσᵢ) = Π e(pkᵢ, H(mᵢ)), one pairing per message
 
 This turns hundreds of signatures per committee into one. Ethereum's beacon chain aggregates validator attestations exactly this way; Chia and DFINITY (the Internet Computer) rely on BLS as well; drand builds threshold BLS on the same math for a different property, splitting one key across many nodes. Post-quantum schemes have no equivalent aggregation with anything near this efficiency, which is why Ethereum pairs BLS with a hash-based migration plan rather than a drop-in replacement.

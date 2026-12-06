@@ -28,13 +28,13 @@ find . -xtype l
 
 ### Deleting broken symlinks
 
-Once you’ve identified broken links, remove them with `-exec`:
+Once you've identified broken links, remove them with `-exec`:
 
 ``` bash
 find /path/to/directory -xtype l -delete
 ```
 
-Using `-delete` is cleaner and safer than piping to `xargs rm`. It’s atomic per file and handles special characters in filenames correctly.
+Using `-delete` is cleaner and safer than piping to `xargs rm`. It's atomic per file and handles special characters in filenames correctly.
 
 If you prefer explicit removal with `rm`:
 
@@ -52,7 +52,7 @@ With `+`, `find` batches files and passes multiple targets to `rm` in one call, 
 
 ### Safer preview before deletion
 
-Before removing links, see what you’re targeting:
+Before removing links, see what you're targeting:
 
 ``` bash
 find /path/to/directory -xtype l -print
@@ -64,7 +64,7 @@ Or use `ls` with find to get more detail:
 find /path/to/directory -xtype l -ls
 ```
 
-The `-ls` output shows inode, permissions, owner, and modified time, helping you verify you’re about to delete the right files.
+The `-ls` output shows inode, permissions, owner, and modified time, helping you verify you're about to delete the right files.
 
 ### Recursive vs. non-recursive
 
@@ -88,7 +88,7 @@ The `-print0` flag outputs null-terminated filenames, safely handling paths with
 
 ### Performance with many links
 
-On directories with thousands of symlinks, `find` can be slow. If you’re in a controlled environment, consider `locate` or `mlocate` if your database is current, though it typically won’t be fresh enough for this use case.
+On directories with thousands of symlinks, `find` can be slow. If you're in a controlled environment, consider `locate` or `mlocate` if your database is current, though it typically won't be fresh enough for this use case.
 
 For very large directories, parallel processing can help:
 

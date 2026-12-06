@@ -10,7 +10,7 @@ canonical: /specifying-no-print-directory-within-the-makefile/
 url: /specifying-no-print-directory-within-the-makefile/
 ---
 
-The `--no-print-directory` flag suppresses make’s default behavior of printing messages when entering and leaving subdirectories. If you invoke make frequently with recursive calls or have a deeply nested project structure, these messages clutter your output. Rather than passing the flag on every invocation, you can set it once in your Makefile.
+The `--no-print-directory` flag suppresses make's default behavior of printing messages when entering and leaving subdirectories. If you invoke make frequently with recursive calls or have a deeply nested project structure, these messages clutter your output. Rather than passing the flag on every invocation, you can set it once in your Makefile.
 
 Add this line near the top of your Makefile:
 
@@ -18,7 +18,7 @@ Add this line near the top of your Makefile:
 MAKEFLAGS += --no-print-directory
 ```
 
-This assignment adds the flag to `MAKEFLAGS`, which make reads to determine its operating behavior. The `+=` operator appends to any existing flags rather than replacing them, which is important if you’ve already set other flags elsewhere in the Makefile or in your environment.
+This assignment adds the flag to `MAKEFLAGS`, which make reads to determine its operating behavior. The `+=` operator appends to any existing flags rather than replacing them, which is important if you've already set other flags elsewhere in the Makefile or in your environment.
 
 ## How MAKEFLAGS Works
 
@@ -28,7 +28,7 @@ When you set `MAKEFLAGS` in a Makefile, it affects that Makefile and any recursi
 
 ## Practical Example
 
-Here’s a realistic Makefile that demonstrates this in context:
+Here's a realistic Makefile that demonstrates this in context:
 
 ``` makefile
 MAKEFLAGS += --no-print-directory
@@ -64,13 +64,13 @@ export MAKEFLAGS="--no-print-directory"
 
 However, setting it in the Makefile is preferable for version-controlled projects because:
 
-- It’s explicit and self-documenting
+- It's explicit and self-documenting
 - Every developer gets the same behavior without extra shell configuration
 - It applies consistently regardless of how make is invoked
 
 ## Other Common MAKEFLAGS Options
 
-While you’re configuring `MAKEFLAGS`, consider these other useful flags:
+While you're configuring `MAKEFLAGS`, consider these other useful flags:
 
 - `--warn-undefined-variables`: Warns when undefined variables are referenced
 - `--jobs=N` or `-j N`: Enables parallel execution with N jobs (useful in CI/CD pipelines)

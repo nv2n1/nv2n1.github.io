@@ -236,7 +236,7 @@ description: "tblgen – Description to C++ Code"
 <dt><code>-gen-exegesis</code></dt>
 <dd> Generate llvm-exegesis tables.</dd>
 <dt><code>-gen-fast-isel</code></dt>
-<dd> Generate a “fast” instruction selector.</dd>
+<dd> Generate a "fast" instruction selector.</dd>
 <dt><code>-gen-global-isel</code></dt>
 <dd> Generate GlobalISel selector.</dd>
 <dt><code>-gisel-coverage-file=filename</code></dt>

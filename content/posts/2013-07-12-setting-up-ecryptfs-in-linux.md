@@ -36,7 +36,7 @@ echo "ecryptfs" | sudo tee /etc/modules-load.d/ecryptfs.conf
 
 ## Create directories
 
-You’ll need two directories: one for encrypted storage (`.private`) and one as the mount point (`private`). The `.private` directory holds encrypted data; the `private` mount point is where you access decrypted files.
+You'll need two directories: one for encrypted storage (`.private`) and one as the mount point (`private`). The `.private` directory holds encrypted data; the `private` mount point is where you access decrypted files.
 
 ``` bash
 mkdir -p /home/zma/.private /home/zma/private
@@ -50,7 +50,7 @@ Mount the encrypted directory with interactive prompts:
 mount -t ecryptfs /home/zma/.private /home/zma/private
 ```
 
-You’ll be prompted for several options:
+You'll be prompted for several options:
 
 **Key type**: Choose `2` for passphrase (the most straightforward option).
 
@@ -109,13 +109,13 @@ echo "sensitive data" > /home/zma/private/file.txt
 ls -la /home/zma/private/
 ```
 
-The files are transparently encrypted and decrypted by the kernel. Check the underlying encrypted storage to confirm it’s unreadable:
+The files are transparently encrypted and decrypted by the kernel. Check the underlying encrypted storage to confirm it's unreadable:
 
 ``` bash
 cat /home/zma/.private/file.txt
 ```
 
-You’ll see binary garbage, confirming encryption is working.
+You'll see binary garbage, confirming encryption is working.
 
 ## Unmount when done
 
@@ -128,9 +128,9 @@ After unmounting, the `.private` directory is inaccessible without the passphras
 ## Important notes
 
 - **Passphrase recovery**: Your passphrase is the only key to your data. Losing it means losing access forever. There is no recovery mechanism.
-- **Signature caching**: eCryptFS caches your key signature in `~/.ecryptfs/sig-cache.txt`. If you lose this file, you’ll need to re-enter the signature on subsequent mounts, but your passphrase remains the same.
+- **Signature caching**: eCryptFS caches your key signature in `~/.ecryptfs/sig-cache.txt`. If you lose this file, you'll need to re-enter the signature on subsequent mounts, but your passphrase remains the same.
 - **Filename encryption overhead**: Encrypting filenames has a small performance cost but provides better privacy. Keep it enabled unless you have specific performance constraints.
-- **Session persistence**: Unlike some automated tools, manual mounting doesn’t auto-unmount when your session ends. This is useful for long-running services but means you must explicitly unmount to lock data.
+- **Session persistence**: Unlike some automated tools, manual mounting doesn't auto-unmount when your session ends. This is useful for long-running services but means you must explicitly unmount to lock data.
 - **Performance**: AES-256 is fast on modern CPUs, especially with AES-NI hardware acceleration. Check for it with `grep aes /proc/cpuinfo`.
 
 ## 2026 Comprehensive Guide: Best Practices

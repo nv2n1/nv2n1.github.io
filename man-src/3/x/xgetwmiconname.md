@@ -4,7 +4,7 @@ name: "xgetwmiconname"
 section: "3"
 letter: "x"
 url: "/docs/linux/man/3-xgetwmiconname/"
-description: "XSetWMIconName, XGetWMIconName, XSetIconName, XGetIconName – set or read a window’s WM_ICON_NAME property"
+description: "XSetWMIconName, XGetWMIconName, XSetIconName, XGetIconName – set or read a window's WM_ICON_NAME property"
 ---
 
 <p>XSetWMIconName, XGetWMIconName, XSetIconName, XGetIconName &#8211; set or read a window&#8217;s WM_ICON_NAME property </p>

@@ -4,7 +4,7 @@ name: "curlopt_ssl_verifyhost"
 section: "3"
 letter: "c"
 url: "/docs/linux/man/3-curlopt_ssl_verifyhost/"
-description: "CURLOPT_SSL_VERIFYHOST – verify the certificate’s name against host"
+description: "CURLOPT_SSL_VERIFYHOST – verify the certificate's name against host"
 ---
 
 <p>CURLOPT_SSL_VERIFYHOST &#8211; verify the certificate&#8217;s name against host</p>

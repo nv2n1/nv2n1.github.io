@@ -5,7 +5,7 @@ name: "cacafire"
 section: "1"
 letter: "c"
 url: "/docs/linux/man/1-cacafire/"
-description: "cacademo, cacafire – libcaca’s demonstration applications"
+description: "cacademo, cacafire – libcaca's demonstration applications"
 ---
 
 <p> cacademo, cacafire &#8211; libcaca&#8217;s demonstration applications</p>

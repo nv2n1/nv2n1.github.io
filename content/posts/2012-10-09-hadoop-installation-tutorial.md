@@ -23,7 +23,7 @@ For managed services, consider AWS EMR, Google Dataproc, Azure HDInsight, or Clo
 Hadoop consists of two core components:
 
 - **HDFS (Hadoop Distributed File System)**: The distributed storage layer, loosely modeled after Google File System (GFS). Stores data in blocks across DataNodes with configurable replication.
-- **MapReduce**: A programming model and execution framework for batch processing. Hadoop’s implementation is an open-source variant of Google’s original MapReduce, used for processing large datasets across clusters.
+- **MapReduce**: A programming model and execution framework for batch processing. Hadoop's implementation is an open-source variant of Google's original MapReduce, used for processing large datasets across clusters.
 
 The typical cluster topology uses:
 
@@ -60,7 +60,7 @@ The `nodes` file contains one hostname or IP per line.
 
 ## Installing Java
 
-Modern Hadoop requires Java 8 or later. Install via your distribution’s package manager where possible:
+Modern Hadoop requires Java 8 or later. Install via your distribution's package manager where possible:
 
 ``` bash
 # Ubuntu/Debian
@@ -318,7 +318,7 @@ stop-mapred.sh
 
 ## Troubleshooting
 
-### Nodes Don’t Connect
+### Nodes Don't Connect
 
 Check network connectivity and firewall rules:
 
@@ -332,7 +332,7 @@ telnet datanode1 50075  # DataNode port
 
 ### Namenode Safe Mode
 
-If the NameNode won’t exit safe mode after startup:
+If the NameNode won't exit safe mode after startup:
 
 ``` bash
 hadoop dfsadmin -safemode leave

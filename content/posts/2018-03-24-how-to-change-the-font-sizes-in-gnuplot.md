@@ -78,7 +78,7 @@ set key off
 
 ## Practical Example
 
-Here’s a complete script that scales all fonts appropriately for a publication:
+Here's a complete script that scales all fonts appropriately for a publication:
 
 ```gnuplot
 set terminal pngcairo enhanced font 'Verdana,12' size 1200,800
@@ -115,7 +115,7 @@ When preparing plots for papers or presentations where size reduction is unavoid
 
 ## Common Font Names
 
-Gnuplot supports: `Verdana`, `Helvetica`, `Courier`, `Times`, `Arial`, `DejaVu Sans`, and system-installed fonts. Check your terminal’s capabilities:
+Gnuplot supports: `Verdana`, `Helvetica`, `Courier`, `Times`, `Arial`, `DejaVu Sans`, and system-installed fonts. Check your terminal's capabilities:
 
 ```gnuplot
 set terminal pngcairo font

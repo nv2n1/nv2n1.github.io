@@ -10,7 +10,7 @@ canonical: /notes-for-linux-release-0-01/
 url: /notes-for-linux-release-0-01/
 ---
 
-This document preserves the original release notes for Linux kernel version 0.01, the first public release by Linus Torvalds in 1991. These notes provide historical context on the early design decisions and limitations of what would become the world’s most widely used operating system kernel.
+This document preserves the original release notes for Linux kernel version 0.01, the first public release by Linus Torvalds in 1991. These notes provide historical context on the early design decisions and limitations of what would become the world's most widely used operating system kernel.
 
 ## Contents
 
@@ -34,7 +34,7 @@ Hardware requirements were minimal by necessity:
 - AT-style IDE hard disk controller
 - PS/2 or serial keyboard
 
-The Finnish keyboard was hard-wired into the assembly code due to Torvalds’ hardware availability at the time. Support for other keyboard layouts required modifying `kernel/keyboard.s`.
+The Finnish keyboard was hard-wired into the assembly code due to Torvalds' hardware availability at the time. Support for other keyboard layouts required modifying `kernel/keyboard.s`.
 
 A working system required bootstrapping from Minix, since Linux lacked essential support utilities at this stage. The kernel itself was complete, but the ecosystem was nearly empty.
 
@@ -56,7 +56,7 @@ Linux was developed on Minix but diverged significantly. Key design choices incl
 
 **Traditional system calls, not message passing.** Unlike microkernel designs, Linux used direct syscall invocation. This meant simpler synchronization but required careful handling of concurrent kernel activity.
 
-**Multithreaded filesystem.** The filesystem could handle multiple concurrent requests, unlike Minix’s single-threaded design. This required careful race condition handling through double-checking allocations in `fs/buffer.c` and `fs/inode.c` rather than broad locking.
+**Multithreaded filesystem.** The filesystem could handle multiple concurrent requests, unlike Minix's single-threaded design. This required careful race condition handling through double-checking allocations in `fs/buffer.c` and `fs/inode.c` rather than broad locking.
 
 **Minimal context switches.** Tasks switched only when necessary, not on every operation. This simplified floating-point (387) support and reduced overhead.
 
@@ -70,13 +70,13 @@ The memory subsystem was deliberately minimal: just `memory.c` and `page.s`, a f
 
 The i386 virtual address space (4GB) was divided into 64 segments of 64MB each. The first segment held the kernel with physical memory identity-mapped. User tasks received individual segments.
 
-Paging handled demand loading and copy-on-write for forked processes. The kernel didn’t actively allocate pages: it wrote to user space and let the paging system handle faults reactively. This passivity made memory management simple and robust.
+Paging handled demand loading and copy-on-write for forked processes. The kernel didn't actively allocate pages: it wrote to user space and let the paging system handle faults reactively. This passivity made memory management simple and robust.
 
 ### Filesystem
 
 Linux used the Minix filesystem format for practical compatibility. This enabled cross-compilation from Minix systems and mounting Minix partitions.
 
-The critical difference was implementation: Minix had a single-threaded filesystem, Linux didn’t. Multi-threading brought complexity but enabled concurrent I/O and better process scheduling. Race conditions were addressed by avoiding locks entirely (except during physical device access) and relying on atomic kernel operations when tasks don’t call `sleep()`.
+The critical difference was implementation: Minix had a single-threaded filesystem, Linux didn't. Multi-threading brought complexity but enabled concurrent I/O and better process scheduling. Race conditions were addressed by avoiding locks entirely (except during physical device access) and relying on atomic kernel operations when tasks don't call `sleep()`.
 
 The tradeoff was explicit: no deadlocks possible, but race conditions could occur nearly everywhere and required careful handling.
 
@@ -84,7 +84,7 @@ The tradeoff was explicit: no deadlocks possible, but race conditions could occu
 
 A single unified data structure represented all task information rather than scattered control blocks. This simplified scheduling and exception handling.
 
-All faults resulted in exit code 11 (segmentation fault). The system proved relatively stable: the `crashme` stress test hadn’t crashed it yet.
+All faults resulted in exit code 11 (segmentation fault). The system proved relatively stable: the `crashme` stress test hadn't crashed it yet.
 
 ## Building and Installation
 

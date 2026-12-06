@@ -5,7 +5,7 @@ name: "euare-userlistkeys"
 section: "1"
 letter: "e"
 url: "/docs/linux/man/1-euare-userlistkeys/"
-description: "euare-userlistkeys – List a user’s access keys"
+description: "euare-userlistkeys – List a user's access keys"
 ---
 
 <p> euare-userlistkeys &#8211; List a user&#8217;s access keys</p>

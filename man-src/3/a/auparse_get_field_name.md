@@ -5,7 +5,7 @@ name: "auparse_get_field_name"
 section: "3"
 letter: "a"
 url: "/docs/linux/man/3-auparse_get_field_name/"
-description: "auparse_get_field_name – get current field’s name"
+description: "auparse_get_field_name – get current field's name"
 ---
 
 <p> auparse_get_field_name &#8211; get current field&#8217;s name</p>

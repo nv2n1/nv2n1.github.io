@@ -18,7 +18,7 @@ The kernel maintains separate receive and transmit buffers for each socket. When
 
 ## Checking Current Buffer Configuration
 
-View your system’s current socket buffer limits:
+View your system's current socket buffer limits:
 
 ``` bash
 sysctl net.core.rmem_max net.core.rmem_default
@@ -131,7 +131,7 @@ For example, a 100 Mbps link with 50 ms latency needs at minimum: `(100 × 50) /
 
 ## Monitoring and Verification
 
-Monitor kernel memory usage to ensure buffer tuning doesn’t strain the system:
+Monitor kernel memory usage to ensure buffer tuning doesn't strain the system:
 
 ``` bash
 free -h
@@ -154,6 +154,6 @@ Then analyze for gaps in sequence numbers or missing datagrams.
 
 ## Important Caveats
 
-- **Buffer size doesn’t fix slow applications.** If your application processes data slowly, larger buffers only delay the inevitable packet loss. Profile and optimize the application first.
+- **Buffer size doesn't fix slow applications.** If your application processes data slowly, larger buffers only delay the inevitable packet loss. Profile and optimize the application first.
 - **Kernel memory is finite.** On systems with many UDP sockets (load balancers, DNS resolvers), large buffers on each socket multiply quickly. Calculate total memory impact before deployment.
-- **UDP loss isn’t always buffer-related.** Check for NIC drops, driver issues, or network congestion with `ip -s link` or netstat counters before assuming the kernel is the bottleneck.
+- **UDP loss isn't always buffer-related.** Check for NIC drops, driver issues, or network congestion with `ip -s link` or netstat counters before assuming the kernel is the bottleneck.

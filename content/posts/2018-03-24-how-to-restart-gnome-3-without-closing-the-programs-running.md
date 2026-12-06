@@ -14,16 +14,16 @@ If you need to restart GNOME while keeping your applications open, you have seve
 
 ### Quick restart with Alt+F2
 
-The fastest method is to use GNOME’s run dialog:
+The fastest method is to use GNOME's run dialog:
 
 1.  Press `Alt + F2`
 2.  Type `r` and press Enter
 
-This restarts the GNOME shell while preserving your running applications and their state. Your windows remain open, and you’ll return to your desktop with everything intact.
+This restarts the GNOME shell while preserving your running applications and their state. Your windows remain open, and you'll return to your desktop with everything intact.
 
 ### Why you might need this
 
-GNOME shell sometimes becomes unresponsive, freezes, or displays rendering issues. A full restart of the desktop environment fixes these problems without the overhead of logging out and back in. Applications continue running in the background, and you don’t lose unsaved work (though you should save first to be safe).
+GNOME shell sometimes becomes unresponsive, freezes, or displays rendering issues. A full restart of the desktop environment fixes these problems without the overhead of logging out and back in. Applications continue running in the background, and you don't lose unsaved work (though you should save first to be safe).
 
 ### Alternative: Restart via systemctl (Wayland/systemd systems)
 
@@ -33,7 +33,7 @@ On modern systems using systemd and Wayland, you can restart GNOME more explicit
 systemctl --user restart gnome-shell
 ```
 
-This is functionally equivalent to the `Alt + F2 → r` method but useful if you’re scripting or the run dialog isn’t available.
+This is functionally equivalent to the `Alt + F2 → r` method but useful if you're scripting or the run dialog isn't available.
 
 ### Fallback: Manual X11/Wayland session restart
 
@@ -45,7 +45,7 @@ killall -9 gnome-shell
 
 GNOME will respawn automatically on both X11 and Wayland. Your applications stay running, though you may lose window positions or unsaved state in GNOME itself.
 
-### What gets restarted vs. what doesn’t
+### What gets restarted vs. what doesn't
 
 When you restart GNOME shell:
 
@@ -55,13 +55,13 @@ When you restart GNOME shell:
 
 ### Troubleshooting
 
-If `Alt + F2` doesn’t work:
+If `Alt + F2` doesn't work:
 
 - You may have disabled the run dialog in GNOME settings
-- Re-enable it in Settings → Keyboard → View and Customize Shortcuts → search for “run”
+- Re-enable it in Settings → Keyboard → View and Customize Shortcuts → search for "run"
 - Alternatively, use the systemctl command above
 
-If the shell doesn’t restart properly:
+If the shell doesn't restart properly:
 
 - Check `journalctl --user -xe` for errors
 - Ensure no background processes are holding GNOME resources
@@ -69,7 +69,7 @@ If the shell doesn’t restart properly:
 
 ### When to do a full logout instead
 
-If GNOME won’t restart cleanly or you’re experiencing display server issues, a full logout/login cycle is more reliable:
+If GNOME won't restart cleanly or you're experiencing display server issues, a full logout/login cycle is more reliable:
 
 ``` bash
 gnome-session-quit --logout

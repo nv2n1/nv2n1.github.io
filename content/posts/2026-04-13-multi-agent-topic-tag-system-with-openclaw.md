@@ -10,11 +10,11 @@ canonical: /multi-agent-topic-tag-system-with-openclaw/
 url: /multi-agent-topic-tag-system-with-openclaw/
 ---
 
-When running multiple OpenClaw agents on the same Telegram group, you can use Telegram’s topic feature to enable agent isolation. This guide explains the actual setup used for Eric’s OpenClaw group with multi-agent support.
+When running multiple OpenClaw agents on the same Telegram group, you can use Telegram's topic feature to enable agent isolation. This guide explains the actual setup used for Eric's OpenClaw group with multi-agent support.
 
 ### The Setup
 
-The configuration uses Telegram topics to isolate different agents so they don’t interfere with each other. Each agent works in its own topic while sharing the same group. This prevents conflicts and enables parallel operation.
+The configuration uses Telegram topics to isolate different agents so they don't interfere with each other. Each agent works in its own topic while sharing the same group. This prevents conflicts and enables parallel operation.
 
 ### Step-by-Step Configuration
 
@@ -56,9 +56,9 @@ Configure topic-based isolation in OpenClaw configuration:
 
 Key settings explained:
 
-- **dmPolicy: “pairing”**: New users must pair via QR code or invite link
-- **groupPolicy: “open”**: The OpenClaw bot can join and work in the group
-- **topics.policy: “allowlist”**: Only specified topics are allowed for agent operations
+- **dmPolicy: "pairing"**: New users must pair via QR code or invite link
+- **groupPolicy: "open"**: The OpenClaw bot can join and work in the group
+- **topics.policy: "allowlist"**: Only specified topics are allowed for agent operations
 - **topics.allowlist**: Array of allowed topic names for your agents
 
 #### Step 4: Create Topics in Telegram Group
@@ -71,7 +71,7 @@ Manually create the topics you specified in OpenClaw configuration:
 
 #### Step 5: Assign Agents to Topics
 
-Each OpenClaw agent is configured to work in a specific topic. This is done in the agent’s configuration:
+Each OpenClaw agent is configured to work in a specific topic. This is done in the agent's configuration:
 
 - **\#general**: General conversations and coordination
 - **\#blog**: Blog post creation and updates
@@ -90,7 +90,7 @@ When an agent sends a message to its assigned topic, it only responds to message
 
 ### How It Works in Practice
 
-Here is the actual use case from Eric’s OpenClaw group:
+Here is the actual use case from Eric's OpenClaw group:
 
 1.  **Content Writing:** Blog post extensions happen in \#blog topic
 2.  **Academy Management:** Updates to academies and hubs happen in \#academy topic

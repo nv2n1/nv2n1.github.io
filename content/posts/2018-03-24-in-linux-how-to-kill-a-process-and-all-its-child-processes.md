@@ -16,13 +16,13 @@ The most reliable approach uses session IDs (SID). By default, child processes i
 
 ## Finding All Child Processes by Session ID
 
-First, determine what processes belong to your script’s session:
+First, determine what processes belong to your script's session:
 
 ``` bash
 ps -s $$ -o pid=
 ```
 
-This returns all process IDs in the session where `$$` is your script’s process ID. The `-s` flag filters by session ID, and `-o pid=` outputs only the PID column without the header.
+This returns all process IDs in the session where `$$` is your script's process ID. The `-s` flag filters by session ID, and `-o pid=` outputs only the PID column without the header.
 
 You can also use `pgrp` to see the process group, or combine with other columns for more detail:
 
@@ -38,7 +38,7 @@ To terminate all processes in the session (the script and all children):
 kill $(ps -s $$ -o pid=)
 ```
 
-This expands to a list of PIDs and sends SIGTERM to each. If processes don’t respond to SIGTERM after a reasonable wait, force them:
+This expands to a list of PIDs and sends SIGTERM to each. If processes don't respond to SIGTERM after a reasonable wait, force them:
 
 ``` bash
 kill -9 $(ps -s $$ -o pid=)
@@ -116,7 +116,7 @@ This is dangerous because it kills all processes with that name system-wide, not
 - **Signal handling**: SIGTERM (`kill -TERM`) allows processes to clean up. SIGKILL (`kill -9`) forces immediate termination but risks data loss.
 - **Orphaned processes**: If a child forks before you kill the parent, grandchildren may become orphaned and attach to init/systemd. The session ID approach avoids this.
 - **Shell vs. subshells**: Session IDs work across shell boundaries, making them more reliable than process group IDs for complex script hierarchies.
-- **Timing**: Kill sends signals but doesn’t wait. Add a brief sleep before escalating to SIGKILL if needed:
+- **Timing**: Kill sends signals but doesn't wait. Add a brief sleep before escalating to SIGKILL if needed:
 
 ``` bash
 kill $(ps -s $$ -o pid=)

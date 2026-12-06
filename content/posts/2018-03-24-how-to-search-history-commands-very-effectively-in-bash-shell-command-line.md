@@ -10,7 +10,7 @@ canonical: /how-to-search-history-commands-very-effectively-in-bash-shell-comman
 url: /how-to-search-history-commands-very-effectively-in-bash-shell-command-line/
 ---
 
-The up arrow works, but it’s tedious for finding commands from weeks ago. Bash offers several practical methods to search your history efficiently.
+The up arrow works, but it's tedious for finding commands from weeks ago. Bash offers several practical methods to search your history efficiently.
 
 ### Built-in Incremental Search: Ctrl + R
 
@@ -20,7 +20,7 @@ Press `Ctrl + R` to enter reverse-search mode. Type any part of the command you 
 (reverse-i-search)`docker': docker ps -a
 ```
 
-Bash displays the most recent match. Press `Ctrl + R` again to cycle backward through older matches. Press `Ctrl + S` to search forward (if you’ve gone too far back). Hit `Enter` to execute or `Ctrl + G` to cancel without running anything.
+Bash displays the most recent match. Press `Ctrl + R` again to cycle backward through older matches. Press `Ctrl + S` to search forward (if you've gone too far back). Hit `Enter` to execute or `Ctrl + G` to cancel without running anything.
 
 This works on every system with bash: no installation required.
 
@@ -36,7 +36,7 @@ export HISTTIMEFORMAT="%Y-%m-%d %T "
 shopt -s histappend
 ```
 
-`HISTCONTROL=ignoredups:erasedups` removes duplicate commands, keeping your history cleaner. `HISTTIMEFORMAT` adds timestamps so you can see when commands ran. The `histappend` option ensures multiple bash sessions don’t overwrite each other’s history.
+`HISTCONTROL=ignoredups:erasedups` removes duplicate commands, keeping your history cleaner. `HISTTIMEFORMAT` adds timestamps so you can see when commands ran. The `histappend` option ensures multiple bash sessions don't overwrite each other's history.
 
 ### Advanced: fzf for Fuzzy History Search
 

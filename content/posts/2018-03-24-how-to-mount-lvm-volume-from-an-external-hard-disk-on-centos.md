@@ -10,7 +10,7 @@ canonical: /how-to-mount-lvm-volume-from-an-external-hard-disk-on-centos/
 url: /how-to-mount-lvm-volume-from-an-external-hard-disk-on-centos/
 ---
 
-When you connect an external hard drive with LVM volumes to a RHEL, CentOS, or Rocky Linux system, the logical volumes don’t automatically appear in `/dev`. Unlike some distributions that handle this automatically, you need to manually activate them using `vgchange`. When detaching the drive again, the deactivate direction is covered in [deactivating a LVM logical volume](/how-to-deactivate-a-lvm-logical-volume-on-linux/).
+When you connect an external hard drive with LVM volumes to a RHEL, CentOS, or Rocky Linux system, the logical volumes don't automatically appear in `/dev`. Unlike some distributions that handle this automatically, you need to manually activate them using `vgchange`. When detaching the drive again, the deactivate direction is covered in [deactivating a LVM logical volume](/how-to-deactivate-a-lvm-logical-volume-on-linux/).
 
 ## Activating LVM Volumes
 
@@ -29,13 +29,13 @@ Once activated, your volumes appear as device nodes at `/dev/VolumeGroupName/Log
 
 ## Finding Your Volume Group Name
 
-If you’re unsure of your volume group names, scan for them first:
+If you're unsure of your volume group names, scan for them first:
 
 ``` bash
 sudo pvscan
 ```
 
-This displays all physical volumes (your external drive’s partitions) and their associated volume groups. You’ll see output like:
+This displays all physical volumes (your external drive's partitions) and their associated volume groups. You'll see output like:
 
       PV /dev/sdc1   VG vg_external   lvm2 [50.00 GiB / 10.00 GiB free]
 
@@ -73,7 +73,7 @@ sudo vgchange -aey vg_external
 
 The `-e` flag activates exclusively on a single node, preventing simultaneous access from multiple hosts.
 
-To deactivate volumes when you’re done (before safely removing the drive):
+To deactivate volumes when you're done (before safely removing the drive):
 
 ``` bash
 sudo vgchange -an vg_external
@@ -81,7 +81,7 @@ sudo vgchange -an vg_external
 
 ## Troubleshooting Activation Issues
 
-If `vgchange -aay` doesn’t activate your volumes, check for metadata issues:
+If `vgchange -aay` doesn't activate your volumes, check for metadata issues:
 
 ``` bash
 sudo vgck vg_external
@@ -93,7 +93,7 @@ If metadata is corrupted, attempt repair:
 sudo vgck --repairmissing vg_external
 ```
 
-For volumes that won’t activate due to missing physical volumes, you can still try force-activating them:
+For volumes that won't activate due to missing physical volumes, you can still try force-activating them:
 
 ``` bash
 sudo vgchange -aay --partial vg_external
@@ -111,7 +111,7 @@ sudo vgchange -an vg_external
 sudo vgexport vg_external
 ```
 
-Then safely eject the drive using your system’s eject mechanism or `udisksctl`:
+Then safely eject the drive using your system's eject mechanism or `udisksctl`:
 
 ``` bash
 sudo udisksctl power-off -b /dev/sdc

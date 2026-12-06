@@ -10,7 +10,7 @@ canonical: /installing-xen-domain-0-on-fedora-17/
 url: /installing-xen-domain-0-on-fedora-17/
 ---
 
-Xen remains relevant for certain production workloads, particularly in cloud infrastructure (AWS EC2, Citrix Hypervisor) and enterprise environments requiring strong VM isolation. However, most Linux distributions now default to KVM for virtualization due to simpler setup and broader ecosystem support. If you’re evaluating hypervisors, consider KVM or container-based solutions like Podman and Kubernetes for new deployments.
+Xen remains relevant for certain production workloads, particularly in cloud infrastructure (AWS EC2, Citrix Hypervisor) and enterprise environments requiring strong VM isolation. However, most Linux distributions now default to KVM for virtualization due to simpler setup and broader ecosystem support. If you're evaluating hypervisors, consider KVM or container-based solutions like Podman and Kubernetes for new deployments.
 
 This guide covers setting up Xen Domain-0 on modern Fedora (tested on Fedora 41+). The process is significantly simpler than early Xen setups, which required manual kernel patching and compilation. Current Fedora and upstream Linux kernels include native Xen support via PV ops technology.
 

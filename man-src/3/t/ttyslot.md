@@ -4,7 +4,7 @@ name: "ttyslot"
 section: "3"
 letter: "t"
 url: "/docs/linux/man/3-ttyslot/"
-description: "ttyslot – find the slot of the current user’s terminal in some file"
+description: "ttyslot – find the slot of the current user's terminal in some file"
 ---
 
 <p>ttyslot &#8211; find the slot of the current user&#8217;s terminal in some file</p>

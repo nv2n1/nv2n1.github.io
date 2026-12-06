@@ -4,7 +4,7 @@ name: "resource_alignment"
 section: "9"
 letter: "r"
 url: "/docs/linux/man/9-resource_alignment/"
-description: "resource_alignment – calculate resource’s alignment"
+description: "resource_alignment – calculate resource's alignment"
 ---
 
 <p>resource_alignment &#8211; calculate resource&#8217;s alignment</p>

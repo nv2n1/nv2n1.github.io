@@ -10,11 +10,11 @@ canonical: /default-descending-sort-order-and-inline-quote-when-reply-in-thunder
 url: /default-descending-sort-order-and-inline-quote-when-reply-in-thunderbird/
 ---
 
-Thunderbird’s most powerful settings live outside the UI: buried in the config editor or preferences file. This guide covers setting emails to sort newest-first by default and enabling inline quoting for replies, two changes that significantly improve daily usability.
+Thunderbird's most powerful settings live outside the UI: buried in the config editor or preferences file. This guide covers setting emails to sort newest-first by default and enabling inline quoting for replies, two changes that significantly improve daily usability.
 
 ## Accessing the Config Editor
 
-Open the config editor at **Edit → Preferences → Advanced → Config Editor**, or search “config” in the preferences search bar. Dismiss the warning and proceed.
+Open the config editor at **Edit → Preferences → Advanced → Config Editor**, or search "config" in the preferences search bar. Dismiss the warning and proceed.
 
 ## Set Default Descending Sort Order
 
@@ -27,7 +27,7 @@ Values:
 - `1` = ascending (oldest first)
 - `2` = descending (newest first)
 
-This applies only to folders without an explicit manual sort preference. Once you manually sort a folder, it retains that preference independently. To reset all folders to the default, you’ll need to edit `prefs.js` directly or clear the folder cache.
+This applies only to folders without an explicit manual sort preference. Once you manually sort a folder, it retains that preference independently. To reset all folders to the default, you'll need to edit `prefs.js` directly or clear the folder cache.
 
 ## Enable Inline Quoting for Replies
 
@@ -35,7 +35,7 @@ By default, Thunderbird blocks quoted text at the top of replies. To switch to i
 
     mail.reply_quote_inline = true
 
-Set to `false` to revert to block quoting. This only affects new replies; existing emails don’t change retroactively.
+Set to `false` to revert to block quoting. This only affects new replies; existing emails don't change retroactively.
 
 ## Related Reply Settings
 
@@ -63,11 +63,11 @@ Stops accidental circular replies when replying to emails from your own addresse
 
     mail.compose.warn_on_send_outside_attachment = true
 
-Toggle to `false` if you’re tired of warnings about mentioned-but-missing attachments.
+Toggle to `false` if you're tired of warnings about mentioned-but-missing attachments.
 
 ## Creating New Config Values
 
-If a preference doesn’t exist, create it. Right-click in the config editor, select **New**, and choose:
+If a preference doesn't exist, create it. Right-click in the config editor, select **New**, and choose:
 
 - **Boolean** for true/false values
 - **String** for text values
@@ -77,7 +77,7 @@ Enter the preference name and value, then restart Thunderbird.
 
 ## Applying Changes
 
-Close and restart Thunderbird after any config modification. Changes don’t take effect while the application runs. Be aware that major version upgrades can reset or override custom settings: if preferences revert after updating, reapply them using the same process.
+Close and restart Thunderbird after any config modification. Changes don't take effect while the application runs. Be aware that major version upgrades can reset or override custom settings: if preferences revert after updating, reapply them using the same process.
 
 ## Editing prefs.js Directly
 
@@ -100,7 +100,7 @@ Save the file, restart Thunderbird, and changes apply immediately. This method i
 
 ## 2026 Best Practices and Advanced Techniques
 
-For Configuring Thunderbird’s Default Sort Order and Reply Quoting, understanding both fundamentals and modern practices ensures you can work efficiently and avoid common pitfalls. This guide extends the core article with practical advice for 2026 workflows.
+For Configuring Thunderbird's Default Sort Order and Reply Quoting, understanding both fundamentals and modern practices ensures you can work efficiently and avoid common pitfalls. This guide extends the core article with practical advice for 2026 workflows.
 
 ## Troubleshooting and Debugging
 

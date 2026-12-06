@@ -79,7 +79,7 @@ DELETE FROM users WHERE id = 42;
 
 ## Practical Considerations
 
-When running DDL in production, be aware that some operations (like `ALTER TABLE ADD COLUMN` without a default) can lock tables on certain database engines. PostgreSQL handles this better than older MySQL versions, but it’s still worth testing on non-production first.
+When running DDL in production, be aware that some operations (like `ALTER TABLE ADD COLUMN` without a default) can lock tables on certain database engines. PostgreSQL handles this better than older MySQL versions, but it's still worth testing on non-production first.
 
 For DML, always use transactions when making related changes across multiple tables. A common pattern:
 

@@ -10,11 +10,11 @@ canonical: /fix-the-grub-issue-with-windows-8-uefi-after-installing-fedora-20/
 url: /fix-the-grub-issue-with-windows-8-uefi-after-installing-fedora-20/
 ---
 
-When you install Fedora (or other Linux distributions) alongside Windows on a UEFI system, GRUB sometimes fails to generate a functional boot entry for Windows. The symptom is a missing or non-working “Windows Boot Manager” entry in the GRUB menu, or GRUB drops you to a shell prompt when you select it.
+When you install Fedora (or other Linux distributions) alongside Windows on a UEFI system, GRUB sometimes fails to generate a functional boot entry for Windows. The symptom is a missing or non-working "Windows Boot Manager" entry in the GRUB menu, or GRUB drops you to a shell prompt when you select it.
 
 ## Why This Happens
 
-Modern systems use UEFI with GPT partitioning. GRUB needs to explicitly load the correct partition table driver and filesystem driver, then point to the Windows EFI bootloader. Without proper configuration, GRUB can’t locate the Windows boot files on the EFI System Partition (ESP).
+Modern systems use UEFI with GPT partitioning. GRUB needs to explicitly load the correct partition table driver and filesystem driver, then point to the Windows EFI bootloader. Without proper configuration, GRUB can't locate the Windows boot files on the EFI System Partition (ESP).
 
 ## Step 1: Check If GRUB Can Auto-Detect Windows
 
@@ -30,7 +30,7 @@ Reboot and check if a Windows entry now appears in the GRUB menu:
 sudo reboot
 ```
 
-If Windows appears and boots successfully, you’re done. If not, proceed to manual configuration.
+If Windows appears and boots successfully, you're done. If not, proceed to manual configuration.
 
 ## Step 2: Identify Your EFI Partition
 
@@ -40,7 +40,7 @@ Find the EFI System Partition on your system:
 sudo fdisk -l
 ```
 
-Look for a partition marked “EFI System”: it’s typically small (100–550 MB) and usually `/dev/nvme0n1p1` or `/dev/sda1` on newer systems.
+Look for a partition marked "EFI System": it's typically small (100–550 MB) and usually `/dev/nvme0n1p1` or `/dev/sda1` on newer systems.
 
 Verify the ESP exists and contains Windows boot files:
 
@@ -49,7 +49,7 @@ sudo mount /dev/nvme0n1p1 /mnt
 ls -la /mnt/EFI/Microsoft/Boot/
 ```
 
-The file `bootmgfw.efi` must be present. If it’s not, Windows installation is corrupted or the wrong partition was identified.
+The file `bootmgfw.efi` must be present. If it's not, Windows installation is corrupted or the wrong partition was identified.
 
 ## Step 3: Manually Add Windows to GRUB
 
@@ -102,7 +102,7 @@ sudo find /boot -name grub.cfg
 
 ## Step 5: Test the Boot Entry
 
-Reboot and select “Windows Boot Manager” from the GRUB menu:
+Reboot and select "Windows Boot Manager" from the GRUB menu:
 
 ``` bash
 sudo reboot
@@ -115,7 +115,7 @@ sudo mount /dev/nvme0n1p1 /mnt
 file /mnt/EFI/Microsoft/Boot/bootmgfw.efi
 ```
 
-The file should be identified as a PE executable. If it’s missing or corrupted, use `bootrec.exe` from a Windows recovery environment to repair the bootloader.
+The file should be identified as a PE executable. If it's missing or corrupted, use `bootrec.exe` from a Windows recovery environment to repair the bootloader.
 
 ## Troubleshooting Secure Boot Issues
 

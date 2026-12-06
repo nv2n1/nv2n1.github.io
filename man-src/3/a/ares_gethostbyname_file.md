@@ -5,7 +5,7 @@ name: "ares_gethostbyname_file"
 section: "3"
 letter: "a"
 url: "/docs/linux/man/3-ares_gethostbyname_file/"
-description: "ares_gethostbyname_file – Lookup a name in the system’s hosts file"
+description: "ares_gethostbyname_file – Lookup a name in the system's hosts file"
 ---
 
 <p> ares_gethostbyname_file &#8211; Lookup a name in the system&#8217;s hosts file</p>

@@ -10,7 +10,7 @@ canonical: /win32-programming-operation-on-files/
 url: /win32-programming-operation-on-files/
 ---
 
-Use `std::filesystem` for all new code. It’s exception-safe, cross-platform, and requires no external dependencies.
+Use `std::filesystem` for all new code. It's exception-safe, cross-platform, and requires no external dependencies.
 
 ``` cpp
 #include <filesystem>
@@ -50,7 +50,7 @@ void ListFilesByExtension(const char *folderPath, const std::string& ext)
 }
 ```
 
-Legacy code using `CFileFind` or other MFC approaches lacks exception handling and cross-platform support. Don’t use these for new projects.
+Legacy code using `CFileFind` or other MFC approaches lacks exception handling and cross-platform support. Don't use these for new projects.
 
 ## Recursively Copy a Folder
 

@@ -4,7 +4,7 @@ name: "zzip_dir_alloc_ext_io"
 section: "3"
 letter: "z"
 url: "/docs/linux/man/3-zzip_dir_alloc_ext_io/"
-description: "zzip_dir_alloc_ext_io, zzip_dir_alloc – …"
+description: "zzip_dir_alloc_ext_io, zzip_dir_alloc – ..."
 ---
 
 <p>zzip_dir_alloc_ext_io, zzip_dir_alloc &#8211; &#8230;</p>

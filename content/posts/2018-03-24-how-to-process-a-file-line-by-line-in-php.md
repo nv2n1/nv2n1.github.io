@@ -10,7 +10,7 @@ canonical: /how-to-process-a-file-line-by-line-in-php/
 url: /how-to-process-a-file-line-by-line-in-php/
 ---
 
-Reading files line by line is a common task when handling large datasets, logs, or any text-based input where loading the entire file into memory isn’t practical. PHP provides several methods, each with different memory footprints and use cases.
+Reading files line by line is a common task when handling large datasets, logs, or any text-based input where loading the entire file into memory isn't practical. PHP provides several methods, each with different memory footprints and use cases.
 
 ## Using fgets()
 
@@ -146,7 +146,7 @@ proc_close($process);
 
 ## Avoid These Approaches
 
-Don’t use `file()` or `file_get_contents()` for large files: they load the entire file into memory:
+Don't use `file()` or `file_get_contents()` for large files: they load the entire file into memory:
 
 ``` php
 // Avoid for large files

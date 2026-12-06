@@ -22,14 +22,14 @@ Alternatively, go through the menu: **Settings \> Privacy and security \> Site S
 
 ## Add a domain pattern and select Block
 
-In the “Hostname pattern” field, enter the domain you want to block. Chrome accepts these formats:
+In the "Hostname pattern" field, enter the domain you want to block. Chrome accepts these formats:
 
 - `example.com`: blocks JavaScript only on that exact domain (not subdomains)
 - `[*.]example.com`: blocks JavaScript on example.com and all subdomains (www.example.com, api.example.com, mail.example.com, etc.)
 - `https://example.com`: blocks JavaScript specifically on HTTPS; HTTP version still gets JS
 - `cdn.example.com`: blocks only that specific subdomain
 
-Select **Block** from the “Behavior” dropdown and click **Add**.
+Select **Block** from the "Behavior" dropdown and click **Add**.
 
 ## Practical examples
 
@@ -50,19 +50,19 @@ Select **Block** from the “Behavior” dropdown and click **Add**.
 
 ## Verify the block is working
 
-Visit the blocked site and open DevTools with **F12** or **Ctrl+Shift+I**. Check the **Console** tab: you’ll see CSP (Content Security Policy) violations or blocked script errors confirming the browser blocked those resources.
+Visit the blocked site and open DevTools with **F12** or **Ctrl+Shift+I**. Check the **Console** tab: you'll see CSP (Content Security Policy) violations or blocked script errors confirming the browser blocked those resources.
 
-Open the **Network** tab to see which scripts were blocked: they’ll appear with a red X or blocked status.
+Open the **Network** tab to see which scripts were blocked: they'll appear with a red X or blocked status.
 
 ## Remove or modify a blocked domain
 
 Go back to `chrome://settings/contentExceptions#javascript`, find the entry in the list, and click the trash icon to delete it.
 
-To change a rule from “Block” to “Allow”, click the three dots next to the entry and select **Edit**, then change the behavior dropdown.
+To change a rule from "Block" to "Allow", click the three dots next to the entry and select **Edit**, then change the behavior dropdown.
 
 ## Limitations and alternatives
 
-Chrome’s per-site JavaScript blocking doesn’t work on:
+Chrome's per-site JavaScript blocking doesn't work on:
 
 - Inline scripts embedded directly in the HTML `<script>` tags
 - Scripts loaded from the same domain
@@ -79,7 +79,7 @@ These extensions also block resource-intensive third-party content beyond just J
 
 ## Other per-site content controls
 
-Chrome’s Site Settings menu lets you manage other content per-domain:
+Chrome's Site Settings menu lets you manage other content per-domain:
 
 - **Cookies**: allow, block, or auto-clear after session
 - **Images**: block images from specific domains
@@ -88,7 +88,7 @@ Chrome’s Site Settings menu lets you manage other content per-domain:
 - **Autoplay**: silence video and audio autoplay
 - **Third-party cookies**: block tracking cookies from external sources
 
-If you frequently block content on the same sites, extensions are faster than repeatedly modifying Chrome’s exceptions list.
+If you frequently block content on the same sites, extensions are faster than repeatedly modifying Chrome's exceptions list.
 
 ## 2026 Best Practices and Advanced Techniques
 

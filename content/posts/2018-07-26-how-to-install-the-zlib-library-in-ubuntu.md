@@ -10,7 +10,7 @@ canonical: /how-to-install-the-zlib-library-in-ubuntu/
 url: /how-to-install-the-zlib-library-in-ubuntu/
 ---
 
-Zlib is a foundational open-source compression library implementing the DEFLATE algorithm. It powers gzip, PNG, HTTP compression, and countless applications. While Ubuntu’s package repositories provide pre-built binaries, compiling from source lets you use the latest version, customize the installation path, enable specific compile-time features, and maintain multiple versions simultaneously. This guide covers building zlib on Ubuntu 24.04 LTS and other recent releases.
+Zlib is a foundational open-source compression library implementing the DEFLATE algorithm. It powers gzip, PNG, HTTP compression, and countless applications. While Ubuntu's package repositories provide pre-built binaries, compiling from source lets you use the latest version, customize the installation path, enable specific compile-time features, and maintain multiple versions simultaneously. This guide covers building zlib on Ubuntu 24.04 LTS and other recent releases.
 
 ## Prerequisites
 
@@ -118,7 +118,7 @@ echo "/opt/zlib/lib" | sudo tee /etc/ld.so.conf.d/zlib.conf
 sudo ldconfig
 ```
 
-For user-local prefixes like `$HOME/.local`, ldconfig isn’t typically needed. Instead, set `LD_LIBRARY_PATH` at runtime or permanently in your shell profile:
+For user-local prefixes like `$HOME/.local`, ldconfig isn't typically needed. Instead, set `LD_LIBRARY_PATH` at runtime or permanently in your shell profile:
 
 ``` bash
 export LD_LIBRARY_PATH=$HOME/.local/lib:$LD_LIBRARY_PATH
@@ -160,7 +160,7 @@ To compile against zlib, add the `-lz` flag to your gcc or clang command.
 
 ### Basic in-memory compression
 
-Here’s a minimal example that compresses a string:
+Here's a minimal example that compresses a string:
 
 ``` c
 #include <stdio.h>
@@ -315,7 +315,7 @@ gcc -o program program.c $(pkg-config --cflags --libs zlib)
 
 ### Permission denied during make install
 
-You’re attempting to install to a system directory without root privileges. Either use `sudo`, or reconfigure with a user-owned prefix:
+You're attempting to install to a system directory without root privileges. Either use `sudo`, or reconfigure with a user-owned prefix:
 
 ``` bash
 ./configure --prefix=$HOME/.local

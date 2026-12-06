@@ -10,7 +10,7 @@ canonical: /how-to-count-the-number-of-page-view/
 url: /how-to-count-the-number-of-page-view/
 ---
 
-Counting page views isn’t as simple as incrementing a counter. You need to handle edge cases: duplicate views from the same user, multiple users behind a single IP (corporate networks), and bots. Here’s how to build a robust system.
+Counting page views isn't as simple as incrementing a counter. You need to handle edge cases: duplicate views from the same user, multiple users behind a single IP (corporate networks), and bots. Here's how to build a robust system.
 
 ## The Problem with IP-Based Counting
 
@@ -25,7 +25,7 @@ A session-based approach is more reliable.
 
 ## Session-Based Page View Counting
 
-Use session IDs (typically stored in cookies or via URL parameters for tracking pixel endpoints) to identify unique viewers within a time window. Here’s a practical schema:
+Use session IDs (typically stored in cookies or via URL parameters for tracking pixel endpoints) to identify unique viewers within a time window. Here's a practical schema:
 
 ``` sql
 CREATE TABLE page_views (

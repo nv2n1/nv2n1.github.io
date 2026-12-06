@@ -10,7 +10,7 @@ canonical: /vim-case-insensitive-search/
 url: /vim-case-insensitive-search/
 ---
 
-Vim performs case-sensitive searches by default. If you search for `error`, it won’t match `Error` or `ERROR`. Here are several ways to enable case-insensitive searching.
+Vim performs case-sensitive searches by default. If you search for `error`, it won't match `Error` or `ERROR`. Here are several ways to enable case-insensitive searching.
 
 ## Toggle Case Sensitivity During Search
 
@@ -92,7 +92,7 @@ Wait: the flag goes in the pattern, not after the flags:
 :%s/error\c/issue/gc
 ```
 
-This replaces all casings of “error” with “issue”, asking for confirmation on each match.
+This replaces all casings of "error" with "issue", asking for confirmation on each match.
 
 ## Search With Very Magic Mode
 
@@ -102,7 +102,7 @@ For complex patterns with case-insensitivity:
 /\v\cerror_\d+
 ```
 
-The `\v` (very magic) makes special characters work without escaping, and `\c` enables case-insensitivity. The order doesn’t matter: `\c\v` works too.
+The `\v` (very magic) makes special characters work without escaping, and `\c` enables case-insensitivity. The order doesn't matter: `\c\v` works too.
 
 ## Search History and Case
 
@@ -158,7 +158,7 @@ The `vim-slash` plugin improves search highlighting and automatically clears it 
 Plug 'junegunn/vim-slash'
 ```
 
-It doesn’t affect case sensitivity directly, but it enhances the search experience by making highlights less intrusive.
+It doesn't affect case sensitivity directly, but it enhances the search experience by making highlights less intrusive.
 
 ## Neovim Differences
 

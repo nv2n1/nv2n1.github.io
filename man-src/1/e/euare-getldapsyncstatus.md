@@ -5,7 +5,7 @@ name: "euare-getldapsyncstatus"
 section: "1"
 letter: "e"
 url: "/docs/linux/man/1-euare-getldapsyncstatus/"
-description: "euare-getldapsyncstatus – [Eucalyptus cloud admin only] Show the status of the cloud’s LDAP synchronization"
+description: "euare-getldapsyncstatus – [Eucalyptus cloud admin only] Show the status of the cloud's LDAP synchronization"
 ---
 
 <p> euare-getldapsyncstatus &#8211; [Eucalyptus cloud admin only] Show the status of the cloud&#8217;s LDAP synchronization</p>

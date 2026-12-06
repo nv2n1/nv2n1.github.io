@@ -10,7 +10,7 @@ canonical: /how-to-repair-tables-database-by-backup/
 url: /how-to-repair-tables-database-by-backup/
 ---
 
-Database corruption happens. Whether it’s from unexpected shutdown, filesystem errors, or hardware issues, knowing how to recover from backups is essential sysadmin knowledge.
+Database corruption happens. Whether it's from unexpected shutdown, filesystem errors, or hardware issues, knowing how to recover from backups is essential sysadmin knowledge.
 
 ### When to Use Backups vs. Native Repair Tools
 
@@ -28,7 +28,7 @@ Before jumping to restore from backup, consider your options:
 mysqlcheck -u root -p --all-databases --check
 ```
 
-This scans all tables and reports corruption. Look for “error” or “corrupt” in output.
+This scans all tables and reports corruption. Look for "error" or "corrupt" in output.
 
 For a specific database:
 
@@ -53,7 +53,7 @@ CHECK TABLE table_name;
 
 #### Step 3: Restore from Backup if Repair Fails
 
-If native repair doesn’t work or reports unrecoverable errors, restore from your most recent backup.
+If native repair doesn't work or reports unrecoverable errors, restore from your most recent backup.
 
 **From a full backup dump:**
 
@@ -108,7 +108,7 @@ pg_wal_replay_until_timeline_id --directory=/var/lib/postgresql/data
 ### Best Practices to Avoid Corruption
 
 1.  **Regular automated backups**: daily or more frequently for critical databases
-2.  **Test restores monthly**: backups are useless if they don’t work
+2.  **Test restores monthly**: backups are useless if they don't work
 3.  **Enable crash recovery**: MySQL has `innodb_flush_log_at_trx_commit=1` for durability
 4.  **Monitor disk health**: use `smartctl` to catch failing drives early
 5.  **Use appropriate storage**: avoid ext3 for databases; ext4, XFS, or ZFS are better
@@ -121,7 +121,7 @@ pg_wal_replay_until_timeline_id --directory=/var/lib/postgresql/data
 - **Downtime required**: expect service interruption during large restores
 - **Verify after recovery**: always run application-level consistency checks post-restore
 
-The key is having a tested backup strategy *before* you need it. Corruption at 3 AM is not the time to discover your backups don’t work.
+The key is having a tested backup strategy *before* you need it. Corruption at 3 AM is not the time to discover your backups don't work.
 
 ## 2026 Best Practices and Advanced Techniques
 

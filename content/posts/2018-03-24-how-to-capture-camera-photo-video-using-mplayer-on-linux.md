@@ -10,7 +10,7 @@ canonical: /how-to-capture-camera-photo-video-using-mplayer-on-linux/
 url: /how-to-capture-camera-photo-video-using-mplayer-on-linux/
 ---
 
-MPlayer is largely obsolete for modern webcam capture tasks. FFmpeg and simpler tools like `ffplay` now handle camera input more reliably across different hardware and driver configurations. That said, if you’re working with legacy systems or specifically need MPlayer’s features, here’s how to use it alongside more current alternatives.
+MPlayer is largely obsolete for modern webcam capture tasks. FFmpeg and simpler tools like `ffplay` now handle camera input more reliably across different hardware and driver configurations. That said, if you're working with legacy systems or specifically need MPlayer's features, here's how to use it alongside more current alternatives.
 
 ## Using FFmpeg (Recommended)
 
@@ -44,7 +44,7 @@ ffplay /dev/video0
 
 ## Using MPlayer (Legacy Approach)
 
-If you’re stuck with MPlayer or need its specific features:
+If you're stuck with MPlayer or need its specific features:
 
 ``` bash
 # Watch camera feed (requires root or video group membership)
@@ -93,7 +93,7 @@ sudo usermod -a -G video $USER
 - **v4l-utils**: Includes `v4l2-ctl` for direct camera hardware control
 - **GStreamer**: Alternative framework if you need complex pipelines
 
-For most modern systems, stick with FFmpeg. MPlayer’s TV capture backend hasn’t been actively maintained and can conflict with modern kernel drivers.
+For most modern systems, stick with FFmpeg. MPlayer's TV capture backend hasn't been actively maintained and can conflict with modern kernel drivers.
 
 ## 2026 Best Practices and Advanced Techniques
 

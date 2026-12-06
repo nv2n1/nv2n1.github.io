@@ -21,7 +21,7 @@ $content = file_get_contents('path/to/file.txt');
 echo $content;
 ```
 
-This reads the entire file into a string in a single operation. It’s efficient for files under a few megabytes and handles the majority of real-world use cases. The function returns `false` on failure, which you should always check.
+This reads the entire file into a string in a single operation. It's efficient for files under a few megabytes and handles the majority of real-world use cases. The function returns `false` on failure, which you should always check.
 
 ## file(): Processing Lines as an Array
 
@@ -62,7 +62,7 @@ while (($line = fgets($file, 4096)) !== false) {
 fclose($file);
 ```
 
-Reading in 4096-byte chunks avoids memory exhaustion on large files. The key is checking `!== false` rather than just `!feof()`: an empty line is still valid data. Never use `feof()` in the loop condition before calling `fgets()`, as it’s unreliable.
+Reading in 4096-byte chunks avoids memory exhaustion on large files. The key is checking `!== false` rather than just `!feof()`: an empty line is still valid data. Never use `feof()` in the loop condition before calling `fgets()`, as it's unreliable.
 
 ## SplFileObject: Object-Oriented Approach
 
@@ -102,7 +102,7 @@ if ($content === false) {
 echo $content;
 ```
 
-Throwing exceptions is preferable to `trigger_error()` in modern PHP: it’s clearer and easier to handle at the application level.
+Throwing exceptions is preferable to `trigger_error()` in modern PHP: it's clearer and easier to handle at the application level.
 
 ## Security: User-Supplied Filenames
 

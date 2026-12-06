@@ -10,7 +10,7 @@ canonical: /how-to-revert-only-one-file-back-to-a-revision-or-commit/
 url: /how-to-revert-only-one-file-back-to-a-revision-or-commit/
 ---
 
-You’ve accidentally broken a file and need to restore it from an earlier commit without touching anything else in your repository. Here’s how.
+You've accidentally broken a file and need to restore it from an earlier commit without touching anything else in your repository. Here's how.
 
 ### Restore a file to a specific commit
 
@@ -112,7 +112,7 @@ This is functionally identical to `git checkout` but has clearer semantics: chec
 
 **Using `git reset` for unstaged changes:**
 
-If you’ve only modified the file locally but haven’t committed bad changes:
+If you've only modified the file locally but haven't committed bad changes:
 
 ``` bash
 git reset my_file.name       # unstages changes

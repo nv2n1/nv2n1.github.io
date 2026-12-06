@@ -10,7 +10,7 @@ canonical: /call-forwarding-iphone-set-disable-call-forwarding-ios/
 url: /call-forwarding-iphone-set-disable-call-forwarding-ios/
 ---
 
-Call forwarding redirects incoming calls to another number when you’re unavailable or without coverage. It’s a carrier-level feature managed through iOS Settings, but actual support and behavior depend entirely on your carrier’s implementation.
+Call forwarding redirects incoming calls to another number when you're unavailable or without coverage. It's a carrier-level feature managed through iOS Settings, but actual support and behavior depend entirely on your carrier's implementation.
 
 ## Enable call forwarding
 
@@ -20,7 +20,7 @@ Call forwarding redirects incoming calls to another number when you’re unavail
 4.  Enter the phone number where calls should forward
 5.  Tap back to confirm
 
-Once active, you’ll see a small forwarding icon in the status bar. Verify it’s working by calling your number from another device: the call should ring on the forwarded number instead of your iPhone.
+Once active, you'll see a small forwarding icon in the status bar. Verify it's working by calling your number from another device: the call should ring on the forwarded number instead of your iPhone.
 
 ## Change the forwarding number
 
@@ -28,7 +28,7 @@ Once active, you’ll see a small forwarding icon in the status bar. Verify it�
 2.  Tap the number field and enter the new number
 3.  Confirm the change
 
-Test immediately to ensure calls are routing to the correct destination, especially if you’re forwarding to a new location or service.
+Test immediately to ensure calls are routing to the correct destination, especially if you're forwarding to a new location or service.
 
 ## Disable call forwarding
 
@@ -46,7 +46,7 @@ You can forward to landlines, mobile numbers, or VoIP services: whatever your ca
 
 ## How caller ID works with forwarding
 
-When a call is forwarded, the person receiving it typically sees your original number, not the forwarding destination. This is standard carrier behavior, though some carriers may handle it differently. This also means voicemail at the forwarded number won’t connect callers to your iPhone’s voicemail system.
+When a call is forwarded, the person receiving it typically sees your original number, not the forwarding destination. This is standard carrier behavior, though some carriers may handle it differently. This also means voicemail at the forwarded number won't connect callers to your iPhone's voicemail system.
 
 ## Call forwarding vs. Do Not Disturb
 
@@ -73,4 +73,4 @@ Before relying on call forwarding for important calls, test thoroughly:
 - Confirm voicemail behavior at the forwarded destination
 - Test with WiFi calling disabled to ensure cellular forwarding works as expected
 
-If calls aren’t forwarding after enabling, contact your carrier to confirm the feature is active on your account and there are no billing or service issues blocking it.
+If calls aren't forwarding after enabling, contact your carrier to confirm the feature is active on your account and there are no billing or service issues blocking it.

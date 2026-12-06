@@ -4,7 +4,7 @@ name: "saslpasswd2"
 section: "8"
 letter: "s"
 url: "/docs/linux/man/8-saslpasswd2/"
-description: "saslpasswd2 – set a user’s sasl password"
+description: "saslpasswd2 – set a user's sasl password"
 ---
 
 <p>saslpasswd2 &#8211; set a user&#8217;s sasl password</p>

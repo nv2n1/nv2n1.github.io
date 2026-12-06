@@ -5,7 +5,7 @@ name: "euare-oidcproviderchangethumbprint"
 section: "1"
 letter: "e"
 url: "/docs/linux/man/1-euare-oidcproviderchangethumbprint/"
-description: "euare-oidcproviderchangethumbprint – Replace an OpenID Connect provider’s list of thumbprints"
+description: "euare-oidcproviderchangethumbprint – Replace an OpenID Connect provider's list of thumbprints"
 ---
 
 <p> euare-oidcproviderchangethumbprint &#8211; Replace an OpenID Connect provider&#8217;s list of thumbprints</p>

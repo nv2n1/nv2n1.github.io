@@ -10,11 +10,11 @@ canonical: /free-vnc-server-software-on-windows/
 url: /free-vnc-server-software-on-windows/
 ---
 
-RealVNC’s free tier is limited to personal use and restricts advanced features, making it unsuitable for many production or semi-commercial scenarios. If you need a fully-functional open-source alternative, several solid options exist.
+RealVNC's free tier is limited to personal use and restricts advanced features, making it unsuitable for many production or semi-commercial scenarios. If you need a fully-functional open-source alternative, several solid options exist.
 
 ## TightVNC
 
-TightVNC remains a reliable choice for Windows VNC hosting. It’s GPL-licensed, fully open-source, and includes both server and client components.
+TightVNC remains a reliable choice for Windows VNC hosting. It's GPL-licensed, fully open-source, and includes both server and client components.
 
 **Installation:**
 
@@ -45,7 +45,7 @@ UltraVNC is another actively maintained open-source option with Windows-specific
 - Repeater mode for NAT traversal
 - Active community development
 
-Download from <a href="https://www.uvnc.com/" rel="nofollow noopener" target="_blank">uvnc.com</a>. It’s free for all purposes, including commercial deployment.
+Download from <a href="https://www.uvnc.com/" rel="nofollow noopener" target="_blank">uvnc.com</a>. It's free for all purposes, including commercial deployment.
 
 ## AnyDesk (Freemium)
 
@@ -60,7 +60,7 @@ The catch: free version is limited to personal use. Commercial licenses are requ
 
 ## VNC Connect (RealVNC) vs. Open Alternatives
 
-RealVNC’s free tier restricts concurrent connections and advanced automation, which is why self-hosted open-source solutions are preferable for:
+RealVNC's free tier restricts concurrent connections and advanced automation, which is why self-hosted open-source solutions are preferable for:
 
 - Always-on server access (labs, workstations)
 - Integration into monitoring/management systems
@@ -82,7 +82,7 @@ For a Windows VNC server you control and maintain:
 
 1.  **Choose UltraVNC** if you need active development and Windows optimizations
 2.  **Choose TightVNC** if you prefer minimal overhead on older hardware
-3.  **Combine with a VPN** (WireGuard, OpenVPN) for secure access over untrusted networks: don’t expose VNC directly to the internet
+3.  **Combine with a VPN** (WireGuard, OpenVPN) for secure access over untrusted networks: don't expose VNC directly to the internet
 4.  **Use strong authentication:** Set VNC passwords to 8+ characters; consider certificate-based authentication if available
 5.  **Restrict access:** Use Windows Firewall rules to allow VNC only from specific subnets
 

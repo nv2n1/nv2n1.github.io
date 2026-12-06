@@ -10,7 +10,7 @@ canonical: /how-to-get-a-users-home-directory-from-the-username-in-a-variables-i
 url: /how-to-get-a-users-home-directory-from-the-username-in-a-variables-in-bash/
 ---
 
-The tilde expansion `~username` works fine when the username is literal, but fails when the username is stored in a variable like `~$user`. Bash doesn’t perform tilde expansion on variables by default: it only expands `~` at the beginning of a word before variable expansion happens.
+The tilde expansion `~username` works fine when the username is literal, but fails when the username is stored in a variable like `~$user`. Bash doesn't perform tilde expansion on variables by default: it only expands `~` at the beginning of a word before variable expansion happens.
 
 ## Using eval
 
@@ -26,7 +26,7 @@ The `eval` forces a re-evaluation of the string, allowing the tilde expansion to
 
 ## Using getent (Recommended)
 
-A safer and more portable approach is to query the system’s user database directly with `getent`:
+A safer and more portable approach is to query the system's user database directly with `getent`:
 
 ``` bash
 user="alice"
@@ -43,7 +43,7 @@ This method:
 
 ## Checking if the User Exists
 
-`getent` returns nothing if the user doesn’t exist, so you can validate:
+`getent` returns nothing if the user doesn't exist, so you can validate:
 
 ``` bash
 user="alice"
@@ -78,7 +78,7 @@ For other users, stick with `getent`.
 
 ## Performance Consideration
 
-If you’re calling this repeatedly in a loop, `getent` is slightly faster than `eval echo` since it’s a single system call rather than spawning a subshell:
+If you're calling this repeatedly in a loop, `getent` is slightly faster than `eval echo` since it's a single system call rather than spawning a subshell:
 
 ``` bash
 # Good for loops
@@ -92,7 +92,7 @@ done
 
 - **For safety and portability**: Use `getent passwd "$user" | cut -d: -f6`
 - **For the current user only**: Use `$HOME`
-- **For trusted input only**: Use `eval echo ~$user` if getent isn’t available
+- **For trusted input only**: Use `eval echo ~$user` if getent isn't available
 
 The `getent` approach is the modern standard across sysadmin practices and handles edge cases like centralized authentication better than tilde expansion.
 

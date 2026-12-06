@@ -10,7 +10,7 @@ canonical: /configuration-of-linux-kernel-video-mode/
 url: /configuration-of-linux-kernel-video-mode/
 ---
 
-The Linux kernel handles video mode configuration through bootloader parameters and kernel graphics drivers. Modern UEFI systems use Kernel Mode Setting (KMS) automatically, but you can override modes when needed. Legacy BIOS systems still use older mechanisms if you’re maintaining older hardware.
+The Linux kernel handles video mode configuration through bootloader parameters and kernel graphics drivers. Modern UEFI systems use Kernel Mode Setting (KMS) automatically, but you can override modes when needed. Legacy BIOS systems still use older mechanisms if you're maintaining older hardware.
 
 ## UEFI Systems: Modern Video Mode Configuration
 
@@ -50,7 +50,7 @@ GRUB_CMDLINE_LINUX="video=eDP-1:1366x768-32@60"
 
 ### Configuring GRUB Graphics Mode
 
-Improve boot-time visuals by setting GRUB’s graphics terminal:
+Improve boot-time visuals by setting GRUB's graphics terminal:
 
 ``` bash
 GRUB_GFXMODE=1920x1080x32

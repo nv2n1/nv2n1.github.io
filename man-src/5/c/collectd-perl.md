@@ -4,7 +4,7 @@ name: "collectd-perl"
 section: "5"
 letter: "c"
 url: "/docs/linux/man/5-collectd-perl/"
-description: "collectd-perl – Documentation of collectd’s \"perl plugin\""
+description: "collectd-perl – Documentation of collectd's \"perl plugin\""
 ---
 
 <p>collectd-perl &#8211; Documentation of collectd&#8217;s &quot;perl plugin&quot;</p>

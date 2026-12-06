@@ -51,7 +51,7 @@ Key points in this implementation:
 
 - **Unsigned char casting**: Both pointers are cast to `unsigned char*` to ensure proper comparison semantics across different architectures, avoiding sign-extension issues with high-bit characters.
 - **Null-termination check**: The loop exits when it encounters a null byte (`\0`), which marks the end of both strings.
-- **Early termination**: If characters don’t match, the function returns immediately with the difference.
+- **Early termination**: If characters don't match, the function returns immediately with the difference.
 - **Return value**: The difference `c1 - c2` provides the required ordering semantics.
 
 ## strncmp Implementation
@@ -118,7 +118,7 @@ Key optimizations in `strncmp()`:
 - **Loop unrolling**: When `n >= 4`, the function processes characters in blocks of 4, reducing the number of loop iterations and conditional checks.
 - **Bit shift optimization**: `n >> 2` divides by 4 more efficiently than division.
 - **Remainder handling**: After the unrolled loop, the final 0-3 characters are processed in a standard loop.
-- **Early exit on mismatch or null**: Like `strcmp()`, it returns immediately when characters differ or a null terminator is encountered, even if `n` characters haven’t been compared yet.
+- **Early exit on mismatch or null**: Like `strcmp()`, it returns immediately when characters differ or a null terminator is encountered, even if `n` characters haven't been compared yet.
 
 ## BSD Implementation Comparison
 
@@ -162,7 +162,7 @@ When using these functions:
 
 - **Always null-terminate**: Both `strcmp()` and `strncmp()` rely on null termination; buffer overflow protection depends on proper null-termination.
 - **Use strncmp for untrusted input**: When comparing fixed-size buffers or data from untrusted sources, prefer `strncmp()` to avoid reading past buffer boundaries.
-- **Encoding awareness**: These functions perform byte-by-byte comparison and don’t handle multibyte encodings (UTF-8, etc.) specially. For locale-aware or encoding-aware comparison, use `strcoll()` instead.
+- **Encoding awareness**: These functions perform byte-by-byte comparison and don't handle multibyte encodings (UTF-8, etc.) specially. For locale-aware or encoding-aware comparison, use `strcoll()` instead.
 - **Performance**: For extremely hot paths, consider alternatives like `memcmp()` with explicit length if you know the strings are bounded, as it may have additional SIMD optimizations.
 
 The glibc implementation represents a pragmatic balance between portability and performance, with architecture-specific variants available on various platforms for even better throughput.

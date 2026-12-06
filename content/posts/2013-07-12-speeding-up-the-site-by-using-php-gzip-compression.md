@@ -18,7 +18,7 @@ When a browser sends a request with `Accept-Encoding: gzip` in its headers, the 
 
 ## Check If Your Server Already Compresses
 
-Before adding PHP compression, verify your web server isn’t already handling this more efficiently:
+Before adding PHP compression, verify your web server isn't already handling this more efficiently:
 
 ``` bash
 curl -I -H "Accept-Encoding: gzip" https://yoursite.com | grep -i content-encoding
@@ -40,7 +40,7 @@ gzip_vary on;
 gzip_proxied any;
 ```
 
-The `gzip_min_length` setting avoids compressing files smaller than 1KB (compression overhead isn’t worth it). The `gzip_vary on` directive adds the `Vary: Accept-Encoding` header, essential for cache correctness.
+The `gzip_min_length` setting avoids compressing files smaller than 1KB (compression overhead isn't worth it). The `gzip_vary on` directive adds the `Vary: Accept-Encoding` header, essential for cache correctness.
 
 ### Apache
 
@@ -68,9 +68,9 @@ Server-level compression is more efficient because:
 - No per-request CPU overhead for dynamic content (with proper caching)
 - Works transparently across all frameworks and languages
 
-## PHP-Level Compression (When Server Config Isn’t Available)
+## PHP-Level Compression (When Server Config Isn't Available)
 
-If you’re on shared hosting without gzip support or need per-script control, use PHP’s output buffering:
+If you're on shared hosting without gzip support or need per-script control, use PHP's output buffering:
 
 ``` php
 <?php
@@ -149,7 +149,7 @@ Text-based content (HTML, JSON, CSS, JavaScript) typically compresses to 20-40% 
 ## Best Practices
 
 - **Prefer server-level compression** with proper `Vary: Accept-Encoding` headers
-- **Don’t compress binary formats** (JPEG, PNG, WebP, video) in PHP: they’re already compressed
+- **Don't compress binary formats** (JPEG, PNG, WebP, video) in PHP: they're already compressed
 - **Cache aggressively**: compressed responses should be cached in HTTP caches and CDNs
 - **Monitor after deployment**: watch CPU usage and response times, not just bandwidth savings
 - **Test with real clients**: use curl, Firefox DevTools, or Chrome DevTools to verify the `Content-Encoding` header is present

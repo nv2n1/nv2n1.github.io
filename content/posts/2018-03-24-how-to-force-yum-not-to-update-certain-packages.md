@@ -10,7 +10,7 @@ canonical: /how-to-force-yum-not-to-update-certain-packages/
 url: /how-to-force-yum-not-to-update-certain-packages/
 ---
 
-If you’ve compiled a kernel module for a specific kernel version or need to pin a package to prevent automatic updates, you’ll want to exclude it from yum or dnf. There are several approaches depending on whether you need a permanent exclusion, per-repository exclusion, or temporary lockdown.
+If you've compiled a kernel module for a specific kernel version or need to pin a package to prevent automatic updates, you'll want to exclude it from yum or dnf. There are several approaches depending on whether you need a permanent exclusion, per-repository exclusion, or temporary lockdown.
 
 ## Global Exclusions in Configuration
 
@@ -101,7 +101,7 @@ dnf versionlock clear
 
 ## Handling Kernel Module Compatibility
 
-If you’re excluding the kernel because of a custom-compiled module, understand that you’re also blocking security patches. Consider these alternatives:
+If you're excluding the kernel because of a custom-compiled module, understand that you're also blocking security patches. Consider these alternatives:
 
 **Option 1: Use DKMS for automatic recompilation**
 
@@ -143,4 +143,4 @@ This allows 5 kernel versions to coexist, so you can test a new kernel before re
 
 **Configuration Reload**: Changes to `/etc/dnf/dnf.conf` or `/etc/yum.conf` take effect immediately on the next update command: no service restart needed.
 
-**Testing First**: Always test kernel updates and dependency changes in a non-production environment before deploying to production systems, especially if you’re excluding packages from updates.
+**Testing First**: Always test kernel updates and dependency changes in a non-production environment before deploying to production systems, especially if you're excluding packages from updates.

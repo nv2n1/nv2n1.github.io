@@ -10,16 +10,16 @@ canonical: /outlook-style-email-reply-header-thunderbird/
 url: /outlook-style-email-reply-header-thunderbird/
 ---
 
-Thunderbird’s default reply headers are minimal: just a simple line showing who sent what and when. If you need detailed formatted headers showing From, To, Cc, Subject, and Date for compliance, audits, or professional correspondence, you’ll need to add an extension or configure a template.
+Thunderbird's default reply headers are minimal: just a simple line showing who sent what and when. If you need detailed formatted headers showing From, To, Cc, Subject, and Date for compliance, audits, or professional correspondence, you'll need to add an extension or configure a template.
 
 ## ReplyWithHeader Extension
 
-ReplyWithHeader is the quickest solution. It replaces Thunderbird’s default header with a formatted block containing sender, recipient, date, and subject information.
+ReplyWithHeader is the quickest solution. It replaces Thunderbird's default header with a formatted block containing sender, recipient, date, and subject information.
 
 **Installation:**
 
 1.  Open Thunderbird and go to Tools → Add-ons and Extensions
-2.  Search for “ReplyWithHeader” and install it
+2.  Search for "ReplyWithHeader" and install it
 3.  Go to Tools → Settings → General and scroll to the ReplyWithHeader section
 4.  Select a preset style or customize colors and borders
 
@@ -33,7 +33,7 @@ If you work primarily with HTML emails, pair ReplyWithHeader with ReFwdFormatter
 2.  ReFwdFormatter automatically applies to HTML replies
 3.  Plain text replies continue using standard quoting
 
-This combination closely mimics Outlook’s native formatting.
+This combination closely mimics Outlook's native formatting.
 
 ## SmartTemplate4 for Custom Formatting
 
@@ -43,7 +43,7 @@ For precise control over header layout, use SmartTemplate4. It requires learning
 
 1.  Install SmartTemplate4 from the Add-ons manager
 2.  Go to Tools → Settings → SmartTemplate4
-3.  In the “Quote Header” section, enter a custom HTML template. Example:
+3.  In the "Quote Header" section, enter a custom HTML template. Example:
 
 ``` html
 <div style="border-top: 1px solid #e1e1e1; padding-top: 6px; margin-top: 10px; font-size: 11pt;">
@@ -66,9 +66,9 @@ Your Name
 </div>
 ```
 
-5.  Enable “Apply the following template to the replied message” and “Use instead of default quote header”
-6.  Check “Use HTML” and leave “Replace line breaks with
-    ” unchecked (you’re controlling breaks manually)
+5.  Enable "Apply the following template to the replied message" and "Use instead of default quote header"
+6.  Check "Use HTML" and leave "Replace line breaks with
+    " unchecked (you're controlling breaks manually)
 
 **Common template variables:**
 
@@ -82,7 +82,7 @@ You can also use conditional syntax: text wrapped in `[[ ]]` displays only if th
 
     To: %to(name,bracketMail(angle))%[[, Cc: %cc(name,bracketMail(angle))%]]
 
-This displays “To: user1@example.com” if CC is empty, or includes the CC line if populated.
+This displays "To: user1@example.com" if CC is empty, or includes the CC line if populated.
 
 ## Which Extension to Use
 
@@ -94,7 +94,7 @@ This displays “To: user1@example.com” if CC is empty, or includes the CC lin
 
 ## Testing Before Deployment
 
-Different Thunderbird versions handle HTML templates slightly differently. Test your chosen solution with a test email before relying on it for formal correspondence. Send a reply to yourself, check how it renders in the recipient’s client, and verify that headers display correctly across plain text and HTML modes.
+Different Thunderbird versions handle HTML templates slightly differently. Test your chosen solution with a test email before relying on it for formal correspondence. Send a reply to yourself, check how it renders in the recipient's client, and verify that headers display correctly across plain text and HTML modes.
 
 ## 2026 Comprehensive Guide: Best Practices
 

@@ -14,7 +14,7 @@ Consolidating categories, archives, and post listings into a dedicated page keep
 
 ## Create the Custom Page Template
 
-WordPress doesn’t provide built-in templates for comprehensive archive displays, so you’ll create a custom page template. Add a new file to your theme directory: typically `wp-content/themes/your-theme/template-archives.php`:
+WordPress doesn't provide built-in templates for comprehensive archive displays, so you'll create a custom page template. Add a new file to your theme directory: typically `wp-content/themes/your-theme/template-archives.php`:
 
 ``` php
 <?php
@@ -103,7 +103,7 @@ get_header();
 <?php get_footer(); ?>
 ```
 
-After creating the template file, go to the WordPress admin, create a new page, and select “Archives Page” from the Template dropdown on the right sidebar.
+After creating the template file, go to the WordPress admin, create a new page, and select "Archives Page" from the Template dropdown on the right sidebar.
 
 ## Display Categories with Post Counts
 
@@ -120,7 +120,7 @@ wp_list_categories( array(
 ) );
 ```
 
-Use `exclude` to hide specific categories (like “Uncategorized”). Set `depth=1` to display only top-level categories and suppress subcategories. For custom taxonomies, change `taxonomy` to your custom taxonomy slug.
+Use `exclude` to hide specific categories (like "Uncategorized"). Set `depth=1` to display only top-level categories and suppress subcategories. For custom taxonomies, change `taxonomy` to your custom taxonomy slug.
 
 ## Display Archives by Time Period
 
@@ -306,7 +306,7 @@ if ( $cached ) {
 
 - Create `template-archives.php` in your theme directory
 - Verify the Template Name comment is exactly as shown
-- In WordPress admin, create a new page and select “Archives Page” from the template dropdown
+- In WordPress admin, create a new page and select "Archives Page" from the template dropdown
 - Publish the page and add it to your primary navigation menu
 - Test pagination with at least 50 posts to verify correct page numbering
 - Verify all category and archive links resolve without 404 errors

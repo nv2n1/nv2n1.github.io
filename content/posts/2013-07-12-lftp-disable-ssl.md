@@ -10,27 +10,27 @@ canonical: /lftp-disable-ssl/
 url: /lftp-disable-ssl/
 ---
 
-When using lftp to connect to FTP servers, you may encounter a stall with “Making data connection” after logging in:
+When using lftp to connect to FTP servers, you may encounter a stall with "Making data connection" after logging in:
 
     < --- 227 Entering Passive Mode (xx,xx,xx,xx,xx,xx)
     ---- Connecting data socket to (yy,yy,yy,yy) port zz
     `ls' at 0 [Making data connection...]
 
-The connection hangs indefinitely, though other clients like FileZilla work fine on the same server. This typically indicates the FTP server isn’t properly configured for passive mode transfers, or the firewall blocks the passive data connection ports.
+The connection hangs indefinitely, though other clients like FileZilla work fine on the same server. This typically indicates the FTP server isn't properly configured for passive mode transfers, or the firewall blocks the passive data connection ports.
 
 ## Root Causes
 
 FTP requires a separate data connection channel beyond the control connection. In passive mode, the server tells the client which port to use for the data transfer. If:
 
-- The server doesn’t have passive mode ports configured
-- The firewall doesn’t allow outbound connections to those ports
+- The server doesn't have passive mode ports configured
+- The firewall doesn't allow outbound connections to those ports
 - The server reports incorrect IP addresses for data connections (common behind NAT)
 
-…then clients relying heavily on passive mode will stall. Some clients like FileZilla handle these edge cases better through fallback mechanisms.
+...then clients relying heavily on passive mode will stall. Some clients like FileZilla handle these edge cases better through fallback mechanisms.
 
 ## Solution 1: Disable SSL/TLS in lftp
 
-The quickest workaround when you can’t modify the server is to disable SSL/TLS encryption, which simplifies the connection handshake and often works around data connection issues:
+The quickest workaround when you can't modify the server is to disable SSL/TLS encryption, which simplifies the connection handshake and often works around data connection issues:
 
 Add this line to `~/.lftprc`:
 
@@ -102,7 +102,7 @@ Add to `~/.lftprc` to make it permanent. Active mode has the client listen on a 
 
 ## Debugging Connection Issues
 
-Enable verbose output to see what’s happening:
+Enable verbose output to see what's happening:
 
 ``` bash
 lftp -d your-ftp-server
@@ -118,7 +118,7 @@ The `-d` flag logs all protocol exchanges. Look for:
 lftp -e "debug 3; ls" your-ftp-server
 ```
 
-Also check your local firewall isn’t blocking outbound connections to high-numbered ports:
+Also check your local firewall isn't blocking outbound connections to high-numbered ports:
 
 ``` bash
 sudo ufw status

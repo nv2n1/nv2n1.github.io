@@ -5,7 +5,7 @@ name: "cef5conv"
 section: "1"
 letter: "c"
 url: "/docs/linux/man/1-cef5conv/"
-description: "cef5conv – convert a TeX document in Big 5 encoding containing CEF macros into `preprocessed’ form."
+description: "cef5conv – convert a TeX document in Big 5 encoding containing CEF macros into `preprocessed' form."
 ---
 
 <p> cef5conv &#8211; convert a TeX document in Big 5 encoding containing CEF macros into `preprocessed&#8217; form. </p>

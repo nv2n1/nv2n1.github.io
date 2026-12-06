@@ -10,7 +10,7 @@ description: "dh_clean – clean up package build directories"
 
 <p> dh_clean &#8211; clean up package build directories </p>
 <h2>SYNOPSIS</h2>
-<p> <code>dh_clean</code> [<i>debhelper options</i>] [<code>-k</code>] [<code>-d</code>] [<code>-X</code><i>item</i>] [<i>path</i> &#8230;]</p>
+<p> <code>dh_clean</code> [<i>debhelper options</i>] [<code>-k</code>] [<code>-d</code>] [<code>-X</code><i>item</i>] [<i>path</i> &#8230;]</p>
 <h2>DESCRIPTION</h2>
 <p> <code>dh_clean</code> is a debhelper program that is responsible for cleaning up after a package is built. It removes the package build directories, and removes some other files including <i>debian/files</i>, and any detritus left behind by other debhelper commands. It also removes common files that should not appear in a Debian diff:<br/>
 &nbsp;<wbr>&nbsp;#*#&nbsp;*~&nbsp;DEADJOE&nbsp;*.orig&nbsp;*.rej&nbsp;*.SUMS&nbsp;TAGS&nbsp;.deps/*&nbsp;*.P&nbsp;*-stamp </p>

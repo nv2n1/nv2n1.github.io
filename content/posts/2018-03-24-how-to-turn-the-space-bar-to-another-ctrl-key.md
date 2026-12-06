@@ -10,7 +10,7 @@ canonical: /how-to-turn-the-space-bar-to-another-ctrl-key/
 url: /how-to-turn-the-space-bar-to-another-ctrl-key/
 ---
 
-Remapping space to Ctrl while preserving space on tap is useful for modal editors and power users. The challenge: distinguish between a held key (Ctrl) and a quick tap (space). Kernel-level remapping can’t do this, so you need userspace solutions.
+Remapping space to Ctrl while preserving space on tap is useful for modal editors and power users. The challenge: distinguish between a held key (Ctrl) and a quick tap (space). Kernel-level remapping can't do this, so you need userspace solutions.
 
 ## Quick Comparison of Methods
 
@@ -59,7 +59,7 @@ Verify it works by opening a text editor and testing both hold (Ctrl+C should wo
 
 ## Using xcape (X11-only, stable alternative)
 
-If you’re stuck on X11 and need battle-tested stability, xcape works well.
+If you're stuck on X11 and need battle-tested stability, xcape works well.
 
 First, remap space to Ctrl at the XKB level. Create or edit `~/.config/xkb/symbols/custom`:
 
@@ -189,4 +189,4 @@ Some applications bypass normal key handling (games, some terminals). Test with 
 xcape only works on X11. Switch to keyd or interception-tools for Wayland, or set `QT_QPA_PLATFORM=xcb` as a workaround (not reliable long-term).
 
 **Small delay before space is recognized**
-This is normal: the system waits for the timeout before deciding “tap” vs “hold.” Reduce timeout if acceptable (trade-off: faster Ctrl, slower space).
+This is normal: the system waits for the timeout before deciding "tap" vs "hold." Reduce timeout if acceptable (trade-off: faster Ctrl, slower space).

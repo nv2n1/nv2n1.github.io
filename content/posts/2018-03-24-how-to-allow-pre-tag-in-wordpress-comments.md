@@ -10,7 +10,7 @@ canonical: /how-to-allow-pre-tag-in-wordpress-comments/
 url: /how-to-allow-pre-tag-in-wordpress-comments/
 ---
 
-WordPress sanitizes HTML in comments by default for security. The `<pre>` tag is stripped unless you explicitly whitelist it. Here’s how to enable it without compromising security.
+WordPress sanitizes HTML in comments by default for security. The `<pre>` tag is stripped unless you explicitly whitelist it. Here's how to enable it without compromising security.
 
 ## Using wp_allowed_post_html Filter
 
@@ -47,15 +47,15 @@ function allow_pre_in_comments( $allowed ) {
 add_filter( 'wp_allowed_post_html', 'allow_pre_in_comments' );
 ```
 
-Add this to your theme’s `functions.php` or create a mu-plugin at `/wp-content/mu-plugins/allow-code-comments.php`.
+Add this to your theme's `functions.php` or create a mu-plugin at `/wp-content/mu-plugins/allow-code-comments.php`.
 
 ## Understanding wp_kses_post()
 
-WordPress uses `wp_kses_post()` internally to sanitize comments. This function compares submitted HTML against the whitelist and strips anything not explicitly allowed. When you modify `wp_allowed_post_html`, you’re expanding that whitelist.
+WordPress uses `wp_kses_post()` internally to sanitize comments. This function compares submitted HTML against the whitelist and strips anything not explicitly allowed. When you modify `wp_allowed_post_html`, you're expanding that whitelist.
 
 Avoid whitelisting dangerous attributes like `onclick`, `onerror`, or `style` that could introduce XSS vulnerabilities.
 
-## Why pre_comment_approved Doesn’t Work for This
+## Why pre_comment_approved Doesn't Work for This
 
 You might find references to the `pre_comment_approved` filter. This hook only controls comment approval status (approved, pending, spam), not HTML sanitization:
 
@@ -103,7 +103,7 @@ Submit a test comment with code:
 If the `<pre>` and `<code>` tags appear in the published comment, your filter is active. If they vanish, verify:
 
 1.  The filter function is in a file that loads on every WordPress request
-2.  You’re using the correct hook name (`wp_allowed_post_html`)
+2.  You're using the correct hook name (`wp_allowed_post_html`)
 3.  The function returns the `$allowed` array
 
 ## When to Use a Plugin Instead
@@ -119,12 +119,12 @@ These handle escaping and styling automatically, reducing the maintenance burden
 ## Security Best Practices
 
 - Never whitelist tags blindly; only enable what you need
-- Don’t allow attributes like `style`, `onclick`, or `onerror`
+- Don't allow attributes like `style`, `onclick`, or `onerror`
 - Escape code output with `esc_html()` if displaying elsewhere
 - Consider requiring comment moderation for sites with public code snippets
 - Keep WordPress and plugins updated for security patches
 
-If you’re allowing user-submitted code in comments, assume malicious intent and sanitize accordingly.
+If you're allowing user-submitted code in comments, assume malicious intent and sanitize accordingly.
 
 ## 2026 Comprehensive Guide: Best Practices
 

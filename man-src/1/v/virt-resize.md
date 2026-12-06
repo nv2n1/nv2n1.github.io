@@ -345,7 +345,7 @@ Name Type Size Parent / dev / sda1 partition 101M / dev / sda / dev / sda2 parti
 <h3>SPARSE COPYING</h3>
 <p> You should create a fresh, zeroed target disk image for virt-resize to use. </p>
 <p> Virt-resize by default performs sparse copying. This means that it does not copy blocks from the source disk which are all zeroes. This improves speed and efficiency, but will produce incorrect results if the target disk image contains unzeroed data. </p>
-<p> The main time this can be a problem is if the target is a host partition (eg. <tt>&quot;virt-resize source.img /dev/sda4&quot;</tt>) because the usual partitioning tools tend to leave whatever data happened to be on the disk before. </p>
+<p> The main time this can be a problem is if the target is a host partition (eg. <tt>&quot;virt-resize source.img /dev/sda4&quot;</tt>) because the usual partitioning tools tend to leave whatever data happened to be on the disk before. </p>
 <p> If you have to reuse a target which contains data already, you should use the <i>&#8211;no-sparse</i> option. Note this can be much slower.</p>
 <h3>unknown/unavailable method for expanding the TYPE filesystem on DEVICE/LV</h3>
 <p> Virt-resize was asked to expand a partition or a logical volume containing a filesystem with the type <tt>&quot;TYPE&quot;</tt>, but there is no available nor known expanding method for that filesystem. </p>

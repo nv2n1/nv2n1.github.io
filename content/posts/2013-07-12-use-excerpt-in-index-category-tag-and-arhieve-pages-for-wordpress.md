@@ -10,7 +10,7 @@ canonical: /use-excerpt-in-index-category-tag-and-arhieve-pages-for-wordpress/
 url: /use-excerpt-in-index-category-tag-and-arhieve-pages-for-wordpress/
 ---
 
-By default, WordPress displays full post content on index, category, tag, archive, and search pages. This duplicates content across multiple URLs, dilutes SEO value, slows page rendering, and forces readers to scroll through complete posts when they’re just scanning headlines.
+By default, WordPress displays full post content on index, category, tag, archive, and search pages. This duplicates content across multiple URLs, dilutes SEO value, slows page rendering, and forces readers to scroll through complete posts when they're just scanning headlines.
 
 Using excerpts instead improves page load times, reduces crawl budget waste, consolidates ranking signals to your canonical post URLs, and encourages click-through to full articles.
 
@@ -24,10 +24,10 @@ Excerpts also reduce page weight significantly. A blog with 10 posts rendered in
 
 WordPress creates excerpts using this priority:
 
-1.  **Custom excerpt**: explicitly set in the post editor’s excerpt field
+1.  **Custom excerpt**: explicitly set in the post editor's excerpt field
 2.  **Auto-generated excerpt**: first 55 words of post content, ending with `[...]`
 
-The default `[...]` terminator isn’t functional. Most sites replace it with a clickable “Read More” link for better UX and conversion rates.
+The default `[...]` terminator isn't functional. Most sites replace it with a clickable "Read More" link for better UX and conversion rates.
 
 ## Finding the right template
 
@@ -44,13 +44,13 @@ WordPress uses this template hierarchy for listings:
 - `archive.php`: category, tag, date, custom post type archives
 - `search.php`: search results
 
-If a specific template doesn’t exist, WordPress falls back to the next option. Verify which template is active by checking template debug information:
+If a specific template doesn't exist, WordPress falls back to the next option. Verify which template is active by checking template debug information:
 
 ``` bash
 grep -n "the_content" wp-content/themes/your-theme/*.php
 ```
 
-This shows every file calling `the_content()`, which you’ll need to modify.
+This shows every file calling `the_content()`, which you'll need to modify.
 
 ## Implementing excerpts in templates
 
@@ -94,7 +94,7 @@ function custom_excerpt_length( $length ) {
 add_filter( 'excerpt_length', 'custom_excerpt_length' );
 ```
 
-Target 15–30 words for most layouts. Test on actual devices to ensure excerpts don’t cause layout shift on mobile screens.
+Target 15–30 words for most layouts. Test on actual devices to ensure excerpts don't cause layout shift on mobile screens.
 
 ## Styling the excerpt terminator
 
@@ -144,7 +144,7 @@ Run this once, then verify excerpts appear in the post editor for that type.
 
 **Use keywords strategically.** Authors should naturally work target keywords into custom excerpts. This signals relevance to search engines without appearing forced.
 
-**Test on mobile.** Use Chrome DevTools to preview how excerpts wrap on screens under 768px. Ensure “Read More” links don’t break awkwardly or cause layout shift.
+**Test on mobile.** Use Chrome DevTools to preview how excerpts wrap on screens under 768px. Ensure "Read More" links don't break awkwardly or cause layout shift.
 
 **Monitor Core Web Vitals.** Check Google Search Console or Lighthouse before and after this change. You should see improvements in LCP and reductions in Cumulative Layout Shift (CLS).
 

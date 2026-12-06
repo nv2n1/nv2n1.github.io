@@ -5,7 +5,7 @@ name: "auparse_get_field_int"
 section: "3"
 letter: "a"
 url: "/docs/linux/man/3-auparse_get_field_int/"
-description: "auparse_get_field_int – get current field’s value as an int"
+description: "auparse_get_field_int – get current field's value as an int"
 ---
 
 <p> auparse_get_field_int &#8211; get current field&#8217;s value as an int</p>

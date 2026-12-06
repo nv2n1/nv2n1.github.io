@@ -65,7 +65,7 @@ These are much faster than scanning the entire journal.
 
 ## Filter by unit or service
 
-If you’re troubleshooting a specific service, query only that unit’s logs:
+If you're troubleshooting a specific service, query only that unit's logs:
 
 ``` bash
 journalctl -u nginx.service
@@ -111,7 +111,7 @@ For pattern-based filtering on the output (not the journal itself), pipe to grep
 journalctl -u mysql.service | grep -i "connection"
 ```
 
-Note: This still reads the full unit’s logs, so it’s not as fast as other filters, but it’s useful when you need pattern matching.
+Note: This still reads the full unit's logs, so it's not as fast as other filters, but it's useful when you need pattern matching.
 
 ## Check journal size
 
@@ -142,8 +142,8 @@ This prevents unbounded growth and keeps queries snappy.
 In day-to-day use, combine filtering strategies:
 
 - **Quick health check:** `journalctl -b -p err`: errors from current boot
-- **Service troubleshooting:** `journalctl -u service-name --since "10 minutes ago" -f`: follow a service’s recent logs
+- **Service troubleshooting:** `journalctl -u service-name --since "10 minutes ago" -f`: follow a service's recent logs
 - **Overnight incident review:** `journalctl -b -1 -p warning..emerg`: warnings and errors from the previous boot
 - **Authentication issues:** `journalctl -u ssh.service -p err -n 20`: recent SSH errors
 
-The key is always asking “do I actually need to read this data?” before letting journalctl scan the journal. With targeted queries, journalctl becomes a fast, indispensable tool.
+The key is always asking "do I actually need to read this data?" before letting journalctl scan the journal. With targeted queries, journalctl becomes a fast, indispensable tool.

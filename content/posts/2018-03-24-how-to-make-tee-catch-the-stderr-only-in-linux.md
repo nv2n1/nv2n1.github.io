@@ -45,7 +45,7 @@ This syntax:
 - `2>` redirects stderr to a process
 - `>(tee error.log)` creates a process that receives stderr and writes it to both the terminal and `error.log`
 
-The advantage here is clarity: it’s immediately obvious you’re capturing stderr.
+The advantage here is clarity: it's immediately obvious you're capturing stderr.
 
 ## Capturing both streams separately
 
@@ -65,7 +65,7 @@ You can pipe stderr through filters before tee:
 command 2>&1 1>/dev/null | grep "ERROR" | tee errors-only.log
 ```
 
-This captures only lines containing “ERROR” from stderr.
+This captures only lines containing "ERROR" from stderr.
 
 ## Real-world example: capturing deployment logs
 
@@ -97,7 +97,7 @@ If you only want the file, not the terminal output:
 command 2> >(tee error.log >/dev/null)
 ```
 
-The inner `>/dev/null` discards tee’s terminal output; stderr is still written to the file.
+The inner `>/dev/null` discards tee's terminal output; stderr is still written to the file.
 
 ## Combining with systemd services
 

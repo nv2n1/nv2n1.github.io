@@ -4,7 +4,7 @@ name: "sg_unmap"
 section: "8"
 letter: "s"
 url: "/docs/linux/man/8-sg_unmap/"
-description: "sg_unmap – send SCSI UNMAP command (known as ‘trim’ in ATA specs)"
+description: "sg_unmap – send SCSI UNMAP command (known as 'trim' in ATA specs)"
 ---
 
 <p>sg_unmap &#8211; send SCSI UNMAP command (known as &#8216;trim&#8217; in ATA specs)</p>

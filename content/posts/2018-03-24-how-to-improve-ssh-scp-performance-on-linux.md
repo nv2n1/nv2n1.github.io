@@ -10,7 +10,7 @@ canonical: /how-to-improve-ssh-scp-performance-on-linux/
 url: /how-to-improve-ssh-scp-performance-on-linux/
 ---
 
-SSH is fast enough for most tasks, but when you’re transferring large files, running multiple commands, or managing hundreds of servers, every millisecond counts. Here’s how to squeeze real performance gains from SSH and SCP on Linux.
+SSH is fast enough for most tasks, but when you're transferring large files, running multiple commands, or managing hundreds of servers, every millisecond counts. Here's how to squeeze real performance gains from SSH and SCP on Linux.
 
 ## Choose the Right Cipher
 
@@ -177,7 +177,7 @@ This shows which algorithms were selected from your preference list, helpful for
 
 ## Complete Optimized Config
 
-Here’s a production-ready `~/.ssh/config` combining all tuning:
+Here's a production-ready `~/.ssh/config` combining all tuning:
 
     Host *
         # Fast algorithms

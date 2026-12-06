@@ -10,11 +10,11 @@ canonical: /how-to-run-screen-on-a-linux-host-reporting-cannot-make-directory-va
 url: /how-to-run-screen-on-a-linux-host-reporting-cannot-make-directory-var-run-screen-permission-denied/
 ---
 
-When you compile or run screen on a remote host where you lack root privileges, you’ll often hit this error:
+When you compile or run screen on a remote host where you lack root privileges, you'll often hit this error:
 
     Cannot make directory '/var/run/screen': Permission denied
 
-This happens because screen needs a socket directory to manage sessions, and `/var/run/screen` is owned by root. If screen isn’t already installed system-wide, you can’t create this directory without elevated privileges. The system-wide fix for the same error is in [fixing the screen permission denied error](/cannot-make-directory-var-run-screen-s-apache-permission-denied/).
+This happens because screen needs a socket directory to manage sessions, and `/var/run/screen` is owned by root. If screen isn't already installed system-wide, you can't create this directory without elevated privileges. The system-wide fix for the same error is in [fixing the screen permission denied error](/cannot-make-directory-var-run-screen-s-apache-permission-denied/).
 
 The solution is simple: redirect screen to use a directory in your home folder instead.
 
@@ -59,7 +59,7 @@ echo 'export SCREENDIR=$HOME/.screen' >> ~/.zshrc
 
 ## Verifying the setup
 
-After setting `SCREENDIR`, start screen and verify it’s using the correct socket directory:
+After setting `SCREENDIR`, start screen and verify it's using the correct socket directory:
 
 ``` bash
 screen -S test
@@ -75,15 +75,15 @@ You should see socket files like `S-username` (a directory) or individual socket
 
 ## Troubleshooting
 
-**“Socket directory must have 700 permissions”**: Make sure you ran `chmod 700 ~/.screen`. Screen will not work with world-readable or group-readable socket directories.
+**"Socket directory must have 700 permissions"**: Make sure you ran `chmod 700 ~/.screen`. Screen will not work with world-readable or group-readable socket directories.
 
-**“Cannot connect to existing session”**: If you set `SCREENDIR` in one terminal but not another, screen won’t find your existing sessions. Ensure the variable is set consistently in all shells where you want to access screen.
+**"Cannot connect to existing session"**: If you set `SCREENDIR` in one terminal but not another, screen won't find your existing sessions. Ensure the variable is set consistently in all shells where you want to access screen.
 
-**Permission denied when reattaching**: If you’re switching users or the directory permissions changed, recreate it: `rm -rf ~/.screen && mkdir -p ~/.screen && chmod 700 ~/.screen`.
+**Permission denied when reattaching**: If you're switching users or the directory permissions changed, recreate it: `rm -rf ~/.screen && mkdir -p ~/.screen && chmod 700 ~/.screen`.
 
 ## Alternative: Using tmux
 
-If you’re building from source anyway, consider using **tmux** instead. It’s more modern, actively maintained, and handles socket directories more gracefully:
+If you're building from source anyway, consider using **tmux** instead. It's more modern, actively maintained, and handles socket directories more gracefully:
 
 ``` bash
 tmux new-session -s work

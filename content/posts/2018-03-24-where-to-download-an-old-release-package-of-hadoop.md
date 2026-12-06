@@ -14,7 +14,7 @@ Sometimes you need an older version of Hadoop, for compatibility with existing j
 
 ## From the Apache Archive
 
-All Hadoop releases are available from the Apache Software Foundation’s distribution archive:
+All Hadoop releases are available from the Apache Software Foundation's distribution archive:
 
 ```wp-block-code
 https://archive.apache.org/dist/hadoop/common/
@@ -124,13 +124,13 @@ When choosing an older Hadoop version, consider:
 If you need a specific CDP, CDH, or HDP version, check the vendor archives:
 
 - Cloudera: `https://archive.cloudera.com/`
-- Hortonworks (now part of Cloudera): archived under Cloudera’s repositories
+- Hortonworks (now part of Cloudera): archived under Cloudera's repositories
 
 These distributions bundle Hadoop with specific versions of Spark, Hive, HBase, and other ecosystem components that have been tested together.
 
 ## Using Maven with Specific Hadoop Versions
 
-If you’re compiling Java applications against a specific Hadoop version, specify it in your `pom.xml`:
+If you're compiling Java applications against a specific Hadoop version, specify it in your `pom.xml`:
 
 ```wp-block-code
 <properties>

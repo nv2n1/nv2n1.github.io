@@ -18,7 +18,7 @@ description: "varnishd – HTTP accelerator daemon"
 <h2>OPTIONS</h2>
 <dl>
 <dt><code>-a address[:port][,address[:port][&#8230;]</code></dt>
-<dd> Listen for client requests on the specified address and port. The address can be a host name (“localhost”), an IPv4 dotted-quad (“127.0.0.1”), or an IPv6 address enclosed in square brackets (“[::1]”). If address is not specified, varnishd will listen on all available IPv4 and IPv6 interfaces. If port is not specified, the default HTTP port as listed in /etc/services is used. Multiple listening addresses and ports can be specified as a whitespace or comma -separated list.</dd>
+<dd> Listen for client requests on the specified address and port. The address can be a host name ("localhost"), an IPv4 dotted-quad ("127.0.0.1"), or an IPv6 address enclosed in square brackets ("[::1]"). If address is not specified, varnishd will listen on all available IPv4 and IPv6 interfaces. If port is not specified, the default HTTP port as listed in /etc/services is used. Multiple listening addresses and ports can be specified as a whitespace or comma -separated list.</dd>
 <dt><code>-b host[:port]</code></dt>
 <dd> Use the specified host as backend server. If port is not specified, the default is 8080.</dd>
 <dt><code>-C</code></dt>

@@ -5,7 +5,7 @@ name: "dssi_osc_update"
 section: "1"
 letter: "d"
 url: "/docs/linux/man/1-dssi_osc_update/"
-description: "dssi_osc_update – send a DSSI `update’ OSC request"
+description: "dssi_osc_update – send a DSSI `update' OSC request"
 ---
 
 <p> dssi_osc_update &#8211; send a DSSI `update&#8217; OSC request </p>

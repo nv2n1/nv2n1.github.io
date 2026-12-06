@@ -5,7 +5,7 @@ name: "lintian-info"
 section: "1"
 letter: "l"
 url: "/docs/linux/man/1-lintian-info/"
-description: "lintian-info – give detailed information about Lintian’s error tags"
+description: "lintian-info – give detailed information about Lintian's error tags"
 ---
 
 <p> lintian-info &#8211; give detailed information about Lintian&#8217;s error tags </p>

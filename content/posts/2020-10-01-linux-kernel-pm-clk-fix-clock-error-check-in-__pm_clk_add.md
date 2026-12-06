@@ -67,7 +67,7 @@ int __pm_clk_add(struct device *dev, const char *con_id, struct clk *clk)
 
 ## How to Apply the Patch
 
-If you’re running an affected kernel and can’t upgrade immediately:
+If you're running an affected kernel and can't upgrade immediately:
 
 ```wp-block-code
 # Download the specific patch from kernel.org
@@ -85,7 +85,7 @@ sudo make modules_install
 
 ## Checking for Related Issues
 
-If you’re experiencing power management issues, check the kernel log:
+If you're experiencing power management issues, check the kernel log:
 
 ```wp-block-code
 # Look for PM clock warnings
@@ -119,7 +119,7 @@ This bug primarily affects:
 - ARM platforms using PM domain frameworks
 - Systems with runtime PM enabled that frequently suspend/resume devices
 
-If your system doesn’t use PM clock management or doesn’t see warnings in dmesg related to clocks, this specific bug is unlikely to affect you. The fix was included in upstream kernels and backported to stable branches.
+If your system doesn't use PM clock management or doesn't see warnings in dmesg related to clocks, this specific bug is unlikely to affect you. The fix was included in upstream kernels and backported to stable branches.
 
 ## Testing Power Management After Patching
 

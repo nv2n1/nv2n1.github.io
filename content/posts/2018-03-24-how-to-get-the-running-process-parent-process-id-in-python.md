@@ -93,7 +93,7 @@ if ppid:
     print(f"PPID from /proc: {ppid}")
 ```
 
-This approach only works on Linux and similar systems with procfs. It’s useful if you need raw data without additional process lookups.
+This approach only works on Linux and similar systems with procfs. It's useful if you need raw data without additional process lookups.
 
 ## Handling Detached Processes
 
@@ -149,11 +149,11 @@ log.info("Application started")
 
 ## Performance Note
 
-Calling `os.getppid()` is very lightweight: it’s a simple syscall that returns cached kernel data. There’s no performance concern with frequent calls. However, using `psutil.Process()` to fetch additional information does involve more system overhead, so avoid repeated calls in tight loops if possible.
+Calling `os.getppid()` is very lightweight: it's a simple syscall that returns cached kernel data. There's no performance concern with frequent calls. However, using `psutil.Process()` to fetch additional information does involve more system overhead, so avoid repeated calls in tight loops if possible.
 
 ## 2026 Best Practices and Advanced Techniques
 
-For How to Get a Process’s Parent ID in Python, understanding both the fundamentals and modern practices ensures you can work efficiently and avoid common pitfalls. This guide extends the core article with practical advice for 2026 workflows.
+For How to Get a Process's Parent ID in Python, understanding both the fundamentals and modern practices ensures you can work efficiently and avoid common pitfalls. This guide extends the core article with practical advice for 2026 workflows.
 
 ## Troubleshooting and Debugging
 

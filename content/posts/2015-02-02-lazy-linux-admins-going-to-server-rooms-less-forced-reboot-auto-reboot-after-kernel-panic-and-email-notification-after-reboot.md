@@ -61,7 +61,7 @@ Apply immediately to a running system:
 sysctl -w kernel.panic=20
 ```
 
-This reboots 20 seconds after a panic, giving you time to capture console logs if they’re being recorded.
+This reboots 20 seconds after a panic, giving you time to capture console logs if they're being recorded.
 
 Make it persistent by adding to `/etc/sysctl.d/99-panic.conf`:
 
@@ -93,7 +93,7 @@ sysctl kernel.panic
 
 ## Email notifications on reboot
 
-Automatic reboots are useless if you don’t know they happened. Configure the system to notify you on startup using cron’s `@reboot` directive.
+Automatic reboots are useless if you don't know they happened. Configure the system to notify you on startup using cron's `@reboot` directive.
 
 First, ensure your system can send mail. On Debian/Ubuntu:
 
@@ -107,13 +107,13 @@ Configure `/etc/nullmailer/remotes`:
 
 Or if you have postfix/exim already running, mail should work out of the box.
 
-Add this to root’s crontab (`crontab -e`):
+Add this to root's crontab (`crontab -e`):
 
 ``` bash
 @reboot (sleep 30 && echo "Host $(hostname) rebooted at $(date)" | mail -s "$(hostname) reboot notification" admin@example.com) &
 ```
 
-The `sleep 30` delay allows the network stack and mail system to fully initialize after boot. The trailing `&` backgrounds the command so cron doesn’t wait for mail delivery.
+The `sleep 30` delay allows the network stack and mail system to fully initialize after boot. The trailing `&` backgrounds the command so cron doesn't wait for mail delivery.
 
 For better logging, also log to syslog:
 
@@ -121,7 +121,7 @@ For better logging, also log to syslog:
 @reboot logger -t reboot-notify "System rebooted at $(date +%s)" && sleep 30 && echo "Host $(hostname) rebooted at $(date)" | mail -s "$(hostname) reboot" admin@example.com &
 ```
 
-In high-volume environments, email notifications don’t scale well. Instead, send notifications to your centralized logging system or monitoring platform:
+In high-volume environments, email notifications don't scale well. Instead, send notifications to your centralized logging system or monitoring platform:
 
 ``` bash
 @reboot sleep 30 && logger -t reboot-notify -p syslog.info "$(hostname) rebooted at $(date +%s)" &
@@ -153,7 +153,7 @@ kernel.panic_on_hung_task = 30
 sysctl -p /etc/sysctl.d/99-resilience.conf
 ```
 
-Add to root’s crontab:
+Add to root's crontab:
 
 ``` bash
 @reboot (sleep 30 && logger -t reboot "$(hostname) rebooted" && echo "Host $(hostname) rebooted at $(date)" | mail -s "$(hostname) reboot" admin@example.com) &

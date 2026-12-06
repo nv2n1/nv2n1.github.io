@@ -10,7 +10,7 @@ canonical: /unified-xen-domu-configuration-file/
 url: /unified-xen-domu-configuration-file/
 ---
 
-Xen remains in production use across several platforms (AWS EC2, Citrix Hypervisor), though KVM has become the default hypervisor for most Linux distributions. This approach is most relevant if you’re managing legacy Xen infrastructure or working with providers that standardize on it.
+Xen remains in production use across several platforms (AWS EC2, Citrix Hypervisor), though KVM has become the default hypervisor for most Linux distributions. This approach is most relevant if you're managing legacy Xen infrastructure or working with providers that standardize on it.
 
 When managing multiple Xen DomU virtual machines with similar configurations, creating individual configuration files for each VM introduces unnecessary overhead and maintenance burden. The typical pattern (where each file differs only in VM name, memory allocation, and disk image path) leads to repetitive duplication and makes cluster-wide changes cumbersome.
 
@@ -80,7 +80,7 @@ cd /home/xen
 xm create vm.run vmid=5 vmmem=2048
 ```
 
-The configuration validates both parameters before VM creation. If `vmmem` is less than 1024, it’s automatically raised to the minimum. Invalid `vmid` values (zero or negative) trigger an error and prevent creation.
+The configuration validates both parameters before VM creation. If `vmmem` is less than 1024, it's automatically raised to the minimum. Invalid `vmid` values (zero or negative) trigger an error and prevent creation.
 
 ## Extending the Configuration
 
@@ -114,7 +114,7 @@ xm create vm.run vmid=10 vmmem=4096 vcpus=4
 - **Scalability**: Adding new parameters requires changes only to the template
 - **Simplified management**: Cluster-wide updates to disk drivers, bridges, or restart policies need only modify one file
 
-This template approach scales well whether you’re managing a handful of VMs or dozens across your infrastructure.
+This template approach scales well whether you're managing a handful of VMs or dozens across your infrastructure.
 
 ## 2026 Comprehensive Guide: Best Practices
 

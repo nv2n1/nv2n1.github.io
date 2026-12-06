@@ -32,7 +32,7 @@ scp -l 500 user@remote:/path/to/file ./
 
 ## Practical Examples
 
-**Don’t saturate a shared office connection:**
+**Don't saturate a shared office connection:**
 
 ``` bash
 scp -l 4000 backup.tar.gz server:/backups/
@@ -121,4 +121,4 @@ This approach is useful when you want to limit all SSH transfers system-wide rat
 - `rsync --bwlimit=125` = ~125 KB/s (KB/s)
 - `trickle -u 125 -d 125` = 125 KB/s each direction
 
-For most use cases, `rsync --bwlimit` is the best choice: it’s more precise, supports resume, and uses a more intuitive unit (KB/s).
+For most use cases, `rsync --bwlimit` is the best choice: it's more precise, supports resume, and uses a more intuitive unit (KB/s).

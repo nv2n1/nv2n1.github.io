@@ -16,17 +16,17 @@ When you try to create a filesystem on a disk with `mkfs`, you may see this erro
     mke2fs 1.42.8 (20-Jun-2013)
     /dev/sdd1 is apparently in use by the system; will not make a filesystem here!
 
-Even though the device isn’t mounted, `mkfs` refuses to proceed. This safety mechanism prevents accidental data loss, but it can be frustrating when the device is legitimately unused. Here’s how to diagnose and fix it.
+Even though the device isn't mounted, `mkfs` refuses to proceed. This safety mechanism prevents accidental data loss, but it can be frustrating when the device is legitimately unused. Here's how to diagnose and fix it.
 
-## Check what’s actually holding the device
+## Check what's actually holding the device
 
-Before forcing anything, verify what’s claiming the device:
+Before forcing anything, verify what's claiming the device:
 
 ``` bash
 lsof /dev/sdd1
 ```
 
-If that returns nothing, check if it’s used by the kernel:
+If that returns nothing, check if it's used by the kernel:
 
 ``` bash
 cat /proc/mdstat
@@ -42,7 +42,7 @@ sudo multipath -ll
 
 **RAID metadata**
 
-If the disk came from another server, it likely has RAID signatures that the kernel recognizes. The system won’t let you overwrite an active RAID member, even if you think it’s not in use.
+If the disk came from another server, it likely has RAID signatures that the kernel recognizes. The system won't let you overwrite an active RAID member, even if you think it's not in use.
 
 Wipe RAID signatures with:
 
@@ -67,7 +67,7 @@ If multipath is installed and active, it may claim the device as a multipath mem
 sudo systemctl status multipathd
 ```
 
-If it’s running, add the device to the blacklist in `/etc/multipath.conf`:
+If it's running, add the device to the blacklist in `/etc/multipath.conf`:
 
     blacklist {
         devnode "^sdd"
@@ -107,7 +107,7 @@ Then recreate the partition and try `mkfs` again.
 
 ## Force filesystem creation if safe
 
-If you’ve verified the disk is not in use and contains no data you need, force `mkfs` to proceed:
+If you've verified the disk is not in use and contains no data you need, force `mkfs` to proceed:
 
 ``` bash
 sudo mkfs -t ext4 -F /dev/sdd1

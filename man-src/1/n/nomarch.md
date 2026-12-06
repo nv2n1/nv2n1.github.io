@@ -5,7 +5,7 @@ name: "nomarch"
 section: "1"
 letter: "n"
 url: "/docs/linux/man/1-nomarch/"
-description: "nomarch – extract `.arc’ archives"
+description: "nomarch – extract `.arc' archives"
 ---
 
 <p> nomarch &#8211; extract `.arc&#8217; archives </p>

@@ -14,7 +14,7 @@ When you need to format an integer with leading zeros in bash, `printf` is the s
 
 ### Using printf
 
-The basic syntax mirrors C’s `sprintf`:
+The basic syntax mirrors C's `sprintf`:
 
 ``` bash
 n=42
@@ -81,7 +81,7 @@ n=7
 n=${n#${n%%[!0]*}}  # This is convoluted; avoid it
 ```
 
-In practice, **stick with `printf`**: it’s clearer and more efficient.
+In practice, **stick with `printf`**: it's clearer and more efficient.
 
 ### Right-Padding with Spaces or Other Characters
 
@@ -101,7 +101,7 @@ echo "$str"  # Output: -------42
 
 ### Performance Consideration
 
-For bulk operations on large numbers of integers, `printf` has minimal overhead in bash. However, if you’re processing millions of items in a tight loop, consider using `awk` instead:
+For bulk operations on large numbers of integers, `printf` has minimal overhead in bash. However, if you're processing millions of items in a tight loop, consider using `awk` instead:
 
 ``` bash
 echo 42 | awk '{printf "%08d\n", $1}'  # Output: 00000042

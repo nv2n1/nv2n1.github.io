@@ -10,12 +10,12 @@ canonical: /how-to-change-the-maximum-execution-time-and-memory-size-allowed-for
 url: /how-to-change-the-maximum-execution-time-and-memory-size-allowed-for-php/
 ---
 
-You’re seeing fatal errors because PHP has hit its default resource constraints. For upload size limits specifically, see [changing the maximum uploading size for PHP](/how-to-change-the-maximum-uploading-size-for-php-with-apache-on-linux/):
+You're seeing fatal errors because PHP has hit its default resource constraints. For upload size limits specifically, see [changing the maximum uploading size for PHP](/how-to-change-the-maximum-uploading-size-for-php-with-apache-on-linux/):
 
     PHP Fatal error:  Maximum execution time of 30 seconds exceeded
     PHP Fatal error:  Allowed memory size of 268435456 bytes exhausted
 
-These limits exist to prevent runaway scripts from consuming server resources. Here’s how to increase them.
+These limits exist to prevent runaway scripts from consuming server resources. Here's how to increase them.
 
 ## Via php.ini (Global Configuration)
 
@@ -54,14 +54,14 @@ php -i | grep -E "memory_limit|max_execution_time"
 
 ## Via .htaccess (Per-Directory)
 
-If you can’t modify php.ini or need directory-specific limits, use `.htaccess`:
+If you can't modify php.ini or need directory-specific limits, use `.htaccess`:
 
 ``` apache
 php_value memory_limit 512M
 php_value max_execution_time 300
 ```
 
-This only works if `AllowOverride` is enabled in your Apache configuration. Check with your hosting provider if you’re unsure.
+This only works if `AllowOverride` is enabled in your Apache configuration. Check with your hosting provider if you're unsure.
 
 ## Via Code (Per-Script)
 
@@ -72,7 +72,7 @@ ini_set('memory_limit', '512M');
 ini_set('max_execution_time', 300);
 ```
 
-This must run before memory-intensive or long-running operations. Note that some hosts disable `ini_set()` for security reasons, and it won’t override hardcoded limits in php.ini prefixed with `hard_` in PHP-FPM.
+This must run before memory-intensive or long-running operations. Note that some hosts disable `ini_set()` for security reasons, and it won't override hardcoded limits in php.ini prefixed with `hard_` in PHP-FPM.
 
 ## Application-Specific Settings
 
@@ -99,7 +99,7 @@ COMPOSER_MEMORY_LIMIT=-1 composer install
 
 ## Practical Sizing Guidelines
 
-Don’t blindly set high values. Size based on your workload:
+Don't blindly set high values. Size based on your workload:
 
 - **Low traffic sites**: 128M memory, 30s timeout
 - **Image processing**: 512M+ memory, 300+ seconds
@@ -128,7 +128,7 @@ All are configured the same way: in php.ini, .htaccess, or via `ini_set()`.
 
 ## 2026 Best Practices and Advanced Techniques
 
-For Configure PHP’s Maximum Execution Time and Memory Limits, understanding both fundamentals and modern practices ensures you can work efficiently and avoid common pitfalls. This guide extends the core article with practical advice for 2026 workflows.
+For Configure PHP's Maximum Execution Time and Memory Limits, understanding both fundamentals and modern practices ensures you can work efficiently and avoid common pitfalls. This guide extends the core article with practical advice for 2026 workflows.
 
 ## Troubleshooting and Debugging
 

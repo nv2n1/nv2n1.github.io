@@ -5,7 +5,7 @@ name: "ex3d"
 section: "3"
 letter: "e"
 url: "/docs/linux/man/3-ex3d/"
-description: "ex3d – 3d ‘bouncy cubes’ demo. Allegro game programming library."
+description: "ex3d – 3d 'bouncy cubes' demo. Allegro game programming library."
 ---
 
 <p> ex3d &#8211; 3d &#8216;bouncy cubes&#8217; demo. Allegro game programming library.</p>

@@ -32,7 +32,7 @@ umount /mnt/lv2
 vgchange -a n vg
 ```
 
-If a logical volume is still in use, `vgchange` will refuse to deactivate it and report an error like “device is busy”.
+If a logical volume is still in use, `vgchange` will refuse to deactivate it and report an error like "device is busy".
 
 ## Deactivating a single logical volume
 
@@ -82,7 +82,7 @@ The `-a y` flag reactivates (y = yes) the volume group, making its logical volum
 
 ## Handling activation errors
 
-If `vgchange -a n` fails with “device is busy” even after unmounting, check for other processes holding the device:
+If `vgchange -a n` fails with "device is busy" even after unmounting, check for other processes holding the device:
 
 ``` bash
 lsof | grep /dev/mapper/vg

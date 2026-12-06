@@ -38,7 +38,7 @@ Several fixes address potential use-after-free and memory leak conditions:
 
 Network stack improvements focus on ICMP handling and device-specific corrections:
 
-- ICMP helpers introduced for NAT’d source addresses in network device context
+- ICMP helpers introduced for NAT'd source addresses in network device context
 - GTP, sunvnet, and xfrm interface drivers now use icmp_ndo_send helper
 - IPv6 ICMP compilation warning silenced for non-IPV6 builds
 - TCP SO_RCVLOWAT hangs under memory pressure resolved
@@ -94,4 +94,4 @@ Multiple driver categories receive targeted fixes:
 - Module symbol table ignores \_GLOBAL_OFFSETTABLE for undefined symbol warnings
 - KDB memory allocations hardened for robustness
 
-For complete details on all 248 patches, consult the linux-stable repository’s 4.19.178 tag or download the full patchset directly.
+For complete details on all 248 patches, consult the linux-stable repository's 4.19.178 tag or download the full patchset directly.

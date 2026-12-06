@@ -22,7 +22,7 @@ The simplest approach is to disable the editor for your user account:
 4.  Check **Disable the visual editor when writing**
 5.  Click **Update Profile**
 
-After this, you’ll see the code editor by default when creating or editing posts. You can still toggle between code and visual modes if needed, but the code editor becomes your starting point.
+After this, you'll see the code editor by default when creating or editing posts. You can still toggle between code and visual modes if needed, but the code editor becomes your starting point.
 
 ## Disable Site-Wide via wp-config.php
 
@@ -51,7 +51,7 @@ This is useful when managing multiple editors or enforcing consistency across a 
 
 ## Programmatic Approach
 
-For custom WordPress installations or conditional logic, you can filter the editor in your theme’s `functions.php` or a must-use plugin:
+For custom WordPress installations or conditional logic, you can filter the editor in your theme's `functions.php` or a must-use plugin:
 
 ``` php
 add_filter( 'user_can_richedit', '__return_false' );
@@ -95,9 +95,9 @@ This works better than disabling Gutenberg globally via `wp-config.php` if you w
 
 ## Important Considerations
 
-**Classic Editor Plugin**: If you’re working with legacy sites or need the classic editor UI, install the <a href="https://wordpress.org/plugins/classic-editor/" rel="nofollow noopener" target="_blank">Classic Editor plugin</a>. This provides the pre-Gutenberg interface and can coexist with these settings.
+**Classic Editor Plugin**: If you're working with legacy sites or need the classic editor UI, install the <a href="https://wordpress.org/plugins/classic-editor/" rel="nofollow noopener" target="_blank">Classic Editor plugin</a>. This provides the pre-Gutenberg interface and can coexist with these settings.
 
-**HTML and Content Filtering**: Even in code editor mode, WordPress still applies formatting filters through `wp_kses_post()` and `wp_filter_post_kses()`. If you need to preserve raw HTML (iframes, scripts, custom markup), you’ll need to either:
+**HTML and Content Filtering**: Even in code editor mode, WordPress still applies formatting filters through `wp_kses_post()` and `wp_filter_post_kses()`. If you need to preserve raw HTML (iframes, scripts, custom markup), you'll need to either:
 
 - Whitelist allowed tags using `wp_kses_allowed_html()`
 - Use a plugin specifically designed for raw HTML preservation

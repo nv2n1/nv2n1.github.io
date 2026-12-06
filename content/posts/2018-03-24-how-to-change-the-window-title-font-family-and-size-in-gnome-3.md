@@ -10,7 +10,7 @@ canonical: /how-to-change-the-window-title-font-family-and-size-in-gnome-3/
 url: /how-to-change-the-window-title-font-family-and-size-in-gnome-3/
 ---
 
-GNOME 3 removed the GUI option for customizing window title fonts that existed in earlier versions. The setting is still configurable, but you’ll need to access it through command-line tools or configuration editors.
+GNOME 3 removed the GUI option for customizing window title fonts that existed in earlier versions. The setting is still configurable, but you'll need to access it through command-line tools or configuration editors.
 
 ## Using gsettings (Command Line)
 
@@ -42,7 +42,7 @@ dconf-editor
 
 Navigate to `org → gnome → desktop → wm → preferences` and locate the `titlebar-font` key. Click it and enter your desired font specification.
 
-Install `dconf-editor` if it’s not available:
+Install `dconf-editor` if it's not available:
 
 ``` bash
 sudo apt install dconf-editor    # Debian/Ubuntu
@@ -52,11 +52,11 @@ sudo pacman -S dconf-editor      # Arch
 
 ## Direct Configuration File Editing
 
-You can also edit the dconf database directly if needed. The settings are stored in `~/.config/dconf/user` (binary format), but modifying this file manually isn’t recommended. Use gsettings or dconf-editor instead for safety.
+You can also edit the dconf database directly if needed. The settings are stored in `~/.config/dconf/user` (binary format), but modifying this file manually isn't recommended. Use gsettings or dconf-editor instead for safety.
 
 ## Resetting to Default
 
-If you want to revert to GNOME’s default:
+If you want to revert to GNOME's default:
 
 ``` bash
 gsettings reset org.gnome.desktop.wm.preferences titlebar-font
@@ -82,7 +82,7 @@ fc-list | grep -i "font name"
 
 Starting with GNOME 42 and later, some window manager customizations are more restricted due to the shift toward Wayland. On X11 sessions, these settings work reliably. On Wayland, window decoration fonts may be controlled by your GTK theme instead, and manual dconf settings may have limited effect depending on your window manager and compositor configuration.
 
-If you’re on a recent GNOME version with Wayland, check your active theme settings:
+If you're on a recent GNOME version with Wayland, check your active theme settings:
 
 ``` bash
 gsettings get org.gnome.desktop.interface gtk-theme

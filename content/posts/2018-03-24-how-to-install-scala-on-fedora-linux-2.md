@@ -10,7 +10,7 @@ canonical: /how-to-install-scala-on-fedora-linux-2/
 url: /how-to-install-scala-on-fedora-linux-2/
 ---
 
-Scala runs on the JVM and combines object-oriented and functional programming. Here’s how to install Scala on Fedora Linux using several methods.
+Scala runs on the JVM and combines object-oriented and functional programming. Here's how to install Scala on Fedora Linux using several methods.
 
 ## Method 1: Install via Coursier (Recommended)
 

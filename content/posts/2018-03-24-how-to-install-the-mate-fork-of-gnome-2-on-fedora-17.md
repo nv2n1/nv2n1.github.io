@@ -10,11 +10,11 @@ canonical: /how-to-install-the-mate-fork-of-gnome-2-on-fedora-17/
 url: /how-to-install-the-mate-fork-of-gnome-2-on-fedora-17/
 ---
 
-MATE is a continuation of GNOME 2, maintained by the MATE Desktop Environment project. It’s included in Fedora’s official repositories and is a supported desktop option.
+MATE is a continuation of GNOME 2, maintained by the MATE Desktop Environment project. It's included in Fedora's official repositories and is a supported desktop option.
 
 ### Install MATE Desktop
 
-MATE is available as a desktop environment group in Fedora 41’s repositories. Install the base desktop with:
+MATE is available as a desktop environment group in Fedora 41's repositories. Install the base desktop with:
 
 ``` bash
 sudo dnf install @mate-desktop
@@ -24,7 +24,7 @@ The `@mate-desktop` group installs the core components needed for a functional M
 
 ### Install Additional MATE Applications
 
-Beyond the base desktop, you’ll want several standard applications. Install them with:
+Beyond the base desktop, you'll want several standard applications. Install them with:
 
 ``` bash
 sudo dnf install mate-media \
@@ -97,7 +97,7 @@ sudo dnf remove gnome-themes \
 
 ### Troubleshooting
 
-If MATE doesn’t appear as a session option after installation, restart the display manager:
+If MATE doesn't appear as a session option after installation, restart the display manager:
 
 ``` bash
 sudo systemctl restart display-manager

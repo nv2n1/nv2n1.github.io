@@ -10,7 +10,7 @@ canonical: /q2a-making-the-main-content-div-appear-before-the-side-panel/
 url: /q2a-making-the-main-content-div-appear-before-the-side-panel/
 ---
 
-In many WordPress themes, the sidebar loads before the main content area in the HTML source. This affects SEO and accessibility, since search engines and screen readers process content in source order. Moving the main content div before the sidebar in HTML while keeping the visual layout intact improves your site’s structure.
+In many WordPress themes, the sidebar loads before the main content area in the HTML source. This affects SEO and accessibility, since search engines and screen readers process content in source order. Moving the main content div before the sidebar in HTML while keeping the visual layout intact improves your site's structure.
 
 ## The Problem
 
@@ -23,7 +23,7 @@ A typical two-column layout with sidebar-first HTML looks like this:
 </div>
 ```
 
-Search engines and screen readers encounter the sidebar first, which isn’t ideal. The main content should appear first in the HTML source.
+Search engines and screen readers encounter the sidebar first, which isn't ideal. The main content should appear first in the HTML source.
 
 ## CSS Flexbox Solution
 
@@ -90,7 +90,7 @@ With Grid, you can easily swap the layout for different screen sizes:
 
 ## WordPress Theme Modification
 
-In WordPress, you’ll typically edit the theme’s template files:
+In WordPress, you'll typically edit the theme's template files:
 
 **For classic themes:** Edit `index.php`, `single.php`, `page.php` in your theme directory. Swap the order of `get_sidebar()` and the main loop:
 
@@ -112,7 +112,7 @@ In WordPress, you’ll typically edit the theme’s template files:
 <?php get_sidebar(); ?>
 ```
 
-Then add the CSS flex or grid rules to your theme’s `style.css` to position the sidebar visually on the left.
+Then add the CSS flex or grid rules to your theme's `style.css` to position the sidebar visually on the left.
 
 **For block themes (FSE):** Use the Site Editor to rearrange template blocks. The content block can be placed before the sidebar block in the editor, and CSS handles visual positioning.
 
@@ -125,7 +125,7 @@ Moving main content before the sidebar provides several advantages:
 - **Page speed** improves slightly: the main content renders before sidebar widgets load
 - **Mobile rendering**: on slow connections, users see content before sidebar elements
 
-Google’s page experience signals reward sites that prioritize main content visibility, making this a worthwhile optimization for content-focused sites.
+Google's page experience signals reward sites that prioritize main content visibility, making this a worthwhile optimization for content-focused sites.
 
 ## Common Pitfalls
 

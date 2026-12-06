@@ -24,7 +24,7 @@ The older `mapred.map.tasks` and `mapred.reduce.tasks` properties are deprecated
 
 ### Hadoop 1.x (Legacy)
 
-If you’re still running the older MapReduce v1, use:
+If you're still running the older MapReduce v1, use:
 
 ``` bash
 hadoop jar -Dmapred.map.tasks=5 -Dmapred.reduce.tasks=2 yourapp.jar
@@ -74,7 +74,7 @@ hadoop jar \
 
 ## Checking Configuration
 
-To verify your settings are applied, check the job’s web UI (typically at `http://localhost:8088` for YARN) or inspect the configuration in your driver code:
+To verify your settings are applied, check the job's web UI (typically at `http://localhost:8088` for YARN) or inspect the configuration in your driver code:
 
 ``` java
 System.out.println("Maps: " + job.getNumMapTasks());

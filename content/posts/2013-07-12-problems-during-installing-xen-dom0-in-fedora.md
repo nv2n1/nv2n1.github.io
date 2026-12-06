@@ -14,7 +14,7 @@ Xen remains relevant in production environments (AWS EC2, Citrix Hypervisor), th
 
 ## BIOS Configuration
 
-If Xen fails with “I/O virtualization disabled,” you need to enable virtualization support in BIOS. Required options vary by CPU vendor:
+If Xen fails with "I/O virtualization disabled," you need to enable virtualization support in BIOS. Required options vary by CPU vendor:
 
 **Intel systems:**
 
@@ -54,7 +54,7 @@ cat /sys/module/loop/parameters/max_loop
 
 ## Initramfs Issues
 
-On some systems, dracut-generated initramfs images fail to boot. If you encounter boot hangs or kernel panics, try recreating the initramfs with dracut’s verbose output:
+On some systems, dracut-generated initramfs images fail to boot. If you encounter boot hangs or kernel panics, try recreating the initramfs with dracut's verbose output:
 
 ``` bash
 dracut -f --verbose /boot/initramfs-$(uname -r).img $(uname -r)
@@ -72,7 +72,7 @@ dracut --hostonly-cmdline /boot/initramfs-custom.img $(uname -r)
 
 ## GPU and DRM Issues
 
-Graphics-related crashes during boot (particularly with AMD Radeon, Intel i915, or NVIDIA cards) often stem from DRM (Direct Rendering Manager) conflicts with Xen’s console handling.
+Graphics-related crashes during boot (particularly with AMD Radeon, Intel i915, or NVIDIA cards) often stem from DRM (Direct Rendering Manager) conflicts with Xen's console handling.
 
 ### Quick Fix: Disable Modesetting
 
@@ -107,7 +107,7 @@ The `keep` option is useful for debugging: it preserves Xen hypervisor messages 
 
 ## 32-bit Kernel Configuration
 
-If building a 32-bit Dom0 kernel, you must enable Physical Address Extension (PAE) support. Without it, Xen options won’t appear in the kernel configuration menu.
+If building a 32-bit Dom0 kernel, you must enable Physical Address Extension (PAE) support. Without it, Xen options won't appear in the kernel configuration menu.
 
 Enable PAE in `make menuconfig`:
 
@@ -130,7 +130,7 @@ systemctl stop ksm
 systemctl stop ksmtuned
 ```
 
-Check that they’re stopped:
+Check that they're stopped:
 
 ``` bash
 systemctl status ksm ksmtuned
@@ -138,7 +138,7 @@ systemctl status ksm ksmtuned
 
 ## Netplugd Conflicts with Xend
 
-The netplugd daemon (network plug event daemon) conflicts with Xen’s network bridge configuration. When both are running, you’ll see errors like:
+The netplugd daemon (network plug event daemon) conflicts with Xen's network bridge configuration. When both are running, you'll see errors like:
 
     /etc/xen/scripts/network-bridge: command not found
 
@@ -151,7 +151,7 @@ systemctl disable netplugd
 systemctl stop netplugd
 ```
 
-Modern Fedora systems typically use NetworkManager or systemd-networkd, making netplugd obsolete. Verify it’s disabled and confirm your bridge persists across reboots with:
+Modern Fedora systems typically use NetworkManager or systemd-networkd, making netplugd obsolete. Verify it's disabled and confirm your bridge persists across reboots with:
 
 ``` bash
 ip link show | grep -i bridge
@@ -159,7 +159,7 @@ ip link show | grep -i bridge
 
 ## Troubleshooting Checklist
 
-Before concluding Xen won’t work on your system:
+Before concluding Xen won't work on your system:
 
 1.  Verify BIOS virtualization is enabled: `grep -E 'vmx|svm' /proc/cpuinfo`
 2.  Check IOMMU status: `dmesg | grep -i iommu`
@@ -168,4 +168,4 @@ Before concluding Xen won’t work on your system:
 5.  Try latest Fedora kernel: `dnf update kernel`
 6.  Check for BIOS/firmware updates from your hardware vendor
 
-If you’re experiencing persistent issues on modern systems, consider KVM as an alternative: it’s better integrated into Fedora and receives more active development.
+If you're experiencing persistent issues on modern systems, consider KVM as an alternative: it's better integrated into Fedora and receives more active development.

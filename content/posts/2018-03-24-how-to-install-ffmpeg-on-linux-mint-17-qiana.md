@@ -14,14 +14,14 @@ FFmpeg is essential for video and audio processing on Linux. Installation method
 
 ## Installing FFmpeg from Official Repositories
 
-The simplest approach is to use your distribution’s package manager. FFmpeg is now included in the official repositories for all modern Linux Mint versions:
+The simplest approach is to use your distribution's package manager. FFmpeg is now included in the official repositories for all modern Linux Mint versions:
 
 ``` bash
 sudo apt update
 sudo apt install ffmpeg
 ```
 
-This installs a pre-built binary that’s stable and tested by your distribution maintainers. Check the installed version:
+This installs a pre-built binary that's stable and tested by your distribution maintainers. Check the installed version:
 
 ``` bash
 ffmpeg -version
@@ -29,7 +29,7 @@ ffmpeg -version
 
 ## Installing Latest FFmpeg from PPA
 
-If you need a more recent version than what’s in the official repositories, use the FFmpeg maintainers’ PPA:
+If you need a more recent version than what's in the official repositories, use the FFmpeg maintainers' PPA:
 
 ``` bash
 sudo add-apt-repository ppa:savoury1/ffmpeg6

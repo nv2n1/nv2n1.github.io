@@ -4,7 +4,7 @@ name: "wicd-manager-settings-conf"
 section: "5"
 letter: "w"
 url: "/docs/linux/man/5-wicd-manager-settings-conf/"
-description: "wicd-manager-settings.conf – contains settings that control Wicd’s behavior"
+description: "wicd-manager-settings.conf – contains settings that control Wicd's behavior"
 ---
 
 <p>wicd-manager-settings.conf &#8211; contains settings that control Wicd&#8217;s behavior</p>

@@ -10,7 +10,7 @@ canonical: /how-to-delete-a-specific-line-from-a-text-file-in-command-line-on-li
 url: /how-to-delete-a-specific-line-from-a-text-file-in-command-line-on-linux/
 ---
 
-The `sed` stream editor is the go-to tool for deleting lines from files in Linux. It’s fast, works on large files without loading everything into memory, and handles complex patterns easily.
+The `sed` stream editor is the go-to tool for deleting lines from files in Linux. It's fast, works on large files without loading everything into memory, and handles complex patterns easily.
 
 ## Delete a Single Line by Line Number
 
@@ -61,7 +61,7 @@ Remove all lines matching a regular expression:
 sed -i '/pattern/d' ./file
 ```
 
-For example, delete lines containing “oops”:
+For example, delete lines containing "oops":
 
 ``` bash
 sed -i '/oops/d' ./file
@@ -147,7 +147,7 @@ sed -i '/pattern/!d' ./file
 sed -i '/start/,/end/d' ./file
 ```
 
-This removes the first occurrence of lines from “start” to “end” inclusive. Use `$` to match to end of file:
+This removes the first occurrence of lines from "start" to "end" inclusive. Use `$` to match to end of file:
 
 ``` bash
 sed -i '/start/,$d' ./file

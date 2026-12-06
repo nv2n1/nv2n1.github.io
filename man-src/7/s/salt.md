@@ -8,7 +8,7 @@ description: "salt – Salt Documentation"
 ---
 <p> salt - Salt Documentation  </p>
 <h2>INTRODUCTION TO SALT</h2>
-<p> We’re not just talking about NaCl..SS The 30 second summary </p>
+<p> We're not just talking about NaCl..SS The 30 second summary </p>
 <p>Salt is: </p>
 <dl>
 <dt>&bull;</dt>
@@ -337,7 +337,7 @@ www/py-tornado
 <p>Now go to the <code>Configuring Salt</code> page.  </p>
 <h3>OS X</h3>
 <h3>Dependency Installation</h3>
-<p>It should be noted that Homebrew explicitly discourages the <i>use of sudo</i>: Homebrew is designed to work without using sudo. You can decide to use it but we strongly recommend not to do so. If you have used sudo and run into a bug then it is likely to be the cause. Please don’t file a bug report unless you can reproduce it after reinstalling Homebrew from scratch without using sudo </p>
+<p>It should be noted that Homebrew explicitly discourages the <i>use of sudo</i>: Homebrew is designed to work without using sudo. You can decide to use it but we strongly recommend not to do so. If you have used sudo and run into a bug then it is likely to be the cause. Please don't file a bug report unless you can reproduce it after reinstalling Homebrew from scratch without using sudo </p>
 <p>So when using Homebrew, if you want support from the Homebrew community, install this way: </p>
 <pre><code>brew install saltstack
 </code></pre>
@@ -1862,7 +1862,7 @@ salt '*' state.highstate -t 60 # On the master
 <p>Verify that Apache is now serving your custom HTML. </p>
 <dl>
 <dt><code>require</code> vs. <code>watch</code></dt>
-<dd> <p>There are two requisite-declaration, “require”, and “watch”. Not every state supports “watch”. The <code>service state</code> does support “watch” and will restart a service based on the watch condition. </p>
+<dd> <p>There are two requisite-declaration, "require", and "watch". Not every state supports "watch". The <code>service state</code> does support "watch" and will restart a service based on the watch condition. </p>
 <p>For example, if you use Salt to install an Apache virtual host configuration file and want to restart Apache whenever that file is changed you could modify our Apache example from earlier as follows: </p>
 <pre><code>/etc/httpd/extra/httpd-vhosts.conf:
   file.managed:
@@ -5139,7 +5139,7 @@ reconnect x: etc.
 <pre><code>salt '*.example.net' test.ping
 salt '*.example.*' test.ping
 </code></pre>
-<p>Match all the <code>webN</code> minions in the example.net domain (<code>web1.example.net</code>, <code>web2.example.net</code> … <code>webN.example.net</code>): </p>
+<p>Match all the <code>webN</code> minions in the example.net domain (<code>web1.example.net</code>, <code>web2.example.net</code> ... <code>webN.example.net</code>): </p>
 <pre><code>salt 'web?.example.net' test.ping
 </code></pre>
 <p>Match the <code>web1</code> through <code>web5</code> minions: </p>
@@ -13477,7 +13477,7 @@ reactor_highstate:
 <p>The <code>start()</code> function will be called for each <code>netapi</code> module that is loaded. This function should contain the server loop that actually starts the service. This is started in a multiprocess.  </p>
 <h3>Inline documentation</h3>
 <p>As with the rest of Salt, it is a best-practice to include liberal inline documentation in the form of a module docstring and docstrings on any classes, methods, and functions in your <code>netapi</code> module.  </p>
-<h3>Loader “magic” methods</h3>
+<h3>Loader "magic" methods</h3>
 <p>The loader makes the <code>__opts__</code> data structure available to any function in a <code>netapi</code> module.  </p>
 <h3>Introduction to netapi modules</h3>
 <p>netapi modules provide API-centric access to Salt. Usually externally-facing services such as REST or WebSockets, XMPP, XMLRPC, etc. </p>
@@ -26907,7 +26907,7 @@ vpc.key: askdjghsdfjkghWupUjasdflkdfklgjsdfjajkghs
 <p> salt myminion boto_vpc.create &#8216;10.0.0.0/24&#8217; </p>
  </dd>
 <dt><code>salt.modules.boto_vpc.create_customer_gateway(vpn_connection_type, ip_address, bgp_asn, customer_gateway_name=None, tags=None, region=None, key=None, keyid=None, profile=None)</code></dt>
-<dd> <p> Given a valid VPN connection type, a static IP address and a customer gateway’s Border Gateway Protocol (BGP) Autonomous System Number, create a customer gateway. </p>
+<dd> <p> Given a valid VPN connection type, a static IP address and a customer gateway's Border Gateway Protocol (BGP) Autonomous System Number, create a customer gateway. </p>
 <p>Returns True if the customer gateway was created and returns False if the customer gateway was not created. </p>
 <p>CLI example: </p>
 <pre><code>.. code-block:: bash
@@ -61601,7 +61601,7 @@ def render(yaml_data, env='', sls='', **kws):
 <pre><code># gpg --gen-key --homedir /etc/salt/gpgkeys
 </code></pre>
 <p>Do not supply a password for your keypair, and use a name that makes sense for your application. Be sure to back up your gpg directory someplace safe! </p>
-<p> <code>NOTE:</code> Unfortunately, there are some scenarios - for example, on virtual machines which don’t have real hardware - where insufficient entropy causes key generation to be extremely slow. If you come across this problem, you should investigate means of increasing the system entropy. On virtualised Linux systems, this can often be achieved by installing the rng-tools package. </p>
+<p> <code>NOTE:</code> Unfortunately, there are some scenarios - for example, on virtual machines which don't have real hardware - where insufficient entropy causes key generation to be extremely slow. If you come across this problem, you should investigate means of increasing the system entropy. On virtualised Linux systems, this can often be achieved by installing the rng-tools package. </p>
 <p>To retrieve the public key: </p>
 <pre><code># gpg --armor --homedir /etc/salt/gpgkeys --armor --export &lt;KEY-NAME&gt; &gt; exported_pubkey.gpg
 </code></pre>
@@ -70288,7 +70288,7 @@ Ensure myasg is deleted:
 <dd> <p> key: &#8216;key&#8217; value: &#8216;value&#8217; propagate_at_launch: true </p>
  </dd>
 <dt><code>termination_policies</code></dt>
-<dd> <p> A list of termination policies. Valid values are: “OldestInstance”, “NewestInstance”, “OldestLaunchConfiguration”, “ClosestToNextInstanceHour”, “Default”. If no value is specified, the “Default” value is used. </p>
+<dd> <p> A list of termination policies. Valid values are: "OldestInstance", "NewestInstance", "OldestLaunchConfiguration", "ClosestToNextInstanceHour", "Default". If no value is specified, the "Default" value is used. </p>
  </dd>
 <dt><code>suspended_processes</code></dt>
 <dd> <p> List of processes to be suspended. see <i><a rel="nofollow" href="http://docs.aws.amazon.com/AutoScaling/latest/DeveloperGuide/US_SuspendResume.html">http://docs.aws.amazon.com/AutoScaling/latest/DeveloperGuide/US_SuspendResume.html</a></i> </p>
@@ -71104,7 +71104,7 @@ Ensure mylc exists:
 <dd> <p> Name of the EC2 key pair to use for instances. Key must exist or creation of the launch configuration will fail. </p>
  </dd>
 <dt><code>security_groups</code></dt>
-<dd> <p> List of Names or security group id’s of the security groups with which to associate the EC2 instances or VPC instances, respectively. Security groups must exist, or creation of the launch configuration will fail. </p>
+<dd> <p> List of Names or security group id's of the security groups with which to associate the EC2 instances or VPC instances, respectively. Security groups must exist, or creation of the launch configuration will fail. </p>
  </dd>
 <dt><code>user_data</code></dt>
 <dd> <p> The user data available to launched EC2 instances. </p>
@@ -88195,7 +88195,7 @@ ignore = E226,E241,E242,E126
 <dd> <p> 4f6021c Fix cloud LXC container destruction </p>
  </dd>
 <dt>&bull;</dt>
-<dd> <p> <code>PR</code> <i>#23759</i>: (<i>lisa2lisa</i>) fixed the problem for not beable to revoke <i>.</i>, for more detail https… @ <i>2015-05-15T17:38:38Z</i> </p>
+<dd> <p> <code>PR</code> <i>#23759</i>: (<i>lisa2lisa</i>) fixed the problem for not beable to revoke <i>.</i>, for more detail https... @ <i>2015-05-15T17:38:38Z</i> </p>
  </dd>
 <dt>&bull;</dt>
 <dd> <p> ddea822 Merge pull request <i>#23759</i> from lisa2lisa/iss23664 </p>
@@ -88246,7 +88246,7 @@ ignore = E226,E241,E242,E126
 <dd> <p> <code>ISSUE</code> <i>#23734</i>: (<i>bradthurber</i>) 2015.5.0 modules/archive.py ZipFile instance has no attribute &#8216;__exit__&#8216; - only python 2.6? | refs: <i>#23737</i> </p>
  </dd>
 <dt>&bull;</dt>
-<dd> <p> <code>PR</code> <i>#23737</i>: (<i>bradthurber</i>) fix for 2015.5.0 modules/archive.py ZipFile instance has no attribute… | refs: <i>#23751</i> </p>
+<dd> <p> <code>PR</code> <i>#23737</i>: (<i>bradthurber</i>) fix for 2015.5.0 modules/archive.py ZipFile instance has no attribute... | refs: <i>#23751</i> </p>
  </dd>
 <dt>&bull;</dt>
 <dd> <p> 0ed9d45 Merge pull request <i>#23751</i> from rallytime/<i>bp-23737</i> </p>
@@ -91849,7 +91849,7 @@ ignore = E226,E241,E242,E126
 <dd> <p> 8f66d19 Fix for salt-cloud when ssh key used to auth and using sudo. </p>
  </dd>
 <dt>&bull;</dt>
-<dd> <p> <code>PR</code> <i>#24880</i>: (<i>dkiser</i>) Fix to allow password for salt-cloud to be set outside of a vm specif… @ <i>2015-06-22T23:44:59Z</i> </p>
+<dd> <p> <code>PR</code> <i>#24880</i>: (<i>dkiser</i>) Fix to allow password for salt-cloud to be set outside of a vm specif... @ <i>2015-06-22T23:44:59Z</i> </p>
  </dd>
 <dt>&bull;</dt>
 <dd> <p> <code>ISSUE</code> <i>#24871</i>: (<i>dkiser</i>) salt-cloud fails to honor &#8216;password&#8217; in cloud options before raising an exception | refs: <i>#24880</i> </p>
@@ -93124,7 +93124,7 @@ ignore = E226,E241,E242,E126
 <dd> <p> 3613cc9 added random integer module to mod_random.py </p>
  </dd>
 <dt>&bull;</dt>
-<dd> <p> <code>PR</code> <i>#24472</i>: (<i>variia</i>) ensure {} output is not treated as change in module.py state, fixes #… @ <i>2015-06-06T14:45:44Z</i> </p>
+<dd> <p> <code>PR</code> <i>#24472</i>: (<i>variia</i>) ensure {} output is not treated as change in module.py state, fixes #... @ <i>2015-06-06T14:45:44Z</i> </p>
  </dd>
 <dt>&bull;</dt>
 <dd> <p> <code>ISSUE</code> <i>#24233</i>: (<i>variia</i>) yumpkg.group_install keeps returning state change </p>
@@ -94300,7 +94300,7 @@ ignore = E226,E241,E242,E126
 <dd> <p> <code>PR</code> <i>#25695</i>: (<i>stanislavb</i>) Configurable AWS region &amp; region from IAM metadata @ <i>2015-07-24T19:36:40Z</i> </p>
  </dd>
 <dt>&bull;</dt>
-<dd> <p> <code>PR</code> <i>#25645</i>: (<i>kev009</i>) Fix pkgng provider to work with a sources list and the underlying pkg… @ <i>2015-07-24T16:33:18Z</i> </p>
+<dd> <p> <code>PR</code> <i>#25645</i>: (<i>kev009</i>) Fix pkgng provider to work with a sources list and the underlying pkg... @ <i>2015-07-24T16:33:18Z</i> </p>
  </dd>
 <dt>&bull;</dt>
 <dd> <p> <code>PR</code> <i>#25677</i>: (<i>aneeshusa</i>) Fix pacman.list_upgrades when refresh=True. @ <i>2015-07-24T16:30:06Z</i> </p>
@@ -94681,10 +94681,10 @@ ignore = E226,E241,E242,E126
 <dd> <p> <code>ISSUE</code> <i>#24444</i>: (<i>michaelkrupp</i>) file.managed does not handle dead symlinks | refs: <i>#25383</i> </p>
  </dd>
 <dt>&bull;</dt>
-<dd> <p> <code>PR</code> <i>#25383</i>: (<i>jahamn</i>) Fix manage_file function in salt/modules/file.py to handle broken sym… </p>
+<dd> <p> <code>PR</code> <i>#25383</i>: (<i>jahamn</i>) Fix manage_file function in salt/modules/file.py to handle broken sym... </p>
  </dd>
 <dt>&bull;</dt>
-<dd> <p> <code>PR</code> <i>#25383</i>: (<i>jahamn</i>) Fix manage_file function in salt/modules/file.py to handle broken sym… @ <i>2015-07-13T20:58:23Z</i> </p>
+<dd> <p> <code>PR</code> <i>#25383</i>: (<i>jahamn</i>) Fix manage_file function in salt/modules/file.py to handle broken sym... @ <i>2015-07-13T20:58:23Z</i> </p>
  </dd>
 <dt>&bull;</dt>
 <dd> <p> <code>ISSUE</code> <i>#24444</i>: (<i>michaelkrupp</i>) file.managed does not handle dead symlinks | refs: <i>#25383</i> </p>
@@ -94768,7 +94768,7 @@ ignore = E226,E241,E242,E126
 <dd> <p> <code>ISSUE</code> <i>#24520</i>: (<i>nvx</i>) Tomcat module fails to extract version number from snapshot builds (2015.5 regression) | refs: <i>#24927</i> </p>
  </dd>
 <dt>&bull;</dt>
-<dd> <p> <code>PR</code> <i>#24927</i>: (<i>egarbi</i>) Tomcat module fails to extract version number from snapshot builds <i>#2</i>… | refs: <i>#25269</i> </p>
+<dd> <p> <code>PR</code> <i>#24927</i>: (<i>egarbi</i>) Tomcat module fails to extract version number from snapshot builds <i>#2</i>... | refs: <i>#25269</i> </p>
  </dd>
 <dt>&bull;</dt>
 <dd> <p> <code>PR</code> <i>#25238</i>: (<i>DmitryKuzmenko</i>) Pillarenv backport 2015.5 @ <i>2015-07-10T01:25:07Z</i> </p>
@@ -95746,7 +95746,7 @@ ignore = E226,E241,E242,E126
 <dd> <p> <code>PR</code> <i>#25695</i>: (<i>stanislavb</i>) Configurable AWS region &amp; region from IAM metadata @ <i>2015-07-24T19:36:40Z</i> </p>
  </dd>
 <dt>&bull;</dt>
-<dd> <p> <code>PR</code> <i>#25645</i>: (<i>kev009</i>) Fix pkgng provider to work with a sources list and the underlying pkg… @ <i>2015-07-24T16:33:18Z</i> </p>
+<dd> <p> <code>PR</code> <i>#25645</i>: (<i>kev009</i>) Fix pkgng provider to work with a sources list and the underlying pkg... @ <i>2015-07-24T16:33:18Z</i> </p>
  </dd>
 <dt>&bull;</dt>
 <dd> <p> <code>PR</code> <i>#25677</i>: (<i>aneeshusa</i>) Fix pacman.list_upgrades when refresh=True. @ <i>2015-07-24T16:30:06Z</i> </p>
@@ -96124,10 +96124,10 @@ ignore = E226,E241,E242,E126
 <dd> <p> <code>ISSUE</code> <i>#24444</i>: (<i>michaelkrupp</i>) file.managed does not handle dead symlinks | refs: <i>#25383</i> </p>
  </dd>
 <dt>&bull;</dt>
-<dd> <p> <code>PR</code> <i>#25383</i>: (<i>jahamn</i>) Fix manage_file function in salt/modules/file.py to handle broken sym… </p>
+<dd> <p> <code>PR</code> <i>#25383</i>: (<i>jahamn</i>) Fix manage_file function in salt/modules/file.py to handle broken sym... </p>
  </dd>
 <dt>&bull;</dt>
-<dd> <p> <code>PR</code> <i>#25383</i>: (<i>jahamn</i>) Fix manage_file function in salt/modules/file.py to handle broken sym… @ <i>2015-07-13T20:58:23Z</i> </p>
+<dd> <p> <code>PR</code> <i>#25383</i>: (<i>jahamn</i>) Fix manage_file function in salt/modules/file.py to handle broken sym... @ <i>2015-07-13T20:58:23Z</i> </p>
  </dd>
 <dt>&bull;</dt>
 <dd> <p> <code>ISSUE</code> <i>#24444</i>: (<i>michaelkrupp</i>) file.managed does not handle dead symlinks | refs: <i>#25383</i> </p>
@@ -96211,7 +96211,7 @@ ignore = E226,E241,E242,E126
 <dd> <p> <code>ISSUE</code> <i>#24520</i>: (<i>nvx</i>) Tomcat module fails to extract version number from snapshot builds (2015.5 regression) | refs: <i>#24927</i> </p>
  </dd>
 <dt>&bull;</dt>
-<dd> <p> <code>PR</code> <i>#24927</i>: (<i>egarbi</i>) Tomcat module fails to extract version number from snapshot builds <i>#2</i>… | refs: <i>#25269</i> </p>
+<dd> <p> <code>PR</code> <i>#24927</i>: (<i>egarbi</i>) Tomcat module fails to extract version number from snapshot builds <i>#2</i>... | refs: <i>#25269</i> </p>
  </dd>
 <dt>&bull;</dt>
 <dd> <p> <code>PR</code> <i>#25238</i>: (<i>DmitryKuzmenko</i>) Pillarenv backport 2015.5 @ <i>2015-07-10T01:25:07Z</i> </p>
@@ -96535,7 +96535,7 @@ ignore = E226,E241,E242,E126
 <dd> <p> <code>PR</code> <i>#26324</i>: (<i>s0undt3ch</i>) Salt is now pip install&#8217;able in windows @ <i>2015-08-17T20:41:34Z</i> </p>
  </dd>
 <dt>&bull;</dt>
-<dd> <p> <code>PR</code> <i>#26371</i>: (<i>bastiaanb</i>) fix issue <i>#26161</i>: on RedHat family systems touch /var/lock/subsys/$SE… @ <i>2015-08-17T20:39:28Z</i> </p>
+<dd> <p> <code>PR</code> <i>#26371</i>: (<i>bastiaanb</i>) fix issue <i>#26161</i>: on RedHat family systems touch /var/lock/subsys/$SE... @ <i>2015-08-17T20:39:28Z</i> </p>
  </dd>
 <dt>&bull;</dt>
 <dd> <p> <code>ISSUE</code> <i>#26161</i>: (<i>bastiaanb</i>) salt initscripts do not set lock file in /var/lock/subsys as required on RedHat family OSes </p>
@@ -97226,7 +97226,7 @@ ignore = E226,E241,E242,E126
 <dd> <p> <code>PR</code> <i>#28138</i>: (<i>rallytime</i>) Back-port <i>#28130</i> EC2 Sizes Only portion to 2015.5 </p>
  </dd>
 <dt>&bull;</dt>
-<dd> <p> <code>PR</code> <i>#28097</i>: (<i>jacksontj</i>) For all multi-part messages, check the headers. If the header is not … </p>
+<dd> <p> <code>PR</code> <i>#28097</i>: (<i>jacksontj</i>) For all multi-part messages, check the headers. If the header is not ... </p>
  </dd>
 <dt>&bull;</dt>
 <dd> <p> <code>PR</code> <i>#28117</i>: (<i>rallytime</i>) Clean up stacktrace when master can&#8217;t be reached in lxc cloud driver </p>
@@ -97581,7 +97581,7 @@ ignore = E226,E241,E242,E126
 <dd> <p> <code>PR</code> <i>#28138</i>: (<i>rallytime</i>) Back-port <i>#28130</i> EC2 Sizes Only portion to 2015.5 </p>
  </dd>
 <dt>&bull;</dt>
-<dd> <p> <code>PR</code> <i>#28097</i>: (<i>jacksontj</i>) For all multi-part messages, check the headers. If the header is not … </p>
+<dd> <p> <code>PR</code> <i>#28097</i>: (<i>jacksontj</i>) For all multi-part messages, check the headers. If the header is not ... </p>
  </dd>
 <dt>&bull;</dt>
 <dd> <p> <code>PR</code> <i>#28117</i>: (<i>rallytime</i>) Clean up stacktrace when master can&#8217;t be reached in lxc cloud driver </p>
@@ -100451,7 +100451,7 @@ grains_cache_expiration: 300
 <dd> <p> Added iptables <code>--reject-with</code> after final iptables call in <code>iptables states</code> (issue:<i>10757</i>) </p>
  </dd>
 <dt>&bull;</dt>
-<dd> <p> Fix improper passing of “family” in <code>iptables states</code> (<i>issue 10774</i>) </p>
+<dd> <p> Fix improper passing of "family" in <code>iptables states</code> (<i>issue 10774</i>) </p>
  </dd>
 <dt>&bull;</dt>
 <dd> <p> Fix traceback in <code>iptables.insert</code> states (<i>issue 10988</i>) </p>
@@ -100490,7 +100490,7 @@ grains_cache_expiration: 300
 <dd> <p> Fix fail on unknown target in <code>jobs runner</code> (<i>issue 11151</i>) </p>
  </dd>
 <dt>&bull;</dt>
-<dd> <p> Don’t log errors for commands which are expected to sometimes exit with non-zero exit status (<i>issue 11154</i>, <i>issue 11090</i>) </p>
+<dd> <p> Don't log errors for commands which are expected to sometimes exit with non-zero exit status (<i>issue 11154</i>, <i>issue 11090</i>) </p>
  </dd>
 <dt>&bull;</dt>
 <dd> <p> Fix <code>test=True</code> CLI override of config option (<i>issue 10877</i>) </p>
@@ -100596,7 +100596,7 @@ grains_cache_expiration: 300
 <dd> <p> Fix bug with specifying alternate home dir on user creation (FreeBSD) (<i>issue 11790</i>) </p>
  </dd>
 <dt>&bull;</dt>
-<dd> <p> Don’t reload <code>site</code> module on module refresh for MacOS </p>
+<dd> <p> Don't reload <code>site</code> module on module refresh for MacOS </p>
  </dd>
 <dt>&bull;</dt>
 <dd> <p> Fix regression with running execution functions in Pillar SLS (<i>issue 11453</i>) </p>
@@ -100605,7 +100605,7 @@ grains_cache_expiration: 300
 <dd> <p> Fix some modules missing from Windows installer </p>
  </dd>
 <dt>&bull;</dt>
-<dd> <p> Don’t log an error for yum commands that return nonzero exit status on non-failure (<i>issue 11645</i>) </p>
+<dd> <p> Don't log an error for yum commands that return nonzero exit status on non-failure (<i>issue 11645</i>) </p>
  </dd>
 <dt>&bull;</dt>
 <dd> <p> Fix bug in rabbitmq state (<i>issue 8703</i>) </p>
@@ -100718,7 +100718,7 @@ grains_cache_expiration: 300
 <dd> <p> Fix bug with specifying alternate home dir on user creation (FreeBSD) (<i>issue 11790</i>) </p>
  </dd>
 <dt>&bull;</dt>
-<dd> <p> Don’t reload <code>site</code> module on module refresh for MacOS </p>
+<dd> <p> Don't reload <code>site</code> module on module refresh for MacOS </p>
  </dd>
 <dt>&bull;</dt>
 <dd> <p> Fix regression with running execution functions in Pillar SLS (<i>issue 11453</i>) </p>
@@ -100727,7 +100727,7 @@ grains_cache_expiration: 300
 <dd> <p> Fix some modules missing from Windows installer </p>
  </dd>
 <dt>&bull;</dt>
-<dd> <p> Don’t log an error for yum commands that return nonzero exit status on non-failure (<i>issue 11645</i>) </p>
+<dd> <p> Don't log an error for yum commands that return nonzero exit status on non-failure (<i>issue 11645</i>) </p>
  </dd>
 <dt>&bull;</dt>
 <dd> <p> Fix bug in rabbitmq state (<i>issue 8703</i>) </p>
@@ -102875,12 +102875,12 @@ redis.host: salt
 <p>Configurable minion modules &nbsp;<wbr> </p>
 <h3>Salt-cp</h3>
 <p>The salt-cp command introduces the ability to copy simple files via salt to targeted servers. Using salt-cp is very simple, just call salt-cp with a target specification, the source file(s) and where to copy the files on the minions. For instance: </p>
-<p># salt-cp ‘*’ /etc/hosts /etc/hosts </p>
+<p># salt-cp '*' /etc/hosts /etc/hosts </p>
 <p>Will copy the local /etc/hosts file to all of the minions. </p>
 <p>Salt-cp is very young, in the future more advanced features will be added, and the functionality will much more closely resemble the cp command. &nbsp;<wbr> </p>
 <h3>Cython minion modules</h3>
 <p>Cython is an amazing tool used to compile Python modules down to c. This is arguably the fastest way to run Python code, and since pyzmq requires cython, adding support to salt for cython adds no new dependencies. </p>
-<p>Cython minion modules allow minion modules to be written in cython and therefore executed in compiled c. Simply write the salt module in cython and use the file extension “.pyx” and the minion module will be compiled when the minion is started. An example cython module is included in the main distribution called cytest.pyx: </p>
+<p>Cython minion modules allow minion modules to be written in cython and therefore executed in compiled c. Simply write the salt module in cython and use the file extension ".pyx" and the minion module will be compiled when the minion is started. An example cython module is included in the main distribution called cytest.pyx: </p>
 <p> <i><a rel="nofollow" href="https://github.com/saltstack/salt/blob/develop/salt/modules/cytest.pyx">https://github.com/saltstack/salt/blob/develop/salt/modules/cytest.pyx</a></i> &nbsp;<wbr> </p>
 <h3>Dynamic Returners</h3>
 <p>By default salt returns command data back to the salt master, but now salt can return command data to any system. This is enabled via the new returners modules feature for salt. The returners modules take the return data and sends it to a specific module. The returner modules work like minion modules, so any returner can be added to the minions. </p>
@@ -102903,7 +102903,7 @@ redis.host: salt
 <p>I hope you enjoy salt, while it is not yet 1.0 salt is completely viable and usable! </p>
 <p>-Thomas S. Hatch &nbsp;<wbr> </p>
 <h3>Salt 0.8.7 release notes</h3>
-<p>It has been a month since salt 0.8.0, and it has been a long month! But Salt is still coming along strong. 0.8.7 has a lot of changes and a lot of updates. This update makes Salt’s ZeroMQ back end better, strips Facter from the dependencies, and introduces interfaces to handle more capabilities. </p>
+<p>It has been a month since salt 0.8.0, and it has been a long month! But Salt is still coming along strong. 0.8.7 has a lot of changes and a lot of updates. This update makes Salt's ZeroMQ back end better, strips Facter from the dependencies, and introduces interfaces to handle more capabilities. </p>
 <p>Many of the major updates are in the background, but the changes should shine through to the surface. A number of the new features are still a little thin, but the back end to support expansion is in place. </p>
 <p>I also recently gave a presentation to the Utah Python users group in Salt Lake City, the slides from this presentation are available here: <i><a rel="nofollow" href="https://cloud.github.com/downloads/saltstack/salt/Salt.pdf">https://cloud.github.com/downloads/saltstack/salt/Salt.pdf</a></i> </p>
 <p>The video from this presentation will be available shortly. </p>
@@ -102928,7 +102928,7 @@ redis.host: salt
 <dd> <p> Replace Facter functionality with the new salt grains interface </p>
  </dd>
 <dt>&bull;</dt>
-<dd> <p> Support for “virtual” salt modules </p>
+<dd> <p> Support for "virtual" salt modules </p>
  </dd>
 <dt>&bull;</dt>
 <dd> <p> Introduce the salt-call command </p>
@@ -102954,7 +102954,7 @@ redis.host: salt
 <p>Improved Documentation has been set up for salt using sphinx thanks to the efforts of Seth House. This new documentation system will act as the back end to the salt website which is still under heavy development. The new sphinx documentation system has also been used to greatly clean up the salt manpages. The salt 7 manpage in particular now contains extensive information which was previously only in the wiki. The new documentation can be found at: <i><a rel="nofollow" href="http://docs.saltstack.com/">http://docs.saltstack.com/</a></i> We still have a lot to add, and when the domain is set up I will post another announcement. </p>
 <p>More additions have been made to the ZeroMQ setup, particularly in the realm of file transfers. Salt 0.8.8 introduces a built in, stateless, encrypted file server which allows salt minions to download files from the salt master using the same encryption system used for all other salt communications. The main motivation for the salt file server has been to facilitate the new salt state system. </p>
 <p>Much of the salt code has been cleaned up and a new cleaner logging system has been introduced thanks to the efforts of Pedro Algarvio. These additions will allow for much more flexible logging to be executed by salt, and fixed a great deal of my poor spelling in the salt docstrings! Pedro Algarvio has also cleaned up the API, making it easier to embed salt into another application. </p>
-<p>The biggest addition to salt found in 0.8.8 is the new state system. The salt module system has received a new front end which allows salt to be used as a configuration management system. The configuration management system allows for system configuration to be defined in data structures. The configuration management system, or as it is called in salt, the “salt state system” supports many of the features found in other configuration managers, but allows for system states to be written in a far simpler format, executes at blazing speeds, and operates via the salt minion matching system. The state system also operates within the normal scope of salt, and requires no additional configuration to use. </p>
+<p>The biggest addition to salt found in 0.8.8 is the new state system. The salt module system has received a new front end which allows salt to be used as a configuration management system. The configuration management system allows for system configuration to be defined in data structures. The configuration management system, or as it is called in salt, the "salt state system" supports many of the features found in other configuration managers, but allows for system states to be written in a far simpler format, executes at blazing speeds, and operates via the salt minion matching system. The state system also operates within the normal scope of salt, and requires no additional configuration to use. </p>
 <p>The salt state system can enforce the following states with many more to come: Packages Files Services Executing commands Hosts </p>
 <p>The system used to define the salt states is based on a data structure, the data structure used to define the salt states has been made to be as easy to use as possible. The data structure is defined by default using a YAML file rendered via a Jinja template. This means that the state definition language supports all of the data structures that YAML supports, and all of the programming constructs and logic that Jinja supports. If the user does not like YAML or Jinja the states can be defined in yaml-mako, json-jinja, or json-mako. The system used to render the states is completely dynamic, and any rendering system can be added to the capabilities of Salt, this means that a rendering system that renders XML data in a cheetah template, or whatever you can imagine, can be easily added to the capabilities of salt. </p>
 <p>The salt state system also supports isolated environments, as well as matching code from several environments to a single salt minion. </p>

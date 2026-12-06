@@ -14,7 +14,7 @@ Converting strings to integers is a fundamental operation in C++, but the method
 
 ## std::stoi(): The Default Choice
 
-`std::stoi()` is the standard C++11 method for most situations. It’s exception-based, handles whitespace automatically, and works with custom number bases.
+`std::stoi()` is the standard C++11 method for most situations. It's exception-based, handles whitespace automatically, and works with custom number bases.
 
 ``` cpp
 #include <iostream>
@@ -114,7 +114,7 @@ if (ec == std::errc()) {
 }
 ```
 
-Choose `std::from_chars()` when parsing large datasets or in performance-sensitive code paths. It’s the standard choice for new C++17+ projects.
+Choose `std::from_chars()` when parsing large datasets or in performance-sensitive code paths. It's the standard choice for new C++17+ projects.
 
 ## std::istringstream: Stream-Based Parsing
 
@@ -251,7 +251,7 @@ int main()
 
 - Empty strings throw `std::invalid_argument`
 - Whitespace-only strings throw `std::invalid_argument`
-- Partial conversions succeed (e.g., “123abc” → 123)
+- Partial conversions succeed (e.g., "123abc" → 123)
 - Hexadecimal requires explicit base: `std::stoi(str, nullptr, 16)`
 - Out-of-range values throw `std::out_of_range`
 

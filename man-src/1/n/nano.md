@@ -5,7 +5,7 @@ name: "nano"
 section: "1"
 letter: "n"
 url: "/docs/linux/man/1-nano/"
-description: "nano – Nano’s ANOther editor, inspired by Pico"
+description: "nano – Nano's ANOther editor, inspired by Pico"
 ---
 
 <p> nano &#8211; Nano&#8217;s ANOther editor, inspired by Pico</p>

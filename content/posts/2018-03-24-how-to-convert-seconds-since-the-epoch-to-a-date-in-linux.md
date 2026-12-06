@@ -52,7 +52,7 @@ Common format specifiers:
 
 ### Timezone Considerations
 
-By default, `date` uses your system’s local timezone. To convert to UTC:
+By default, `date` uses your system's local timezone. To convert to UTC:
 
 ``` bash
 date -d @1349361711.169942 -u +"%Y-%m-%d %H:%M:%S UTC"
@@ -73,7 +73,7 @@ date -d @1349361711.169942 +"%Y-%m-%d %H:%M:%S"
 # Outputs only seconds precision
 ```
 
-To preserve milliseconds, you’ll need additional processing:
+To preserve milliseconds, you'll need additional processing:
 
 ``` bash
 timestamp="1349361711.169942"
@@ -114,7 +114,7 @@ echo "$human_date"
 date -d @1349361711 +"%Y-%m-%d"
 ```
 
-**Very large or invalid timestamps:** If the timestamp is outside the system’s representable range, `date` will error:
+**Very large or invalid timestamps:** If the timestamp is outside the system's representable range, `date` will error:
 
 ``` bash
 date -d @99999999999 2>&1

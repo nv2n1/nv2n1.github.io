@@ -52,11 +52,11 @@ chmod 600 /home/username/.ssh/authorized_keys
 chown -R username:username /home/username/.ssh
 ```
 
-If these are wrong, you’ll see errors like `Authentication refused: bad ownership or modes for /home/username/.ssh` or similar.
+If these are wrong, you'll see errors like `Authentication refused: bad ownership or modes for /home/username/.ssh` or similar.
 
 ### Private Key File Permissions (Local Machine)
 
-On the machine where you’re initiating the connection, your private key must also have restricted permissions:
+On the machine where you're initiating the connection, your private key must also have restricted permissions:
 
 ``` bash
 chmod 600 ~/.ssh/id_rsa
@@ -65,7 +65,7 @@ chmod 600 ~/.ssh/id_ed25519
 
 ## Setting Up Passwordless Login
 
-If you’re starting fresh, use `ssh-copy-id`:
+If you're starting fresh, use `ssh-copy-id`:
 
 ``` bash
 ssh-copy-id -i ~/.ssh/id_rsa username@remote_host
@@ -123,7 +123,7 @@ Use verbose output from the client side to see the authentication flow:
 ssh -vvv username@remote_host
 ```
 
-Look for messages about key offerings and responses from the server. If you see “Offering public key” but the server doesn’t accept it, that points to a server-side permission problem.
+Look for messages about key offerings and responses from the server. If you see "Offering public key" but the server doesn't accept it, that points to a server-side permission problem.
 
 For a specific key file:
 
@@ -159,4 +159,4 @@ ssh-copy-id -i ~/.ssh/id_ed25519 username@remote_host
 - No typos in usernames or hostnames
 - Correct port if not using 22
 
-Work through these systematically with verbose output and log checking, and you’ll identify the issue quickly.
+Work through these systematically with verbose output and log checking, and you'll identify the issue quickly.

@@ -14,7 +14,7 @@ Fedora switched to systemd for service management years ago, replacing the tradi
 
 ## Systemd Targets vs. Legacy Runlevels
 
-Systemd uses **targets** instead of runlevels. The two primary targets you’ll work with are:
+Systemd uses **targets** instead of runlevels. The two primary targets you'll work with are:
 
 - `multi-user.target`: equivalent to runlevel 3 (multi-user, text mode, no GUI)
 - `graphical.target`: equivalent to runlevel 5 (multi-user with graphical interface)
@@ -92,7 +92,7 @@ While `systemctl set-default` is the recommended method for regular use, the man
 - Understanding how the boot system actually works
 - Environments where systemctl might not be available
 
-The symlink-based approach is also completely compatible with systemctl’s management tools: they both read and write the same default.target link.
+The symlink-based approach is also completely compatible with systemctl's management tools: they both read and write the same default.target link.
 
 ## Troubleshooting Common Issues
 

@@ -14,7 +14,7 @@ Qt and GTK applications often use different cursor themes, which creates visual 
 
 ## How Qt finds cursor themes
 
-Qt applications read cursor configuration from `~/.icons/default/index.theme`. This file specifies which cursor theme Qt should use. If this file doesn’t exist or points to a non-existent theme, Qt falls back to a generic cursor that may look out of place in GNOME or MATE.
+Qt applications read cursor configuration from `~/.icons/default/index.theme`. This file specifies which cursor theme Qt should use. If this file doesn't exist or points to a non-existent theme, Qt falls back to a generic cursor that may look out of place in GNOME or MATE.
 
 ## Setting the cursor theme via configuration file
 
@@ -60,7 +60,7 @@ Add these to `~/.bashrc` or `~/.profile` to make them persistent. The `XCURSOR_S
 
 ## Qt configuration tools
 
-If you’re running Qt 5 or Qt 6, you can also use `qt5ct` or `qt6ct` (available in most distributions’ package managers):
+If you're running Qt 5 or Qt 6, you can also use `qt5ct` or `qt6ct` (available in most distributions' package managers):
 
 ``` bash
 # Install the tool
@@ -71,7 +71,7 @@ sudo dnf install qt5-qtstyleplugins  # Fedora
 qt5ct
 ```
 
-This opens a GUI where you can set the cursor theme under the “Fonts & Colors” tab. Settings are saved to `~/.config/qt5ct/qt5ct.conf`.
+This opens a GUI where you can set the cursor theme under the "Fonts & Colors" tab. Settings are saved to `~/.config/qt5ct/qt5ct.conf`.
 
 For this method to work, you may need to set:
 
@@ -89,13 +89,13 @@ Check which theme Qt is currently using:
 grep -A2 "\[Icon Theme\]" ~/.icons/default/index.theme
 ```
 
-If you’re unsure which cursor theme looks best, preview them by changing the theme and testing a few Qt applications. GNOME/MATE users typically prefer matching their system theme, so `Adwaita` or `mate` work well depending on your desktop.
+If you're unsure which cursor theme looks best, preview them by changing the theme and testing a few Qt applications. GNOME/MATE users typically prefer matching their system theme, so `Adwaita` or `mate` work well depending on your desktop.
 
 ## Troubleshooting
 
 **Cursors still look wrong after restart:** Verify the theme name exists in `/usr/share/icons/`. Typos or removed themes will fall back to defaults.
 
-**No `~/.icons/default/` directory:** Create it manually as shown above. Some distributions don’t set this up by default.
+**No `~/.icons/default/` directory:** Create it manually as shown above. Some distributions don't set this up by default.
 
 **Qt 4 applications only:** The legacy `qtconfig-qt4` tool (package `qt-config` on older Fedora) can be used, but Qt 4 is obsolete. Upgrade to Qt 5/6 applications if possible.
 

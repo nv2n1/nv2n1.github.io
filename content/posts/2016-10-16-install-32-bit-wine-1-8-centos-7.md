@@ -19,9 +19,9 @@ Building Wine requires significant resources:
 - ~2GB temporary disk space, ~500MB installed
 - Compilation takes 20-40 minutes depending on CPU speed
 - Both 32-bit (i686) and 64-bit (x86_64) development libraries
-- The 64-bit build must complete before the 32-bit build (they’re interdependent)
+- The 64-bit build must complete before the 32-bit build (they're interdependent)
 
-Ensure you have at least 4GB of free disk space in `/usr/src` and adequate RAM. If your system has less than 2GB RAM, you’ll need to limit parallel jobs during compilation.
+Ensure you have at least 4GB of free disk space in `/usr/src` and adequate RAM. If your system has less than 2GB RAM, you'll need to limit parallel jobs during compilation.
 
 ## Remove Existing Wine Installation
 
@@ -84,7 +84,7 @@ sudo tar xf wine-${VER}.tar.xz
 cd wine-${VER}
 ```
 
-Check <a href="https://wiki.winehq.org/Download" rel="nofollow noopener" target="_blank">WineHQ’s download page</a> for available versions. Modern Wine versions use xz compression exclusively.
+Check <a href="https://wiki.winehq.org/Download" rel="nofollow noopener" target="_blank">WineHQ's download page</a> for available versions. Modern Wine versions use xz compression exclusively.
 
 ## Prepare Build Directories
 
@@ -104,7 +104,7 @@ cd wine64
 make -j$(nproc)
 ```
 
-The `-j$(nproc)` flag uses all available CPU cores. If compilation fails with memory errors (“gcc: fatal error: Killed signal terminated program cc1plus”), reduce parallel jobs:
+The `-j$(nproc)` flag uses all available CPU cores. If compilation fails with memory errors ("gcc: fatal error: Killed signal terminated program cc1plus"), reduce parallel jobs:
 
 ``` bash
 make -j2
@@ -150,11 +150,11 @@ Expected output:
     /usr/local/bin/wine: ELF 32-bit LSB executable, Intel 80386, version 1 (SYSV), ...
     /usr/local/bin/wine64: ELF 64-bit LSB executable, x86-64, version 1 (SYSV), ...
 
-The “ELF 32-bit” and “ELF 64-bit” strings confirm correct installation. If you see “ELF 64-bit” for both, the 32-bit build failed: check the make output for errors and ensure all i686 development libraries installed.
+The "ELF 32-bit" and "ELF 64-bit" strings confirm correct installation. If you see "ELF 64-bit" for both, the 32-bit build failed: check the make output for errors and ensure all i686 development libraries installed.
 
 ## Running Windows Applications
 
-Run 32-bit Windows executables with Wine’s automatic detection:
+Run 32-bit Windows executables with Wine's automatic detection:
 
 ``` bash
 wine program.exe
@@ -178,9 +178,9 @@ wine --version
 
 Check the configure output carefully. Install the `-devel` package for the missing library in both i686 and x86_64 variants, then run configure again in the `wine32` directory.
 
-**“cannot find -lXfixes” or similar linker errors**
+**"cannot find -lXfixes" or similar linker errors**
 
-The multiarch libraries didn’t install correctly. Reinstall the problematic package:
+The multiarch libraries didn't install correctly. Reinstall the problematic package:
 
 ``` bash
 sudo yum install libXfixes-devel.{i686,x86_64}
@@ -194,7 +194,7 @@ cd wine32
 make -j$(nproc)
 ```
 
-**“32-bit libraries not found” after configure**
+**"32-bit libraries not found" after configure**
 
 You likely missed installing some `{i686,x86_64}` packages. Re-run the dependencies section and verify all packages installed:
 
@@ -214,7 +214,7 @@ make -j1
 
 Alternatively, close background applications and increase swap space temporarily.
 
-**“libtoolize: error: file named ‘ltmain.sh’ not found”**
+**"libtoolize: error: file named 'ltmain.sh' not found"**
 
 Run autoreconf before configure:
 

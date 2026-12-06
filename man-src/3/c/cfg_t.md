@@ -5,7 +5,7 @@ name: "cfg_t"
 section: "3"
 letter: "c"
 url: "/docs/linux/man/3-cfg_t/"
-description: "cfg_t – Data structure holding information about a ‘section’."
+description: "cfg_t – Data structure holding information about a 'section'."
 ---
 
 <p> cfg_t &#8211; Data structure holding information about a &#8216;section&#8217;. </p>

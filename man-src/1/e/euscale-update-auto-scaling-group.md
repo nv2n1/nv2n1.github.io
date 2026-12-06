@@ -5,7 +5,7 @@ name: "euscale-update-auto-scaling-group"
 section: "1"
 letter: "e"
 url: "/docs/linux/man/1-euscale-update-auto-scaling-group/"
-description: "euscale-update-auto-scaling-group – Update an auto-scaling group’s parameters"
+description: "euscale-update-auto-scaling-group – Update an auto-scaling group's parameters"
 ---
 
 <p> euscale-update-auto-scaling-group &#8211; Update an auto-scaling group&#8217;s parameters</p>

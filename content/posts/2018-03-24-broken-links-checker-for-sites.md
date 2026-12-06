@@ -10,11 +10,11 @@ canonical: /broken-links-checker-for-sites/
 url: /broken-links-checker-for-sites/
 ---
 
-Broken links damage SEO, hurt user experience, and undermine site credibility. Checking for them should be part of your regular maintenance routine. Here’s what’s available in 2026.
+Broken links damage SEO, hurt user experience, and undermine site credibility. Checking for them should be part of your regular maintenance routine. Here's what's available in 2026.
 
 ## Online Tools
 
-**W3C Link Checker** (<a href="http://validator.w3.org/checklink" rel="nofollow noopener" target="_blank">http://validator.w3.org/checklink</a>) remains a solid option for checking individual pages. Point it at a URL and it crawls the page’s links, reporting broken ones with HTTP status codes. Good for quick spot-checks, but not efficient for large sites.
+**W3C Link Checker** (<a href="http://validator.w3.org/checklink" rel="nofollow noopener" target="_blank">http://validator.w3.org/checklink</a>) remains a solid option for checking individual pages. Point it at a URL and it crawls the page's links, reporting broken ones with HTTP status codes. Good for quick spot-checks, but not efficient for large sites.
 
 **Broken Link Check** (<a href="http://www.brokenlinkcheck.com/" rel="nofollow noopener" target="_blank">http://www.brokenlinkcheck.com/</a>) offers automated scanning of entire websites. Upload your sitemap or let it crawl your domain, and it generates a report. Useful if you prefer not to manage tools locally.
 
@@ -87,7 +87,7 @@ This catches broken links before they hit production.
 
 ## For WordPress
 
-If you’re running WordPress, the **Broken Link Checker** plugin (search it in your plugin directory) automates the process. It monitors links in posts, pages, and comments, flagging broken ones with visual indicators. Note that it runs background scans and can impact performance on large sites: consider running checks on a staging environment first.
+If you're running WordPress, the **Broken Link Checker** plugin (search it in your plugin directory) automates the process. It monitors links in posts, pages, and comments, flagging broken ones with visual indicators. Note that it runs background scans and can impact performance on large sites: consider running checks on a staging environment first.
 
 ## Performance Considerations
 

@@ -77,9 +77,9 @@ The gateway must rewrite the source IP of outgoing packets so replies return thr
 iptables -t nat -A POSTROUTING ! -d 192.168.0.0/16 -o eth1 -j SNAT --to-source 198.51.100.1
 ```
 
-This rule translates packets exiting eth1 (not destined for the local network) to use the gateway’s external IP. The `!` (negation) ensures local traffic within 192.168.0.0/16 is not masqueraded.
+This rule translates packets exiting eth1 (not destined for the local network) to use the gateway's external IP. The `!` (negation) ensures local traffic within 192.168.0.0/16 is not masqueraded.
 
-If your gateway’s external IP is dynamic (DHCP), use MASQUERADE instead:
+If your gateway's external IP is dynamic (DHCP), use MASQUERADE instead:
 
 ``` bash
 iptables -t nat -A POSTROUTING ! -d 192.168.0.0/16 -o eth1 -j MASQUERADE
@@ -158,7 +158,7 @@ nmcli con mod "System eth0" ipv4.gateway 192.168.0.1
 nmcli con up "System eth0"
 ```
 
-Set the DNS server to your ISP’s resolver or a public resolver like 8.8.8.8.
+Set the DNS server to your ISP's resolver or a public resolver like 8.8.8.8.
 
 ## Security Considerations
 

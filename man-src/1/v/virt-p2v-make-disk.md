@@ -76,7 +76,7 @@ description: "virt-p2v-make-disk – Build the virt-p2v disk using virt-builder"
 <dt><code>&#8211;install</code> pkg,pkg,&#8230;</dt>
 <dd> Add extra packages to the image. See &#8220;ADDING EXTRA PACKAGES&#8221; above.</dd>
 <dt><code>&#8211;no-warn-if-partition</code></dt>
-<dd> Normally you should not write to a partition on a USB drive (ie. don&#8217;t use <tt>&quot;-o /dev/sdX1&quot;</tt>, use <tt>&quot;-o /dev/sdX&quot;</tt> to make a bootable USB drive). If you do this, virt-builder prints a warning. This option suppresses that warning.</dd>
+<dd> Normally you should not write to a partition on a USB drive (ie. don&#8217;t use <tt>&quot;-o /dev/sdX1&quot;</tt>, use <tt>&quot;-o /dev/sdX&quot;</tt> to make a bootable USB drive). If you do this, virt-builder prints a warning. This option suppresses that warning.</dd>
 <dt><code>-o</code> OUTPUT</dt>
 <dd>
 </dd><dt><code>&#8211;output</code> OUTPUT</dt>

@@ -74,7 +74,7 @@ Start the VNC server on display `:1`:
 vncserver :1 -geometry 1920x1080 -depth 24
 ```
 
-Verify it’s listening on localhost:5901 (port 5900 + display number):
+Verify it's listening on localhost:5901 (port 5900 + display number):
 
 ``` bash
 ss -tlnp | grep vnc
@@ -98,8 +98,8 @@ In another PowerShell window or directly in your VNC viewer, connect to `localho
 
 1.  Open PuTTY and enter server hostname and SSH port
 2.  Navigate to **Connection → SSH → Tunnels**
-3.  In “Source port”, enter `5901`
-4.  In “Destination”, enter `localhost:5901`
+3.  In "Source port", enter `5901`
+4.  In "Destination", enter `localhost:5901`
 5.  Click **Add**
 6.  Click **Open** and authenticate
 
@@ -158,7 +158,7 @@ Check the VNC log for connection errors:
 cat ~/.vnc/localhost:1.log
 ```
 
-If VNC server fails to start, verify the display isn’t already in use:
+If VNC server fails to start, verify the display isn't already in use:
 
 ``` bash
 ps aux | grep vncserver

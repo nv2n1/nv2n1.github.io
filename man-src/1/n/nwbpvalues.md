@@ -5,7 +5,7 @@ name: "nwbpvalues"
 section: "1"
 letter: "n"
 url: "/docs/linux/man/1-nwbpvalues/"
-description: "nwbpvalues – Print a NetWare Bindery Propery’s contents"
+description: "nwbpvalues – Print a NetWare Bindery Propery's contents"
 ---
 
 <p> nwbpvalues &#8211; Print a NetWare Bindery Propery&#8217;s contents</p>

@@ -5,7 +5,7 @@ name: "bjavaloader"
 section: "1"
 letter: "b"
 url: "/docs/linux/man/1-bjavaloader/"
-description: "bjavaloader – Barry Project’s program to manage BlackBerry applications"
+description: "bjavaloader – Barry Project's program to manage BlackBerry applications"
 ---
 
 <p> <code>bjavaloader</code> &#8211; Barry Project&#8217;s program to manage BlackBerry applications </p>

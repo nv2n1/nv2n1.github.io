@@ -38,7 +38,7 @@ Key options:
 - `users`: allows any user to mount, but only the user who mounted it can unmount it
 - `nouser`: default; only root can mount
 - `nofail`: system boots normally if device is missing
-- `noauto`: device won’t mount automatically at boot
+- `noauto`: device won't mount automatically at boot
 
 After editing, test it:
 
@@ -107,7 +107,7 @@ The user needs to log out and back in for group changes to take effect.
 
 ## Security Considerations
 
-**`/etc/fstab` with `user` option**: Convenient but less restrictive. Any user can mount and unmount the device. Use for trusted systems or devices you don’t mind users accessing.
+**`/etc/fstab` with `user` option**: Convenient but less restrictive. Any user can mount and unmount the device. Use for trusted systems or devices you don't mind users accessing.
 
 **`sudo` NOPASSWD**: More granular control. You can specify exactly which users and which devices. However, passwordless sudo should be used carefully and only for commands with limited scope.
 
@@ -115,7 +115,7 @@ The user needs to log out and back in for group changes to take effect.
 
 ## Troubleshooting
 
-If mounting fails with “permission denied,” check the mount point permissions:
+If mounting fails with "permission denied," check the mount point permissions:
 
 ``` bash
 ls -ld /mnt/external
@@ -128,7 +128,7 @@ sudo chown alice:alice /mnt/external
 sudo chmod 755 /mnt/external
 ```
 
-If you’re using `/etc/fstab`, reload the table:
+If you're using `/etc/fstab`, reload the table:
 
 ``` bash
 sudo mount -a

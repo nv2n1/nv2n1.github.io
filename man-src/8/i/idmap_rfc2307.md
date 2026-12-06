@@ -4,7 +4,7 @@ name: "idmap_rfc2307"
 section: "8"
 letter: "i"
 url: "/docs/linux/man/8-idmap_rfc2307/"
-description: "idmap_rfc2307 – Samba’s idmap_rfc2307 Backend for Winbind"
+description: "idmap_rfc2307 – Samba's idmap_rfc2307 Backend for Winbind"
 ---
 
 <p>idmap_rfc2307 &#8211; Samba&#8217;s idmap_rfc2307 Backend for Winbind</p>

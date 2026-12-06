@@ -28,7 +28,7 @@ Start the daemon for the first time:
 ~/.dropbox-dist/dropboxd
 ```
 
-On first run, it’ll prompt you to authorize via a browser link. Follow the URL to log in and link your account.
+On first run, it'll prompt you to authorize via a browser link. Follow the URL to log in and link your account.
 
 Run it in the background:
 
@@ -134,7 +134,7 @@ ln -s /path/to/new/location/Dropbox ~/Dropbox
 ~/.dropbox-dist/dropboxd &
 ```
 
-To use a custom location without symlinking, edit `~/.dropbox/host.db` (it’s a SQLite database), but the symlink approach is safer and more portable.
+To use a custom location without symlinking, edit `~/.dropbox/host.db` (it's a SQLite database), but the symlink approach is safer and more portable.
 
 ## Monitoring and Troubleshooting
 
@@ -157,13 +157,13 @@ pkill dropboxd
 ~/.dropbox-dist/dropboxd &
 ```
 
-If you see “Dropbox isn’t running” after starting it, the daemon may have crashed. Check logs and ensure your account is properly authorized. Re-run the initial setup if needed.
+If you see "Dropbox isn't running" after starting it, the daemon may have crashed. Check logs and ensure your account is properly authorized. Re-run the initial setup if needed.
 
 ## Security Notes
 
 - Keep your `.dropbox` directory permissions restrictive: `chmod 700 ~/.dropbox`
 - On shared systems, each user needs their own Dropbox account and separate daemon instance
-- Dropbox doesn’t encrypt data locally by default: consider using an encrypted home directory for sensitive files
+- Dropbox doesn't encrypt data locally by default: consider using an encrypted home directory for sensitive files
 - If using a non-standard location, ensure the directory has proper permissions before starting the daemon
 
 ## 2026 Best Practices and Advanced Techniques

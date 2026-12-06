@@ -17,7 +17,7 @@ Linux input method frameworks have matured significantly over the past few years
 IBus comes pre-installed on most Ubuntu systems and requires minimal configuration.
 
 1.  Open **Settings** → **Keyboard** → **Input Sources**
-2.  Click the **+** button and search for “Chinese (Intelligent Pinyin)”
+2.  Click the **+** button and search for "Chinese (Intelligent Pinyin)"
 3.  Add it to your input sources
 4.  Switch between input methods using **Super + Space** (or configure a custom shortcut in Input Sources)
 
@@ -47,7 +47,7 @@ sudo apt install gnome-shell-extension-kimpanel
 Set Fcitx5 as your default input method:
 
 1.  Open **Settings** → **Language Support** (if not present, run `sudo apt install language-support-zh`)
-2.  Set “Keyboard input method system” to **Fcitx 5**
+2.  Set "Keyboard input method system" to **Fcitx 5**
 3.  **Log out completely and log back in**: a GNOME Shell restart is insufficient
 
 After logging back in, switch input methods using **Ctrl + Space**. Access configuration via:
@@ -81,7 +81,7 @@ Cloud pinyin provides real-time word suggestions for improved accuracy with mode
 3.  Enable **Cloud Pinyin**
 4.  Choose your provider (Baidu or Sogou are common options)
 
-Note that cloud pinyin requires an active internet connection and depends on your chosen provider’s availability in your region.
+Note that cloud pinyin requires an active internet connection and depends on your chosen provider's availability in your region.
 
 ## Alternative Input Methods
 
@@ -127,7 +127,7 @@ flatpak override --user --filesystem=xdg-config/fcitx5 com.example.app
 
 ### Input method not appearing after installation
 
-Ensure you’ve logged out completely (not just locked the screen). A full system reboot is the safest approach:
+Ensure you've logged out completely (not just locked the screen). A full system reboot is the safest approach:
 
 ``` bash
 sudo reboot
@@ -155,7 +155,7 @@ Confirm that your chosen cloud provider (Baidu, Sogou) is accessible from your n
 
 ### IBus and Fcitx5 conflicts
 
-If you’ve already installed IBus and want to switch to Fcitx5, remove IBus to avoid conflicts:
+If you've already installed IBus and want to switch to Fcitx5, remove IBus to avoid conflicts:
 
 ``` bash
 sudo apt remove ibus ibus-libpinyin ibus-libzhuyin

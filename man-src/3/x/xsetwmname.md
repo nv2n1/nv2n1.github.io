@@ -4,7 +4,7 @@ name: "xsetwmname"
 section: "3"
 letter: "x"
 url: "/docs/linux/man/3-xsetwmname/"
-description: "XSetWMName, XGetWMName, XStoreName, XFetchName – set or read a window’s WM_NAME property"
+description: "XSetWMName, XGetWMName, XStoreName, XFetchName – set or read a window's WM_NAME property"
 ---
 
 <p>XSetWMName, XGetWMName, XStoreName, XFetchName &#8211; set or read a window&#8217;s WM_NAME property </p>

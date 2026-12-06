@@ -26,11 +26,11 @@ or the more verbose:
 ip addr show
 ```
 
-Look for your interface name: typically `eth0`, `enp2s0`, or similar depending on your hardware and naming convention. You’ll use this name in all subsequent commands.
+Look for your interface name: typically `eth0`, `enp2s0`, or similar depending on your hardware and naming convention. You'll use this name in all subsequent commands.
 
 ## Configure static IP with nmcli (recommended)
 
-The `nmcli` command-line tool is the modern way to manage NetworkManager connections. This approach is cleaner and doesn’t require manual file editing.
+The `nmcli` command-line tool is the modern way to manage NetworkManager connections. This approach is cleaner and doesn't require manual file editing.
 
 Get the current connection name:
 
@@ -38,7 +38,7 @@ Get the current connection name:
 nmcli connection show
 ```
 
-Note the connection name (often something like “System eth0” or “Wired connection 1”).
+Note the connection name (often something like "System eth0" or "Wired connection 1").
 
 Modify the connection to use a static IP. Replace `enp2s0` with your interface name and adjust the IP settings as needed:
 
@@ -155,13 +155,13 @@ nmcli device show enp2s0
 
 ## Troubleshooting
 
-If the IP doesn’t persist after reboot, ensure the connection has `autoconnect=true` set. Check NetworkManager logs for errors:
+If the IP doesn't persist after reboot, ensure the connection has `autoconnect=true` set. Check NetworkManager logs for errors:
 
 ``` bash
 sudo journalctl -u NetworkManager -n 50
 ```
 
-If you’re still seeing DHCP behavior, verify the connection method is set to `manual`:
+If you're still seeing DHCP behavior, verify the connection method is set to `manual`:
 
 ``` bash
 nmcli connection show "System enp2s0" | grep ipv4.method

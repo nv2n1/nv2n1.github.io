@@ -27,7 +27,7 @@ $ ldd /opt/kingsoft/wps-office/office6/wpp | grep libbz2
     libbz2.so.1 => /lib64/libbz2.so.1 (0x00007fd10a513000)
 ```
 
-Now check what’s actually installed on the system:
+Now check what's actually installed on the system:
 
 ``` bash
 $ ls -la /lib64/libbz2.so*
@@ -69,7 +69,7 @@ WPS Office binaries are compiled against specific library versions. The `libbz2.
 
 ## Additional considerations
 
-If you’re deploying across multiple machines, document this change or consider using a configuration management tool like Ansible or Puppet to apply the fix automatically. This symlink should persist across system updates since it’s in `/lib64/` rather than a temporary directory.
+If you're deploying across multiple machines, document this change or consider using a configuration management tool like Ansible or Puppet to apply the fix automatically. This symlink should persist across system updates since it's in `/lib64/` rather than a temporary directory.
 
 If you encounter similar issues with other WPS Office components or libraries, apply the same diagnostic and symlink approach. Always verify backward compatibility before creating symlinks: newer major versions may not work.
 

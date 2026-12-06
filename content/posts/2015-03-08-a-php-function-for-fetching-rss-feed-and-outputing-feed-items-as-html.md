@@ -10,7 +10,7 @@ canonical: /a-php-function-for-fetching-rss-feed-and-outputing-feed-items-as-htm
 url: /a-php-function-for-fetching-rss-feed-and-outputing-feed-items-as-html/
 ---
 
-Displaying RSS feed items on a webpage is a practical way to aggregate external content. Here’s a production-ready approach using PHP’s SimpleXML to fetch, cache, and render feeds as HTML.
+Displaying RSS feed items on a webpage is a practical way to aggregate external content. Here's a production-ready approach using PHP's SimpleXML to fetch, cache, and render feeds as HTML.
 
 ## Basic Implementation
 

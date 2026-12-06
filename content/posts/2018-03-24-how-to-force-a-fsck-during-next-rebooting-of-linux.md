@@ -10,7 +10,7 @@ canonical: /how-to-force-a-fsck-during-next-rebooting-of-linux/
 url: /how-to-force-a-fsck-during-next-rebooting-of-linux/
 ---
 
-Filesystem corruption occasionally happens. When it does, you need fsck to run before the system fully mounts its filesystems. Here’s how to force a filesystem check during the next boot.
+Filesystem corruption occasionally happens. When it does, you need fsck to run before the system fully mounts its filesystems. Here's how to force a filesystem check during the next boot.
 
 ### Using touch to Mark Filesystems
 
@@ -21,7 +21,7 @@ sudo touch /forcefsck
 sudo reboot
 ```
 
-On the next boot, the system will check all filesystems marked for checking before they’re mounted read-write. The file is automatically removed after the check completes.
+On the next boot, the system will check all filesystems marked for checking before they're mounted read-write. The file is automatically removed after the check completes.
 
 This works on most systemd-based distributions. Some older systems that still use SysVinit may require `/fastboot` to be absent for this to work reliably.
 
@@ -51,7 +51,7 @@ sudo reboot
 
 ### Manual fsck Without Reboot
 
-If you need to check a filesystem immediately and it’s not currently mounted, you can run fsck directly:
+If you need to check a filesystem immediately and it's not currently mounted, you can run fsck directly:
 
 ``` bash
 sudo fsck /dev/sda2
@@ -72,7 +72,7 @@ sudo e2fsck -f /dev/sda2
 
 ### Checking Root Filesystem in Read-Only Mode
 
-If you suspect corruption on the root filesystem but can’t unmount it, you can boot into single-user mode and run fsck with the filesystem mounted read-only:
+If you suspect corruption on the root filesystem but can't unmount it, you can boot into single-user mode and run fsck with the filesystem mounted read-only:
 
 1.  Reboot and interrupt the bootloader (usually by holding Shift or Esc during startup)
 2.  Add `single` or `rd.break` to your kernel parameters
@@ -82,7 +82,7 @@ If you suspect corruption on the root filesystem but can’t unmount it, you can
 
 ### Verifying Filesystem Health
 
-Before forcing a full fsck, check the filesystem’s status:
+Before forcing a full fsck, check the filesystem's status:
 
 ``` bash
 sudo tune2fs -l /dev/sda2 | grep "Filesystem state"
@@ -108,7 +108,7 @@ sudo tune2fs -c -1 /dev/sda2
 
 ### Modern Considerations
 
-Btrfs and XFS have different approaches. Btrfs includes built-in repair capabilities and self-healing via RAID profiles, while XFS typically requires `xfs_repair` run offline. Always check your specific filesystem’s documentation.
+Btrfs and XFS have different approaches. Btrfs includes built-in repair capabilities and self-healing via RAID profiles, while XFS typically requires `xfs_repair` run offline. Always check your specific filesystem's documentation.
 
 For systems using LVM or LUKS encryption, ensure the underlying block devices are checked, not the logical volumes directly. Run fsck after decryption but before mounting.
 

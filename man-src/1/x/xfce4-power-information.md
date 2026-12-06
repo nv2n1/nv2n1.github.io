@@ -5,7 +5,7 @@ name: "xfce4-power-information"
 section: "1"
 letter: "x"
 url: "/docs/linux/man/1-xfce4-power-information/"
-description: "xfce4-power-information – Find information about your computer’s power usage"
+description: "xfce4-power-information – Find information about your computer's power usage"
 ---
 
 <p> xfce4-power-information &#8211; Find information about your computer&#8217;s power usage </p>

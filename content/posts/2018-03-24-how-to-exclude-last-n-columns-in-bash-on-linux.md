@@ -51,7 +51,7 @@ To exclude N fields, adjust the field number in `cut`: use `f(N+1)-` to skip N f
 
 ## Using awk
 
-Awk’s field splitting gives you more explicit control:
+Awk's field splitting gives you more explicit control:
 
 ``` bash
 awk -F'.' '{n=NF-2; for(i=1;i<n;i++) printf "%s.", $i; print $n}' 
@@ -101,7 +101,7 @@ result="${line%${delimiter}*${delimiter}*}"
 echo "$result"  # systemd.mount.f
 ```
 
-This uses Bash’s `%` operator to strip from the right, but only works reliably when the delimiter appears consistently and you know the exact count to remove.
+This uses Bash's `%` operator to strip from the right, but only works reliably when the delimiter appears consistently and you know the exact count to remove.
 
 For most sysadmin tasks involving delimited data streams, stick with `rev | cut | rev` for simplicity or `awk` for complex processing.
 

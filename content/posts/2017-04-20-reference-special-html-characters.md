@@ -65,7 +65,7 @@ The ampersand rule is critical: whenever `&` is followed by letters or numbers t
 <p>Price: &pound;99 &times; 12 = &pound;1,188</p>
 ```
 
-**Use direct UTF-8 characters** when you’re confident about file encoding (always declare it):
+**Use direct UTF-8 characters** when you're confident about file encoding (always declare it):
 
 ``` html
 <!DOCTYPE html>
@@ -90,13 +90,13 @@ Named entities are self-documenting and work reliably across all browsers. Direc
 
 | Description        | Named Entity | Character |
 |--------------------|--------------|-----------|
-| Left single quote  | `&lsquo;`    | ‘         |
-| Right single quote | `&rsquo;`    | ‘         |
-| Left double quote  | `&ldquo;`    | “         |
-| Right double quote | `&rdquo;`    | “         |
+| Left single quote  | `&lsquo;`    | '         |
+| Right single quote | `&rsquo;`    | '         |
+| Left double quote  | `&ldquo;`    | "         |
+| Right double quote | `&rdquo;`    | "         |
 | En dash            | `&ndash;`    | –         |
 | Em dash            | `&mdash;`    | —         |
-| Ellipsis           | `&hellip;`   | …         |
+| Ellipsis           | `&hellip;`   | ...         |
 | Non-breaking space | `&nbsp;`     | (space)   |
 
 Use smart quotes and proper dashes in body text for professional typography:

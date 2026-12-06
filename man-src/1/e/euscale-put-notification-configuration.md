@@ -5,7 +5,7 @@ name: "euscale-put-notification-configuration"
 section: "1"
 letter: "e"
 url: "/docs/linux/man/1-euscale-put-notification-configuration/"
-description: "euscale-put-notification-configuration – Create or replace an auto-scaling group’s notification configuration"
+description: "euscale-put-notification-configuration – Create or replace an auto-scaling group's notification configuration"
 ---
 
 <p> euscale-put-notification-configuration &#8211; Create or replace an auto-scaling group&#8217;s notification configuration</p>

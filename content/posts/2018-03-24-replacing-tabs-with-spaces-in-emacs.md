@@ -30,7 +30,7 @@ Use `tabify` to reverse the process:
 
     M-x tabify
 
-This converts runs of consecutive spaces into tabs when it won’t alter indentation. It’s useful if you need to restore tabs for compatibility with legacy codebases, though most modern projects prefer spaces.
+This converts runs of consecutive spaces into tabs when it won't alter indentation. It's useful if you need to restore tabs for compatibility with legacy codebases, though most modern projects prefer spaces.
 
 ## Default to Spaces for All New Files
 
@@ -86,7 +86,7 @@ The `-t` flag sets tab width (default is 8). For in-place conversion across mult
 find . -name "*.py" -type f -exec sed -i 's/\t/    /g' {} +
 ```
 
-This replaces each tab with four spaces in all Python files recursively. Adjust the pattern and spaces to match your project’s style guide.
+This replaces each tab with four spaces in all Python files recursively. Adjust the pattern and spaces to match your project's style guide.
 
 For more complex scenarios (like preserving indentation consistency across a codebase) consider using tools like `black` (Python) or `rustfmt` (Rust), which handle formatting automatically and eliminate tab-versus-space debates altogether.
 

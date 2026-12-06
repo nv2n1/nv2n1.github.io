@@ -10,7 +10,7 @@ canonical: /rsync-with-non-standard-ssh-ports/
 url: /rsync-with-non-standard-ssh-ports/
 ---
 
-When you need to rsync against hosts behind NAT gateways or port-forwarded SSH services, the standard port 22 won’t work. The solution is the `-e` flag, which lets you specify a custom SSH command with your desired port.
+When you need to rsync against hosts behind NAT gateways or port-forwarded SSH services, the standard port 22 won't work. The solution is the `-e` flag, which lets you specify a custom SSH command with your desired port.
 
 ### Basic usage
 
@@ -24,9 +24,9 @@ Breaking this down:
 
 - `-a`: archive mode (preserves permissions, timestamps, symlinks)
 - `-v`: verbose output
-- `-x`: don’t cross filesystem boundaries
+- `-x`: don't cross filesystem boundaries
 - `-P`: show progress and keep partial files
-- `--delete`: delete files in destination that don’t exist in source
+- `--delete`: delete files in destination that don't exist in source
 - `-e "ssh -p 13022"`: use SSH with port 13022 instead of default 22
 
 ### Pushing vs pulling
@@ -108,7 +108,7 @@ Common issues:
 
 ### Summary
 
-The `-e` flag is the standard way to customize rsync’s SSH transport. For cluster environments with non-standard ports, define your hosts in SSH config once, then use clean, repeatable rsync commands without embedding port numbers in every command.
+The `-e` flag is the standard way to customize rsync's SSH transport. For cluster environments with non-standard ports, define your hosts in SSH config once, then use clean, repeatable rsync commands without embedding port numbers in every command.
 
 ## 2026 Best Practices and Advanced Techniques
 

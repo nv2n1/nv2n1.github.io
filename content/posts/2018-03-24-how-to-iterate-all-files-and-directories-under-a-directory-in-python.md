@@ -46,7 +46,7 @@ for root, dirs, files in os.walk('/mnt/data/'):
 
 ## Using pathlib (Modern Approach)
 
-`pathlib.Path` is the modern, object-oriented way to handle paths in Python 3.4+. It’s more readable and handles cross-platform path differences automatically.
+`pathlib.Path` is the modern, object-oriented way to handle paths in Python 3.4+. It's more readable and handles cross-platform path differences automatically.
 
 For non-recursive iteration:
 

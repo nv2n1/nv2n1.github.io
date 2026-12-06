@@ -27,12 +27,12 @@ The algorithm proceeds in two main phases:
 
 A majority must agree in both phases for consensus. The algorithm guarantees safety (never accepting conflicting values) but requires two full round-trip times (RTTs) per consensus round.
 
-**Production examples**: Google’s Chubby lock service, Apache ZooKeeper’s implementation variants.
+**Production examples**: Google's Chubby lock service, Apache ZooKeeper's implementation variants.
 
 **Trade-offs**:
 
 - Strong theoretical guarantees and flexible under arbitrary failure scenarios
-- Implementation complexity: the original paper’s ambiguity spawned years of debate and refinements like Multi-Paxos
+- Implementation complexity: the original paper's ambiguity spawned years of debate and refinements like Multi-Paxos
 - Without optimizations, message complexity is O(2N) per round
 
 ## Raft
@@ -46,8 +46,8 @@ Raft simplifies consensus through explicit roles and a leader-based design:
 Raft divides consensus into three independent subproblems:
 
 1.  **Leader Election**: Followers wait for heartbeats. Timeout triggers candidates requesting votes from all nodes. First candidate achieving majority becomes leader.
-2.  **Log Replication**: Leader appends entries to followers’ logs, retrying failed replication until success.
-3.  **Safety**: New leaders only append entries from previous terms after their own term’s commit, preventing uncommitted data from becoming permanent.
+2.  **Log Replication**: Leader appends entries to followers' logs, retrying failed replication until success.
+3.  **Safety**: New leaders only append entries from previous terms after their own term's commit, preventing uncommitted data from becoming permanent.
 
 One RTT for election, one RTT for replication while leader is stable. Message complexity is O(N) per round.
 
@@ -90,8 +90,8 @@ Most modern open-source projects (etcd, Consul) use Raft because the implementat
 
 ## Implementation Reality
 
-In 2026, you’re far more likely to encounter Raft in production systems. The algorithm’s clarity directly translates to fewer bugs. Reference implementations exist in Go, Rust, and Java. The main Raft variants (like Etcd’s implementation with strict leader restrictions) continue to prove robust.
+In 2026, you're far more likely to encounter Raft in production systems. The algorithm's clarity directly translates to fewer bugs. Reference implementations exist in Go, Rust, and Java. The main Raft variants (like Etcd's implementation with strict leader restrictions) continue to prove robust.
 
 Paxos remains theoretically important and underpins some critical systems, but Multi-Paxos needed significant clarification work (see Paxos Made Practical by Google researchers) to become production-viable.
 
-If you’re building a distributed system from scratch today, Raft is the pragmatic choice. You’ll ship faster, debug easier, and the available tooling and community knowledge is substantially deeper.
+If you're building a distributed system from scratch today, Raft is the pragmatic choice. You'll ship faster, debug easier, and the available tooling and community knowledge is substantially deeper.

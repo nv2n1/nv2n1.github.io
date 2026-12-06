@@ -10,7 +10,7 @@ canonical: /auto-indenting-for-ocaml-code-in-vim/
 url: /auto-indenting-for-ocaml-code-in-vim/
 ---
 
-Vim’s default OCaml indentation is limited and doesn’t handle the language’s syntax well. You’ll want to use `ocp-indent`, a dedicated indentation tool built specifically for OCaml that understands the language’s scoping and structure rules. The Neovim-focused variant of this setup is in [OCaml indenting with ocp-indent for Vim and Neovim](/auto-indenting-for-ocaml-code-in-vim-with-ocp-indent/).
+Vim's default OCaml indentation is limited and doesn't handle the language's syntax well. You'll want to use `ocp-indent`, a dedicated indentation tool built specifically for OCaml that understands the language's scoping and structure rules. The Neovim-focused variant of this setup is in [OCaml indenting with ocp-indent for Vim and Neovim](/auto-indenting-for-ocaml-code-in-vim-with-ocp-indent/).
 
 ## Installing ocp-indent
 
@@ -20,7 +20,7 @@ First, install the tool via OPAM (OCaml Package Manager):
 opam install ocp-indent
 ```
 
-If you don’t have OPAM installed, install it first:
+If you don't have OPAM installed, install it first:
 
 ``` bash
 # On Ubuntu/Debian
@@ -52,7 +52,7 @@ autocmd FileType ocaml setlocal formatprg=ocp-indent
 autocmd FileType ocaml setlocal shiftwidth=2 softtabstop=2 tabstop=2 expandtab
 ```
 
-The `shiftwidth` settings match OCaml’s standard 2-space indentation convention.
+The `shiftwidth` settings match OCaml's standard 2-space indentation convention.
 
 ## Using ocp-indent in Vim
 
@@ -102,7 +102,7 @@ Install the plugin:
 
 ## Neovim users
 
-If you’re using Neovim with a modern config, you can set this in `~/.config/nvim/init.lua`:
+If you're using Neovim with a modern config, you can set this in `~/.config/nvim/init.lua`:
 
 ``` lua
 vim.api.nvim_create_autocmd("FileType", {

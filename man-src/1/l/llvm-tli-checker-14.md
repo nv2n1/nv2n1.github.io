@@ -10,9 +10,9 @@ description: "llvm-tli-checker – TargetLibraryInfo vs library checker"
 
 <p> llvm-tli-checker &#8211; TargetLibraryInfo vs library checker </p>
 <h2>SYNOPSIS</h2>
-<p> <code>llvm-tli-checker</code> [<i>options</i>] [<i>library-file…</i>]</p>
+<p> <code>llvm-tli-checker</code> [<i>options</i>] [<i>library-file...</i>]</p>
 <h2>DESCRIPTION</h2>
-<p> <code>llvm-tli-checker</code> compares TargetLibraryInfo’s opinion of the availability of library functions against the set of functions exported by the specified library files, reporting any disagreements between TLI’s opinion and whether the function is actually present. This is primarily useful for vendors to ensure the TLI for their target is correct, and the compiler will not “optimize” some code sequence into a library call that is not actually available.</p>
+<p> <code>llvm-tli-checker</code> compares TargetLibraryInfo's opinion of the availability of library functions against the set of functions exported by the specified library files, reporting any disagreements between TLI's opinion and whether the function is actually present. This is primarily useful for vendors to ensure the TLI for their target is correct, and the compiler will not "optimize" some code sequence into a library call that is not actually available.</p>
 <h2>EXAMPLE</h2>
 <pre><code>
 $ llvm-tli-checker --triple x86_64-scei-ps4 example.so
@@ -30,7 +30,7 @@ FAIL: LLVM TLI doesn't match SDK libraries.
 <h2>OPTIONS</h2>
 <dl>
 <dt><code>&#8211;dump-tli</code></dt>
-<dd> Print “available”/”not available” for each library function, according to TargetLibraryInfo’s information for the specified triple, and exit. This option does not read any input files.</dd>
+<dd> Print "available"/"not available" for each library function, according to TargetLibraryInfo's information for the specified triple, and exit. This option does not read any input files.</dd>
 <dt><code>&#8211;help, -h</code></dt>
 <dd> Print a summary of command line options and exit.</dd>
 <dt><code>&#8211;libdir=&lt;directory&gt;</code></dt>
@@ -38,7 +38,7 @@ FAIL: LLVM TLI doesn't match SDK libraries.
 <dt><code>&#8211;report=&lt;level&gt;</code></dt>
 <dd> The amount of information to report. &lt;level&gt; can be summary, discrepancy, or full. A summary report gives only the count of matching and mis-matching symbols; discrepancy lists the mis-matching symbols; and full lists all symbols known to TLI, matching or mis-matching. The default is discrepancy.</dd>
 <dt><code>&#8211;separate</code></dt>
-<dd> Read and report a summary for each library file separately. This can be useful to identify library files that don’t contribute anything that TLI knows about. Implies –report=summary (can be overridden).</dd>
+<dd> Read and report a summary for each library file separately. This can be useful to identify library files that don't contribute anything that TLI knows about. Implies –report=summary (can be overridden).</dd>
 <dt><code>&#8211;triple=&lt;triple&gt;</code></dt>
 <dd> The triple to use for initializing TargetLibraryInfo.</dd>
 <dt><code>@&lt;FILE&gt;</code></dt>

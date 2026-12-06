@@ -10,7 +10,7 @@ canonical: /how-to-install-cinnamon-on-fedora/
 url: /how-to-install-cinnamon-on-fedora/
 ---
 
-Cinnamon is a modern, feature-rich desktop environment forked from GNOME. It’s lightweight compared to full GNOME installations and offers a traditional taskbar-based interface. Installing it on Fedora is straightforward.
+Cinnamon is a modern, feature-rich desktop environment forked from GNOME. It's lightweight compared to full GNOME installations and offers a traditional taskbar-based interface. Installing it on Fedora is straightforward.
 
 ### Basic Installation
 
@@ -34,10 +34,10 @@ After installation, log out of your current session. At the login screen:
 
 1.  Click your username to proceed to the password prompt
 2.  Before entering your password, look for the session selector (usually a gear icon or dropdown menu in the bottom-right or top-right corner)
-3.  Select “Cinnamon” from the available sessions
+3.  Select "Cinnamon" from the available sessions
 4.  Enter your password and log in
 
-Your session choice typically persists across logins, so you won’t need to repeat this step.
+Your session choice typically persists across logins, so you won't need to repeat this step.
 
 ### Verifying Your Installation
 
@@ -85,7 +85,7 @@ You can also edit the configuration files directly in `~/.config/cinnamon-sessio
 
 ### Switching Back to GNOME or Another Desktop
 
-If you decide to switch to GNOME or another desktop environment, you don’t need to uninstall Cinnamon: just select a different session at the login screen. To remove Cinnamon entirely:
+If you decide to switch to GNOME or another desktop environment, you don't need to uninstall Cinnamon: just select a different session at the login screen. To remove Cinnamon entirely:
 
 ``` bash
 sudo dnf groupremove 'Cinnamon Desktop'

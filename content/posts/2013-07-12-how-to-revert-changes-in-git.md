@@ -14,7 +14,7 @@ Mistakes happen during development. Git provides several commands to undo change
 
 ## Revert the entire working tree before committing
 
-If you’ve made changes to multiple files and want to discard everything back to the last commit:
+If you've made changes to multiple files and want to discard everything back to the last commit:
 
 ``` bash
 git reset --hard HEAD
@@ -22,7 +22,7 @@ git reset --hard HEAD
 
 This restores all tracked files to their committed state. Untracked files remain untouched: use `git clean -f` if you want to remove those too.
 
-**Warning:** `--hard` is destructive. Once executed, unsaved changes are gone. If there’s any chance you’ll need the changes later, use `git stash` instead:
+**Warning:** `--hard` is destructive. Once executed, unsaved changes are gone. If there's any chance you'll need the changes later, use `git stash` instead:
 
 ``` bash
 git stash
@@ -32,7 +32,7 @@ Then retrieve them later with `git stash pop`.
 
 ## Revert changes to a particular file before committing
 
-If you’ve modified a file but haven’t staged it yet:
+If you've modified a file but haven't staged it yet:
 
 ``` bash
 git checkout HEAD -- working_file
@@ -44,11 +44,11 @@ Or the shorter form (though less explicit):
 git restore working_file
 ```
 
-`git restore` is the modern approach introduced in Git 2.23 and is preferred for clarity: it’s explicit about restoring files rather than switching branches.
+`git restore` is the modern approach introduced in Git 2.23 and is preferred for clarity: it's explicit about restoring files rather than switching branches.
 
 ## Remove a file from the staging area
 
-If you’ve accidentally staged a file with `git add`:
+If you've accidentally staged a file with `git add`:
 
 ``` bash
 git reset working_file
@@ -123,7 +123,7 @@ git revert abc1234
 
 ## Recover a deleted file
 
-If you deleted a file but haven’t committed the deletion:
+If you deleted a file but haven't committed the deletion:
 
 ``` bash
 git restore deleted_file
@@ -135,7 +135,7 @@ Or the older syntax:
 git checkout deleted_file
 ```
 
-If you’ve already committed the deletion, restore it from a specific commit:
+If you've already committed the deletion, restore it from a specific commit:
 
 ``` bash
 git restore --source=HEAD~1 deleted_file
@@ -163,7 +163,7 @@ Use `-d` to also remove untracked directories:
 git clean -fd
 ```
 
-Be careful: untracked files can’t be recovered this way.
+Be careful: untracked files can't be recovered this way.
 
 ## View and checkout older versions
 
@@ -204,4 +204,4 @@ git checkout main
 | Remove untracked files        | `git clean -fd`                        |
 | Discard all unstaged changes  | `git restore .`                        |
 
-Always use `git status` and `git diff` before destructive operations to confirm what you’re about to change. When in doubt, `git stash` buys you time to think.
+Always use `git status` and `git diff` before destructive operations to confirm what you're about to change. When in doubt, `git stash` buys you time to think.

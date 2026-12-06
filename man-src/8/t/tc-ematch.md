@@ -62,7 +62,7 @@ description: "ematch – extended matches for use with \"basic\", \"cgroup\" or 
 <p>ematch rule to match CAN frames </p>
 <p> <i>canid</i>( <i>IDLIST</i> ) </p>
 <p> <i>IDLIST</i> := <i>IDSPEC</i>[<i>IDLIST</i>] </p>
-<p> <i>IDSPEC</i> := { ’sff’ <i>CANID</i> | ’eff’ <i>CANID</i> } </p>
+<p> <i>IDSPEC</i> := { 'sff' <i>CANID</i> | 'eff' <i>CANID</i> } </p>
 <p> <i>CANID</i> := <i>ID</i>[<i>:MASK</i>] </p>
 <p> <i>ID</i>, <i>MASK</i> := hexadecimal number (i.e. 0x123)</p>
 <h2>Caveats</h2>

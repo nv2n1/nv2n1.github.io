@@ -5,7 +5,7 @@ name: "git-reauthor"
 section: "1"
 letter: "g"
 url: "/docs/linux/man/1-git-reauthor/"
-description: "git-reauthor – Rewrite history to change author’s identity"
+description: "git-reauthor – Rewrite history to change author's identity"
 ---
 
 <p> <code>git-reauthor</code> &#8211; Rewrite history to change author&#8217;s identity</p>

@@ -176,7 +176,7 @@ description: "virt-dib – Run diskimage-builder elements"
 <p> The default depends on the actual filesystem for the root partition (see <i>&#8211;fs-type</i>): on <tt>&quot;xfs&quot;</tt> is <tt>&quot;img-rootfs&quot;</tt>, while <tt>&quot;cloudimg-rootfs&quot;</tt> on any other filesystem.</p>
 <dt><code>&#8211;size</code> SIZE</dt>
 <dd> Select the size of the output disk, where the size can be specified using common names such as <tt>&quot;32G&quot;</tt> (32 gigabytes) etc. The default size is <tt>&quot;5G&quot;</tt>. </dd>
-<p> To specify size in bytes, the number must be followed by the lowercase letter <i>b</i>, eg: <tt>&quot;--size 10737418240b&quot;</tt>. </p>
+<p> To specify size in bytes, the number must be followed by the lowercase letter <i>b</i>, eg: <tt>&quot;--size 10737418240b&quot;</tt>. </p>
 <p> See also <i><a href="/docs/linux/man/1-virt-resize/">virt-resize</a></i>(1) for resizing partitions of an existing disk image.</p>
 <dt><code>&#8211;skip-base</code></dt>
 <dd> Skip the inclusion of the <tt>&quot;base&quot;</tt> element.</dd>

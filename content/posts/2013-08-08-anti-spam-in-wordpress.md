@@ -24,21 +24,21 @@ Setup takes minutes:
 
 You can set Akismet to auto-delete spam, hold suspicious comments for review, or flag them for manual inspection. High-traffic sites benefit from automatic deletion to reduce manual overhead, but review the spam queue monthly to catch false positives.
 
-**Antispam Bee** is worth evaluating if you want to avoid external API dependencies. It uses local heuristics and pattern matching without contacting third-party services, making it valuable for privacy-conscious sites or installations with unreliable outbound connectivity. The tradeoff: it’s less accurate on sophisticated spam but still catches 80+ percent of attacks.
+**Antispam Bee** is worth evaluating if you want to avoid external API dependencies. It uses local heuristics and pattern matching without contacting third-party services, making it valuable for privacy-conscious sites or installations with unreliable outbound connectivity. The tradeoff: it's less accurate on sophisticated spam but still catches 80+ percent of attacks.
 
-**Advanced tip:** If you run multiple WordPress sites, Akismet’s network license (\$300/year for unlimited sites) is more cost-effective than per-site subscriptions.
+**Advanced tip:** If you run multiple WordPress sites, Akismet's network license (\$300/year for unlimited sites) is more cost-effective than per-site subscriptions.
 
 ## Registration Spam Prevention
 
 Spambots register accounts to post promotional content, phishing links, or malware. Several proven approaches exist:
 
-**Math CAPTCHA** presents simple arithmetic challenges during signup. It’s lightweight and stops basic bots, though advanced ones can solve simple math equations. Use this only if you want minimal friction for legitimate users.
+**Math CAPTCHA** presents simple arithmetic challenges during signup. It's lightweight and stops basic bots, though advanced ones can solve simple math equations. Use this only if you want minimal friction for legitimate users.
 
-**reCAPTCHA v3** (via Google reCAPTCHA plugin) analyzes user behavior and assigns a risk score without visible challenges. Legitimate users bypass verification entirely while suspicious patterns trigger additional scrutiny. It’s significantly harder for bots to defeat but requires a Google Cloud account and API credentials.
+**reCAPTCHA v3** (via Google reCAPTCHA plugin) analyzes user behavior and assigns a risk score without visible challenges. Legitimate users bypass verification entirely while suspicious patterns trigger additional scrutiny. It's significantly harder for bots to defeat but requires a Google Cloud account and API credentials.
 
-**WPBruiser** combines honeypot fields, JavaScript behavior analysis, and optional CAPTCHA. It integrates cleanly with comment and registration forms and doesn’t require external services.
+**WPBruiser** combines honeypot fields, JavaScript behavior analysis, and optional CAPTCHA. It integrates cleanly with comment and registration forms and doesn't require external services.
 
-**Strongest option:** If your site doesn’t require user-generated content, simply disable registration entirely in Settings → General → Membership. This eliminates the attack vector completely: no plugin needed.
+**Strongest option:** If your site doesn't require user-generated content, simply disable registration entirely in Settings → General → Membership. This eliminates the attack vector completely: no plugin needed.
 
 ## Brute-Force Attack Prevention
 
@@ -62,11 +62,11 @@ Review lockout logs weekly to identify legitimate users locked out by password m
 
 Beyond plugins, enforce these practices:
 
-- Use complex, unique admin usernames (never “admin” or “administrator”)
+- Use complex, unique admin usernames (never "admin" or "administrator")
 - Enforce strong passwords via Settings → General
 - Enable automatic core, theme, and plugin updates (Settings → General → WordPress Updates)
 - Install an SSL certificate (WordPress enforces HTTPS by default in version 6.0+)
-- Disable XML-RPC if you don’t use it: add `define('XMLRPC_REQUEST_FILTER_IPS', array('127.0.0.1'));` to wp-config.php
+- Disable XML-RPC if you don't use it: add `define('XMLRPC_REQUEST_FILTER_IPS', array('127.0.0.1'));` to wp-config.php
 - Limit login attempts to registered users only: many attacks target nonexistent accounts
 
 ## Minimal Effective Plugin Stack
@@ -86,8 +86,8 @@ Always test on a staging environment before deploying to production. After activ
 1.  Test comment submission with your regular user account
 2.  Verify registration CAPTCHA displays correctly
 3.  Attempt logins with incorrect passwords to confirm lockout behavior
-4.  Check that legitimate users aren’t locked out by reviewing logs weekly
+4.  Check that legitimate users aren't locked out by reviewing logs weekly
 
-Monitor spam and security logs monthly to identify new attack patterns. If you notice registration attempts from specific countries that don’t represent your user base, use a plugin like WP Geo Blocker to restrict signups geographically.
+Monitor spam and security logs monthly to identify new attack patterns. If you notice registration attempts from specific countries that don't represent your user base, use a plugin like WP Geo Blocker to restrict signups geographically.
 
 Document your configuration (thresholds, locked IPs, plugin versions) so you can reproduce it during migration or recovery.

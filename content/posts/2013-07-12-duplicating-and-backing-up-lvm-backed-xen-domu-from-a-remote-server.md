@@ -15,7 +15,7 @@ LVM snapshots provide a fast, efficient way to duplicate virtual machines across
 ### Scenario
 
 - Source server: `10.0.0.10` with VM stored in `/dev/vg_xen/vm-10.0.0.123`
-- Destination server: `10.0.0.11` where we’ll create `/dev/vg_xen/vm-10.0.0.124`
+- Destination server: `10.0.0.11` where we'll create `/dev/vg_xen/vm-10.0.0.124`
 - New VM IP address: `10.0.0.124`
 - For backup-only workflows, you can stop after step 3
 

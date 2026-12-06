@@ -14,9 +14,9 @@ Amazon S3 has a maximum object size of 5TB per object. This limit applies unifor
 
 ## Understanding the 5TB Ceiling
 
-The 5TB limit is a hard constraint at the API level. You cannot upload, copy, or restore an object larger than this. While this covers the vast majority of use cases, it’s worth knowing upfront if you’re dealing with extremely large datasets or specialized workloads that might exceed this threshold.
+The 5TB limit is a hard constraint at the API level. You cannot upload, copy, or restore an object larger than this. While this covers the vast majority of use cases, it's worth knowing upfront if you're dealing with extremely large datasets or specialized workloads that might exceed this threshold.
 
-For objects at or near the 5TB boundary, you’ll need to split them before uploading or use alternative services like AWS DataSync or Snowball for transfer, then reassemble on the target side if needed.
+For objects at or near the 5TB boundary, you'll need to split them before uploading or use alternative services like AWS DataSync or Snowball for transfer, then reassemble on the target side if needed.
 
 ## Multipart Upload Essentials
 
@@ -62,7 +62,7 @@ aws s3 cp large-file.iso s3://bucket-name/ \
 
 ## Python Uploads with Boto3
 
-Use boto3’s resource API for automatic multipart handling with configurable thresholds:
+Use boto3's resource API for automatic multipart handling with configurable thresholds:
 
 ``` python
 import boto3
@@ -163,7 +163,7 @@ aws s3api put-bucket-lifecycle-configuration \
 
 ## Network and Performance Considerations
 
-S3 doesn’t throttle uploads by object size, but real-world throughput depends on:
+S3 doesn't throttle uploads by object size, but real-world throughput depends on:
 
 - Available network bandwidth from your source
 - Number of parallel connections and threads
@@ -182,4 +182,4 @@ aws s3 cp large-file.iso s3://bucket-name/ \
 
 ## Storage Class Behavior
 
-The 5TB limit applies consistently across all storage classes: Standard, Intelligent-Tiering, Standard-IA, Glacier, and Glacier Deep Archive. Object size alone doesn’t influence which storage class to use: base that decision on access patterns and retention requirements instead.
+The 5TB limit applies consistently across all storage classes: Standard, Intelligent-Tiering, Standard-IA, Glacier, and Glacier Deep Archive. Object size alone doesn't influence which storage class to use: base that decision on access patterns and retention requirements instead.

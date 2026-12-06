@@ -5,7 +5,7 @@ name: "euca-bundle-vol"
 section: "1"
 letter: "e"
 url: "/docs/linux/man/1-euca-bundle-vol/"
-description: "euca-bundle-vol – Prepare this machine’s filesystem for use in the cloud"
+description: "euca-bundle-vol – Prepare this machine's filesystem for use in the cloud"
 ---
 
 <p> euca-bundle-vol &#8211; Prepare this machine&#8217;s filesystem for use in the cloud</p>

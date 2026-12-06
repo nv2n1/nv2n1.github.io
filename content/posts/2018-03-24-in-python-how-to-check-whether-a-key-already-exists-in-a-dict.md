@@ -17,7 +17,7 @@ if 'key' in my_dict:
     print("Key exists")
 ```
 
-This is O(1) average case and the idiomatic Python approach. It’s fast and readable.
+This is O(1) average case and the idiomatic Python approach. It's fast and readable.
 
 ## Alternatives Based on Your Use Case
 
@@ -52,7 +52,7 @@ if 'key' in my_dict:
 value = my_dict.setdefault('key', 'default_value')
 ```
 
-This returns the existing value if the key exists, or sets and returns the default if it doesn’t. Only use this when you actually want to modify the dict on lookup.
+This returns the existing value if the key exists, or sets and returns the default if it doesn't. Only use this when you actually want to modify the dict on lookup.
 
 **Using `collections.defaultdict` for repeated access:**
 
@@ -63,7 +63,7 @@ my_dict = defaultdict(list)
 my_dict['items'].append('first')  # No KeyError, auto-creates empty list
 ```
 
-This is useful when you’re building dicts incrementally and want to avoid repeated existence checks. The factory function (like `list`, `int`, `str`) gets called for missing keys.
+This is useful when you're building dicts incrementally and want to avoid repeated existence checks. The factory function (like `list`, `int`, `str`) gets called for missing keys.
 
 **Using `collections.ChainMap` for fallback lookups:**
 
@@ -108,7 +108,7 @@ For nested dicts, consider using `dict.get()` chaining or a helper function:
 value = my_dict.get('outer', {}).get('inner', 'default')
 ```
 
-Stick with `in` for simple existence checks. It’s the fastest, clearest, and most Pythonic approach.
+Stick with `in` for simple existence checks. It's the fastest, clearest, and most Pythonic approach.
 
 ## Common Pitfalls and Best Practices
 

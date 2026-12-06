@@ -10,11 +10,11 @@ canonical: /how-to-install-sbt-for-scala-on-fedora-linux/
 url: /how-to-install-sbt-for-scala-on-fedora-linux/
 ---
 
-sbt (Scala Build Tool) isn’t available in the default Fedora repositories, though Scala itself is. Here’s how to install it properly.
+sbt (Scala Build Tool) isn't available in the default Fedora repositories, though Scala itself is. Here's how to install it properly.
 
 ## Using the Official Repository
 
-The most reliable approach is to add sbt’s official repository to your system. This gives you automatic updates and avoids manual RPM downloads.
+The most reliable approach is to add sbt's official repository to your system. This gives you automatic updates and avoids manual RPM downloads.
 
 Create the repository configuration file:
 
@@ -45,7 +45,7 @@ If you prefer downloading directly, grab the latest RPM from the <a href="https:
 sudo dnf install https://github.com/sbt/sbt/releases/download/v1.10.1/sbt-1.10.1.rpm
 ```
 
-Replace `1.10.1` with the current version. Use the direct GitHub download link instead of older mirrors: it’s more reliable and better maintained.
+Replace `1.10.1` with the current version. Use the direct GitHub download link instead of older mirrors: it's more reliable and better maintained.
 
 ## First Run and Configuration
 
@@ -55,7 +55,7 @@ After installation, run sbt for the first time:
 sbt
 ```
 
-The first startup takes time as sbt downloads its dependencies and the default Scala version. This is normal; subsequent runs are fast. You’ll see the sbt prompt when ready:
+The first startup takes time as sbt downloads its dependencies and the default Scala version. This is normal; subsequent runs are fast. You'll see the sbt prompt when ready:
 
     sbt:root>
 
@@ -98,7 +98,7 @@ sudo dnf install java-latest-openjdk-devel
 
 **Slow first run on slow connections:** The initial bootstrap can take 5+ minutes. Let it complete without interruption.
 
-**Disk space:** sbt’s cache directory (`~/.sbt` and `~/.ivy2`) grows over time. Clear old artifacts if needed:
+**Disk space:** sbt's cache directory (`~/.sbt` and `~/.ivy2`) grows over time. Clear old artifacts if needed:
 
 ``` bash
 rm -rf ~/.sbt/*/cache

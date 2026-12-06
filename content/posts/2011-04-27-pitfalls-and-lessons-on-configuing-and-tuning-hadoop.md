@@ -83,12 +83,12 @@ And in `hdfs-site.xml`, reference nodes by hostname:
 
 ## Java Virtual Machine Compatibility
 
-Hadoop’s stability depends on consistent JVM versions across all nodes. Mismatched or misconfigured JVMs cause cascading failures that are difficult to diagnose.
+Hadoop's stability depends on consistent JVM versions across all nodes. Mismatched or misconfigured JVMs cause cascading failures that are difficult to diagnose.
 
 **Requirements:**
 
 - Use the same Java version on every node (typically OpenJDK 11 or 17 for Hadoop 3.x)
-- Verify Hadoop’s Java compatibility before deployment
+- Verify Hadoop's Java compatibility before deployment
 - Set heap size appropriately for your workload
 
 Check Java version on all nodes:

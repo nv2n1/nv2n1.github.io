@@ -5,7 +5,7 @@ name: "zarafa-set-oof"
 section: "1"
 letter: "z"
 url: "/docs/linux/man/1-zarafa-set-oof/"
-description: "zarafa-set-oof – Control a user’s out of office settings."
+description: "zarafa-set-oof – Control a user's out of office settings."
 ---
 
 <p> zarafa-set-oof &#8211; Control a user&#8217;s out of office settings. </p>

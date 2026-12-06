@@ -10,7 +10,7 @@ canonical: /how-to-install-encfs-on-centos-6/
 url: /how-to-install-encfs-on-centos-6/
 ---
 
-EncFS provides an encrypted filesystem in user space: files are encrypted on the fly and stored in an existing directory. It’s lighter than LUKS and doesn’t require root access or dedicated partitions. Here’s how to set it up on CentOS 6.
+EncFS provides an encrypted filesystem in user space: files are encrypted on the fly and stored in an existing directory. It's lighter than LUKS and doesn't require root access or dedicated partitions. Here's how to set it up on CentOS 6.
 
 ## Install EncFS
 
@@ -39,7 +39,7 @@ encfs ~/.encrypted ~/encrypted
 
 On first run, EncFS asks configuration questions:
 
-- **Security level:** Choose “p” for paranoid (AES-256, 4096-bit key) or “x” for expert mode
+- **Security level:** Choose "p" for paranoid (AES-256, 4096-bit key) or "x" for expert mode
 - **Password:** Set a strong encryption password: this cannot be recovered if lost
 
 After setup, `~/encrypted` is your decrypted view. Any files placed here are automatically encrypted and stored in `~/.encrypted`.
@@ -76,7 +76,7 @@ EncFS stores its configuration in `~/.encrypted/.encfs6.xml`. Key settings:
 
 ## Performance Considerations
 
-EncFS runs in userspace, so it’s slower than kernel-level encryption (LUKS). Expect:
+EncFS runs in userspace, so it's slower than kernel-level encryption (LUKS). Expect:
 
 - 10-30% overhead for sequential reads and writes
 - Higher overhead for many small files due to per-file encryption setup

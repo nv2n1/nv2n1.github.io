@@ -10,11 +10,11 @@ canonical: /how-to-capture-the-close-event-of-an-opened-window-by-window-open-in
 url: /how-to-capture-the-close-event-of-an-opened-window-by-window-open-in-javascript/
 ---
 
-When you open a popup window with `window.open()`, you’ll often need to detect when the user closes it so you can update your UI, refresh data, or clean up resources. Here are the practical approaches, from polling to event-driven methods.
+When you open a popup window with `window.open()`, you'll often need to detect when the user closes it so you can update your UI, refresh data, or clean up resources. Here are the practical approaches, from polling to event-driven methods.
 
 ## Polling the closed property
 
-The simplest method is to periodically check the popup’s `closed` property:
+The simplest method is to periodically check the popup's `closed` property:
 
 ``` javascript
 const popup = window.open('https://example.com/popup', 'popup_window');
@@ -42,9 +42,9 @@ if (!popup) {
 
 ## Event-driven approach (better)
 
-The popup window itself can signal when it’s closing using the `beforeunload` or `unload` events. This is more efficient than polling:
+The popup window itself can signal when it's closing using the `beforeunload` or `unload` events. This is more efficient than polling:
 
-**In the popup window** (the page you’re opening):
+**In the popup window** (the page you're opening):
 
 ``` javascript
 window.addEventListener('beforeunload', () => {
@@ -66,11 +66,11 @@ window.addEventListener('message', (event) => {
 });
 ```
 
-This is more responsive and doesn’t require polling, but requires cooperation from the popup page.
+This is more responsive and doesn't require polling, but requires cooperation from the popup page.
 
 ## Hybrid approach for cross-origin popups
 
-If the popup is on a different domain, you can’t use `postMessage` communication reliably. Fall back to polling with a longer interval to reduce overhead:
+If the popup is on a different domain, you can't use `postMessage` communication reliably. Fall back to polling with a longer interval to reduce overhead:
 
 ``` javascript
 const popup = window.open('https://other-domain.com/page', 'popup_window');
@@ -84,7 +84,7 @@ const checkInterval = setInterval(() => {
 
 ## Why not use window.open() in 2026?
 
-Most modern applications avoid popups entirely in favor of native `<dialog>` elements or modal components. Popups trigger browser popup blockers, break user workflows, and don’t work well on mobile. If you’re building new code:
+Most modern applications avoid popups entirely in favor of native `<dialog>` elements or modal components. Popups trigger browser popup blockers, break user workflows, and don't work well on mobile. If you're building new code:
 
 **Use the HTML5 `<dialog>` element instead:**
 
@@ -106,7 +106,7 @@ dialog.addEventListener('close', () => {
 });
 ```
 
-This is cleaner, doesn’t require polling, avoids popup blockers, and works seamlessly on all devices.
+This is cleaner, doesn't require polling, avoids popup blockers, and works seamlessly on all devices.
 
 **If using a framework:**
 

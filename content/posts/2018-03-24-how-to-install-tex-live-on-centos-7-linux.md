@@ -21,7 +21,7 @@ sudo yum groupinstall -y "Development Tools"
 sudo yum install -y perl wget
 ```
 
-The Perl module `Digest::MD5` is needed for package verification during installation. Most modern systems include it, but verify it’s present:
+The Perl module `Digest::MD5` is needed for package verification during installation. Most modern systems include it, but verify it's present:
 
 ``` bash
 sudo yum install -y perl-Digest-MD5

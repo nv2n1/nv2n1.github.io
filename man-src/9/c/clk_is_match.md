@@ -4,7 +4,7 @@ name: "clk_is_match"
 section: "9"
 letter: "c"
 url: "/docs/linux/man/9-clk_is_match/"
-description: "clk_is_match – check if two clk’s point to the same hardware clock"
+description: "clk_is_match – check if two clk's point to the same hardware clock"
 ---
 
 <p>clk_is_match &#8211; check if two clk&#8217;s point to the same hardware clock</p>

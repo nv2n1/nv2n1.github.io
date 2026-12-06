@@ -5,7 +5,7 @@ name: "euare-usermodloginprofile"
 section: "1"
 letter: "e"
 url: "/docs/linux/man/1-euare-usermodloginprofile/"
-description: "euare-usermodloginprofile – Update a user’s password"
+description: "euare-usermodloginprofile – Update a user's password"
 ---
 
 <p> euare-usermodloginprofile &#8211; Update a user&#8217;s password</p>

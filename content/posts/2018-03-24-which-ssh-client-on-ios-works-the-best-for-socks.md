@@ -14,17 +14,17 @@ iOS SSH clients have matured significantly, and if you need SOCKS proxy support,
 
 ### vSSH
 
-vSSH remains one of the more capable SSH clients for iOS, offering straightforward SOCKS proxy setup through its dynamic port forwarding feature. The app handles local, remote, and dynamic forwarding without much friction. It’s available on both iPhone and iPad with free and premium tiers.
+vSSH remains one of the more capable SSH clients for iOS, offering straightforward SOCKS proxy setup through its dynamic port forwarding feature. The app handles local, remote, and dynamic forwarding without much friction. It's available on both iPhone and iPad with free and premium tiers.
 
 **Setup:** Create a connection, navigate to Port Forwarding settings, and enable dynamic forwarding on a local port. Traffic routed through that port acts as your SOCKS proxy.
 
 ### Termius
 
-Termius is polished and widely used for general SSH access. It supports port forwarding including dynamic (SOCKS) mode, with a clean UI that makes tunnel configuration relatively straightforward. The app syncs connection profiles across devices if you have an account, which can be useful if you’re juggling multiple iOS devices.
+Termius is polished and widely used for general SSH access. It supports port forwarding including dynamic (SOCKS) mode, with a clean UI that makes tunnel configuration relatively straightforward. The app syncs connection profiles across devices if you have an account, which can be useful if you're juggling multiple iOS devices.
 
 ### SSH Files: Secure ShellFish
 
-This newer option integrates well with iOS’s file system and supports SSH tunneling, including SOCKS proxies. It’s particularly good if you want SSH functionality alongside file management tasks. Connection setup is intuitive, and the app respects iOS security models effectively.
+This newer option integrates well with iOS's file system and supports SSH tunneling, including SOCKS proxies. It's particularly good if you want SSH functionality alongside file management tasks. Connection setup is intuitive, and the app respects iOS security models effectively.
 
 ### Practical Considerations
 
@@ -38,7 +38,7 @@ When choosing an SSH client for SOCKS on iOS, keep these in mind:
 
 ### Testing Your Setup
 
-Once you’ve configured SOCKS forwarding, test it with curl or a similar utility on a connected computer:
+Once you've configured SOCKS forwarding, test it with curl or a similar utility on a connected computer:
 
 ``` bash
 curl -x socks5://localhost:1080 https://example.com
@@ -48,9 +48,9 @@ This verifies the tunnel is actually routing traffic. Some iOS SSH clients inclu
 
 ### Recommendation
 
-For most sysadmins, **vSSH** or **Termius** are the safest choices: both have been around long enough to work out sandbox-related bugs, and both handle SOCKS configuration without requiring deep technical knowledge. If you’re already invested in iOS’s native security features and file system, **SSH Files** is worth a trial.
+For most sysadmins, **vSSH** or **Termius** are the safest choices: both have been around long enough to work out sandbox-related bugs, and both handle SOCKS configuration without requiring deep technical knowledge. If you're already invested in iOS's native security features and file system, **SSH Files** is worth a trial.
 
-The “best” client depends on what you’re using the proxy for. If it’s just browser tunneling, any of these work. If you’re proxying traffic from other iOS apps or need advanced features like certificate pinning, test before committing.
+The "best" client depends on what you're using the proxy for. If it's just browser tunneling, any of these work. If you're proxying traffic from other iOS apps or need advanced features like certificate pinning, test before committing.
 
 ## 2026 Comprehensive Guide: Best Practices
 

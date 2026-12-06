@@ -4,7 +4,7 @@ name: "mongoc_stream_read"
 section: "3"
 letter: "m"
 url: "/docs/linux/man/3-mongoc_stream_read/"
-description: "mongoc_stream_read() – The mongoc_stream_read() function shall perform a read from a mongoc_stream_t. It’s modeled on the API and semantics of read(), though the parameters map only loosely."
+description: "mongoc_stream_read() – The mongoc_stream_read() function shall perform a read from a mongoc_stream_t. It's modeled on the API and semantics of read(), though the parameters map only loosely."
 ---
 
 <p>mongoc_stream_read() &#8211; The mongoc_stream_read() function shall perform a read from a mongoc_stream_t. It&#8217;s modeled on the API and semantics of read(), though the parameters map only loosely.</p>

@@ -50,7 +50,7 @@ How it works:
 - `std::remove()` shifts all non-newline characters forward, leaving newlines at the end. It returns an iterator to the new end of the useful data.
 - `erase()` removes everything from that iterator to the actual end, shrinking the string.
 
-This approach is **O(n)** time and modifies the string in-place. It’s the preferred method for most use cases because it’s fast and doesn’t require additional headers beyond `<algorithm>`.
+This approach is **O(n)** time and modifies the string in-place. It's the preferred method for most use cases because it's fast and doesn't require additional headers beyond `<algorithm>`.
 
 ## Using `regex_replace()`
 

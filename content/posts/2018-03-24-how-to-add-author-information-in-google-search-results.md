@@ -14,7 +14,7 @@ Google no longer displays author information in search results the way it did wh
 
 ## Current best practice: schema.org markup
 
-The modern approach uses JSON-LD structured data embedded in your page’s `<head>` or body. Google’s Rich Results test (the successor to the Structured Data Testing Tool) validates this markup.
+The modern approach uses JSON-LD structured data embedded in your page's `<head>` or body. Google's Rich Results test (the successor to the Structured Data Testing Tool) validates this markup.
 
 For a blog post, include an `author` object in your `Article` schema:
 
@@ -40,13 +40,13 @@ This tells Google exactly who wrote the content without relying on external prof
 
 ## WordPress implementation
 
-If you’re using WordPress, several plugins automate this:
+If you're using WordPress, several plugins automate this:
 
 - **Yoast SEO**: Automatically generates author schema when you configure it in settings
 - **All in One SEO**: Includes structured data options for authors
 - **Schema Pro**: Dedicated schema markup plugin with granular control
 
-For manual implementation, add the JSON-LD block to your theme’s `single.php` or functions.php using `wp_footer` hook:
+For manual implementation, add the JSON-LD block to your theme's `single.php` or functions.php using `wp_footer` hook:
 
 ``` php
 add_action('wp_footer', function() {
@@ -74,7 +74,7 @@ add_action('wp_footer', function() {
 
 ## Validation and testing
 
-Use Google’s Rich Results Test to verify your markup:
+Use Google's Rich Results Test to verify your markup:
 
 ``` bash
 # Test your site (requires internet access)
@@ -126,11 +126,11 @@ Author information now appears in:
 - **Search results snippets** (limited; depends on content type)
 - **Google Discover** (more likely to recommend your content if authorship is clear)
 
-Note that Google doesn’t guarantee author names will display in search results. The markup helps Google understand your content structure and may influence recommendations, but display depends on Google’s ranking and relevance algorithms.
+Note that Google doesn't guarantee author names will display in search results. The markup helps Google understand your content structure and may influence recommendations, but display depends on Google's ranking and relevance algorithms.
 
 ## Avoiding common mistakes
 
-- Don’t use generic placeholder author names: Google may ignore vague authorship
+- Don't use generic placeholder author names: Google may ignore vague authorship
 - Ensure your author URL is a real page (even a simple author bio page works)
 - Use consistent author names across your site
 - Update the `dateModified` timestamp when you edit posts; this signals freshness

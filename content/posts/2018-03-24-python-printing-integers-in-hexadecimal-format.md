@@ -126,7 +126,7 @@ print(f"{-255:#x}")   # This will raise ValueError
 print(hex(-255))      # Output: -0xff (use hex() instead)
 ```
 
-If you need to handle negatives consistently, convert to unsigned (two’s complement) first if necessary, or stick with `hex()`.
+If you need to handle negatives consistently, convert to unsigned (two's complement) first if necessary, or stick with `hex()`.
 
 ## Common Pitfalls and Best Practices
 

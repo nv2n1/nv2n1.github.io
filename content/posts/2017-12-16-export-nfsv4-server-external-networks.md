@@ -36,7 +36,7 @@ iptables -t nat -A PREROUTING -d 192.168.1.100/32 -p tcp -m tcp --dport 111 -j D
 iptables -t nat -A PREROUTING -d 192.168.1.100/32 -p udp -m udp --dport 111 -j DNAT --to-destination 10.2.2.2:111
 ```
 
-If you’re using nftables (the modern replacement for iptables), the equivalent rules are:
+If you're using nftables (the modern replacement for iptables), the equivalent rules are:
 
 ``` bash
 nft add rule nat prerouting ip daddr 192.168.1.100 tcp dport 2049 dnat to 10.2.2.2:2049
@@ -45,7 +45,7 @@ nft add rule nat prerouting ip daddr 192.168.1.100 tcp dport 111 dnat to 10.2.2.
 nft add rule nat prerouting ip daddr 192.168.1.100 udp dport 111 dnat to 10.2.2.2:111
 ```
 
-Persist your rules according to your system’s firewall management tool. On systemd-based systems, save iptables rules with `iptables-save` or use `firewalld` with permanent rules. For nftables, save the ruleset with `nft list ruleset > /etc/nftables.conf`.
+Persist your rules according to your system's firewall management tool. On systemd-based systems, save iptables rules with `iptables-save` or use `firewalld` with permanent rules. For nftables, save the ruleset with `nft list ruleset > /etc/nftables.conf`.
 
 ### Configure the NFS Server
 
@@ -91,7 +91,7 @@ On a client in the external network (192.168.0.0/16), mount the exported filesys
 mount -t nfs4 192.168.1.100:/nfs/data /nfs
 ```
 
-For NFSv4, specifying the version explicitly with `-t nfs4` ensures you’re using version 4 and avoids fallback to older protocols.
+For NFSv4, specifying the version explicitly with `-t nfs4` ensures you're using version 4 and avoids fallback to older protocols.
 
 Add the mount to `/etc/fstab` for persistence:
 

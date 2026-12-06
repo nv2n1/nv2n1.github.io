@@ -5,7 +5,7 @@ name: "globus-personal-gatekeeper"
 section: "1"
 letter: "g"
 url: "/docs/linux/man/1-globus-personal-gatekeeper/"
-description: "globus-personal-gatekeeper – Manage a user’s personal gatekeeper daemon"
+description: "globus-personal-gatekeeper – Manage a user's personal gatekeeper daemon"
 ---
 
 <p> globus-personal-gatekeeper &#8211; Manage a user&#8217;s personal gatekeeper daemon </p>

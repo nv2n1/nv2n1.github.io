@@ -4,7 +4,7 @@ name: "openhpi"
 section: "7"
 letter: "o"
 url: "/docs/linux/man/7-openhpi/"
-description: "openhpi – an implementation of the SA Forum’s Hardware Platform Interface"
+description: "openhpi – an implementation of the SA Forum's Hardware Platform Interface"
 ---
 
 <p>openhpi &#8211; an implementation of the SA Forum&#8217;s Hardware Platform Interface</p>

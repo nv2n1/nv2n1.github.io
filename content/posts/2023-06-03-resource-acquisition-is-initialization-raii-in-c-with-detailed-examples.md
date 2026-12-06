@@ -25,7 +25,7 @@ C++ guarantees that destructors are called when objects go out of scope, even if
 
 RAII is your primary defense against resource leaks in C++. Without it, you must manually manage every resource and catch every exception path where cleanup might be skipped. With RAII, cleanup is automatic and exception-safe by default.
 
-Consider a function that opens a file, reads data, and processes it. Without RAII, you’d need explicit try-catch blocks and manual cleanup. With RAII, the file handle closes automatically when the stream object exits scope: even if an exception occurs mid-processing.
+Consider a function that opens a file, reads data, and processes it. Without RAII, you'd need explicit try-catch blocks and manual cleanup. With RAII, the file handle closes automatically when the stream object exits scope: even if an exception occurs mid-processing.
 
 ## Smart Pointers
 
@@ -48,7 +48,7 @@ Raw `new` and `delete` have no place in modern C++ codebases. Use smart pointers
 }
 ```
 
-Prefer `std::make_unique` and `std::make_shared` (C++14+) because they’re more efficient and less error-prone:
+Prefer `std::make_unique` and `std::make_shared` (C++14+) because they're more efficient and less error-prone:
 
 ``` cpp
 auto ptr = std::make_unique<std::vector<int>>(100);
@@ -117,7 +117,7 @@ For more complex locking scenarios, use `std::unique_lock` which allows manual u
 
 ## Custom RAII Classes
 
-Create your own RAII wrappers for resources your standard library doesn’t cover:
+Create your own RAII wrappers for resources your standard library doesn't cover:
 
 ``` cpp
 #include <cstdio>

@@ -5,7 +5,7 @@ name: "showriff"
 section: "1"
 letter: "s"
 url: "/docs/linux/man/1-showriff/"
-description: "showriff – show structure of RIFF files (wav, avi, …)"
+description: "showriff – show structure of RIFF files (wav, avi, ...)"
 ---
 
 <p> showriff &#8211; show structure of RIFF files (wav, avi, &#8230;)</p>

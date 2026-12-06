@@ -4,7 +4,7 @@ name: "xkbgetmap"
 section: "3"
 letter: "x"
 url: "/docs/linux/man/3-xkbgetmap/"
-description: "XkbGetMap – Allocate an XkbDescRec structure and populate it with the server’s keyboard client map and server map"
+description: "XkbGetMap – Allocate an XkbDescRec structure and populate it with the server's keyboard client map and server map"
 ---
 
 <p>XkbGetMap &#8211; Allocate an XkbDescRec structure and populate it with the server&#8217;s keyboard client map and server map </p>

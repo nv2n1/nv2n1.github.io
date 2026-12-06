@@ -10,10 +10,10 @@ description: "llvm-readelf – GNU-style LLVM Object Reader"
 
 <p> llvm-readelf &#8211; GNU-style LLVM Object Reader </p>
 <h2>SYNOPSIS</h2>
-<p> <code>llvm-readelf</code> [<i>options</i>] [<i>input…</i>]</p>
+<p> <code>llvm-readelf</code> [<i>options</i>] [<i>input...</i>]</p>
 <h2>DESCRIPTION</h2>
 <p> The <code>llvm-readelf</code> tool displays low-level format-specific information about one or more object files. </p>
-<p> If <code>input</code> is “<code>&#8211;</code>”, <code>llvm-readelf</code> reads from standard input. Otherwise, it will read from the specified <code>filenames</code>.</p>
+<p> If <code>input</code> is "<code>&#8211;</code>", <code>llvm-readelf</code> reads from standard input. Otherwise, it will read from the specified <code>filenames</code>.</p>
 <h2>OPTIONS</h2>
 <dl>
 <dt><code>&#8211;all, -a</code></dt>

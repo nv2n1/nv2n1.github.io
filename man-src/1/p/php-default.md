@@ -4,7 +4,7 @@ name: "php-default"
 section: "1"
 letter: "p"
 url: "/docs/linux/man/1-php-default/"
-description: "php – PHP Command Line Interface ‘CLI’"
+description: "php – PHP Command Line Interface 'CLI'"
 ---
 
 <p>php &#8211; PHP Command Line Interface &#8216;CLI&#8217; </p>

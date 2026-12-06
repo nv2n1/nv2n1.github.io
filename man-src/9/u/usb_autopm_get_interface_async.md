@@ -4,7 +4,7 @@ name: "usb_autopm_get_interface_async"
 section: "9"
 letter: "u"
 url: "/docs/linux/man/9-usb_autopm_get_interface_async/"
-description: "usb_autopm_get_interface_async – increment a USB interface’s PM-usage counter"
+description: "usb_autopm_get_interface_async – increment a USB interface's PM-usage counter"
 ---
 
 <p>usb_autopm_get_interface_async &#8211; increment a USB interface&#8217;s PM-usage counter</p>

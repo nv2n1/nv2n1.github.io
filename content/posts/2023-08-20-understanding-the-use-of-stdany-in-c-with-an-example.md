@@ -75,7 +75,7 @@ try {
 }
 ```
 
-The pointer version is safest for conditional logic since it won’t throw.
+The pointer version is safest for conditional logic since it won't throw.
 
 ## When to Use std::any
 
@@ -89,7 +89,7 @@ The pointer version is safest for conditional logic since it won’t throw.
 
 ## std::any vs std::variant
 
-Don’t confuse these two. `std::variant` stores one of a **fixed, known set** of types:
+Don't confuse these two. `std::variant` stores one of a **fixed, known set** of types:
 
 ``` cpp
 std::variant<int, std::string, double> v = "hello";
@@ -153,7 +153,7 @@ if (!a.has_value()) {
 
 ## Practical Pattern: Visitor-Like Behavior
 
-For multiple possible types, some codebases emulate `std::variant`‘s visitor pattern manually:
+For multiple possible types, some codebases emulate `std::variant`'s visitor pattern manually:
 
 ``` cpp
 std::any val = "test";
@@ -167,4 +167,4 @@ if (val.type() == typeid(int)) {
 }
 ```
 
-It’s verbose but straightforward. If you find yourself writing this pattern often, `std::variant` is probably a better fit.
+It's verbose but straightforward. If you find yourself writing this pattern often, `std::variant` is probably a better fit.

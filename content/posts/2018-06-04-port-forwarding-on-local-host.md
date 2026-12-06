@@ -10,7 +10,7 @@ canonical: /port-forwarding-on-local-host/
 url: /port-forwarding-on-local-host/
 ---
 
-Local port forwarding on the same host requires understanding how netfilter processes packets based on their origin. The critical distinction: traffic from external sources hits the PREROUTING chain, but packets originating locally traverse the OUTPUT chain instead. Miss either one, and your forwarding won’t work.
+Local port forwarding on the same host requires understanding how netfilter processes packets based on their origin. The critical distinction: traffic from external sources hits the PREROUTING chain, but packets originating locally traverse the OUTPUT chain instead. Miss either one, and your forwarding won't work.
 
 ## The core problem
 
@@ -21,7 +21,7 @@ When you forward UDP port 500 to port 2500 on localhost, you need rules in both 
 iptables -t nat -A PREROUTING -d 10.8.1.200/32 -p udp --dport 500 -j REDIRECT --to-ports 2500
 ```
 
-External packets work fine. Local packets don’t. You need both chains.
+External packets work fine. Local packets don't. You need both chains.
 
 ## Using REDIRECT (recommended approach)
 
@@ -61,7 +61,7 @@ Send traffic from another terminal:
 echo "test message" | nc -u 127.0.0.1 500
 ```
 
-The listener should receive the message. If it doesn’t, check your rules with `iptables -t nat -S` and verify no firewall is blocking port 2500.
+The listener should receive the message. If it doesn't, check your rules with `iptables -t nat -S` and verify no firewall is blocking port 2500.
 
 ## Alternative: DNAT with OUTPUT rules
 
@@ -181,11 +181,11 @@ sysctl -p /etc/sysctl.d/99-forwarding.conf
 
 ## Debugging common issues
 
-**Traffic reaches the listener but responses don’t return:** Check that your listener is binding to the forwarded port, not just listening on all interfaces. Use `netstat -tlnup` or `ss -tlnup` to verify.
+**Traffic reaches the listener but responses don't return:** Check that your listener is binding to the forwarded port, not just listening on all interfaces. Use `netstat -tlnup` or `ss -tlnup` to verify.
 
-**Local traffic doesn’t forward but external does:** You forgot the OUTPUT chain rule. Add it with the same parameters as your PREROUTING rule.
+**Local traffic doesn't forward but external does:** You forgot the OUTPUT chain rule. Add it with the same parameters as your PREROUTING rule.
 
-**Rules work temporarily but disappear after reboot:** You haven’t made them persistent. Use iptables-persistent, firewalld, or nftables to persist rules across reboots.
+**Rules work temporarily but disappear after reboot:** You haven't made them persistent. Use iptables-persistent, firewalld, or nftables to persist rules across reboots.
 
 **Port already in use:** Verify nothing else is listening on the target port:
 

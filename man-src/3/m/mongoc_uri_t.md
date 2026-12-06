@@ -107,7 +107,7 @@ description: "mongoc_uri_t – mongoc_uri_t provides an abstraction on top of th
 <dt><code>w</code></dt>
 <dd>
 </dd><dt><code>0</code></dt>
-<dd>The driver will not acknowledge write operations but will pass or handle any network and socket errors that it receives to the client. If you disable write concern but enable the getLastError command’s w option, w overrides the w option.</dd></dl>
+<dd>The driver will not acknowledge write operations but will pass or handle any network and socket errors that it receives to the client. If you disable write concern but enable the getLastError command's w option, w overrides the w option.</dd></dl>
 <dl COMPACT>
 <dt><code>1</code></dt>
 <dd>Provides basic acknowledgment of write operations. By specifying 1, you require that a standalone mongod instance, or the primary for replica sets, acknowledge all write operations. For drivers released after the default write concern change, this is the default write concern setting.</dd></dl>

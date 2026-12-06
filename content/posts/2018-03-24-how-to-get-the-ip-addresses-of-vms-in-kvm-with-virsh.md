@@ -10,11 +10,11 @@ canonical: /how-to-get-the-ip-addresses-of-vms-in-kvm-with-virsh/
 url: /how-to-get-the-ip-addresses-of-vms-in-kvm-with-virsh/
 ---
 
-When you create VMs in KVM, they’re typically assigned IP addresses via DHCP. Finding those addresses so you can SSH in requires a few steps. Here are the practical approaches. For the connection itself, see [getting started with SSH](/howto-ssh-to-linux-hosts-for-beginners/).
+When you create VMs in KVM, they're typically assigned IP addresses via DHCP. Finding those addresses so you can SSH in requires a few steps. Here are the practical approaches. For the connection itself, see [getting started with SSH](/howto-ssh-to-linux-hosts-for-beginners/).
 
 ## Using virsh domiflist and ARP
 
-The traditional method combines `virsh domiflist` to get the VM’s MAC address, then looks it up in the ARP table:
+The traditional method combines `virsh domiflist` to get the VM's MAC address, then looks it up in the ARP table:
 
 ``` bash
 $ virsh domiflist hvm1
@@ -46,7 +46,7 @@ $ virsh domifaddr hvm1
  vnet0      52:54:00:1c:36:cd    192.168.122.210  --
 ```
 
-This works only if the guest has QEMU Guest Agent installed and running, or if libvirt can query the VM’s network configuration directly. This is the preferred approach as it eliminates the need to cross-reference ARP tables.
+This works only if the guest has QEMU Guest Agent installed and running, or if libvirt can query the VM's network configuration directly. This is the preferred approach as it eliminates the need to cross-reference ARP tables.
 
 ## Using ip Command (With QEMU Guest Agent)
 
@@ -56,7 +56,7 @@ If your guest has the QEMU Guest Agent (`qemu-guest-agent` package) installed, y
 $ virsh qemu-agent-command hvm1 '{"execute":"guest-network-get-interfaces"}'
 ```
 
-This directly queries the guest’s network interfaces. Install the agent in the guest:
+This directly queries the guest's network interfaces. Install the agent in the guest:
 
 ``` bash
 # Debian/Ubuntu
@@ -87,9 +87,9 @@ done
 
 ## Troubleshooting
 
-**domifaddr returns nothing:** The guest doesn’t have the QEMU Guest Agent running. Either install it or rely on ARP lookups. Note that some guests behind complex networking setups may not appear in local ARP tables if they’re on different network segments.
+**domifaddr returns nothing:** The guest doesn't have the QEMU Guest Agent running. Either install it or rely on ARP lookups. Note that some guests behind complex networking setups may not appear in local ARP tables if they're on different network segments.
 
-**ARP entry not appearing:** The VM hasn’t sent any ARP requests yet. SSH or ping into the VM’s network from another host to trigger an ARP entry. Alternatively, run `arp-scan` or `nmap` on your network range:
+**ARP entry not appearing:** The VM hasn't sent any ARP requests yet. SSH or ping into the VM's network from another host to trigger an ARP entry. Alternatively, run `arp-scan` or `nmap` on your network range:
 
 ``` bash
 sudo arp-scan -l
@@ -122,7 +122,7 @@ $ virsh net-destroy default
 $ virsh net-start default
 ```
 
-The `virsh domifaddr` approach is the cleanest for modern setups, but understanding the ARP method provides a fallback when guest tools aren’t available.
+The `virsh domifaddr` approach is the cleanest for modern setups, but understanding the ARP method provides a fallback when guest tools aren't available.
 
 ## 2026 Comprehensive Guide: Best Practices
 

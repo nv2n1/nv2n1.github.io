@@ -10,7 +10,7 @@ canonical: /virtualbox-report-kernel-driver-not-installed-on-fedora-21/
 url: /virtualbox-report-kernel-driver-not-installed-on-fedora-21/
 ---
 
-VirtualBox on Fedora reports “The vboxdrv kernel module is not loaded” when you try to launch it, even though the virtualbox and kernel module packages are installed. This typically happens on systems with UEFI Secure Boot enabled, which requires kernel modules to be cryptographically signed.
+VirtualBox on Fedora reports "The vboxdrv kernel module is not loaded" when you try to launch it, even though the virtualbox and kernel module packages are installed. This typically happens on systems with UEFI Secure Boot enabled, which requires kernel modules to be cryptographically signed.
 
 ## Check if the module is loaded
 
@@ -34,7 +34,7 @@ This confirms the problem: Secure Boot is preventing the unsigned kernel module 
 
 ## Install VirtualBox
 
-If you haven’t already, install VirtualBox on Fedora:
+If you haven't already, install VirtualBox on Fedora:
 
 ``` bash
 sudo dnf install VirtualBox
@@ -60,7 +60,7 @@ Create an X.509 certificate and private key (valid for 100 years):
 openssl req -new -x509 -newkey rsa:2048 -keyout MOK.priv -outform DER -out MOK.der -nodes -days 36500 -subj "/CN=VirtualBox MOK/"
 ```
 
-Keep these files in a safe location: you’ll need the private key every time you upgrade VirtualBox.
+Keep these files in a safe location: you'll need the private key every time you upgrade VirtualBox.
 
 ### Step 3: Sign the vboxdrv module
 
@@ -74,7 +74,7 @@ sudo /usr/src/kernels/$(uname -r)/scripts/sign-file sha256 ./MOK.priv ./MOK.der 
 sudo mokutil --import MOK.der
 ```
 
-This command will prompt you to set a password. Remember this password: you’ll need it during the next reboot.
+This command will prompt you to set a password. Remember this password: you'll need it during the next reboot.
 
 ### Step 5: Reboot and enroll the key
 
@@ -86,12 +86,12 @@ sudo reboot
 
 During boot, the firmware will display a blue screen asking you to enroll the MOK (Machine Owner Key). Follow the prompts:
 
-- Select “Enroll MOK”
+- Select "Enroll MOK"
 - Select your key
 - Enter the password you set in Step 4
 - Reboot again
 
-If you don’t see the MOK enrollment screen, check your BIOS/UEFI settings and ensure Secure Boot is enabled and configured to allow key enrollment.
+If you don't see the MOK enrollment screen, check your BIOS/UEFI settings and ensure Secure Boot is enabled and configured to allow key enrollment.
 
 ### Step 6: Verify the module is now loaded
 
@@ -117,11 +117,11 @@ Whenever you upgrade VirtualBox, the kernel module binary changes and must be si
 sudo /usr/src/kernels/$(uname -r)/scripts/sign-file sha256 ./MOK.priv ./MOK.der $(modinfo -n vboxdrv)
 ```
 
-If you lose your MOK.priv file, you’ll need to create a new key and re-enroll it. Store your private key somewhere secure and backed up.
+If you lose your MOK.priv file, you'll need to create a new key and re-enroll it. Store your private key somewhere secure and backed up.
 
 ## Alternative: Disable Secure Boot (not recommended)
 
-If you’re on a personal machine and want a simpler solution, you can disable Secure Boot in UEFI settings, but this reduces system security. The signing approach above is the proper solution for production systems.
+If you're on a personal machine and want a simpler solution, you can disable Secure Boot in UEFI settings, but this reduces system security. The signing approach above is the proper solution for production systems.
 
 ## 2026 Comprehensive Guide: Best Practices
 
@@ -167,7 +167,7 @@ This comprehensive guide provides extended knowledge for VirtualBox Kernel Drive
 
 ## 2026 Comprehensive Guide for Bash
 
-This article extends “VirtualBox Kernel Driver Error on Fedora with Secure Boot” with advanced techniques and best practices for 2026. Following modern guidelines ensures reliable, maintainable, and secure systems.
+This article extends "VirtualBox Kernel Driver Error on Fedora with Secure Boot" with advanced techniques and best practices for 2026. Following modern guidelines ensures reliable, maintainable, and secure systems.
 
 ### Advanced Implementation Strategies
 

@@ -10,15 +10,15 @@ canonical: /chrome-does-not-work-with-ibus/
 url: /chrome-does-not-work-with-ibus/
 ---
 
-IBus is the default input method framework on many Linux distributions, but Chrome and Chromium-based browsers have historically struggled with proper IBus integration. Other applications like Thunderbird, Firefox, and GNOME applications typically work fine, which points to Chrome’s specific handling of input methods.
+IBus is the default input method framework on many Linux distributions, but Chrome and Chromium-based browsers have historically struggled with proper IBus integration. Other applications like Thunderbird, Firefox, and GNOME applications typically work fine, which points to Chrome's specific handling of input methods.
 
 ## Root Causes
 
-Chrome doesn’t use the standard Linux input method pipeline that most GTK and Qt applications rely on. Instead, it has its own input handling mechanism that often bypasses system-level IBus sockets. This is compounded by:
+Chrome doesn't use the standard Linux input method pipeline that most GTK and Qt applications rely on. Instead, it has its own input handling mechanism that often bypasses system-level IBus sockets. This is compounded by:
 
 - Chrome running in a sandbox that may restrict IBus socket access
-- Incomplete or missing IBus library support in Chrome’s build
-- Mismatch between Chrome’s expected IBus protocol version and what’s installed
+- Incomplete or missing IBus library support in Chrome's build
+- Mismatch between Chrome's expected IBus protocol version and what's installed
 - Missing or outdated input method plugin libraries
 
 ## Solutions
@@ -56,7 +56,7 @@ ibus restart
 Chrome may need explicit configuration:
 
 1.  Open Chrome and navigate to `chrome://settings/languages`
-2.  Click “Manage input methods”
+2.  Click "Manage input methods"
 3.  Ensure IBus is listed and enabled
 4.  Restart Chrome completely
 
@@ -82,7 +82,7 @@ ibus version
 ps aux | grep ibus-daemon
 ```
 
-If the daemon isn’t running, start it:
+If the daemon isn't running, start it:
 
 ``` bash
 ibus daemon -d &
@@ -139,11 +139,11 @@ Create a test document to verify the input method works:
 2.  Switch input method (usually Ctrl+Space or Super key, depending on your setup)
 3.  Type to confirm characters are being input correctly
 
-If text appears but with the wrong input method active, or if switching doesn’t work, one of the above solutions should address it.
+If text appears but with the wrong input method active, or if switching doesn't work, one of the above solutions should address it.
 
 ## When to Report Upstream
 
-If none of these steps work, the issue may be specific to your Chrome version or distribution. Check the Chromium bug tracker at bugs.chromium.org before reporting: search for “ibus” or your specific language input method. Include your Chrome version (`chrome://version`) and input method details when reporting.
+If none of these steps work, the issue may be specific to your Chrome version or distribution. Check the Chromium bug tracker at bugs.chromium.org before reporting: search for "ibus" or your specific language input method. Include your Chrome version (`chrome://version`) and input method details when reporting.
 
 ## 2026 Comprehensive Guide: Best Practices
 

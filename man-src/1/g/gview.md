@@ -5,7 +5,7 @@ name: "gview"
 section: "1"
 letter: "g"
 url: "/docs/linux/man/1-gview/"
-description: "vim – Vi IMproved, a programmer’s text editor"
+description: "vim – Vi IMproved, a programmer's text editor"
 ---
 
 <p> vim &#8211; Vi IMproved, a programmer&#8217;s text editor </p>

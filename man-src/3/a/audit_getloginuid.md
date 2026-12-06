@@ -5,7 +5,7 @@ name: "audit_getloginuid"
 section: "3"
 letter: "a"
 url: "/docs/linux/man/3-audit_getloginuid/"
-description: "audit_getloginuid – Get a program’s loginuid value"
+description: "audit_getloginuid – Get a program's loginuid value"
 ---
 
 <p> audit_getloginuid &#8211; Get a program&#8217;s loginuid value</p>

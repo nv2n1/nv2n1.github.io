@@ -10,7 +10,7 @@ canonical: /converting-jpg-images-to-eps/
 url: /converting-jpg-images-to-eps/
 ---
 
-If you’re working with LaTeX documents that need to include JPG or PNG images, converting them to EPS (Encapsulated PostScript) format is a straightforward approach. While modern LaTeX workflows often handle JPG directly, EPS conversion remains useful for compatibility with certain tools, print workflows, or when working with legacy build systems.
+If you're working with LaTeX documents that need to include JPG or PNG images, converting them to EPS (Encapsulated PostScript) format is a straightforward approach. While modern LaTeX workflows often handle JPG directly, EPS conversion remains useful for compatibility with certain tools, print workflows, or when working with legacy build systems.
 
 ## Installation
 
@@ -66,7 +66,7 @@ convert -quality 95 image.jpg image.eps
 convert image.jpg -resize 2048x2048 image.eps
 ```
 
-**Convert PNG with transparency (EPS doesn’t support alpha channels):**
+**Convert PNG with transparency (EPS doesn't support alpha channels):**
 
 ``` bash
 convert image.png -background white -flatten image.eps
@@ -113,7 +113,7 @@ ps2pdf document.ps
 
 ## Modern Alternatives
 
-If you’re using pdfLaTeX or XeLaTeX (recommended), you can skip EPS conversion entirely and use JPG directly:
+If you're using pdfLaTeX or XeLaTeX (recommended), you can skip EPS conversion entirely and use JPG directly:
 
 ``` latex
 \includegraphics[width=0.8\textwidth]{image.jpg}
@@ -140,7 +140,7 @@ done
 
 **ImageMagick policy blocks PDF/EPS:**
 
-If you encounter policy errors, check `/etc/ImageMagick-6/policy.xml` and verify EPS/PDF operations aren’t disabled. Some distributions restrict these formats for security reasons.
+If you encounter policy errors, check `/etc/ImageMagick-6/policy.xml` and verify EPS/PDF operations aren't disabled. Some distributions restrict these formats for security reasons.
 
 **Large file sizes:**
 

@@ -4,7 +4,7 @@ name: "joe"
 section: "1"
 letter: "j"
 url: "/docs/linux/man/1-joe/"
-description: "joe – Joe’s Own Editor"
+description: "joe – Joe's Own Editor"
 ---
 <p> joe - Joe&#8217;s Own Editor  </p>
 <h2>Syntax</h2>

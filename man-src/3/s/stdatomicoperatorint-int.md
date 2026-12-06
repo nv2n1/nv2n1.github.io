@@ -30,7 +30,7 @@ Atomically increments or decrements the current value. The operation is read-mod
 2) Performs atomic post-increment. Equivalent to fetch_add<code>(1)</code>.<br/>
 3) Performs atomic pre-decrement. Equivalent to fetch_sub<code>(1)</code>-1<br/>
 4) Performs atomic post-decrement. Equivalent to fetch_sub<code>(1)</code>.<br/>
-For signed Integral types, arithmetic is defined to use two’s complement representation. There are no undefined results.<br/>
+For signed Integral types, arithmetic is defined to use two's complement representation. There are no undefined results.<br/>
 For T* types, the result may be an undefined address, but the operations otherwise have no undefined behavior. The program is ill-formed if T is not an object type. </p>
 <h2>Parameters</h2>
 <p><i>(none)</i></p>

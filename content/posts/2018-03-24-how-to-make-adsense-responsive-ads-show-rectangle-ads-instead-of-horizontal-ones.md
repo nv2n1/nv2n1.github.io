@@ -10,11 +10,11 @@ canonical: /how-to-make-adsense-responsive-ads-show-rectangle-ads-instead-of-hor
 url: /how-to-make-adsense-responsive-ads-show-rectangle-ads-instead-of-horizontal-ones/
 ---
 
-If you’re running AdSense responsive ads on a content area narrower than full viewport width, you’ve probably noticed the ads default to horizontal (leaderboard) formats instead of the vertical rectangle ads that typically perform better. You can control which ad sizes appear by modifying the ad format parameter.
+If you're running AdSense responsive ads on a content area narrower than full viewport width, you've probably noticed the ads default to horizontal (leaderboard) formats instead of the vertical rectangle ads that typically perform better. You can control which ad sizes appear by modifying the ad format parameter.
 
 ## The Problem with Auto Format
 
-When you use `data-ad-format="auto"`, Google’s algorithm chooses ad dimensions based on available space and performance data. On narrower layouts (typically under 728px), it often selects horizontal ads that don’t fit well with content flow and may have lower CTR than rectangle ads.
+When you use `data-ad-format="auto"`, Google's algorithm chooses ad dimensions based on available space and performance data. On narrower layouts (typically under 728px), it often selects horizontal ads that don't fit well with content flow and may have lower CTR than rectangle ads.
 
 ## Forcing Rectangle Ad Format
 
@@ -65,13 +65,13 @@ Rectangle ads typically have higher engagement rates because:
 
 ## Important Notes
 
-You don’t need any special AdSense account tier to use specific ad formats: this is a standard feature available in the AdSense settings interface under “Advanced Options.” You can also manage ad format preferences per placement in your AdSense dashboard.
+You don't need any special AdSense account tier to use specific ad formats: this is a standard feature available in the AdSense settings interface under "Advanced Options." You can also manage ad format preferences per placement in your AdSense dashboard.
 
-Keep in mind that forcing a specific format may reduce the number of available ads in Google’s inventory for your site, potentially lowering overall earnings. Monitor your performance metrics after making changes. If revenue drops significantly, consider using `"auto"` or testing different formats to find the optimal balance.
+Keep in mind that forcing a specific format may reduce the number of available ads in Google's inventory for your site, potentially lowering overall earnings. Monitor your performance metrics after making changes. If revenue drops significantly, consider using `"auto"` or testing different formats to find the optimal balance.
 
 ## Mobile Responsiveness with Rectangle Ads
 
-If you’re using `data-full-width-responsive="true"` alongside `data-ad-format="rectangle"`, the ad will scale responsively while maintaining rectangle proportions. On very narrow mobile screens (under 300px), ensure your content area width accommodates at least a 300×250 rectangle, or the ad may not display.
+If you're using `data-full-width-responsive="true"` alongside `data-ad-format="rectangle"`, the ad will scale responsively while maintaining rectangle proportions. On very narrow mobile screens (under 300px), ensure your content area width accommodates at least a 300×250 rectangle, or the ad may not display.
 
 ## Additional Tips and Best Practices
 

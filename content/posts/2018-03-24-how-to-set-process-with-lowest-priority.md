@@ -19,7 +19,7 @@ Linux uses two priority concepts:
 - **Nice value**: ranges from -20 (highest priority) to 19 (lowest priority). Default is 0.
 - **Real-time priority**: ranges from 0 to 99, used by real-time scheduling classes.
 
-For lowest priority (nice value 19), the process yields CPU time to other tasks and runs only when the system isn’t busy.
+For lowest priority (nice value 19), the process yields CPU time to other tasks and runs only when the system isn't busy.
 
 ## Using nice to Start a Low-Priority Process
 
@@ -113,13 +113,13 @@ Check current nice values with `ps`:
 ps -eo pid,user,nice,comm
 ```
 
-Or use `top` and press ‘n’ to sort by nice value:
+Or use `top` and press 'n' to sort by nice value:
 
 ``` bash
 top
 ```
 
-In htop, press ‘F6’ to configure sorting options and select NICE.
+In htop, press 'F6' to configure sorting options and select NICE.
 
 ## Using ionice for I/O Priority
 
@@ -129,17 +129,17 @@ For disk-intensive operations, also consider `ionice` to set I/O scheduling clas
 nice -n 19 ionice -c3 command_here
 ```
 
-The `-c3` flag sets the “idle” I/O class, which only uses disk when other processes aren’t waiting for I/O.
+The `-c3` flag sets the "idle" I/O class, which only uses disk when other processes aren't waiting for I/O.
 
 ## Real-Time Processes
 
-If you’re managing real-time processes (rare in typical sysadmin work), use `chrt`:
+If you're managing real-time processes (rare in typical sysadmin work), use `chrt`:
 
 ``` bash
 chrt -i 0 command_here
 ```
 
-The `-i` flag sets the “idle” real-time scheduling class, which runs only when regular processes aren’t using CPU.
+The `-i` flag sets the "idle" real-time scheduling class, which runs only when regular processes aren't using CPU.
 
 ## Practical Considerations
 

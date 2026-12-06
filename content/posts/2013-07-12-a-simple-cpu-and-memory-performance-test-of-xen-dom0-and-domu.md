@@ -109,12 +109,12 @@ int time_ms = (write_end - write_begin) / (CLOCKS_PER_SEC / 1000);
 
 ## Analysis
 
-**CPU Performance:** Both Dom0 and DomU deliver near-native CPU throughput (99.6–99.8%), with minimal virtualization overhead. This reflects Xen’s efficient handling of CPU-bound workloads through hardware support (Intel VT-x, AMD-V).
+**CPU Performance:** Both Dom0 and DomU deliver near-native CPU throughput (99.6–99.8%), with minimal virtualization overhead. This reflects Xen's efficient handling of CPU-bound workloads through hardware support (Intel VT-x, AMD-V).
 
 **Memory Performance:** Memory operations show measurable overhead, particularly in DomU:
 
 - **Dom0 memory reads/writes:** ~7% slower than bare metal. This represents the overhead of managing guest memory translation and hypervisor involvement in privileged operations.
-- **DomU memory reads/writes:** ~9–10% slower than bare metal. The additional overhead stems from Xen’s memory validation, balloon driver interactions, and guest-to-hypervisor context switches required for memory management in unprivileged domains.
+- **DomU memory reads/writes:** ~9–10% slower than bare metal. The additional overhead stems from Xen's memory validation, balloon driver interactions, and guest-to-hypervisor context switches required for memory management in unprivileged domains.
 
 The higher variability in DomU results (coefficient of variation ~0.14–0.15% vs. 0.03–0.10% on bare metal) reflects scheduling jitter and memory pressure management by the hypervisor.
 

@@ -10,7 +10,7 @@ canonical: /how-to-pipe-the-stderr-to-less/
 url: /how-to-pipe-the-stderr-to-less/
 ---
 
-When you need to page through error output from a command, you’ll run into the issue that `less` only receives stdout by default. Error messages go to stderr (file descriptor 2), so they’ll still scroll past on your terminal while stdout gets paged.
+When you need to page through error output from a command, you'll run into the issue that `less` only receives stdout by default. Error messages go to stderr (file descriptor 2), so they'll still scroll past on your terminal while stdout gets paged.
 
 ### Basic approach: combine stderr with stdout
 
@@ -46,7 +46,7 @@ make 2> >(less) | head -20
 
 ### Preserve the exit status
 
-Piping masks the original command’s exit status. If you need both pagination and the correct exit code:
+Piping masks the original command's exit status. If you need both pagination and the correct exit code:
 
 ``` bash
 make 2>&1 | tee >(less) > /dev/null
@@ -76,7 +76,7 @@ Checking systemd journal errors:
 journalctl -p err -n 500 2>&1 | less
 ```
 
-Debugging a shell script’s stderr output:
+Debugging a shell script's stderr output:
 
 ``` bash
 bash -x script.sh 2>&1 | less

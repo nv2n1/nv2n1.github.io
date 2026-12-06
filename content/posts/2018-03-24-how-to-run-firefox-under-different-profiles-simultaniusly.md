@@ -43,7 +43,7 @@ firefox -P work -no-remote &
 firefox -P personal -no-remote &
 ```
 
-If you don’t have profiles created yet, list available profiles first:
+If you don't have profiles created yet, list available profiles first:
 
 ``` bash
 firefox -ProfileManager
@@ -93,7 +93,7 @@ The profile path shown in `about:support` (menu → Help → More Troubleshootin
 ## Important Notes
 
 - Each profile instance uses separate memory and disk I/O. Running many profiles simultaneously will consume more resources.
-- Profile data doesn’t sync between instances. Changes made in one profile won’t appear in another until you restart.
+- Profile data doesn't sync between instances. Changes made in one profile won't appear in another until you restart.
 - Some extensions may behave unexpectedly when multiple instances access the same profile simultaneously (never do this: always use separate `-P` specifications).
 
 ## Troubleshooting
@@ -106,7 +106,7 @@ firefox -P nonexistent -no-remote
 
 If the profile name is invalid, Firefox will prompt you to choose or create one.
 
-If you’re using a snap or flatpak installation of Firefox, the command-line flags may behave differently. Check your package’s documentation.
+If you're using a snap or flatpak installation of Firefox, the command-line flags may behave differently. Check your package's documentation.
 
 ## 2026 Best Practices and Advanced Techniques
 

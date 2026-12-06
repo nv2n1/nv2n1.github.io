@@ -10,7 +10,7 @@ canonical: /prevent-chrome-closing-after-closing-the-last-tab/
 url: /prevent-chrome-closing-after-closing-the-last-tab/
 ---
 
-By default, closing the last open tab closes the entire Chrome browser window. If you want Chrome to stay open and display a new tab instead, you’ll need to either use an extension or adjust your workflow.
+By default, closing the last open tab closes the entire Chrome browser window. If you want Chrome to stay open and display a new tab instead, you'll need to either use an extension or adjust your workflow.
 
 ## Using an Extension
 
@@ -24,17 +24,17 @@ To install it:
 
 Once installed, closing your last tab will trigger a new blank tab to open automatically. The extension runs silently in the background and requires no configuration.
 
-**Limitations:** The extension won’t interfere with Chrome’s built-in pages like the New Tab page, History, or Settings. If your last tab is already a built-in page, closing it will still close the window. This is by design due to Chrome’s security restrictions on extensions modifying built-in pages.
+**Limitations:** The extension won't interfere with Chrome's built-in pages like the New Tab page, History, or Settings. If your last tab is already a built-in page, closing it will still close the window. This is by design due to Chrome's security restrictions on extensions modifying built-in pages.
 
 ## Alternative Approaches
 
 If you prefer not to use extensions, consider these alternatives:
 
-**Keep a dummy window open:** Open a second Chrome window with a single tab. Your primary window can close normally, and you’ll still have the secondary window available.
+**Keep a dummy window open:** Open a second Chrome window with a single tab. Your primary window can close normally, and you'll still have the secondary window available.
 
-**Use Chrome profiles:** Create a separate profile specifically for “always-open” tabs. This gives you more control over which windows close and which remain persistent.
+**Use Chrome profiles:** Create a separate profile specifically for "always-open" tabs. This gives you more control over which windows close and which remain persistent.
 
-**Terminal/scripting method:** If you’re automating Chrome launches on Linux or macOS, you can wrap Chrome in a script that respects your last-tab behavior:
+**Terminal/scripting method:** If you're automating Chrome launches on Linux or macOS, you can wrap Chrome in a script that respects your last-tab behavior:
 
 ``` bash
 #!/bin/bash
@@ -50,7 +50,7 @@ This script keeps Chrome available and prompts you before actually exiting.
 
 ## Why Close on Last Tab?
 
-Chrome’s default behavior closes the window when you close the last tab because it aligns with how most users expect single-window applications to behave. If you find yourself regularly wanting this behavior reversed, an extension like Last Tab Standing is the cleanest solution without cluttering your workflow.
+Chrome's default behavior closes the window when you close the last tab because it aligns with how most users expect single-window applications to behave. If you find yourself regularly wanting this behavior reversed, an extension like Last Tab Standing is the cleanest solution without cluttering your workflow.
 
 ## Quick Reference
 

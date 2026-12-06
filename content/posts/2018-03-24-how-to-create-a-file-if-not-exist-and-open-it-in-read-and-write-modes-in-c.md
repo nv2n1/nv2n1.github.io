@@ -10,7 +10,7 @@ canonical: /how-to-create-a-file-if-not-exist-and-open-it-in-read-and-write-mode
 url: /how-to-create-a-file-if-not-exist-and-open-it-in-read-and-write-modes-in-c/
 ---
 
-When you need to open a file for both reading and writing, creating it if it doesn’t exist, C++ offers several approaches. The choice depends on your project’s requirements and how much control you need over the process.
+When you need to open a file for both reading and writing, creating it if it doesn't exist, C++ offers several approaches. The choice depends on your project's requirements and how much control you need over the process.
 
 ## Using std::fstream
 
@@ -39,7 +39,7 @@ The flags work as follows:
 - `std::ios::out`: open for writing
 - `std::ios::app`: append mode (write at end of file)
 
-However, this approach has a limitation: `std::fstream` won’t automatically create the file if it doesn’t exist when using `std::ios::in`. To handle file creation reliably, you need to check if the file exists first:
+However, this approach has a limitation: `std::fstream` won't automatically create the file if it doesn't exist when using `std::ios::in`. To handle file creation reliably, you need to check if the file exists first:
 
 ``` cpp
 #include <fstream>
@@ -84,15 +84,15 @@ close(fd);
 The flags mean:
 
 - `O_RDWR`: open for reading and writing
-- `O_CREAT`: create file if it doesn’t exist
+- `O_CREAT`: create file if it doesn't exist
 - `O_CLOEXEC`: close file descriptor on exec (prevents descriptor leaks in child processes)
 - `0644`: file permissions (rw-r–r–)
 
-Always specify the third argument (permissions) when using `O_CREAT`. Without it, the actual permissions depend on your process’s umask, which can lead to overly permissive files.
+Always specify the third argument (permissions) when using `O_CREAT`. Without it, the actual permissions depend on your process's umask, which can lead to overly permissive files.
 
 ## Working with File Descriptors
 
-If you’re using `open()`, you’ll typically wrap the file descriptor in a stream for easier handling:
+If you're using `open()`, you'll typically wrap the file descriptor in a stream for easier handling:
 
 ``` cpp
 #include <fcntl.h>
@@ -138,6 +138,6 @@ Use POSIX `open()` for:
 
 **Not checking file descriptor values:** After `open()`, always verify `fd != -1`. After `std::fstream::open()`, call `is_open()` to confirm success.
 
-**Permission issues:** On shared systems, verify your umask doesn’t create unintended permissions. Test with `stat` or `ls -l` after file creation.
+**Permission issues:** On shared systems, verify your umask doesn't create unintended permissions. Test with `stat` or `ls -l` after file creation.
 
 **Platform differences:** File descriptor limits and behaviors differ between Linux, macOS, and BSD. Always check return values and handle errors gracefully.

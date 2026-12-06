@@ -26,7 +26,7 @@ func main() {
 }
 ```
 
-`os.Getenv()` returns an empty string if the variable doesn’t exist. This means you can’t distinguish between an unset variable and one explicitly set to an empty string.
+`os.Getenv()` returns an empty string if the variable doesn't exist. This means you can't distinguish between an unset variable and one explicitly set to an empty string.
 
 ## Checking if a variable exists
 

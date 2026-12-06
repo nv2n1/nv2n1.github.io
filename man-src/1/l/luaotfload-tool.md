@@ -108,7 +108,7 @@ otf lmsansdemicond10-oblique.otf  2.004
 <dt><code>&#8211;show-blacklist</code>,<code> -b</code></dt>
 <dd> Show blacklisted files (not directories).</dd>
 <dt><code>&#8211;dry-run</code>,<code> -D</code></dt>
-<dd> Don’t load fonts when updating the database; scan directories only. (For debugging file system related issues.)</dd>
+<dd> Don't load fonts when updating the database; scan directories only. (For debugging file system related issues.)</dd>
 <dt><code>&#8211;no-strip</code></dt>
 <dd> Do not strip redundant information after building the database. Warning: this will inflate the index to about two to three times the normal size.</dd>
 <dt><code>&#8211;max-fonts=</code><i>N</i></dt>
@@ -123,7 +123,7 @@ otf lmsansdemicond10-oblique.otf  2.004
 <dt>3.</dt>
 <dd> <code>stop</code> -&gt; Terminate the current bisection session by deleting the state file.</dd>
 <dt>4.</dt>
-<dd> <code>good</code> | <code>bad</code> -&gt; Mark the section processed last as “good” or “bad”, respectively. The next bisection step will continue with the bad section.</dd>
+<dd> <code>good</code> | <code>bad</code> -&gt; Mark the section processed last as "good" or "bad", respectively. The next bisection step will continue with the bad section.</dd>
 <dt>5.</dt>
 <dd> <code>status</code> -&gt; Print status information about the current bisection session. Hint: Use with higher verbosity settings for more output. </dd>
 <p> A bisection session is initiated by issuing the <code>start</code> directive. This sets the pivot to the middle of the list of available font files. Now run <i>luaotfload-tool</i> with the <code>&#8211;update</code> flag set as well as <code>&#8211;bisect=run</code>: only the fonts up to the pivot will be considered. If that task exhibited the issue you are tracking, then tell Luaotfload using <code>&#8211;bisect=bad</code>. The next step of <code>&#8211;bisect=run</code> will continue bisection with the part of the files below the pivot. Likewise, issue <code>&#8211;bisect=good</code> in order to continue with the fonts above the pivot, assuming the tested part of the list did not trigger the bug. </p>

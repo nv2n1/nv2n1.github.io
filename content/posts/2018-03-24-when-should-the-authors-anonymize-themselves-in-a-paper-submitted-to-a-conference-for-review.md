@@ -26,17 +26,17 @@ When should the authors anonymize themselves in a paper submitted to a conferenc
 
 - **Single-blind** describes experiments where information that could introduce bias or otherwise skew the result is withheld from the participants, but the experimenter will be in full possession of the facts.
 
-- **Double-blind** describes an especially stringent way of conducting an experiment which attempts to eliminate subjective, unrecognized biases carried by an experiment’s subjects (usually human) and conductors. <a href="https://en.wikipedia.org/wiki/Blind_experiment" rel="nofollow noopener" target="_blank">Wikipedia</a>
+- **Double-blind** describes an especially stringent way of conducting an experiment which attempts to eliminate subjective, unrecognized biases carried by an experiment's subjects (usually human) and conductors. <a href="https://en.wikipedia.org/wiki/Blind_experiment" rel="nofollow noopener" target="_blank">Wikipedia</a>
 
-**In summary**, “peer reviewed” means that your paper will be reviewed by one ore more reviewers before being accepted/published. If the peer review process is single-blind or double-blind, you should anonymize yourselves.
+**In summary**, "peer reviewed" means that your paper will be reviewed by one ore more reviewers before being accepted/published. If the peer review process is single-blind or double-blind, you should anonymize yourselves.
 
-How and what to anonymize for papers depends on the conference/journal’s requirement. For a general reference, you may take a look at the Section “Anonymizing rules” of SOSP 2013’s <a href="https://web.archive.org/web/20180122124058/http://sigops.org:80/sosp/sosp13/submission.html" rel="nofollow noopener" target="_blank">“Submission Guidelines”</a>:
+How and what to anonymize for papers depends on the conference/journal's requirement. For a general reference, you may take a look at the Section "Anonymizing rules" of SOSP 2013's <a href="https://web.archive.org/web/20180122124058/http://sigops.org:80/sosp/sosp13/submission.html" rel="nofollow noopener" target="_blank">"Submission Guidelines"</a>:
 
 > As an author, you should not identify yourself in the paper either explicitly or by implication (e.g., through the references or acknowledgments). However, only non-destructive anonymization is required. For example, system names may be left un-anonymized, if the system name is important for a reviewer to be able to evaluate the work.
-> …
+> ...
 > Additionally, please take the following steps when preparing your submission:
 >
-> - Remove authors’ names and affiliations from the title page.
+> - Remove authors' names and affiliations from the title page.
 >
 > - Remove acknowledgement of identifying names and funding sources.
 >
@@ -49,12 +49,12 @@ How and what to anonymize for papers depends on the conference/journal’s requi
 >   your past work in the third person, just as you would any other piece
 >   of related work.
 >
-> - If you have a concurrent submission, reference it as follows: “Closely
->   related work describes a microkernel implementation \[Anonymous 2013\].”
->   with the corresponding citation: “\[Anonymous 2013\] Under submission.
->   Details omitted for double-blind reviewing.”
+> - If you have a concurrent submission, reference it as follows: "Closely
+>   related work describes a microkernel implementation \[Anonymous 2013\]."
+>   with the corresponding citation: "\[Anonymous 2013\] Under submission.
+>   Details omitted for double-blind reviewing."
 >
-> - Work that extends an author’s previous workshop paper is welcome, but
+> - Work that extends an author's previous workshop paper is welcome, but
 >   authors should (a) acknowledge their own previous workshop
 >   publications with an anonymous citation and (b) explain the
 >   differences between the SOSP submission and the prior workshop paper.

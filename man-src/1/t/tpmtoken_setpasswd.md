@@ -5,7 +5,7 @@ name: "tpmtoken_setpasswd"
 section: "1"
 letter: "t"
 url: "/docs/linux/man/1-tpmtoken_setpasswd/"
-description: "tpmtoken_setpasswd – change the password(s) associated with the user’s TPM PKCS#11 data store"
+description: "tpmtoken_setpasswd – change the password(s) associated with the user's TPM PKCS#11 data store"
 ---
 
 <p>TPM Management &#8211; tpmtoken_setpasswd<br/>

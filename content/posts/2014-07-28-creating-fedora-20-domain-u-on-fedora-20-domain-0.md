@@ -69,7 +69,7 @@ Launch the DomU and attach to its console:
 xl create -c vm.run
 ```
 
-The Anaconda installer will boot. Select “Text mode” to proceed with the interactive installation. When you need to detach from the console without shutting down the VM, press `Ctrl+]`. Reconnect anytime with:
+The Anaconda installer will boot. Select "Text mode" to proceed with the interactive installation. When you need to detach from the console without shutting down the VM, press `Ctrl+]`. Reconnect anytime with:
 
 ``` bash
 xl console f41install
@@ -81,7 +81,7 @@ After Anaconda completes and the VM reboots, it will attempt installation again 
 xl shutdown f41install
 ```
 
-Wait a moment for graceful shutdown. If the VM doesn’t shut down within 30 seconds, force it with:
+Wait a moment for graceful shutdown. If the VM doesn't shut down within 30 seconds, force it with:
 
 ``` bash
 xl destroy f41install
@@ -108,7 +108,7 @@ on_reboot = 'restart'
 on_crash = 'restart'
 ```
 
-Using `pygrub` extracts the kernel directly from the DomU’s grub configuration, eliminating the need to maintain pxeboot kernels in Dom0. Kernel updates within the guest apply automatically without modifying Dom0 settings, significantly simplifying long-term VM management.
+Using `pygrub` extracts the kernel directly from the DomU's grub configuration, eliminating the need to maintain pxeboot kernels in Dom0. Kernel updates within the guest apply automatically without modifying Dom0 settings, significantly simplifying long-term VM management.
 
 ## Boot and Access the DomU
 

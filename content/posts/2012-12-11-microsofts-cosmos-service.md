@@ -10,7 +10,7 @@ canonical: /microsofts-cosmos-service/
 url: /microsofts-cosmos-service/
 ---
 
-Cosmos is Microsoft’s internal petabyte-scale distributed data storage and query system, built to handle massive analytical workloads across their infrastructure. While Microsoft hasn’t published formal technical papers on Cosmos, information has surfaced through conference talks and engineering blogs over the years.
+Cosmos is Microsoft's internal petabyte-scale distributed data storage and query system, built to handle massive analytical workloads across their infrastructure. While Microsoft hasn't published formal technical papers on Cosmos, information has surfaced through conference talks and engineering blogs over the years.
 
 ## Architecture and Scale
 
@@ -20,7 +20,7 @@ Cosmos operates at truly massive scale:
 - **Compute infrastructure**: Tens of thousands of machines distributed across multiple datacenters
 - **Processing model**: Massively parallel processing based on Dryad, a directed acyclic graph (DAG) execution engine developed by Microsoft Research
 
-The key distinction from simpler MapReduce systems is Cosmos’s ability to represent arbitrary computational DAGs rather than simple map-reduce chains. This flexibility allows for more complex data transformations and optimizations. The system also implements automatic computation placement that considers data locality: a critical optimization at this scale to minimize network overhead.
+The key distinction from simpler MapReduce systems is Cosmos's ability to represent arbitrary computational DAGs rather than simple map-reduce chains. This flexibility allows for more complex data transformations and optimizations. The system also implements automatic computation placement that considers data locality: a critical optimization at this scale to minimize network overhead.
 
 ## SCOPE Query Language
 
@@ -33,20 +33,20 @@ The language feels familiar to SQL users while providing explicit control over p
 Cosmos manages resource allocation through a virtual cluster abstraction:
 
 - **Dedicated allocation**: Teams can provision a guaranteed number of compute resources by providing their own hardware to the Cosmos pool
-- **Burst capacity**: When allocated resources aren’t fully utilized, teams can use excess capacity from other clusters
+- **Burst capacity**: When allocated resources aren't fully utilized, teams can use excess capacity from other clusters
 - **Multi-tenancy**: Hundreds of virtual clusters run simultaneously across the infrastructure, with sophisticated scheduling to balance guaranteed and burst workloads
 
 This model allows efficient resource utilization while giving teams predictable baselines for their critical workloads.
 
 ## Data Integration
 
-A key value proposition of Cosmos is enabling cross-dataset analysis. By providing ubiquitous access to data across different OSD (Object Storage Device) datasets, teams can combine knowledge from multiple sources to derive insights impossible from isolated datasets. This capability became central to Microsoft’s big data analytics strategy.
+A key value proposition of Cosmos is enabling cross-dataset analysis. By providing ubiquitous access to data across different OSD (Object Storage Device) datasets, teams can combine knowledge from multiple sources to derive insights impossible from isolated datasets. This capability became central to Microsoft's big data analytics strategy.
 
 Cosmos represents an engineering solution to the fundamental problem of operating analytics at petabyte scale: efficient data movement, intelligent query compilation, and flexible resource management across thousands of machines. While cloud alternatives like Azure Synapse now offer similar capabilities to external customers, Cosmos remains a testament to the infrastructure required to support modern enterprise-scale analytics.
 
 ## 2026 Best Practices and Advanced Techniques
 
-For Microsoft’s Cosmos DB: A Distributed NoSQL Database, understanding both the fundamentals and modern practices ensures you can work efficiently and avoid common pitfalls. This guide extends the core article with practical advice for 2026 workflows.
+For Microsoft's Cosmos DB: A Distributed NoSQL Database, understanding both the fundamentals and modern practices ensures you can work efficiently and avoid common pitfalls. This guide extends the core article with practical advice for 2026 workflows.
 
 ## Troubleshooting and Debugging
 

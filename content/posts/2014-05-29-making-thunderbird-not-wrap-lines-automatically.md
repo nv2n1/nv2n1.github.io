@@ -10,14 +10,14 @@ canonical: /making-thunderbird-not-wrap-lines-automatically/
 url: /making-thunderbird-not-wrap-lines-automatically/
 ---
 
-Thunderbird wraps lines at 72 characters by default: a sensible standard from the SMTP era, but one that can break formatting when sending code, logs, or plain text that needs to stay on single lines. The fix is straightforward: tell Thunderbird to let the recipient’s client handle line breaking instead.
+Thunderbird wraps lines at 72 characters by default: a sensible standard from the SMTP era, but one that can break formatting when sending code, logs, or plain text that needs to stay on single lines. The fix is straightforward: tell Thunderbird to let the recipient's client handle line breaking instead.
 
 ## Access the Config Editor
 
 1.  Open **Preferences** (Linux/Windows) or **Settings** (macOS)
 2.  Navigate to the **Advanced** tab
 3.  Select the **General** subtab
-4.  Click **Config Editor…**
+4.  Click **Config Editor...**
 
 A warning dialog appears. Click through it to access the advanced configuration interface.
 
@@ -27,7 +27,7 @@ Search for these two preferences in the config editor and modify them:
 
 **`mail.compose.wrap_to_window_width`**: Set to `true`
 
-This wraps text *visually* to your composer window width during editing for readability, but doesn’t insert hard line breaks into the message. This is purely a visual convenience while you’re drafting.
+This wraps text *visually* to your composer window width during editing for readability, but doesn't insert hard line breaks into the message. This is purely a visual convenience while you're drafting.
 
 **`mailnews.wraplength`**: Set to `0`
 
@@ -35,7 +35,7 @@ This prevents hard line breaks from being inserted when the message is sent. A v
 
 ## Why This Matters
 
-Different email clients render text differently. A 72-character wrap imposed by the sender can create awkward breaks on mobile clients, web interfaces, terminal emulators, or markdown renderers. By disabling sender-side wrapping, you preserve the original structure and let each recipient’s application decide how to display the content.
+Different email clients render text differently. A 72-character wrap imposed by the sender can create awkward breaks on mobile clients, web interfaces, terminal emulators, or markdown renderers. By disabling sender-side wrapping, you preserve the original structure and let each recipient's application decide how to display the content.
 
 This is especially important when:
 

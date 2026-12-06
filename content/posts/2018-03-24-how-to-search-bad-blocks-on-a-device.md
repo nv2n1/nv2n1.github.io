@@ -64,7 +64,7 @@ sudo badblocks -s -o bad_blocks.txt /dev/sda1
 ### Important Considerations
 
 - **Root access required**: `badblocks` needs root privileges to access raw device blocks.
-- **Don’t run on mounted filesystems** with `-w` flag; you’ll corrupt data. Use `-n` instead for non-destructive testing on live systems.
+- **Don't run on mounted filesystems** with `-w` flag; you'll corrupt data. Use `-n` instead for non-destructive testing on live systems.
 - **Slow on large disks**: Full scans of multi-terabyte drives take hours. Consider testing specific ranges or increasing `-c` for speed.
 - **Modern SSDs**: `badblocks` is primarily designed for HDD testing. Modern SSDs have built-in SMART monitoring and wear-leveling that makes traditional bad block testing less relevant.
 
@@ -84,13 +84,13 @@ sudo e2fsck -l bad_blocks.txt /dev/sda1
 
 ### Checking SMART Data First
 
-Before running `badblocks`, check your drive’s SMART status to see if the manufacturer already detected issues:
+Before running `badblocks`, check your drive's SMART status to see if the manufacturer already detected issues:
 
 ``` bash
 sudo smartctl -a /dev/sda
 ```
 
-This is faster and won’t risk further disk stress if the drive is already failing.
+This is faster and won't risk further disk stress if the drive is already failing.
 
 ## Additional Tips and Best Practices
 

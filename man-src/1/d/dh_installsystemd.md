@@ -10,7 +10,7 @@ description: "dh_installsystemd – install systemd unit files"
 
 <p> dh_installsystemd &#8211; install systemd unit files </p>
 <h2>SYNOPSIS</h2>
-<p> <code>dh_installsystemd</code> [<i>debhelper options</i>] [<code>&#8211;restart-after-upgrade</code>] [<code>&#8211;no-stop-on-upgrade</code>] [<code>&#8211;no-enable</code>] [<code>&#8211;name=</code><i>name</i>] [<i>unit file</i> &#8230;]</p>
+<p> <code>dh_installsystemd</code> [<i>debhelper options</i>] [<code>&#8211;restart-after-upgrade</code>] [<code>&#8211;no-stop-on-upgrade</code>] [<code>&#8211;no-enable</code>] [<code>&#8211;name=</code><i>name</i>] [<i>unit file</i> &#8230;]</p>
 <h2>DESCRIPTION</h2>
 <p> <code>dh_installsystemd</code> is a debhelper program that is responsible for enabling, disabling, starting, stopping and restarting systemd unit files. </p>
 <p> In the simple case, it finds all unit files installed by a package (e.g. bacula-fd.service) and enables them. It is not necessary that the machine actually runs systemd during package installation time, enabling happens on all machines in order to be able to switch from sysvinit to systemd and back. </p>

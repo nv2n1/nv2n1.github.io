@@ -4,7 +4,7 @@ name: "cmcenroll"
 section: "1"
 letter: "c"
 url: "/docs/linux/man/1-cmcenroll/"
-description: "CMCEnroll – Used to sign a certificate request with an agent’s certificate."
+description: "CMCEnroll – Used to sign a certificate request with an agent's certificate."
 ---
 
 <p>CMCEnroll &#8211; Used to sign a certificate request with an agent&#8217;s certificate.</p>

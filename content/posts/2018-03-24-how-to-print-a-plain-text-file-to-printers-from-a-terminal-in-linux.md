@@ -180,7 +180,7 @@ sudo apt install cups cups-client
 sudo dnf install cups cups-client
 ```
 
-Start the CUPS daemon if it’s not running:
+Start the CUPS daemon if it's not running:
 
 ``` bash
 sudo systemctl enable cups
@@ -190,7 +190,7 @@ sudo systemctl status cups
 
 ### Access Denied Errors
 
-If you can’t print, you may lack permission to access the printer. Add your user to the `lpadmin` group:
+If you can't print, you may lack permission to access the printer. Add your user to the `lpadmin` group:
 
 ``` bash
 sudo usermod -aG lpadmin $USER
@@ -210,7 +210,7 @@ groups
 
 ### Check CUPS Socket and Permissions
 
-If the `lpadmin` group addition doesn’t resolve the issue, check that the CUPS socket is accessible:
+If the `lpadmin` group addition doesn't resolve the issue, check that the CUPS socket is accessible:
 
 ``` bash
 ls -l /run/cups/cups.sock

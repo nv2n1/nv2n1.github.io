@@ -106,7 +106,7 @@ vim.filetype.add({
 })
 ```
 
-Neovim’s `vim.filetype.add()` is more structured than Vim’s autocommand approach and handles edge cases like double extensions (e.g., `.c.in`) better.
+Neovim's `vim.filetype.add()` is more structured than Vim's autocommand approach and handles edge cases like double extensions (e.g., `.c.in`) better.
 
 ## Indentation and Formatting
 
@@ -138,7 +138,7 @@ set expandtab
 
 ## Debugging Filetype Detection
 
-If Vim isn’t detecting your file type correctly, debug the detection chain:
+If Vim isn't detecting your file type correctly, debug the detection chain:
 
 ```wp-block-code
 " Show what scripts ran for filetype detection

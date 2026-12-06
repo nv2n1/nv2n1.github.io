@@ -23,7 +23,7 @@ echo $timestamp; // Output: 1704067200 (example)
 ?>
 ```
 
-This returns the current Unix timestamp as an integer. It’s fast, requires no parameters, and works across all PHP versions.
+This returns the current Unix timestamp as an integer. It's fast, requires no parameters, and works across all PHP versions.
 
 ## Using microtime()
 
@@ -77,7 +77,7 @@ $specific = strtotime('2026-06-15 10:00:00');
 ?>
 ```
 
-Be aware that `strtotime()` relies on your system’s timezone settings. It’s useful for relative date parsing but less reliable for precise timestamp generation compared to `DateTime`.
+Be aware that `strtotime()` relies on your system's timezone settings. It's useful for relative date parsing but less reliable for precise timestamp generation compared to `DateTime`.
 
 ## Comparing Methods
 
@@ -90,7 +90,7 @@ Be aware that `strtotime()` relies on your system’s timezone settings. It’s 
 
 ## Best Practices
 
-**Use `DateTime` for new code.** It’s timezone-aware, immutable (with `DateTimeImmutable`), and integrates with modern frameworks like Laravel and Symfony. Here’s a production-ready example:
+**Use `DateTime` for new code.** It's timezone-aware, immutable (with `DateTimeImmutable`), and integrates with modern frameworks like Laravel and Symfony. Here's a production-ready example:
 
 ``` php
 <?php

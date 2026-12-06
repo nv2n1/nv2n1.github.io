@@ -4,7 +4,7 @@ name: "wvversion"
 section: "1"
 letter: "w"
 url: "/docs/linux/man/1-wvversion/"
-description: "wvVersion – view word document’s version #"
+description: "wvVersion – view word document's version #"
 ---
 
 <p>wvVersion &#8211; view word document&#8217;s version #</p>

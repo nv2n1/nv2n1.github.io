@@ -22,7 +22,7 @@ Before diving into specific research, understand the modern Linux landscape:
 
 ## Research Methodology
 
-**Use real environments or accurate replicas.** Testing changes in containers or VMs that match your target system prevents “works on my machine” failures. Capture kernel versions, glibc versions, and configuration files. Use `uname -a`, `lsb_release -a`, and `cat /etc/os-release` to document your baseline.
+**Use real environments or accurate replicas.** Testing changes in containers or VMs that match your target system prevents "works on my machine" failures. Capture kernel versions, glibc versions, and configuration files. Use `uname -a`, `lsb_release -a`, and `cat /etc/os-release` to document your baseline.
 
 **Measure before and after.** Performance claims need numbers. Use `perf stat` for CPU cycles and cache misses, `iotop` for disk I/O patterns, and `ss` or `netstat` to profile network behavior. Baseline measurements prevent cargo-cult optimization.
 
@@ -34,7 +34,7 @@ Before diving into specific research, understand the modern Linux landscape:
 
 **Document assumptions explicitly.** Write down kernel version, CPU architecture, filesystem type, and workload characteristics when reporting findings. A result valid on `x86_64` with btrfs may not hold on `arm64` with ext4.
 
-**Prioritize security in your test environment.** Don’t test privilege escalation or vulnerability patches in shared systems. Use dedicated VMs, keep them isolated, and destroy them after research. Use `sudo` sparingly and audit its usage with `sudo journalctl SYSLOG_IDENTIFIER=sudo`.
+**Prioritize security in your test environment.** Don't test privilege escalation or vulnerability patches in shared systems. Use dedicated VMs, keep them isolated, and destroy them after research. Use `sudo` sparingly and audit its usage with `sudo journalctl SYSLOG_IDENTIFIER=sudo`.
 
 **Containerize test workloads.** Podman or Docker isolates your research from the host, making cleanup trivial and results reproducible. Version control your container definitions: store Dockerfiles and compose files in git.
 
@@ -49,4 +49,4 @@ Before diving into specific research, understand the modern Linux landscape:
 
 ## Staying Current
 
-Systems research evolves as Linux does. Follow Linux kernel news through `lwn.net`, subscribe to distribution release notes, and monitor security advisories via `linux-distros-security@lists.linux.dev` or your vendor’s channels. Test changes in staging environments first: never assume research findings transfer directly to production.
+Systems research evolves as Linux does. Follow Linux kernel news through `lwn.net`, subscribe to distribution release notes, and monitor security advisories via `linux-distros-security@lists.linux.dev` or your vendor's channels. Test changes in staging environments first: never assume research findings transfer directly to production.

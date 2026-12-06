@@ -4,7 +4,7 @@ name: "sssd-simple"
 section: "5"
 letter: "s"
 url: "/docs/linux/man/5-sssd-simple/"
-description: "sssd-simple – the configuration file for SSSD’s ‘simple’ access-control provider"
+description: "sssd-simple – the configuration file for SSSD's 'simple' access-control provider"
 ---
 
 <p>sssd-simple &#8211; the configuration file for SSSD&#8217;s &#8216;simple&#8217; access-control provider</p>

@@ -10,11 +10,11 @@ canonical: /how-to-redirect-wordpress-search-query-to-google-cse/
 url: /how-to-redirect-wordpress-search-query-to-google-cse/
 ---
 
-Google Custom Search Engine (now part of Programmable Search Engine) lets you offload search functionality to Google’s infrastructure. Redirecting WordPress search queries to CSE can improve search quality, especially for large sites with poor built-in search performance.
+Google Custom Search Engine (now part of Programmable Search Engine) lets you offload search functionality to Google's infrastructure. Redirecting WordPress search queries to CSE can improve search quality, especially for large sites with poor built-in search performance.
 
 ## How it works
 
-WordPress uses the `s` query parameter by default when processing searches from the search form. You’ll capture this parameter and redirect it to your CSE endpoint, which handles the actual search and displays results.
+WordPress uses the `s` query parameter by default when processing searches from the search form. You'll capture this parameter and redirect it to your CSE endpoint, which handles the actual search and displays results.
 
 ## Setup steps
 
@@ -38,7 +38,7 @@ The rewrite rule works as follows:
 
 ## Alternative: using PHP redirect
 
-If you prefer not to use `.htaccess` (or if your host doesn’t support mod_rewrite), add this to your theme’s `functions.php`:
+If you prefer not to use `.htaccess` (or if your host doesn't support mod_rewrite), add this to your theme's `functions.php`:
 
 ``` php
 add_action( 'template_redirect', function() {
@@ -80,13 +80,13 @@ if ( is_search() ) {
 }
 ```
 
-This keeps users on your site while using Google’s search infrastructure.
+This keeps users on your site while using Google's search infrastructure.
 
 ## Considerations
 
 **Performance:** Redirects add latency. Embedding CSE inline is typically faster for user experience.
 
-**Analytics:** CSE provides its own search analytics. You’ll lose WordPress search data in your site logs if redirecting. If you need both, track CSE searches separately through Google Search Console.
+**Analytics:** CSE provides its own search analytics. You'll lose WordPress search data in your site logs if redirecting. If you need both, track CSE searches separately through Google Search Console.
 
 **Indexing:** Ensure your sitemap excludes search query URLs to avoid duplicate content issues. Add this to `robots.txt`:
 
@@ -96,7 +96,7 @@ This keeps users on your site while using Google’s search infrastructure.
 
 **Mobile:** Test thoroughly on mobile devices. Redirect chains can feel jarring on smaller screens.
 
-If you’re considering this approach, evaluate whether WordPress’s native search with a better plugin (like ElasticPress or SearchWP) might be more cost-effective than CSE, which has limitations on free plans.
+If you're considering this approach, evaluate whether WordPress's native search with a better plugin (like ElasticPress or SearchWP) might be more cost-effective than CSE, which has limitations on free plans.
 
 ## 2026 Best Practices and Advanced Techniques
 

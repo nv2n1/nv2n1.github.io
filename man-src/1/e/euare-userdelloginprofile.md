@@ -5,7 +5,7 @@ name: "euare-userdelloginprofile"
 section: "1"
 letter: "e"
 url: "/docs/linux/man/1-euare-userdelloginprofile/"
-description: "euare-userdelloginprofile – Delete a user’s password"
+description: "euare-userdelloginprofile – Delete a user's password"
 ---
 
 <p> euare-userdelloginprofile &#8211; Delete a user&#8217;s password</p>

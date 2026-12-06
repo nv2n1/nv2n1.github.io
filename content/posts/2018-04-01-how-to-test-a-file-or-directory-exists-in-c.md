@@ -21,7 +21,7 @@ int file_exists(const char *path) {
 }
 ```
 
-This returns 1 if the file exists, 0 otherwise. The `stat()` call fills the buffer with file metadata, but when checking existence alone, you’re mainly interested in the return value.
+This returns 1 if the file exists, 0 otherwise. The `stat()` call fills the buffer with file metadata, but when checking existence alone, you're mainly interested in the return value.
 
 Be aware that `stat()` follows symlinks by default. If you need to check a symlink itself (not its target), use `lstat()` instead:
 
@@ -58,7 +58,7 @@ if (access("/path/to/file", X_OK) == 0) {
 }
 ```
 
-Note: `access()` checks real UID/GID, not effective ones. It’s useful when you need to verify actual permissions before attempting operations.
+Note: `access()` checks real UID/GID, not effective ones. It's useful when you need to verify actual permissions before attempting operations.
 
 ## Race Conditions
 
@@ -66,7 +66,7 @@ Both `stat()` and `access()` have a TOCTOU (Time-of-Check-Time-of-Use) vulnerabi
 
 ## C++ with std::filesystem
 
-If you’re writing C++17 or later, use `std::filesystem::exists()`:
+If you're writing C++17 or later, use `std::filesystem::exists()`:
 
 ``` cpp
 #include <filesystem>
@@ -93,7 +93,7 @@ if (fs::is_symlink("/path/to/link")) {
 }
 ```
 
-You can also check if a symlink’s target exists:
+You can also check if a symlink's target exists:
 
 ``` cpp
 // exists() follows symlinks by default
@@ -120,7 +120,7 @@ if (ec) {
 ## Summary
 
 - **C**: Use `stat()` for existence checks or `access()` when you need permission verification
-- **C++17+**: Use `std::filesystem::exists()`: it’s safer, more readable, and handles edge cases better
+- **C++17+**: Use `std::filesystem::exists()`: it's safer, more readable, and handles edge cases better
 - **Always consider TOCTOU**: Pre-checking existence introduces race conditions; prefer opening files and handling errors instead
 
 ## Practical Tips and Common Gotchas

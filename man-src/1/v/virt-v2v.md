@@ -111,7 +111,7 @@ description: "virt-v2v – Convert a guest to use KVM"
 <dd> Set the input method to <i>ova</i>. </dd>
 <p> In this mode you can read a VMware ova file. Virt-v2v will read the ova manifest file and check the vmdk volumes for validity (checksums) as well as analyzing the ovf file, and then convert the guest. See &#8220;INPUT FROM VMWARE OVA&#8221; below</p>
 <dt><code>-ic</code> libvirtURI</dt>
-<dd> Specify a libvirt connection URI to use when reading the guest. This is only used when <i>-i libvirt</i>. </dd>
+<dd> Specify a libvirt connection URI to use when reading the guest. This is only used when <i>-i libvirt</i>. </dd>
 <p> Only local libvirt connections, VMware vCenter connections, or RHEL 5 Xen remote connections can be used. Other remote libvirt connections will not work in general. </p>
 <p> See also &#8220;INPUT FROM VMWARE VCENTER SERVER&#8221;, &#8220;INPUT FROM RHEL 5 XEN&#8221; below.</p>
 <dt><code>-if</code> format</dt>
@@ -136,7 +136,7 @@ description: "virt-v2v – Convert a guest to use KVM"
 <dd> Map network (or bridge) called <tt>&quot;in&quot;</tt> to network (or bridge) called <tt>&quot;out&quot;</tt>. If no <tt>&quot;in:&quot;</tt> prefix is given, all other networks (or bridges) are mapped to <tt>&quot;out&quot;</tt>. </dd>
 <p> See &#8220;NETWORKS AND BRIDGES&#8221; below.</p>
 <dt><code>&#8211;no-copy</code></dt>
-<dd> Don&#8217;t copy the disks. Instead, conversion is performed (and thrown away), and metadata is written, but no disks are created. See also discussion of <i>-o null</i> below. </dd>
+<dd> Don&#8217;t copy the disks. Instead, conversion is performed (and thrown away), and metadata is written, but no disks are created. See also discussion of <i>-o null</i> below. </dd>
 <p> This is useful in two cases: Either you want to test if conversion is likely to succeed, without the long copying process. Or you are only interested in looking at the metadata. </p>
 <p> This option is not compatible with <i>-o libvirt</i> since it would create a faulty guest (one with no disks). </p>
 <p> This option is not compatible with <i>-o glance</i> for technical reasons.</p>
@@ -188,7 +188,7 @@ description: "virt-v2v – Convert a guest to use KVM"
 </dd><dt><code>-oa preallocated</code></dt>
 <dd> Set the output file allocation mode. The default is <tt>&quot;sparse&quot;</tt>.</dd>
 <dt><code>-oc</code> libvirtURI</dt>
-<dd> Specify a libvirt connection to use when writing the converted guest. This is only used when <i>-o libvirt</i>. See &#8220;OUTPUT TO LIBVIRT&#8221; below. </dd>
+<dd> Specify a libvirt connection to use when writing the converted guest. This is only used when <i>-o libvirt</i>. See &#8220;OUTPUT TO LIBVIRT&#8221; below. </dd>
 <p> Only local libvirt connections can be used. Remote libvirt connections will not work.</p>
 <dt><code>-of</code> format</dt>
 <dd> When converting the guest, convert the disks to the given format. </dd>
@@ -197,7 +197,7 @@ description: "virt-v2v – Convert a guest to use KVM"
 <dd> Rename the guest when converting it. If this option is not used then the output name is the same as the input name.</dd>
 <dt><code>-os</code> storage</dt>
 <dd> The location of the storage for the converted guest. </dd>
-<p> For <i>-o libvirt</i>, this is a libvirt directory pool (see <tt>&quot;virsh pool-list&quot;</tt>) or pool UUID. </p>
+<p> For <i>-o libvirt</i>, this is a libvirt directory pool (see <tt>&quot;virsh pool-list&quot;</tt>) or pool UUID. </p>
 <p> For <i>-o local</i> and <i>-o qemu</i>, this is a directory name. The directory must exist. </p>
 <p> For <i>-o rhev</i>, this can be an NFS path of the Export Storage Domain of the form <tt>&quot;&lt;host&gt;:&lt;path&gt;&quot;</tt>, eg: </p>
 <pre>
@@ -225,10 +225,10 @@ description: "virt-v2v – Convert a guest to use KVM"
 </dd><dt><code>&#8211;root</code> /dev/VG/LV</dt>
 <dd> Choose the root filesystem to be converted. </dd>
 <p> In the case where the virtual machine is dual-boot or multi-boot, or where the VM has other filesystems that look like operating systems, this option can be used to select the root filesystem (a.k.a. <tt>&quot;C:&quot;</tt> drive or <i>/</i>) of the operating system that is to be converted. The Windows Recovery Console, certain attached DVD drives, and bugs in libguestfs inspection heuristics, can make a guest look like a multi-boot operating system. </p>
-<p> The default in virt-v2v ≤ 0.7.1 was <i>&#8211;root single</i>, which causes virt-v2v to die if a multi-boot operating system is found. </p>
-<p> Since virt-v2v ≥ 0.7.2 the default is now <i>&#8211;root ask</i>: If the VM is found to be multi-boot, then virt-v2v will stop and list the possible root filesystems and ask the user which to use. This requires that virt-v2v is run interactively. </p>
-<p> <i>&#8211;root first</i> means to choose the first root device in the case of a multi-boot operating system. Since this is a heuristic, it may sometimes choose the wrong one. </p>
-<p> You can also name a specific root device, eg. <i>&#8211;root /dev/sda2</i> would mean to use the second partition on the first hard drive. If the named root device does not exist or was not detected as a root device, then virt-v2v will fail. </p>
+<p> The default in virt-v2v ≤ 0.7.1 was <i>&#8211;root single</i>, which causes virt-v2v to die if a multi-boot operating system is found. </p>
+<p> Since virt-v2v ≥ 0.7.2 the default is now <i>&#8211;root ask</i>: If the VM is found to be multi-boot, then virt-v2v will stop and list the possible root filesystems and ask the user which to use. This requires that virt-v2v is run interactively. </p>
+<p> <i>&#8211;root first</i> means to choose the first root device in the case of a multi-boot operating system. Since this is a heuristic, it may sometimes choose the wrong one. </p>
+<p> You can also name a specific root device, eg. <i>&#8211;root /dev/sda2</i> would mean to use the second partition on the first hard drive. If the named root device does not exist or was not detected as a root device, then virt-v2v will fail. </p>
 <p> Note that there is a bug in grub which prevents it from successfully booting a multiboot system if VirtIO is enabled. Grub is only able to boot an operating system from the first VirtIO disk. Specifically, <i>/boot</i> must be on the first VirtIO disk, and it cannot chainload an OS which is not in the first VirtIO disk.</p>
 <dt><code>&#8211;vdsm-compat=0.10</code></dt>
 <dd>
@@ -259,7 +259,7 @@ description: "virt-v2v – Convert a guest to use KVM"
 <dl>
 <dt>
 </dt><dd>
-<p> The format of UUIDs is: <tt>&quot;12345678-1234-1234-1234-123456789abc&quot;</tt> (each hex digit can be <tt>&quot;0-9&quot;</tt> or <tt>&quot;a-f&quot;</tt>), conforming to OSF DCE 1.1. </p>
+<p> The format of UUIDs is: <tt>&quot;12345678-1234-1234-1234-123456789abc&quot;</tt> (each hex digit can be <tt>&quot;0-9&quot;</tt> or <tt>&quot;a-f&quot;</tt>), conforming to OSF DCE 1.1. </p>
 <p> These options can only be used with <i>-o vdsm</i>.</dd></dl>
 <dt><code>-v</code></dt>
 <dd>
@@ -349,7 +349,7 @@ RHEL 3 No virtio drivers are available
 <dd> First ensure that the guest boots on the source hypervisor before conversion.</dd>
 <dt>&bull;</dt>
 <dd> Check you have the Windows virtio drivers available in <i>/usr/share/virtio-win</i>, and that virt-v2v did not print any warning about not being able to install virtio drivers. </dd>
-<p> On Red Hat Enterprise Linux 7, you will need to install the signed drivers available in the <tt>&quot;virtio-win&quot;</tt> package. If you do not have access to the signed drivers, then you will probably need to disable driver signing in the boot menus.</p>
+<p> On Red Hat Enterprise Linux 7, you will need to install the signed drivers available in the <tt>&quot;virtio-win&quot;</tt> package. If you do not have access to the signed drivers, then you will probably need to disable driver signing in the boot menus.</p>
 <dt>&bull;</dt>
 <dd> Check that you are presenting a virtio-blk interface (<code>not</code> virtio-scsi and <code>not</code> ide) to the guest. On the qemu/KVM command line you should see something similar to this: </dd>
 <pre>

@@ -5,7 +5,7 @@ name: "pamtoxvmini"
 section: "1"
 letter: "p"
 url: "/docs/linux/man/1-pamtoxvmini/"
-description: "pamtoxvmini – convert Netpbm image to an XV ‘thumbnail’ picture"
+description: "pamtoxvmini – convert Netpbm image to an XV 'thumbnail' picture"
 ---
 
 <p> pamtoxvmini &#8211; convert Netpbm image to an XV &#8216;thumbnail&#8217; picture</p>

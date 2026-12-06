@@ -11,7 +11,7 @@ url: /how-to-disable-the-coredump-function-of-systemd-on-linux/
 ---
 
 \[md\]
-Systemd’s coredump handler captures process crash dumps by default, which can consume significant disk space on development or test systems. Here’s how to disable or control coredump storage.
+Systemd's coredump handler captures process crash dumps by default, which can consume significant disk space on development or test systems. Here's how to disable or control coredump storage.
 
 \## Quick Solution
 
@@ -97,7 +97,7 @@ coredumpctl dump PID -o core.dump
 
 \## Clearing Existing Coredumps
 
-If you’ve disabled storage but have accumulated dumps:
+If you've disabled storage but have accumulated dumps:
 
 ```wp-block-code
 # Remove all stored coredumps
@@ -141,7 +141,7 @@ For containers, use `--ulimit core=0` with podman or docker to disable coredumps
 
 \## Kernel-Level Core Dump Control
 
-In addition to systemd’s configuration, the kernel has its own core dump settings:
+In addition to systemd's configuration, the kernel has its own core dump settings:
 
 ```wp-block-code
 # Check current kernel setting
@@ -158,7 +158,7 @@ When systemd-coredump is active, `core_pattern` is typically set to pipe dumps t
 
 \## Analyzing Coredumps When You Need Them
 
-If you keep coredump storage enabled for debugging, here’s how to work with them:
+If you keep coredump storage enabled for debugging, here's how to work with them:
 
 \*\*Debug a crash with GDB:\*\*
 

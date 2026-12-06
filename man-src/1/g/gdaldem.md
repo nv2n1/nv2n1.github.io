@@ -82,7 +82,7 @@ units are different, the scale(-s) option can be used to set the ratio of vertic
 <p> For all algorithms, except color-relief, a nodata value in the target dataset will be emitted if at least one pixel set to the nodata value is found in the 3&#215;3 window centered around each source pixel. The consequence is that there will be a 1-pixel border around each image set with nodata value. From GDAL 1.8.0, if -compute_edges is specified, gdaldem will compute values at image edges or if a nodata value is found in the 3&#215;3 window, by interpolating missing values.</p>
 <h2>Modes</h2>
 <h3>hillshade</h3>
-<p> This command outputs an 8-bit raster with a nice shaded relief effect. It’s very useful for visualizing the terrain. You can optionally specify the azimuth and altitude of the light source, a vertical exaggeration factor and a scaling factor to account for differences between vertical and horizontal units. </p>
+<p> This command outputs an 8-bit raster with a nice shaded relief effect. It's very useful for visualizing the terrain. You can optionally specify the azimuth and altitude of the light source, a vertical exaggeration factor and a scaling factor to account for differences between vertical and horizontal units. </p>
 <p> The value 0 is used as the output nodata value. </p>
 <p> The following specific options are available :</p>
 <dl>

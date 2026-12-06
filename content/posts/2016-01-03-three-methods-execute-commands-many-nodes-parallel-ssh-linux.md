@@ -10,7 +10,7 @@ canonical: /three-methods-execute-commands-many-nodes-parallel-ssh-linux/
 url: /three-methods-execute-commands-many-nodes-parallel-ssh-linux/
 ---
 
-Running commands across multiple servers is fundamental to cluster management and infrastructure automation. While orchestration tools like Ansible and Terraform dominate modern deployments, sometimes you need lightweight solutions that work without dependencies, or you’re already invested in SSH-based infrastructure.
+Running commands across multiple servers is fundamental to cluster management and infrastructure automation. While orchestration tools like Ansible and Terraform dominate modern deployments, sometimes you need lightweight solutions that work without dependencies, or you're already invested in SSH-based infrastructure.
 
 When managing clusters, you typically work in two modes: serial execution (one node at a time) and parallel execution (multiple nodes simultaneously). Serial execution is straightforward to debug; parallel execution is faster and better for time-sensitive operations.
 
@@ -18,7 +18,7 @@ Here are three practical methods using standard Linux tools.
 
 ## Bash loops for SSH execution
 
-Bash is always available, making it the most portable option. It’s effective for small clusters or when you need conditional logic between commands.
+Bash is always available, making it the most portable option. It's effective for small clusters or when you need conditional logic between commands.
 
 **Serial execution:**
 
@@ -37,7 +37,7 @@ done
 wait
 ```
 
-The `&` backgrounds each SSH process. The `wait` command ensures the script doesn’t exit until all background jobs complete. This approach scales reasonably for dozens of nodes but becomes unwieldy with hundreds.
+The `&` backgrounds each SSH process. The `wait` command ensures the script doesn't exit until all background jobs complete. This approach scales reasonably for dozens of nodes but becomes unwieldy with hundreds.
 
 **Advantages:** No additional packages. Easy to add error handling:
 
@@ -151,4 +151,4 @@ Use **PDSH** when you need minimal overhead or support for non-SSH protocols, or
 
 For new infrastructure, consider **Ansible** or **GNU Parallel** instead. Ansible provides better idempotency and state management. GNU Parallel offers more flexible command generation and is excellent for batch processing.
 
-These three SSH-based methods remain useful in constrained environments, but they’re increasingly supplemented by configuration management tools in production clusters.
+These three SSH-based methods remain useful in constrained environments, but they're increasingly supplemented by configuration management tools in production clusters.

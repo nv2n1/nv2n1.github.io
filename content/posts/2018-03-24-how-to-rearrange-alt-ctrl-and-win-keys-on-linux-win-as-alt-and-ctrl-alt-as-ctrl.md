@@ -10,7 +10,7 @@ canonical: /how-to-rearrange-alt-ctrl-and-win-keys-on-linux-win-as-alt-and-ctrl-
 url: /how-to-rearrange-alt-ctrl-and-win-keys-on-linux-win-as-alt-and-ctrl-alt-as-ctrl/
 ---
 
-Remapping modifier keys on Linux makes sense if you’re an Emacs power user, prefer ergonomic hand positioning, or simply don’t use the Win key. The standard approach moves frequently-used modifiers closer to your thumbs by trading the underutilized Super/Win key for additional Ctrl or Alt access.
+Remapping modifier keys on Linux makes sense if you're an Emacs power user, prefer ergonomic hand positioning, or simply don't use the Win key. The standard approach moves frequently-used modifiers closer to your thumbs by trading the underutilized Super/Win key for additional Ctrl or Alt access.
 
 A typical remapped layout looks like:
 
@@ -135,7 +135,7 @@ Modern GNOME versions (42+) expose modifier key remapping through the Settings a
 2.  Scroll down to Special Character Key Handling
 3.  Remap Ctrl, Alt, and Super keys as needed
 
-This GUI approach is easier but limited to GNOME’s supported remappings. It doesn’t handle all edge cases that xkb or xmodmap can.
+This GUI approach is easier but limited to GNOME's supported remappings. It doesn't handle all edge cases that xkb or xmodmap can.
 
 ## KDE Plasma
 
@@ -150,7 +150,7 @@ KDE persists these settings automatically.
 
 ## Wayland Considerations
 
-Wayland doesn’t use X11’s input system, so xmodmap doesn’t work. Check your session type:
+Wayland doesn't use X11's input system, so xmodmap doesn't work. Check your session type:
 
 ``` bash
 echo $XDG_SESSION_TYPE
@@ -165,7 +165,7 @@ If it returns `wayland`, use one of these approaches:
 
 ## Troubleshooting
 
-**Remapping doesn’t persist after logout:**
+**Remapping doesn't persist after logout:**
 
 - Verify the startup script/service is enabled: `systemctl --user list-unit-files | grep xkb`
 - Check file permissions: `ls -la ~/.Xmodmap ~/.config/xkb/load-xkb.sh`
@@ -175,7 +175,7 @@ If it returns `wayland`, use one of these approaches:
 
 - Reload the keymap: `setxkbmap -I~/.config/xkb -symbols "pc+us+custom(ctrl_alt_swap)"`
 - Test in a terminal: `xev` shows keycodes and current mappings
-- Restart your session (logout/login) if changes don’t apply
+- Restart your session (logout/login) if changes don't apply
 
 **Conflicting with application-level bindings:**
 

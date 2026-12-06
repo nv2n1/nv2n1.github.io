@@ -4,7 +4,7 @@ name: "reader"
 section: "5"
 letter: "r"
 url: "/docs/linux/man/5-reader/"
-description: "reader.conf – configuration file for pcscd readers’ drivers"
+description: "reader.conf – configuration file for pcscd readers' drivers"
 ---
 
 <p>reader.conf &#8211; configuration file for pcscd readers&#8217; drivers</p>

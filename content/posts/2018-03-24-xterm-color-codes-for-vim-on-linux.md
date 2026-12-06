@@ -14,7 +14,7 @@ Vim supports Xterm 256-color codes on Linux and modern terminals. Understanding 
 
 ## The 256-Color Palette
 
-Xterm’s 256-color mode consists of:
+Xterm's 256-color mode consists of:
 
 - **Colors 0-15**: Standard ANSI colors (black, red, green, yellow, blue, magenta, cyan, white, and bright variants)
 - **Colors 16-231**: 216 RGB colors arranged in a 6×6×6 cube
@@ -95,7 +95,7 @@ highlight LineNr ctermfg=240 ctermbg=NONE
 highlight StatusLine ctermfg=15 ctermbg=238
 ```
 
-## Testing Your Terminal’s Colors
+## Testing Your Terminal's Colors
 
 To see all 256 colors in your terminal, use this command:
 
@@ -112,7 +112,7 @@ for i in {0..255}; do
 done
 ```
 
-## Checking Your Terminal’s Capabilities
+## Checking Your Terminal's Capabilities
 
 Verify your terminal supports 256 colors:
 
@@ -126,7 +126,7 @@ Should output something like `xterm-256color`, `tmux-256color`, or `screen-256co
 export TERM=xterm-256color
 ```
 
-Add this to your shell’s RC file (`.bashrc`, `.zshrc`, etc.) to persist it.
+Add this to your shell's RC file (`.bashrc`, `.zshrc`, etc.) to persist it.
 
 ## Creating a Custom Colorscheme
 

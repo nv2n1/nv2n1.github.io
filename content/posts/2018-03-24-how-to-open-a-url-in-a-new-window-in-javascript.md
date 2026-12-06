@@ -10,7 +10,7 @@ canonical: /how-to-open-a-url-in-a-new-window-in-javascript/
 url: /how-to-open-a-url-in-a-new-window-in-javascript/
 ---
 
-The `window.open()` method is the standard way to open URLs in a new browser window or tab. Here’s how to use it effectively in modern JavaScript.
+The `window.open()` method is the standard way to open URLs in a new browser window or tab. Here's how to use it effectively in modern JavaScript.
 
 ## Basic Usage
 
@@ -73,7 +73,7 @@ A window cannot close itself without user interaction unless it was opened by a 
 
 ## Cross-Origin Considerations
 
-When opening URLs from a different origin, the opened window won’t have access to the opener for security reasons:
+When opening URLs from a different origin, the opened window won't have access to the opener for security reasons:
 
 ``` javascript
 // This works on same origin

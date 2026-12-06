@@ -35,13 +35,13 @@ This lists all available kernel images. The naming convention is `vmlinuz-VERSIO
 
 ## Configuring the default kernel
 
-GRUB’s default boot entry is controlled by `/etc/default/grub`. Open this file with your preferred editor:
+GRUB's default boot entry is controlled by `/etc/default/grub`. Open this file with your preferred editor:
 
 ``` bash
 sudo nano /etc/default/grub
 ```
 
-Find the `GRUB_DEFAULT` variable. By default it’s set to `0`, which boots the first menu entry (the latest kernel).
+Find the `GRUB_DEFAULT` variable. By default it's set to `0`, which boots the first menu entry (the latest kernel).
 
 To boot an older kernel, set `GRUB_DEFAULT` to a nested menu path using `>` as a separator:
 
@@ -101,11 +101,11 @@ sudo grep -A 5 "submenu 'Advanced options" /boot/grub/grub.cfg
 
 ## Booting temporarily into a different kernel
 
-If you just need to test a kernel once without changing the default, you don’t need to modify the configuration. At the GRUB boot menu (hold Shift during startup if it doesn’t display), select your desired kernel and press Enter. This is useful for troubleshooting before making a permanent change.
+If you just need to test a kernel once without changing the default, you don't need to modify the configuration. At the GRUB boot menu (hold Shift during startup if it doesn't display), select your desired kernel and press Enter. This is useful for troubleshooting before making a permanent change.
 
 ## Removing old kernels
 
-Once you’ve confirmed your older kernel works reliably, you can remove unnecessary newer kernels to save space:
+Once you've confirmed your older kernel works reliably, you can remove unnecessary newer kernels to save space:
 
 ``` bash
 sudo apt remove linux-image-6.8.0-45-generic linux-headers-6.8.0-45-generic
@@ -118,4 +118,4 @@ Use `apt autoremove` afterward to clean up related packages:
 sudo apt autoremove
 ```
 
-Always keep at least two working kernel versions available until you’re certain one is stable for your hardware and workload.
+Always keep at least two working kernel versions available until you're certain one is stable for your hardware and workload.

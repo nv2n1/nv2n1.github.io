@@ -10,7 +10,7 @@ canonical: /how-to-convert-between-dos-and-unix-file-coding-in-emacs/
 url: /how-to-convert-between-dos-and-unix-file-coding-in-emacs/
 ---
 
-Emacs handles line ending conversions through its buffer coding system. Whether you’re converting CRLF (DOS/Windows) to LF (Unix) or the reverse, the process is straightforward.
+Emacs handles line ending conversions through its buffer coding system. Whether you're converting CRLF (DOS/Windows) to LF (Unix) or the reverse, the process is straightforward.
 
 ## DOS to Unix (CRLF to LF)
 
@@ -85,7 +85,7 @@ tr -d '\r' < file.txt > file.txt.tmp && mv file.txt.tmp file.txt   # DOS to Unix
 
 ## Prevent Mixed Line Endings in Projects
 
-Configure your project’s `.gitattributes` to enforce consistent line endings across team members:
+Configure your project's `.gitattributes` to enforce consistent line endings across team members:
 
     * text=auto
     *.txt text eol=lf
@@ -93,7 +93,7 @@ Configure your project’s `.gitattributes` to enforce consistent line endings a
     *.bat text eol=crlf
     *.ps1 text eol=crlf
 
-The `text=auto` setting lets Git detect text files automatically. Specific rules override it: `.sh` files always use LF, `.bat` and PowerShell scripts use CRLF. This prevents line ending issues in version control regardless of each developer’s OS.
+The `text=auto` setting lets Git detect text files automatically. Specific rules override it: `.sh` files always use LF, `.bat` and PowerShell scripts use CRLF. This prevents line ending issues in version control regardless of each developer's OS.
 
 ## Configure Emacs for Consistent Defaults
 

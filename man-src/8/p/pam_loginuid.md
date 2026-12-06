@@ -4,7 +4,7 @@ name: "pam_loginuid"
 section: "8"
 letter: "p"
 url: "/docs/linux/man/8-pam_loginuid/"
-description: "pam_loginuid – Record user’s login uid to the process attribute"
+description: "pam_loginuid – Record user's login uid to the process attribute"
 ---
 
 <p>pam_loginuid &#8211; Record user&#8217;s login uid to the process attribute</p>

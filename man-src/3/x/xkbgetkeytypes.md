@@ -4,7 +4,7 @@ name: "xkbgetkeytypes"
 section: "3"
 letter: "x"
 url: "/docs/linux/man/3-xkbgetkeytypes/"
-description: "XkbGetKeyTypes – Obtain the list of available key types in the server’s keyboard mapping"
+description: "XkbGetKeyTypes – Obtain the list of available key types in the server's keyboard mapping"
 ---
 
 <p>XkbGetKeyTypes &#8211; Obtain the list of available key types in the server&#8217;s keyboard mapping </p>

@@ -39,7 +39,7 @@ diff -rupN -U5 original/ new/ > detailed.patch
 
 ### Handling binary files
 
-If your tree includes binary files, `diff` will flag them but won’t generate usable patches. You have two options:
+If your tree includes binary files, `diff` will flag them but won't generate usable patches. You have two options:
 
 ``` bash
 # Skip binary files: exclude them from the comparison
@@ -59,7 +59,7 @@ Basic application to a file:
 patch < fix.patch
 ```
 
-If the patch doesn’t contain the target filename, specify it:
+If the patch doesn't contain the target filename, specify it:
 
 ``` bash
 patch myfile.c < fix.patch
@@ -73,7 +73,7 @@ When applying patches to a directory structure, you need to strip the correct nu
 diff -rupN original/src/mm/page.c new/src/mm/page.c > mm.patch
 ```
 
-The patch contains paths like `original/src/mm/page.c`. If you’re applying it in a directory where the actual file is at `src/mm/page.c`, use `-p1` to strip the first component (`original/`):
+The patch contains paths like `original/src/mm/page.c`. If you're applying it in a directory where the actual file is at `src/mm/page.c`, use `-p1` to strip the first component (`original/`):
 
 ``` bash
 patch -p1 < mm.patch
@@ -127,7 +127,7 @@ The `git am` command (apply mailbox) is preferred for commit history preservatio
 Use traditional `diff`/`patch` for:
 
 - Projects without version control
-- Distributing patches to users who don’t use git
+- Distributing patches to users who don't use git
 - Simple one-file fixes
 
 Use git for:
@@ -166,12 +166,12 @@ If the dry-run succeeds, apply for real. If it reports failures, check that `-p`
 
 ## Common issues
 
-**“patch: \*\*** malformed patch”\*\*: The file isn’t a valid diff. Verify it was created with `diff -u` and hasn’t been corrupted.
+**"patch: \*\*** malformed patch"\*\*: The file isn't a valid diff. Verify it was created with `diff -u` and hasn't been corrupted.
 
-**“Hunk FAILED”**: The patch doesn’t match the target file. This happens when the file has been modified since the patch was created. Use `--verbose` to see what `patch` is trying to match, or use `fuzz` to be more lenient:
+**"Hunk FAILED"**: The patch doesn't match the target file. This happens when the file has been modified since the patch was created. Use `--verbose` to see what `patch` is trying to match, or use `fuzz` to be more lenient:
 
 ``` bash
 patch -p1 --fuzz=2 < file.patch
 ```
 
-**“patch: \*\*** can’t find file to patch”\*\*: The `-p` level is wrong. Test with `--dry-run` and adjust the number of path components.
+**"patch: \*\*** can't find file to patch"\*\*: The `-p` level is wrong. Test with `--dry-run` and adjust the number of path components.

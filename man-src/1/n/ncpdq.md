@@ -5,7 +5,7 @@ name: "ncpdq"
 section: "1"
 letter: "n"
 url: "/docs/linux/man/1-ncpdq/"
-description: "ncpdq – netCDF Permute Dimensions Quickly, Pack Data Quietly…"
+description: "ncpdq – netCDF Permute Dimensions Quickly, Pack Data Quietly..."
 ---
 
 <p> ncpdq &#8211; netCDF Permute Dimensions Quickly, Pack Data Quietly&#8230;</p>

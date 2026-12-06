@@ -10,13 +10,13 @@ canonical: /improving-font-rendering-for-fedora-using-bytecode-interpreter/
 url: /improving-font-rendering-for-fedora-using-bytecode-interpreter/
 ---
 
-Fedora’s default font rendering can look subpar, particularly on laptops with standard LCD screens. TrueType bytecode interpreter (BCI) support significantly improves rendering quality, but licensing restrictions have kept it disabled in Fedora’s default FreeType builds.
+Fedora's default font rendering can look subpar, particularly on laptops with standard LCD screens. TrueType bytecode interpreter (BCI) support significantly improves rendering quality, but licensing restrictions have kept it disabled in Fedora's default FreeType builds.
 
-The TrueType bytecode patents expired years ago, so BCI is now safe to enable. While FreeType 2.13+ ships with BCI enabled by default, Fedora’s packaged version may lag. The simplest solution is using RPMFusion’s `freetype-freeworld` package, which includes BCI support.
+The TrueType bytecode patents expired years ago, so BCI is now safe to enable. While FreeType 2.13+ ships with BCI enabled by default, Fedora's packaged version may lag. The simplest solution is using RPMFusion's `freetype-freeworld` package, which includes BCI support.
 
 ## Enable RPMFusion Repositories
 
-First, add RPMFusion’s free and nonfree repositories to your system:
+First, add RPMFusion's free and nonfree repositories to your system:
 
 ``` bash
 sudo dnf install https://mirrors.rpmfusion.org/free/fedora/rpmfusion-free-release-$(rpm -E %fedora).noarch.rpm \
@@ -72,7 +72,7 @@ Create or edit `~/.config/fontconfig/fonts.conf` to set Liberation as your defau
 </fontconfig>
 ```
 
-If the directory doesn’t exist, create it:
+If the directory doesn't exist, create it:
 
 ``` bash
 mkdir -p ~/.config/fontconfig
@@ -86,8 +86,8 @@ Open GNOME Settings and navigate to **Appearance**. Under the Fonts section, you
 - **Document Font**: Set to Liberation Serif
 - **Monospace Font**: Set to Liberation Mono
 - **Antialiasing**: Enable (usually on by default)
-- **Hinting**: Set to “Full” for maximum clarity
-- **Subpixel Order**: Set to “RGB” for standard LCD monitors (adjust if you have BGR or VRGB displays)
+- **Hinting**: Set to "Full" for maximum clarity
+- **Subpixel Order**: Set to "RGB" for standard LCD monitors (adjust if you have BGR or VRGB displays)
 
 For Wayland sessions (default in recent Fedora), these settings apply immediately. For X11, you may need to log out and back in.
 
@@ -103,7 +103,7 @@ If the output shows these bytecode tables, BCI is available and active.
 
 ## Font Cache Refresh
 
-If fonts don’t immediately update, rebuild the font cache:
+If fonts don't immediately update, rebuild the font cache:
 
 ``` bash
 fc-cache -fv
@@ -126,8 +126,8 @@ If fonts still look poor after these changes:
 1.  Verify `freetype-freeworld` is installed: `rpm -qa | grep freetype`
 2.  Check that no older `freetype` package is conflicting
 3.  Ensure font cache is cleared: `fc-cache -fv`
-4.  Check your monitor’s subpixel layout matches the hinting setting
-5.  Try different hinting modes (“Full”, “Medium”, “Slight”) in display settings
+4.  Check your monitor's subpixel layout matches the hinting setting
+5.  Try different hinting modes ("Full", "Medium", "Slight") in display settings
 
 The combination of BCI-enabled FreeType and proper hinting configuration should provide noticeably sharper, crisper text rendering across your Fedora desktop.
 

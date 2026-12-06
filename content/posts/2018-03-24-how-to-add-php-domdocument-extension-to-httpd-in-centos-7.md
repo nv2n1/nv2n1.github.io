@@ -10,7 +10,7 @@ canonical: /how-to-add-php-domdocument-extension-to-httpd-in-centos-7/
 url: /how-to-add-php-domdocument-extension-to-httpd-in-centos-7/
 ---
 
-If you’re seeing PHP errors like `Class 'DOMDocument' not found`, your PHP installation is missing the XML extension. This is common after migrating sites or fresh installations where the base PHP package doesn’t include DOM support out of the box.
+If you're seeing PHP errors like `Class 'DOMDocument' not found`, your PHP installation is missing the XML extension. This is common after migrating sites or fresh installations where the base PHP package doesn't include DOM support out of the box.
 
 ## Install php-xml
 
@@ -97,9 +97,9 @@ If your application uses other XML processing functions, you might also need:
 
 - **php-xsl** (included in php-xml), for XSLT transformations
 - **php-simplexml**: usually included in base PHP, provides SimpleXML functions
-- **php-xmlrpc**: if you’re doing XML-RPC calls (less common in modern stacks)
+- **php-xmlrpc**: if you're doing XML-RPC calls (less common in modern stacks)
 
-Check what’s already installed:
+Check what's already installed:
 
 ``` bash
 php -m | grep -i xml
@@ -115,13 +115,13 @@ httpd -M | grep php
 
 You should see `php_module` in the output. If not, check `/etc/httpd/conf.modules.d/` for PHP configuration files.
 
-**Wrong PHP version:** If you have multiple PHP versions installed (e.g., via Remi repository), ensure you’re installing php-xml for the same version as your httpd PHP module. Check:
+**Wrong PHP version:** If you have multiple PHP versions installed (e.g., via Remi repository), ensure you're installing php-xml for the same version as your httpd PHP module. Check:
 
 ``` bash
 php -v
 ```
 
-Then install the matching extension explicitly, like `php81-php-xml` if you’re using PHP 8.1.
+Then install the matching extension explicitly, like `php81-php-xml` if you're using PHP 8.1.
 
 **SELinux blocking:** On systems with SELinux enforcing, module loading can be blocked. Check logs:
 

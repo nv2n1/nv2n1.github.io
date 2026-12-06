@@ -14,7 +14,7 @@ Java has several solid REPL implementations available. Here are the main options
 
 ### jshell (Official)
 
-The best choice for most users is **jshell**, included in JDK 9+. It’s the official interactive shell for Java and comes with every modern Java installation.
+The best choice for most users is **jshell**, included in JDK 9+. It's the official interactive shell for Java and comes with every modern Java installation.
 
 Start it immediately:
 
@@ -60,7 +60,7 @@ jshell --class-path ".:lib/*"
 
 ### java-repl (Third-party Alternative)
 
-If you’re stuck on Java 8 or need additional features, **java-repl** (<a href="https://github.com/albertlatacz/java-repl" rel="nofollow noopener" target="_blank">https://github.com/albertlatacz/java-repl</a>) is still functional though no longer actively maintained.
+If you're stuck on Java 8 or need additional features, **java-repl** (<a href="https://github.com/albertlatacz/java-repl" rel="nofollow noopener" target="_blank">https://github.com/albertlatacz/java-repl</a>) is still functional though no longer actively maintained.
 
 ``` bash
 wget --quiet https://github.com/albertlatacz/java-repl/releases/download/428/javarepl-428.jar -O /tmp/javarepl-428.jar
@@ -96,11 +96,11 @@ If you have Kotlin installed, its REPL is excellent:
 kotlinc -J-Xms128m -J-Xmx512m
 ```
 
-Kotlin’s syntax is clean and it integrates seamlessly with Java libraries.
+Kotlin's syntax is clean and it integrates seamlessly with Java libraries.
 
 ## Recommendation
 
-**Use jshell** unless you have a specific reason not to. It’s built-in, well-maintained, and handles imports, classpath management, and complex expressions gracefully. It’s the de facto standard for Java REPL work in 2026 and beyond.
+**Use jshell** unless you have a specific reason not to. It's built-in, well-maintained, and handles imports, classpath management, and complex expressions gracefully. It's the de facto standard for Java REPL work in 2026 and beyond.
 
 For Java 8 systems (rare nowadays), fall back to java-repl or upgrade to a modern JDK.
 

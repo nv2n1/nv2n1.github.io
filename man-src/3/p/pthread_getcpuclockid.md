@@ -4,7 +4,7 @@ name: "pthread_getcpuclockid"
 section: "3"
 letter: "p"
 url: "/docs/linux/man/3-pthread_getcpuclockid/"
-description: "pthread_getcpuclockid – retrieve ID of a thread’s CPU time clock"
+description: "pthread_getcpuclockid – retrieve ID of a thread's CPU time clock"
 ---
 
 <p>pthread_getcpuclockid &#8211; retrieve ID of a thread&#8217;s CPU time clock</p>

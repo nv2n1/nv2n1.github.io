@@ -36,8 +36,8 @@ The `#!/usr/bin/env ocaml` shebang uses your `PATH` to locate the OCaml interpre
 OCaml scripts compile entirely before execution. This means:
 
 - The entire script is parsed and compiled first
-- If there’s any compilation error, nothing executes
-- You won’t see partial results like you would with bash
+- If there's any compilation error, nothing executes
+- You won't see partial results like you would with bash
 
 This is fundamentally different from interpreted languages like bash or Python, where code executes line-by-line and stops at the first runtime error.
 
@@ -68,7 +68,7 @@ This uses a shell script wrapper to invoke OCaml. The `# (*` and `*)` comments h
 print_endline "Hello world!";;
 ```
 
-This works if OCaml is installed at `/bin/ocaml`, but it’s less portable since OCaml might be elsewhere on different systems.
+This works if OCaml is installed at `/bin/ocaml`, but it's less portable since OCaml might be elsewhere on different systems.
 
 ## Passing Command-Line Arguments
 
@@ -109,7 +109,7 @@ The `#use "topfind";;` directive loads the findlib package manager, allowing `#r
 
 ## Performance Consideration
 
-If you’re writing scripts that run frequently, consider precompiling critical parts. For simple, rarely-executed scripts, the convenience of direct OCaml execution is worth the compilation overhead. For performance-critical tools, compile to a native binary using `ocamlopt` instead.
+If you're writing scripts that run frequently, consider precompiling critical parts. For simple, rarely-executed scripts, the convenience of direct OCaml execution is worth the compilation overhead. For performance-critical tools, compile to a native binary using `ocamlopt` instead.
 
 ## Best Practice Summary
 

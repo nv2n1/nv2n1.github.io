@@ -10,7 +10,7 @@ canonical: /how-to-install-gfortran-on-centos-7/
 url: /how-to-install-gfortran-on-centos-7/
 ---
 
-GFortran is the GNU Fortran compiler from the GCC toolchain. It’s essential for scientific computing, numerical simulations, and legacy Fortran code maintenance.
+GFortran is the GNU Fortran compiler from the GCC toolchain. It's essential for scientific computing, numerical simulations, and legacy Fortran code maintenance.
 
 ### Quick Install
 
@@ -26,7 +26,7 @@ On CentOS 7 (EOL since June 2024), the older yum package manager still works:
 sudo yum install gcc-gfortran
 ```
 
-However, **CentOS 7 is no longer supported**. If you’re still running it, plan a migration to Rocky Linux or AlmaLinux: they provide binary compatibility and continued security updates.
+However, **CentOS 7 is no longer supported**. If you're still running it, plan a migration to Rocky Linux or AlmaLinux: they provide binary compatibility and continued security updates.
 
 ### Verify Installation
 
@@ -65,7 +65,7 @@ For more comprehensive Fortran development, install the entire `gcc-toolset`:
 sudo dnf install gcc gcc-c++ gcc-gfortran make
 ```
 
-On older systems, the “Development Tools” group provides these:
+On older systems, the "Development Tools" group provides these:
 
 ``` bash
 sudo yum groupinstall "Development Tools"
@@ -101,7 +101,7 @@ mamba install -c conda-forge gfortran openmpi
 
 ### Troubleshooting
 
-**Command not found:** GFortran isn’t in your PATH. Verify installation with `which gfortran`. If nothing returns, reinstall: `sudo dnf reinstall gcc-gfortran`.
+**Command not found:** GFortran isn't in your PATH. Verify installation with `which gfortran`. If nothing returns, reinstall: `sudo dnf reinstall gcc-gfortran`.
 
 **Version mismatch:** Multiple GCC versions may be installed. Use `update-alternatives` to switch:
 
@@ -119,7 +119,7 @@ sudo dnf install blas-devel lapack-devel
 
 ### Common Compilation Flags
 
-When building Fortran code, you’ll often use:
+When building Fortran code, you'll often use:
 
 - `-O2` or `-O3`: optimization levels
 - `-Wall`: enable warnings

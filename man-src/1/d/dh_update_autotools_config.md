@@ -10,7 +10,7 @@ description: "dh_update_autotools_config – Update autotools config files"
 
 <p> dh_update_autotools_config &#8211; Update autotools config files </p>
 <h2>SYNOPSIS</h2>
-<p> <code>dh_update_autotools_config</code> [<i>debhelper options</i>]</p>
+<p> <code>dh_update_autotools_config</code> [<i>debhelper options</i>]</p>
 <h2>DESCRIPTION</h2>
 <p> <code>dh_update_autotools_config</code> replaces all occurrences of <code>config.sub</code> and <code>config.guess</code> in the source tree by the up-to-date versions found in the autotools-dev package. The original files are backed up and restored by <code>dh_clean</code>.</p>
 <h2>SEE ALSO</h2>

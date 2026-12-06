@@ -10,7 +10,7 @@ canonical: /how-to-get-the-file-length-in-c-on-linux/
 url: /how-to-get-the-file-length-in-c-on-linux/
 ---
 
-To determine file size in C, use `stat()` to populate a `struct stat` and read the `st_size` field. Here’s the correct approach:
+To determine file size in C, use `stat()` to populate a `struct stat` and read the `st_size` field. Here's the correct approach:
 
 ``` c
 #include <sys/stat.h>
@@ -32,7 +32,7 @@ off_t file_length(const char *path)
 Using `off_t` as the return type is essential:
 
 - **Platform-independent**: `off_t` is defined by POSIX to handle file sizes on that platform
-- **Large file support**: On 64-bit systems, it’s guaranteed to handle files larger than 2GB
+- **Large file support**: On 64-bit systems, it's guaranteed to handle files larger than 2GB
 - **Consistency**: Matches the actual type of `st_size` in `struct stat`
 
 On 32-bit systems without LFS (Large File Support) enabled, `off_t` is still limited to 2GB. Compile with `-D_FILE_OFFSET_BITS=64` if you need to handle larger files on 32-bit platforms.
@@ -142,7 +142,7 @@ off_t file_length_fd(const char *path)
 }
 ```
 
-This approach ensures the file stays open during the measurement and can’t be swapped, deleted, or truncated between the stat call and your use of the size.
+This approach ensures the file stays open during the measurement and can't be swapped, deleted, or truncated between the stat call and your use of the size.
 
 ## Printing off_t Portably
 

@@ -10,7 +10,7 @@ canonical: /how-to-find-top-k-largest-files-in-a-directory-on-linux/
 url: /how-to-find-top-k-largest-files-in-a-directory-on-linux/
 ---
 
-When a disk fills up or you’re doing a cleanup pass, finding the biggest files quickly saves a lot of time. Here are the practical approaches on Linux. To watch growth over time rather than run one-off scans, see [Monitor directory size growth in Linux](/how-to-watch-a-directory-size-in-linux-shell/).
+When a disk fills up or you're doing a cleanup pass, finding the biggest files quickly saves a lot of time. Here are the practical approaches on Linux. To watch growth over time rather than run one-off scans, see [Monitor directory size growth in Linux](/how-to-watch-a-directory-size-in-linux-shell/).
 
 ### Top 10 largest files in the current directory
 
@@ -25,7 +25,7 @@ Breaking this down:
 - `sort -rh` sorts by human-readable size, largest first
 - `head -n 10` takes the top 10
 
-Change `10` to whatever K you need. This is fast for shallow directory structures but won’t recurse into subdirectories.
+Change `10` to whatever K you need. This is fast for shallow directory structures but won't recurse into subdirectories.
 
 ### Recursive search across the entire tree
 
@@ -82,7 +82,7 @@ sudo find / -type f -printf '%s %p\n' 2>/dev/null | sort -rn | head -n 20 | \
   awk '{printf "%.2fGB\t%s\n", $1/1073741824, $2}'
 ```
 
-The `2>/dev/null` suppresses permission errors on directories you can’t read. Be patient: this can take minutes on large systems with many files. Consider restricting to specific mount points: `find /home /var -type f ...` instead.
+The `2>/dev/null` suppresses permission errors on directories you can't read. Be patient: this can take minutes on large systems with many files. Consider restricting to specific mount points: `find /home /var -type f ...` instead.
 
 ### Interactive exploration with ncdu
 
@@ -105,5 +105,5 @@ Navigate with arrow keys, press `d` to delete, `q` to quit. Much faster for ad-h
 - For a single directory level, `du -ah --max-depth=1` is fastest
 - For recursive scans, `find -printf` with `sort -rn` beats `du -exec`: fewer processes spawned
 - On very large directories (100k+ files), even `sort` can be slow. Pipe to `head -n K` as early as possible
-- If you’re scripting, use byte sizes in sort (`sort -rn`) rather than human-readable: it’s predictable and faster
+- If you're scripting, use byte sizes in sort (`sort -rn`) rather than human-readable: it's predictable and faster
 - On networked or slow storage, `du` can thrash; `find -printf` is more responsive for initial results

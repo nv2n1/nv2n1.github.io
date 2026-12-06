@@ -5,7 +5,7 @@ name: "euform-get-template"
 section: "1"
 letter: "e"
 url: "/docs/linux/man/1-euform-get-template/"
-description: "euform-get-template – Show a stack’s template"
+description: "euform-get-template – Show a stack's template"
 ---
 
 <p> euform-get-template &#8211; Show a stack&#8217;s template</p>

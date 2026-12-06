@@ -11,7 +11,7 @@ description: "stunnel – universal SSL tunnel"
 <h2>Synopsis</h2>
 <dl>
 <dt><code>Unix:</code></dt>
-<dd><code>stunnel</code> [&lt;filename&gt;] | -fd n | -help | -version | -sockets</dd>
+<dd><code>stunnel</code> [&lt;filename&gt;] | -fd n | -help | -version | -sockets</dd>
 <dt><code>WIN32:</code></dt>
 <dd><code>stunnel</code> [ [-install | -uninstall | -start | -stop] | -exit]<br/>
 &nbsp;<wbr>[-quiet]&nbsp;<wbr>[&lt;filename&gt;]&nbsp;<wbr>]&nbsp;<wbr>| -help | -version | -sockets</dd></dl>

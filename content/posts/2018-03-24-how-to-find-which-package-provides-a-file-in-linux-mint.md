@@ -16,7 +16,7 @@ The most straightforward way to identify which installed package provides a spec
 dpkg -S /path/to/the/file
 ```
 
-The `-S` flag searches for a filename pattern across all installed packages. This works for any file path in your system, whether it’s a binary, library, configuration file, or anything else. On Red Hat/Fedora systems, see [rpm and dnf package file queries](/query-installed-files-from-package-and-package-for-installed-file-in-fedora/) and [searching installable packages for a file](/how-to-find-which-package-can-be-installed-for-a-file-like-yum-provides/).
+The `-S` flag searches for a filename pattern across all installed packages. This works for any file path in your system, whether it's a binary, library, configuration file, or anything else. On Red Hat/Fedora systems, see [rpm and dnf package file queries](/query-installed-files-from-package-and-package-for-installed-file-in-fedora/) and [searching installable packages for a file](/how-to-find-which-package-can-be-installed-for-a-file-like-yum-provides/).
 
 ### Searching for command binaries
 
@@ -26,15 +26,15 @@ To find which package provides a specific command, combine `which` with `dpkg`:
 dpkg -S $(which ps2pdf)
 ```
 
-This locates the command in your PATH first, then identifies its owning package. You’ll get output like:
+This locates the command in your PATH first, then identifies its owning package. You'll get output like:
 
     ghostscript: /usr/bin/ps2pdf
 
-If the command doesn’t exist, you’ll get an error. In that case, skip to the methods below.
+If the command doesn't exist, you'll get an error. In that case, skip to the methods below.
 
-## When the file isn’t installed
+## When the file isn't installed
 
-If you’re looking for a file that *might* be in a package but isn’t currently installed, `dpkg -S` won’t help. Use `apt-file` instead:
+If you're looking for a file that *might* be in a package but isn't currently installed, `dpkg -S` won't help. Use `apt-file` instead:
 
 ``` bash
 sudo apt install apt-file
@@ -82,16 +82,16 @@ apt-file search libssl.so.3
 
 | Task                             | Command                    |
 |----------------------------------|----------------------------|
-| Find installed file’s package    | `dpkg -S /path/to/file`    |
-| Find installed command’s package | `dpkg -S $(which command)` |
+| Find installed file's package    | `dpkg -S /path/to/file`    |
+| Find installed command's package | `dpkg -S $(which command)` |
 | Search uninstalled packages      | `apt-file search pattern`  |
 | Update apt-file cache            | `sudo apt-file update`     |
 
 ## Troubleshooting
 
-**“dpkg-query: no path found matching pattern”**: The file isn’t installed. Use `apt-file` instead, or check the file path for typos.
+**"dpkg-query: no path found matching pattern"**: The file isn't installed. Use `apt-file` instead, or check the file path for typos.
 
-**“which: command not found”**: The command doesn’t exist in your PATH. Verify it’s installed with `apt list --installed | grep package-name`.
+**"which: command not found"**: The command doesn't exist in your PATH. Verify it's installed with `apt list --installed | grep package-name`.
 
 **apt-file searches are slow**: The metadata cache may be outdated. Run `sudo apt-file update` again. On first run, this downloads significant metadata and takes time.
 

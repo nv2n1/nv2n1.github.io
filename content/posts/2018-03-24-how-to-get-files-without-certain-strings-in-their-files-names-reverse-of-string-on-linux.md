@@ -20,7 +20,7 @@ The most reliable method is `find` with the `!` (or `-not`) operator:
 find . -type f ! -name '*string*'
 ```
 
-This finds all regular files in the current directory and subdirectories that do NOT match the pattern. The `-type f` flag ensures you only get files, not directories. Without it, you’ll get both.
+This finds all regular files in the current directory and subdirectories that do NOT match the pattern. The `-type f` flag ensures you only get files, not directories. Without it, you'll get both.
 
 If you only want to search the current directory (not subdirectories):
 
@@ -42,7 +42,7 @@ For a quick listing in the current directory only:
 ls -1 | grep -v string
 ```
 
-The `-1` flag ensures one file per line. The `-v` flag inverts the match, showing only lines that don’t contain the pattern.
+The `-1` flag ensures one file per line. The `-v` flag inverts the match, showing only lines that don't contain the pattern.
 
 **Caveat:** This approach breaks with special characters in filenames (spaces, newlines, globbing characters). Use `find` when you need reliable handling of arbitrary filenames.
 
@@ -92,7 +92,7 @@ find . -type f ! -regex '.*\(string1\|string2\|\.tmp\).*'
 
 - **Missing `-type f`:** Without it, directories matching your negation are also returned
 - **Unquoted wildcards:** Use quotes around patterns to prevent shell expansion: `find . ! -name '*string*'` not `find . ! -name *string*`
-- **ls limitations:** `ls` can truncate long filenames and doesn’t reliably handle special characters: prefer `find` for scripting
+- **ls limitations:** `ls` can truncate long filenames and doesn't reliably handle special characters: prefer `find` for scripting
 
 ## Troubleshooting Common Issues
 

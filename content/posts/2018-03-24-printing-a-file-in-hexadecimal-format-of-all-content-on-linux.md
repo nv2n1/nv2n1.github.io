@@ -100,7 +100,7 @@ On most systems, `hd` is an alias for `hexdump -C`:
 hd file.txt
 ```
 
-It’s the quickest option if you want the default behavior.
+It's the quickest option if you want the default behavior.
 
 ## Practical Examples
 

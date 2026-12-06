@@ -10,7 +10,7 @@ canonical: /how-to-limit-a-users-cpu-resources-in-linux-systems/
 url: /how-to-limit-a-users-cpu-resources-in-linux-systems/
 ---
 
-Limiting CPU resources for individual users is essential for preventing resource exhaustion, maintaining fair system performance, and isolating workloads. Whether you’re managing multi-user systems, shared hosting environments, or need to constrain specific applications, Linux provides several proven methods.
+Limiting CPU resources for individual users is essential for preventing resource exhaustion, maintaining fair system performance, and isolating workloads. Whether you're managing multi-user systems, shared hosting environments, or need to constrain specific applications, Linux provides several proven methods.
 
 ## Using cgroups (Control Groups)
 

@@ -10,7 +10,7 @@ canonical: /too-many-tcp-segments-retransmited-in-a-virtual-machine/
 url: /too-many-tcp-segments-retransmited-in-a-virtual-machine/
 ---
 
-If you’re seeing elevated TCP segment retransmission counts on Xen VMs, this typically signals network congestion, packet loss, or CPU contention. Here’s how to identify the root cause and fix it.
+If you're seeing elevated TCP segment retransmission counts on Xen VMs, this typically signals network congestion, packet loss, or CPU contention. Here's how to identify the root cause and fix it.
 
 ### Check Your Current Retransmission Rate
 
@@ -26,7 +26,7 @@ Look for the retransmit counters:
     segments: 537559 received 558908 sent out
     retransmitted 3533 bad 2677
 
-Calculate your retransmission percentage: `(retransmitted / sent out) * 100`. Rates above 1-2% typically indicate a problem. In the example above, that’s roughly 0.63%, which is acceptable, but if you’re seeing 5-10%+, investigate immediately.
+Calculate your retransmission percentage: `(retransmitted / sent out) * 100`. Rates above 1-2% typically indicate a problem. In the example above, that's roughly 0.63%, which is acceptable, but if you're seeing 5-10%+, investigate immediately.
 
 For continuous monitoring, use `netstat` alternatives that are more reliable on modern systems:
 
@@ -51,7 +51,7 @@ top -bn1 | head -15
 vmstat 1 5
 ```
 
-Watch for high `sy` (system) and `wa` (iowait) columns. If the host is CPU-bound, VMs can’t process incoming packets quickly enough, causing the network stack to drop segments.
+Watch for high `sy` (system) and `wa` (iowait) columns. If the host is CPU-bound, VMs can't process incoming packets quickly enough, causing the network stack to drop segments.
 
 **2. Memory Pressure and Network Buffer Exhaustion**
 
@@ -61,7 +61,7 @@ Check socket buffer usage on the VM:
 ss -tumen | head -20
 ```
 
-Look at the `Send-Q` and `Recv-Q` columns. Persistent backlog indicates buffers are filling faster than they’re being drained. Increase TCP buffer sizes:
+Look at the `Send-Q` and `Recv-Q` columns. Persistent backlog indicates buffers are filling faster than they're being drained. Increase TCP buffer sizes:
 
 ``` bash
 # Temporary (until reboot)
@@ -89,7 +89,7 @@ Look for `rx_dropped`, `tx_dropped`, and `rx_errors`. High counts point to physi
 
 **Reduce VM Density**
 
-The most straightforward fix: don’t oversubscribe. A 4-core host should comfortably run 2-3 VMs if they’re network-intensive. The original finding (dropping from 4 VMs to 3) likely worked because it reduced CPU contention on the hypervisor’s network processing path.
+The most straightforward fix: don't oversubscribe. A 4-core host should comfortably run 2-3 VMs if they're network-intensive. The original finding (dropping from 4 VMs to 3) likely worked because it reduced CPU contention on the hypervisor's network processing path.
 
 **Tune VM vCPU Assignment**
 
@@ -137,4 +137,4 @@ nstat -a
 
 ### The Real Issue
 
-In most cases with VMs, high retransmission is CPU starvation at the hypervisor level. The network stack on each VM is waiting for CPU cycles to process ACKs and retransmit logic. Reducing VM density solves this immediately. If reducing VM count doesn’t help, the problem likely lives in your physical network or driver, not the VMs themselves.
+In most cases with VMs, high retransmission is CPU starvation at the hypervisor level. The network stack on each VM is waiting for CPU cycles to process ACKs and retransmit logic. Reducing VM density solves this immediately. If reducing VM count doesn't help, the problem likely lives in your physical network or driver, not the VMs themselves.

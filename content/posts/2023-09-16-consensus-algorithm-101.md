@@ -10,11 +10,11 @@ canonical: /consensus-algorithm-101/
 url: /consensus-algorithm-101/
 ---
 
-In distributed systems like blockchains, consensus is the mechanism by which all nodes agree on a single version of the ledger state. Without it, a decentralized network falls apart: you’d have conflicting transaction histories, [double-spending](/double-spending-101/), and no way to determine which version is authoritative. Consensus algorithms solve this by providing cryptographic or economic guarantees that make dishonest behavior either computationally infeasible or financially irrational.
+In distributed systems like blockchains, consensus is the mechanism by which all nodes agree on a single version of the ledger state. Without it, a decentralized network falls apart: you'd have conflicting transaction histories, [double-spending](/double-spending-101/), and no way to determine which version is authoritative. Consensus algorithms solve this by providing cryptographic or economic guarantees that make dishonest behavior either computationally infeasible or financially irrational.
 
 ## Proof of Work (PoW)
 
-Bitcoin’s original mechanism, covered in [Understanding Proof of Work: A Technical Guide](/proof-of-work-pow-101/). Nodes (miners) compete to solve computationally difficult puzzles. The first to solve it broadcasts the solution, other nodes quickly verify it, and the winner gets to append the next block and claim the reward.
+Bitcoin's original mechanism, covered in [Understanding Proof of Work: A Technical Guide](/proof-of-work-pow-101/). Nodes (miners) compete to solve computationally difficult puzzles. The first to solve it broadcasts the solution, other nodes quickly verify it, and the winner gets to append the next block and claim the reward.
 
 **Strengths:** Extremely difficult to attack once a transaction is confirmed. No pre-existing trust required. Proven security model over 15+ years.
 
@@ -24,7 +24,7 @@ Bitcoin’s original mechanism, covered in [Understanding Proof of Work: A Techn
 
 ## Proof of Stake (PoS)
 
-Ethereum transitioned to this in 2022; see [Understanding Proof of Stake: A Beginner’s Guide](/proof-of-stake-pos-101/). Validators lock up cryptocurrency as collateral (“stake”). The network randomly selects validators weighted by stake size to propose and attest to new blocks. Validators who misbehave lose their stake.
+Ethereum transitioned to this in 2022; see [Understanding Proof of Stake: A Beginner's Guide](/proof-of-stake-pos-101/). Validators lock up cryptocurrency as collateral ("stake"). The network randomly selects validators weighted by stake size to propose and attest to new blocks. Validators who misbehave lose their stake.
 
 **Strengths:** Energy-efficient (99.95% less than PoW). Faster finality. Lower barrier to entry for validators. Economically sound: attacking costs you real money.
 
@@ -42,7 +42,7 @@ Validators are pre-approved, known entities that stake reputation rather than co
 
 ## Proof of History (PoH)
 
-Solana’s innovation. A validator periodically hashes its own output, creating a verifiable chronological record of events *before* they’re processed into blocks. This allows the network to order transactions without waiting for block times.
+Solana's innovation. A validator periodically hashes its own output, creating a verifiable chronological record of events *before* they're processed into blocks. This allows the network to order transactions without waiting for block times.
 
 **Strengths:** Enables very high throughput (hundreds of thousands of TPS theoretically). Fast settlement. Elegant solution to ordering in async networks.
 
@@ -61,7 +61,7 @@ Solana is the main example: PoH provides the ordering clock and its PoS rule (To
 
 **Finality:** Once the network reaches consensus, reverting transactions becomes economically or computationally impractical.
 
-**Liveness:** The network can make forward progress; it won’t get stuck.
+**Liveness:** The network can make forward progress; it won't get stuck.
 
 **Safety:** All honest nodes agree on the same ledger; the network never confirms two conflicting histories.
 

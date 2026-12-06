@@ -23,15 +23,15 @@ root        27  0.0  0.0      0     0 ?        S    Nov17   0:00 [migration/3]
 root        33  0.0  0.0      0     0 ?        S    Nov17   0:00 [migration/4]
 ```
 
-Each CPU gets one migration thread. There’s one `[migration/N]` thread per logical CPU on your system. These are kernel threads (notice the brackets in the COMM field and zero RSS).
+Each CPU gets one migration thread. There's one `[migration/N]` thread per logical CPU on your system. These are kernel threads (notice the brackets in the COMM field and zero RSS).
 
 ## How Migration Works
 
-The Linux kernel uses a layered approach to perform CPU migrations. When you call `sched_setaffinity()` to restrict a task to specific CPUs, or when the scheduler needs to move a running task, the kernel queues migration work to the appropriate CPU’s migration thread.
+The Linux kernel uses a layered approach to perform CPU migrations. When you call `sched_setaffinity()` to restrict a task to specific CPUs, or when the scheduler needs to move a running task, the kernel queues migration work to the appropriate CPU's migration thread.
 
 ### The Call Chain
 
-When a task needs to migrate (particularly if it’s currently running or in `TASK_WAKING` state), the kernel executes this call stack:
+When a task needs to migrate (particularly if it's currently running or in `TASK_WAKING` state), the kernel executes this call stack:
 
     stop_one_cpu()
       → cpu_stop_queue_work()
@@ -39,7 +39,7 @@ When a task needs to migrate (particularly if it’s currently running or in `TA
           → list_add_tail()         // Add work to queue
           → wake_up_process()       // Wake the migration thread
 
-The migration work gets packaged as a work item, added to the target CPU’s work queue, and the migration thread is awakened to process it.
+The migration work gets packaged as a work item, added to the target CPU's work queue, and the migration thread is awakened to process it.
 
 ### Practical Example
 
@@ -56,11 +56,11 @@ $ taskset -p -c 1-3 <pid>
 $ taskset -cp <pid>
 ```
 
-When taskset executes, it calls `sched_setaffinity()`, which triggers the kernel’s migration path we just described.
+When taskset executes, it calls `sched_setaffinity()`, which triggers the kernel's migration path we just described.
 
 ## Kernel Implementation
 
-Migration threads are created as per-CPU kernel threads using the `smp_hotplug_thread` mechanism. Here’s how the kernel structures them:
+Migration threads are created as per-CPU kernel threads using the `smp_hotplug_thread` mechanism. Here's how the kernel structures them:
 
 ``` c
 static struct smp_hotplug_thread cpu_stop_threads = {
@@ -94,7 +94,7 @@ early_initcall(cpu_stop_init);
 
 Each CPU gets its own `cpu_stopper` structure containing a spinlock and a work queue (`works` list). The thread function `cpu_stopper_thread()` continuously processes items from this queue in a loop, checking `thread_should_run()` to determine if work is pending.
 
-The spinlock protecting each CPU’s work queue prevents concurrent modifications. When a CPU’s stopper thread runs, it acquires the lock, executes pending work items serially, then releases the lock and potentially sleeps until awakened again.
+The spinlock protecting each CPU's work queue prevents concurrent modifications. When a CPU's stopper thread runs, it acquires the lock, executes pending work items serially, then releases the lock and potentially sleeps until awakened again.
 
 ## Initialization Sequence
 
@@ -118,13 +118,13 @@ The initialization order follows this sequence:
 - device
 - late
 
-Migration thread initialization happens during the “early” phase, ensuring per-CPU threads are available before the scheduler becomes fully active. This ordering is critical because the scheduler and task migration depend on these threads being ready.
+Migration thread initialization happens during the "early" phase, ensuring per-CPU threads are available before the scheduler becomes fully active. This ordering is critical because the scheduler and task migration depend on these threads being ready.
 
 ## Why This Design
 
 Using dedicated per-CPU migration threads provides several advantages:
 
-**Serialization**: Each CPU’s migration thread is single-threaded, preventing race conditions when modifying a CPU’s task queue. Without this, concurrent migration requests could corrupt scheduler data structures.
+**Serialization**: Each CPU's migration thread is single-threaded, preventing race conditions when modifying a CPU's task queue. Without this, concurrent migration requests could corrupt scheduler data structures.
 
 **Stop-machine safety**: The migration mechanism integrates with stop-machine, allowing the kernel to halt all CPUs when needed. This is essential for CPU hotplug operations (disabling CPU cores), live patching, and other operations requiring atomic consistency across cores.
 
@@ -191,14 +191,14 @@ High migration thread CPU usage often indicates the scheduler is frequently movi
 
 Other kernel daemon threads follow similar patterns. `softirqd`, `kworker`, and `ksoftirqd` all use `smp_hotplug_thread` registration to create per-CPU kernel threads that handle domain-specific work. Understanding migration threads gives you a template for how the kernel manages per-CPU coordination.
 
-The stopper thread also handles stop-machine work beyond just migration. When the kernel needs to synchronize all CPUs (for example, during live patching with kpatch or kgraft), work items are queued to each CPU’s stopper thread to ensure atomic execution across the system.
+The stopper thread also handles stop-machine work beyond just migration. When the kernel needs to synchronize all CPUs (for example, during live patching with kpatch or kgraft), work items are queued to each CPU's stopper thread to ensure atomic execution across the system.
 
 ## Implementation Across Kernel Versions
 
-The migration thread mechanism has remained largely stable from kernel 5.x through the current 6.x releases. Core concepts haven’t changed, though implementation details vary:
+The migration thread mechanism has remained largely stable from kernel 5.x through the current 6.x releases. Core concepts haven't changed, though implementation details vary:
 
 - **5.x kernels**: Used the classic stop-machine implementation with direct work queueing
-- **6.x kernels**: Integrated better with the scheduler’s load-balancing framework
+- **6.x kernels**: Integrated better with the scheduler's load-balancing framework
 - **6.10+**: Added further refinements to migration latency and CPU hotplug response times
 
 The fundamental architecture (per-CPU serialized work queues woken by the scheduler) remains consistent across all recent versions.

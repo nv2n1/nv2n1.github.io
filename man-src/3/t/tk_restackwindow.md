@@ -4,7 +4,7 @@ name: "tk_restackwindow"
 section: "3"
 letter: "t"
 url: "/docs/linux/man/3-tk_restackwindow/"
-description: "Tk_RestackWindow – Change a window’s position in the stacking order"
+description: "Tk_RestackWindow – Change a window's position in the stacking order"
 ---
 
 <p>Tk_RestackWindow &#8211; Change a window&#8217;s position in the stacking order </p>

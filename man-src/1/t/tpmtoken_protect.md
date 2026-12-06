@@ -5,7 +5,7 @@ name: "tpmtoken_protect"
 section: "1"
 letter: "t"
 url: "/docs/linux/man/1-tpmtoken_protect/"
-description: "tpmtoken_protect – encrypt or decrypt data using a symmetric key stored in the user’s TPM PKCS#11 data store"
+description: "tpmtoken_protect – encrypt or decrypt data using a symmetric key stored in the user's TPM PKCS#11 data store"
 ---
 
 <p>TPM Management &#8211; tpmtoken_protect<br/>

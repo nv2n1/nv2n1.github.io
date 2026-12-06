@@ -10,7 +10,7 @@ description: "llvm-lipo – LLVM tool for manipulating universal binaries"
 
 <p> llvm-lipo &#8211; LLVM tool for manipulating universal binaries </p>
 <h2>SYNOPSIS</h2>
-<p> <code>llvm-lipo</code> [<i>filenames…</i>] [<i>options</i>]</p>
+<p> <code>llvm-lipo</code> [<i>filenames...</i>] [<i>options</i>]</p>
 <h2>DESCRIPTION</h2>
 <p> <code>llvm-lipo</code> can create universal binaries from Mach-O files, extract regular object files from universal binaries, and display architecture information about both universal and regular files.</p>
 <h2>COMMANDS</h2>

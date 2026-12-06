@@ -15,7 +15,7 @@ SSH is essential for serious shared hosting management: it beats FTP by a mile a
 ## Major Providers with SSH Support
 
 **DreamHost**
-DreamHost has long supported SSH on shared hosting. You’ll need to enable shell access in your control panel. Once enabled, connect with `ssh username@your-domain.com`. They support key-based authentication, which is more secure than passwords.
+DreamHost has long supported SSH on shared hosting. You'll need to enable shell access in your control panel. Once enabled, connect with `ssh username@your-domain.com`. They support key-based authentication, which is more secure than passwords.
 
 **Bluehost**
 Bluehost provides SSH access on shared hosting plans. Enable it through their cPanel interface, then connect to your account hostname. They support both password and key authentication.
@@ -36,9 +36,9 @@ A2 Hosting explicitly advertises SSH access on all hosting tiers and supports bo
 
 **SSH Key Authentication**: If your provider supports it (most do), always use key-based authentication instead of passwords. Generate a keypair locally with `ssh-keygen -t ed25519` and upload the public key to your hosting account. This is dramatically more secure and works better for automation.
 
-**Shared vs. Dedicated Shells**: Some providers restrict shell access to specific users or limit what commands you can run. Confirm your provider doesn’t block common tools like git, composer, npm, or Python. Test before committing to a hosting service.
+**Shared vs. Dedicated Shells**: Some providers restrict shell access to specific users or limit what commands you can run. Confirm your provider doesn't block common tools like git, composer, npm, or Python. Test before committing to a hosting service.
 
-**SFTP as Alternative**: If your provider doesn’t support SSH, SFTP (SSH File Transfer Protocol) might still be available and runs over the SSH protocol. You can transfer files and automate backups with tools like `rsync` over SSH: `rsync -avz -e ssh local/path/ user@host:/remote/path/`.
+**SFTP as Alternative**: If your provider doesn't support SSH, SFTP (SSH File Transfer Protocol) might still be available and runs over the SSH protocol. You can transfer files and automate backups with tools like `rsync` over SSH: `rsync -avz -e ssh local/path/ user@host:/remote/path/`.
 
 **Common SSH Tasks on Shared Hosting**
 
@@ -73,11 +73,11 @@ crontab -e
 Avoid providers that:
 
 - Disable SSH entirely or charge extra for shell access
-- Don’t support key-based authentication
+- Don't support key-based authentication
 - Block essential development tools
 - Have restrictive firewall rules preventing connections to external services
 
-The landscape of shared hosting has shifted toward containerized and managed solutions. If you’re managing multiple sites or doing serious deployment work, consider a VPS at the same price point: you’ll have full control and fewer restrictions.
+The landscape of shared hosting has shifted toward containerized and managed solutions. If you're managing multiple sites or doing serious deployment work, consider a VPS at the same price point: you'll have full control and fewer restrictions.
 
 ## 2026 Best Practices and Advanced Techniques
 

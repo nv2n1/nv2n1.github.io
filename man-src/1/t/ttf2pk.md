@@ -5,7 +5,7 @@ name: "ttf2pk"
 section: "1"
 letter: "t"
 url: "/docs/linux/man/1-ttf2pk/"
-description: "ttf2pk – convert a TrueType font into TeX’s PK format"
+description: "ttf2pk – convert a TrueType font into TeX's PK format"
 ---
 
 <p> ttf2pk &#8211; convert a TrueType font into TeX&#8217;s PK format </p>

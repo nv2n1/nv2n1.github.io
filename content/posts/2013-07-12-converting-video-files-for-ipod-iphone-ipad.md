@@ -10,7 +10,7 @@ canonical: /converting-video-files-for-ipod-iphone-ipad/
 url: /converting-video-files-for-ipod-iphone-ipad/
 ---
 
-Modern iOS devices handle a wider range of video formats natively, but if you’re working with legacy formats or need specific encoding for compatibility, conversion is straightforward with ffmpeg. This guide covers converting common video formats (.wmv, .mpg, .mkv, .webm, etc.) to .mp4 format suitable for Apple devices.
+Modern iOS devices handle a wider range of video formats natively, but if you're working with legacy formats or need specific encoding for compatibility, conversion is straightforward with ffmpeg. This guide covers converting common video formats (.wmv, .mpg, .mkv, .webm, etc.) to .mp4 format suitable for Apple devices.
 
 ## Installing ffmpeg
 

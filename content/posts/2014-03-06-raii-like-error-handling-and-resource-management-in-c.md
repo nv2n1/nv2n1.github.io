@@ -145,7 +145,7 @@ void process_file(const char *filename)
 
 The cleanup attribute reduces boilerplate compared to explicit goto chains, but has tradeoffs:
 
-- **Portability**: GCC/Clang only. MSVC and other compilers don’t support it.
+- **Portability**: GCC/Clang only. MSVC and other compilers don't support it.
 - **Scope clarity**: Cleanup happens when variables go out of scope. Early returns in nested blocks can be less obvious than labeled cleanup points.
 - **Function signature**: The cleanup function must accept a pointer to the variable type. Incorrect signatures produce undefined behavior.
 
@@ -189,7 +189,7 @@ void read_config(const char *path)
 
 ## Testing and observing cleanup behavior
 
-Here’s a complete example demonstrating cleanup execution under various failure scenarios:
+Here's a complete example demonstrating cleanup execution under various failure scenarios:
 
 ``` c
 #include <stdio.h>

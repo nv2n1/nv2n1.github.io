@@ -24,9 +24,9 @@ The `enable_guc` module parameter controls GuC/HuC behavior:
 
 ## Why Pre-Gen11 Needs Special Handling
 
-Before Gen11 (Skylake, Kaby Lake, Coffee Lake, Whiskey Lake, Comet Lake), GuC and HuC support was either incomplete or problematic. The kernel team planned to change the default from explicit disable (`0`) to auto mode (`-1`), which would automatically enable these features on capable hardware. However, this would inadvertently activate GuC/HuC on older generations where they weren’t production-ready.
+Before Gen11 (Skylake, Kaby Lake, Coffee Lake, Whiskey Lake, Comet Lake), GuC and HuC support was either incomplete or problematic. The kernel team planned to change the default from explicit disable (`0`) to auto mode (`-1`), which would automatically enable these features on capable hardware. However, this would inadvertently activate GuC/HuC on older generations where they weren't production-ready.
 
-This patch ensures that even in auto mode, pre-Gen11 platforms skip GuC/HuC initialization entirely. Users on older hardware can still explicitly force enablement with `enable_guc=2` if they’re willing to accept the risks, but they won’t get these features accidentally.
+This patch ensures that even in auto mode, pre-Gen11 platforms skip GuC/HuC initialization entirely. Users on older hardware can still explicitly force enablement with `enable_guc=2` if they're willing to accept the risks, but they won't get these features accidentally.
 
 ## Code Changes
 
@@ -61,7 +61,7 @@ The key additions are:
 
 ## Practical Impact for Sysadmins
 
-If you’re managing systems with older Intel integrated graphics (Intel HD Graphics 630 and earlier), this patch doesn’t change anything if you already have `enable_guc=0` in your kernel parameters. However, if you plan to upgrade kernels where the default switches to auto mode, pre-Gen11 systems will maintain stable behavior.
+If you're managing systems with older Intel integrated graphics (Intel HD Graphics 630 and earlier), this patch doesn't change anything if you already have `enable_guc=0` in your kernel parameters. However, if you plan to upgrade kernels where the default switches to auto mode, pre-Gen11 systems will maintain stable behavior.
 
 For newer platforms (Gen11+, which includes Ice Lake, Tiger Lake, Alder Lake mobile and newer), auto mode will work as intended, providing GuC and HuC benefits without explicit configuration.
 
@@ -79,7 +79,7 @@ Look up your device ID on the <a href="https://01.org/linuxgraphics/documentatio
 dmesg | grep -i "gen\|gpu"
 ```
 
-You can also inspect the i915 module’s current configuration:
+You can also inspect the i915 module's current configuration:
 
 ``` bash
 cat /sys/module/i915/parameters/enable_guc
@@ -99,7 +99,7 @@ Then rebuild your initramfs and reboot. Monitor kernel logs for warnings or stab
 sudo journalctl -b -k | grep -i "guc\|huc"
 ```
 
-This patch exemplifies how kernel maintainers handle hardware capability detection: providing sensible defaults that don’t break older systems while allowing power users to opt into experimental features when needed.
+This patch exemplifies how kernel maintainers handle hardware capability detection: providing sensible defaults that don't break older systems while allowing power users to opt into experimental features when needed.
 
 ## 2026 Comprehensive Guide: Best Practices
 

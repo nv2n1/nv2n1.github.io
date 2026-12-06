@@ -10,7 +10,7 @@ canonical: /how-to-disable-the-email-notification-by-crond/
 url: /how-to-disable-the-email-notification-by-crond/
 ---
 
-By default, crond sends email notifications whenever a cron job produces output or encounters an error. For high-volume cron jobs or systems without a mail server, you’ll want to disable these notifications. To control cron's other environment variables, see [running cron jobs with environment variables](/run-cron-jobs-with-environmental-variables-for-an-account/).
+By default, crond sends email notifications whenever a cron job produces output or encounters an error. For high-volume cron jobs or systems without a mail server, you'll want to disable these notifications. To control cron's other environment variables, see [running cron jobs with environment variables](/run-cron-jobs-with-environmental-variables-for-an-account/).
 
 ## Redirect output to /dev/null
 
@@ -59,7 +59,7 @@ MAILTO=""
 
 ## Verify mail configuration
 
-If you’ve configured suppression but still receive emails, check whether crond can actually send mail. On many modern systems, no local mail server runs by default:
+If you've configured suppression but still receive emails, check whether crond can actually send mail. On many modern systems, no local mail server runs by default:
 
 ``` bash
 which sendmail
@@ -67,7 +67,7 @@ systemctl status postfix
 systemctl status exim4
 ```
 
-If no MTA is installed or running, crond can’t send notifications regardless of your settings. You can also check if your system has cronie (the modern cron daemon) which behaves the same as traditional crond:
+If no MTA is installed or running, crond can't send notifications regardless of your settings. You can also check if your system has cronie (the modern cron daemon) which behaves the same as traditional crond:
 
 ``` bash
 systemctl status crond

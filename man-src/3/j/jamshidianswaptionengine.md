@@ -5,7 +5,7 @@ name: "jamshidianswaptionengine"
 section: "3"
 letter: "j"
 url: "/docs/linux/man/3-jamshidianswaptionengine/"
-description: "ql/pricingengines/swaption/jamshidianswaptionengine.hpp – Swaption engine using Jamshidian’s decomposition."
+description: "ql/pricingengines/swaption/jamshidianswaptionengine.hpp – Swaption engine using Jamshidian's decomposition."
 ---
 
 <p> ql/pricingengines/swaption/jamshidianswaptionengine.hpp &#8211; Swaption engine using Jamshidian&#8217;s decomposition. </p>

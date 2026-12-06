@@ -5,7 +5,7 @@ name: "euare-instanceprofilelistbypath"
 section: "1"
 letter: "e"
 url: "/docs/linux/man/1-euare-instanceprofilelistbypath/"
-description: "euare-instanceprofilelistbypath – List your account’s instance profiles"
+description: "euare-instanceprofilelistbypath – List your account's instance profiles"
 ---
 
 <p> euare-instanceprofilelistbypath &#8211; List your account&#8217;s instance profiles</p>

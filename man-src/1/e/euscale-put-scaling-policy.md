@@ -5,7 +5,7 @@ name: "euscale-put-scaling-policy"
 section: "1"
 letter: "e"
 url: "/docs/linux/man/1-euscale-put-scaling-policy/"
-description: "euscale-put-scaling-policy – Create or update an auto-scaling group’s scaling policy"
+description: "euscale-put-scaling-policy – Create or update an auto-scaling group's scaling policy"
 ---
 
 <p> euscale-put-scaling-policy &#8211; Create or update an auto-scaling group&#8217;s scaling policy</p>

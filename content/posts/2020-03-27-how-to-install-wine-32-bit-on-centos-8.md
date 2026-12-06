@@ -10,7 +10,7 @@ canonical: /how-to-install-wine-32-bit-on-centos-8/
 url: /how-to-install-wine-32-bit-on-centos-8/
 ---
 
-RHEL and CentOS 8+ ship 64-bit only by default. Some Windows applications require 32-bit Wine or run better under it. Since the distribution repositories don’t provide prebuilt 32-bit Wine, you’ll need to compile from source. The process requires building 64-bit Wine first, then 32-bit, then rebuilding 64-bit to establish proper cross-architecture linking.
+RHEL and CentOS 8+ ship 64-bit only by default. Some Windows applications require 32-bit Wine or run better under it. Since the distribution repositories don't provide prebuilt 32-bit Wine, you'll need to compile from source. The process requires building 64-bit Wine first, then 32-bit, then rebuilding 64-bit to establish proper cross-architecture linking.
 
 ## Install Build Dependencies
 
@@ -141,7 +141,7 @@ Expected output:
     /usr/local/bin/wine: ELF 32-bit LSB executable, Intel 80386, version 1 (SYSV), dynamically linked
     /usr/local/bin/wine64: ELF 64-bit LSB executable, x86-64, version 1 (SYSV), dynamically linked
 
-If you only see 64-bit binaries or the file command shows neither as executable, the 32-bit build didn’t complete successfully. Check the `build32/config.log` for errors and verify all i686 dependencies installed.
+If you only see 64-bit binaries or the file command shows neither as executable, the 32-bit build didn't complete successfully. Check the `build32/config.log` for errors and verify all i686 dependencies installed.
 
 ## Running Windows Applications
 
@@ -213,7 +213,7 @@ cd dxvk
 ./setup_dxvk.sh install
 ```
 
-Alternatively, use Proton (Valve’s Wine fork) for gaming workloads, which includes DXVK and other enhancements by default.
+Alternatively, use Proton (Valve's Wine fork) for gaming workloads, which includes DXVK and other enhancements by default.
 
 ## Maintaining Your Build
 

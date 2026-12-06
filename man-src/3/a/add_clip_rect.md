@@ -5,7 +5,7 @@ name: "add_clip_rect"
 section: "3"
 letter: "a"
 url: "/docs/linux/man/3-add_clip_rect/"
-description: "add_clip_rect – Intersects a bitmap’s clipping rectangle with the given area. Allegro game programming library."
+description: "add_clip_rect – Intersects a bitmap's clipping rectangle with the given area. Allegro game programming library."
 ---
 
 <p> add_clip_rect &#8211; Intersects a bitmap&#8217;s clipping rectangle with the given area. Allegro game programming library.</p>

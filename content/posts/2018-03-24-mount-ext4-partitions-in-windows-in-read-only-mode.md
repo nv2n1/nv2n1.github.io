@@ -18,7 +18,7 @@ Ext4 is designed for Linux environments. Windows drivers lack complete understan
 
 ## Ext2Fsd
 
-**Ext2Fsd** is the most straightforward option for mounting ext4 in Windows. It’s a lightweight filesystem driver that supports ext2, ext3, and ext4 partitions.
+**Ext2Fsd** is the most straightforward option for mounting ext4 in Windows. It's a lightweight filesystem driver that supports ext2, ext3, and ext4 partitions.
 
 **Installation:**
 
@@ -31,7 +31,7 @@ Ext4 is designed for Linux environments. Windows drivers lack complete understan
 1.  Open Ext2Fsd
 2.  The drive list shows connected drives with ext4 partitions
 3.  Select your ext4 partition from the list
-4.  Check the “Read-only” checkbox before mounting
+4.  Check the "Read-only" checkbox before mounting
 5.  Click the mount button
 6.  The partition appears in Windows Explorer with read-only access
 7.  You can now browse files using standard Windows applications
@@ -53,7 +53,7 @@ This approach provides:
 - Better performance than third-party drivers
 - Access from both Windows (via `\\wsl.localhost\`) and Linux environments
 
-WSL2 is preferable if you’re running Windows 10 21H2 or later, as it avoids kernel-mode driver complexity.
+WSL2 is preferable if you're running Windows 10 21H2 or later, as it avoids kernel-mode driver complexity.
 
 ## DiskInternals Linux Reader
 
@@ -83,7 +83,7 @@ This approach requires Windows PowerShell and manual mounting but gives fine-gra
 - **Always use `-o ro` (read-only) flags** when mounting from any tool
 - **Verify the partition is ext4** before mounting: incorrect driver selection corrupts the disk
 - **Eject properly** through the Ext2Fsd GUI or `umount` command to flush any cached metadata
-- **Don’t mix tools**: mount a partition with only one driver at a time
+- **Don't mix tools**: mount a partition with only one driver at a time
 - **Keep Windows and ext4 on separate disks** whenever possible to avoid accidental writes
 
 ## Checking if a Partition is Ext4

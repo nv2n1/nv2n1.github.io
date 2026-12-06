@@ -41,7 +41,7 @@ description: "fanatic – fan bridge configuration and test wizard"
  +------------------------------------------------------+
 </dd></dl></pre>
 <p>For the example above, a /16 over /8 layout was chosen because that moves numbers in the dotted decimal notation in a way that is simpler to read. </p>
-<p> The overlay prefix is 8 bits. The underlay prefix takes the lower 16 bits of each host’s physical interface and shifts those left until hitting the least significant bit of the overlay (32-16-8=8). The result is, each interface of the host that is part of the Fan overlay gets a /24 (=8+16) slice of the Fan network. The 250.x.y.1 address is assigned to the fan-250 bridge on each host and would act as the <code>gateway</code> address of any container that runs within the overlay slice.</p>
+<p> The overlay prefix is 8 bits. The underlay prefix takes the lower 16 bits of each host's physical interface and shifts those left until hitting the least significant bit of the overlay (32-16-8=8). The result is, each interface of the host that is part of the Fan overlay gets a /24 (=8+16) slice of the Fan network. The 250.x.y.1 address is assigned to the fan-250 bridge on each host and would act as the <code>gateway</code> address of any container that runs within the overlay slice.</p>
 <h2>Command Syntax</h2>
 <p>Running <code>fanatic</code> with no arguments is equivalent to running <code>fanatic configure</code>.</p>
 <dl>

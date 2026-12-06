@@ -4,7 +4,7 @@ name: "audit_set_loginuid"
 section: "9"
 letter: "a"
 url: "/docs/linux/man/9-audit_set_loginuid/"
-description: "audit_set_loginuid – set current task’s audit_context loginuid"
+description: "audit_set_loginuid – set current task's audit_context loginuid"
 ---
 
 <p>audit_set_loginuid &#8211; set current task&#8217;s audit_context loginuid</p>

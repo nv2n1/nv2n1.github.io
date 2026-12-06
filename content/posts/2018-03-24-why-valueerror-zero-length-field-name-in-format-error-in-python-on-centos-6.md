@@ -11,7 +11,7 @@ url: /why-valueerror-zero-length-field-name-in-format-error-in-python-on-centos-
 ---
 
 \[md\]
-The error `ValueError: zero length field name in format` occurs when using implicit positional arguments in `.format()` strings with Python versions that don’t support this syntax.
+The error `ValueError: zero length field name in format` occurs when using implicit positional arguments in `.format()` strings with Python versions that don't support this syntax.
 
 \## The Problematic Code
 
@@ -23,7 +23,7 @@ This raises `ValueError: zero length field name in format` on older Python inter
 
 \## Why This Happens
 
-The `{}` syntax without explicit position numbers was introduced in Python 2.7 and Python 3.1. If your code runs on an older Python version (like Python 2.6 or earlier), the interpreter doesn’t recognize empty field names and raises this error.
+The `{}` syntax without explicit position numbers was introduced in Python 2.7 and Python 3.1. If your code runs on an older Python version (like Python 2.6 or earlier), the interpreter doesn't recognize empty field names and raises this error.
 
 You can verify your Python version:
 
@@ -51,7 +51,7 @@ This works on all Python versions that support `.format()` (Python 2.6+).
 
 \## Modern Approach: Use f-strings
 
-If you’re on Python 3.6 or later (which you should be in 2026), use f-strings instead: they’re cleaner and faster:
+If you're on Python 3.6 or later (which you should be in 2026), use f-strings instead: they're cleaner and faster:
 
 ```wp-block-code
 print(f'== {d} SPF')
@@ -77,7 +77,7 @@ print(f'{1000000:,}')  # 1,000,000 with comma separators
 
 \## When You Encounter This in Production
 
-If you’re maintaining legacy code that must run on Python 2.6 or 2.7, you have options:
+If you're maintaining legacy code that must run on Python 2.6 or 2.7, you have options:
 
 \*\*Use explicit positional arguments\*\*: safest for compatibility:
 
@@ -115,7 +115,7 @@ pyupgrade --py36-plus $(find . -name "*.py")
 
 \## Format String Syntax Comparison
 
-Here’s how the three formatting approaches compare:
+Here's how the three formatting approaches compare:
 
 \*\*Percent formatting (Python 1.x+):\*\*
 
@@ -141,11 +141,11 @@ Here’s how the three formatting approaches compare:
 f'Hello {name}, you are {age} years old'
 ```
 
-For new code in 2026, f-strings are the recommended approach. They’re more readable, have better performance than `.format()`, and support inline expressions that the other methods can’t match.
+For new code in 2026, f-strings are the recommended approach. They're more readable, have better performance than `.format()`, and support inline expressions that the other methods can't match.
 
 \## Performance Comparison
 
-f-strings are measurably faster than other formatting methods because they’re evaluated at compile time rather than runtime:
+f-strings are measurably faster than other formatting methods because they're evaluated at compile time rather than runtime:
 
 ```wp-block-code
 # Rough benchmark (Python 3.12)

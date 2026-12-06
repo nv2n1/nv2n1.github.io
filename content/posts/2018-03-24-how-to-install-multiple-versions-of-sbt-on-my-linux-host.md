@@ -10,7 +10,7 @@ canonical: /how-to-install-multiple-versions-of-sbt-on-my-linux-host/
 url: /how-to-install-multiple-versions-of-sbt-on-my-linux-host/
 ---
 
-When working with multiple Scala projects, you’ll often need different sbt versions. A project using sbt 1.9.x may not be compatible with sbt 0.13.x, and manually switching between system-wide installations becomes tedious and error-prone.
+When working with multiple Scala projects, you'll often need different sbt versions. A project using sbt 1.9.x may not be compatible with sbt 0.13.x, and manually switching between system-wide installations becomes tedious and error-prone.
 
 ## Using sbt-extras for automatic version detection
 
@@ -27,7 +27,7 @@ Ensure `~/bin` is in your `$PATH` before `/usr/bin`.
 
 **How it works:**
 
-sbt-extras reads your project’s `build.properties` file (in the `project/` directory) to determine which version to use. If no version is specified, it defaults to the latest available.
+sbt-extras reads your project's `build.properties` file (in the `project/` directory) to determine which version to use. If no version is specified, it defaults to the latest available.
 
 Example output from different projects in the same session:
 
@@ -84,14 +84,14 @@ sdk default sbt 1.9.8
 
 ## Troubleshooting version conflicts
 
-If sbt-extras doesn’t detect the correct version, verify `project/build.properties` exists and contains valid syntax:
+If sbt-extras doesn't detect the correct version, verify `project/build.properties` exists and contains valid syntax:
 
 ``` bash
 cat project/build.properties
 # Output: sbt.version=1.9.8
 ```
 
-For projects without `build.properties`, sbt-extras falls back to its configured default. Check which version you’re using:
+For projects without `build.properties`, sbt-extras falls back to its configured default. Check which version you're using:
 
 ``` bash
 sbt -version
@@ -106,8 +106,8 @@ rm -rf ~/.sbt/boot
 ## Best practices
 
 - Always commit `project/build.properties` to version control so team members use consistent versions
-- Use sbt-extras by default: it’s the standard in the Scala ecosystem
-- Document any version constraints in your project’s README
+- Use sbt-extras by default: it's the standard in the Scala ecosystem
+- Document any version constraints in your project's README
 - Test locally with the exact version specified before pushing to CI/CD pipelines
 
 ## Troubleshooting Common Issues

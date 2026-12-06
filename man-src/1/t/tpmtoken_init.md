@@ -5,7 +5,7 @@ name: "tpmtoken_init"
 section: "1"
 letter: "t"
 url: "/docs/linux/man/1-tpmtoken_init/"
-description: "tpmtoken_init – initialize the user’s TPM PKCS#11 data store"
+description: "tpmtoken_init – initialize the user's TPM PKCS#11 data store"
 ---
 
 <p>TPM Management &#8211; tpmtoken_init<br/>

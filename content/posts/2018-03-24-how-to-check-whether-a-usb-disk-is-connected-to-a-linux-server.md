@@ -10,7 +10,7 @@ canonical: /how-to-check-whether-a-usb-disk-is-connected-to-a-linux-server/
 url: /how-to-check-whether-a-usb-disk-is-connected-to-a-linux-server/
 ---
 
-When you’re managing a Linux server remotely over SSH, determining whether a USB drive has been connected requires checking kernel messages and device listings since you can’t visually inspect the hardware.
+When you're managing a Linux server remotely over SSH, determining whether a USB drive has been connected requires checking kernel messages and device listings since you can't visually inspect the hardware.
 
 ## Check dmesg for USB Detection Events
 
@@ -83,7 +83,7 @@ echo "=== Recent USB/SCSI Events ===" && dmesg | grep -i "usb\|scsi.*disk" | tai
 echo "" && echo "=== Current Block Devices ===" && lsblk -o NAME,SIZE,TYPE,RM,MOUNTPOINT
 ```
 
-This shows both the detection timeline and current device state. The combination reveals whether a device was detected recently and if it’s properly initialized.
+This shows both the detection timeline and current device state. The combination reveals whether a device was detected recently and if it's properly initialized.
 
 ## Identify Specific USB Device Details
 
@@ -93,7 +93,7 @@ For more granular information about USB devices, use `lsusb`:
 lsusb
 ```
 
-This lists all USB devices on the bus but doesn’t directly show which device file they’re mapped to. However, combine it with device properties:
+This lists all USB devices on the bus but doesn't directly show which device file they're mapped to. However, combine it with device properties:
 
 ``` bash
 udevadm info -q path -n /dev/sde
@@ -121,6 +121,6 @@ This blocks until a new device appears, making it useful for automation scripts.
 
 - Always run `lsblk` before and after USB insertion to clearly identify the new device
 - On multi-USB systems with many devices, use `dmesg` to correlate device insertion time with the block device assignment
-- The `RM` flag in `lsblk` is definitive for identifying removable media: don’t rely on device naming alone
+- The `RM` flag in `lsblk` is definitive for identifying removable media: don't rely on device naming alone
 - Never assume a device based on naming; always verify size and other properties match your expectations
-- If the USB device doesn’t appear after 10-15 seconds, check `dmesg` for errors like “device not responding” or “reset failed”
+- If the USB device doesn't appear after 10-15 seconds, check `dmesg` for errors like "device not responding" or "reset failed"

@@ -4,7 +4,7 @@ name: "tspi_context_loadkeybyblob"
 section: "3"
 letter: "t"
 url: "/docs/linux/man/3-tspi_context_loadkeybyblob/"
-description: "Tspi_Context_LoadKeyByBlob – load a key into the TPM using the key’s blob."
+description: "Tspi_Context_LoadKeyByBlob – load a key into the TPM using the key's blob."
 ---
 
 <p>TCG Software Stack Developers Reference<br/>

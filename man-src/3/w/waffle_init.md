@@ -4,7 +4,7 @@ name: "waffle_init"
 section: "3"
 letter: "w"
 url: "/docs/linux/man/3-waffle_init/"
-description: "waffle_init – Initialize waffle’s per-process global state"
+description: "waffle_init – Initialize waffle's per-process global state"
 ---
 
 <p>waffle_init &#8211; Initialize waffle&#8217;s per-process global state</p>

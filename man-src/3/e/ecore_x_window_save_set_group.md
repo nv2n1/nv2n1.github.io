@@ -4,7 +4,7 @@ name: "ecore_x_window_save_set_group"
 section: "3"
 letter: "e"
 url: "/docs/linux/man/3-ecore_x_window_save_set_group/"
-description: "X Window Change Save Set Functions – Functions that either inserts or deletes the specified window from the client’s save-set."
+description: "X Window Change Save Set Functions – Functions that either inserts or deletes the specified window from the client's save-set."
 ---
 
 <p>X Window Change Save Set Functions &#8211; Functions that either inserts or deletes the specified window from the client&#8217;s save-set. </p>

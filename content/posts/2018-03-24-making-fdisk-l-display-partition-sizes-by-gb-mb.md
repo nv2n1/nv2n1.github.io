@@ -10,7 +10,7 @@ canonical: /making-fdisk-l-display-partition-sizes-by-gb-mb/
 url: /making-fdisk-l-display-partition-sizes-by-gb-mb/
 ---
 
-`fdisk -l` displays partition information in sectors by default, which isn’t practical for most sysadmin tasks. While `fdisk` itself lacks options to change the unit display, `parted` shows partition sizes in GB/MB/KB automatically and is the better tool for this job.
+`fdisk -l` displays partition information in sectors by default, which isn't practical for most sysadmin tasks. While `fdisk` itself lacks options to change the unit display, `parted` shows partition sizes in GB/MB/KB automatically and is the better tool for this job.
 
 ## Using parted for readable partition output
 
@@ -32,7 +32,7 @@ This gives you output like:
      1      1049kB  1075MB  1074MB  fat32      primary  boot, esp
      2      1075MB  500GB   499GB   ext4       primary
 
-The output clearly shows sizes in GB, MB, or KB depending on what’s appropriate for each partition.
+The output clearly shows sizes in GB, MB, or KB depending on what's appropriate for each partition.
 
 ## Viewing a specific disk
 
@@ -75,7 +75,7 @@ lsblk -h
 lsblk -h /dev/sda
 ```
 
-This displays a tree view of all block devices with their sizes, mountpoints, and types. It’s particularly useful for understanding the relationship between physical disks and mounted filesystems.
+This displays a tree view of all block devices with their sizes, mountpoints, and types. It's particularly useful for understanding the relationship between physical disks and mounted filesystems.
 
 ## Scripting partition size checks
 

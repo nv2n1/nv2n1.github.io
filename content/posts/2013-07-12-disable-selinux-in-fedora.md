@@ -12,11 +12,11 @@ url: /disable-selinux-in-fedora/
 
 SELinux provides mandatory access controls that catch security violations most firewall and file permission rules miss. Before disabling it, exhaust other options: SELinux warnings often reveal real security problems worth understanding.
 
-That said, there are legitimate reasons to adjust SELinux: testing application behavior without policy violations, troubleshooting misbehaving software, or running systems where the overhead isn’t justified. You have three practical options: permissive mode (log without blocking), temporary disable, and permanent disable.
+That said, there are legitimate reasons to adjust SELinux: testing application behavior without policy violations, troubleshooting misbehaving software, or running systems where the overhead isn't justified. You have three practical options: permissive mode (log without blocking), temporary disable, and permanent disable.
 
 ## Switch to Permissive Mode
 
-Permissive mode logs policy violations without blocking operations. This is the safest approach if you’re troubleshooting because you get visibility into what SELinux would reject.
+Permissive mode logs policy violations without blocking operations. This is the safest approach if you're troubleshooting because you get visibility into what SELinux would reject.
 
 Edit `/etc/selinux/config`:
 
@@ -44,7 +44,7 @@ You can also verify the change before rebooting by checking what will be applied
 sudo getenforce
 ```
 
-This shows the current mode; reboot will move you to what’s configured in `/etc/selinux/config`.
+This shows the current mode; reboot will move you to what's configured in `/etc/selinux/config`.
 
 ## Temporarily Disable SELinux Without Rebooting
 
@@ -71,7 +71,7 @@ This persists only until reboot. If you reboot without changing `/etc/selinux/co
 
 ## Permanently Disable SELinux
 
-If you’re certain you don’t need SELinux, disable it permanently:
+If you're certain you don't need SELinux, disable it permanently:
 
 ``` bash
 sudo vi /etc/selinux/config
@@ -85,7 +85,7 @@ To:
 
     SELINUX=disabled
 
-Reboot for the change to apply. Disabling SELinux completely removes the kernel module from enforcement: it’s different from permissive mode, which still performs checks and logging.
+Reboot for the change to apply. Disabling SELinux completely removes the kernel module from enforcement: it's different from permissive mode, which still performs checks and logging.
 
 **Warning:** Some packages and systemd services expect SELinux to be available. Fully disabling it can cause unexpected behavior. Permissive mode is almost always preferable.
 
@@ -138,7 +138,7 @@ Policy name:                    targeted
 
 ## Reviewing SELinux Denials
 
-Before disabling SELinux, check what it’s actually blocking. Set it to permissive and examine the audit log:
+Before disabling SELinux, check what it's actually blocking. Set it to permissive and examine the audit log:
 
 ``` bash
 sudo grep -i denied /var/log/audit/audit.log | tail -20
@@ -150,4 +150,4 @@ Or use `ausearch`:
 sudo ausearch -m AVC -ts recent
 ```
 
-This shows recent access control violations. Many are harmless, but some reveal genuine misconfigurations in your application’s file permissions or process isolation. Understanding these denials often leads to a solution that doesn’t require disabling SELinux entirely.
+This shows recent access control violations. Many are harmless, but some reveal genuine misconfigurations in your application's file permissions or process isolation. Understanding these denials often leads to a solution that doesn't require disabling SELinux entirely.

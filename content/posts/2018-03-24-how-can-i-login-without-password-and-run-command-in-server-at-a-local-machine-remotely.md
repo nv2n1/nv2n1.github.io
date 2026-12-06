@@ -22,7 +22,7 @@ First, generate an ED25519 key pair on your local machine (A):
 ssh-keygen -t ed25519 -C "user@hostname" -f ~/.ssh/id_ed25519
 ```
 
-This creates `~/.ssh/id_ed25519` (private key) and `~/.ssh/id_ed25519.pub` (public key). Use ED25519 over RSA: it’s more secure and faster.
+This creates `~/.ssh/id_ed25519` (private key) and `~/.ssh/id_ed25519.pub` (public key). Use ED25519 over RSA: it's more secure and faster.
 
 ### Add Your Public Key to the Remote Server
 
@@ -32,9 +32,9 @@ The easiest method is `ssh-copy-id`, which handles file permissions correctly:
 ssh-copy-id -i ~/.ssh/id_ed25519.pub user@RemoteServer
 ```
 
-You’ll be prompted for the password once. This appends your public key to `~/.ssh/authorized_keys` on the remote server and sets proper permissions (700 for `.ssh`, 600 for `authorized_keys`).
+You'll be prompted for the password once. This appends your public key to `~/.ssh/authorized_keys` on the remote server and sets proper permissions (700 for `.ssh`, 600 for `authorized_keys`).
 
-If `ssh-copy-id` isn’t available, you can manually add the key:
+If `ssh-copy-id` isn't available, you can manually add the key:
 
 ``` bash
 cat ~/.ssh/id_ed25519.pub | ssh user@RemoteServer 'cat >> ~/.ssh/authorized_keys'
@@ -50,7 +50,7 @@ Test password-less login:
 ssh user@RemoteServer
 ```
 
-If successful, you’ll connect without entering a password.
+If successful, you'll connect without entering a password.
 
 ## Running Remote Commands
 
@@ -116,7 +116,7 @@ eval $(ssh-agent)
 ssh-add ~/.ssh/id_ed25519
 ```
 
-Now subsequent SSH commands won’t prompt for your passphrase within that shell session.
+Now subsequent SSH commands won't prompt for your passphrase within that shell session.
 
 For production servers, further harden SSH by disabling password authentication entirely in `/etc/ssh/sshd_config`:
 

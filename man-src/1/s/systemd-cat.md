@@ -5,7 +5,7 @@ name: "systemd-cat"
 section: "1"
 letter: "s"
 url: "/docs/linux/man/1-systemd-cat/"
-description: "systemd-cat – Connect a pipeline or program’s output with the journal"
+description: "systemd-cat – Connect a pipeline or program's output with the journal"
 ---
 
 <p> systemd-cat &#8211; Connect a pipeline or program&#8217;s output with the journal </p>

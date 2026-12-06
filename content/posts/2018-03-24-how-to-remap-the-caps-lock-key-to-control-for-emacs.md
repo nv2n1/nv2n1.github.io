@@ -19,31 +19,31 @@ Most modern desktop environments include a built-in option for this remapping.
 **GNOME (40+):**
 
 - Open Settings → Keyboard → Special Character Options
-- Toggle “Make Caps Lock an additional Control”
+- Toggle "Make Caps Lock an additional Control"
 
 **KDE Plasma:**
 
 - Open System Settings → Input Devices → Keyboard
 - Go to the Advanced tab and find the Caps Lock option
-- Select “Make Caps Lock an additional Control”
+- Select "Make Caps Lock an additional Control"
 
 **XFCE:**
 
 - Settings → Keyboard → Layout tab
-- Click “Layout Options” button
-- Under “Caps Lock behavior”, select “Make it an additional Control”
+- Click "Layout Options" button
+- Under "Caps Lock behavior", select "Make it an additional Control"
 
 This is the simplest approach and works across both X11 and Wayland. If your DE supports it, use this first.
 
 ## X11: setxkbmap (Recommended for X11)
 
-For X11 systems where DE settings don’t suffice, `setxkbmap` is cleaner than the older `xmodmap` approach:
+For X11 systems where DE settings don't suffice, `setxkbmap` is cleaner than the older `xmodmap` approach:
 
 ``` bash
 setxkbmap -option ctrl:nocaps
 ```
 
-Verify it’s active:
+Verify it's active:
 
 ``` bash
 setxkbmap -query
@@ -89,9 +89,9 @@ Hidden=false
 Name=Caps Lock Remapping
 ```
 
-## X11: xmodmap (Legacy, When setxkbmap Won’t Work)
+## X11: xmodmap (Legacy, When setxkbmap Won't Work)
 
-If `setxkbmap` doesn’t work for your keyboard layout, `xmodmap` provides lower-level control.
+If `setxkbmap` doesn't work for your keyboard layout, `xmodmap` provides lower-level control.
 
 First, find the Caps Lock keycode:
 
@@ -133,7 +133,7 @@ Verify the setting:
 localectl status
 ```
 
-If you want to also apply it to the current Wayland session immediately (on GNOME or KDE), also run through your DE’s Settings as shown above.
+If you want to also apply it to the current Wayland session immediately (on GNOME or KDE), also run through your DE's Settings as shown above.
 
 ## Testing and Troubleshooting
 
@@ -145,13 +145,13 @@ C-e   # Move to end of line
 C-k   # Kill to end of line
 ```
 
-**Settings don’t persist after reboot:**
+**Settings don't persist after reboot:**
 
 - Verify your script is executable: `ls -l ~/.xsession` or `ls -l ~/.Xmodmap`
 - Check that your shell is sourcing startup files: `echo $SHELL` and verify `~/.bashrc` sources `~/.bash_profile` if needed
 - For systemd user sessions, ensure `~/.config/autostart/` is correct and verify with `systemctl --user status graphical-session.target`
 
-**Changes don’t take effect immediately:**
+**Changes don't take effect immediately:**
 
 - Log out and back in, or restart your display server (`killall X` for X11, then log out)
 - For Wayland, changes from `localectl` require a full logout/login cycle
@@ -161,4 +161,4 @@ The keycode shown above (66) is standard for most keyboards, but ergonomic or in
 
 ## Muscle Memory Across Systems
 
-If you frequently switch between machines where Caps Lock isn’t remapped, expect a transition period. Muscle memory typically adapts within 2–4 weeks. Consider remapping on all your regular systems to avoid constant context-switching.
+If you frequently switch between machines where Caps Lock isn't remapped, expect a transition period. Muscle memory typically adapts within 2–4 weeks. Consider remapping on all your regular systems to avoid constant context-switching.

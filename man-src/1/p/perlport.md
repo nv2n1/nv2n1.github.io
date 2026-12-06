@@ -39,7 +39,7 @@ perlport - Writing portable Perl
 
 <h3>Newlines</h3>
 
- In most operating systems, lines in files are terminated by newlines. Just what is used as a newline may vary from OS to OS. Unix traditionally uses <tt>&quot;\012&quot;</tt>, one type of DOSish I/O uses <tt>&quot;\015\012&quot;</tt>, Mac OS uses <tt>&quot;\015&quot;</tt>, and z/OS uses <tt>&quot;\025&quot;</tt>. 
+ In most operating systems, lines in files are terminated by newlines. Just what is used as a newline may vary from OS to OS. Unix traditionally uses <tt>&quot;\012&quot;</tt>, one type of DOSish I/O uses <tt>&quot;\015\012&quot;</tt>, Mac OS uses <tt>&quot;\015&quot;</tt>, and z/OS uses <tt>&quot;\025&quot;</tt>. 
 
  Perl uses <tt>&quot;\n&quot;</tt> to represent the ``logical'' newline, where what is logical may depend on the platform in use. In MacPerl, <tt>&quot;\n&quot;</tt> always means <tt>&quot;\015&quot;</tt>. On EBCDIC platforms, <tt>&quot;\n&quot;</tt> could be <tt>&quot;\025&quot;</tt> or <tt>&quot;\045&quot;</tt>. In DOSish perls, <tt>&quot;\n&quot;</tt> usually means <tt>&quot;\012&quot;</tt>, but when accessing a file in ``text'' mode, perl uses the <tt>&quot;:crlf&quot;</tt> layer that translates it to (or from) <tt>&quot;\015\012&quot;</tt>, depending on whether you're reading or writing. Unix does the same thing on ttys in canonical mode. <tt>&quot;\015\012&quot;</tt> is commonly referred to as CRLF. 
 
@@ -49,7 +49,7 @@ perlport - Writing portable Perl
 
  Because of the ``text'' mode translation, DOSish perls have limitations in using <tt>&quot;seek&quot;</tt> and <tt>&quot;tell&quot;</tt> on a file accessed in ``text'' mode. Stick to <tt>&quot;seek&quot;</tt>-ing to locations you got from <tt>&quot;tell&quot;</tt> (and no others), and you are usually free to use <tt>&quot;seek&quot;</tt> and <tt>&quot;tell&quot;</tt> even in ``text'' mode. Using <tt>&quot;seek&quot;</tt> or <tt>&quot;tell&quot;</tt> or other file operations may be non-portable. If you use <tt>&quot;binmode&quot;</tt> on a file, however, you can usually <tt>&quot;seek&quot;</tt> and <tt>&quot;tell&quot;</tt> with arbitrary values safely. 
 
- A common misconception in socket programming is that <tt>&quot;\n eq \012&quot;</tt> everywhere. When using protocols such as common Internet protocols, <tt>&quot;\012&quot;</tt> and <tt>&quot;\015&quot;</tt> are called for specifically, and the values of the logical <tt>&quot;\n&quot;</tt> and <tt>&quot;\r&quot;</tt> (carriage return) are not reliable. 
+ A common misconception in socket programming is that <tt>&quot;\n eq \012&quot;</tt> everywhere. When using protocols such as common Internet protocols, <tt>&quot;\012&quot;</tt> and <tt>&quot;\015&quot;</tt> are called for specifically, and the values of the logical <tt>&quot;\n&quot;</tt> and <tt>&quot;\r&quot;</tt> (carriage return) are not reliable. 
 
  <pre>
     print $socket &quot;Hi there, client!\r\n&quot;;      # WRONG
@@ -152,11 +152,11 @@ $is_little_endian = unpack("h*", pack("s", 1)) = ~ / ^1 / ;
 
  Most platforms these days structure files in a hierarchical fashion. So, it is reasonably safe to assume that all platforms support the notion of a ``path'' to uniquely identify a file on the system. How that path is really written, though, differs considerably. 
 
- Although similar, file path specifications differ between Unix, Windows, Mac OS, OS/2, VMS, VOS, RISC OS, and probably others. Unix, for example, is one of the few OSes that has the elegant idea of a single root directory. 
+ Although similar, file path specifications differ between Unix, Windows, Mac OS, OS/2, VMS, VOS, RISC OS, and probably others. Unix, for example, is one of the few OSes that has the elegant idea of a single root directory. 
 
  DOS, OS/2, VMS, VOS, and Windows can work similarly to Unix with <tt>&quot;/&quot;</tt> as path separator, or in their own idiosyncratic ways (such as having several root directories and various ``unrooted'' device files such NIL: and LPT:). 
 
- Mac OS 9 and earlier used <tt>&quot;:&quot;</tt> as a path separator instead of <tt>&quot;/&quot;</tt>. 
+ Mac OS 9 and earlier used <tt>&quot;:&quot;</tt> as a path separator instead of <tt>&quot;/&quot;</tt>. 
 
  The filesystem may support neither hard links (<tt>&quot;link&quot;</tt>) nor symbolic links (<tt>&quot;symlink&quot;</tt>, <tt>&quot;readlink&quot;</tt>, <tt>&quot;lstat&quot;</tt>). 
 
@@ -166,7 +166,7 @@ $is_little_endian = unpack("h*", pack("s", 1)) = ~ / ^1 / ;
 
  VOS perl can emulate Unix filenames with <tt>&quot;/&quot;</tt> as path separator. The native pathname characters greater-than, less-than, number-sign, and percent-sign are always accepted. 
 
- RISC OS perl can emulate Unix filenames with <tt>&quot;/&quot;</tt> as path separator, or go native and use <tt>&quot;.&quot;</tt> for path separator and <tt>&quot;:&quot;</tt> to signal filesystems and disk names. 
+ RISC OS perl can emulate Unix filenames with <tt>&quot;/&quot;</tt> as path separator, or go native and use <tt>&quot;.&quot;</tt> for path separator and <tt>&quot;:&quot;</tt> to signal filesystems and disk names. 
 
  Don't assume Unix filesystem access semantics: that read, write, and execute are all the permissions there are, and even if they exist, that their semantics (for example what do <tt>&quot;r&quot;</tt>, <tt>&quot;w&quot;</tt>, and <tt>&quot;x&quot;</tt> mean on a directory) are the Unix ones. The various Unix/POSIX compatibility layers usually try to make interfaces like <tt>&quot;chmod&quot;</tt> work, but sometimes there simply is no good mapping. 
 
@@ -751,7 +751,7 @@ if (chr(169) eq 'z') {
 
  Note that <tt>&quot;&quot;ADFS::HardDisk.$.File&quot; ne 'ADFS::HardDisk.$.File'&quot;</tt> and that the second stage of <tt>&quot;$&quot;</tt> interpolation in regular expressions will fall foul of the <tt>$.</tt> variable if scripts are not careful. 
 
- Logical paths specified by system variables containing comma-separated search lists are also allowed; hence <tt>&quot;System:Modules&quot;</tt> is a valid filename, and the filesystem will prefix <tt>&quot;Modules&quot;</tt> with each section of <tt>&quot;System$Path&quot;</tt> until a name is made that points to an object on disk. Writing to a new file <tt>&quot;System:Modules&quot;</tt> would be allowed only if <tt>&quot;System$Path&quot;</tt> contains a single item list. The filesystem will also expand system variables in filenames if enclosed in angle brackets, so <tt>&quot;&lt;System$Dir&gt;.Modules&quot;</tt> would look for the file <tt>&quot;$ENV{'System$Dir'} . 'Modules'&quot;</tt>. The obvious implication of this is that <b>fully qualified filenames can start with </b>&quot;&lt;&gt;&quot; and the three-argument form of <tt>&quot;open&quot;</tt> should always be used. 
+ Logical paths specified by system variables containing comma-separated search lists are also allowed; hence <tt>&quot;System:Modules&quot;</tt> is a valid filename, and the filesystem will prefix <tt>&quot;Modules&quot;</tt> with each section of <tt>&quot;System$Path&quot;</tt> until a name is made that points to an object on disk. Writing to a new file <tt>&quot;System:Modules&quot;</tt> would be allowed only if <tt>&quot;System$Path&quot;</tt> contains a single item list. The filesystem will also expand system variables in filenames if enclosed in angle brackets, so <tt>&quot;&lt;System$Dir&gt;.Modules&quot;</tt> would look for the file <tt>&quot;$ENV{'System$Dir'} . 'Modules'&quot;</tt>. The obvious implication of this is that <b>fully qualified filenames can start with </b>&quot;&lt;&gt;&quot; and the three-argument form of <tt>&quot;open&quot;</tt> should always be used. 
 
  Because <tt>&quot;.&quot;</tt> was in use as a directory separator and filenames could not be assumed to be unique after 10 characters, Acorn implemented the C compiler to strip the trailing <tt>&quot;.c&quot;</tt> <tt>&quot;.h&quot;</tt> <tt>&quot;.s&quot;</tt> and <tt>&quot;.o&quot;</tt> suffix from filenames specified in source code and store the respective files in subdirectories named after the suffix. Hence files are translated: 
 
@@ -774,7 +774,7 @@ if (chr(169) eq 'z') {
 
  Extensions and XS are, in theory, buildable by anyone using free tools. In practice, many don't, as users of the Acorn platform are used to binary distributions. MakeMaker does run, but no available make currently copes with MakeMaker's makefiles; even if and when this should be fixed, the lack of a Unix-like shell will cause problems with makefile rules, especially lines of the form <tt>&quot;cd sdbm &amp;&amp; make all&quot;</tt>, and anything using quoting. 
 
- ``RISC OS'' is the proper name for the operating system, but the value in <tt>$^O</tt> is ``riscos'' (because we don't like shouting).
+ ``RISC OS'' is the proper name for the operating system, but the value in <tt>$^O</tt> is ``riscos'' (because we don't like shouting).
 
 <h3>Other perls</h3>
 
@@ -797,7 +797,7 @@ OS $ ^ O $Config
 </dd><dt>&bull;
 </dt><dd> A free perl5-based PERL.NLM for Novell Netware is available in precompiled binary and source code form from &lt;<a rel="nofollow" HREF="http://www.novell.com/">http://www.novell.com/</a>&gt; as well as from CPAN.
 </dd><dt>&bull;
-</dt><dd> Plan 9, <i></i><i>README</i><i>.plan9</i></dd></dl>
+</dt><dd> Plan 9, <i></i><i>README</i><i>.plan9</i></dd></dl>
 
 <h2>FUNCTION IMPLEMENTATIONS</h2>
 
@@ -815,44 +815,44 @@ OS $ ^ O $Config
 <dt>-X
 </dt><dd> (Win32) <tt>&quot;-w&quot;</tt> only inspects the read-only file attribute (FILE_ATTRIBUTE_READONLY), which determines whether the directory can be deleted, not whether it can be written to. Directories always have read and write access unless denied by discretionary access control lists (DACLs). 
  (VMS) <tt>&quot;-r&quot;</tt>, <tt>&quot;-w&quot;</tt>, <tt>&quot;-x&quot;</tt>, and <tt>&quot;-o&quot;</tt> tell whether the file is accessible, which may not reflect UIC-based file protections. 
- (RISC OS) <tt>&quot;-s&quot;</tt> by name on an open file will return the space reserved on disk, rather than the current extent. <tt>&quot;-s&quot;</tt> on an open filehandle returns the current size. 
- (Win32, VMS, RISC OS) <tt>&quot;-R&quot;</tt>, <tt>&quot;-W&quot;</tt>, <tt>&quot;-X&quot;</tt>, <tt>&quot;-O&quot;</tt> are indistinguishable from <tt>&quot;-r&quot;</tt>, <tt>&quot;-w&quot;</tt>, <tt>&quot;-x&quot;</tt>, <tt>&quot;-o&quot;</tt>. 
- (Win32, VMS, RISC OS) <tt>&quot;-g&quot;</tt>, <tt>&quot;-k&quot;</tt>, <tt>&quot;-l&quot;</tt>, <tt>&quot;-u&quot;</tt>, <tt>&quot;-A&quot;</tt> are not particularly meaningful. 
- (VMS, RISC OS) <tt>&quot;-p&quot;</tt> is not particularly meaningful. 
+ (RISC OS) <tt>&quot;-s&quot;</tt> by name on an open file will return the space reserved on disk, rather than the current extent. <tt>&quot;-s&quot;</tt> on an open filehandle returns the current size. 
+ (Win32, VMS, RISC OS) <tt>&quot;-R&quot;</tt>, <tt>&quot;-W&quot;</tt>, <tt>&quot;-X&quot;</tt>, <tt>&quot;-O&quot;</tt> are indistinguishable from <tt>&quot;-r&quot;</tt>, <tt>&quot;-w&quot;</tt>, <tt>&quot;-x&quot;</tt>, <tt>&quot;-o&quot;</tt>. 
+ (Win32, VMS, RISC OS) <tt>&quot;-g&quot;</tt>, <tt>&quot;-k&quot;</tt>, <tt>&quot;-l&quot;</tt>, <tt>&quot;-u&quot;</tt>, <tt>&quot;-A&quot;</tt> are not particularly meaningful. 
+ (VMS, RISC OS) <tt>&quot;-p&quot;</tt> is not particularly meaningful. 
  (VMS) <tt>&quot;-d&quot;</tt> is true if passed a device spec without an explicit directory. 
  (Win32) <tt>&quot;-x&quot;</tt> (or <tt>&quot;-X&quot;</tt>) determine if a file ends in one of the executable suffixes. <tt>&quot;-S&quot;</tt> is meaningless. 
- (RISC OS) <tt>&quot;-x&quot;</tt> (or <tt>&quot;-X&quot;</tt>) determine if a file has an executable file type.
+ (RISC OS) <tt>&quot;-x&quot;</tt> (or <tt>&quot;-X&quot;</tt>) determine if a file has an executable file type.
 </dd><dt>alarm
 </dt><dd> (Win32) Emulated using timers that must be explicitly polled whenever Perl wants to dispatch ``safe signals'' and therefore cannot interrupt blocking system calls.
 </dd><dt>atan2
 </dt><dd> (Tru64, HP-UX 10.20) Due to issues with various CPUs, math libraries, compilers, and standards, results for <tt>&quot;atan2&quot;</tt> may vary depending on any combination of the above. Perl attempts to conform to the Open Group/IEEE standards for the results returned from <tt>&quot;atan2&quot;</tt>, but cannot force the issue if the system Perl is run on does not allow it. 
  The current version of the standards for <tt>&quot;atan2&quot;</tt> is available at &lt;<a rel="nofollow" HREF="http://www.opengroup.org/onlinepubs/009695399/functions/atan2.html">http://www.opengroup.org/onlinepubs/009695399/functions/atan2.html</a>&gt;.
 </dd><dt>binmode
-</dt><dd> (RISC OS) Meaningless. 
+</dt><dd> (RISC OS) Meaningless. 
  (VMS) Reopens file and restores pointer; if function fails, underlying filehandle may be closed, or pointer may be in a different position. 
  (Win32) The value returned by <tt>&quot;tell&quot;</tt> may be affected after the call, and the filehandle may be flushed.
 </dd><dt>chmod
 </dt><dd> (Win32) Only good for changing ``owner'' read-write access; ``group'' and ``other'' bits are meaningless. 
- (RISC OS) Only good for changing ``owner'' and ``other'' read-write access. 
+ (RISC OS) Only good for changing ``owner'' and ``other'' read-write access. 
  (VOS) Access permissions are mapped onto VOS access-control list changes. 
  (Cygwin) The actual permissions set depend on the value of the <tt>&quot;CYGWIN&quot;</tt> variable in the SYSTEM environment settings. 
  (Android) Setting the exec bit on some locations (generally <i>/sdcard</i>) will return true but not actually set the bit. 
  (VMS) A mode argument of zero sets permissions to the user's default permission mask rather than disabling all permissions.
 </dd><dt>chown
-</dt><dd> (Plan 9, RISC OS) Not implemented. 
+</dt><dd> (Plan 9, RISC OS) Not implemented. 
  (Win32) Does nothing, but won't fail. 
  (VOS) A little funky, because VOS's notion of ownership is a little funky.
 </dd><dt>chroot
-</dt><dd> (Win32, VMS, Plan 9, RISC OS, VOS) Not implemented.
+</dt><dd> (Win32, VMS, Plan 9, RISC OS, VOS) Not implemented.
 </dd><dt>crypt
 </dt><dd> (Win32) May not be available if library or source was not provided when building perl. 
  (Android) Not implemented.
 </dd><dt>dbmclose
-</dt><dd> (VMS, Plan 9, VOS) Not implemented.
+</dt><dd> (VMS, Plan 9, VOS) Not implemented.
 </dd><dt>dbmopen
-</dt><dd> (VMS, Plan 9, VOS) Not implemented.
+</dt><dd> (VMS, Plan 9, VOS) Not implemented.
 </dd><dt>dump
-</dt><dd> (RISC OS) Not useful. 
+</dt><dd> (RISC OS) Not useful. 
  (Cygwin, Win32) Not supported. 
  (VMS) Invokes VMS debugger.
 </dd><dt>exec
@@ -872,33 +872,33 @@ POSIX::_exit(0);
 </dt><dd> (Win32) Not implemented. 
  (VMS) Some functions available based on the version of VMS.
 </dd><dt>flock
-</dt><dd> (VMS, RISC OS, VOS) Not implemented.
+</dt><dd> (VMS, RISC OS, VOS) Not implemented.
 </dd><dt>fork
-</dt><dd> (AmigaOS, RISC OS, VMS) Not implemented. 
+</dt><dd> (AmigaOS, RISC OS, VMS) Not implemented. 
  (Win32) Emulated using multiple interpreters. See perlfork. 
  (SunOS, Solaris, HP-UX) Does not automatically flush output handles on some platforms.
 </dd><dt>getlogin
-</dt><dd> (RISC OS) Not implemented.
+</dt><dd> (RISC OS) Not implemented.
 </dd><dt>getpgrp
-</dt><dd> (Win32, VMS, RISC OS) Not implemented.
+</dt><dd> (Win32, VMS, RISC OS) Not implemented.
 </dd><dt>getppid
-</dt><dd> (Win32, RISC OS) Not implemented.
+</dt><dd> (Win32, RISC OS) Not implemented.
 </dd><dt>getpriority
-</dt><dd> (Win32, VMS, RISC OS, VOS) Not implemented.
+</dt><dd> (Win32, VMS, RISC OS, VOS) Not implemented.
 </dd><dt>getpwnam
 </dt><dd> (Win32) Not implemented. 
- (RISC OS) Not useful.
+ (RISC OS) Not useful.
 </dd><dt>getgrnam
-</dt><dd> (Win32, VMS, RISC OS) Not implemented.
+</dt><dd> (Win32, VMS, RISC OS) Not implemented.
 </dd><dt>getnetbyname
-</dt><dd> (Android, Win32, Plan 9) Not implemented.
+</dt><dd> (Android, Win32, Plan 9) Not implemented.
 </dd><dt>getpwuid
 </dt><dd> (Win32) Not implemented. 
- (RISC OS) Not useful.
+ (RISC OS) Not useful.
 </dd><dt>getgrgid
-</dt><dd> (Win32, VMS, RISC OS) Not implemented.
+</dt><dd> (Win32, VMS, RISC OS) Not implemented.
 </dd><dt>getnetbyaddr
-</dt><dd> (Android, Win32, Plan 9) Not implemented.
+</dt><dd> (Android, Win32, Plan 9) Not implemented.
 </dd><dt>getprotobynumber
 </dt><dd> (Android) Not implemented.
 </dd><dt>getpwent
@@ -906,40 +906,40 @@ POSIX::_exit(0);
 </dd><dt>getgrent
 </dt><dd> (Android, Win32, VMS) Not implemented.
 </dd><dt>gethostbyname
-</dt><dd> (Irix 5) <tt>&quot;gethostbyname('localhost')&quot;</tt> does not work everywhere: you may have to use <tt>&quot;gethostbyname('127.0.0.1')&quot;</tt>.
+</dt><dd> (Irix 5) <tt>&quot;gethostbyname('localhost')&quot;</tt> does not work everywhere: you may have to use <tt>&quot;gethostbyname('127.0.0.1')&quot;</tt>.
 </dd><dt>gethostent
 </dt><dd> (Win32) Not implemented.
 </dd><dt>getnetent
-</dt><dd> (Android, Win32, Plan 9) Not implemented.
+</dt><dd> (Android, Win32, Plan 9) Not implemented.
 </dd><dt>getprotoent
-</dt><dd> (Android, Win32, Plan 9) Not implemented.
+</dt><dd> (Android, Win32, Plan 9) Not implemented.
 </dd><dt>getservent
-</dt><dd> (Win32, Plan 9) Not implemented.
+</dt><dd> (Win32, Plan 9) Not implemented.
 </dd><dt>seekdir
 </dt><dd> (Android) Not implemented.
 </dd><dt>sethostent
-</dt><dd> (Android, Win32, Plan 9, RISC OS) Not implemented.
+</dt><dd> (Android, Win32, Plan 9, RISC OS) Not implemented.
 </dd><dt>setnetent
-</dt><dd> (Win32, Plan 9, RISC OS) Not implemented.
+</dt><dd> (Win32, Plan 9, RISC OS) Not implemented.
 </dd><dt>setprotoent
-</dt><dd> (Android, Win32, Plan 9, RISC OS) Not implemented.
+</dt><dd> (Android, Win32, Plan 9, RISC OS) Not implemented.
 </dd><dt>setservent
-</dt><dd> (Plan 9, Win32, RISC OS) Not implemented.
+</dt><dd> (Plan 9, Win32, RISC OS) Not implemented.
 </dd><dt>endpwent
 </dt><dd> (Win32) Not implemented. 
  (Android) Either not implemented or a no-op.
 </dd><dt>endgrent
-</dt><dd> (Android, RISC OS, VMS, Win32) Not implemented.
+</dt><dd> (Android, RISC OS, VMS, Win32) Not implemented.
 </dd><dt>endhostent
 </dt><dd> (Android, Win32) Not implemented.
 </dd><dt>endnetent
-</dt><dd> (Android, Win32, Plan 9) Not implemented.
+</dt><dd> (Android, Win32, Plan 9) Not implemented.
 </dd><dt>endprotoent
-</dt><dd> (Android, Win32, Plan 9) Not implemented.
+</dt><dd> (Android, Win32, Plan 9) Not implemented.
 </dd><dt>endservent
-</dt><dd> (Plan 9, Win32) Not implemented.
+</dt><dd> (Plan 9, Win32) Not implemented.
 </dd><dt>getsockopt
-</dt><dd> (Plan 9) Not implemented.
+</dt><dd> (Plan 9) Not implemented.
 </dd><dt>glob
 </dt><dd> This operator is implemented via the <tt>&quot;File::Glob&quot;</tt> extension on most platforms. See File::Glob for portability information.
 </dd><dt>gmtime
@@ -948,21 +948,21 @@ POSIX::_exit(0);
 </dd><dt>ioctl
 </dt><dd> (VMS) Not implemented. 
  (Win32) Available only for socket handles, and it does what the <tt>&quot;ioctlsocket()&quot;</tt> call in the Winsock API does. 
- (RISC OS) Available only for socket handles.
+ (RISC OS) Available only for socket handles.
 </dd><dt>kill
-</dt><dd> (RISC OS) Not implemented, hence not useful for taint checking. 
+</dt><dd> (RISC OS) Not implemented, hence not useful for taint checking. 
  (Win32) <tt>&quot;kill&quot;</tt> doesn't send a signal to the identified process like it does on Unix platforms. Instead <tt>&quot;kill($sig, $pid)&quot;</tt> terminates the process identified by <tt>$pid</tt>, and makes it exit immediately with exit status <tt>$sig</tt>. As in Unix, if <tt>$sig</tt> is 0 and the specified process exists, it returns true without actually terminating it. 
  (Win32) <tt>&quot;kill(-9, $pid)&quot;</tt> will terminate the process specified by <tt>$pid</tt> and recursively all child processes owned by it. This is different from the Unix semantics, where the signal will be delivered to all processes in the same process group as the process specified by <tt>$pid</tt>. 
  (VMS) A pid of -1 indicating all processes on the system is not currently supported.
 </dd><dt>link
-</dt><dd> (RISC OS, VOS) Not implemented. 
+</dt><dd> (RISC OS, VOS) Not implemented. 
  (AmigaOS) Link count not updated because hard links are not quite that hard (They are sort of half-way between hard and soft links). 
  (Win32) Hard links are implemented on Win32 under NTFS only. They are natively supported on Windows 2000 and later. On Windows NT they are implemented using the Windows POSIX subsystem support and the Perl process will need Administrator or Backup Operator privileges to create hard links. 
  (VMS) Available on 64 bit OpenVMS 8.2 and later.
 </dd><dt>localtime
 </dt><dd> <tt>&quot;localtime&quot;</tt> has the same range as ``gmtime'', but because time zone rules change, its accuracy for historical and future times may degrade but usually by no more than an hour.
 </dd><dt>lstat
-</dt><dd> (RISC OS) Not implemented. 
+</dt><dd> (RISC OS) Not implemented. 
  (Win32) Return values (especially for device and inode) may be bogus.
 </dd><dt>msgctl
 </dt><dd>
@@ -971,37 +971,37 @@ POSIX::_exit(0);
 </dd><dt>msgsnd
 </dt><dd>
 </dd><dt>msgrcv
-</dt><dd> (Android, Win32, VMS, Plan 9, RISC OS, VOS) Not implemented.
+</dt><dd> (Android, Win32, VMS, Plan 9, RISC OS, VOS) Not implemented.
 </dd><dt>open
-</dt><dd> (RISC OS) Open modes <tt>&quot;|-&quot;</tt> and <tt>&quot;-|&quot;</tt> are unsupported. 
+</dt><dd> (RISC OS) Open modes <tt>&quot;|-&quot;</tt> and <tt>&quot;-|&quot;</tt> are unsupported. 
  (SunOS, Solaris, HP-UX) Opening a process does not automatically flush output handles on some platforms. 
  (Win32) Both of modes <tt>&quot;|-&quot;</tt> and <tt>&quot;-|&quot;</tt> are supported, but the list form is emulated since the Win32 API <b>CreateProcess()</b> accepts a simple string rather than an array of arguments. This may have security implications for your code.
 </dd><dt>readlink
-</dt><dd> (Win32, VMS, RISC OS) Not implemented.
+</dt><dd> (Win32, VMS, RISC OS) Not implemented.
 </dd><dt>rename
 </dt><dd> (Win32) Can't move directories between directories on different logical volumes.
 </dd><dt>rewinddir
 </dt><dd> (Win32) Will not cause <tt>&quot;readdir&quot;</tt> to re-read the directory stream. The entries already read before the <tt>&quot;rewinddir&quot;</tt> call will just be returned again from a cache buffer.
 </dd><dt>select
 </dt><dd> (Win32, VMS) Only implemented on sockets. 
- (RISC OS) Only reliable on sockets. 
+ (RISC OS) Only reliable on sockets. 
  Note that the <tt>&quot;select FILEHANDLE&quot;</tt> form is generally portable.
 </dd><dt>semctl
 </dt><dd>
 </dd><dt>semget
 </dt><dd>
 </dd><dt>semop
-</dt><dd> (Android, Win32, VMS, RISC OS) Not implemented.
+</dt><dd> (Android, Win32, VMS, RISC OS) Not implemented.
 </dd><dt>setgrent
-</dt><dd> (Android, VMS, Win32, RISC OS) Not implemented.
+</dt><dd> (Android, VMS, Win32, RISC OS) Not implemented.
 </dd><dt>setpgrp
-</dt><dd> (Win32, VMS, RISC OS, VOS) Not implemented.
+</dt><dd> (Win32, VMS, RISC OS, VOS) Not implemented.
 </dd><dt>setpriority
-</dt><dd> (Win32, VMS, RISC OS, VOS) Not implemented.
+</dt><dd> (Win32, VMS, RISC OS, VOS) Not implemented.
 </dd><dt>setpwent
-</dt><dd> (Android, Win32, RISC OS) Not implemented.
+</dt><dd> (Android, Win32, RISC OS) Not implemented.
 </dd><dt>setsockopt
-</dt><dd> (Plan 9) Not implemented.
+</dt><dd> (Plan 9) Not implemented.
 </dd><dt>shmctl
 </dt><dd>
 </dd><dt>shmget
@@ -1009,33 +1009,33 @@ POSIX::_exit(0);
 </dd><dt>shmread
 </dt><dd>
 </dd><dt>shmwrite
-</dt><dd> (Android, Win32, VMS, RISC OS) Not implemented.
+</dt><dd> (Android, Win32, VMS, RISC OS) Not implemented.
 </dd><dt>sleep
 </dt><dd> (Win32) Emulated using synchronization functions such that it can be interrupted by <tt>&quot;alarm&quot;</tt>, and limited to a maximum of 4294967 seconds, approximately 49 days.
 </dd><dt>socketpair
-</dt><dd> (RISC OS) Not implemented. 
+</dt><dd> (RISC OS) Not implemented. 
  (VMS) Available on 64 bit OpenVMS 8.2 and later.
 </dd><dt>stat
 </dt><dd> Platforms that do not have <tt>&quot;rdev&quot;</tt>, <tt>&quot;blksize&quot;</tt>, or <tt>&quot;blocks&quot;</tt> will return these as <tt>''</tt>, so numeric comparison or manipulation of these fields may cause 'not numeric' warnings. 
- (Mac OS X) <tt>&quot;ctime&quot;</tt> not supported on UFS. 
+ (Mac OS X) <tt>&quot;ctime&quot;</tt> not supported on UFS. 
  (Win32) <tt>&quot;ctime&quot;</tt> is creation time instead of inode change time. 
  (Win32) <tt>&quot;dev&quot;</tt> and <tt>&quot;ino&quot;</tt> are not meaningful. 
  (VMS) <tt>&quot;dev&quot;</tt> and <tt>&quot;ino&quot;</tt> are not necessarily reliable. 
- (RISC OS) <tt>&quot;mtime&quot;</tt>, <tt>&quot;atime&quot;</tt> and <tt>&quot;ctime&quot;</tt> all return the last modification time. <tt>&quot;dev&quot;</tt> and <tt>&quot;ino&quot;</tt> are not necessarily reliable. 
+ (RISC OS) <tt>&quot;mtime&quot;</tt>, <tt>&quot;atime&quot;</tt> and <tt>&quot;ctime&quot;</tt> all return the last modification time. <tt>&quot;dev&quot;</tt> and <tt>&quot;ino&quot;</tt> are not necessarily reliable. 
  (OS/2) <tt>&quot;dev&quot;</tt>, <tt>&quot;rdev&quot;</tt>, <tt>&quot;blksize&quot;</tt>, and <tt>&quot;blocks&quot;</tt> are not available. <tt>&quot;ino&quot;</tt> is not meaningful and will differ between stat calls on the same file. 
  (Cygwin) Some versions of cygwin when doing a <tt>&quot;stat(&quot;foo&quot;)&quot;</tt> and not finding it may then attempt to <tt>&quot;stat(&quot;foo.exe&quot;)&quot;</tt>. 
  (Win32) <tt>&quot;stat&quot;</tt> needs to open the file to determine the link count and update attributes that may have been changed through hard links. Setting <tt>&quot;${^WIN32_SLOPPY_STAT}&quot;</tt> to a true value speeds up <tt>&quot;stat&quot;</tt> by not performing this operation.
 </dd><dt>symlink
-</dt><dd> (Win32, RISC OS) Not implemented. 
+</dt><dd> (Win32, RISC OS) Not implemented. 
  (VMS) Implemented on 64 bit VMS 8.3. VMS requires the symbolic link to be in Unix syntax if it is intended to resolve to a valid path.
 </dd><dt>syscall
-</dt><dd> (Win32, VMS, RISC OS, VOS) Not implemented.
+</dt><dd> (Win32, VMS, RISC OS, VOS) Not implemented.
 </dd><dt>sysopen
-</dt><dd> (Mac OS, OS/390) The traditional <tt>0</tt>, <tt>1</tt>, and <tt>2</tt> MODEs are implemented with different numeric values on some systems. The flags exported by <tt>&quot;Fcntl&quot;</tt> (<tt>&quot;O_RDONLY&quot;</tt>, <tt>&quot;O_WRONLY&quot;</tt>, <tt>&quot;O_RDWR&quot;</tt>) should work everywhere though.
+</dt><dd> (Mac OS, OS/390) The traditional <tt>0</tt>, <tt>1</tt>, and <tt>2</tt> MODEs are implemented with different numeric values on some systems. The flags exported by <tt>&quot;Fcntl&quot;</tt> (<tt>&quot;O_RDONLY&quot;</tt>, <tt>&quot;O_WRONLY&quot;</tt>, <tt>&quot;O_RDWR&quot;</tt>) should work everywhere though.
 </dd><dt>system
 </dt><dd> (Win32) As an optimization, may not call the command shell specified in <tt>$ENV{PERL5SHELL}</tt>. <tt>&quot;system(1, @args)&quot;</tt> spawns an external process and immediately returns its process designator, without waiting for it to terminate. Return value may be used subsequently in <tt>&quot;wait&quot;</tt> or <tt>&quot;waitpid&quot;</tt>. Failure to <tt>&quot;spawn()&quot;</tt> a subprocess is indicated by setting <tt>$?</tt> to <tt>&quot;255 &lt;&lt; 8&quot;</tt>. <tt>$?</tt> is set in a way compatible with Unix (i.e. the exit status of the subprocess is obtained by <tt>&quot;$? &gt;&gt; 8&quot;</tt>, as described in the documentation). 
  Note that the list form of <b>system()</b> is emulated since the Win32 API <b>CreateProcess()</b> accepts a simple string rather than an array of command-line arguments. This may have security implications for your code. 
- (RISC OS) There is no shell to process metacharacters, and the native standard is to pass a command line terminated by ``\n'' ``\r'' or ``\0'' to the spawned program. Redirection such as <tt>&quot;&gt; foo&quot;</tt> is performed (if at all) by the run time library of the spawned program. <tt>&quot;system LIST&quot;</tt> will call the Unix emulation library's <tt>&quot;exec&quot;</tt> emulation, which attempts to provide emulation of the stdin, stdout, stderr in force in the parent, provided the child program uses a compatible version of the emulation library. <tt>&quot;system SCALAR&quot;</tt> will call the native command line directly and no such emulation of a child Unix program will occur. Mileage <b>will</b> vary. 
+ (RISC OS) There is no shell to process metacharacters, and the native standard is to pass a command line terminated by ``\n'' ``\r'' or ``\0'' to the spawned program. Redirection such as <tt>&quot;&gt; foo&quot;</tt> is performed (if at all) by the run time library of the spawned program. <tt>&quot;system LIST&quot;</tt> will call the Unix emulation library's <tt>&quot;exec&quot;</tt> emulation, which attempts to provide emulation of the stdin, stdout, stderr in force in the parent, provided the child program uses a compatible version of the emulation library. <tt>&quot;system SCALAR&quot;</tt> will call the native command line directly and no such emulation of a child Unix program will occur. Mileage <b>will</b> vary. 
  (Win32) <tt>&quot;system LIST&quot;</tt> without the use of indirect object syntax (<tt>&quot;system PROGRAM LIST&quot;</tt>) may fall back to trying the shell if the first <tt>&quot;spawn()&quot;</tt> fails. 
  (SunOS, Solaris, HP-UX) Does not automatically flush output handles on some platforms. 
  (VMS) As with Win32, <tt>&quot;system(1, @args)&quot;</tt> spawns an external process and immediately returns its process designator without waiting for the process to terminate. In this case the return value may be used subsequently in <tt>&quot;wait&quot;</tt> or <tt>&quot;waitpid&quot;</tt>. Otherwise the return value is POSIX-like (shifted up by 8 bits), which only allows room for a made-up value derived from the severity bits of the native 32-bit condition code (unless overridden by <tt>&quot;use vmsish 'status'&quot;</tt>). If the native condition code is one that has a POSIX value encoded, the POSIX value will be decoded to extract the expected exit value. For more details see ``$?'' in perlvms.
@@ -1043,7 +1043,7 @@ POSIX::_exit(0);
 </dt><dd> (Android) Not implemented.
 </dd><dt>times
 </dt><dd> (Win32) ``Cumulative'' times will be bogus. On anything other than Windows NT or Windows 2000, ``system'' time will be bogus, and ``user'' time is actually the time returned by the <tt>&quot;clock()&quot;</tt> function in the C runtime library. 
- (RISC OS) Not useful.
+ (RISC OS) Not useful.
 </dd><dt>truncate
 </dt><dd> (Older versions of VMS) Not implemented. 
  (VOS) Truncation to same-or-shorter lengths only. 
@@ -1052,13 +1052,13 @@ POSIX::_exit(0);
 </dt><dd> Returns <tt>&quot;undef&quot;</tt> where unavailable. 
  (AmigaOS) <tt>&quot;umask&quot;</tt> works but the correct permissions are set only when the file is finally closed.
 </dd><dt>utime
-</dt><dd> (VMS, RISC OS) Only the modification time is updated. 
+</dt><dd> (VMS, RISC OS) Only the modification time is updated. 
  (Win32) May not behave as expected. Behavior depends on the C runtime library's implementation of <tt>&quot;utime()&quot;</tt>, and the filesystem being used. The FAT filesystem typically does not support an ``access time'' field, and it may limit timestamps to a granularity of two seconds.
 </dd><dt>wait
 </dt><dd>
 </dd><dt>waitpid
 </dt><dd> (Win32) Can only be applied to process handles returned for processes spawned using <tt>&quot;system(1, ...)&quot;</tt> or pseudo processes created with <tt>&quot;fork&quot;</tt>. 
- (RISC OS) Not useful.</dd></dl>
+ (RISC OS) Not useful.</dd></dl>
 
 <h2>Supported Platforms</h2>
 

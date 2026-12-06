@@ -4,7 +4,7 @@ name: "zzip_tell"
 section: "3"
 letter: "z"
 url: "/docs/linux/man/3-zzip_tell/"
-description: "zzip_tell, zzip_tell32 – …"
+description: "zzip_tell, zzip_tell32 – ..."
 ---
 
 <p>zzip_tell, zzip_tell32 &#8211; &#8230;</p>

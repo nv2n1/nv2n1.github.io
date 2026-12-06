@@ -4,7 +4,7 @@ name: "deb-changelog"
 section: "5"
 letter: "d"
 url: "/docs/linux/man/5-deb-changelog/"
-description: "deb-changelog – dpkg source packages’ changelog file format"
+description: "deb-changelog – dpkg source packages' changelog file format"
 ---
 
 <p>deb-changelog &#8211; dpkg source packages&#8217; changelog file format</p>

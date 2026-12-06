@@ -10,11 +10,11 @@ canonical: /q2a-how-to-enable-sina-weibo-and-tencent-qq-account-log-in/
 url: /q2a-how-to-enable-sina-weibo-and-tencent-qq-account-log-in/
 ---
 
-Question2Answer supports third-party authentication through social login plugins. Here’s how to set up Sina Weibo and Tencent QQ login integration.
+Question2Answer supports third-party authentication through social login plugins. Here's how to set up Sina Weibo and Tencent QQ login integration.
 
 ### Prerequisites
 
-You’ll need:
+You'll need:
 
 - A Question2Answer installation (v1.8.x or later)
 - Admin access to your Q2A instance
@@ -40,7 +40,7 @@ You’ll need:
 
 The recommended approach is using a maintained social login plugin compatible with modern Q2A versions:
 
-1.  Download a Q2A social login plugin (search the Q2A plugin repository for “social” or “OAuth”)
+1.  Download a Q2A social login plugin (search the Q2A plugin repository for "social" or "OAuth")
 2.  Extract the plugin files to your Q2A `qa-plugins/` directory
 3.  Log in as admin and navigate to **Admin \> Plugins**
 4.  Find the social login plugin and click to activate it
@@ -51,7 +51,7 @@ The recommended approach is using a maintained social login plugin compatible wi
 
 ### Configuration
 
-In the plugin admin panel, you’ll typically need to set:
+In the plugin admin panel, you'll typically need to set:
 
     Weibo App Key: [your_weibo_app_key]
     Weibo App Secret: [your_weibo_app_secret]
@@ -88,7 +88,7 @@ After saving, login buttons for Weibo and QQ should appear on your Q2A login pag
 Since plugin availability changes, check these resources:
 
 - Official Q2A Plugin Repository: <a href="https://question2answer.org/plugins" rel="nofollow noopener" target="_blank"></a><a href="https://question2answer.org/plugins" rel="nofollow noopener" target="_blank">https://question2answer.org/plugins</a>
-- GitHub repositories tagged with “Question2Answer” and “social login”
+- GitHub repositories tagged with "Question2Answer" and "social login"
 - Community forums at <a href="https://question2answer.org/questions" rel="nofollow noopener" target="_blank"></a><a href="https://question2answer.org/questions" rel="nofollow noopener" target="_blank">https://question2answer.org/questions</a>
 
 Look for plugins updated within the past year to ensure compatibility with current Q2A versions.

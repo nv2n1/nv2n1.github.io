@@ -5,7 +5,7 @@ name: "darktable-generate-cache"
 section: "1"
 letter: "d"
 url: "/docs/linux/man/1-darktable-generate-cache/"
-description: "darktable-generate-cache – update darktable’s thumbnail cache"
+description: "darktable-generate-cache – update darktable's thumbnail cache"
 ---
 
 <p> darktable-generate-cache &#8211; update darktable&#8217;s thumbnail cache </p>

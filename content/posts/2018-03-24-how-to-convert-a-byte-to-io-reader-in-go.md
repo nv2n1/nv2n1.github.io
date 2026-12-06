@@ -10,7 +10,7 @@ canonical: /how-to-convert-a-byte-to-io-reader-in-go/
 url: /how-to-convert-a-byte-to-io-reader-in-go/
 ---
 
-Go’s `io.Reader` interface is fundamental to working with streams of data. When you have a byte slice and need to pass it to a function expecting an `io.Reader`, the standard library provides straightforward solutions.
+Go's `io.Reader` interface is fundamental to working with streams of data. When you have a byte slice and need to pass it to a function expecting an `io.Reader`, the standard library provides straightforward solutions.
 
 ## Using bytes.NewReader
 
@@ -39,7 +39,7 @@ func main() {
 }
 ```
 
-`bytes.NewReader` returns a `*bytes.Reader` that implements `io.Reader`. It’s efficient: no copying occurs; the reader maintains an internal position and reads from the original slice.
+`bytes.NewReader` returns a `*bytes.Reader` that implements `io.Reader`. It's efficient: no copying occurs; the reader maintains an internal position and reads from the original slice.
 
 ## Using bytes.NewBuffer
 
@@ -102,7 +102,7 @@ func main() {
 
 ## Handling Large Data
 
-For large byte slices, avoid unnecessary copies. `bytes.NewReader` doesn’t copy the data: it reads directly from the slice. If you’re building data incrementally, use `bytes.Buffer`:
+For large byte slices, avoid unnecessary copies. `bytes.NewReader` doesn't copy the data: it reads directly from the slice. If you're building data incrementally, use `bytes.Buffer`:
 
 ``` go
 package main
@@ -168,7 +168,7 @@ func main() {
 
 ## Summary
 
-For most cases, reach for `bytes.NewReader()` when you have a byte slice and need an `io.Reader`. It’s zero-copy, efficient, and idiomatic Go. Use `bytes.NewBuffer` when you need mutability or when assembling data from multiple sources.
+For most cases, reach for `bytes.NewReader()` when you have a byte slice and need an `io.Reader`. It's zero-copy, efficient, and idiomatic Go. Use `bytes.NewBuffer` when you need mutability or when assembling data from multiple sources.
 
 ## 2026 Comprehensive Guide: Best Practices
 

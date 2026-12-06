@@ -10,7 +10,7 @@ canonical: /how-to-save-putty-profiles-sessions/
 url: /how-to-save-putty-profiles-sessions/
 ---
 
-PuTTY stores session configurations in the Windows Registry. If you’re migrating to a new computer, setting up multiple workstations, or just want a backup, here’s how to export and backup your PuTTY sessions.
+PuTTY stores session configurations in the Windows Registry. If you're migrating to a new computer, setting up multiple workstations, or just want a backup, here's how to export and backup your PuTTY sessions.
 
 ## Export from Windows Registry
 
@@ -67,11 +67,11 @@ To convert existing registry sessions to INI format for PuTTY Portable:
 
 1.  Install PuTTY Portable
 2.  Export your registry sessions as described above
-3.  Use a conversion tool like `putty-session2ini` to transform the .reg data into PuTTY Portable’s format
+3.  Use a conversion tool like `putty-session2ini` to transform the .reg data into PuTTY Portable's format
 
 ## Convert PuTTY Sessions to OpenSSH Config
 
-If you’re migrating from Windows/PuTTY to Linux/macOS with OpenSSH, convert your sessions:
+If you're migrating from Windows/PuTTY to Linux/macOS with OpenSSH, convert your sessions:
 
 ```wp-block-code
 # Install the conversion tool
@@ -110,7 +110,7 @@ Schedule this with Windows Task Scheduler for automatic daily or weekly backups.
 
 ## Using WinSCP Instead
 
-WinSCP can import PuTTY sessions directly and stores its own sessions in an INI file, making them easier to back up and portable. If you use both tools, consider managing sessions through WinSCP and launching PuTTY from WinSCP’s interface.
+WinSCP can import PuTTY sessions directly and stores its own sessions in an INI file, making them easier to back up and portable. If you use both tools, consider managing sessions through WinSCP and launching PuTTY from WinSCP's interface.
 
 ## Using PowerShell for Export
 
@@ -132,7 +132,7 @@ Get-ChildItem $regPath | ForEach-Object {
 
 ## Migrating to OpenSSH on Windows
 
-Windows 10 and 11 include OpenSSH natively. If you’re moving away from PuTTY, convert your sessions to the SSH config format:
+Windows 10 and 11 include OpenSSH natively. If you're moving away from PuTTY, convert your sessions to the SSH config format:
 
 ```wp-block-code
 # Windows SSH config location: C:\Users\YourName\.ssh\config

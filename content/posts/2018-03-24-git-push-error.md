@@ -10,16 +10,16 @@ canonical: /git-push-error/
 url: /git-push-error/
 ---
 
-A 403 Forbidden error when running `git push` means your credentials aren’t valid or you lack permission to access the repository. This is one of the most common Git frustrations, but it’s usually fixable once you understand what’s actually happening. The CentOS 6/7 variant of this error is covered in [git push error under CentOS](/git-push-error-under-centos-6-7/).
+A 403 Forbidden error when running `git push` means your credentials aren't valid or you lack permission to access the repository. This is one of the most common Git frustrations, but it's usually fixable once you understand what's actually happening. The CentOS 6/7 variant of this error is covered in [git push error under CentOS](/git-push-error-under-centos-6-7/).
 
 ## Why 403 Errors Happen
 
 - Your authentication method has expired or been revoked
 - Your GitHub Personal Access Token (PAT) has insufficient permissions or is outdated
-- You’re using HTTPS with stored credentials that no longer work
-- You don’t have write access to the repository
+- You're using HTTPS with stored credentials that no longer work
+- You don't have write access to the repository
 - The repository is archived or your organization has restricted your access
-- SSH key permissions are incorrect or the key isn’t in your agent
+- SSH key permissions are incorrect or the key isn't in your agent
 
 ## Diagnose the Problem
 
@@ -61,7 +61,7 @@ First, verify your SSH setup works:
 ssh -T git@github.com
 ```
 
-If you get `Permission denied (publickey)`, you need to generate or add an SSH key. Generate a new key if you don’t have one:
+If you get `Permission denied (publickey)`, you need to generate or add an SSH key. Generate a new key if you don't have one:
 
 ``` bash
 ssh-keygen -t ed25519 -C "your_email@example.com"
@@ -108,11 +108,11 @@ If you need to use HTTPS (common in CI/CD pipelines), use a Personal Access Toke
 Generate a token on GitHub:
 
 1.  Go to Settings → Developer settings → Personal access tokens → Tokens (classic)
-2.  Click “Generate new token”
+2.  Click "Generate new token"
 3.  Give it a descriptive name
 4.  Select the `repo` scope for full repository access (or `public_repo` if the repo is public)
 5.  Set an expiration date (90 days or less is recommended)
-6.  Click “Generate token” and copy it immediately: you won’t see it again
+6.  Click "Generate token" and copy it immediately: you won't see it again
 
 Update your remote if needed:
 
@@ -141,7 +141,7 @@ git config --global credential.helper osxkeychain
 git config --global credential.helper manager
 ```
 
-On your next push, you’ll be prompted for username and password. Use your GitHub username and paste the PAT as the password.
+On your next push, you'll be prompted for username and password. Use your GitHub username and paste the PAT as the password.
 
 ## Solution 3: Clear Cached Credentials
 
@@ -153,7 +153,7 @@ If you have old or invalid credentials cached, clear them:
 rm ~/.git-credentials
 ```
 
-**Using Git’s credential helper:**
+**Using Git's credential helper:**
 
 ``` bash
 git credential reject
@@ -170,12 +170,12 @@ Go to Control Panel → Credential Manager → Windows Credentials and remove Gi
 
 If you own the repository but still get 403:
 
-- Check that the repository isn’t archived (archived repos are read-only)
-- Verify your GitHub organization hasn’t restricted your access
-- Confirm you have at least “Write” or “Maintain” access in repository settings
-- If using a deploy key, ensure it has “Allow write access” enabled
+- Check that the repository isn't archived (archived repos are read-only)
+- Verify your GitHub organization hasn't restricted your access
+- Confirm you have at least "Write" or "Maintain" access in repository settings
+- If using a deploy key, ensure it has "Allow write access" enabled
 
-If you’re pushing to someone else’s repository, you need:
+If you're pushing to someone else's repository, you need:
 
 - Direct write access, OR
 - A pull request (if you have read access only)
@@ -205,8 +205,8 @@ Replace `main` with your actual branch name if different. A successful push show
 - Run `git remote -v` and confirm the URL is correct
 - Test authentication independently (`ssh -T git@github.com` or `git credential fill`)
 - Check that your SSH key has the right permissions (600 for private key, 700 for `~/.ssh`)
-- Verify the token/key hasn’t expired
+- Verify the token/key hasn't expired
 - Confirm you have write access to the repository
 - Try a different branch or a fresh clone to rule out local config issues
 
-SSH is the long-term solution if you’re working regularly with Git. It’s more secure, doesn’t require token management, and works the same way across all platforms once configured.
+SSH is the long-term solution if you're working regularly with Git. It's more secure, doesn't require token management, and works the same way across all platforms once configured.

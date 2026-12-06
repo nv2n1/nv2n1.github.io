@@ -5,7 +5,7 @@ name: "tp-magic-config"
 section: "1"
 letter: "t"
 url: "/docs/linux/man/1-tp-magic-config/"
-description: "tp-magic-config — Helps creating ‘Magic’ tool plugins for Tux Paint(1)"
+description: "tp-magic-config — Helps creating 'Magic' tool plugins for Tux Paint(1)"
 ---
 
 <p> tp-magic-config &#8212; Helps creating &#8216;Magic&#8217; tool plugins for Tux Paint(1) </p>

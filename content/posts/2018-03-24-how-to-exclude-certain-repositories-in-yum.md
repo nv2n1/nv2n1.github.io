@@ -10,7 +10,7 @@ canonical: /how-to-exclude-certain-repositories-in-yum/
 url: /how-to-exclude-certain-repositories-in-yum/
 ---
 
-You’ll sometimes need to exclude specific repositories from package operations: typically when multiple repos provide the same package, mirror connectivity is unreliable, or you want to force installation from a trusted source. The `--disablerepo` flag lets you skip repos on a per-command basis.
+You'll sometimes need to exclude specific repositories from package operations: typically when multiple repos provide the same package, mirror connectivity is unreliable, or you want to force installation from a trusted source. The `--disablerepo` flag lets you skip repos on a per-command basis.
 
 ## Basic syntax
 
@@ -48,7 +48,7 @@ dnf --disablerepo=google-* update
 
 ## Permanent repository disabling
 
-For persistent exclusions, edit `/etc/yum.repos.d/` config files directly instead of using the flag every time. Find the repo’s config file and set `enabled=0`:
+For persistent exclusions, edit `/etc/yum.repos.d/` config files directly instead of using the flag every time. Find the repo's config file and set `enabled=0`:
 
 ``` bash
 cat /etc/yum.repos.d/google-chrome.repo

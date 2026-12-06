@@ -5,7 +5,7 @@ name: "sa-awl"
 section: "1"
 letter: "s"
 url: "/docs/linux/man/1-sa-awl/"
-description: "sa-awl – examine and manipulate SpamAssassin’s auto-whitelist db"
+description: "sa-awl – examine and manipulate SpamAssassin's auto-whitelist db"
 ---
 
 <p> sa-awl &#8211; examine and manipulate SpamAssassin&#8217;s auto-whitelist db </p>

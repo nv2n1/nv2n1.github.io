@@ -10,7 +10,7 @@ canonical: /why-are-keys-overlap-in-sst-files-at-level-0-in-leveldb-system/
 url: /why-are-keys-overlap-in-sst-files-at-level-0-in-leveldb-system/
 ---
 
-LevelDB allows key ranges to overlap across SSTables in Level 0, unlike higher levels where overlaps are eliminated through compaction. This design choice is fundamental to LevelDB’s write performance and is worth understanding in detail.
+LevelDB allows key ranges to overlap across SSTables in Level 0, unlike higher levels where overlaps are eliminated through compaction. This design choice is fundamental to LevelDB's write performance and is worth understanding in detail.
 
 ## Why Level 0 Allows Overlaps
 
@@ -25,7 +25,7 @@ The critical insight: each memtable flush happens independently and sequentially
 
 ## How Overlaps Occur in Practice
 
-Here’s a concrete example:
+Here's a concrete example:
 
 **First batch of writes:** 2, 9, 1, 3, 9, 8
 
@@ -42,7 +42,7 @@ Now Level 0 contains overlapping ranges:
 - SSTable \#1 covers keys \[1–9\]
 - SSTable \#2 covers keys \[1–90\]
 
-Both files contain the key “1” and “2” with potentially different values: that’s the overlap.
+Both files contain the key "1" and "2" with potentially different values: that's the overlap.
 
 ## How Compaction Resolves Overlaps
 

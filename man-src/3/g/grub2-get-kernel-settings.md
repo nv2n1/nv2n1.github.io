@@ -5,7 +5,7 @@ name: "grub2-get-kernel-settings"
 section: "3"
 letter: "g"
 url: "/docs/linux/man/3-grub2-get-kernel-settings/"
-description: "grub-get-kernel-settings — Evaluate the system’s kernel installation settings for use while making a grub configuration file."
+description: "grub-get-kernel-settings — Evaluate the system's kernel installation settings for use while making a grub configuration file."
 ---
 
 <p> <code>grub-get-kernel-settings</code> &#8212; Evaluate the system&#8217;s kernel installation settings for use while making a grub configuration file. </p>

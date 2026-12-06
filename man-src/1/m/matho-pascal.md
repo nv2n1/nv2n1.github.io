@@ -5,7 +5,7 @@ name: "matho-pascal"
 section: "1"
 letter: "m"
 url: "/docs/linux/man/1-matho-pascal/"
-description: "matho-pascal – display Pascal’s triangle"
+description: "matho-pascal – display Pascal's triangle"
 ---
 
 <p> matho-pascal &#8211; display Pascal&#8217;s triangle</p>

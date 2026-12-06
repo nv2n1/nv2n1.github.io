@@ -34,7 +34,7 @@ sudo apt install nodejs
 
 This installs both `node` and `npm`. The `node` command works directly without requiring a separate legacy package.
 
-## Using Ubuntu’s Default Repositories
+## Using Ubuntu's Default Repositories
 
 If you prefer to avoid third-party repositories:
 
@@ -43,7 +43,7 @@ sudo apt update
 sudo apt install nodejs npm
 ```
 
-This works, but the packages are typically 1–2 versions behind. It’s suitable for development machines where you don’t need cutting-edge features.
+This works, but the packages are typically 1–2 versions behind. It's suitable for development machines where you don't need cutting-edge features.
 
 ## Managing Multiple Node Versions with nvm
 
@@ -123,7 +123,7 @@ npm list -g --depth=0
 
 ## Cleaning Up
 
-If you’ve installed Node multiple ways and want to remove it:
+If you've installed Node multiple ways and want to remove it:
 
 ``` bash
 sudo apt remove nodejs npm

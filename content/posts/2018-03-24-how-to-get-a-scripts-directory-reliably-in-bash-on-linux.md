@@ -10,11 +10,11 @@ canonical: /how-to-get-a-scripts-directory-reliably-in-bash-on-linux/
 url: /how-to-get-a-scripts-directory-reliably-in-bash-on-linux/
 ---
 
-Getting the directory path of a running script is a common requirement in bash, whether you’re sourcing files, building paths to config directories, or navigating relative to the script itself. The naive approach often fails with symbolic links or when the script is sourced rather than executed directly. Background on both cases: [getting a bash script's own path](/how-to-get-bash-scripts-own-path/) and [getting a sourced script's path](/how-to-get-the-scripts-own-path-in-sourced-bash-script/).
+Getting the directory path of a running script is a common requirement in bash, whether you're sourcing files, building paths to config directories, or navigating relative to the script itself. The naive approach often fails with symbolic links or when the script is sourced rather than executed directly. Background on both cases: [getting a bash script's own path](/how-to-get-bash-scripts-own-path/) and [getting a sourced script's path](/how-to-get-the-scripts-own-path-in-sourced-bash-script/).
 
 ## The Problem
 
-Using `$0` alone is unreliable. If your script is a symlink, `dirname $0` returns the symlink’s directory, not the actual script location. If the script is sourced, `$0` refers to the shell itself. These edge cases break path resolution in production scripts.
+Using `$0` alone is unreliable. If your script is a symlink, `dirname $0` returns the symlink's directory, not the actual script location. If the script is sourced, `$0` refers to the shell itself. These edge cases break path resolution in production scripts.
 
 ## The Solution
 
@@ -42,7 +42,7 @@ script_dir=$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")
 
 ## Practical Example
 
-Here’s a complete script that sets up directories reliably:
+Here's a complete script that sets up directories reliably:
 
 ``` bash
 #!/bin/bash
@@ -74,7 +74,7 @@ fi
 script_dir=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
 ```
 
-This uses `cd` and `pwd` to normalize the path, though it doesn’t resolve symlinks. For most scripts, this is acceptable.
+This uses `cd` and `pwd` to normalize the path, though it doesn't resolve symlinks. For most scripts, this is acceptable.
 
 ## Best Practice
 
@@ -84,7 +84,7 @@ Use this as your standard:
 script_dir=$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")
 ```
 
-It handles symlinks, sourcing, relative paths, and works across different invocation methods. Store it near the top of your script before any file operations that depend on the script’s location.
+It handles symlinks, sourcing, relative paths, and works across different invocation methods. Store it near the top of your script before any file operations that depend on the script's location.
 
 ## Practical Tips and Common Gotchas
 

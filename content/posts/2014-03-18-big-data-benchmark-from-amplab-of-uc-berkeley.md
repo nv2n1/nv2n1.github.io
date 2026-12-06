@@ -12,14 +12,14 @@ url: /big-data-benchmark-from-amplab-of-uc-berkeley/
 
 Benchmarks exist to answer one question: how fast can this system process data? The AMPLab Big Data Benchmark, developed by UC Berkeley, became a foundational effort to answer that question systematically across different distributed query engines.
 
-## The Benchmark’s Original Scope
+## The Benchmark's Original Scope
 
 The AMPLab benchmark evaluated five systems circa 2013:
 
-- **Redshift**: Amazon’s columnar data warehouse (built on ParAccel)
+- **Redshift**: Amazon's columnar data warehouse (built on ParAccel)
 - **Hive**: Hadoop SQL layer for batch processing
 - **Shark**: early Spark-based SQL engine (superseded by Spark SQL)
-- **Impala**: Cloudera’s MPP query engine for in-memory analytics
+- **Impala**: Cloudera's MPP query engine for in-memory analytics
 - **Tez/Stinger**: alternative Hadoop execution engine with improved task scheduling
 
 While these specific implementations have evolved or been replaced, the benchmark design itself remains instructive.
@@ -46,7 +46,7 @@ The benchmark exposed fundamental design decisions:
 
 **MPP databases** (Redshift, Impala, Trino) optimize for query latency through aggressive compilation, columnar storage, and vectorized execution. They target sub-second to low-second latency but require manual schema design, statistics management, and typically run on smaller, more powerful clusters. They handle failures through replication and redundancy rather than distributed recovery.
 
-This wasn’t a case of one approach being “better”: they solved different problems. The benchmark made these trade-offs explicit and measurable.
+This wasn't a case of one approach being "better": they solved different problems. The benchmark made these trade-offs explicit and measurable.
 
 ## Datasets and Reproducibility
 
@@ -54,12 +54,12 @@ The benchmark used public datasets hosted on AWS S3:
 
 - **Tables**: `pageviews`, `rankings`, `uservisits` (star schema structure)
 - **Sizes**: 1 GB, 5 GB, 25 GB, 100 GB, 270 GB variants
-- **Source**: Intel’s HiBench toolkit for synthetic data generation, plus Common Crawl samples
+- **Source**: Intel's HiBench toolkit for synthetic data generation, plus Common Crawl samples
 - **Access**: Public S3 bucket enabling anyone to reproduce results
 
 This design (open datasets, clear queries, public results) was crucial. You could deploy your own cluster and validate whether your setup matched published baselines.
 
-## What The Benchmark Didn’t Measure
+## What The Benchmark Didn't Measure
 
 Notably absent:
 
@@ -81,7 +81,7 @@ The original benchmark targeted systems and configurations that have largely mov
 - **TPC-H** and **TPC-DS** have become industry standards with more comprehensive query coverage and clearly defined scale factors (SF 100, SF 1000, etc.)
 - **Cloud data warehouses** (Snowflake, BigQuery, Redshift) now dominate analytical workloads: benchmark them in their native cloud region with their actual cost structure, not as lift-and-shift comparisons
 - **Trino, DuckDB, and ClickHouse** have shifted baselines significantly through improved query optimization, adaptive execution, and columnar processing even in open-source tools
-- **Your actual queries and schemas matter more than synthetic benchmarks**: if your workload is heavy on star joins and aggregations, TPC-H is relevant; if it’s mostly scans with UDFs, you need different tests
+- **Your actual queries and schemas matter more than synthetic benchmarks**: if your workload is heavy on star joins and aggregations, TPC-H is relevant; if it's mostly scans with UDFs, you need different tests
 
 ## Running Your Own Benchmark
 
@@ -92,6 +92,6 @@ If you want to benchmark a new cluster or compare tools:
 3.  **Measure end-to-end latency**, not just execution time (include planning, compilation, network roundtrips)
 4.  **Run multiple iterations** to account for caching effects, garbage collection, and statistical noise
 5.  **Document the environment** explicitly: CPU, memory, storage type, network topology, configuration tuning
-6.  **Acknowledge what you didn’t test**: failover behavior, concurrent workloads, data skew, schema changes
+6.  **Acknowledge what you didn't test**: failover behavior, concurrent workloads, data skew, schema changes
 
-The AMPLab benchmark’s lasting value isn’t in its specific numbers (which are dated) but in demonstrating that rigorous, reproducible measurement of distributed systems is possible and necessary. The methodology holds up; the systems have simply moved forward.
+The AMPLab benchmark's lasting value isn't in its specific numbers (which are dated) but in demonstrating that rigorous, reproducible measurement of distributed systems is possible and necessary. The methodology holds up; the systems have simply moved forward.

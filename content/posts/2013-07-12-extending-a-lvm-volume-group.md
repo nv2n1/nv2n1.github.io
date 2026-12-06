@@ -76,7 +76,7 @@ Check the results:
 
 ## Allocate the new space to logical volumes
 
-Simply extending the volume group doesn’t automatically grow your logical volumes. You need to explicitly expand them.
+Simply extending the volume group doesn't automatically grow your logical volumes. You need to explicitly expand them.
 
 If you have a logical volume `lv_data`, expand it to use some or all of the new space:
 
@@ -134,7 +134,7 @@ Run `vgdisplay` before and after to confirm free space is consumed as expected.
 
 **Device naming:** If your new disk appears as `/dev/nvme0n1` (NVMe) instead of `/dev/sdX`, the process is identical: just substitute the correct device name.
 
-**Partitioning:** It’s generally good practice to partition new disks before adding them to LVM, even if using the entire disk. This gives you flexibility for future changes and makes device boundaries clearer.
+**Partitioning:** It's generally good practice to partition new disks before adding them to LVM, even if using the entire disk. This gives you flexibility for future changes and makes device boundaries clearer.
 
 **Monitoring:** Check `vgdisplay` regularly to watch free space consumption and plan extensions proactively rather than waiting for full capacity.
 

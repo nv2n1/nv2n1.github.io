@@ -10,7 +10,7 @@ canonical: /how-to-set-the-geometry-for-gnome-3-under-a-vnc-server/
 url: /how-to-set-the-geometry-for-gnome-3-under-a-vnc-server/
 ---
 
-When you start a VNC server with the `-geometry` flag under GNOME 3, you’ll notice the display resolution doesn’t match what you specified:
+When you start a VNC server with the `-geometry` flag under GNOME 3, you'll notice the display resolution doesn't match what you specified:
 
 ``` bash
 vncserver -geometry 1024x768
@@ -20,7 +20,7 @@ This works fine with GNOME 2 and window managers like `twm`, but GNOME 3 ignores
 
 ## Why GNOME 3 Overrides VNC Geometry
 
-GNOME 3’s display server remembers and restores the previous session’s resolution settings. When you connect via VNC, GNOME applies the saved resolution rather than respecting the VNC server’s geometry parameter. This is a design choice: GNOME prioritizes user preferences over server-specified constraints.
+GNOME 3's display server remembers and restores the previous session's resolution settings. When you connect via VNC, GNOME applies the saved resolution rather than respecting the VNC server's geometry parameter. This is a design choice: GNOME prioritizes user preferences over server-specified constraints.
 
 ## Solution: Set Resolution Inside the Session
 

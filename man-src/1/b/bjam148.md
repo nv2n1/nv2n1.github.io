@@ -43,7 +43,7 @@ description: "bjam – Command-line utility to build Boost-related C++ projects 
 <p> <i>Boost.Build</i> actually consists of two parts &#8211; <i>Boost.Jam</i>, a build engine with its own interpreted language, and <i>Boost.Build</i> itself, implemented in <i>Boost.Jam&#8217;s</i> language. The chain of events when you type bjam on the command line is as follows:</p>
 <dl>
 <dt>&bull;</dt>
-<dd> <i>Boost.Jam</i> tries to find <i>Boost.Build</i> and loads the top-level module. The exact process is described in the section called “Initialization”</dd></dl>
+<dd> <i>Boost.Jam</i> tries to find <i>Boost.Build</i> and loads the top-level module. The exact process is described in the section called "Initialization"</dd></dl>
 <dl>
 <dt>&bull;</dt>
 <dd> The top-level module loads user-defined configuration files, <i>user-config.jam</i> and <i>site-config.jam</i>, which define available toolsets</dd></dl>
@@ -61,7 +61,7 @@ description: "bjam – Command-line utility to build Boost-related C++ projects 
 <dd> How to declare targets in Jamfiles (<a rel="nofollow" href="http://www.boost.org/boost-build2/doc/html/bbv2/overview/targets.html)">http://www.boost.org/boost-build2/doc/html/bbv2/overview/targets.html)</a></dd>
 <dt>&bull;</dt>
 <dd> How the build process works (<a rel="nofollow" href="http://www.boost.org/boost-build2/doc/html/bbv2/overview/build_process.html)">http://www.boost.org/boost-build2/doc/html/bbv2/overview/build_process.html)</a></dd></dl>
-<p> Some Basics about the <i>Boost.Jam</i> language. See the section called “Boost.Jam Language” (<a rel="nofollow" href="http://www.boost.org/boost-build2/doc/html/bbv2/overview/jam_language.html)">http://www.boost.org/boost-build2/doc/html/bbv2/overview/jam_language.html)</a></p>
+<p> Some Basics about the <i>Boost.Jam</i> language. See the section called "Boost.Jam Language" (<a rel="nofollow" href="http://www.boost.org/boost-build2/doc/html/bbv2/overview/jam_language.html)">http://www.boost.org/boost-build2/doc/html/bbv2/overview/jam_language.html)</a></p>
 <h2>CONCEPTS</h2>
 <p> <i>Boost.Build</i> has a few unique concepts that are introduced in this section. The best way to explain the concepts is by comparison with more classical build tools </p>
 <p> When using any flavour of make, you directly specify targets and commands that are used to create them from other target. The below example creates a.o from a.c using a hardcoded compiler invocation command </p>
@@ -78,7 +78,7 @@ description: "bjam – Command-line utility to build Boost-related C++ projects 
 <p> <i>bjam</i> toolset=gcc toolset=msvc </p>
 <p> In that case, the metatarget will be called twice, once with toolset=gcc and once with toolset=msvc. Both invocations will produce concrete targets, that will have different extensions and use different command lines. Another key concept is build property. Build property is a variable that affects the build process. It can be specified on the command line, and is passed when calling a metatarget </p>
 <p> While all build tools have a similar mechanism, <i>Boost.Build</i> differs by requiring that all build properties are declared in advance, and providing a large set of properties with portable semantics </p>
-<p> The final concept is property propagation. Boost.Build does not require that every metatarget is called with the same properties. Instead, the &#8216;top-level&#8217; metatargets are called with the properties specified on the command line Each metatarget can elect to augment or override some properties (in particular, using the requirements mechanism, see the section called “Requirements”: <a rel="nofollow" href="http://www.boost.org/boost-build2/doc/html/bbv2/overview/targets.html#bbv2.overview.targets.requirements)">http://www.boost.org/boost-build2/doc/html/bbv2/overview/targets.html#bbv2.overview.targets.requirements)</a> Then, the dependency metatargets are called with modified properties and produce concrete targets that are then used in build process Of course, dependency metatargets maybe in turn modify build properties and have dependencies of their own. </p>
+<p> The final concept is property propagation. Boost.Build does not require that every metatarget is called with the same properties. Instead, the &#8216;top-level&#8217; metatargets are called with the properties specified on the command line Each metatarget can elect to augment or override some properties (in particular, using the requirements mechanism, see the section called "Requirements": <a rel="nofollow" href="http://www.boost.org/boost-build2/doc/html/bbv2/overview/targets.html#bbv2.overview.targets.requirements)">http://www.boost.org/boost-build2/doc/html/bbv2/overview/targets.html#bbv2.overview.targets.requirements)</a> Then, the dependency metatargets are called with modified properties and produce concrete targets that are then used in build process Of course, dependency metatargets maybe in turn modify build properties and have dependencies of their own. </p>
 <p> For more in-depth treatment of the requirements and concepts, you may refer to SYRCoSE 2009 Boost.Build article (<a rel="nofollow" href="http://syrcose.ispras.ru/2009/files/04_paper.pdf">http://syrcose.ispras.ru/2009/files/04_paper.pdf</a>).</p>
 <h2>SEE ALSO</h2>
 <p> <code>boost-libraries</code>(3)</p>

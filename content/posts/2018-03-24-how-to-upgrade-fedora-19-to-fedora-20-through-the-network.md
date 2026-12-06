@@ -76,7 +76,7 @@ sudo dnf system-upgrade reboot
 
 Your system reboots into a special upgrade environment. The upgrade process runs automatically at boot and typically takes 15-30 minutes. **Do not interrupt this process**: a failed upgrade mid-transaction can leave your system in an inconsistent state.
 
-Monitor progress by watching the boot messages. You’ll see package installation progress and any errors that occur.
+Monitor progress by watching the boot messages. You'll see package installation progress and any errors that occur.
 
 ## Post-Upgrade Tasks
 
@@ -87,7 +87,7 @@ sudo dnf distro-sync
 sudo dnf autoremove
 ```
 
-The `distro-sync` command ensures all installed packages match versions in your new release’s repositories. The `autoremove` command removes packages no longer needed by anything else on your system.
+The `distro-sync` command ensures all installed packages match versions in your new release's repositories. The `autoremove` command removes packages no longer needed by anything else on your system.
 
 Verify the upgrade succeeded:
 
@@ -103,7 +103,7 @@ sudo dnf config-manager --set-enabled repo-id
 sudo dnf check-update
 ```
 
-For proprietary software that doesn’t auto-update:
+For proprietary software that doesn't auto-update:
 
 ``` bash
 sudo dnf remove google-chrome-*
@@ -142,4 +142,4 @@ For persistent problems, file a bug at <a href="https://bugzilla.redhat.com/" re
 
 ## Skipping Fedora Versions
 
-You can technically skip multiple releases in one upgrade, but sequential upgrades are safer. Each Fedora release receives security updates for roughly 13 months. If you’re more than 2-3 releases behind, consider upgrading incrementally to catch any repository or package issues that might have been fixed in intermediate releases.
+You can technically skip multiple releases in one upgrade, but sequential upgrades are safer. Each Fedora release receives security updates for roughly 13 months. If you're more than 2-3 releases behind, consider upgrading incrementally to catch any repository or package issues that might have been fixed in intermediate releases.

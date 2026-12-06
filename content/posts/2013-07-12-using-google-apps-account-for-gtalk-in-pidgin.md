@@ -10,11 +10,11 @@ canonical: /using-google-apps-account-for-gtalk-in-pidgin/
 url: /using-google-apps-account-for-gtalk-in-pidgin/
 ---
 
-Google Apps accounts can connect to Google Talk through XMPP, and Pidgin handles this well. Here’s how to configure it properly.
+Google Apps accounts can connect to Google Talk through XMPP, and Pidgin handles this well. Here's how to configure it properly.
 
 ### Adding the Account
 
-Open Pidgin and create a new account. You’ll configure it across two tabs.
+Open Pidgin and create a new account. You'll configure it across two tabs.
 
 **Basic Tab Settings:**
 
@@ -26,7 +26,7 @@ Open Pidgin and create a new account. You’ll configure it across two tabs.
 | Resource | `gmail.com`                       |
 | Password | Your Google Apps password         |
 
-For this example, if your Google Apps email is `eric@example.com`, you’d enter `eric` as the username and `example.com` as the domain.
+For this example, if your Google Apps email is `eric@example.com`, you'd enter `eric` as the username and `example.com` as the domain.
 
 **Advanced Tab Settings:**
 
@@ -39,7 +39,7 @@ Leave the file transfer proxies field empty unless you specifically need to conf
 
 ### Enabling the Account
 
-After entering these settings, enable the account and allow Pidgin to connect. It should authenticate against Google’s XMPP servers and populate your contacts from your Google Apps directory.
+After entering these settings, enable the account and allow Pidgin to connect. It should authenticate against Google's XMPP servers and populate your contacts from your Google Apps directory.
 
 ### Troubleshooting Connection Issues
 
@@ -47,9 +47,9 @@ If Pidgin fails to connect:
 
 - Verify your password is correct: XMPP authentication is strict
 - Check that your Google Apps account has XMPP/Gtalk enabled in the admin console (Settings → Apps and more products → Google Talk)
-- Confirm port 5222 isn’t blocked by your firewall or network
-- Try toggling “Use TLS when available” in the Advanced tab if you encounter encryption issues
-- Some Google Workspace configurations require specific server addresses: check your domain’s XMPP documentation if `talk.google.com` fails
+- Confirm port 5222 isn't blocked by your firewall or network
+- Try toggling "Use TLS when available" in the Advanced tab if you encounter encryption issues
+- Some Google Workspace configurations require specific server addresses: check your domain's XMPP documentation if `talk.google.com` fails
 
 ### Alternative: Using Your Full Email Address
 
@@ -63,7 +63,7 @@ This approach works equally well and reduces confusion about which part goes whe
 
 ### Modern XMPP Alternatives
 
-If you’re migrating away from Google Talk (which Google deprecated in 2015), consider setting up XMPP with other services like Conversations for Android or using modern chat protocols entirely. For pure Google workspace integration, the native Google Chat client is now the standard.
+If you're migrating away from Google Talk (which Google deprecated in 2015), consider setting up XMPP with other services like Conversations for Android or using modern chat protocols entirely. For pure Google workspace integration, the native Google Chat client is now the standard.
 
 ## Quick Reference
 

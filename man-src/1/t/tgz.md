@@ -5,7 +5,7 @@ name: "tgz"
 section: "1"
 letter: "t"
 url: "/docs/linux/man/1-tgz/"
-description: "tgz – makes a gzip’d tar archive"
+description: "tgz – makes a gzip'd tar archive"
 ---
 
 <p> tgz &#8211; makes a gzip&#8217;d tar archive </p>

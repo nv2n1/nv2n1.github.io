@@ -88,7 +88,7 @@ git restore --source commit_hash path/to/file
 git checkout commit_hash -- path/to/file
 ```
 
-**Warning:** This overwrites the current version of the file. Make sure you’ve committed or stashed any changes you want to keep.
+**Warning:** This overwrites the current version of the file. Make sure you've committed or stashed any changes you want to keep.
 
 ## Using git blame for Line-Level History
 

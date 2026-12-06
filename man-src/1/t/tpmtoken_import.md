@@ -5,7 +5,7 @@ name: "tpmtoken_import"
 section: "1"
 letter: "t"
 url: "/docs/linux/man/1-tpmtoken_import/"
-description: "tpmtoken_import – import an X.509 certficate and/or an RSA key pair into the user’s TPM PKCS#11 data store"
+description: "tpmtoken_import – import an X.509 certficate and/or an RSA key pair into the user's TPM PKCS#11 data store"
 ---
 
 <p>TPM Management &#8211; tpmtoken_import<br/>

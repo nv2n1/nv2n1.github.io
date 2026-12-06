@@ -5,7 +5,7 @@ name: "euform-update-stack"
 section: "1"
 letter: "e"
 url: "/docs/linux/man/1-euform-update-stack/"
-description: "euform-update-stack – Update a stack’s template, parameters, or capabilities"
+description: "euform-update-stack – Update a stack's template, parameters, or capabilities"
 ---
 
 <p> euform-update-stack &#8211; Update a stack&#8217;s template, parameters, or capabilities</p>

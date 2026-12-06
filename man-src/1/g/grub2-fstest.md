@@ -5,7 +5,7 @@ name: "grub2-fstest"
 section: "1"
 letter: "g"
 url: "/docs/linux/man/1-grub2-fstest/"
-description: "grub-fstest — Debug tool for GRUB’s filesystem driver."
+description: "grub-fstest — Debug tool for GRUB's filesystem driver."
 ---
 
 <p> <code>grub-fstest</code> — Debug tool for GRUB&#8217;s filesystem driver. </p>

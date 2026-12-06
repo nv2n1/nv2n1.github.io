@@ -40,11 +40,11 @@ fclose($handle);
 echo "Total words: $count\n";
 ```
 
-This approach uses constant memory regardless of file size, making it suitable for gigabyte-scale files. `fgets()` reads until a newline, so you’re never holding the entire file in memory.
+This approach uses constant memory regardless of file size, making it suitable for gigabyte-scale files. `fgets()` reads until a newline, so you're never holding the entire file in memory.
 
 ## Stream-Based Approach with SplFileObject
 
-PHP’s SPL (Standard PHP Library) provides a cleaner interface:
+PHP's SPL (Standard PHP Library) provides a cleaner interface:
 
 ``` php
 $file = new SplFileObject('myfile.txt', 'r');

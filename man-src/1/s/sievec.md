@@ -5,7 +5,7 @@ name: "sievec"
 section: "1"
 letter: "s"
 url: "/docs/linux/man/1-sievec/"
-description: "sievec – Pigeonhole’s Sieve script compiler"
+description: "sievec – Pigeonhole's Sieve script compiler"
 ---
 
 <p> sievec &#8211; Pigeonhole&#8217;s Sieve script compiler </p>

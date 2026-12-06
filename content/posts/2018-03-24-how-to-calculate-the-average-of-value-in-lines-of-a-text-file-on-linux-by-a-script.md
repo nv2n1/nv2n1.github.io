@@ -10,7 +10,7 @@ canonical: /how-to-calculate-the-average-of-value-in-lines-of-a-text-file-on-lin
 url: /how-to-calculate-the-average-of-value-in-lines-of-a-text-file-on-linux-by-a-script/
 ---
 
-`awk` is the most efficient approach for this task. It processes the file in a single pass and doesn’t load data into memory:
+`awk` is the most efficient approach for this task. It processes the file in a single pass and doesn't load data into memory:
 
 ``` bash
 awk '{ total += $5; count++ } END { print total/count }' file.txt
@@ -40,7 +40,7 @@ awk '{ total += $5; count++ } END { printf "Average time: %.3f seconds\n", total
 
 ## Extract values with regex pattern matching
 
-When values aren’t at a fixed field position, use regex extraction. This is more robust for inconsistent formatting:
+When values aren't at a fixed field position, use regex extraction. This is more robust for inconsistent formatting:
 
 ``` bash
 awk '/Time used:/ { 
@@ -64,7 +64,7 @@ The `-oP` flags enable Perl regex and print only the matched portion.
 
 ## Using sed and awk
 
-Extract with sed’s substitution, then average:
+Extract with sed's substitution, then average:
 
 ``` bash
 sed -n 's/.*Time used: \([0-9.]*\).*/\1/p' file.txt | awk '{sum+=$1} END {print sum/NR}'
@@ -72,7 +72,7 @@ sed -n 's/.*Time used: \([0-9.]*\).*/\1/p' file.txt | awk '{sum+=$1} END {print 
 
 ## Using Python
 
-For more complex processing, Python’s flexibility is valuable:
+For more complex processing, Python's flexibility is valuable:
 
 ``` python
 import re
@@ -112,7 +112,7 @@ awk '{ total += $5; count++ } END {
 awk 'NR > 1 { total += $5; count++ } END { print total/count }' file.txt
 ```
 
-This skips the first line (`NR > 1` means “line number greater than 1”).
+This skips the first line (`NR > 1` means "line number greater than 1").
 
 **Calculate average, minimum, and maximum simultaneously:**
 

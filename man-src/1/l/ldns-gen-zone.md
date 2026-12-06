@@ -5,7 +5,7 @@ name: "ldns-gen-zone"
 section: "1"
 letter: "l"
 url: "/docs/linux/man/1-ldns-gen-zone/"
-description: "ldns-gen-zone – read a zonefile and print it while adding DS records and extra RR’s"
+description: "ldns-gen-zone – read a zonefile and print it while adding DS records and extra RR's"
 ---
 
 <p> ldns-gen-zone &#8211; read a zonefile and print it while adding DS records and extra RR&#8217;s</p>

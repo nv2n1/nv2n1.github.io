@@ -5,7 +5,7 @@ name: "dblink_get_pkey"
 section: "3"
 letter: "d"
 url: "/docs/linux/man/3-dblink_get_pkey/"
-description: "dblink_get_pkey – returns the positions and field names of a relation’s primary key fields"
+description: "dblink_get_pkey – returns the positions and field names of a relation's primary key fields"
 ---
 
 <p> dblink_get_pkey &#8211; returns the positions and field names of a relation&#8217;s primary key fields </p>

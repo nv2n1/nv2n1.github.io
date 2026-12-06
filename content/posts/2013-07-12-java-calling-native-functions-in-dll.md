@@ -94,7 +94,7 @@ The function name must follow the JNI naming convention: `Java_<ClassName>_<Meth
 
 - `JNIEXPORT` and `JNICALL` are JNI macros that ensure correct calling conventions on Windows
 - `JNIEnv *env` provides access to JNI functions like throwing exceptions or calling back into Java
-- `jobject obj` is a reference to the Java object (`this`): use `NULL` if it’s a static native method
+- `jobject obj` is a reference to the Java object (`this`): use `NULL` if it's a static native method
 - Return type `jint` maps to Java `int`; JNI provides similar type mappings for all Java primitives and objects
 
 ## Step 4: Configure Visual Studio Project
@@ -183,7 +183,7 @@ System.load("C:\\path\\to\\mynative.dll");
 
 ## Architecture Matching
 
-Modern systems run 64-bit Java by default. The DLL architecture must match the JVM architecture or you’ll get `UnsatisfiedLinkError`.
+Modern systems run 64-bit Java by default. The DLL architecture must match the JVM architecture or you'll get `UnsatisfiedLinkError`.
 
 Check your Java bitness:
 
@@ -191,7 +191,7 @@ Check your Java bitness:
 java -version
 ```
 
-Look for “64-Bit Server VM” (standard) or “32-Bit Client VM” (rare). Compile your DLL accordingly:
+Look for "64-Bit Server VM" (standard) or "32-Bit Client VM" (rare). Compile your DLL accordingly:
 
 | Java Version | DLL Platform |
 |--------------|--------------|
@@ -242,9 +242,9 @@ dir %JAVA_HOME%\include\win32
 
 Both directories must exist. If `%JAVA_HOME%` is empty or points to a JRE instead of a JDK, compilation will fail.
 
-**Ensure you’re compiling C/C++, not C#:**
+**Ensure you're compiling C/C++, not C#:**
 
-The project type must be “Visual C++” or “Windows Desktop C++”, not “C#”. If using a C# project, you’ll get errors about `jni.h` not being found.
+The project type must be "Visual C++" or "Windows Desktop C++", not "C#". If using a C# project, you'll get errors about `jni.h` not being found.
 
 ### Symbol not found or method signature mismatch
 
@@ -277,7 +277,7 @@ Open Event Viewer (eventvwr.msc) and look under Windows Logs → System for erro
 dumpbin /imports bin\mynative.dll
 ```
 
-This shows all DLLs that `mynative.dll` depends on. Ensure they’re available on the target system.
+This shows all DLLs that `mynative.dll` depends on. Ensure they're available on the target system.
 
 **Install the Visual C++ Runtime:**
 
@@ -287,12 +287,12 @@ If the DLL depends on VCRUNTIME140.dll or similar, install the corresponding Vis
 
 - Use **Release** configuration for production; Debug adds significant overhead
 - JNI has overhead (~100-200 nanoseconds per call). Keep frequently-called native methods lightweight and batch operations where possible
-- Move computationally intensive work to C/C++, but keep Java logic in Java: don’t push everything to native code
+- Move computationally intensive work to C/C++, but keep Java logic in Java: don't push everything to native code
 - For large projects, consider CMake or Meson instead of the Visual Studio GUI to manage build complexity
 
 ## Example: Passing Strings and Arrays
 
-JNI can handle more than primitives. Here’s an example with strings:
+JNI can handle more than primitives. Here's an example with strings:
 
 ``` c
 JNIEXPORT jstring JNICALL Java_MyNative_processString

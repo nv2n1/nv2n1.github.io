@@ -10,7 +10,7 @@ canonical: /script-running-commands-on-a-list-of-servers/
 url: /script-running-commands-on-a-list-of-servers/
 ---
 
-Running the same command across dozens of servers is a routine task in infrastructure work. Whether you’re checking disk usage, deploying updates, or gathering system metrics, doing this manually wastes time and introduces errors. The straightforward approach: iterate through a list of hosts and execute commands via SSH on each one.
+Running the same command across dozens of servers is a routine task in infrastructure work. Whether you're checking disk usage, deploying updates, or gathering system metrics, doing this manually wastes time and introduces errors. The straightforward approach: iterate through a list of hosts and execute commands via SSH on each one.
 
 ## Basic Shell Loop Approach
 
@@ -83,7 +83,7 @@ ssh -i ~/.ssh/custom_key -p 2222 -o ConnectTimeout=5 "$host" "$cmd"
 
 ## Handling Complex Commands
 
-Commands with pipes, redirects, or multiple statements need proper quoting so they’re sent as a single string to the remote shell:
+Commands with pipes, redirects, or multiple statements need proper quoting so they're sent as a single string to the remote shell:
 
 ``` bash
 ./batch-cmd.sh hosts.txt "ps aux | grep nginx"
@@ -187,7 +187,7 @@ echo "Failed hosts:"
 cat "$tmpdir/joblog" | awk 'NR>1 && $7!=0 {print $2}'
 ```
 
-Each host’s output is saved to `$tmpdir/hostname.out` for later review.
+Each host's output is saved to `$tmpdir/hostname.out` for later review.
 
 ## SSH Options for Reliable Automation
 
@@ -207,7 +207,7 @@ Option breakdown:
 
 - `ConnectTimeout=5`: Fail fast if a host is unreachable
 - `StrictHostKeyChecking=accept-new`: Add new hosts to `known_hosts` automatically (requires OpenSSH 7.6+)
-- `BatchMode=yes`: Disable interactive authentication; fail immediately if key authentication doesn’t work
+- `BatchMode=yes`: Disable interactive authentication; fail immediately if key authentication doesn't work
 - `-q`: Suppress SSH banners and non-error output
 - `UserKnownHostsFile=/dev/null`: Skip `known_hosts` checking (use cautiously in trusted environments)
 
@@ -230,7 +230,7 @@ This reduces connection overhead significantly when running multiple commands pe
 
 ## When to Use Ansible Instead
 
-For anything beyond simple ad-hoc commands, use Ansible. It’s better for:
+For anything beyond simple ad-hoc commands, use Ansible. It's better for:
 
 - Complex multi-step deployments
 - Conditional logic and templating
@@ -246,7 +246,7 @@ ansible all -i hosts.txt -m shell -a "systemctl status nginx"
 ansible webservers -i hosts.txt -m apt -a "name=nginx state=latest"
 ```
 
-Ansible handles parallelism, error handling, variable substitution, and complex workflows out of the box. Shell scripts excel for quick one-off commands; Ansible is better for anything you’ll run repeatedly or in production environments.
+Ansible handles parallelism, error handling, variable substitution, and complex workflows out of the box. Shell scripts excel for quick one-off commands; Ansible is better for anything you'll run repeatedly or in production environments.
 
 ## Choosing Your Approach
 

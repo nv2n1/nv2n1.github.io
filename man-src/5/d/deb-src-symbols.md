@@ -4,7 +4,7 @@ name: "deb-src-symbols"
 section: "5"
 letter: "d"
 url: "/docs/linux/man/5-deb-src-symbols/"
-description: "deb-src-symbols – Debian’s extended shared library template file"
+description: "deb-src-symbols – Debian's extended shared library template file"
 ---
 
 <p>deb-src-symbols &#8211; Debian&#8217;s extended shared library template file</p>

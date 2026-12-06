@@ -10,7 +10,7 @@ canonical: /how-to-get-the-top-committers-in-git/
 url: /how-to-get-the-top-committers-in-git/
 ---
 
-To identify the developers who’ve contributed the most commits to a repository, use `git log` with some text processing:
+To identify the developers who've contributed the most commits to a repository, use `git log` with some text processing:
 
 ``` bash
 git log --format='%aN' | sort | uniq -c | sort -rn
@@ -29,7 +29,7 @@ This returns a sorted list with commit counts and author names:
 
 ## Breaking Down the Command
 
-- `git log --format='%aN'`: Extract author names from commit history. The `%aN` format shows the author’s name (not email).
+- `git log --format='%aN'`: Extract author names from commit history. The `%aN` format shows the author's name (not email).
 - `sort`: Group identical names together.
 - `uniq -c`: Count occurrences of each name.
 - `sort -rn`: Sort numerically in reverse order (highest counts first).
@@ -78,7 +78,7 @@ Or to a specific directory:
 git log --format='%aN' -- src/components | sort | uniq -c | sort -rn
 ```
 
-## Using Git’s Built-in Shortlog
+## Using Git's Built-in Shortlog
 
 Git provides a dedicated command for this task:
 
@@ -98,7 +98,7 @@ Add `--email` to include addresses:
 git shortlog -sne
 ```
 
-The `shortlog` command is generally preferred since it’s purpose-built, handles edge cases better, and respects `.mailmap` configuration for normalizing duplicate author identities.
+The `shortlog` command is generally preferred since it's purpose-built, handles edge cases better, and respects `.mailmap` configuration for normalizing duplicate author identities.
 
 ## Handling Author Name Variations
 
@@ -113,7 +113,7 @@ Both `git log` and `git shortlog` will then consolidate commits under the canoni
 
 Effective Git usage goes beyond knowing individual commands. Consider adopting a branching strategy that suits your team size. Feature branching works well for small teams, while GitFlow or trunk-based development scales better for larger organizations.
 
-Always write descriptive commit messages. A good commit message explains what changed and why, not just what. Use the imperative mood: “Add feature” not “Added feature”.
+Always write descriptive commit messages. A good commit message explains what changed and why, not just what. Use the imperative mood: "Add feature" not "Added feature".
 
 ## Useful Git Shortcuts
 

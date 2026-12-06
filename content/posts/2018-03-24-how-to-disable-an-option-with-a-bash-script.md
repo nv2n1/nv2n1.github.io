@@ -26,7 +26,7 @@ set +x
 
 The `+` sign disables an option; `-` enables it. This works for both long-form (`-o option-name`) and short-form flags.
 
-## Common Options You’ll Disable
+## Common Options You'll Disable
 
 **set +e**: Allow commands to fail without exiting the script
 

@@ -10,7 +10,7 @@ canonical: /how-to-convert-integers-to-strings-and-strings-to-integers-in-php/
 url: /how-to-convert-integers-to-strings-and-strings-to-integers-in-php/
 ---
 
-Type conversion is a constant necessity when handling user input, database results, and API responses in PHP. While PHP’s loose typing offers flexibility, explicit conversion remains essential for security, performance, and code clarity.
+Type conversion is a constant necessity when handling user input, database results, and API responses in PHP. While PHP's loose typing offers flexibility, explicit conversion remains essential for security, performance, and code clarity.
 
 ## Integer to String Conversion
 
@@ -96,11 +96,11 @@ processAmount("500");  // TypeError: must be of type int, string given
 processAmount(500);    // Works fine
 ```
 
-For APIs and services accepting user input, strict types force explicit validation and conversion rather than relying on PHP’s implicit coercion. This eliminates entire categories of injection vulnerabilities.
+For APIs and services accepting user input, strict types force explicit validation and conversion rather than relying on PHP's implicit coercion. This eliminates entire categories of injection vulnerabilities.
 
 ## Type Juggling Vulnerabilities
 
-PHP’s loose typing can create subtle security holes through type juggling:
+PHP's loose typing can create subtle security holes through type juggling:
 
 ``` php
 // Without strict types, dangerous comparisons occur

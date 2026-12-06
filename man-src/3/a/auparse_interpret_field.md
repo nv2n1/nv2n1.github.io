@@ -5,7 +5,7 @@ name: "auparse_interpret_field"
 section: "3"
 letter: "a"
 url: "/docs/linux/man/3-auparse_interpret_field/"
-description: "auparse_interpret_field – get current field’s value interpreted"
+description: "auparse_interpret_field – get current field's value interpreted"
 ---
 
 <p> auparse_interpret_field &#8211; get current field&#8217;s value interpreted</p>

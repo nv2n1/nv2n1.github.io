@@ -10,7 +10,7 @@ canonical: /how-to-replace-gdm-with-lightdm-on-fedora/
 url: /how-to-replace-gdm-with-lightdm-on-fedora/
 ---
 
-LightDM is a lighter alternative to GDM (GNOME Display Manager). If GDM is causing issues, you prefer a simpler login screen, or you’re running a lightweight desktop environment, here’s how to switch to LightDM on Fedora.
+LightDM is a lighter alternative to GDM (GNOME Display Manager). If GDM is causing issues, you prefer a simpler login screen, or you're running a lightweight desktop environment, here's how to switch to LightDM on Fedora.
 
 ## Install LightDM
 
@@ -112,7 +112,7 @@ sudo systemctl enable gdm
 sudo systemctl start gdm
 ```
 
-GDM takes over immediately. If the switch doesn’t work cleanly, reboot.
+GDM takes over immediately. If the switch doesn't work cleanly, reboot.
 
 ## Troubleshooting Common Issues
 
@@ -142,7 +142,7 @@ ls /usr/share/wayland-sessions/
 # At the login screen, look for a session dropdown (usually near username)
 ```
 
-**LightDM doesn’t start after reboot:**
+**LightDM doesn't start after reboot:**
 
 ```wp-block-code
 # Verify the service is enabled
@@ -169,7 +169,7 @@ sudo systemctl start lightdm
 - Running GNOME desktop (tighter integration)
 - You need Wayland support out of the box
 - Accessibility features are important
-- You use GNOME’s screen recording, remote login, or multi-seat features
+- You use GNOME's screen recording, remote login, or multi-seat features
 
 GDM and GNOME are developed together, so GDM has better support for GNOME-specific features. LightDM is more flexible and desktop-agnostic.
 

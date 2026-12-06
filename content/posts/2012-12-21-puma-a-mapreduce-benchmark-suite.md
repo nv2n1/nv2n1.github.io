@@ -68,11 +68,11 @@ bin/hadoop jar puma.jar org.puma.benchmark.TeraSort <input-dir> <output-dir>
 While MapReduce has ceded ground to Spark, Flink, and SQL query engines for many workloads, PUMA remains relevant for:
 
 - Validating Hadoop cluster performance after upgrades
-- Comparing MapReduce-compatible systems (Spark’s RDD mode, Flink batch)
+- Comparing MapReduce-compatible systems (Spark's RDD mode, Flink batch)
 - Understanding I/O and shuffle characteristics in hybrid environments
 - Educational evaluation of distributed systems fundamentals
 
-PUMA benchmarks are particularly valuable when you need ground truth about a specific framework’s behavior under controlled conditions, rather than relying on vendor benchmarks or anecdotal evidence.
+PUMA benchmarks are particularly valuable when you need ground truth about a specific framework's behavior under controlled conditions, rather than relying on vendor benchmarks or anecdotal evidence.
 
 ## 2026 Best Practices and Advanced Techniques
 

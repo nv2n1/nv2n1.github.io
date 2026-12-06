@@ -16,7 +16,7 @@ The Nokia E71 includes native POP3 and IMAP support without requiring additional
 
 Navigate to **Menu → Communic. → Messaging → Options → Settings → E-mail → Options → New mailbox → Start**.
 
-When prompted “Allow connection?”, select **NO**. This prevents automatic Nokia Messaging installation, which you want to avoid if using the native email client.
+When prompted "Allow connection?", select **NO**. This prevents automatic Nokia Messaging installation, which you want to avoid if using the native email client.
 
 Enter your credentials:
 
@@ -75,25 +75,25 @@ Always use SSL/TLS ports (993 for IMAP, 995 for POP3, 587 for SMTP) when availab
 
 The Nokia E71 predates OAuth2 and may struggle with providers requiring modern authentication methods. For providers like Gmail:
 
-1.  **Enable “Less secure app access”** in your Google account settings (if still available in your Gmail version)
+1.  **Enable "Less secure app access"** in your Google account settings (if still available in your Gmail version)
 2.  **Generate an app-specific password**: Use Google Account → Security → App passwords to create a device-specific password instead of your main account password
-3.  Use the app-specific password in the E71’s configuration
+3.  Use the app-specific password in the E71's configuration
 
-This approach is more secure than enabling broad “less secure” access and prevents login failures due to authentication method mismatches.
+This approach is more secure than enabling broad "less secure" access and prevents login failures due to authentication method mismatches.
 
 ## Troubleshooting Connection Issues
 
 **Credentials failing**: Double-check username and password. Many providers accept either your full email address or just the username portion: verify with their documentation.
 
-**Server not found**: Confirm your email provider’s exact server addresses and ports. Check:
+**Server not found**: Confirm your email provider's exact server addresses and ports. Check:
 
-- Your provider’s support documentation
+- Your provider's support documentation
 - Account settings within their webmail interface
-- Support articles for “mail client setup” or “IMAP/POP3 settings”
+- Support articles for "mail client setup" or "IMAP/POP3 settings"
 
-**Connection timeout**: If you’re behind a firewall or restrictive network, port 587 for SMTP or port 993 for IMAP are less likely to be blocked than 25 or 110.
+**Connection timeout**: If you're behind a firewall or restrictive network, port 587 for SMTP or port 993 for IMAP are less likely to be blocked than 25 or 110.
 
-**SSL/TLS errors**: Ensure you’re using the correct secure ports. Port 143 and 110 are unencrypted: switch to 993 and 995 respectively if the server supports SSL/TLS.
+**SSL/TLS errors**: Ensure you're using the correct secure ports. Port 143 and 110 are unencrypted: switch to 993 and 995 respectively if the server supports SSL/TLS.
 
 ## Multi-Device Considerations
 

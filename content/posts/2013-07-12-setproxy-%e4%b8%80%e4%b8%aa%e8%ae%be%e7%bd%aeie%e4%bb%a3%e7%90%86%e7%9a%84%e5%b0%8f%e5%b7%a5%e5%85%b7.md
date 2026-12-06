@@ -87,7 +87,7 @@ echo Proxy disabled
 pause
 ```
 
-Save these to a folder on your PATH or create desktop shortcuts by right-clicking the batch file and selecting “Send to \> Desktop (create shortcut)”. Double-click to apply settings instantly.
+Save these to a folder on your PATH or create desktop shortcuts by right-clicking the batch file and selecting "Send to \> Desktop (create shortcut)". Double-click to apply settings instantly.
 
 ## Automated Proxy Rotation
 

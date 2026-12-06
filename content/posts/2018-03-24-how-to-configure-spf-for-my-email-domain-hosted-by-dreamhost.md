@@ -10,7 +10,7 @@ canonical: /how-to-configure-spf-for-my-email-domain-hosted-by-dreamhost/
 url: /how-to-configure-spf-for-my-email-domain-hosted-by-dreamhost/
 ---
 
-SPF (Sender Policy Framework) is a DNS-based authentication mechanism that helps prevent email spoofing by specifying which mail servers are authorized to send emails on behalf of your domain. If your domain is hosted with DreamHost, you’ll need to add an SPF record to your DNS configuration.
+SPF (Sender Policy Framework) is a DNS-based authentication mechanism that helps prevent email spoofing by specifying which mail servers are authorized to send emails on behalf of your domain. If your domain is hosted with DreamHost, you'll need to add an SPF record to your DNS configuration.
 
 ## Understanding SPF Records
 
@@ -21,13 +21,13 @@ An SPF record is a TXT record in DNS that lists authorized mail servers for your
 Breaking this down:
 
 - `v=spf1`: SPF version (always version 1)
-- `include:`: references another domain’s SPF record
+- `include:`: references another domain's SPF record
 - `~all`: soft fail for non-matching servers (use `-all` for hard fail)
 - `+all`: allow all (not recommended; use only for testing)
 
 ## Adding an SPF Record in DreamHost
 
-DreamHost provides DNS management through their control panel. Here’s the process:
+DreamHost provides DNS management through their control panel. Here's the process:
 
 1.  Log into your DreamHost account and navigate to **Manage Domains**
 2.  Click the **DNS** button next to your domain
@@ -49,7 +49,7 @@ The record typically takes 15-30 minutes to propagate, though it can take up to 
 
     v=spf1 include:spf.protection.outlook.com ~all
 
-**For DreamHost’s own mail service:**
+**For DreamHost's own mail service:**
 
     v=spf1 include:mail.dreamhost.com ~all
 
@@ -57,7 +57,7 @@ The record typically takes 15-30 minutes to propagate, though it can take up to 
 
     v=spf1 include:_spf.google.com include:spf.protection.outlook.com ~all
 
-If you’re using other services (Mailchimp, SendGrid, etc.), add their SPF includes as well. However, be aware of the SPF lookup limit: DNS queries can only perform 10 “include” lookups per SPF check. If you exceed this, mail may be rejected.
+If you're using other services (Mailchimp, SendGrid, etc.), add their SPF includes as well. However, be aware of the SPF lookup limit: DNS queries can only perform 10 "include" lookups per SPF check. If you exceed this, mail may be rejected.
 
 ## Verification and Troubleshooting
 
@@ -82,15 +82,15 @@ Look for a line containing `v=spf1` in the output.
 - Google Toolbox for Gmail (mxtoolbox.com)
 - SPF Record Checker (dmarcian.com)
 
-If your SPF record isn’t showing up:
+If your SPF record isn't showing up:
 
 - Wait 15-30 minutes for DNS propagation
-- Check that you’ve added the record to the correct domain (not a subdomain unless intended)
+- Check that you've added the record to the correct domain (not a subdomain unless intended)
 - Verify the exact syntax with no trailing spaces
 
 ## SPF Alignment with DMARC and DKIM
 
-SPF works best alongside DKIM and DMARC. While SPF validates the sending server’s IP address, DKIM signs message content and DMARC ties everything together with policy enforcement.
+SPF works best alongside DKIM and DMARC. While SPF validates the sending server's IP address, DKIM signs message content and DMARC ties everything together with policy enforcement.
 
 For production email systems, implement all three:
 

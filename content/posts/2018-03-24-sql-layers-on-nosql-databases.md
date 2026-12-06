@@ -10,7 +10,7 @@ canonical: /sql-layers-on-nosql-databases/
 url: /sql-layers-on-nosql-databases/
 ---
 
-SQL layers abstract traditional relational query interfaces over distributed NoSQL and big data systems, enabling applications to leverage SQL’s familiarity while benefiting from horizontal scalability. Here are the key approaches and systems that have emerged in this space.
+SQL layers abstract traditional relational query interfaces over distributed NoSQL and big data systems, enabling applications to leverage SQL's familiarity while benefiting from horizontal scalability. Here are the key approaches and systems that have emerged in this space.
 
 ### Distributed SQL on Key-Value Stores
 
@@ -22,13 +22,13 @@ SQL layers abstract traditional relational query interfaces over distributed NoS
 
 **Cloudera Impala** provides low-latency SQL queries on Hadoop without translation to MapReduce. It shares metadata catalogs and SQL syntax with Hive, allowing users to switch between batch and interactive query modes. Impala works directly with HDFS and HBase, making it suitable for BI and exploratory analysis where sub-second response times matter.
 
-**Presto** (now part of Linux Foundation) is a distributed query engine supporting multiple backend storage systems (HDFS, S3, Cassandra, PostgreSQL, and others) through pluggable connectors. It’s become the de facto standard for SQL-on-anything architectures due to its flexibility, strong community, and production reliability at scale.
+**Presto** (now part of Linux Foundation) is a distributed query engine supporting multiple backend storage systems (HDFS, S3, Cassandra, PostgreSQL, and others) through pluggable connectors. It's become the de facto standard for SQL-on-anything architectures due to its flexibility, strong community, and production reliability at scale.
 
 ### MapReduce-Based SQL
 
 **Hive** remains the batch SQL interface for Hadoop, translating HiveQL to MapReduce or Spark jobs. The **Stinger Initiative** significantly improved Hive performance through better vectorization and ORC columnar storage. Modern versions support ACID transactions and can serve as a warehouse layer for data lakes.
 
-Earlier MapReduce engines like Tenzing (Google’s internal system) pioneered SQL compilation on distributed job frameworks but have been superseded by more efficient engines.
+Earlier MapReduce engines like Tenzing (Google's internal system) pioneered SQL compilation on distributed job frameworks but have been superseded by more efficient engines.
 
 ### Modern Data Lake Approaches
 

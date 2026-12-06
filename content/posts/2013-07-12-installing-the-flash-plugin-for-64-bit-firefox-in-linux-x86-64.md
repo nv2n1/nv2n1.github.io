@@ -10,7 +10,7 @@ canonical: /installing-the-flash-plugin-for-64-bit-firefox-in-linux-x86-64/
 url: /installing-the-flash-plugin-for-64-bit-firefox-in-linux-x86-64/
 ---
 
-Flash Player reached end-of-life on December 31, 2020, and modern browsers no longer support it. However, if you’re working with legacy systems, archived content, or old web applications that still require Flash, here’s what you need to know about the historical setup and modern alternatives.
+Flash Player reached end-of-life on December 31, 2020, and modern browsers no longer support it. However, if you're working with legacy systems, archived content, or old web applications that still require Flash, here's what you need to know about the historical setup and modern alternatives.
 
 ## The Original Setup (Historical Reference)
 
@@ -50,7 +50,7 @@ Adobe officially discontinued Flash Player on December 31, 2020:
 ./ruffle path/to/file.swf
 ```
 
-Ruffle supports a growing subset of ActionScript 1/2/3 and works with many legacy Flash games and animations. It’s actively maintained and receives regular compatibility updates.
+Ruffle supports a growing subset of ActionScript 1/2/3 and works with many legacy Flash games and animations. It's actively maintained and receives regular compatibility updates.
 
 ### Lightspark: Open Source Flash Player
 
@@ -65,7 +65,7 @@ Lightspark integrates with Firefox as an NPAPI plugin replacement and supports m
 
 ### Flashpoint: Archival Project
 
-<a href="https://flashpointarchive.org" rel="nofollow noopener" target="_blank">BlueMaxima’s Flashpoint</a> is a web game preservation project that has archived thousands of Flash games and animations. It includes a curated launcher with built-in Flash support for playing preserved content offline.
+<a href="https://flashpointarchive.org" rel="nofollow noopener" target="_blank">BlueMaxima's Flashpoint</a> is a web game preservation project that has archived thousands of Flash games and animations. It includes a curated launcher with built-in Flash support for playing preserved content offline.
 
 ```wp-block-code
 # Download Flashpoint Infinity (lightweight) or Flashpoint Ultimate (complete archive)

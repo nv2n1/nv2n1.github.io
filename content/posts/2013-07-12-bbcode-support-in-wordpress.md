@@ -10,7 +10,7 @@ canonical: /bbcode-support-in-wordpress/
 url: /bbcode-support-in-wordpress/
 ---
 
-BBCode is a lightweight markup language commonly used in forums and legacy content systems. It’s simpler than HTML and more readable in raw form. While WordPress focuses on its block editor and native HTML support, you can add BBCode parsing if your content or users require it, though in most cases, modern alternatives are better choices.
+BBCode is a lightweight markup language commonly used in forums and legacy content systems. It's simpler than HTML and more readable in raw form. While WordPress focuses on its block editor and native HTML support, you can add BBCode parsing if your content or users require it, though in most cases, modern alternatives are better choices.
 
 ## When You Actually Need BBCode
 
@@ -21,13 +21,13 @@ BBCode makes sense in specific scenarios:
 - **Maintaining backward compatibility** with legacy posts that contain BBCode tags
 - **Integrating with legacy systems** that emit or expect BBCode format
 
-For new sites or modern content workflows, WordPress’s block editor, HTML, and shortcodes handle formatting more naturally. Don’t add BBCode just because it exists: use it only if you have a concrete integration requirement.
+For new sites or modern content workflows, WordPress's block editor, HTML, and shortcodes handle formatting more naturally. Don't add BBCode just because it exists: use it only if you have a concrete integration requirement.
 
 ## Plugin-Based Approach
 
 The simplest method is using a dedicated BBCode plugin. Several are available, though community-maintained forks are more current than older official plugins. The general workflow:
 
-1.  Install a BBCode plugin from WordPress.org (search for “BBCode” in the plugin directory)
+1.  Install a BBCode plugin from WordPress.org (search for "BBCode" in the plugin directory)
 2.  Activate it
 3.  Begin using BBCode syntax in post content
 
@@ -35,7 +35,7 @@ The plugin handles conversion transparently during rendering: no configuration r
 
 ## Common BBCode Syntax
 
-Here are the tags you’ll encounter regularly:
+Here are the tags you'll encounter regularly:
 
 **Links:**
 
@@ -112,7 +112,7 @@ function parse_custom_bbcode($content) {
 }
 ```
 
-Add this to a custom plugin’s main file or your theme’s `functions.php`. Always sanitize input before processing to prevent injection attacks.
+Add this to a custom plugin's main file or your theme's `functions.php`. Always sanitize input before processing to prevent injection attacks.
 
 For block editor compatibility, register custom blocks using the Block API instead of relying on post_content filters. This integrates better with modern WordPress:
 
@@ -144,7 +144,7 @@ echo wp_kses_post($parsed);
 
 Invalidate the cache when posts are updated using `save_post` hook.
 
-**Security:** BBCode plugins must properly escape output. If you’re handling untrusted user input (comments, forum posts), audit third-party plugins thoroughly. Use `wp_kses_post()` to strip dangerous HTML after BBCode conversion.
+**Security:** BBCode plugins must properly escape output. If you're handling untrusted user input (comments, forum posts), audit third-party plugins thoroughly. Use `wp_kses_post()` to strip dangerous HTML after BBCode conversion.
 
 **Block Editor Compatibility:** Older BBCode plugins built for the classic editor may display inconsistently or break in the block editor. Test rendering in both contexts before deployment.
 
@@ -159,4 +159,4 @@ Before committing to BBCode, evaluate these native WordPress solutions:
 
 ## When to Skip BBCode
 
-Most new WordPress installations don’t need BBCode. It’s legacy technology that exists primarily for forum migrations. If you’re not migrating content or integrating with systems that expect it, use WordPress’s native formatting tools instead. They’re faster, more secure, and integrate better with the current editor.
+Most new WordPress installations don't need BBCode. It's legacy technology that exists primarily for forum migrations. If you're not migrating content or integrating with systems that expect it, use WordPress's native formatting tools instead. They're faster, more secure, and integrate better with the current editor.

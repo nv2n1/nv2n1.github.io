@@ -4,7 +4,7 @@ name: "tspi_tpm_getpubendorsementkey"
 section: "3"
 letter: "t"
 url: "/docs/linux/man/3-tspi_tpm_getpubendorsementkey/"
-description: "Tspi_TPM_GetPubEndorsementKey – create a TSS key object from the TPM’s public endorsement key"
+description: "Tspi_TPM_GetPubEndorsementKey – create a TSS key object from the TPM's public endorsement key"
 ---
 
 <p>TCG Software Stack Developer&#8217;s Reference<br/>

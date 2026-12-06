@@ -14,7 +14,7 @@ Compiling LaTeX documents with BibTeX involves multiple passes: typically three 
 
 ## Basic Makefile Template
 
-Here’s a practical Makefile for LaTeX with BibTeX support:
+Here's a practical Makefile for LaTeX with BibTeX support:
 
 ``` makefile
 FILENAME = main
@@ -93,7 +93,7 @@ make clean && make
 
 The Makefile assumes you have a `.bib` file referenced in your LaTeX document via `\bibliography{}`. BibTeX generates `.bbl` and `.blg` files that persist between runs, which is why `make clean` removes them: forcing a full rebuild on the next `make` call.
 
-If your document doesn’t use BibTeX, remove these lines:
+If your document doesn't use BibTeX, remove these lines:
 
 ``` makefile
 $(BIBTEX) $(FILENAME)

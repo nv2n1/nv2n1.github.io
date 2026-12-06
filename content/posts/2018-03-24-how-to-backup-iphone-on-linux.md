@@ -82,7 +82,7 @@ This unpacks the backup into a readable directory structure where you can browse
 
 ### Working with Encrypted Backups
 
-If your backup is encrypted (recommended), you’ll be prompted for the password:
+If your backup is encrypted (recommended), you'll be prompted for the password:
 
 ``` bash
 idevicebackup2 backup --full ~/iPhoneBackups/
@@ -100,13 +100,13 @@ mkdir ~/iphone_mount
 ifuse ~/iphone_mount
 ```
 
-This mounts the iPhone’s documents folder as a regular filesystem. Browse with your file manager or command line. Unmount with:
+This mounts the iPhone's documents folder as a regular filesystem. Browse with your file manager or command line. Unmount with:
 
 ``` bash
 fusermount -u ~/iphone_mount
 ```
 
-Note that `ifuse` provides limited access compared to full backups and doesn’t back up system settings or installed apps.
+Note that `ifuse` provides limited access compared to full backups and doesn't back up system settings or installed apps.
 
 ### Automating Backups
 
@@ -116,7 +116,7 @@ Create a cron job for regular backups:
 0 2 * * * idevicebackup2 backup ~/iPhoneBackups/ >> ~/iPhone_backup.log 2>&1
 ```
 
-This backs up daily at 2 AM. For automated restores, ensure you’re using unencrypted backups or handle password input carefully (not recommended in production).
+This backs up daily at 2 AM. For automated restores, ensure you're using unencrypted backups or handle password input carefully (not recommended in production).
 
 ### Troubleshooting
 

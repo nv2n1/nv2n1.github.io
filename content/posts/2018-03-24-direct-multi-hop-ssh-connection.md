@@ -10,7 +10,7 @@ canonical: /direct-multi-hop-ssh-connection/
 url: /direct-multi-hop-ssh-connection/
 ---
 
-When you need to reach a server through one or more intermediate hosts, you can establish a direct connection without manually chaining SSH sessions. This is essential for accessing internal servers that aren’t directly reachable from your workstation.
+When you need to reach a server through one or more intermediate hosts, you can establish a direct connection without manually chaining SSH sessions. This is essential for accessing internal servers that aren't directly reachable from your workstation.
 
 ## The scenario
 
@@ -74,14 +74,14 @@ ssh internal-server
 
 ## ProxyCommand (alternative for older systems)
 
-If you’re stuck with OpenSSH \< 7.3, ProxyCommand still works:
+If you're stuck with OpenSSH \< 7.3, ProxyCommand still works:
 
     Host server.example.com
         HostName server.example.com
         ProxyCommand ssh -q proxy.example.com -W %h:%p
         User appuser
 
-The `-W %h:%p` option tells SSH to forward standard input and output to the target host (`%h`) on the specified port (`%p`). This is more portable than netcat but requires the proxy host to support SSH’s `-W` flag.
+The `-W %h:%p` option tells SSH to forward standard input and output to the target host (`%h`) on the specified port (`%p`). This is more portable than netcat but requires the proxy host to support SSH's `-W` flag.
 
 ## SSH key-based authentication
 
@@ -159,4 +159,4 @@ For temporary access without modifying `~/.ssh/config`, you can chain commands:
 ssh -t proxy.example.com ssh server.example.com
 ```
 
-The `-t` flag allocates a pseudoterminal, allowing interactive shell access on the final server. Without it, you lose your terminal. However, this method is less elegant and doesn’t benefit from connection multiplexing or other optimizations.
+The `-t` flag allocates a pseudoterminal, allowing interactive shell access on the final server. Without it, you lose your terminal. However, this method is less elegant and doesn't benefit from connection multiplexing or other optimizations.

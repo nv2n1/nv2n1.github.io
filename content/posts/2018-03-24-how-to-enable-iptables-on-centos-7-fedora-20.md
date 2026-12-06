@@ -21,7 +21,7 @@ sudo systemctl stop firewalld
 sudo systemctl disable firewalld
 ```
 
-Both firewalld and iptables-services manage the kernel’s netfilter subsystem, so running them simultaneously causes conflicts. You must choose one or the other.
+Both firewalld and iptables-services manage the kernel's netfilter subsystem, so running them simultaneously causes conflicts. You must choose one or the other.
 
 ## Install iptables-services
 
@@ -42,7 +42,7 @@ sudo touch /etc/sysconfig/iptables
 sudo touch /etc/sysconfig/ip6tables
 ```
 
-These files persist your firewall rules across reboots. Without them, the service may fail to start or rules won’t be saved properly.
+These files persist your firewall rules across reboots. Without them, the service may fail to start or rules won't be saved properly.
 
 ## Start and enable the services
 
@@ -159,4 +159,4 @@ Common issues include:
 
 ## Important notes for modern systems
 
-On CentOS 8+ and Fedora 30+, nftables replaced iptables as the default firewall tool. However, iptables still works through legacy wrapper binaries. If you’re on these systems and want native nftables instead, refer to nftables documentation. For older workloads requiring iptables, the compatibility layer continues to function.
+On CentOS 8+ and Fedora 30+, nftables replaced iptables as the default firewall tool. However, iptables still works through legacy wrapper binaries. If you're on these systems and want native nftables instead, refer to nftables documentation. For older workloads requiring iptables, the compatibility layer continues to function.

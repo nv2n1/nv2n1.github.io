@@ -5,7 +5,7 @@ name: "avc_sid_to_context"
 section: "3"
 letter: "a"
 url: "/docs/linux/man/3-avc_sid_to_context/"
-description: "avc_context_to_sid, avc_sid_to_context, avc_get_initial_sid – obtain and manipulate SELinux security ID’s"
+description: "avc_context_to_sid, avc_sid_to_context, avc_get_initial_sid – obtain and manipulate SELinux security ID's"
 ---
 
 <p> avc_context_to_sid, avc_sid_to_context, avc_get_initial_sid &#8211; obtain and manipulate SELinux security ID&#8217;s </p>

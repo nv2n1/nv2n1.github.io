@@ -16,7 +16,7 @@ To load and execute code from a source file in the OCaml interactive toplevel, u
 #use "file-name";;
 ```
 
-This reads, compiles, and executes OCaml phrases from the specified file as if you’d typed them directly into the toplevel. Execution stops at the first error encountered.
+This reads, compiles, and executes OCaml phrases from the specified file as if you'd typed them directly into the toplevel. Execution stops at the first error encountered.
 
 ## Common use cases
 
@@ -52,7 +52,7 @@ Use relative paths from your current working directory:
 
 **Clearing and reloading**
 
-There’s no built-in `#unload`, but you can restart the toplevel or use `#quit;;` and restart. If you’re iterating on a file, it’s often cleaner to restart the session and reload:
+There's no built-in `#unload`, but you can restart the toplevel or use `#quit;;` and restart. If you're iterating on a file, it's often cleaner to restart the session and reload:
 
 ``` ocaml
 #quit;;
@@ -86,14 +86,14 @@ This automatically compiles your libraries and makes them available in the tople
 
 ## Related directives
 
-- `#mod_use "file";;`: Like `#use`, but wraps the file’s content in a module
+- `#mod_use "file";;`: Like `#use`, but wraps the file's content in a module
 - `#load "file.cmo";;`: Load precompiled bytecode objects
 - `#directory "path";;`: Add a directory to the search path for `#load`
 - `#show_val name;;`: Display the type and value of a binding
 
 ## Troubleshooting
 
-**File not found errors**: Make sure you’re running the toplevel from the correct directory. Use `#pwd;;` to check your current working directory.
+**File not found errors**: Make sure you're running the toplevel from the correct directory. Use `#pwd;;` to check your current working directory.
 
 **Compilation errors in the loaded file**: The toplevel will print the error and stop processing. Fix the file and reload with `#use` again.
 

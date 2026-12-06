@@ -10,7 +10,7 @@ canonical: /how-to-make-lftp-to-use-key-for-authentication-for-sftp-on-linux/
 url: /how-to-make-lftp-to-use-key-for-authentication-for-sftp-on-linux/
 ---
 
-If you’ve set up passwordless SSH login with key-based authentication but lftp keeps prompting for a password, you need to explicitly configure it to use your SSH keys.
+If you've set up passwordless SSH login with key-based authentication but lftp keeps prompting for a password, you need to explicitly configure it to use your SSH keys.
 
 ## The basic approach
 
@@ -56,7 +56,7 @@ Before troubleshooting lftp, confirm SSH key authentication works directly:
 ssh -v user@example.com
 ```
 
-Look for `Offering public key` in the output. If you see `Permission denied (publickey)`, your key isn’t properly configured on the remote server.
+Look for `Offering public key` in the output. If you see `Permission denied (publickey)`, your key isn't properly configured on the remote server.
 
 Check that:
 
@@ -66,7 +66,7 @@ Check that:
 
 ## Debugging lftp connection issues
 
-Enable verbose output to see what’s happening:
+Enable verbose output to see what's happening:
 
 ``` bash
 lftp -d -u user, sftp://example.com
@@ -84,7 +84,7 @@ ssh-add ~/.ssh/id_ed25519
 
 Then lftp will retrieve the unlocked key from the agent.
 
-- **Wrong key path**: lftp may not find your key if it’s in a non-standard location. Use the SSH config method above to specify the exact path.
+- **Wrong key path**: lftp may not find your key if it's in a non-standard location. Use the SSH config method above to specify the exact path.
 
 ## Script automation
 

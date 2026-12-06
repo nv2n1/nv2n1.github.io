@@ -10,7 +10,7 @@ canonical: /how-to-export-google-chrome-password-on-linux/
 url: /how-to-export-google-chrome-password-on-linux/
 ---
 
-Chrome stores passwords encrypted in the system keyring (GNOME Keyring, KWallet, or Pass depending on your desktop environment). To export them in plain text, you’ll need to create a temporary Chrome profile with basic (unencrypted) password storage, sync your passwords from Google Cloud, then extract them from the SQLite database.
+Chrome stores passwords encrypted in the system keyring (GNOME Keyring, KWallet, or Pass depending on your desktop environment). To export them in plain text, you'll need to create a temporary Chrome profile with basic (unencrypted) password storage, sync your passwords from Google Cloud, then extract them from the SQLite database.
 
 ## Prerequisites
 
@@ -107,9 +107,9 @@ sqlite3 /tmp/chrome-tmp/Default/'Login Data' "SELECT origin_url, username_value,
 
 ## Troubleshooting
 
-**“database is locked” error**: Chrome or another process still has the database open. Ensure Chrome is fully closed and no other terminals are accessing it.
+**"database is locked" error**: Chrome or another process still has the database open. Ensure Chrome is fully closed and no other terminals are accessing it.
 
-**Passwords not synced**: Make sure you waited long enough after signing in. Check Chrome’s sync status in Settings → About.
+**Passwords not synced**: Make sure you waited long enough after signing in. Check Chrome's sync status in Settings → About.
 
 **KWallet/GNOME Keyring prompts still appear**: The `--password-store=basic` flag may be ignored if your system defaults to a keyring. Try also adding `--password-store=detect` or explicitly setting environment variables:
 
@@ -117,7 +117,7 @@ sqlite3 /tmp/chrome-tmp/Default/'Login Data' "SELECT origin_url, username_value,
 CHROME_PASSWORD_STORE=basic google-chrome --user-data-dir=/tmp/chrome-tmp --password-store=basic
 ```
 
-**Permission denied on Login Data**: The file may be owned by a different user if you’ve run Chrome as root. Use `ls -la` to check ownership and adjust permissions if needed.
+**Permission denied on Login Data**: The file may be owned by a different user if you've run Chrome as root. Use `ls -la` to check ownership and adjust permissions if needed.
 
 ## 2026 Best Practices and Advanced Techniques
 

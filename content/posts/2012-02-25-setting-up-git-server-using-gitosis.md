@@ -10,14 +10,14 @@ canonical: /setting-up-git-server-using-gitosis/
 url: /setting-up-git-server-using-gitosis/
 ---
 
-Gitosis is unmaintained and shouldn’t be used for new deployments. Use **Gitolite** or **Forgejo** instead. This guide covers Gitolite, which provides fine-grained access control, is actively maintained, and handles multiple repositories under a single system user. For day-to-day repository and access management after setup, see [managing repositories on a git server](/managing-repositories-on-git-server-using-gitosis/); to keep the team notified of pushes, add [git commit email notification](/setting-up-git-commit-email-notification/).
+Gitosis is unmaintained and shouldn't be used for new deployments. Use **Gitolite** or **Forgejo** instead. This guide covers Gitolite, which provides fine-grained access control, is actively maintained, and handles multiple repositories under a single system user. For day-to-day repository and access management after setup, see [managing repositories on a git server](/managing-repositories-on-git-server-using-gitosis/); to keep the team notified of pushes, add [git commit email notification](/setting-up-git-commit-email-notification/).
 
 ## Prerequisites
 
 - A server running Linux (Debian, Ubuntu, CentOS, or similar)
 - SSH access to the server with sudo privileges
 - A domain name or IP address for your git server
-- Administrator’s SSH public key already generated (`ssh-keygen -t ed25519`)
+- Administrator's SSH public key already generated (`ssh-keygen -t ed25519`)
 
 ## Install Git and Gitolite
 

@@ -42,11 +42,11 @@ Watch for high context switch counts on QEMU threads:
 pidstat -w -p $(pidof qemu-system-x86_64) 1
 ```
 
-High `cswch` (context switches) indicates the scheduler is preempting threads frequently: a symptom of lock contention. If you see thousands of switches per second on QEMU threads, that’s a strong signal.
+High `cswch` (context switches) indicates the scheduler is preempting threads frequently: a symptom of lock contention. If you see thousands of switches per second on QEMU threads, that's a strong signal.
 
 ### Enabling QEMU Trace Points
 
-Enable QEMU’s built-in trace points to see lock acquisition patterns:
+Enable QEMU's built-in trace points to see lock acquisition patterns:
 
 ``` bash
 qemu-system-x86_64 -trace enable=qemu_mutex_lock \
@@ -148,7 +148,7 @@ taskset -cp 9 <io-thread-pid-2>
 
 ## Working with Older QEMU (2.2-7.0)
 
-If you’re stuck with QEMU versions between 2.2 and 7.0, you can use the legacy x-data-plane parameter:
+If you're stuck with QEMU versions between 2.2 and 7.0, you can use the legacy x-data-plane parameter:
 
 ``` xml
 <qemu:commandline>
@@ -266,7 +266,7 @@ IOThreads add overhead and provide no benefit for:
 - Single-threaded guest applications
 - Heavily oversubscribed hosts with no spare cores
 
-Measure before and after. If iostat and guest I/O benchmarks don’t improve, disable IOThreads and reclaim the CPU cores. Some workloads (particularly those with very low queue depth or light I/O) may actually regress slightly due to context switching overhead introduced by thread scheduling.
+Measure before and after. If iostat and guest I/O benchmarks don't improve, disable IOThreads and reclaim the CPU cores. Some workloads (particularly those with very low queue depth or light I/O) may actually regress slightly due to context switching overhead introduced by thread scheduling.
 
 ## Practical Benchmarking
 

@@ -10,9 +10,9 @@ canonical: /mplayer-over-ssh-to-play-movie-from-remote-host/
 url: /mplayer-over-ssh-to-play-movie-from-remote-host/
 ---
 
-Playing video files stored on a remote server without downloading them locally is practical with modern tools. Whether you’re accessing a home NAS, media server, or remote workstation, SSH combined with a media player gives you several approaches depending on network conditions and your use case.
+Playing video files stored on a remote server without downloading them locally is practical with modern tools. Whether you're accessing a home NAS, media server, or remote workstation, SSH combined with a media player gives you several approaches depending on network conditions and your use case.
 
-We’ll assume a file located at `~/movie.mp4` on `user@example.org`.
+We'll assume a file located at `~/movie.mp4` on `user@example.org`.
 
 ## X11 Forwarding (Not Recommended)
 
@@ -22,7 +22,7 @@ X11 forwarding with the `-X` flag renders the player GUI on your local display:
 ssh -X user@example.org mpv ~/movie.mp4
 ```
 
-This works on local networks but has serious limitations over WAN connections: X11 is slow, audio often drops or syncs poorly, and video quality degrades. The protocol wasn’t designed for real-time media streaming. Skip this for anything other than same-LAN playback.
+This works on local networks but has serious limitations over WAN connections: X11 is slow, audio often drops or syncs poorly, and video quality degrades. The protocol wasn't designed for real-time media streaming. Skip this for anything other than same-LAN playback.
 
 ## Direct Streaming via SSH (Limited Use)
 
@@ -104,11 +104,11 @@ The compression trades CPU for bandwidth. Caching is aggressive and improves see
 
 **Local Network (\< 5ms latency):** All three methods work. SSHFS is most convenient since it handles files like local storage.
 
-**Remote WAN (high latency, stable):** SSHFS with caching works reliably. Streaming via stdin works if you don’t need seeking, but avoid X11 forwarding.
+**Remote WAN (high latency, stable):** SSHFS with caching works reliably. Streaming via stdin works if you don't need seeking, but avoid X11 forwarding.
 
 **Unstable Connection:** SSHFS with reconnect option is more resilient than raw piping. The filesystem mount survives brief disconnections and resumes automatically.
 
-**High-Bitrate Content:** SSHFS with `cache=yes` is your best option. Streaming via stdin will buffer but works if your link can sustain the bitrate. Compression (`-o Compression=yes`) helps if you’re CPU-bound.
+**High-Bitrate Content:** SSHFS with `cache=yes` is your best option. Streaming via stdin will buffer but works if your link can sustain the bitrate. Compression (`-o Compression=yes`) helps if you're CPU-bound.
 
 ## Persistent Media Library Setup
 
@@ -118,7 +118,7 @@ For routine access to a remote media library, create a dedicated persistent moun
 sshfs -o cache=yes,reconnect,ServerAliveInterval=30 user@example.org:/media ~/media_remote
 ```
 
-Then use mpv’s playlist or directory browsing to navigate without repeated SSH calls.
+Then use mpv's playlist or directory browsing to navigate without repeated SSH calls.
 
 If you want automatic reconnection at boot or after sleep, add to your `~/.bashrc`:
 

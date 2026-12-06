@@ -34,7 +34,7 @@ description: "python – an interpreted, interactive, object-oriented programmin
 <dt><code>-i</code></dt>
 <dd>When a script is passed as first argument or the <code>-c</code> option is used, enter interactive mode after executing the script or the command. It does not read the $PYTHONSTARTUP file. This can be useful to inspect global variables or a stack trace when a script raises an exception.</dd>
 <dt><code>-I</code></dt>
-<dd>Run Python in isolated mode. This also implies <code>-E</code> and <code>-s</code>. In isolated mode sys.path contains neither the script’s directory nor the user’s site-packages directory. All PYTHON* environment variables are ignored, too. Further restrictions may be imposed to prevent the user from injecting malicious code.</dd>
+<dd>Run Python in isolated mode. This also implies <code>-E</code> and <code>-s</code>. In isolated mode sys.path contains neither the script's directory nor the user's site-packages directory. All PYTHON* environment variables are ignored, too. Further restrictions may be imposed to prevent the user from injecting malicious code.</dd>
 <dt><code>-m </code><i>module-name</i></dt>
 <dd>Searches <i>sys.path </i> for the named module and runs the corresponding <i>.py </i> file as a script.</dd>
 <dt><code>-O</code></dt>

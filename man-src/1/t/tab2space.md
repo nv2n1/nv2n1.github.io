@@ -5,7 +5,7 @@ name: "tab2space"
 section: "1"
 letter: "t"
 url: "/docs/linux/man/1-tab2space/"
-description: "tab2space [options] [infile [outfile]] …"
+description: "tab2space [options] [infile [outfile]] ..."
 ---
 
 <p> <code>tab2space</code> [<i>options</i>] [<i>infile</i> [<i>outfile</i>]] &#8230; </p>

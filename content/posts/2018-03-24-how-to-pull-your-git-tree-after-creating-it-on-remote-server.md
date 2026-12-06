@@ -10,7 +10,7 @@ canonical: /how-to-pull-your-git-tree-after-creating-it-on-remote-server/
 url: /how-to-pull-your-git-tree-after-creating-it-on-remote-server/
 ---
 
-When you create a new branch locally and try to `git pull`, you’ll hit this error if the branch doesn’t have upstream tracking configured:
+When you create a new branch locally and try to `git pull`, you'll hit this error if the branch doesn't have upstream tracking configured:
 
     You asked me to pull without telling me which branch you
     want to merge with, and 'branch.dev-harry.merge' in
@@ -18,7 +18,7 @@ When you create a new branch locally and try to `git pull`, you’ll hit this er
 
 For creating the remote branch in the first place, see [creating a git branch on the remote server](/how-to-create-a-git-branch-on-remote-git-server/); for one-time downloads, see [cloning a branch snapshot](/how-to-clone-a-snapshot-of-a-remote-repository-at-a-specific-branch/).
 
-This happens because Git doesn’t automatically know which remote branch to pull from when you’re on a local branch without upstream tracking set. The `rc` branch works fine because it already has this configuration.
+This happens because Git doesn't automatically know which remote branch to pull from when you're on a local branch without upstream tracking set. The `rc` branch works fine because it already has this configuration.
 
 ## The Problem
 
@@ -37,7 +37,7 @@ And try to pull:
 $ git pull
 ```
 
-Git needs to know: “Pull from which remote?” and “Which remote branch should I merge?”
+Git needs to know: "Pull from which remote?" and "Which remote branch should I merge?"
 
 The `rc` branch works because its configuration already exists. You can verify this by checking git config:
 
@@ -58,7 +58,7 @@ Your `dev-harry` branch is missing these settings.
 $ git pull origin dev-harry
 ```
 
-This pulls from the `origin` remote and the `dev-harry` branch, but doesn’t create permanent tracking.
+This pulls from the `origin` remote and the `dev-harry` branch, but doesn't create permanent tracking.
 
 **Option 2: Set upstream tracking (recommended)**
 
@@ -76,7 +76,7 @@ After this, `git pull` works without arguments.
 
 **Option 3: Set upstream during checkout**
 
-If you’re checking out a new branch that exists on the remote:
+If you're checking out a new branch that exists on the remote:
 
 ``` bash
 $ git checkout --track origin/dev-harry
@@ -98,7 +98,7 @@ Then save and `git pull` will work.
 
 ## Verify Your Configuration
 
-After setting upstream, confirm it’s correct:
+After setting upstream, confirm it's correct:
 
 ``` bash
 $ git branch -vv

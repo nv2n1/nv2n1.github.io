@@ -5,7 +5,7 @@ name: "euare-userlistbypath"
 section: "1"
 letter: "e"
 url: "/docs/linux/man/1-euare-userlistbypath/"
-description: "euare-userlistbypath – List your account’s users"
+description: "euare-userlistbypath – List your account's users"
 ---
 
 <p> euare-userlistbypath &#8211; List your account&#8217;s users</p>

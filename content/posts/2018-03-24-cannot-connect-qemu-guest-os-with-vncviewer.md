@@ -10,12 +10,12 @@ canonical: /cannot-connect-qemu-guest-os-with-vncviewer/
 url: /cannot-connect-qemu-guest-os-with-vncviewer/
 ---
 
-When you start a QEMU guest without explicitly configuring VNC, the display server may not bind to an address your VNC client can reach. You’ll see an error like:
+When you start a QEMU guest without explicitly configuring VNC, the display server may not bind to an address your VNC client can reach. You'll see an error like:
 
     vncviewer: ConnectToTcpAddr: connect: Connection refused
     Unable to connect to VNC server
 
-This happens because QEMU defaults to SDL display output and doesn’t automatically expose VNC to localhost.
+This happens because QEMU defaults to SDL display output and doesn't automatically expose VNC to localhost.
 
 ## The Solution: Use the -vnc Parameter
 
@@ -87,7 +87,7 @@ Connect using standard VNC clients like `vncviewer`:
 vncviewer 127.0.0.1:0
 ```
 
-For remote hosts, use SSH tunneling if the VNC server isn’t directly accessible:
+For remote hosts, use SSH tunneling if the VNC server isn't directly accessible:
 
 ``` bash
 ssh -L 5900:127.0.0.1:5900 user@remote_host &
@@ -114,7 +114,7 @@ While VNC remains functional, consider these modern options for better performan
 
 ## Troubleshooting
 
-**Still getting “Connection refused”?**
+**Still getting "Connection refused"?**
 
 - Check the VNC port is actually listening: `ss -tlnp | grep qemu`
 - Verify firewall rules allow the port

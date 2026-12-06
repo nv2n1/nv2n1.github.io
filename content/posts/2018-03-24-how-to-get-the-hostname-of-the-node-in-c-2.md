@@ -35,7 +35,7 @@ int main() {
 }
 ```
 
-The `gethostname()` function fills the buffer with the null-terminated hostname. The second parameter specifies the buffer size: always provide adequate space to avoid truncation. On most systems, the hostname is limited to 255 characters, but it’s safer to allocate 256 bytes.
+The `gethostname()` function fills the buffer with the null-terminated hostname. The second parameter specifies the buffer size: always provide adequate space to avoid truncation. On most systems, the hostname is limited to 255 characters, but it's safer to allocate 256 bytes.
 
 One limitation: `gethostname()` may return only the short hostname without the domain suffix. If you need the fully qualified domain name (FQDN), use a different approach.
 
@@ -148,7 +148,7 @@ Use `gethostname()` for simple short hostname retrieval, and `getaddrinfo()` whe
 
 ## 2026 Comprehensive Guide: Best Practices
 
-This extended guide covers Retrieving the Node’s Hostname in C++ with advanced techniques and troubleshooting tips for 2026. Following modern best practices ensures reliable, maintainable, and secure systems.
+This extended guide covers Retrieving the Node's Hostname in C++ with advanced techniques and troubleshooting tips for 2026. Following modern best practices ensures reliable, maintainable, and secure systems.
 
 ## Advanced Implementation Strategies
 
@@ -186,4 +186,4 @@ Modern operations emphasize automation, observability, and version control. Use 
 
 ## Quick Reference Summary
 
-This comprehensive guide provides extended knowledge for Retrieving the Node’s Hostname in C++. For specialized requirements, refer to official documentation. Practice in test environments before production deployment. Keep backups of critical configurations and data.
+This comprehensive guide provides extended knowledge for Retrieving the Node's Hostname in C++. For specialized requirements, refer to official documentation. Practice in test environments before production deployment. Keep backups of critical configurations and data.

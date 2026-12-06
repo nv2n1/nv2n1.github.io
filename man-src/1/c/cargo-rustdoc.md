@@ -5,7 +5,7 @@ name: "cargo-rustdoc"
 section: "1"
 letter: "c"
 url: "/docs/linux/man/1-cargo-rustdoc/"
-description: "cargo-rustdoc – Build a package’s documentation, using specified custom flags."
+description: "cargo-rustdoc – Build a package's documentation, using specified custom flags."
 ---
 
 <p> cargo-rustdoc &#8211; Build a package&#8217;s documentation, using specified custom flags.</p>

@@ -5,7 +5,7 @@ name: "hdf_get_node"
 section: "3"
 letter: "h"
 url: "/docs/linux/man/3-hdf_get_node/"
-description: "hdf_get_node – Similar to hdf_get_obj except all the nodes are created if the don’t exist."
+description: "hdf_get_node – Similar to hdf_get_obj except all the nodes are created if the don't exist."
 ---
 
 <p> hdf_get_node &#8211; Similar to hdf_get_obj except all the nodes are created if the don&#8217;t exist. </p>

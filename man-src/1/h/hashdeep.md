@@ -58,7 +58,7 @@ description: "hashdeep – Compute, compare, or audit multiple message digests"
 <dt><code>-s</code></dt>
 <dd> Enables silent mode. All error messages are supressed. </dd>
 <dt><code>-p</code></dt>
-<dd> Piecewise mode. Breaks files into chunks before hashing. Chunks may be specified using IEC multipliers b,k,m,g,t,p, and e. (Never let it be said that the author didn’t plan ahead.) </dd>
+<dd> Piecewise mode. Breaks files into chunks before hashing. Chunks may be specified using IEC multipliers b,k,m,g,t,p, and e. (Never let it be said that the author didn't plan ahead.) </dd>
 <dt><code>-b</code></dt>
 <dd> Enables bare mode. Strips any leading directory information from displayed filenames. This flag may not be used in conjunction with the -l flag. </dd>
 <dt><code>-l</code></dt>

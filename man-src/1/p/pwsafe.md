@@ -5,7 +5,7 @@ name: "pwsafe"
 section: "1"
 letter: "p"
 url: "/docs/linux/man/1-pwsafe/"
-description: "pwsafe – commandline password database utility compatible with Counterpane’s Passwordsafe"
+description: "pwsafe – commandline password database utility compatible with Counterpane's Passwordsafe"
 ---
 
 <p> pwsafe &#8211; commandline password database utility compatible with Counterpane&#8217;s Passwordsafe</p>

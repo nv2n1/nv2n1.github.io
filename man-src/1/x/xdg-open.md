@@ -5,7 +5,7 @@ name: "xdg-open"
 section: "1"
 letter: "x"
 url: "/docs/linux/man/1-xdg-open/"
-description: "xdg-open – opens a file or URL in the user’s preferred application"
+description: "xdg-open – opens a file or URL in the user's preferred application"
 ---
 
 <p> xdg-open &#8211; opens a file or URL in the user&#8217;s preferred application </p>

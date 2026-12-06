@@ -10,11 +10,11 @@ canonical: /mplayer-on-fedora/
 url: /mplayer-on-fedora/
 ---
 
-MPlayer and MEncoder are no longer actively maintained, but they’re still available through RPM Fusion if you need them for legacy content or specific workflows. Most users should consider modern alternatives like `mpv` (MPlayer’s successor) or `ffmpeg` for transcoding, but this guide covers the traditional setup.
+MPlayer and MEncoder are no longer actively maintained, but they're still available through RPM Fusion if you need them for legacy content or specific workflows. Most users should consider modern alternatives like `mpv` (MPlayer's successor) or `ffmpeg` for transcoding, but this guide covers the traditional setup.
 
 ### Enable RPM Fusion Repository
 
-RPM Fusion hosts packages Fedora doesn’t include in its official repositories. Add both free and nonfree repos:
+RPM Fusion hosts packages Fedora doesn't include in its official repositories. Add both free and nonfree repos:
 
 ``` bash
 sudo dnf install https://mirrors.rpmfusion.org/free/fedora/rpmfusion-free-release-$(rpm -E %fedora).noarch.rpm
@@ -114,7 +114,7 @@ sudo dnf install mpv
 
 ### Troubleshooting
 
-If MPlayer crashes or won’t play certain files:
+If MPlayer crashes or won't play certain files:
 
 1.  Check available codecs: `mplayer -ac help` and `mplayer -vc help`
 2.  Try forcing a specific codec: `mplayer -ac mad file.mp3`

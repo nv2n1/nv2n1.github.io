@@ -10,7 +10,7 @@ canonical: /how-to-install-gnome-3-in-ubuntu-mate-18-04/
 url: /how-to-install-gnome-3-in-ubuntu-mate-18-04/
 ---
 
-Ubuntu MATE ships with the MATE desktop environment, but you might prefer GNOME’s modern interface and tighter integration with system tools. Installing GNOME alongside MATE is straightforward and lets you switch between them at login without removing either one.
+Ubuntu MATE ships with the MATE desktop environment, but you might prefer GNOME's modern interface and tighter integration with system tools. Installing GNOME alongside MATE is straightforward and lets you switch between them at login without removing either one.
 
 ## Installation
 
@@ -21,7 +21,7 @@ sudo apt update
 sudo apt install ubuntu-gnome-desktop
 ```
 
-The package pulls in GNOME Shell, Mutter window manager, and standard GNOME applications. During installation, you’ll be prompted to select a display manager: this handles your login screen and session startup.
+The package pulls in GNOME Shell, Mutter window manager, and standard GNOME applications. During installation, you'll be prompted to select a display manager: this handles your login screen and session startup.
 
 ## Choosing a Display Manager
 
@@ -32,14 +32,14 @@ The package pulls in GNOME Shell, Mutter window manager, and standard GNOME appl
 - Slightly higher memory footprint (~50-100MB more than LightDM)
 - Required for seamless Wayland support
 
-**LightDM (MATE’s default)**
+**LightDM (MATE's default)**
 
 - Minimal, fast login experience
 - Lower resource usage (important on older hardware)
 - More easily customizable through configuration files
-- Better compatibility if you’re switching desktops frequently
+- Better compatibility if you're switching desktops frequently
 
-Choose GDM3 if you’re primarily using GNOME. Choose LightDM if you value speed or run on constrained hardware. You can change your selection later by running:
+Choose GDM3 if you're primarily using GNOME. Choose LightDM if you value speed or run on constrained hardware. You can change your selection later by running:
 
 ``` bash
 sudo dpkg-reconfigure gdm3
@@ -57,7 +57,7 @@ sudo dpkg-reconfigure lightdm
 
 Once both desktops are installed, log out from your current session. On the login screen, look for a menu or gear icon (⚙): typically in the bottom-right or top-right corner, though placement depends on your display manager.
 
-Click it to select your desired desktop environment (usually listed as “GNOME” or “Ubuntu” for GNOME, and “MATE” for MATE). Enter your credentials and you’ll boot into your chosen desktop.
+Click it to select your desired desktop environment (usually listed as "GNOME" or "Ubuntu" for GNOME, and "MATE" for MATE). Enter your credentials and you'll boot into your chosen desktop.
 
 Your session choice persists for future logins unless you change it again at the login screen.
 
@@ -67,11 +67,11 @@ Modern GNOME (version 46+) has seen substantial optimization work. While MATE re
 
 GNOME offers superior Wayland support, which improves performance on newer GPUs and fixes many X11-era graphics quirks. Wayland eliminates screen tearing, improves touchpad responsiveness, and provides better security isolation. MATE still uses X11 primarily, which may feel more responsive in some edge cases but lacks modern display protocol benefits.
 
-If you’re running modern hardware (within the last 3-4 years), Wayland is worth trying. Switch to Wayland at the login screen by selecting “GNOME on Wayland” instead of the default “GNOME” option.
+If you're running modern hardware (within the last 3-4 years), Wayland is worth trying. Switch to Wayland at the login screen by selecting "GNOME on Wayland" instead of the default "GNOME" option.
 
 ## Removing GNOME
 
-If you decide GNOME isn’t for you, cleanly remove it while preserving MATE:
+If you decide GNOME isn't for you, cleanly remove it while preserving MATE:
 
 ``` bash
 sudo apt remove ubuntu-gnome-desktop gnome-shell
@@ -88,7 +88,7 @@ sudo dpkg-reconfigure lightdm
 
 ## Troubleshooting
 
-**Session won’t start after switching desktops**
+**Session won't start after switching desktops**
 
 Clear your session cache and try again:
 
@@ -131,6 +131,6 @@ sudo systemctl restart gdm3
 Ctrl+Alt+F1
 ```
 
-**Can’t find the session selector at login**
+**Can't find the session selector at login**
 
 Some older versions of GDM3 hide the session selector. Click the user account to expand options, or look for an icon or menu in the window title bar. If using LightDM, the session selector typically appears as a dropdown in the bottom-left corner of the login window.

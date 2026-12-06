@@ -10,7 +10,7 @@ canonical: /how-to-add-a-file-based-swap-for-linux/
 url: /how-to-add-a-file-based-swap-for-linux/
 ---
 
-When you need additional swap space but all partitions are allocated, creating a swap file lets you add capacity without repartitioning. This is especially useful on systems with fixed disk layouts or cloud instances where you can’t modify the underlying disk structure.
+When you need additional swap space but all partitions are allocated, creating a swap file lets you add capacity without repartitioning. This is especially useful on systems with fixed disk layouts or cloud instances where you can't modify the underlying disk structure.
 
 ## Creating the Swap File
 
@@ -20,7 +20,7 @@ Start by allocating space. `fallocate` is the fastest option on most modern file
 fallocate -l 2G /swapfile
 ```
 
-If you’re on btrfs, NFS, or another filesystem where `fallocate` fails, use `dd` instead:
+If you're on btrfs, NFS, or another filesystem where `fallocate` fails, use `dd` instead:
 
 ``` bash
 dd if=/dev/zero of=/swapfile bs=1M count=2048
@@ -41,7 +41,7 @@ chmod 600 /swapfile
 chown root:root /swapfile
 ```
 
-The `600` permission (read/write for root only) is the standard. Don’t use `700`: it’s unnecessarily permissive.
+The `600` permission (read/write for root only) is the standard. Don't use `700`: it's unnecessarily permissive.
 
 ## Initialize the Swap Space
 
@@ -51,7 +51,7 @@ Format the file as swap:
 mkswap /swapfile
 ```
 
-You’ll see output like:
+You'll see output like:
 
     Setting up swapspace version 1, size = 2 GiB (2147479552 bytes)
     no label, UUID=f30730f3-eb1d-4d30-a088-a0274f3c2f3e
@@ -66,7 +66,7 @@ Activate it immediately:
 swapon /swapfile
 ```
 
-Verify it’s active:
+Verify it's active:
 
 ``` bash
 swapon --show

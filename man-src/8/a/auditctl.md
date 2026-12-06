@@ -4,7 +4,7 @@ name: "auditctl"
 section: "8"
 letter: "a"
 url: "/docs/linux/man/8-auditctl/"
-description: "auditctl – a utility to assist controlling the kernel’s audit system"
+description: "auditctl – a utility to assist controlling the kernel's audit system"
 ---
 
 <p>auditctl &#8211; a utility to assist controlling the kernel&#8217;s audit system</p>

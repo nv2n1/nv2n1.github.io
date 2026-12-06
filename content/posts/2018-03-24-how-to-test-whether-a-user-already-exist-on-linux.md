@@ -14,7 +14,7 @@ When writing system administration scripts, you often need to check if a user ac
 
 ### Using `id` command
 
-The `id` command retrieves user information and returns a non-zero exit code if the user doesn’t exist. This makes it ideal for conditional testing:
+The `id` command retrieves user information and returns a non-zero exit code if the user doesn't exist. This makes it ideal for conditional testing:
 
 ``` bash
 user="hello"
@@ -27,7 +27,7 @@ fi
 
 Breaking this down:
 
-- `id "$user"` queries the user’s UID and group information
+- `id "$user"` queries the user's UID and group information
 - `&>/dev/null` redirects both stdout and stderr to null
 - The exit code becomes the condition: 0 means success (user exists), non-zero means failure
 
@@ -68,7 +68,7 @@ This is preferable to grepping `/etc/passwd` directly since it respects NSS (Nam
 
 ### Practical example: conditional user creation
 
-Here’s a common use case: creating a user only if it doesn’t already exist:
+Here's a common use case: creating a user only if it doesn't already exist:
 
 ``` bash
 username="appuser"

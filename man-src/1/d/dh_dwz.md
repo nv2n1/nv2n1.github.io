@@ -10,7 +10,7 @@ description: "dh_dwz – optimize DWARF debug information in ELF binaries via dw
 
 <p> dh_dwz &#8211; optimize DWARF debug information in ELF binaries via dwz </p>
 <h2>SYNOPSIS</h2>
-<p> <code>dh_dwz</code> [<i>debhelper options</i>] [<code>-X</code><i>item</i>] [<code>&#8212;</code> <i>params</i>]</p>
+<p> <code>dh_dwz</code> [<i>debhelper options</i>] [<code>-X</code><i>item</i>] [<code>&#8212;</code> <i>params</i>]</p>
 <h2>DESCRIPTION</h2>
 <p> <code>Caveat</code>: This tool is experimental and may disappear or change behaviour without any notice. </p>
 <p> <code>dh_dwz</code> is a debhelper program that will optimize the (uncompressed) size of the DWARF debug information in ELF binaries. It does so by running <i><a href="/docs/linux/man/1-dwz/">dwz</a></i>(1) on all the ELF binaries in the package.</p>

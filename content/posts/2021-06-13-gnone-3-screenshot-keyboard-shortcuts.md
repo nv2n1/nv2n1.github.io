@@ -34,7 +34,7 @@ After copying, paste directly into image editors, chat applications, or document
 
 Screenshots saved to disk appear in the Pictures folder. You can also access them from the file manager or by checking recent files. The filename format is typically `Screenshot from [date] [time].png`.
 
-If you’ve changed your default Pictures location, saved screenshots go there instead. To verify your Pictures directory:
+If you've changed your default Pictures location, saved screenshots go there instead. To verify your Pictures directory:
 
 ``` bash
 xdg-user-dir PICTURES
@@ -42,7 +42,7 @@ xdg-user-dir PICTURES
 
 ## Modifying screenshot settings
 
-While GNOME’s default shortcuts are fixed, you can customize behavior through dconf. For example, to include a timestamp in the filename:
+While GNOME's default shortcuts are fixed, you can customize behavior through dconf. For example, to include a timestamp in the filename:
 
 ``` bash
 gsettings set org.gnome.gnome-screenshot auto-save-filename 'screenshot-%d-%m-%Y_%H:%M:%S'
@@ -65,13 +65,13 @@ gsettings list-recursively org.gnome.gnome-screenshot
 For more advanced needs, consider these tools:
 
 - **Flameshot**: Powerful screenshot tool with annotation and editing
-- **Spectacle**: KDE’s screenshot utility (works on GNOME too)
+- **Spectacle**: KDE's screenshot utility (works on GNOME too)
 - **scrot**: Lightweight CLI tool: `scrot ~/screenshot.png`
 - **maim**: Similar to scrot with better compositing support
 
 ## Troubleshooting missing screenshots
 
-If screenshots aren’t saving, verify:
+If screenshots aren't saving, verify:
 
 - The Pictures folder exists: `mkdir -p ~/Pictures`
 - You have write permissions: `ls -ld ~/Pictures`

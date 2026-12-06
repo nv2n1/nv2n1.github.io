@@ -4,7 +4,7 @@ name: "atlas_funky_funkyencoder"
 section: "3"
 letter: "a"
 url: "/docs/linux/man/3-atlas_funky_funkyencoder/"
-description: "Atlas::Funky::FunkyEncoder – The root encoder in ‘stream’ state."
+description: "Atlas::Funky::FunkyEncoder – The root encoder in 'stream' state."
 ---
 
 <p>Atlas::Funky::FunkyEncoder &#8211; The root encoder in &#8216;stream&#8217; state. </p>

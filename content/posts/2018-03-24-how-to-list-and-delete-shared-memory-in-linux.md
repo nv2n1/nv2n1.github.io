@@ -42,7 +42,7 @@ ipcrm -m <shmid>
 
 You need write permissions on the segment or be root. If a process still has the segment attached, the removal is deferred until the last process detaches.
 
-To forcefully remove all System V shared memory (dangerous: only do this if you know what you’re doing):
+To forcefully remove all System V shared memory (dangerous: only do this if you know what you're doing):
 
 ``` bash
 ipcrm -a m
@@ -60,7 +60,7 @@ Orphaned segments accumulate when processes crash without cleanly detaching. Com
 
 - Database processes (PostgreSQL, MySQL) that were killed abruptly
 - Long-running applications with memory leaks
-- IPC in containers that aren’t properly cleaned up between runs
+- IPC in containers that aren't properly cleaned up between runs
 
 Check for segments with no attached processes:
 
@@ -80,7 +80,7 @@ System V IPC is legacy. Most new code uses POSIX shared memory or memory-mapped 
 ls -la /dev/shm
 ```
 
-These objects are automatically cleaned up when the last file descriptor closes, avoiding the orphan problem entirely. They’re simpler to manage and work better across security domains.
+These objects are automatically cleaned up when the last file descriptor closes, avoiding the orphan problem entirely. They're simpler to manage and work better across security domains.
 
 **Memory-mapped files** (`mmap`):
 
@@ -120,7 +120,7 @@ spec:
       sizeLimit: 2Gi
 ```
 
-Mount it in your container’s volumeMounts for guaranteed IPC space.
+Mount it in your container's volumeMounts for guaranteed IPC space.
 
 ## Quick Reference
 

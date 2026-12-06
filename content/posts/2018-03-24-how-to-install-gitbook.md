@@ -10,11 +10,11 @@ canonical: /how-to-install-gitbook/
 url: /how-to-install-gitbook/
 ---
 
-GitBook is a tool for building documentation and ebooks from Markdown content. Here’s how to set it up on a Linux system.
+GitBook is a tool for building documentation and ebooks from Markdown content. Here's how to set it up on a Linux system.
 
 ## Prerequisites
 
-You’ll need Node.js installed first. On Ubuntu/Debian:
+You'll need Node.js installed first. On Ubuntu/Debian:
 
 ``` bash
 curl -fsSL https://deb.nodesource.com/setup_20.x | sudo -E bash -
@@ -111,7 +111,7 @@ gitbook epub ./ ./book.epub
 gitbook mobi ./ ./book.mobi
 ```
 
-Note: If PDF generation fails, ensure Calibre’s `ebook-convert` is in your PATH:
+Note: If PDF generation fails, ensure Calibre's `ebook-convert` is in your PATH:
 
 ``` bash
 which ebook-convert
@@ -119,7 +119,7 @@ which ebook-convert
 
 ## Troubleshooting
 
-**Command not found**: If `gitbook` isn’t recognized after global installation, add npm’s global bin directory to your PATH:
+**Command not found**: If `gitbook` isn't recognized after global installation, add npm's global bin directory to your PATH:
 
 ``` bash
 echo 'export PATH=$(npm config get prefix)/bin:$PATH' >> ~/.bashrc
@@ -142,7 +142,7 @@ npm install -g gitbook-cli
 
 ## Modern Alternatives
 
-GitBook’s development has slowed. Consider these alternatives for new projects:
+GitBook's development has slowed. Consider these alternatives for new projects:
 
 - **mdBook** (Rust-based, fast, simpler): `cargo install mdbook`
 - **Hugo** (static site generator with docs theme): Better for large projects
@@ -154,7 +154,7 @@ For existing GitBook projects, the tool remains functional and worth maintaining
 
 Effective Git usage goes beyond knowing individual commands. Consider adopting a branching strategy that suits your team size. Feature branching works well for small teams, while GitFlow or trunk-based development scales better for larger organizations.
 
-Always write descriptive commit messages. A good commit message explains what changed and why, not just what. Use the imperative mood: “Add feature” not “Added feature”.
+Always write descriptive commit messages. A good commit message explains what changed and why, not just what. Use the imperative mood: "Add feature" not "Added feature".
 
 ## Useful Git Shortcuts
 

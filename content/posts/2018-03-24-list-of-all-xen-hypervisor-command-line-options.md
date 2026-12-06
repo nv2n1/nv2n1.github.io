@@ -85,11 +85,11 @@ xl list | head -1
 xl list dom0
 ```
 
-If changes don’t take effect, verify your bootloader config was regenerated and the system was rebooted (not just dom0).
+If changes don't take effect, verify your bootloader config was regenerated and the system was rebooted (not just dom0).
 
 ## Version-Specific Considerations
 
-Command line options vary by Xen version. Always verify against the documentation for the exact version you’re running:
+Command line options vary by Xen version. Always verify against the documentation for the exact version you're running:
 
 ``` bash
 xl info | grep xen_version

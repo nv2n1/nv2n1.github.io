@@ -5,7 +5,7 @@ name: "euare-rolegetattributes"
 section: "1"
 letter: "e"
 url: "/docs/linux/man/1-euare-rolegetattributes/"
-description: "euare-rolegetattributes – Display a role’s ARN, GUID, and trust policy"
+description: "euare-rolegetattributes – Display a role's ARN, GUID, and trust policy"
 ---
 
 <p> euare-rolegetattributes &#8211; Display a role&#8217;s ARN, GUID, and trust policy</p>

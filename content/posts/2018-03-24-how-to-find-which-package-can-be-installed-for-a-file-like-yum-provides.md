@@ -10,7 +10,7 @@ canonical: /how-to-find-which-package-can-be-installed-for-a-file-like-yum-provi
 url: /how-to-find-which-package-can-be-installed-for-a-file-like-yum-provides/
 ---
 
-When you need a command or library file but don’t have the package installed, you need to search for which package provides it. On Red Hat/Fedora systems, `yum provides` or `dnf provides` does this. On Debian/Ubuntu, the equivalent is `apt-file`. For querying already-installed packages on Fedora, see [listing installed files from a package](/query-installed-files-from-package-and-package-for-installed-file-in-fedora/).
+When you need a command or library file but don't have the package installed, you need to search for which package provides it. On Red Hat/Fedora systems, `yum provides` or `dnf provides` does this. On Debian/Ubuntu, the equivalent is `apt-file`. For querying already-installed packages on Fedora, see [listing installed files from a package](/query-installed-files-from-package-and-package-for-installed-file-in-fedora/).
 
 ## Red Hat, Fedora, and CentOS (DNF/YUM)
 
@@ -104,10 +104,10 @@ g++
 
 ## When to Use Each Method
 
-- **DNF/YUM**: Use the `dnf provides` syntax: it’s faster than `apt-file` because it queries live repository metadata without needing a pre-downloaded file list.
+- **DNF/YUM**: Use the `dnf provides` syntax: it's faster than `apt-file` because it queries live repository metadata without needing a pre-downloaded file list.
 - **APT-file**: Requires an initial `apt-file update` step. The tradeoff is that it can search packages not currently in your configured repos, but the data can get stale.
 
-Both methods answer the same question: “Which package do I need to install to get this file?”
+Both methods answer the same question: "Which package do I need to install to get this file?"
 
 ## Additional Tips and Best Practices
 

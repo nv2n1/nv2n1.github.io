@@ -205,7 +205,7 @@ virt - sysprep[--options] - d domname virt - sysprep[--options] - a disk.img[-a 
 <dd> Create symbolic link(s) in the guest, starting at <tt>&quot;LINK&quot;</tt> and pointing at <tt>&quot;TARGET&quot;</tt>.</dd>
 <dt><code>&#8211;mkdir</code> DIR (see &quot;customize&quot; below)</dt>
 <dd> Create a directory in the guest. </dd>
-<p> This uses <tt>&quot;mkdir -p&quot;</tt> so any intermediate directories are created, and it also works if the directory already exists.</p>
+<p> This uses <tt>&quot;mkdir -p&quot;</tt> so any intermediate directories are created, and it also works if the directory already exists.</p>
 <dt><code>&#8211;move</code> SOURCE:DEST (see &quot;customize&quot; below)</dt>
 <dd> Move files or directories inside the guest. </dd>
 <p> Wildcards cannot be used.</p>

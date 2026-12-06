@@ -10,7 +10,7 @@ description: "dh_installppp – install ppp ip-up and ip-down files"
 
 <p> dh_installppp &#8211; install ppp ip-up and ip-down files </p>
 <h2>SYNOPSIS</h2>
-<p> <code>dh_installppp</code> [<i>debhelper options</i>] [<code>&#8211;name=</code><i>name</i>]</p>
+<p> <code>dh_installppp</code> [<i>debhelper options</i>] [<code>&#8211;name=</code><i>name</i>]</p>
 <h2>DESCRIPTION</h2>
 <p> <code>dh_installppp</code> is a debhelper program that is responsible for installing ppp ip-up and ip-down scripts into package build directories.</p>
 <h2>FILES</h2>

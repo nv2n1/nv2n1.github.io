@@ -14,7 +14,7 @@ url: /c-reference-and-styles/
 
 The official C++ standard drafts are available through the C++ standards committee. While final standards require purchase, draft versions and proposals are freely available: useful for understanding language features and library behavior at a deeper level.
 
-Key cppreference sections you’ll reference constantly:
+Key cppreference sections you'll reference constantly:
 
 - Containers (vector, map, unordered_map, deque, flat_map, etc.)
 - Algorithms and iterators, including ranges (C++20+)
@@ -49,7 +49,7 @@ Style consistency matters more than which specific rules you follow, but communi
 - Covers safety and correctness, not just style
 - Supported by tools like clang-tidy with specific rule sets
 
-### Your Team’s Guide
+### Your Team's Guide
 
 Document decisions on:
 
@@ -227,7 +227,7 @@ if (auto user = findUser(42)) {
 
 ## Setup in Your Project
 
-Link your chosen guide and configuration files in the project README. New contributors should know what’s expected before submitting pull requests. Automated tooling means style issues are caught before review, leaving human reviewers to focus on logic and correctness.
+Link your chosen guide and configuration files in the project README. New contributors should know what's expected before submitting pull requests. Automated tooling means style issues are caught before review, leaving human reviewers to focus on logic and correctness.
 
 Example README section:
 

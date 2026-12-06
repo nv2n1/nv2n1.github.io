@@ -36,7 +36,7 @@ A single process can hold multiple roles simultaneously.
 
 **Phase 1: Prepare**
 
-A proposer picks a proposal number (higher than any seen before) and sends a prepare request to a quorum of acceptors. The acceptor responds with a promise: “I won’t accept any proposal numbered lower than this one.” If the acceptor has already accepted a proposal, it returns the highest-numbered one seen so far.
+A proposer picks a proposal number (higher than any seen before) and sends a prepare request to a quorum of acceptors. The acceptor responds with a promise: "I won't accept any proposal numbered lower than this one." If the acceptor has already accepted a proposal, it returns the highest-numbered one seen so far.
 
 **Phase 2: Accept**
 
@@ -50,7 +50,7 @@ When a quorum accepts, the value is chosen. Learners are notified asynchronously
 
 - To choose a value in round N, you need a quorum to accept it
 - To promise in round N+1, a quorum must respond
-- These two quorums overlap (that’s the math behind requiring a majority)
+- These two quorums overlap (that's the math behind requiring a majority)
 - The overlapping node will force round N+1 to use the value from round N
 
 **Liveness**: Progress happens as long as a stable quorum can communicate. If two proposers keep increasing proposal numbers, neither makes progress: this is why leader election matters in practice.
@@ -67,7 +67,7 @@ The algorithm is sound, but the engineering is error-prone. Many production syst
 
 ## Practical Variants
 
-**Multi-Paxos**: For agreeing on sequences of values (like a log), electing a stable leader eliminates Phase 1 repetition. Only the current leader performs prepare; acceptors skip it for that leader’s proposals. This reduces latency from 2 RTTs to 1 RTT for normal cases.
+**Multi-Paxos**: For agreeing on sequences of values (like a log), electing a stable leader eliminates Phase 1 repetition. Only the current leader performs prepare; acceptors skip it for that leader's proposals. This reduces latency from 2 RTTs to 1 RTT for normal cases.
 
 **Fast Paxos**: Reduces to 1 RTT in the happy path by allowing acceptors to accept proposals directly, but requires additional conflict resolution and more message complexity.
 
@@ -83,7 +83,7 @@ Etcd, widely used for Kubernetes coordination, implements Raft instead: a consen
 
 CockroachDB uses a Paxos-inspired approach for range consensus to replicate database state.
 
-Some blockchain systems reference Paxos concepts, though most use Proof-of-Work or variations of Byzantine consensus (which also handles malicious nodes, a problem Paxos doesn’t address).
+Some blockchain systems reference Paxos concepts, though most use Proof-of-Work or variations of Byzantine consensus (which also handles malicious nodes, a problem Paxos doesn't address).
 
 ## When to Use It
 
@@ -95,4 +95,4 @@ Paxos (or a variant) makes sense if you need:
 
 If you can tolerate eventual consistency, simpler replication (like gossip or primary-backup) is more practical. If you need Byzantine fault tolerance (malicious nodes), use algorithms like PBFT or Tendermint instead.
 
-For new systems, seriously consider Raft first: it’s easier to understand, implement, and debug. Paxos remains valuable for understanding distributed consensus theory and for inheriting systems built on it.
+For new systems, seriously consider Raft first: it's easier to understand, implement, and debug. Paxos remains valuable for understanding distributed consensus theory and for inheriting systems built on it.

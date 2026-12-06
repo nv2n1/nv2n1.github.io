@@ -5,7 +5,7 @@ name: "byobu"
 section: "1"
 letter: "b"
 url: "/docs/linux/man/1-byobu/"
-description: "byobu – wrapper script for seeding a user’s byobu configuration and launching a text based window manager (either screen or tmux)"
+description: "byobu – wrapper script for seeding a user's byobu configuration and launching a text based window manager (either screen or tmux)"
 ---
 
 <p> byobu &#8211; wrapper script for seeding a user&#8217;s byobu configuration and launching a text based window manager (either screen or tmux) </p>

@@ -5,7 +5,7 @@ name: "rifle"
 section: "1"
 letter: "r"
 url: "/docs/linux/man/1-rifle/"
-description: "rifle – ranger’s file opener"
+description: "rifle – ranger's file opener"
 ---
 
 <p> rifle &#8211; ranger&#8217;s file opener </p>

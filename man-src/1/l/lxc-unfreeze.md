@@ -5,7 +5,7 @@ name: "lxc-unfreeze"
 section: "1"
 letter: "l"
 url: "/docs/linux/man/1-lxc-unfreeze/"
-description: "lxc-unfreeze – thaw all the container’s processes"
+description: "lxc-unfreeze – thaw all the container's processes"
 ---
 
 <p> lxc-unfreeze &#8211; thaw all the container&#8217;s processes</p>

@@ -4,7 +4,7 @@ name: "xtcallacceptfocus"
 section: "3"
 letter: "x"
 url: "/docs/linux/man/3-xtcallacceptfocus/"
-description: "XtCallAcceptFocus – calla widget’s accept_focus procedure"
+description: "XtCallAcceptFocus – calla widget's accept_focus procedure"
 ---
 
 <p>XtCallAcceptFocus &#8211; calla widget&#8217;s accept_focus procedure </p>

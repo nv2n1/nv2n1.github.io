@@ -4,7 +4,7 @@ name: "fsystest"
 section: "8"
 letter: "f"
 url: "/docs/linux/man/8-fsystest/"
-description: "fsystest – run Frysk’s system testsuite"
+description: "fsystest – run Frysk's system testsuite"
 ---
 
 <p>fsystest &#8211; run Frysk&#8217;s system testsuite</p>

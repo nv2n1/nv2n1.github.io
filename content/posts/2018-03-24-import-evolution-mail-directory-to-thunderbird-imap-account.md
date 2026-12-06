@@ -10,7 +10,7 @@ canonical: /import-evolution-mail-directory-to-thunderbird-imap-account/
 url: /import-evolution-mail-directory-to-thunderbird-imap-account/
 ---
 
-If you have emails stuck in Evolution’s local directory structure that you want to move to an IMAP account via Thunderbird, you’ll need to convert them to a format Thunderbird can import, then push them to your mail server.
+If you have emails stuck in Evolution's local directory structure that you want to move to an IMAP account via Thunderbird, you'll need to convert them to a format Thunderbird can import, then push them to your mail server.
 
 ## Step 1: Prepare Your Evolution Mail Directory
 
@@ -21,7 +21,7 @@ Evolution typically stores mail in a Maildir format with this structure:
     ├── new/
     └── tmp/
 
-If your emails are scattered in Evolution’s mail directory but not in this structure, organize them first. Copy all individual email files into the `new/` subdirectory:
+If your emails are scattered in Evolution's mail directory but not in this structure, organize them first. Copy all individual email files into the `new/` subdirectory:
 
 ``` bash
 mkdir -p evolution_export/new
@@ -44,7 +44,7 @@ pip install maildir2mbox
 maildir2mbox evolution_export output.mbox
 ```
 
-**Using Thunderbird’s built-in tools (Thunderbird 78+):**
+**Using Thunderbird's built-in tools (Thunderbird 78+):**
 
 Thunderbird now includes native Maildir import capabilities. Import directly without conversion in some cases, but mbox remains more reliable for complex migrations.
 
@@ -100,7 +100,7 @@ Once imported into a local Thunderbird folder:
 3.  Drag them to the IMAP folder, or right-click \> Copy to \> \[IMAP folder\]
 4.  Thunderbird will upload them to the server
 
-For bulk operations with many messages, disable Thunderbird’s message threading temporarily to speed up the drag-and-drop process:
+For bulk operations with many messages, disable Thunderbird's message threading temporarily to speed up the drag-and-drop process:
 
     View > Threads > Unthreaded
 
@@ -116,7 +116,7 @@ openssl s_client -connect mail.example.com:993 -crlf
 # A003 SEARCH ALL
 ```
 
-Or simply check in your mail client’s IMAP folder: new messages should appear within seconds.
+Or simply check in your mail client's IMAP folder: new messages should appear within seconds.
 
 ## Troubleshooting
 

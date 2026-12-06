@@ -111,9 +111,9 @@ git checkout feature-name
 git branch -dr origin/old-branch
 ```
 
-This removes the local tracking branch but doesn’t affect the remote.
+This removes the local tracking branch but doesn't affect the remote.
 
-**See what’s on the remote without fetching:**
+**See what's on the remote without fetching:**
 
 ``` bash
 git remote show origin

@@ -10,7 +10,7 @@ canonical: /vim-tutorial-beginners-vimtutor/
 url: /vim-tutorial-beginners-vimtutor/
 ---
 
-vimtutor is the most practical way to learn Vim. It’s an interactive lesson built directly into your editor that teaches through practice rather than passive reading. You launch it from the terminal with no setup required, and you get immediate feedback on every command you type. For practical tips after the tutorial, see [Vim howtos and tips](/vim-howtos-and-tips/).
+vimtutor is the most practical way to learn Vim. It's an interactive lesson built directly into your editor that teaches through practice rather than passive reading. You launch it from the terminal with no setup required, and you get immediate feedback on every command you type. For practical tips after the tutorial, see [Vim howtos and tips](/vim-howtos-and-tips/).
 
 ## Running vimtutor
 
@@ -31,11 +31,11 @@ vimtutor zh     # Chinese (simplified)
 vimtutor ru     # Russian
 ```
 
-Run `vimtutor --help` to see all available languages on your system. The language codes follow your system’s locale settings.
+Run `vimtutor --help` to see all available languages on your system. The language codes follow your system's locale settings.
 
-## What You’ll Learn: Seven Lessons
+## What You'll Learn: Seven Lessons
 
-The tutorial builds sequentially: each lesson assumes you’ve completed the previous one. Critical point: you must actually execute the commands. Reading alone doesn’t build muscle memory.
+The tutorial builds sequentially: each lesson assumes you've completed the previous one. Critical point: you must actually execute the commands. Reading alone doesn't build muscle memory.
 
 ### Lesson 1: Movement and Basic Editing
 
@@ -52,7 +52,7 @@ Essential editing commands:
 
 ### Lesson 2: Operators and Motions
 
-Vim’s power comes from combining operators with motions. The pattern is `[operator][count][motion]`.
+Vim's power comes from combining operators with motions. The pattern is `[operator][count][motion]`.
 
 Common combinations:
 
@@ -136,7 +136,7 @@ Copy text with `y` (yank). It works with motions just like `d`:
 
 ### Lesson 7: Help and Configuration
 
-Access Vim’s built-in help:
+Access Vim's built-in help:
 
     :help                  open help index
     :help subject          search help for topic

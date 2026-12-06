@@ -27,7 +27,7 @@ The key parts:
 
 ## Redirect specific domains only
 
-If you’re running multiple domains and only want HTTPS on some:
+If you're running multiple domains and only want HTTPS on some:
 
 ``` apache
 RewriteEngine On
@@ -71,7 +71,7 @@ For better performance and security, use VirtualHost configuration instead of `.
 </VirtualHost>
 ```
 
-VirtualHost redirects are faster because they don’t require `.htaccess` parsing on every request.
+VirtualHost redirects are faster because they don't require `.htaccess` parsing on every request.
 
 ## Using HSTS for extra security
 
@@ -94,7 +94,7 @@ Header always set Strict-Transport-Security "max-age=300"
 
 ## Enable mod_rewrite if needed
 
-If rewrites aren’t working, verify `mod_rewrite` is enabled:
+If rewrites aren't working, verify `mod_rewrite` is enabled:
 
 ``` bash
 a2enmod rewrite
@@ -128,7 +128,7 @@ Then verify HTTPS works:
 curl -I https://example.com
 ```
 
-Use the VirtualHost approach in production for better performance. Reserve `.htaccess` for shared hosting where you can’t edit the main config files.
+Use the VirtualHost approach in production for better performance. Reserve `.htaccess` for shared hosting where you can't edit the main config files.
 
 ## Quick Reference
 

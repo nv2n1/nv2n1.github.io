@@ -5,7 +5,7 @@ name: "euare-userupdateinfo"
 section: "1"
 letter: "e"
 url: "/docs/linux/man/1-euare-userupdateinfo/"
-description: "euare-userupdateinfo – [Eucalyptus only] Update a user’s information"
+description: "euare-userupdateinfo – [Eucalyptus only] Update a user's information"
 ---
 
 <p> euare-userupdateinfo &#8211; [Eucalyptus only] Update a user&#8217;s information</p>

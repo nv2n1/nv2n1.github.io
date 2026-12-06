@@ -10,7 +10,7 @@ canonical: /how-to-install-musl-libc-on-fedora-21-linux/
 url: /how-to-install-musl-libc-on-fedora-21-linux/
 ---
 
-Fedora’s default repositories don’t include musl libc, but you have two practical options: install it from a community repository if available, or build from source. Building from source gives you full control and is the most reliable approach across Fedora versions.
+Fedora's default repositories don't include musl libc, but you have two practical options: install it from a community repository if available, or build from source. Building from source gives you full control and is the most reliable approach across Fedora versions.
 
 ## Option 1: Build from Source (Recommended)
 
@@ -42,7 +42,7 @@ The `--prefix` option ensures musl installs to `/usr/local/musl` rather than sys
 sudo make install
 ```
 
-Add musl’s bin directory to your PATH permanently by editing `~/.bashrc`:
+Add musl's bin directory to your PATH permanently by editing `~/.bashrc`:
 
 ``` bash
 export PATH="/usr/local/musl/bin:$PATH"
@@ -68,7 +68,7 @@ Once installed, you can compile C programs with musl instead of glibc:
 musl-gcc -static -o myapp myapp.c
 ```
 
-The `-static` flag bundles musl into the binary, creating a fully portable executable that doesn’t depend on the system libc.
+The `-static` flag bundles musl into the binary, creating a fully portable executable that doesn't depend on the system libc.
 
 For projects using autoconf, configure with:
 
@@ -101,7 +101,7 @@ This approach avoids compilation but depends on the repository being maintained 
 
 **Compilation fails with missing headers**: Ensure `gcc` and `make` are installed: `sudo dnf install gcc make`.
 
-**Static binaries still link glibc**: Verify you’re using `musl-gcc`, not `gcc`. Run `which musl-gcc` to confirm the correct binary is in use.
+**Static binaries still link glibc**: Verify you're using `musl-gcc`, not `gcc`. Run `which musl-gcc` to confirm the correct binary is in use.
 
 ## Updating musl
 

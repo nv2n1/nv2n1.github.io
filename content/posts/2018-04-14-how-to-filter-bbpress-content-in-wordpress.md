@@ -10,7 +10,7 @@ canonical: /how-to-filter-bbpress-content-in-wordpress/
 url: /how-to-filter-bbpress-content-in-wordpress/
 ---
 
-bbPress is WordPress’s standard forum plugin. When you need to modify how forum topics, replies, or other content displays, you’ll use WordPress filter hooks to intercept and transform the content before it reaches users.
+bbPress is WordPress's standard forum plugin. When you need to modify how forum topics, replies, or other content displays, you'll use WordPress filter hooks to intercept and transform the content before it reaches users.
 
 ## Common bbPress Content Filters
 

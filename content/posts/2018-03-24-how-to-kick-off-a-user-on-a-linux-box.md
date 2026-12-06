@@ -10,7 +10,7 @@ canonical: /how-to-kick-off-a-user-on-a-linux-box/
 url: /how-to-kick-off-a-user-on-a-linux-box/
 ---
 
-When managing a Linux system remotely, you sometimes need to terminate all sessions for a specific user, whether they’re logged in locally at the console, via SSH, through X11 forwarding, VNC, or any other method. Here’s how to do it. To prevent future logins too, see [effectively disabling a Linux user account](/how-to-effectively-disable-a-linux-user-account/).
+When managing a Linux system remotely, you sometimes need to terminate all sessions for a specific user, whether they're logged in locally at the console, via SSH, through X11 forwarding, VNC, or any other method. Here's how to do it. To prevent future logins too, see [effectively disabling a Linux user account](/how-to-effectively-disable-a-linux-user-account/).
 
 ## Quick Answer
 
@@ -32,7 +32,7 @@ A user can be logged in through multiple channels:
 - **VNC session**: remote desktop protocol connection
 - **tmux/screen sessions**: persistent terminal multiplexer sessions
 
-The `killall -u bob` command terminates the user’s processes regardless of which method they used to log in. Since all login shells and applications run as processes owned by that user, killing them all disconnects them from every session type at once.
+The `killall -u bob` command terminates the user's processes regardless of which method they used to log in. Since all login shells and applications run as processes owned by that user, killing them all disconnects them from every session type at once.
 
 ## More Granular Approaches
 

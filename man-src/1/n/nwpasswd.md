@@ -5,7 +5,7 @@ name: "nwpasswd"
 section: "1"
 letter: "n"
 url: "/docs/linux/man/1-nwpasswd/"
-description: "nwpasswd – Change a user’s password"
+description: "nwpasswd – Change a user's password"
 ---
 
 <p> nwpasswd &#8211; Change a user&#8217;s password</p>

@@ -5,7 +5,7 @@ name: "tiki2po"
 section: "1"
 letter: "t"
 url: "/docs/linux/man/1-tiki2po/"
-description: "tiki2po – Convert TikiWiki’s language.php files to GetText PO files."
+description: "tiki2po – Convert TikiWiki's language.php files to GetText PO files."
 ---
 
 <p> tiki2po &#8211; Convert TikiWiki&#8217;s language.php files to GetText PO files.</p>

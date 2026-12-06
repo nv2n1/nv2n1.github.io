@@ -38,17 +38,17 @@ Note that 32-bit OCaml support has been deprecated in recent versions. Modern OC
 
 \## Why These Limits Exist
 
-OCaml’s array length limit stems from how the runtime represents values in memory. Arrays store a length field alongside the data, and this length is encoded in a tagged integer. On 64-bit systems, OCaml uses 63 bits for value representation (one bit reserved for tagging), giving the theoretical maximum of 2^62 – 1 elements.
+OCaml's array length limit stems from how the runtime represents values in memory. Arrays store a length field alongside the data, and this length is encoded in a tagged integer. On 64-bit systems, OCaml uses 63 bits for value representation (one bit reserved for tagging), giving the theoretical maximum of 2^62 – 1 elements.
 
 The practical limit accounts for:
 
-– The tag bit reserved by OCaml’s garbage collector
+– The tag bit reserved by OCaml's garbage collector
 – Memory alignment requirements
 – The need to distinguish between different value types
 
 \## Memory Consumption
 
-While the theoretical limits are enormous, you’ll hit memory constraints long before reaching `Sys.max_array_length`. Here’s the actual memory usage for OCaml arrays:
+While the theoretical limits are enormous, you'll hit memory constraints long before reaching `Sys.max_array_length`. Here's the actual memory usage for OCaml arrays:
 
 – `int array`: 8 bytes per element on 64-bit (tagged integers)
 – `float array`: 8 bytes per element (unboxed in dedicated float arrays)
@@ -92,7 +92,7 @@ let arr = Array.of_list [1; 2; 3]
 
 OCaml 5.0 introduced major changes to the runtime that affect array behavior in parallel contexts:
 
-– \*\*Domains\*\*: OCaml 5’s parallelism unit. Each domain has its own minor heap but shares the major heap.
+– \*\*Domains\*\*: OCaml 5's parallelism unit. Each domain has its own minor heap but shares the major heap.
 – Arrays in shared memory are accessible from multiple domains, but you need proper synchronization for mutation.
 – The `Domain` module enables parallel computation on array segments:
 

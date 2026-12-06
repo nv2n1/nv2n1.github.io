@@ -26,7 +26,7 @@ unsigned long long strtoull(const char *str, char **endptr, int base);
 **Parameters:**
 
 - `str`: The string to convert
-- `endptr`: A pointer to a char pointer that receives the address of the first character that couldn’t be converted (or `str` if no conversion occurred). Pass `NULL` if you don’t need this information.
+- `endptr`: A pointer to a char pointer that receives the address of the first character that couldn't be converted (or `str` if no conversion occurred). Pass `NULL` if you don't need this information.
 - `base`: The number system base (2-36). Use `0` to auto-detect (8 for octal if prefixed with `0`, 16 for hex if prefixed with `0x`/`0X`, otherwise 10).
 
 ## Basic Usage with strtol

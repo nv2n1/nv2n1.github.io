@@ -10,7 +10,7 @@ canonical: /wireless-3g-and-2g-network-speed/
 url: /wireless-3g-and-2g-network-speed/
 ---
 
-Network speed varies dramatically across connection types. Here’s a practical breakdown of real-world performance across different technologies, using actual test data and modern measurement approaches.
+Network speed varies dramatically across connection types. Here's a practical breakdown of real-world performance across different technologies, using actual test data and modern measurement approaches.
 
 ### Historical Context and Modern Relevance
 
@@ -22,7 +22,7 @@ While 2G and 3G networks are largely deprecated in most developed regions by 202
 
 ### Real-World Speed Measurements
 
-Using standardized speed tests, here’s how different network types typically performed:
+Using standardized speed tests, here's how different network types typically performed:
 
 **2G Network (Edge/GSM)**
 
@@ -56,7 +56,7 @@ The exact multiples depend on network conditions, distance from towers/access po
 
 ### Modern Testing Approaches
 
-Today’s speed testing relies on different tools and methodologies:
+Today's speed testing relies on different tools and methodologies:
 
 **Mobile Network Testing**
 

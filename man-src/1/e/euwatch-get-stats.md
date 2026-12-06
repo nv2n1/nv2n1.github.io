@@ -5,7 +5,7 @@ name: "euwatch-get-stats"
 section: "1"
 letter: "e"
 url: "/docs/linux/man/1-euwatch-get-stats/"
-description: "euwatch-get-stats – Show a metric’s statistics"
+description: "euwatch-get-stats – Show a metric's statistics"
 ---
 
 <p> euwatch-get-stats &#8211; Show a metric&#8217;s statistics</p>

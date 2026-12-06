@@ -10,7 +10,7 @@ canonical: /htaccess-how-to-disable-directory-listing/
 url: /htaccess-how-to-disable-directory-listing/
 ---
 
-Directory listing exposes your file structure to visitors and can be a security concern. Apache’s `.htaccess` file provides a straightforward way to disable this behavior while still allowing direct file access.
+Directory listing exposes your file structure to visitors and can be a security concern. Apache's `.htaccess` file provides a straightforward way to disable this behavior while still allowing direct file access.
 
 ## Basic Implementation
 
@@ -24,7 +24,7 @@ Place this file in the root directory you want to protect. The directive automat
 
 ## How It Works
 
-The `Options -Indexes` directive removes the `Indexes` option from Apache’s module behavior. Without it, Apache cannot generate a directory listing when someone requests a directory URL without a specific file. Visitors will instead receive a 403 Forbidden error.
+The `Options -Indexes` directive removes the `Indexes` option from Apache's module behavior. Without it, Apache cannot generate a directory listing when someone requests a directory URL without a specific file. Visitors will instead receive a 403 Forbidden error.
 
 This approach preserves full file access: users can still download files if they know the exact path. Only the automatic directory listing is disabled.
 
@@ -55,7 +55,7 @@ To disable listings across a directory tree, place `.htaccess` at the top level:
 </Directory>
 ```
 
-Note that this requires editing the main Apache configuration file (`/etc/apache2/apache2.conf` or within a VirtualHost block). Individual `.htaccess` files cannot override this if `AllowOverride Options` isn’t set.
+Note that this requires editing the main Apache configuration file (`/etc/apache2/apache2.conf` or within a VirtualHost block). Individual `.htaccess` files cannot override this if `AllowOverride Options` isn't set.
 
 ## Checking AllowOverride
 
@@ -65,7 +65,7 @@ For `.htaccess` directives to work, the server must allow them. Check your Apach
 AllowOverride Options
 ```
 
-If you see `AllowOverride None` in your Apache config, `.htaccess` files are ignored entirely. You’ll need administrative access to modify the main configuration.
+If you see `AllowOverride None` in your Apache config, `.htaccess` files are ignored entirely. You'll need administrative access to modify the main configuration.
 
 ## Verifying the Change
 
@@ -86,8 +86,8 @@ sudo service apache2 reload
 ## Important Considerations
 
 - `.htaccess` has performance overhead compared to server configuration. For high-traffic sites, move directives to the main Apache config.
-- Some hosting providers disable `.htaccess` via `AllowOverride None` for security reasons. Contact your host if directives aren’t working.
-- Disabling directory listing is basic security-through-obscurity. Don’t rely on it as your only protection for sensitive files: use proper authentication and access controls.
+- Some hosting providers disable `.htaccess` via `AllowOverride None` for security reasons. Contact your host if directives aren't working.
+- Disabling directory listing is basic security-through-obscurity. Don't rely on it as your only protection for sensitive files: use proper authentication and access controls.
 - Ensure sensitive files have restrictive file permissions as an additional layer: `chmod 600 sensitive.txt`
 
 ## 2026 Best Practices and Advanced Techniques

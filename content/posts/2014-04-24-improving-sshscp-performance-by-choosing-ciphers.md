@@ -14,7 +14,7 @@ SSH performance is constrained by cipher choice, especially for large file trans
 
 ## Current Cipher Landscape
 
-Modern OpenSSH (7.4+) has deprecated or removed weak ciphers. Here’s what’s viable today:
+Modern OpenSSH (7.4+) has deprecated or removed weak ciphers. Here's what's viable today:
 
 **Secure and performant:**
 
@@ -125,7 +125,7 @@ On modern hardware with chacha20-poly1305 or AES-GCM, expect 300+ MB/s over giga
 
 ## Common Pitfalls
 
-**Mismatched client and server ciphers**: If the server doesn’t list a cipher the client prefers, SSH falls back to the next compatible option. Always ensure both sides have overlapping algorithm lists.
+**Mismatched client and server ciphers**: If the server doesn't list a cipher the client prefers, SSH falls back to the next compatible option. Always ensure both sides have overlapping algorithm lists.
 
 **Compression enabled by default for all hosts**: Legacy configurations sometimes enable global compression. Disable it and enable only where needed.
 

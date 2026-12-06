@@ -10,7 +10,7 @@ canonical: /git-diff-with-long-lines/
 url: /git-diff-with-long-lines/
 ---
 
-When working with files containing long lines, `git diff` output becomes hard to read: the diff spans beyond your terminal width, forcing you to scroll horizontally or losing context entirely. While you can’t force all files to use short lines, several strategies make diff output much more manageable. For a diff-style view outside git, see [git-diff-like word diff without git](/how-to-do-diff-like-git-diff-word-diff-without-git-on-linux/).
+When working with files containing long lines, `git diff` output becomes hard to read: the diff spans beyond your terminal width, forcing you to scroll horizontally or losing context entirely. While you can't force all files to use short lines, several strategies make diff output much more manageable. For a diff-style view outside git, see [git-diff-like word diff without git](/how-to-do-diff-like-git-diff-word-diff-without-git-on-linux/).
 
 ## Using Word Diff for Line-Level Changes
 
@@ -98,7 +98,7 @@ Each situation is different: experiment with these options to find what works be
 
 Effective Git usage goes beyond knowing individual commands. Consider adopting a branching strategy that suits your team size. Feature branching works well for small teams, while GitFlow or trunk-based development scales better for larger organizations.
 
-Always write descriptive commit messages. A good commit message explains what changed and why, not just what. Use the imperative mood: “Add feature” not “Added feature”.
+Always write descriptive commit messages. A good commit message explains what changed and why, not just what. Use the imperative mood: "Add feature" not "Added feature".
 
 ## Useful Git Shortcuts
 

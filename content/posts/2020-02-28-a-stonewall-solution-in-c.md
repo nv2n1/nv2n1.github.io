@@ -20,11 +20,11 @@ For example, with heights `[8, 8, 5, 7, 9, 8, 7, 6, 5]`, you need to find the mi
 
 ## Why This Matters
 
-This isn’t just interview trivia: understanding the stack-based approach teaches you how to recognize LIFO patterns in real problems. Similar logic applies to problems like removing duplicate letters, simplifying paths, and validating parentheses.
+This isn't just interview trivia: understanding the stack-based approach teaches you how to recognize LIFO patterns in real problems. Similar logic applies to problems like removing duplicate letters, simplifying paths, and validating parentheses.
 
 ## The Key Insight
 
-As you move left to right through the heights, you only need to track which heights could potentially be reused later. When you encounter a height lower than your current maximum, all taller walls become blocked: they can’t extend further and will never be reused.
+As you move left to right through the heights, you only need to track which heights could potentially be reused later. When you encounter a height lower than your current maximum, all taller walls become blocked: they can't extend further and will never be reused.
 
 This LIFO (Last In, First Out) pattern is exactly what a stack solves.
 
@@ -59,14 +59,14 @@ int solution(std::vector<int>& H) {
 
 For each wall height `h` in the input:
 
-1.  **Pop taller heights**: Remove all heights from the stack that are taller than `h`. These represent blocked walls that can’t be reused.
+1.  **Pop taller heights**: Remove all heights from the stack that are taller than `h`. These represent blocked walls that can't be reused.
 
-2.  **Check what’s left on the stack**:
-    - Stack is empty: This is a new height we haven’t seen before. Push it and increment the stone count.
-    - `h` equals the top: This height already exists on the stack with a clear path to reuse it. Don’t push, don’t increment.
+2.  **Check what's left on the stack**:
+    - Stack is empty: This is a new height we haven't seen before. Push it and increment the stone count.
+    - `h` equals the top: This height already exists on the stack with a clear path to reuse it. Don't push, don't increment.
     - `h` is greater than the top: This is a new height above anything currently available. Push it and increment the stone count.
 
-## Why It’s Optimal
+## Why It's Optimal
 
 The stack maintains a strict increasing order. This invariant ensures:
 
@@ -115,7 +115,7 @@ Input: `[8, 8, 5, 7, 9, 8, 7, 6, 5]`
 
 For real code, add:
 
-- **Input validation**: Check for negative heights or values exceeding your integer type’s range.
+- **Input validation**: Check for negative heights or values exceeding your integer type's range.
 - **Type safety**: Use `long long` if heights can exceed 2^31-1.
 - **Empty vectors**: Explicitly handle before calling the function.
 - **Comments**: The algorithm is elegant but non-obvious; document the stack invariant.

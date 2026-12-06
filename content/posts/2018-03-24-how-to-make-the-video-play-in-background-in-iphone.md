@@ -14,7 +14,7 @@ iOS automatically pauses video playback when you lock your device to save batter
 
 ## Using Built-in Controls
 
-The simplest approach is using your device’s standard media controls:
+The simplest approach is using your device's standard media controls:
 
 1.  Start video playback in your chosen app
 2.  Lock your iPhone (press the power button)
@@ -22,7 +22,7 @@ The simplest approach is using your device’s standard media controls:
 4.  Look for the media player card showing the currently playing video
 5.  Tap the play button to resume audio playback
 
-This works with many video apps, though support varies. You’ll hear the audio while the screen remains locked.
+This works with many video apps, though support varies. You'll hear the audio while the screen remains locked.
 
 ## App-Specific Methods
 
@@ -32,7 +32,7 @@ YouTube Premium subscribers can enable background playback in settings. Free use
 
 **Safari Videos**
 
-Some videos in Safari don’t support background playback due to DRM restrictions. Try opening the video in a dedicated player app instead if Safari locks the playback.
+Some videos in Safari don't support background playback due to DRM restrictions. Try opening the video in a dedicated player app instead if Safari locks the playback.
 
 **VLC and Third-Party Players**
 
@@ -44,7 +44,7 @@ Open-source players like VLC and commercial options (Infuse, Plex) typically sup
 
 **Spotify / Apple Music**
 
-These music streaming apps automatically support background playback since they’re designed for audio-first usage.
+These music streaming apps automatically support background playback since they're designed for audio-first usage.
 
 ## Using Earphone Controls
 

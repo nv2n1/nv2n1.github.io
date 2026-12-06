@@ -14,7 +14,7 @@ MPlayer has been largely superseded by mpv in most Linux distributions, but if y
 
 ## Prerequisites
 
-You’ll need a C compiler, build tools, and development libraries. On Fedora/RHEL-based systems:
+You'll need a C compiler, build tools, and development libraries. On Fedora/RHEL-based systems:
 
 ``` bash
 sudo dnf install gcc make yasm libdvdnav-devel libdvdread-devel \
@@ -28,7 +28,7 @@ sudo apt-get install build-essential yasm libdvdnav-dev libdvdread-dev \
   libasound2-dev libfontconfig1-dev libfreetype6-dev
 ```
 
-The key package here is `libdvdnav-devel` (or `libdvdnav-dev`), which provides the DVD navigation library. Include audio support packages matching your system’s audio server: `alsa-lib-devel` for ALSA or `pipewire-jack-devel` for modern PipeWire systems.
+The key package here is `libdvdnav-devel` (or `libdvdnav-dev`), which provides the DVD navigation library. Include audio support packages matching your system's audio server: `alsa-lib-devel` for ALSA or `pipewire-jack-devel` for modern PipeWire systems.
 
 ## Obtaining and Extracting the Source
 
@@ -71,7 +71,7 @@ Test the newly built binary before installing:
 ./mplayer -version
 ```
 
-This confirms the build succeeded. Verify libdvdnav support is included by checking the output for “DVD” mentions.
+This confirms the build succeeded. Verify libdvdnav support is included by checking the output for "DVD" mentions.
 
 To play a DVD directly:
 

@@ -14,7 +14,7 @@ When you chain multiple commands with pipes or line continuations in Bash, the r
 
 ## Inline comments with pipe-delimited commands
 
-The cleanest approach for piped commands leverages Bash’s syntax: you can place a comment after the pipe (`|`) operator, then continue on the next line with the next command.
+The cleanest approach for piped commands leverages Bash's syntax: you can place a comment after the pipe (`|`) operator, then continue on the next line with the next command.
 
 ``` bash
 echo -e "Aabcbb\nAabcbD\nAabcbb" |  # generate the content
@@ -23,9 +23,9 @@ echo -e "Aabcbb\nAabcbD\nAabcbb" |  # generate the content
      uniq                           # remove duplicated lines
 ```
 
-This works because the pipe operator expects a command after it. From Bash’s perspective, the comment is part of the next pipeline stage, but readers naturally associate it with the command before the pipe. The result is readable, idiomatic Bash.
+This works because the pipe operator expects a command after it. From Bash's perspective, the comment is part of the next pipeline stage, but readers naturally associate it with the command before the pipe. The result is readable, idiomatic Bash.
 
-Here’s another practical example using `grep`, `awk`, and `cut`:
+Here's another practical example using `grep`, `awk`, and `cut`:
 
 ``` bash
 netstat -tlnp 2>/dev/null |         # list listening sockets
@@ -37,7 +37,7 @@ netstat -tlnp 2>/dev/null |         # list listening sockets
 
 ## Inline comments with backslash line continuations
 
-For commands joined with backslash (`\`), you can’t use the pipe trick. Instead, use command substitution with comments:
+For commands joined with backslash (`\`), you can't use the pipe trick. Instead, use command substitution with comments:
 
 ``` bash
 perl -0777 \
@@ -104,7 +104,7 @@ find /var/log "${filters[@]}" -exec gzip {} \;
 
 ## Key takeaway
 
-Use piped commands with inline comments (the first technique) whenever possible: it’s Bash-idiomatic and adds no overhead. For complex backslash continuations, prefer breaking the command into smaller steps or using functions and variables rather than forcing inline comments via subshells.
+Use piped commands with inline comments (the first technique) whenever possible: it's Bash-idiomatic and adds no overhead. For complex backslash continuations, prefer breaking the command into smaller steps or using functions and variables rather than forcing inline comments via subshells.
 
 ## 2026 Best Practices and Advanced Techniques
 

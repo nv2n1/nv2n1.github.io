@@ -20,7 +20,7 @@ Append `&` to any command to run it in the background:
 command &
 ```
 
-The shell returns the prompt immediately without waiting for the command to complete. Without `&`, you’d be blocked at the shell prompt until the command finishes.
+The shell returns the prompt immediately without waiting for the command to complete. Without `&`, you'd be blocked at the shell prompt until the command finishes.
 
 Example:
 
@@ -142,7 +142,7 @@ Background jobs terminate when you close the shell or log out. To keep a job run
 nohup long_running_command > output.log 2>&1 &
 ```
 
-Or use `disown` to remove a job from the shell’s job table:
+Or use `disown` to remove a job from the shell's job table:
 
 ``` bash
 long_running_command &

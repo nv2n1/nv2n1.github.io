@@ -5,7 +5,7 @@ name: "euare-accountaliasdelete"
 section: "1"
 letter: "e"
 url: "/docs/linux/man/1-euare-accountaliasdelete/"
-description: "euare-accountaliasdelete – Delete an account’s alias, a.k.a. its account name"
+description: "euare-accountaliasdelete – Delete an account's alias, a.k.a. its account name"
 ---
 
 <p> euare-accountaliasdelete &#8211; Delete an account&#8217;s alias, a.k.a. its account name</p>

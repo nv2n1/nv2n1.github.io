@@ -38,7 +38,7 @@ Before committing to an installation, simulate the operation to see exactly whic
 aptitude install -V -s package-name
 ```
 
-The `-V` flag increases verbosity to show version details, and `-s` performs a dry-run without making changes. This is particularly useful when multiple versions exist in different repositories: you can verify the resolver’s choice matches your expectations.
+The `-V` flag increases verbosity to show version details, and `-s` performs a dry-run without making changes. This is particularly useful when multiple versions exist in different repositories: you can verify the resolver's choice matches your expectations.
 
 Add `-y` to the command if you want to see what would happen with automatic yes-to-prompts:
 
@@ -78,9 +78,9 @@ If you want to see which repository provides which version without the full apti
 apt-cache policy package-name
 ```
 
-This displays the installed version, candidate for upgrade, and all available versions organized by repository priority. It’s often faster than aptitude for quick lookups.
+This displays the installed version, candidate for upgrade, and all available versions organized by repository priority. It's often faster than aptitude for quick lookups.
 
-## Using aptitude’s interactive mode
+## Using aptitude's interactive mode
 
 The full aptitude console interface (`aptitude`) also displays versions for any highlighted package. Press `v` while selecting a package to view all available versions, then use arrow keys to inspect details. This mode is useful for browsing multiple packages simultaneously and understanding dependency chains.
 
@@ -88,7 +88,7 @@ The full aptitude console interface (`aptitude`) also displays versions for any 
 
 For routine package management, this workflow covers most scenarios:
 
-1.  Check what’s available: `aptitude versions package-name`
+1.  Check what's available: `aptitude versions package-name`
 2.  Preview installation: `aptitude install -V -s package-name`
 3.  Verify current state: `dpkg -s package-name`
 4.  Install if satisfied: `sudo aptitude install package-name`

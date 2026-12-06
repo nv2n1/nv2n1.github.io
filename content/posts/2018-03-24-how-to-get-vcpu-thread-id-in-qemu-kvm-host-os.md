@@ -10,11 +10,11 @@ canonical: /how-to-get-vcpu-thread-id-in-qemu-kvm-host-os/
 url: /how-to-get-vcpu-thread-id-in-qemu-kvm-host-os/
 ---
 
-When you’re managing KVM virtual machines on a Linux host, you often need to identify which OS threads correspond to vCPU threads. This is essential for CPU pinning, performance analysis, and troubleshooting resource contention.
+When you're managing KVM virtual machines on a Linux host, you often need to identify which OS threads correspond to vCPU threads. This is essential for CPU pinning, performance analysis, and troubleshooting resource contention.
 
 ## Using virsh to List vCPU Thread IDs
 
-The most straightforward approach is through `virsh`, libvirt’s command-line tool:
+The most straightforward approach is through `virsh`, libvirt's command-line tool:
 
 ``` bash
 virsh vcpuinfo <domain-name>
@@ -45,7 +45,7 @@ done
 
 ## Using ps and ps aux
 
-Once you have the PID from virsh, you can monitor that specific thread’s resource usage:
+Once you have the PID from virsh, you can monitor that specific thread's resource usage:
 
 ``` bash
 ps -p <pid> -o pid,tid,comm,vsz,rss,%cpu,%mem
@@ -75,7 +75,7 @@ taskset -c 0,1 -p <tid>
 
 ## Using /proc for Direct Access
 
-You can also inspect the host kernel’s perspective directly:
+You can also inspect the host kernel's perspective directly:
 
 ``` bash
 cat /proc/<pid>/status | grep VmPeak
@@ -130,7 +130,7 @@ Keep a mapping of vCPU PIDs during monitoring so you can correlate host-side CPU
 
 ## Troubleshooting
 
-If `virsh vcpuinfo` returns no PIDs, the VM may be paused or the vCPU thread hasn’t started. Check the domain state:
+If `virsh vcpuinfo` returns no PIDs, the VM may be paused or the vCPU thread hasn't started. Check the domain state:
 
 ``` bash
 virsh domstate <domain-name>
@@ -142,7 +142,7 @@ For offline analysis, inspect the QEMU process arguments to understand vCPU conf
 ps aux | grep qemu | grep <domain-name>
 ```
 
-The command line includes the `-smp` option showing CPU topology, though it won’t reveal active thread IDs.
+The command line includes the `-smp` option showing CPU topology, though it won't reveal active thread IDs.
 
 ## 2026 Comprehensive Guide: Best Practices
 

@@ -10,7 +10,7 @@ canonical: /customizing-fonts-in-gnome-3/
 url: /customizing-fonts-in-gnome-3/
 ---
 
-GNOME’s default Settings app doesn’t expose comprehensive font options, but GNOME Tweaks and command-line tools give you full control over typefaces across the desktop, shell, and window decorations.
+GNOME's default Settings app doesn't expose comprehensive font options, but GNOME Tweaks and command-line tools give you full control over typefaces across the desktop, shell, and window decorations.
 
 ## Installing GNOME Tweaks
 
@@ -43,7 +43,7 @@ Open GNOME Tweaks and navigate to the **Appearance** tab (in newer versions) or 
 - **Monospace Font**: applied to terminals and code editors
 - **Legacy Window Titles**: titlebar font (if available in your GNOME version)
 
-Changes apply immediately in most cases. If they don’t, restart GNOME Shell:
+Changes apply immediately in most cases. If they don't, restart GNOME Shell:
 
 ``` bash
 killall -HUP gnome-shell
@@ -85,7 +85,7 @@ Size is in points, not pixels.
 
 GNOME Shell (the top bar, notifications, Activities overview) uses CSS-based styling. To modify shell fonts:
 
-First, check which theme you’re using:
+First, check which theme you're using:
 
 ``` bash
 gsettings get org.gnome.shell.extensions.user-theme name
@@ -124,7 +124,7 @@ After saving, restart GNOME Shell:
 killall -HUP gnome-shell
 ```
 
-If changes don’t apply, log out and back in.
+If changes don't apply, log out and back in.
 
 ## System-Wide Font Configuration
 

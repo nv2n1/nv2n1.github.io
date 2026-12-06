@@ -48,7 +48,7 @@ The byte count includes line ending characters, and the exact count depends on y
 - **dos format**: CRLF is 2 bytes per line
 - **mac format**: CR is 1 byte per line
 
-Check your current format with `:set fileformat?`. If you’re working with files from different systems, be aware that the byte offset changes based on the active format setting.
+Check your current format with `:set fileformat?`. If you're working with files from different systems, be aware that the byte offset changes based on the active format setting.
 
 ### Practical examples
 
@@ -82,7 +82,7 @@ For comparison, here are other navigation methods:
 
 The `Ctrl+G` command is particularly useful when you need to see the current byte offset in your file.
 
-### When you’ll use this
+### When you'll use this
 
 This command is less common in everyday editing but comes in handy when:
 

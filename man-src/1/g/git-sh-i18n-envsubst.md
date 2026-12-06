@@ -4,7 +4,7 @@ name: "git-sh-i18n-envsubst"
 section: "1"
 letter: "g"
 url: "/docs/linux/man/1-git-sh-i18n-envsubst/"
-description: "git-sh-i18n–envsubst – Git’s own"
+description: "git-sh-i18n–envsubst – Git's own"
 ---
 
 <p>git-sh-i18n&#8211;envsubst &#8211; Git&#8217;s own </p>

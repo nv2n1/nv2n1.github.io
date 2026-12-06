@@ -10,18 +10,18 @@ canonical: /how-can-i-recover-data-from-my-crashed-hard-drive/
 url: /how-can-i-recover-data-from-my-crashed-hard-drive/
 ---
 
-When a hard drive fails physically, data recovery becomes challenging but sometimes possible. If the drive isn’t recognized by the system or showing signs of mechanical failure, professional recovery services may be necessary, but they’re expensive. Before going that route, you can attempt recovery yourself using open-source tools.
+When a hard drive fails physically, data recovery becomes challenging but sometimes possible. If the drive isn't recognized by the system or showing signs of mechanical failure, professional recovery services may be necessary, but they're expensive. Before going that route, you can attempt recovery yourself using open-source tools.
 
 ## When to attempt DIY recovery
 
 You can safely attempt recovery if:
 
 - The drive is recognized by BIOS/UEFI but the filesystem is corrupted
-- The drive shows up in `lsblk` or `fdisk -l` but isn’t mounting
+- The drive shows up in `lsblk` or `fdisk -l` but isn't mounting
 - You can access the drive through a USB adapter on another system
 - There are no clicking, beeping, or grinding sounds (signs of mechanical failure)
 
-If the drive makes unusual noises or isn’t detected at all, the platters or read/write heads are likely damaged: professional recovery is your only option.
+If the drive makes unusual noises or isn't detected at all, the platters or read/write heads are likely damaged: professional recovery is your only option.
 
 ## Using PhotoRec for file recovery
 
@@ -107,4 +107,4 @@ Professional data recovery services cost \$300–\$3,000+ but are worth it if:
 - DIY recovery attempts fail completely
 - You need guaranteed chain-of-custody for legal/compliance reasons
 
-Budget several days for recovery regardless of method: don’t expect instant results.
+Budget several days for recovery regardless of method: don't expect instant results.

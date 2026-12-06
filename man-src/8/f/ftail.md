@@ -4,7 +4,7 @@ name: "ftail"
 section: "8"
 letter: "f"
 url: "/docs/linux/man/8-ftail/"
-description: "ftail – runs Frysk’s dogtail testsuite"
+description: "ftail – runs Frysk's dogtail testsuite"
 ---
 
 <p>ftail &#8211; runs Frysk&#8217;s dogtail testsuite</p>

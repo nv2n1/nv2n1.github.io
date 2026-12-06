@@ -24,7 +24,7 @@ This works regardless of the visual mode you used (character, line, or block). T
 
 ### Using visual selection marks
 
-Alternatively, you can use Vim’s automatic marks that track visual selection boundaries. After you select text and exit visual mode, Vim sets these marks:
+Alternatively, you can use Vim's automatic marks that track visual selection boundaries. After you select text and exit visual mode, Vim sets these marks:
 
 - `'<`: first line of the selection
 - `'>`: last line of the selection
@@ -41,7 +41,7 @@ This is often the more intuitive approach since you can see the line range in th
 
 ### Practical workflow
 
-Here’s how it works in practice:
+Here's how it works in practice:
 
 1.  Select your target text in visual mode (or visual line mode with `V`, or visual block mode with `Ctrl-v`)
 2.  Press `:`: Vim automatically prefills `:'<,'>` in the command line
@@ -52,7 +52,7 @@ The `g` flag replaces all occurrences per line, and `c` prompts for confirmation
 ### Differences between the approaches
 
 - `%V` works in a single command without exiting visual mode, making it useful for scripting
-- `'<,'>` is more readable when you’re typing manually and want to verify the range
+- `'<,'>` is more readable when you're typing manually and want to verify the range
 - `'<,'>` lets you manually adjust the range if needed (e.g., `'<+1,'>-1s/...` to skip the first/last lines)
 
 ### Block selection replacement

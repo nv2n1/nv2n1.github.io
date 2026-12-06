@@ -10,7 +10,7 @@ canonical: /how-to-configure-ios-for-iphone-and-ipad-to-use-socks-proxy-created-
 url: /how-to-configure-ios-for-iphone-and-ipad-to-use-socks-proxy-created-by-ssh/
 ---
 
-iOS doesn’t expose SOCKS proxy settings in the Settings UI, but it supports Proxy Auto-Config (PAC) files natively. This lets you route iOS traffic through an SSH tunnel on a Linux/Unix host without installing a VPN app.
+iOS doesn't expose SOCKS proxy settings in the Settings UI, but it supports Proxy Auto-Config (PAC) files natively. This lets you route iOS traffic through an SSH tunnel on a Linux/Unix host without installing a VPN app.
 
 ## Prerequisites
 
@@ -33,9 +33,9 @@ This opens port 1080 on all interfaces. The flags mean:
 - `-f`: fork to background
 - `-C`: enable compression
 - `-q`: quiet mode
-- `-N`: don’t execute a remote command
+- `-N`: don't execute a remote command
 
-For better security, use the server’s `GatewayPorts` SSH option instead of binding to 0.0.0.0, or restrict to specific IPs with firewall rules.
+For better security, use the server's `GatewayPorts` SSH option instead of binding to 0.0.0.0, or restrict to specific IPs with firewall rules.
 
 If your iOS device and Linux host are on different networks, tunnel through a jump host or use `-L` for local port forwarding and expose that locally.
 
@@ -107,7 +107,7 @@ server {
 npx http-server -p 8000 -c-1
 ```
 
-Verify the PAC file is accessible at `http://proxy-host:8000/proxy.pac` or whatever URL you’re using.
+Verify the PAC file is accessible at `http://proxy-host:8000/proxy.pac` or whatever URL you're using.
 
 ## Configure iOS WiFi to Use the PAC File
 
@@ -145,10 +145,10 @@ curl -x socks5://proxy-host:1080 https://example.com
 
 ## Troubleshooting
 
-**PAC file won’t load**
+**PAC file won't load**
 
-- Open the PAC URL directly in Safari. If it fails, the server isn’t reachable.
-- Confirm the URL format (use `http://`, not `https://`, unless you’ve configured TLS)
+- Open the PAC URL directly in Safari. If it fails, the server isn't reachable.
+- Confirm the URL format (use `http://`, not `https://`, unless you've configured TLS)
 - Check firewall rules on the Linux host blocking the web server port
 
 **Wrong MIME type errors**
@@ -163,7 +163,7 @@ curl -x socks5://proxy-host:1080 https://example.com
 
 **DNS leaks**
 
-- PAC files don’t intercept DNS queries by default. If privacy is critical, also configure DNS over HTTPS in iOS Settings → Privacy, or tunnel all traffic through the SSH connection with a VPN wrapper.
+- PAC files don't intercept DNS queries by default. If privacy is critical, also configure DNS over HTTPS in iOS Settings → Privacy, or tunnel all traffic through the SSH connection with a VPN wrapper.
 
 **IPv6 compatibility**
 
@@ -189,5 +189,5 @@ ssh -i /path/to/key -D 0.0.0.0:1080 -f -C -q -N user@remote-host
 ```
 
 - **MDM deployment:** For fleet management, use Mobile Device Management to distribute the PAC URL automatically
-- **Persistence:** The PAC configuration persists per WiFi network. You’ll need to reconfigure for other networks.
+- **Persistence:** The PAC configuration persists per WiFi network. You'll need to reconfigure for other networks.
 - **Monitoring:** Log SOCKS5 traffic with tools like `tcpdump` or enable verbose SSH logging if needed

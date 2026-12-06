@@ -5,7 +5,7 @@ name: "zforce"
 section: "1"
 letter: "z"
 url: "/docs/linux/man/1-zforce/"
-description: "zforce – force a ‘.gz’ extension on all gzip files"
+description: "zforce – force a '.gz' extension on all gzip files"
 ---
 
 <p> zforce &#8211; force a &#8216;.gz&#8217; extension on all gzip files </p>

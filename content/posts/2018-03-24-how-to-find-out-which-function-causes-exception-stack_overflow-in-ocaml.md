@@ -10,7 +10,7 @@ canonical: /how-to-find-out-which-function-causes-exception-stack_overflow-in-oc
 url: /how-to-find-out-which-function-causes-exception-stack_overflow-in-ocaml/
 ---
 
-When your OCaml program crashes with `Fatal error: Exception "Stack_overflow"` but doesn’t tell you where the problem originated, you need to enable backtrace reporting. The process is straightforward but requires recompilation.
+When your OCaml program crashes with `Fatal error: Exception "Stack_overflow"` but doesn't tell you where the problem originated, you need to enable backtrace reporting. The process is straightforward but requires recompilation.
 
 ### Enable Debug Symbols and Backtraces
 
@@ -20,7 +20,7 @@ First, recompile your program with the `-g` flag to include debug information:
 ocamlopt -g -o myprogram myprogram.ml
 ```
 
-If you’re using `ocamlfind` or Dune, add the debug flag to your build configuration:
+If you're using `ocamlfind` or Dune, add the debug flag to your build configuration:
 
 ``` bash
 ocamlfind ocamlopt -package somelib -linkpkg -g -o myprogram myprogram.ml
@@ -55,7 +55,7 @@ This will print a full stack trace showing exactly which function caused the ove
 
 - Recursive functions without proper base cases
 - Mutual recursion loops where functions call each other indefinitely
-- Pattern matching that doesn’t cover all cases, leading to unexpected recursive calls
+- Pattern matching that doesn't cover all cases, leading to unexpected recursive calls
 
 Example of problematic code:
 

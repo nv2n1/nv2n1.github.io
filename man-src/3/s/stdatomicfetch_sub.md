@@ -21,7 +21,7 @@ std::memory_order order = std::memory_order_seq_cst ) noexcept;                 
 T* fetch_sub( std::ptrdiff_t arg,
 std::memory_order order = std::memory_order_seq_cst ) volatile noexcept;</code></pre> 
 Atomically replaces the current value with the result of arithmetic subtraction of the value and arg. The operation is read-modify-write operation. Memory is affected according to the value of order. 
-For signed Integral types, arithmetic is defined to use two’s complement representation. There are no undefined results. 
+For signed Integral types, arithmetic is defined to use two's complement representation. There are no undefined results. 
 For floating-point types, the floating-point_environment in effect may be different from the calling thread's floating-point environment. The operation need not be conform to the corresponding std::numeric_limits traits but is encouraged to do so. If the result is not a representable value for its type, the result is unspecified but the operation otherwise has no undefined behavior. <i>(since C++20)</i> 
 For T* types, the result may be an undefined address, but the operation otherwise has no undefined behavior. The program is ill-formed if T is not an object type. 
 

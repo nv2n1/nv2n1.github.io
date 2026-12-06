@@ -62,7 +62,7 @@ description: "guestfs-recipes – libguestfs, guestfish and virt tools recipes"
  &gt;&lt;fs&gt; ll /
 </code></pre>
 <p> This technique is quite powerful, allowing you for example to split up source directories over the target filesystems. </p>
-<p> Note this won’t work (at least, not directly) for bootable virtual machine disks because it doesn&#8217;t copy over the boot loader.  </p>
+<p> Note this won't work (at least, not directly) for bootable virtual machine disks because it doesn&#8217;t copy over the boot loader.  </p>
 <h2>Convert Windows DVD to bootable USB key</h2>
 <p> <a rel="nofollow" href="http://rwmj.wordpress.com/2013/05/09/tip-convert-a-windows-dvd-iso-to-a-bootable-usb-key-using-guestfish/#content">http://rwmj.wordpress.com/2013/05/09/tip-convert-a-windows-dvd-iso-to-a-bootable-usb-key-using-guestfish/#content</a>  </p>
 <h2>Convert Xen-style partitionless image to partitioned disk image</h2>
@@ -80,7 +80,7 @@ description: "guestfs-recipes – libguestfs, guestfish and virt tools recipes"
  # for Windows guests:
  &gt;&lt;fs&gt; resize2fs /dev/sdb1
 </code></pre>
-<p> Such a disk image won’t be directly bootable. You may need to boot it with an external kernel and initramfs (see below). Or you can use the guestfish commands <code>&quot;syslinux&quot;</code> or <code>&quot;extlinux&quot;</code> to install a SYSLINUX bootloader.  </p>
+<p> Such a disk image won't be directly bootable. You may need to boot it with an external kernel and initramfs (see below). Or you can use the guestfish commands <code>&quot;syslinux&quot;</code> or <code>&quot;extlinux&quot;</code> to install a SYSLINUX bootloader.  </p>
 <h2>Create empty disk images</h2>
 <p> The <code><a href="/docs/linux/man/1-virt-format/">virt-format</a></code>(1) tool can do this directly. </p>
 <p> Use <code><a href="/docs/linux/man/1-virt-make-fs/">virt-make-fs</a></code>(1) to create a disk image with content. This can also create some standard disk images such as virtual floppy devices (VFDs). </p>
@@ -413,7 +413,7 @@ description: "guestfs-recipes – libguestfs, guestfish and virt tools recipes"
 <pre><code> guestfish --rw -a disk.img run : upload sda1.img /dev/sda1
  guestfish --rw -d Guest run : upload lv.img /dev/vg_guest/lv_root
 </code></pre>
-<p> One common problem is that the filesystem isn&#8217;t the right size for the target. If it is too large, there’s not much you can do with libguestfs &#8211; you have to prepare the filesystem differently. But if the filesystem needs to expand into the target, you can use guestfish to resize it to the right size: </p>
+<p> One common problem is that the filesystem isn&#8217;t the right size for the target. If it is too large, there's not much you can do with libguestfs &#8211; you have to prepare the filesystem differently. But if the filesystem needs to expand into the target, you can use guestfish to resize it to the right size: </p>
 <pre><code> guestfish --rw -d Guest run : \
    upload lv.img /dev/vg_guest/lv_root : \
    resize2fs /dev/vg_guest/lv_root

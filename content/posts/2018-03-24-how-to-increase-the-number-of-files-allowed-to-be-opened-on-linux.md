@@ -10,7 +10,7 @@ canonical: /how-to-increase-the-number-of-files-allowed-to-be-opened-on-linux/
 url: /how-to-increase-the-number-of-files-allowed-to-be-opened-on-linux/
 ---
 
-When you hit the open files limit on Linux, you’ll see errors like “Too many open files”: typically when running applications that create many temporary file handles. The default limit is often 1024, which isn’t enough for resource-heavy workloads.
+When you hit the open files limit on Linux, you'll see errors like "Too many open files": typically when running applications that create many temporary file handles. The default limit is often 1024, which isn't enough for resource-heavy workloads.
 
 Check your current limit:
 
@@ -92,11 +92,11 @@ To change the limit for your current shell only:
 ulimit -n 65536
 ```
 
-This doesn’t persist after logout.
+This doesn't persist after logout.
 
 ## Other commonly adjusted limits
 
-While you’re configuring limits, you may need to adjust related settings:
+While you're configuring limits, you may need to adjust related settings:
 
     *                soft   nproc            4096
     *                hard   nproc            4096
@@ -105,7 +105,7 @@ While you’re configuring limits, you may need to adjust related settings:
 
 - `nproc`: Maximum number of processes per user
 - `memlock`: Maximum memory that can be locked (useful for databases)
-- `nofile`: Maximum open file descriptors (what we’re focusing on)
+- `nofile`: Maximum open file descriptors (what we're focusing on)
 
 ## System-wide kernel limits
 

@@ -4,7 +4,7 @@ name: "npm-coding-style"
 section: "7"
 letter: "n"
 url: "/docs/linux/man/7-npm-coding-style/"
-description: "npm-coding-style – npm’s \"funny\" coding style"
+description: "npm-coding-style – npm's \"funny\" coding style"
 ---
 
 <p><code>npm-coding-style</code> &#8211; npm&#8217;s &quot;funny&quot; coding style</p>

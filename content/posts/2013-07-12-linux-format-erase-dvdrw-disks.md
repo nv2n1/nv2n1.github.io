@@ -26,7 +26,7 @@ You can also check active optical drives with `lsblk`:
 lsblk | grep -i rom
 ```
 
-Modern systems may use `/dev/sr0`, `/dev/sr1`, etc. If you have multiple drives, insert your media and use `dmesg` to see which device it’s mounted to:
+Modern systems may use `/dev/sr0`, `/dev/sr1`, etc. If you have multiple drives, insert your media and use `dmesg` to see which device it's mounted to:
 
 ``` bash
 dmesg | tail -20
@@ -52,7 +52,7 @@ Insert your DVD+RW disk and format it:
 sudo dvd+rw-format -force /dev/sr0
 ```
 
-The `-force` flag bypasses the confirmation prompt. Without it, you’ll be asked to confirm before erasing:
+The `-force` flag bypasses the confirmation prompt. Without it, you'll be asked to confirm before erasing:
 
 ``` bash
 sudo dvd+rw-format /dev/sr0
@@ -105,7 +105,7 @@ Before formatting, check your disk status with `dvd+rw-format` in read mode:
 sudo dvd+rw-format -info /dev/sr0
 ```
 
-This shows the disk type, current capacity, and whether it’s blank or has data.
+This shows the disk type, current capacity, and whether it's blank or has data.
 
 ## Common Issues
 
@@ -115,7 +115,7 @@ This shows the disk type, current capacity, and whether it’s blank or has data
 sudo usermod -aG cdrom $USER
 ```
 
-You’ll need to log out and back in for group membership to take effect.
+You'll need to log out and back in for group membership to take effect.
 
 **Device Busy**: Unmount the disk first if the system auto-mounted it:
 

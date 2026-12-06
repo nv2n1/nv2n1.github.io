@@ -4,7 +4,7 @@ name: "zzip_dir_close"
 section: "3"
 letter: "z"
 url: "/docs/linux/man/3-zzip_dir_close/"
-description: "zzip_dir_free, zzip_dir_close – …"
+description: "zzip_dir_free, zzip_dir_close – ..."
 ---
 
 <p>zzip_dir_free, zzip_dir_close &#8211; &#8230;</p>

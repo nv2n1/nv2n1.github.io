@@ -10,9 +10,9 @@ canonical: /how-to-disable-the-fastmirror-yum-plugin-in-centos-7-linux/
 url: /how-to-disable-the-fastmirror-yum-plugin-in-centos-7-linux/
 ---
 
-The fastestmirror plugin automatically selects the fastest package mirror for your system. While useful, you might want to disable it if you’re experiencing slow mirror detection, prefer a specific mirror, or troubleshoot package manager issues.
+The fastestmirror plugin automatically selects the fastest package mirror for your system. While useful, you might want to disable it if you're experiencing slow mirror detection, prefer a specific mirror, or troubleshoot package manager issues.
 
-The plugin is provided by `yum-plugin-fastestmirror` (on older EL7 systems) or as part of DNF’s core functionality (EL8+). Unlike older versions, modern systems don’t allow direct removal of this package due to dependency chains.
+The plugin is provided by `yum-plugin-fastestmirror` (on older EL7 systems) or as part of DNF's core functionality (EL8+). Unlike older versions, modern systems don't allow direct removal of this package due to dependency chains.
 
 ### Check your system
 
@@ -34,7 +34,7 @@ The fastestmirror plugin reads configuration from `/etc/yum/pluginconf.d/fastest
 cat /etc/yum/pluginconf.d/fastestmirror.conf
 ```
 
-You’ll see output similar to:
+You'll see output similar to:
 
 ``` ini
 [main]
@@ -135,7 +135,7 @@ or
 sudo dnf check-update
 ```
 
-You shouldn’t see messages about pinging or selecting mirrors. Run with verbose output to confirm:
+You shouldn't see messages about pinging or selecting mirrors. Run with verbose output to confirm:
 
 ``` bash
 sudo yum -v check-update 2>&1 | grep -i mirror

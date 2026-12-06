@@ -82,7 +82,7 @@ If you want to disable GNOME Keyring without removing files, you can:
 
 ### Listing Current Keyrings
 
-Before deletion, see what’s stored:
+Before deletion, see what's stored:
 
 ``` bash
 secret-tool search --all
@@ -106,14 +106,14 @@ secret-tool clear service example-service username myuser
 
 ### Resetting Password for Locked Keyring
 
-If your keyring is locked and you forgot the password, deletion is often the only option. However, you can attempt to change it through the Passwords and Keys GUI application: search for “Passwords” in your applications menu.
+If your keyring is locked and you forgot the password, deletion is often the only option. However, you can attempt to change it through the Passwords and Keys GUI application: search for "Passwords" in your applications menu.
 
 ### After Deletion
 
 - New keyrings will be created automatically when needed
-- SSH keys won’t be automatically cached: you’ll need to re-add them to ssh-agent or configure them again
+- SSH keys won't be automatically cached: you'll need to re-add them to ssh-agent or configure them again
 - Saved browser passwords, email credentials, and VPN configs will be lost
-- You’ll be prompted to re-enter passwords for services on next login
+- You'll be prompted to re-enter passwords for services on next login
 
 ## Quick Reference
 

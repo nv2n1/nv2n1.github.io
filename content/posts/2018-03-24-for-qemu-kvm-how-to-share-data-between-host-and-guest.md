@@ -10,11 +10,11 @@ canonical: /for-qemu-kvm-how-to-share-data-between-host-and-guest/
 url: /for-qemu-kvm-how-to-share-data-between-host-and-guest/
 ---
 
-When running virtual machines with QEMU/KVM, you’ll frequently need to transfer files or share directories between the host and guest systems. Several methods work well depending on your use case and performance requirements.
+When running virtual machines with QEMU/KVM, you'll frequently need to transfer files or share directories between the host and guest systems. Several methods work well depending on your use case and performance requirements.
 
 ## 9p (Virtio) Filesystem
 
-The 9p protocol is the most straightforward approach for sharing directories. It’s lightweight and doesn’t require additional guest agents.
+The 9p protocol is the most straightforward approach for sharing directories. It's lightweight and doesn't require additional guest agents.
 
 **Host setup:**
 
@@ -83,7 +83,7 @@ Virtiofs requires a 5.4+ kernel on the guest and offers better I/O performance w
 
 ## Network-Based Sharing
 
-For scenarios where filesystem sharing isn’t practical, use standard network protocols.
+For scenarios where filesystem sharing isn't practical, use standard network protocols.
 
 **NFS:**
 

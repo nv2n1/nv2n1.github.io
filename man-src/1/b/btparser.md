@@ -20,7 +20,7 @@ description: "btparser – a backtrace analyzer"
 <dt>-V, &#8211;version</dt>
 <dd> Displays version of btparser.</dd>
 <dt>-?, &#8211;help</dt>
-<dd> Print a help message describing all of btparser’s command-line options. </dd>
+<dd> Print a help message describing all of btparser's command-line options. </dd>
 </dl>
 <p> <code>Actions</code></p>
 <dl>

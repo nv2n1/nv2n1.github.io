@@ -10,16 +10,16 @@ canonical: /how-to-synchronize-thunderbird-calendar-and-address-book-with-office
 url: /how-to-synchronize-thunderbird-calendar-and-address-book-with-office365-exchange-online-using-activesync/
 ---
 
-Thunderbird’s built-in calendar support (Lightning) handles local calendars, but you need two extensions to sync with Exchange Online:
+Thunderbird's built-in calendar support (Lightning) handles local calendars, but you need two extensions to sync with Exchange Online:
 
 - **TbSync**: manages cloud account synchronization for contacts, calendars, and tasks
 - **Provider for Exchange ActiveSync**: adds ActiveSync protocol support to TbSync
 
-Install both from Thunderbird’s Add-ons Manager:
+Install both from Thunderbird's Add-ons Manager:
 
 1.  Open Thunderbird and go to Menu → Add-ons and Themes
-2.  Search for “TbSync” and click Install
-3.  Search for “Provider for Exchange ActiveSync” and click Install
+2.  Search for "TbSync" and click Install
+3.  Search for "Provider for Exchange ActiveSync" and click Install
 4.  Restart Thunderbird
 
 ## Configure TbSync for Exchange Online
@@ -36,7 +36,7 @@ In the dialog, enter:
 - **Password**: your Office 365 app password (see MFA section below)
 - **Server URL**: leave blank for autodiscovery
 
-Click **Autodiscover settings** and TbSync will query Microsoft’s autodiscovery service to configure your account automatically. This usually completes in seconds.
+Click **Autodiscover settings** and TbSync will query Microsoft's autodiscovery service to configure your account automatically. This usually completes in seconds.
 
 ## Handle Multi-Factor Authentication
 
@@ -48,7 +48,7 @@ If your Office 365 account uses MFA (recommended), you must generate an app-spec
 4.  Microsoft generates a 16-character password
 5.  Use this app password in TbSync instead of your regular password
 
-Regular passwords won’t authenticate if MFA is enabled. This approach is more secure than disabling MFA.
+Regular passwords won't authenticate if MFA is enabled. This approach is more secure than disabling MFA.
 
 ## Select Resources to Sync
 
@@ -77,7 +77,7 @@ TbSync will now sync automatically at your specified interval.
 If you have many calendars or contacts, reduce sync overhead by syncing only what you use:
 
 1.  Expand the account in TbSync
-2.  Uncheck calendars or contacts you don’t need locally
+2.  Uncheck calendars or contacts you don't need locally
 3.  Only enabled resources sync
 
 This is particularly useful in enterprise environments where you have access to dozens of shared calendars but actively use only a few.
@@ -95,19 +95,19 @@ Your Exchange calendars appear in the left sidebar under their original Exchange
 
 **Autodiscovery fails**
 
-If automatic detection doesn’t work, manually enter the Exchange Online server URL:
+If automatic detection doesn't work, manually enter the Exchange Online server URL:
 
     https://outlook.office365.com/EAS/Exchange.asmx
 
 **Authentication errors**
 
-- Verify you’re using an app password if MFA is enabled (not your regular password)
+- Verify you're using an app password if MFA is enabled (not your regular password)
 - Test credentials by logging into <a href="https://outlook.office365.com" rel="nofollow noopener" target="_blank">https://outlook.office365.com</a> directly in your browser
 - Check that your app password was generated correctly (16 characters, no spaces)
 
-**Contacts or calendars don’t appear**
+**Contacts or calendars don't appear**
 
-- Confirm resources are enabled in TbSync’s account settings
+- Confirm resources are enabled in TbSync's account settings
 - Verify contacts and calendars exist in Exchange Online by logging into Outlook Web Access (OWA)
 - For shared calendars, confirm you have at least Read access through OWA
 - Manually trigger a sync by clicking **Synchronize now**
@@ -117,7 +117,7 @@ If automatic detection doesn’t work, manually enter the Exchange Online server
 - Increase the periodic synchronization interval to 30+ minutes
 - Check your internet connection: ActiveSync is sensitive to latency
 - Disable unused resources (like Tasks) to reduce sync payload
-- Check Thunderbird’s error console (Menu → Tools → Developer Tools → Browser Console) for detailed errors
+- Check Thunderbird's error console (Menu → Tools → Developer Tools → Browser Console) for detailed errors
 
 **Calendar events sync one way only**
 
@@ -129,4 +129,4 @@ If automatic detection doesn’t work, manually enter the Exchange Online server
 
 - Reduce the number of enabled resources
 - Check for network congestion or DNS resolution issues
-- Lower the sync interval value to trigger more frequent background syncs (this won’t speed up individual syncs, but reduces perceived delay)
+- Lower the sync interval value to trigger more frequent background syncs (this won't speed up individual syncs, but reduces perceived delay)

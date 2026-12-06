@@ -5,7 +5,7 @@ name: "avarice"
 section: "1"
 letter: "a"
 url: "/docs/linux/man/1-avarice/"
-description: "avarice – Provides an interface from avr-gdb to Atmel’s JTAGICE box."
+description: "avarice – Provides an interface from avr-gdb to Atmel's JTAGICE box."
 ---
 
 <p> avarice &#8211; Provides an interface from avr-gdb to Atmel&#8217;s JTAGICE box. </p>

@@ -10,7 +10,7 @@ canonical: /finding-the-number-of-files-inodes-in-a-directory-on-linux/
 url: /finding-the-number-of-files-inodes-in-a-directory-on-linux/
 ---
 
-Every file on Linux consumes an inode. When you exhaust your inode allocation, you can’t create new files even if disk space remains. This is a real constraint on systems handling millions of small files: email servers, web caches, log rotators, container registries. For counting files per directory, see [the number of files in each directory](/how-to-find-the-number-of-files-in-each-directories-on-linux/) and [counting files in a single directory](/get-the-number-of-files-in-a-directory/).
+Every file on Linux consumes an inode. When you exhaust your inode allocation, you can't create new files even if disk space remains. This is a real constraint on systems handling millions of small files: email servers, web caches, log rotators, container registries. For counting files per directory, see [the number of files in each directory](/how-to-find-the-number-of-files-in-each-directories-on-linux/) and [counting files in a single directory](/get-the-number-of-files-in-a-directory/).
 
 ## Quick inode checks
 
@@ -42,7 +42,7 @@ If you need speed on large directories, use `fd`:
 fd --type file . /path/to/dir | wc -l
 ```
 
-`fd` is notably faster than `find` on modern systems: it’s worth having in your toolkit.
+`fd` is notably faster than `find` on modern systems: it's worth having in your toolkit.
 
 For just the immediate directory without recursion:
 
@@ -84,7 +84,7 @@ for dir in /path/to/dir/*/; do echo "$(find "$dir" -type f | wc -l) $dir"; done 
 mkfs.ext4 -i 4096 /dev/sdX1
 ```
 
-This sets one inode per 4KB (more inodes, less space for data). Use `-i 16384` for fewer inodes if you know you’re storing large files.
+This sets one inode per 4KB (more inodes, less space for data). Use `-i 16384` for fewer inodes if you know you're storing large files.
 
 Check current inode ratio on ext4:
 
@@ -94,7 +94,7 @@ tune2fs -l /dev/sdX1 | grep -i "inode size"
 
 **XFS** creates inodes on-demand by default, so inode exhaustion is uncommon. XFS is the better choice for workloads with unpredictable file counts.
 
-**Btrfs** and **ZFS** use dynamic inode allocation: they don’t have a preset limit, making inode planning unnecessary for these filesystems.
+**Btrfs** and **ZFS** use dynamic inode allocation: they don't have a preset limit, making inode planning unnecessary for these filesystems.
 
 ## Practical example: clearing space when inodes are full
 
@@ -127,9 +127,9 @@ df -i | tail -n +2 | while read line; do
 done
 ```
 
-Run this hourly or daily depending on your environment’s growth rate.
+Run this hourly or daily depending on your environment's growth rate.
 
-For container environments, be especially careful. Docker and container runtimes can generate thousands of small files in overlay layers. Monitor `/var/lib/docker` inode usage separately if you’re not using external storage.
+For container environments, be especially careful. Docker and container runtimes can generate thousands of small files in overlay layers. Monitor `/var/lib/docker` inode usage separately if you're not using external storage.
 
 ## 2026 Comprehensive Guide: Best Practices
 

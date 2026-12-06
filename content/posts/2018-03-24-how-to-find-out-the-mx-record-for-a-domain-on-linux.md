@@ -105,7 +105,7 @@ dig gmail.com NS             # Authoritative nameservers
 
 ## Performance and caching considerations
 
-DNS queries are cached by your system resolver. If you’re testing changes to MX records, flush the local DNS cache first:
+DNS queries are cached by your system resolver. If you're testing changes to MX records, flush the local DNS cache first:
 
 ``` bash
 sudo systemctl restart systemd-resolved

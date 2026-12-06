@@ -5,7 +5,7 @@ name: "auparse_get_node"
 section: "3"
 letter: "a"
 url: "/docs/linux/man/3-auparse_get_node/"
-description: "auparse_get_node – get the event’s machine node name"
+description: "auparse_get_node – get the event's machine node name"
 ---
 
 <p> auparse_get_node &#8211; get the event&#8217;s machine node name</p>

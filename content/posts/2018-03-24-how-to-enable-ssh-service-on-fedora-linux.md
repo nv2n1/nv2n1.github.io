@@ -11,7 +11,7 @@ url: /how-to-enable-ssh-service-on-fedora-linux/
 ---
 
 \[md\]
-By default, Fedora doesn’t enable SSH access. You’ll need to install OpenSSH server, start the service, and configure your firewall to allow connections.
+By default, Fedora doesn't enable SSH access. You'll need to install OpenSSH server, start the service, and configure your firewall to allow connections.
 
 \## Install OpenSSH Server
 
@@ -28,13 +28,13 @@ sudo systemctl start sshd
 sudo systemctl enable sshd
 ```
 
-The `enable` command makes SSH start automatically on boot. Verify it’s running:
+The `enable` command makes SSH start automatically on boot. Verify it's running:
 
 ```wp-block-code
 sudo systemctl status sshd
 ```
 
-You should see “active (running)” in the output.
+You should see "active (running)" in the output.
 
 \## Configure the Firewall
 
@@ -61,7 +61,7 @@ From another machine on the same network:
 ssh username@fedora-host-ip
 ```
 
-Find your Fedora machine’s IP address:
+Find your Fedora machine's IP address:
 
 ```wp-block-code
 ip addr show | grep 'inet '
@@ -124,7 +124,7 @@ Copy the public key to your Fedora server:
 ssh-copy-id username@fedora-host-ip
 ```
 
-Or manually if `ssh-copy-id` isn’t available:
+Or manually if `ssh-copy-id` isn't available:
 
 ```wp-block-code
 cat ~/.ssh/id_ed25519.pub | ssh username@fedora-host-ip "mkdir -p ~/.ssh && cat >> ~/.ssh/authorized_keys"
@@ -142,7 +142,7 @@ Check SELinux status:
 getenforce
 ```
 
-If SSH can’t read authorized_keys:
+If SSH can't read authorized_keys:
 
 ```wp-block-code
 sudo restorecon -Rv ~/.ssh
@@ -198,7 +198,7 @@ Are you sure you want to continue connecting (yes/no)?
 
 Type `yes` to accept. The fingerprint is saved in `~/.ssh/known_hosts`.
 
-If you reinstall Fedora or change the host keys, you’ll see a warning:
+If you reinstall Fedora or change the host keys, you'll see a warning:
 
 ```wp-block-code
 WARNING: REMOTE HOST IDENTIFICATION HAS CHANGED!

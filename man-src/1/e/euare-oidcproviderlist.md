@@ -5,7 +5,7 @@ name: "euare-oidcproviderlist"
 section: "1"
 letter: "e"
 url: "/docs/linux/man/1-euare-oidcproviderlist/"
-description: "euare-oidcproviderlist – List your account’s OpenID Connect providers"
+description: "euare-oidcproviderlist – List your account's OpenID Connect providers"
 ---
 
 <p> euare-oidcproviderlist &#8211; List your account&#8217;s OpenID Connect providers</p>

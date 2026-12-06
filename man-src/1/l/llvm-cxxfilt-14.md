@@ -10,10 +10,10 @@ description: "llvm-cxxfilt – LLVM symbol name demangler"
 
 <p> llvm-cxxfilt &#8211; LLVM symbol name demangler </p>
 <h2>SYNOPSIS</h2>
-<p> <code>llvm-cxxfilt</code> [<i>options</i>] [<i>mangled names…</i>]</p>
+<p> <code>llvm-cxxfilt</code> [<i>options</i>] [<i>mangled names...</i>]</p>
 <h2>DESCRIPTION</h2>
 <p> <code>llvm-cxxfilt</code> is a symbol demangler that can be used as a replacement for the GNU <code>c++filt</code> tool. It takes a series of symbol names and prints their demangled form on the standard output stream. If a name cannot be demangled, it is simply printed as is. </p>
-<p> If no names are specified on the command-line, names are read interactively from the standard input stream. When reading names from standard input, each input line is split on characters that are not part of valid Itanium name manglings, i.e. characters that are not alphanumeric, ‘.’, ‘$’, or ‘_’. Separators between names are copied to the output as is.</p>
+<p> If no names are specified on the command-line, names are read interactively from the standard input stream. When reading names from standard input, each input line is split on characters that are not part of valid Itanium name manglings, i.e. characters that are not alphanumeric, '.', '$', or '_'. Separators between names are copied to the output as is.</p>
 <h2>EXAMPLE</h2>
 <pre>
 $ llvm-cxxfilt _Z3foov _Z3bari not_mangled

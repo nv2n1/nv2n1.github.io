@@ -125,7 +125,7 @@ ssh-copy-id user@remote-host
 sshfs user@remote-host:/home/user /mnt/remote
 ```
 
-For fstab mounts, key-based authentication is essential since interactive password entry isn’t available during boot.
+For fstab mounts, key-based authentication is essential since interactive password entry isn't available during boot.
 
 ## Quick Reference
 

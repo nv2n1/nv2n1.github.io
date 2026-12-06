@@ -5,7 +5,7 @@ name: "gfm"
 section: "1"
 letter: "g"
 url: "/docs/linux/man/1-gfm/"
-description: "gfm – a program to manipulate files for TI’s handhelds"
+description: "gfm – a program to manipulate files for TI's handhelds"
 ---
 
 <p> gfm &#8211; a program to manipulate files for TI&#8217;s handhelds</p>

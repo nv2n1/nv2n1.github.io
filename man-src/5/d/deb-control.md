@@ -4,7 +4,7 @@ name: "deb-control"
 section: "5"
 letter: "d"
 url: "/docs/linux/man/5-deb-control/"
-description: "deb-control – Debian binary packages’ master control file format"
+description: "deb-control – Debian binary packages' master control file format"
 ---
 
 <p>deb-control &#8211; Debian binary packages&#8217; master control file format</p>

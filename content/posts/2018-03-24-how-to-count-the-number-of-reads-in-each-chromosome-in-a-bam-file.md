@@ -50,7 +50,7 @@ If you need aggregate read statistics across all chromosomes:
 samtools flagstat reads.bam
 ```
 
-This shows total reads, properly paired reads, singletons, duplicates, and other QC metrics, but doesn’t break down by chromosome.
+This shows total reads, properly paired reads, singletons, duplicates, and other QC metrics, but doesn't break down by chromosome.
 
 ## Filtering and Counting Specific Chromosomes
 

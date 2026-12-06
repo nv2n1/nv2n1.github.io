@@ -20,7 +20,7 @@ description: "h2xs – convert .h C header files to Perl extensions"
 <h2>OPTIONS</h2>
 <dl>
 <dt><code>-A</code>, <code>&#8211;omit-autoload</code></dt>
-<dd> Omit all autoload facilities. This is the same as <code>-c</code> but also removes the <tt>&quot;use AutoLoader&quot;</tt> statement from the .pm file.</dd>
+<dd> Omit all autoload facilities. This is the same as <code>-c</code> but also removes the <tt>&quot;use AutoLoader&quot;</tt> statement from the .pm file.</dd>
 <dt><code>-B</code>, <code>&#8211;beta-version</code></dt>
 <dd> Use an alpha/beta style version number. Causes version number to be &#8220;0.00_01&#8221; unless <code>-v</code> is specified.</dd>
 <dt><code>-C</code>, <code>&#8211;omit-changes</code></dt>
@@ -70,15 +70,15 @@ description: "h2xs – convert .h C header files to Perl extensions"
 <dt><code>-m</code>, <code>&#8211;gen-tied-var</code></dt>
 <dd> <code>Experimental</code>: for each variable declared in the header file(s), declare a perl variable of the same name magically tied to the C variable.</dd>
 <dt><code>-n</code>, <code>&#8211;name</code>=<i>module_name</i></dt>
-<dd> Specifies a name to be used for the extension, e.g., -n RPC::DCE</dd>
+<dd> Specifies a name to be used for the extension, e.g., -n RPC::DCE</dd>
 <dt><code>-o</code>, <code>&#8211;opaque-re</code>=<i>regular expression</i></dt>
 <dd> Use &#8220;opaque&#8221; data type for the C types matched by the regular expression, even if these types are <tt>&quot;typedef&quot;</tt>-equivalent to types from typemaps. Should not be used without <code>-x</code>. </dd>
 <p> This may be useful since, say, types which are <tt>&quot;typedef&quot;</tt>-equivalent to integers may represent OS-related handles, and one may want to work with these handles in OO-way, as in <tt>&quot;$handle-&gt;do_something()&quot;</tt>. Use <tt>&quot;-o .&quot;</tt> if you want to handle all the <tt>&quot;typedef&quot;</tt>ed types as opaque types. </p>
 <p> The type-to-match is whitewashed (except for commas, which have no whitespace before them, and multiple <tt>&quot;*&quot;</tt> which have no whitespace between them).</p>
 <dt><code>-p</code>, <code>&#8211;remove-prefix</code>=<i>prefix</i></dt>
-<dd> Specify a prefix which should be removed from the Perl function names, e.g., -p sec_rgy_ This sets up the XS <code>PREFIX</code> keyword and removes the prefix from functions that are autoloaded via the <tt>&quot;constant()&quot;</tt> mechanism.</dd>
+<dd> Specify a prefix which should be removed from the Perl function names, e.g., -p sec_rgy_ This sets up the XS <code>PREFIX</code> keyword and removes the prefix from functions that are autoloaded via the <tt>&quot;constant()&quot;</tt> mechanism.</dd>
 <dt><code>-s</code>, <code>&#8211;const-subs</code>=<i>sub1,sub2</i></dt>
-<dd> Create a perl subroutine for the specified macros rather than autoload with the <code>constant()</code> subroutine. These macros are assumed to have a return type of <code>char *</code>, e.g., -s sec_rgy_wildcard_name,sec_rgy_wildcard_sid.</dd>
+<dd> Create a perl subroutine for the specified macros rather than autoload with the <code>constant()</code> subroutine. These macros are assumed to have a return type of <code>char *</code>, e.g., -s sec_rgy_wildcard_name,sec_rgy_wildcard_sid.</dd>
 <dt><code>-t</code>, <code>&#8211;default-type</code>=<i>type</i></dt>
 <dd> Specify the internal type that the <code>constant()</code> mechanism uses for macros. The default is IV (signed integer). Currently all macros found during the header scanning process will be assumed to have this type. Future versions of <tt>&quot;h2xs&quot;</tt> may gain the ability to make educated guesses.</dd>
 <dt><code>&#8211;use-new-tests</code></dt>

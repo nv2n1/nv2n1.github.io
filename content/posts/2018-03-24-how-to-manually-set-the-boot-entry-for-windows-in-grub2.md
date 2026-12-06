@@ -21,11 +21,11 @@ Assuming Windows is installed on the first partition of the first disk in NTFS f
     chainloader +1
     boot
 
-Press Enter after each line. The `boot` command starts the system; you don’t need to press F10 or any other key.
+Press Enter after each line. The `boot` command starts the system; you don't need to press F10 or any other key.
 
 ## Finding your Windows partition
 
-If you’re not sure which partition holds Windows, start by listing available disks at the GRUB command line:
+If you're not sure which partition holds Windows, start by listing available disks at the GRUB command line:
 
     ls
 
@@ -63,7 +63,7 @@ If the ESP is on a different partition, adjust `(hd0,1)` accordingly. You can id
 
     ls (hd0,1)/EFI/Microsoft/Boot/
 
-If this directory exists, you’ve found the right partition.
+If this directory exists, you've found the right partition.
 
 ## Making the boot entry permanent
 
@@ -109,11 +109,11 @@ The new entry should appear in your GRUB menu on the next boot.
 
 ## Troubleshooting
 
-**Chainloading fails or Windows doesn’t boot:**
+**Chainloading fails or Windows doesn't boot:**
 
 - Verify the partition contains Windows: `ls (hd0,1)/Windows`
 - Check NTFS support loads correctly: `insmod ntfs` should complete silently with no error
-- On UEFI, ensure you’re using the correct EFI bootloader path: `ls (hd0,1)/EFI/Microsoft/Boot/`
+- On UEFI, ensure you're using the correct EFI bootloader path: `ls (hd0,1)/EFI/Microsoft/Boot/`
 - Test BIOS-mode Windows boot: `echo (hd0,1)/bootmgr`
 - Disable Secure Boot in firmware if using UEFI and experiencing boot failures
 - If Windows uses exFAT (modern installations), use `insmod exfat` instead of `insmod ntfs`
@@ -124,11 +124,11 @@ GRUB and Linux sometimes use different partition numbering. Use `parted -l` from
 
     sudo parted -l
 
-This shows which partition contains Windows and maps it to GRUB’s notation.
+This shows which partition contains Windows and maps it to GRUB's notation.
 
 **Module loading errors:**
 
-If `insmod ntfs` or `insmod fat` fails, the modules may not be compiled into your GRUB build. Check your distribution’s GRUB configuration or consider rebuilding GRUB with additional modules.
+If `insmod ntfs` or `insmod fat` fails, the modules may not be compiled into your GRUB build. Check your distribution's GRUB configuration or consider rebuilding GRUB with additional modules.
 
 ## 2026 Comprehensive Guide: Best Practices
 

@@ -4,7 +4,7 @@ name: "puppet-config"
 section: "8"
 letter: "p"
 url: "/docs/linux/man/8-puppet-config/"
-description: "puppet-config – Interact with Puppet’s configuration options."
+description: "puppet-config – Interact with Puppet's configuration options."
 ---
 
 <p><code>puppet-config</code> &#8211; Interact with Puppet&#8217;s configuration options.</p>
