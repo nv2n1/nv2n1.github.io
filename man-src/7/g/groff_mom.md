@@ -5,7 +5,7 @@ name: "groff_mom"
 section: "7"
 letter: "g"
 url: "/docs/linux/man/7-groff_mom/"
-description: "groff_mom – groff "mom" macros; "mom" is a "roff" language, part of "groff""
+description: "groff_mom – groff \"mom\" macros; \"mom\" is a \"roff\" language, part of \"groff\""
 ---
 
 <p>groff_mom &#8211; groff "mom" macros; "mom" is a "roff" language, part of "groff" </p>
