@@ -10,7 +10,7 @@ canonical: /proving-ownership-of-btc-multisig-addresses/
 url: /proving-ownership-of-btc-multisig-addresses/
 ---
 
-Proving ownership of a multisig address differs fundamentally from proving ownership of a standard single-key wallet. With multisig, there’s no single private key to demonstrate. Instead, you need to prove control over enough keys to satisfy the wallet’s m-of-n threshold (for example, 2-of-3 or 3-of-5).
+Proving ownership of a multisig address differs fundamentally from proving ownership of a [standard single-key wallet](/proof-of-ownership-for-btc-addresses-a-detailed-guide/). With multisig, there’s no single private key to demonstrate. Instead, you need to prove control over enough keys to satisfy the wallet’s [m-of-n threshold](/multisig-101/) (for example, 2-of-3 or 3-of-5).
 
 ## The Core Challenge
 
@@ -22,7 +22,7 @@ The difficulty compounds when keys are distributed across multiple signers, devi
 
 **Partially Signed Bitcoin Transactions (PSBTs)**
 
-A PSBT is the most straightforward way to prove multisig ownership. Create a PSBT, sign it with each key you control, and share the partially signed result. Each signature proves that:
+A PSBT is the most straightforward way to prove multisig ownership, provided the PSBT cannot be spent. Create a PSBT with a future `nLockTime` and inputs using `nSequence` 0xFFFFFFFE, sign it with each key you control, and share the partially signed result. Each signature proves that:
 
 1.  You had access to the private key
 2.  You authorized that specific transaction
@@ -36,7 +36,7 @@ A PSBT is the most straightforward way to prove multisig ownership. Create a PSB
     # Sign with your key
     bitcoin-cli walletprocesspsbt "base64_psbt"
 
-    # Share the hex output with other signers
+    # walletprocesspsbt prints JSON; pass the base64 "psbt" value to the next signer
 
 Each signer adds their signature to the same PSBT. The final combined PSBT demonstrates that threshold participants approved the transaction.
 
@@ -57,7 +57,7 @@ This approach reveals nothing about your private keys. Tools like Specter or Cas
 
 **BIP-322 Message Signing**
 
-BIP-322 is the modern standard for proving message signatures across various address types, including multisig. It replaces the older BIP-191 (“signmessage”) standard, which doesn’t work cleanly with multisig.
+BIP-322 is the modern standard for proving message signatures across various address types, including multisig. It extends the older BIP-137 sign-message scheme, which covers only P2PKH addresses, to every address type including multisig.
 
 With BIP-322, you can sign a message with multiple keys, and verifiers can confirm that the required threshold was met without needing a full transaction:
 
@@ -84,7 +84,7 @@ Exchange custody and corporate treasuries must regularly prove to regulators tha
 Bitcoin ETF operators must verify they hold the exact amount of Bitcoin they claim. They typically:
 
 1.  Share xPubs for each key they control
-2.  Provide a PSBT signature proving they initiated a transaction (without broadcasting it)
+2.  Provide signatures on an unspendable PSBT (future `nLockTime`, inputs not final) or a BIP-322 message, never on a broadcastable transaction
 3.  Include blockchain confirmations that UTXOs exist at the expected multisig address
 
 **Inheritance and Legal Transfer**
@@ -107,7 +107,7 @@ Avoid any method that requires gathering all private keys in one place, even tem
 
 Include timestamps and nonce values in message signatures. This prevents replay attacks and proves the proof is current.
 
-**Verify Merkle Paths**
+**Verify On-Chain Evidence**
 
 When sharing blockchain evidence (like xPub derivation paths), confirm the exact UTXOs, amounts, and transaction IDs against multiple block explorers or your own node.
 

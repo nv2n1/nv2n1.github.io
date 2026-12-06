@@ -34,7 +34,7 @@ If your house burns down (losing Shard 1) or a deposit box is inaccessible, you 
 
 These are fundamentally different security models:
 
-**Multisig:** Requires multiple distinct private keys to sign a transaction. The blockchain enforces the threshold: it’s part of the smart contract or protocol. A 2-of-3 multisig wallet requires two separate key holders to approve every transaction. Useful for organizational control and on-chain auditability.
+**[Multisig](/multisig-101/):** Requires multiple distinct private keys to sign a transaction. The blockchain enforces the threshold: it’s part of the smart contract or protocol. A 2-of-3 multisig wallet requires two separate key holders to approve every transaction. Useful for organizational control and on-chain auditability.
 
 **Sharding:** Happens entirely off-chain. The blockchain sees a normal single-signature transaction. The key-splitting is purely a mathematical protection mechanism for your software. No consensus layer involvement. Useful for personal asset protection and inheritance planning.
 
@@ -49,7 +49,7 @@ SLIP-39 (Satoshi Labs Improvement Proposal 39) is the modern standard for hardwa
 - **Master secret derivation:** Allows creating multiple independent shard sets from one master, useful for tiered access schemes
 - **BIP32 integration:** Generates deterministic key hierarchies from recovered shards
 
-As of 2026, Trezor and Ledger both support SLIP-39 backup, replacing traditional 12/24-word seed phrases with multiple backup cards. For example, with a Trezor configured for 3-of-5 SLIP-39, you receive five backup cards, each containing 20 words. Any three cards recover your wallet.
+As of 2026, Trezor (Model T, Safe 3, Safe 5) offers SLIP-39 Shamir Backup as an optional alternative to the standard 12/24-word BIP-39 seed. Ledger devices do not support SLIP-39 and still rely on BIP-39 24-word seeds. For example, with a Trezor configured for 3-of-5 SLIP-39, you receive five backup cards, each containing 20 words. Any three cards recover your wallet.
 
 ## Implementation Considerations
 
@@ -65,18 +65,7 @@ As of 2026, Trezor and Ledger both support SLIP-39 backup, replacing traditional
 
 **Recovery Process:**
 
-Most SLIP-39 implementations use a BIP32-compatible recovery tool:
-
-``` bash
-# Using a hardware wallet or tool like python-mnemonic
-# Provide the minimum threshold of shard phrases
-$ slip39 recover
-Enter shard 1: card number words...
-Enter shard 2: different card words...
-Enter shard 3: third shard words...
-Recovered master secret: [hex]
-Derived key: [address]
-```
+Recovery happens on the device or in the wallet software, never on an internet-connected computer. On a Trezor, start the recovery flow, choose Shamir Backup (SLIP-39), and enter any three of the five shares. The device reconstructs the encrypted master secret, applies the passphrase if one was used, and derives the same BIP-32 key hierarchy as before.
 
 Some custody platforms (Unchained, Casa) automate this process through secure client software that handles the cryptographic reconstruction securely.
 
@@ -92,7 +81,7 @@ Some custody platforms (Unchained, Casa) automate this process through secure cl
 
 ## Limitations
 
-- **No on-chain enforcement**: Unlike multisig, sharding provides no blockchain-level auditability. You can’t prove to third parties that funds are protected.
+- **No on-chain enforcement**: Unlike multisig, where [ownership can be proven with PSBTs and BIP-322 signatures](/proving-ownership-of-btc-multisig-addresses/), sharding provides no blockchain-level auditability. You can’t prove to third parties that funds are protected.
 - **Recovery complexity**: You must physically gather shards and have compatible recovery software. In an emergency, this is slower than a single seed phrase.
 - **Coordination risk**: Shard holders must cooperate and be reachable. If a lawyer loses their shard or refuses access, recovery becomes difficult.
 - **Key reuse**: Once you recover the full key, you still have the risk of storing a complete key again. Plan for rotating or retiring sharded keys after one-time recovery.

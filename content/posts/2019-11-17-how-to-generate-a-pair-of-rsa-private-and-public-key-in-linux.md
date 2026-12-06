@@ -35,7 +35,7 @@ apk add openssl
 
 ## Generate a Private Key
 
-Use `openssl genpkey` to create RSA private keys. This is the modern standard; the older `genrsa` command is deprecated.
+Use `openssl genpkey` to create RSA private keys. This is the modern standard; the older `genrsa` command is deprecated. For elliptic-curve keys, see [Generating ECDSA Keys with OpenSSL: K1 and R1 Curves](/generating-ecdsa-keys-using-openssl-in-linux/).
 
 For most use cases (development, testing, internal services):
 
@@ -72,7 +72,7 @@ Generate the corresponding public key from your encrypted (or unencrypted) priva
 openssl pkey -in private_key.pem -pubout -out public_key.pem
 ```
 
-If your private key is encrypted, you’ll be prompted for the passphrase. The `pkey` command transparently handles both PKCS#1 and PKCS#8 formats.
+If your private key is encrypted, you’ll be prompted for the passphrase. The `pkey` command transparently handles both PKCS#1 and PKCS#8 formats. To remove or change the passphrase on an existing key, see [Decrypting Password-Protected RSA Private Keys](/how-to-decrypt-a-password-protected-rsa-private-key/).
 
 ## Inspect Your Keys
 
@@ -139,14 +139,14 @@ chmod 600 ~/.ssh/id_rsa
 Extract the public key:
 
 ``` bash
-openssl pkey -in ~/.ssh/id_rsa -pubout -out ~/.ssh/id_rsa.pub
+ssh-keygen -f ~/.ssh/id_rsa -y -P "your passphrase" > ~/.ssh/id_rsa.pub
 chmod 644 ~/.ssh/id_rsa.pub
 ```
 
-Add the public key to remote servers for passwordless authentication:
+On each remote server, add that line to `~/.ssh/authorized_keys`, for example with:
 
 ``` bash
-cat ~/.ssh/id_rsa.pub >> ~/.ssh/authorized_keys
+ssh-copy-id -i ~/.ssh/id_rsa.pub user@host
 ```
 
 On target servers, ensure `~/.ssh/authorized_keys` contains your public key and has correct permissions:
@@ -178,8 +178,8 @@ You’ll be prompted for certificate details: country, organization, common name
 Confirm that a public and private key belong together by comparing their moduli:
 
 ``` bash
-openssl pkey -in private_key.pem -noout -modulus | openssl md5
-openssl pkey -in public_key.pem -pubin -noout -modulus | openssl md5
+openssl rsa -in private_key.pem -noout -modulus | openssl md5
+openssl rsa -in public_key.pem -pubin -noout -modulus | openssl md5
 ```
 
 Both commands must produce identical MD5 hashes. If they differ, the keys don’t belong together and you’ve likely mixed up key files.
@@ -216,7 +216,7 @@ chmod 600 private_key.pem
 cat /proc/sys/kernel/random/entropy_avail
 ```
 
-If consistently below 1000, install an entropy provider:
+On Linux 5.6 or newer the kernel's random pool is initialized early and `/dev/urandom` never blocks, so key generation cannot stall and `entropy_avail` always reads 256. Only on older kernels: if the counter stays below 1000, install an entropy provider such as `rng-tools`.
 
 ``` bash
 # Ubuntu/Debian

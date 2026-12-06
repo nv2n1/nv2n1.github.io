@@ -73,7 +73,7 @@ The output should display the key components (modulus, exponents, etc.) without 
 - **Use modern key formats**: Consider converting to PKCS#8 format, which is more flexible:
 
   ``` bash
-  openssl pkcs8 -in encrypted_key.pem -out decrypted_key.p8 -nocrypt
+  openssl pkcs8 -topk8 -in encrypted_key.pem -out decrypted_key.p8 -nocrypt
   ```
 
 ## Handling different key formats
@@ -84,54 +84,10 @@ If your key is already in PKCS#8 format (header shows `BEGIN ENCRYPTED PRIVATE K
 openssl pkey -in encrypted_key.pem -out decrypted_key.pem
 ```
 
-The `pkey` command is more generic and handles both traditional RSA and modern key formats.
+The `pkey` command is more generic and handles both traditional RSA and modern key formats. For generating keys in either format, see [Generating RSA Key Pairs with OpenSSL](/how-to-generate-a-pair-of-rsa-private-and-public-key-in-linux/).
 
 ## Troubleshooting
 
 - **“bad decrypt” error**: The password is incorrect. Verify you’re using the right credentials.
 - **“unable to load Private Key”**: The file format might not be recognized. Check the header and ensure it’s a valid PEM-encoded key.
 - **Permission denied**: Ensure the encrypted key file is readable by your user.
-
-## Quick Reference
-
-This article covered the essential concepts and commands for the topic. For more information, consult the official documentation or manual pages. The key takeaway is to understand the fundamentals before applying advanced configurations.
-
-Practice in a test environment before making changes on production systems. Keep notes of what works and what does not for future reference.
-
-## 2026 Best Practices and Advanced Techniques
-
-For Decrypting Password-Protected RSA Private Keys, understanding both the fundamentals and modern practices ensures you can work efficiently and avoid common pitfalls. This guide extends the core article with practical advice for 2026 workflows.
-
-## Troubleshooting and Debugging
-
-When issues arise, a systematic approach saves time. Start by checking logs for error messages or warnings. Test individual components in isolation before integrating them. Use verbose modes and debug flags to gather more information when standard output is not enough to diagnose the problem.
-
-## Performance Optimization
-
-- Monitor system resources to identify bottlenecks
-- Use caching strategies to reduce redundant computation
-- Keep software updated for security patches and performance improvements
-- Profile code before applying optimizations
-- Use connection pooling and keep-alive for network operations
-
-## Security Considerations
-
-Security should be built into workflows from the start. Use strong authentication methods, encrypt sensitive data in transit, and follow the principle of least privilege for access controls. Regular security audits and penetration testing help maintain system integrity.
-
-## Related Tools and Commands
-
-These complementary tools expand your capabilities:
-
-- Monitoring: top, htop, iotop, vmstat for system resources
-- Networking: ping, traceroute, ss, tcpdump for connectivity
-- Files: find, locate, fd for searching; rsync for syncing
-- Logs: journalctl, dmesg, tail -f for real-time monitoring
-- Testing: curl for HTTP requests, nc for ports, openssl for crypto
-
-## Integration with Modern Workflows
-
-Consider automation and containerization for consistency across environments. Infrastructure as code tools enable reproducible deployments. CI/CD pipelines automate testing and deployment, reducing human error and speeding up delivery cycles.
-
-## Quick Reference
-
-This extended guide covers the topic beyond the original article scope. For specialized needs, refer to official documentation or community resources. Practice in test environments before production deployment.

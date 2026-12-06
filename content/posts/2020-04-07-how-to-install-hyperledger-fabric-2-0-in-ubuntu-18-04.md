@@ -10,7 +10,7 @@ canonical: /how-to-install-hyperledger-fabric-2-0-in-ubuntu-18-04/
 url: /how-to-install-hyperledger-fabric-2-0-in-ubuntu-18-04/
 ---
 
-Hyperledger Fabric is a modular, enterprise-grade consortium blockchain platform. While its official documentation is comprehensive, deploying a test network from scratch requires configuring multiple dependencies and tools: a process that’s time-consuming for new users. This guide covers both automated and manual setup approaches to get a working Fabric network running quickly.
+Hyperledger Fabric is a modular, enterprise-grade [consortium blockchain](/blockchain-101/) platform. While its official documentation is comprehensive, deploying a test network from scratch requires configuring multiple dependencies and tools: a process that’s time-consuming for new users. This guide covers both automated and manual setup approaches to get a working Fabric network running quickly.
 
 ## Prerequisites
 
@@ -26,9 +26,9 @@ You’ll need:
 The fastest way to get started is using the official bootstrap script:
 
 ``` bash
-git clone https://github.com/hyperledger/fabric-samples
-cd fabric-samples/test-network
+mkdir fabric && cd fabric
 curl -sSL https://raw.githubusercontent.com/hyperledger/fabric/main/scripts/install-fabric.sh | bash -s
+cd fabric-samples/test-network
 ./network.sh up
 ```
 
@@ -59,10 +59,10 @@ Alternatively, log out and log back in for the group change to take effect.
 Fabric requires Go 1.21 or later. Download and install the latest stable version:
 
 ``` bash
-wget https://go.dev/dl/go1.23.linux-amd64.tar.gz
+wget https://go.dev/dl/go1.27.4.linux-amd64.tar.gz
 sudo rm -rf /usr/local/go
-sudo tar -C /usr/local -xzf go1.23.linux-amd64.tar.gz
-rm go1.23.linux-amd64.tar.gz
+sudo tar -C /usr/local -xzf go1.27.4.linux-amd64.tar.gz
+rm go1.27.4.linux-amd64.tar.gz
 ```
 
 Add Go to your PATH by appending to `~/.bashrc`:
@@ -97,19 +97,15 @@ cd fabric-samples
 git checkout main
 ```
 
-To use a specific release tag instead of main (e.g., v2.5.0):
-
-``` bash
-git checkout v2.5.0
-```
+The `main` branch tracks the latest Fabric releases and is the branch the install script checks out, so keep it.
 
 ### 4. Bootstrap Fabric Binaries and Docker Images
 
-Navigate to the test-network directory and run the bootstrap script:
+Run the bootstrap script from the fabric-samples root, where the test-network directory is visible:
 
 ``` bash
-cd test-network
 curl -sSL https://raw.githubusercontent.com/hyperledger/fabric/main/scripts/install-fabric.sh | bash -s
+cd test-network
 ```
 
 This downloads:
@@ -164,18 +160,18 @@ docker logs peer0.org1.example.com
 
 ### 7. Deploy Chaincode
 
-Deploy the sample FabCar chaincode:
+Deploy the sample asset-transfer-basic chaincode:
 
 ``` bash
-./network.sh deployCC -l go -ccn fabcar -ccv 1
+./network.sh deployCC -ccn basic -ccp ../asset-transfer-basic/chaincode-go -ccl go
 ```
 
 Supported languages:
 
-- Go: `-l go`
-- JavaScript: `-l javascript`
-- Java: `-l java`
-- TypeScript: `-l typescript`
+- Go: `-ccl go`
+- JavaScript: `-ccl javascript`
+- Java: `-ccl java`
+- TypeScript: `-ccl typescript`
 
 The deployment process includes:
 
@@ -207,23 +203,21 @@ export CORE_PEER_ADDRESS=localhost:7051
 Query the ledger:
 
 ``` bash
-peer chaincode query -C mychannel -n fabcar -c '{"Args":["queryAllCars"]}'
+peer chaincode query -C mychannel -n basic -c '{"Args":["GetAllAssets"]}'
 ```
 
-Expected output: a JSON array of cars (initially empty for a new chaincode).
+Expected output: a JSON array of asset records.
 
-Invoke a transaction to create a new car:
+Invoke a transaction to create a new asset:
 
 ``` bash
-peer chaincode invoke -C mychannel -n fabcar \
-  -c '{"Args":["createCar","CAR10","Honda","Civic","white","Alice"]}'
+peer chaincode invoke -o localhost:7050 --ordererTLSHostnameOverride orderer.example.com --tls --cafile "${PWD}/organizations/ordererOrganizations/example.com/orderers/orderer.example.com/msp/tlscacerts/tlsca.example.com-cert.pem" -C mychannel -n basic --peerAddresses localhost:7051 --tlsRootCertFiles "${PWD}/organizations/peerOrganizations/org1.example.com/peers/peer0.org1.example.com/tls/ca.crt" --peerAddresses localhost:9051 --tlsRootCertFiles "${PWD}/organizations/peerOrganizations/org2.example.com/peers/peer0.org2.example.com/tls/ca.crt" -c '{"function":"CreateAsset","Args":["asset10","yellow","10","Sam","1000"]}'
 ```
 
-Query the car you just created:
+Query the asset you just created:
 
 ``` bash
-peer chaincode query -C mychannel -n fabcar \
-  -c '{"Args":["queryCar","CAR10"]}'
+peer chaincode query -C mychannel -n basic -c '{"Args":["ReadAsset","asset10"]}'
 ```
 
 To switch to Org2, update the environment variables:
@@ -237,7 +231,7 @@ export CORE_PEER_ADDRESS=localhost:9051
 
 ## Stopping and Cleaning Up
 
-To bring down the network without removing generated artifacts:
+To bring down the network, removing the containers, named volumes, and Docker network:
 
 ``` bash
 ./network.sh down
@@ -247,13 +241,6 @@ To perform a complete cleanup, including removing generated certificates and cha
 
 ``` bash
 ./network.sh down -c
-```
-
-To remove all Docker containers and volumes associated with Fabric:
-
-``` bash
-docker-compose down -v
-docker volume rm $(docker volume ls -f label=com.docker.compose.project=test-network -q)
 ```
 
 ## Troubleshooting
@@ -316,7 +303,7 @@ curl -I https://github.com
 ## Next Steps
 
 - Review the Fabric documentation for deeper configuration details
-- Explore the FabCar chaincode implementation to understand Fabric contract patterns
+- Explore the asset-transfer-basic chaincode implementation to understand Fabric contract patterns
 - Deploy custom chaincode in your preferred language
 - Set up additional organizations and configure custom endorsement policies
 - Use Fabric SDKs (Go, Node.js, Java) to build client applications

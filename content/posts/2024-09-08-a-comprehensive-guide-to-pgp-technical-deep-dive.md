@@ -14,7 +14,7 @@ PGP combines symmetric and asymmetric encryption to achieve both speed and secur
 
 **Symmetric Encryption**: The message itself is encrypted using a random session key with an algorithm like AES-256. This is computationally fast for large files.
 
-**Asymmetric Encryption**: The session key is then encrypted with the recipient’s public key using RSA or ECC. Only the holder of the corresponding private key can decrypt it.
+**Asymmetric Encryption**: The session key is then encrypted with the recipient’s public key using [RSA](/how-to-generate-a-pair-of-rsa-private-and-public-key-in-linux/) or [ECC](/generating-ecdsa-keys-using-openssl-in-linux/). Only the holder of the corresponding private key can decrypt it.
 
 **Digital Signatures**: You sign a message with your private key, producing a signature that others verify using your public key. This proves authenticity and non-repudiation: the signer cannot later deny signing the message.
 
@@ -22,7 +22,7 @@ PGP combines symmetric and asymmetric encryption to achieve both speed and secur
 
 PGP’s “Web of Trust” model decentralizes identity verification. Instead of relying on a certificate authority (CA) to vouch for you, users directly sign each other’s keys at key signing parties or online. When you trust someone’s key and they’ve signed others’ keys, you transitively trust those keys too.
 
-This differs from X.509 PKI (used in HTTPS), where a centralized CA issues and revokes certificates. The Web of Trust requires more effort to bootstrap but offers resilience against CA compromise. In practice, most PGP users now rely on key servers and fingerprint verification rather than building deep webs.
+This differs from X.509 PKI (used in HTTPS), where a centralized CA issues and revokes certificates. The Web of Trust requires more effort to bootstrap but offers resilience against CA compromise. In practice, most PGP users now verify fingerprints out of band or use a verified key directory such as keys.openpgp.org rather than building deep webs.
 
 ## Modern GnuPG Workflow
 
@@ -34,7 +34,7 @@ GnuPG (GPG) is the FOSS implementation of PGP and remains the standard tool. Her
 gpg --full-generate-key
 ```
 
-Choose RSA (option 1), 4096 bits, and set an expiration date (1-2 years is reasonable). Add a strong passphrase.
+Choose ECC with Ed25519/Curve25519 for a new key, or RSA and RSA (option 1) at 3072 or 4096 bits if you must interoperate with legacy tools, and set an expiration date (1-2 years is reasonable). Add a strong passphrase.
 
 **List your keys**:
 
@@ -119,20 +119,20 @@ PGP remains indispensable for specific use cases:
 
 **Sensitive Document Distribution**: Journalists, lawyers, and security researchers use PGP to send documents that may be intercepted or stored by intermediaries. Unlike Signal (which requires both parties online), PGP works asynchronously over email or file transfer.
 
-**Cryptocurrency and Custody**: Hardware wallet seed phrases and Shamir Secret Sharing backups are routinely encrypted with PGP before being distributed to multiple custodians or stored in the cloud.
+**Cryptocurrency and Custody**: Hardware wallet seed phrases and [Shamir Secret Sharing](/private-key-sharding-a-technical-guide/) backups are routinely encrypted with PGP before being distributed to multiple custodians or stored in the cloud.
 
 **Legacy System Integration**: Many enterprise systems, compliance frameworks, and government communications still mandate PGP for data classification and secure transfers.
 
 ## Modern Alternatives
 
-**Age**: A modern file encryption tool (successor to implicit in many Go projects) that offers simplicity and strong cryptography. No key servers, no trust model: just encrypt for specific recipients or passphrases. Excellent for scripting and DevOps:
+**Age**: A modern file encryption tool written in Go and built on X25519 and ChaCha20-Poly1305 that offers simplicity and strong cryptography. No key servers, no trust model: just encrypt for specific recipients or passphrases. Excellent for scripting and DevOps:
 
 ``` bash
 age -R recipient-pubkey.txt -o document.enc document.txt
 age -d -i recipient-privkey.txt -o document.txt document.enc
 ```
 
-**Minisign**: A minimal tool for signing and verifying files without the complexity of key management. Useful for software distribution:
+**Minisign**: A minimal tool that signs with [Ed25519](/ed25519-high-speed-eddsa-signatures/) and verifies files without the complexity of key management. Useful for software distribution:
 
 ``` bash
 minisign -Sm document.txt
