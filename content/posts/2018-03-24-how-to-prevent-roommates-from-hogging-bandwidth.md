@@ -40,7 +40,7 @@ This approach is crude but effective for blocking most torrent and P2P activity.
 
 ## Implement QoS (better solution)
 
-QoS (Quality of Service) is more surgical. Instead of blocking, it deprioritizes bandwidth-heavy traffic. When someone torents, they still can, but their connection gets deprioritized when others need bandwidth.
+QoS (Quality of Service) is more surgical. Instead of blocking, it deprioritizes bandwidth-heavy traffic. When someone torrents, they still can, but their connection gets deprioritized when others need bandwidth.
 
 In your router's admin panel, find **QoS** or **Traffic Control**:
 

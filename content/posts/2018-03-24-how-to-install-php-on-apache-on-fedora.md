@@ -185,7 +185,7 @@ pm.max_requests = 500
 
 Use pm = dynamic for most sites, or pm = ondemand for low-traffic sites to save memory.
 
-## Enable HTTPS with Let Encrypt
+## Enable HTTPS with Let's Encrypt
 
 ```wp-block-code
 sudo dnf install certbot python3-certbot-apache
