@@ -10,7 +10,7 @@ canonical: /crypto-options-explained-a-guide-to-calls-puts-and-premiums/
 url: /crypto-options-explained-a-guide-to-calls-puts-and-premiums/
 ---
 
-A crypto option gives you the right (but not the obligation) to buy or sell a cryptocurrency at a fixed price before a set date. Unlike a futures contract, where you’re locked in, an option lets you walk away if the trade goes against you. Your downside is capped at the premium you paid.
+A crypto option gives you the right (but not the obligation) to buy or sell a cryptocurrency at a fixed price before a set date. Unlike a [futures contract](/crypto-futures-vs-perpetuals-key-differences-explained/), where you’re locked in, an option lets you walk away if the trade goes against you. Your downside is capped at the premium you paid.
 
 ## Key Components
 
@@ -26,7 +26,7 @@ A crypto option gives you the right (but not the obligation) to buy or sell a cr
 
 ## Use Cases for Crypto Options
 
-**Hedging**: If you hold 1 BTC and are concerned about a short-term price drop, buy a Put option. If BTC falls below your strike price, the Put gains value, offsetting losses on your spot holdings. This is insurance: you pay the premium for downside protection.
+**Hedging**: If you hold 1 BTC and are concerned about a short-term price drop, buy a put option. If BTC falls below your strike price, the put gains value, offsetting losses on your spot holdings. This is insurance: you pay the premium for downside protection.
 
 **Yield Generation**: Sell options (write calls or puts) to earn premiums as passive income. Covered call strategies are popular: sell call options against your existing holdings and collect the premium. The downside is capped gains if the asset rallies hard.
 
@@ -34,9 +34,9 @@ A crypto option gives you the right (but not the obligation) to buy or sell a cr
 
 ## The 2026 Options Landscape
 
-**Institutional Participation**: Spot ETF approvals brought institutional money and tighter spreads. This means better liquidity for retail traders and lower slippage on larger trades.
+**Institutional Participation**: Spot [ETF approvals](/bitcoin-101/) brought institutional money and tighter spreads. This means better liquidity for retail traders and lower slippage on larger trades.
 
-**DeFi Options Vaults (DOVs)**: Ethereum and Layer 2 protocols now automate complex strategies like covered calls. Users deposit crypto and the vault automatically sells calls and buys puts, generating yield without manual management. Liquity, Ribbon Finance, and similar protocols make this accessible to non-professionals.
+**DeFi Options Vaults (DOVs)**: [Ethereum](/ethereum-101/) and Layer 2 protocols now automate complex strategies like covered calls. Users deposit crypto and the vault sells covered calls or cash-secured puts, passing the premium to depositors as yield without manual management. Derive (formerly Lyra) and Aevo (which absorbed Ribbon Finance) make this accessible to non-professionals.
 
 **Regulated Derivatives Exchanges**: CME, Cboe, and Deribit offer institutional-grade options with regulatory oversight. These attract traditional finance players and reduce counterparty risk for large positions.
 
@@ -58,11 +58,11 @@ Beyond price, option value is driven by:
 
 You own 10 ETH trading at \$3,500. You’re bullish long-term but expect a 10% dip in the next month.
 
-- Buy a 3,150 Put expiring in 30 days for 50 USDC (0.5% of position).
-- If ETH drops to \$3,000, your put is worth ~350 USDC, offsetting 35% of your spot loss.
-- If ETH stays above \$3,150, you lose the 50 USDC premium.
+- Buy 3,150 puts on all 10 ETH, expiring in 30 days, for 50 USDC each (500 USDC total, about 1.4% of the position).
+- If ETH drops to \$3,000, each put is worth at least its intrinsic 150 USDC (1,500 USDC total), offsetting 30% of your 5,000 USDC spot loss, or 20% after the premium.
+- If ETH stays above \$3,150 at expiry, you lose the 500 USDC premium.
 
-Alternatively, sell a 3,800 Call on 5 ETH for 200 USDC. You keep the premium; if ETH rallies past \$3,800, the position is called away at that price.
+Alternatively, sell a 3,800 call on 5 ETH for 200 USDC. You keep the premium; if ETH rallies past \$3,800, the position is called away at that price.
 
 ## Risks and Considerations
 

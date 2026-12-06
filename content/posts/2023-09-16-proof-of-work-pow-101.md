@@ -18,7 +18,7 @@ Think of it as a race where your odds depend entirely on how much computational 
 
 **The Puzzle: SHA-256 Hashing**
 
-Bitcoin miners repeatedly hash block data combined with a candidate nonce (number used once) through SHA-256, searching for a result that falls below the network’s difficulty target. The target is represented as a number of leading zeros in the hash output.
+Bitcoin miners repeatedly hash block data combined with a candidate nonce (number used once) through [SHA-256](/cryptographic-hash-101/), searching for a result that falls below the network’s difficulty target. The target is represented as a number of leading zeros in the hash output.
 
 For example, a miner might hash millions of nonce values per second until finding one that produces:
 
@@ -32,7 +32,7 @@ The network automatically recalculates difficulty every 2,016 blocks (roughly tw
 
 **Mining Hardware**
 
-Early Bitcoin miners used CPUs and GPUs. Since roughly 2012, Application-Specific Integrated Circuits (ASICs) have dominated. Modern machines like Antminer S21 Pro or Whatsminer M63 are designed to perform SHA-256 hashing billions of times per second, consuming 3,000–5,000 watts each.
+Early Bitcoin miners used CPUs and GPUs. Since roughly 2012, Application-Specific Integrated Circuits (ASICs) have dominated. Modern machines like Antminer S21 Pro or Whatsminer M63 are designed to perform SHA-256 hashing hundreds of trillions of times per second, consuming 3,000–5,000 watts each.
 
 Mining is now an industrial operation. A single miner costs \$3,000–\$8,000 and has an operational lifespan of 3–4 years before becoming unprofitable. Solo mining is economically pointless for most people; miners join pools (which distribute rewards based on contributed hashrate) or operate large farms.
 
@@ -40,11 +40,11 @@ Mining is now an industrial operation. A single miner costs \$3,000–\$8,000 an
 
 **Immense Economic Cost to Attack**
 
-Attacking Bitcoin requires controlling 51% of the network’s hashrate. Current total hashrate exceeds 600 exahashes per second. The hardware alone would cost tens of billions of dollars, plus ongoing electricity costs. An attacker would need to sustain this for long enough to rewrite history, but the network can simply fork away from the attack. Bitcoin’s security is enforced by thermodynamics and economic reality, not assumptions about human behavior.
+Attacking Bitcoin requires controlling [51% of the network's hashrate](/51-attack-101/). Current total hashrate is roughly 1 zettahash per second (1,000 EH/s as of late 2026). The hardware alone would cost tens of billions of dollars, plus ongoing electricity costs. An attacker would need to sustain this for long enough to rewrite history, but the network can simply fork away from the attack. Bitcoin’s security is enforced by thermodynamics and economic reality, not assumptions about human behavior.
 
 **Continuous Expenditure Required**
 
-Unlike Proof of Stake (where stake is locked and earns passive rewards), PoW miners must continuously spend money on electricity and hardware maintenance. This creates an incentive alignment: miners profit only if the network remains healthy and the coin retains value. Miners cannot accumulate wealth and then stop participating.
+Unlike [Proof of Stake](/proof-of-stake-pos-101/) (where stake is locked and earns passive rewards), PoW miners must continuously spend money on electricity and hardware maintenance. This creates an incentive alignment: miners profit only if the network remains healthy and the coin retains value. Miners cannot accumulate wealth and then stop participating.
 
 **Resistance to Centralization Pressure**
 
@@ -52,7 +52,7 @@ While ASIC manufacturers do create centralization vectors, the fundamental requi
 
 **Quantum Attacks Change Little Here**
 
-Grover's algorithm gives a quantum miner only a quadratic speedup, which difficulty retargeting absorbs. Proof of work is not the weak point of a chain; signatures are. See [Quantum Computers vs. Cryptocurrencies: What Is at Risk](/quantum-computers-vs-cryptocurrencies-what-is-at-risk/) for the full breakdown.
+Grover's algorithm gives a quantum miner only a quadratic speedup, which difficulty retargeting absorbs. Proof of work is not the weak point of a chain; [ECDSA signatures](/ecdsa-elliptic-curve-digital-signature-algorithm/) are. See [Quantum Computers vs. Cryptocurrencies: What Is at Risk](/quantum-computers-vs-cryptocurrencies-what-is-at-risk/) for the full breakdown.
 
 ## Real Costs and Trade-offs
 
@@ -71,7 +71,7 @@ ASIC design and manufacturing is concentrated among a few companies. Mining pool
 
 **Transaction Speed**
 
-Bitcoin processes ~7 transactions per second with ~10-minute finality. This is intentional: PoW sacrifices throughput for security. Higher-layer solutions (Lightning Network, sidechains) and alternative chains handle payments at scale while using Bitcoin as a security anchor.
+Bitcoin processes ~7 transactions per second with Bitcoin processes ~7 transactions per second with ~10-minute blocks; high-value payments typically wait 6 blocks (about an hour).. This is intentional: PoW sacrifices throughput for security. Higher-layer solutions (Lightning Network, sidechains) and alternative chains handle payments at scale while using Bitcoin as a security anchor.
 
 ## PoW vs. Proof of Stake: A Practical Comparison
 
@@ -82,11 +82,11 @@ Bitcoin processes ~7 transactions per second with ~10-minute finality. This is i
 | **Energy Intensity** | High (~150 TWh/year for Bitcoin) | Near-zero operational energy |
 | **Barrier to Entry** | Capital-intensive, location-dependent | Capital-intensive, passive |
 | **Attack Cost** | Billions in hardware + electricity | Billions in token holdings (recoverable) |
-| **Time to Finality** | 10+ minutes (Bitcoin) | Seconds (Ethereum 2.0) |
+| **Time to Finality** | Probabilistic; ~1 hour for 6 blocks (Bitcoin) | ~12 seconds to inclusion, ~13 minutes to finality (Ethereum) |
 
 ## Current State and Outlook
 
-As of 2026, Bitcoin remains the only major cryptocurrency still relying on PoW. Ethereum and most others have switched to Proof of Stake for efficiency. Bitcoin’s mining is mature, profitable only for large operations with favorable electricity costs, and increasingly powered by renewable energy.
+As of 2026, Bitcoin remains by far the largest PoW network. Litecoin, Monero, and Bitcoin Cash also still use PoW, but Ethereum and most other large chains have switched to Proof of Stake. Ethereum and most others have switched to Proof of Stake for efficiency. Bitcoin’s mining is mature, profitable only for large operations with favorable electricity costs, and increasingly powered by renewable energy.
 
 The environmental debate has shifted from “shut it down” to “how do we integrate it with the grid?” This is pragmatic: Bitcoin isn’t going away, and unlike traditional proof systems that consume energy in operation but disappear when you stop paying, Bitcoin’s energy consumption directly funds network security indefinitely.
 

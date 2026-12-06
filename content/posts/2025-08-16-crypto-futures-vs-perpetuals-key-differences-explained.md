@@ -25,7 +25,7 @@ When a futures contract nears expiration, exchanges typically allow traders to r
 
 Perpetuals are crypto-native derivatives that function like futures without an expiration date. You can maintain a position indefinitely, provided sufficient margin remains to avoid liquidation.
 
-**Funding rate mechanics**: To keep perpetual prices anchored to spot prices, the protocol uses an 8-hour funding rate mechanism. When perpetual prices diverge from spot prices, traders exchange funding payments:
+**Funding rate mechanics**: To keep perpetual prices anchored to spot prices, venues use periodic funding payments, typically every 8 hours, though some use 1-hour intervals. When perpetual prices diverge from spot prices, traders exchange funding payments:
 
 - **Positive funding**: Longs pay shorts (occurs when perp price \> spot price)
 - **Negative funding**: Shorts pay longs (occurs when perp price \< spot price)
@@ -47,9 +47,9 @@ Funding rates are typically small (0.01–0.1% per 8-hour period) but compound o
 
 The derivatives landscape has consolidated around perpetuals as the dominant instrument:
 
-**Centralized exchanges**: Binance, Bybit, OKX, and Deribit continue offering both futures and perpetuals with deep liquidity, though perpetuals now account for 85–90% of trading volume on most platforms.
+**Centralized exchanges**: Binance, Bybit, OKX, and Deribit (options-led; see [Crypto Options Explained](/crypto-options-explained-a-guide-to-calls-puts-and-premiums/)) continue offering both futures and perpetuals with deep liquidity, though perpetuals now account for 85–90% of trading volume on most platforms.
 
-**Decentralized protocols**: Layer 2 networks like Arbitrum and Base host decentralized perp DEXs (Hyperliquid, dYdX v4, Vertex) with near-zero fees, improved capital efficiency, and instant settlement. These platforms have captured meaningful market share from centralized competitors.
+**Decentralized protocols**: Decentralized perp [DEXs](/decentralized-exchanges-dex-vs-centralized-exchanges-cex-a-technical-comparison/) such as Hyperliquid (its own L1), dYdX v4 (a Cosmos SDK app-chain), and GMX (Arbitrum and Avalanche) offer non-custodial trading with no gas costs, improved capital efficiency, and sub-second settlement. These platforms have captured meaningful market share from centralized competitors.
 
 **Funding rate improvements**: Many platforms now offer predictive funding models that smooth rate volatility during extreme market conditions, reducing sudden cost spikes during crashes or rallies.
 

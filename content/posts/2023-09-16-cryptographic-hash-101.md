@@ -29,13 +29,13 @@ Two different inputs should never produce the same hash. A strong hash function 
 ## Common Cryptographic Hash Functions
 
 **SHA-2 Family (SHA-256, SHA-512)**
-Industry standard. SHA-256 produces 256-bit digests and is used in Bitcoin, TLS certificates, and most Unix password systems. Still considered secure as of 2026, though NIST recommends SHA-512 for new applications due to larger digest size.
+Industry standard. SHA-256 produces 256-bit digests and is used in Bitcoin, TLS, and HMAC. NIST still approves SHA-256 for all uses (SP 800-131A); step up to SHA-384 or SHA-512 only when you need more than 128-bit collision resistance.
 
 **SHA-3 (Keccak)**
-NIST’s newer standard. Used in Ethereum and some modern protocols. More resistant to certain theoretical attacks than SHA-2, though SHA-2 remains secure.
+NIST's 2015 standard, built on the Keccak design. Ethereum uses the pre-standard Keccak-256, which differs from SHA3-256 in its padding. Standard SHA-3 underpins NIST's post-quantum signatures such as [ML-DSA](/ml-dsa-dilithium/) and [SLH-DSA](/slh-dsa-sphincs-plus/). More resistant to certain theoretical attacks than SHA-2, though SHA-2 remains secure.
 
 **BLAKE2 / BLAKE3**
-Faster than MD5, SHA-2, and SHA-3 while being at least as secure. BLAKE3 offers parallelization and streaming hashing. Popular in modern systems like Kubernetes and distributed storage.
+Faster than MD5, SHA-2, and SHA-3 while being at least as secure. BLAKE3 offers parallelization and streaming hashing. BLAKE2 ships in WireGuard and the Signal protocol; BLAKE3 is used in Iroh and by the Rust toolchain.
 
 **MD5 and SHA-1**
 Cryptographically broken. Do not use for security-sensitive applications. MD5 collisions are trivial to generate; SHA-1 has practical collision attacks. Legacy systems still encounter them, but they’re deprecated.
@@ -59,7 +59,7 @@ python3 -c "import bcrypt; print(bcrypt.hashpw(b'password', bcrypt.gensalt()).de
 ```
 
 **Blockchain and Distributed Systems**
-Bitcoin uses SHA-256 to secure transactions and create the immutable ledger. Changing a single transaction requires recalculating every subsequent block’s hash: computationally prohibitive. Ethereum uses Keccak-256 similarly.
+Bitcoin uses SHA-256 to [mine blocks](/proof-of-work-pow-101/) and chain them into an immutable ledger. Changing a single transaction requires recalculating every subsequent block’s hash: computationally prohibitive. Ethereum uses Keccak-256 similarly.
 
 **Certificate Pinning and TLS**
 Hash values of public certificates are pinned in applications to prevent MITM attacks. If a certificate changes, the hash changes, triggering an alert.
@@ -93,7 +93,7 @@ Use hashing alongside other cryptographic primitives to prove statements without
 Systems like IPFS use content hashes as immutable identifiers. Files are stored and retrieved by their SHA-256 hash. Corruption is immediately detectable.
 
 **Post-Quantum Signatures**
-Hash functions can build digital signatures too. SLH-DSA (FIPS 205) signs with only hash-based primitives, the most conservative choice against quantum computers, at the cost of large signatures. See [Post-Quantum Algorithms: Why We Need Them and What We Chose](/post-quantum-algorithms-why-and-what/).
+Hash functions can build digital signatures too, from one-time schemes such as [WOTS+](/winternitz-one-time-signatures-wots-plus/) and [XMSS](/xmss-stateful-hash-based-signatures/) to [SLH-DSA (FIPS 205)](/slh-dsa-sphincs-plus/), which signs with only hash-based primitives, the most conservative choice against quantum computers, at the cost of large signatures. See [Post-Quantum Algorithms: Why We Need Them and What We Chose](/post-quantum-algorithms-why-and-what/).
 
 ## Best Practices
 

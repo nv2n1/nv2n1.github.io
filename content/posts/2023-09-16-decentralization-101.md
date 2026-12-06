@@ -18,7 +18,7 @@ When evaluating whether a system is actually decentralized, consider these three
 
 **Architectural Decentralization**: How many physical computers or nodes run the system? Bitcoin operates across tens of thousands of nodes worldwide. Ethereum similarly distributes across a large validator set. A system with only a handful of servers in controlled datacenters is architecturally centralized, regardless of governance claims.
 
-**Political Decentralization**: How many independent people or organizations control those computers? This asks whether a small group can make unilateral decisions. Bitcoin has no single CEO or core team that can alter consensus rules. Ethereum’s governance, while more complex, distributes decision-making across thousands of staking participants and governance token holders. A system where a company controls 51% of the nodes or where decisions flow through a single board is politically centralized.
+**Political Decentralization**: How many independent people or organizations control those computers? This asks whether a small group can make unilateral decisions. Bitcoin has no single CEO or core team that can alter consensus rules. Ethereum's governance, while more complex and entirely off-chain, spreads decision-making across client teams, core developers, validators, and users through the EIP process; it has no governance token. A system where a company controls 51% of the nodes or where decisions flow through a single board is politically centralized.
 
 **Logical Decentralization**: Does the system behave as a single unified entity or as a decentralized network? A blockchain maintains one globally consistent state, so logically it acts as a single state machine even though it’s architecturally distributed. This distinction matters: you might have decentralized infrastructure serving a logically centralized application.
 
@@ -28,7 +28,7 @@ These dimensions don’t always align. A system can be architecturally distribut
 
 By 2026, skepticism around “decentralization theater” has become standard. Projects claiming decentralization while retaining key vulnerabilities don’t hold up under scrutiny:
 
-- **Multisig Control**: If a small group of administrators holds a multisig wallet controlling smart contract upgrades, migrations, or asset freezes, the system isn’t trustless.
+- **Multisig Control**: If a small group of administrators holds a [multisig](/multisig-101/) wallet controlling smart contract upgrades, migrations, or asset freezes, the system isn’t trustless.
 - **Token Concentration**: Projects where founding teams retain 30%+ of governance tokens, or where early insiders can effectively coordinate votes, haven’t distributed political power meaningfully.
 - **Censorship Vectors**: If the network can be degraded by taking down specific infrastructure providers, DNS registrars, or node hosts, it’s fragile.
 - **Social Consensus Dependency**: When upgrades require off-chain coordination or rely on informal agreements rather than transparent on-chain mechanisms, centralized actors still gate major decisions.
@@ -39,7 +39,7 @@ The trend now favors **Immutable Core Logic** (removing upgrade capabilities fro
 
 **Censorship Resistance**: Without a central authority, no single actor can block transactions, freeze accounts, or reverse history retroactively. A user’s funds remain accessible as long as the network exists.
 
-**Resilience and Availability**: A distributed network has no single point of failure. Shutting down one node, datacenter, or even several regions doesn’t halt the system. Byzantine Fault Tolerance algorithms allow networks to function correctly even when some portion of participants fail or act maliciously.
+**Resilience and Availability**: A distributed network has no single point of failure. Shutting down one node, datacenter, or even several regions doesn’t halt the system. [Byzantine Fault Tolerance](/byzantine-faults-101/) algorithms allow networks to function correctly even when some portion of participants fail or act maliciously.
 
 **Trustlessness**: Users don’t depend on a company’s promises or an institution’s integrity. Instead, they rely on transparent, auditable code and economic incentives. You can verify behavior by running a node and inspecting transaction history yourself.
 
