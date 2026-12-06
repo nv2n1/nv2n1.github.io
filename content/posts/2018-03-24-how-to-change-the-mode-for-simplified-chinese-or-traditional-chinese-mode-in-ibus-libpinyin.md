@@ -123,7 +123,7 @@ This article provides foundational knowledge for working with Switching Between 
 
 ## Advanced Techniques and Alternatives
 
-While the core commands and methods described in this article work well for most scenarios, advanced users often explore alternative tools for specific edge cases. Always document your custom configurations and configurations to help with troubleshooting and knowledge sharing within your team.
+While the core commands and methods described in this article work well for most scenarios, advanced users often explore alternative tools for specific edge cases. Always document your custom configurations to help with troubleshooting and knowledge sharing within your team.
 
 ## Troubleshooting Common Issues
 
