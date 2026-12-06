@@ -71,7 +71,7 @@ ASIC design and manufacturing is concentrated among a few companies. Mining pool
 
 **Transaction Speed**
 
-Bitcoin processes ~7 transactions per second with Bitcoin processes ~7 transactions per second with ~10-minute blocks; high-value payments typically wait 6 blocks (about an hour).. This is intentional: PoW sacrifices throughput for security. Higher-layer solutions (Lightning Network, sidechains) and alternative chains handle payments at scale while using Bitcoin as a security anchor.
+Bitcoin processes ~7 transactions per second with ~10-minute blocks; high-value payments typically wait 6 blocks (about an hour). This is intentional: PoW sacrifices throughput for security. Higher-layer solutions (Lightning Network, sidechains) and alternative chains handle payments at scale while using Bitcoin as a security anchor.
 
 ## PoW vs. Proof of Stake: A Practical Comparison
 
@@ -86,7 +86,7 @@ Bitcoin processes ~7 transactions per second with Bitcoin processes ~7 transacti
 
 ## Current State and Outlook
 
-As of 2026, Bitcoin remains by far the largest PoW network. Litecoin, Monero, and Bitcoin Cash also still use PoW, but Ethereum and most other large chains have switched to Proof of Stake. Ethereum and most others have switched to Proof of Stake for efficiency. Bitcoin's mining is mature, profitable only for large operations with favorable electricity costs, and increasingly powered by renewable energy.
+As of 2026, Bitcoin remains by far the largest PoW network. Litecoin, Monero, and Bitcoin Cash also still use PoW, but Ethereum and most other large chains have switched to Proof of Stake. Bitcoin's mining is mature, profitable only for large operations with favorable electricity costs, and increasingly powered by renewable energy.
 
 The environmental debate has shifted from "shut it down" to "how do we integrate it with the grid?" This is pragmatic: Bitcoin isn't going away, and unlike traditional proof systems that consume energy in operation but disappear when you stop paying, Bitcoin's energy consumption directly funds network security indefinitely.
 

@@ -77,7 +77,7 @@ After importing, check your feeds in Follow.it:
 
 ## Alternative: Command-Line Approach
 
-For those comfortable with command line, you can parse the OPML file and extract just the feed URLs:
+For those comfortable with the command line, you can parse the OPML file and extract just the feed URLs:
 
 ``` bash
 grep -oP 'xmlUrl="\K[^"]+' feedly.opml > feeds.txt

@@ -21,7 +21,7 @@ The **Winternitz parameter w** controls the trade-off:
 - Larger w means fewer, longer chains: smaller signatures, more hashing per signature
 - Smaller w means more, shorter chains: bigger signatures, faster signing
 
-A checksum appended to the message is what makes the scheme sound: hash chains only walk forward, so without it an attacker could take an honest signature and hash its way to any message whose digits are all at least as large. Raising a message digit lowers the checksum digit, and lowering that one would require inverting the hash.
+A checksum appended to the message is what makes the scheme sound: hash chains only walk forward, so without it an attacker could take an honest signature and hash their way to any message whose digits are all at least as large. Raising a message digit lowers the checksum digit, and lowering that one would require inverting the hash.
 
 ## The one-time constraint
 

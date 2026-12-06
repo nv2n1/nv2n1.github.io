@@ -97,7 +97,7 @@ Watch the logs for rate-limit errors or authentication failures. OpenRouter's fr
 
 Open-source models behave differently than commercial APIs:
 
-- **Less restrictive filtering**: Qwen and Llama don't refuse requests as aggressively. This can be good for tool-heavy agents but means less safety guardrails.
+- **Less restrictive filtering**: Qwen and Llama don't refuse requests as aggressively. This can be good for tool-heavy agents but means fewer safety guardrails.
 - **Slightly slower inference**: Expect 20-30% longer response times compared to Claude Sonnet.
 - **Different instruction sensitivity**: Some models require more explicit, detailed prompts. Test your agent's prompts and refine if responses degrade.
 - **Token counting**: Free models sometimes handle token limits differently. Monitor for unexpected truncation in long conversations.
