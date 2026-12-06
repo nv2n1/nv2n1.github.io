@@ -173,7 +173,7 @@ For repeated cloning, consider writing a shell script that:
 
 - Validates the source VM is offline
 - Copies files with rsync for resumable transfers
-- Templaces configuration files with sed or awk
+- Templates configuration files with sed or awk
 - Validates the target disk size matches the source
 
 This reduces manual steps and human error, especially when managing multiple VM deployments.

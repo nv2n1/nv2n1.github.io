@@ -313,7 +313,7 @@ I first choose the 300 conferences that are most cited and then rank them by the
 </tr>
 <tr dir="ltr">
 <td class="s5" style="text-align: center;">26</td>
-<td class="s6" style="text-align: center;" dir="ltr">CRYPTO: International Crytology Conference</td>
+<td class="s6" style="text-align: center;" dir="ltr">CRYPTO: International Cryptology Conference</td>
 <td class="s7" style="text-align: center;">150</td>
 <td class="s7" style="text-align: center;">1594</td>
 <td class="s8" style="text-align: center;">10.6267</td>

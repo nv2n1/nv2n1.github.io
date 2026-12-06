@@ -103,4 +103,4 @@ Modern systems use UEFI firmware. Your USB stick needs to be bootable under UEFI
 
 **Slow USB boot:** This is normal for older USB 2.0 sticks. USB 3.0 devices are significantly faster and worth the investment if you create live media frequently.
 
-**Checksum mismatch:** If your ISO's checksum doesn't match the official one, your download corrupted. Delete it and download again.
+**Checksum mismatch:** If your ISO's checksum doesn't match the official one, your download is corrupted. Delete it and download again.
