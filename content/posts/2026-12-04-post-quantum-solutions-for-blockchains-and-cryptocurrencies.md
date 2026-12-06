@@ -1,7 +1,7 @@
 ---
 title: "Post-Quantum Solutions for Blockchains and Cryptocurrencies"
 date: 2026-12-04 14:00:00 +0000
-modified: 2026-12-05 12:00:00 +0000
+modified: 2026-12-06 00:00:00 +0000
 author: "Eric Ma"
 authors: [zma]
 layout: post
@@ -18,11 +18,11 @@ Blockchains sign thousands of transactions per block, and every signature and pu
 
 | Scheme | Signature | Public key | Security basis |
 |---|---|---|---|
-| [ECDSA](/ecdsa-elliptic-curve-digital-signature-algorithm/) / [Ed25519](/ed25519-high-speed-eddsa-signatures/) | 64 B | 32 B | broken by Shor |
+| [ECDSA](/ecdsa-elliptic-curve-digital-signature-algorithm/) / [Ed25519](/ed25519-high-speed-eddsa-signatures/) | 64 B | 32 B (33 B for ECDSA) | broken by Shor |
 | [Falcon-512 (FN-DSA)](/falcon-fn-dsa/) | ~666 B | ~897 B | lattice (NTRU) |
 | [ML-DSA-65 (Dilithium)](/ml-dsa-dilithium/) | 3,309 B | 1,952 B | lattice |
 | [SLH-DSA-128s (SPHINCS+)](/slh-dsa-sphincs-plus/) | 7,856 B | 32 B | hash functions |
-| [WOTS+ (Winternitz)](/winternitz-one-time-signatures-wots-plus/) | ~2 to 3 KB | ~1 KB | hash functions, one-time |
+| [WOTS+ (Winternitz)](/winternitz-one-time-signatures-wots-plus/) | ~2 to 3 KB | ~2 to 3 KB | hash functions, one-time |
 
 For perspective: a Bitcoin block holds a few thousand typical transactions. Filled exclusively with SLH-DSA transactions at today's sizes, it would hold a few hundred. Scale that across every block forever and the cost of picking the wrong algorithm compounds for the life of the chain. Algorithm selection for blockchains is therefore not just a cryptography question but an economics question.
 

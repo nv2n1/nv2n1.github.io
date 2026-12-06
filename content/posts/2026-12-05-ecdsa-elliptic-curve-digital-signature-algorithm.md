@@ -10,7 +10,7 @@ canonical: /ecdsa-elliptic-curve-digital-signature-algorithm/
 url: /ecdsa-elliptic-curve-digital-signature-algorithm/
 ---
 
-ECDSA is the elliptic-curve variant of the Digital Signature Algorithm, standardized in FIPS 186-5 and SEC 1. It is the workhorse signature of Bitcoin and Ethereum (both use the secp256k1 curve), and of TLS certificates worldwide (mostly P-256). It is also the signature type with the most operational failure stories, and the first major algorithm on the post-quantum deprecation list.
+ECDSA is the elliptic-curve variant of the Digital Signature Algorithm, standardized in FIPS 186-5 and SEC 1. It is the workhorse signature of Bitcoin and Ethereum (both use the secp256k1 curve), and of TLS certificates worldwide (mostly P-256). It is also the signature type with the most operational failure stories, and one of the classical algorithms on NIST's post-quantum deprecation schedule.
 
 ## How it works
 
@@ -24,7 +24,7 @@ The signature is the pair (r, s), 64 bytes for a 256-bit curve. Verification rec
 
 ## The nonce is the danger
 
-If the nonce k is reused across two messages, or even slightly biased, the private key can be recovered by simple algebra. This is not hypothetical:
+If the nonce k is reused across two messages, simple algebra recovers the private key; if it is merely biased across many signatures, lattice attacks do the same. This is not hypothetical:
 
 - The PlayStation 3 signing key was extracted from a fixed ECDSA nonce.
 - In 2013, weak Android randomness leaked Bitcoin wallet keys through biased nonces.
@@ -34,7 +34,7 @@ The modern mitigation is RFC 6979 deterministic nonces, which derive k from the 
 
 ## Sizes and malleability
 
-A secp256k1 signature is 64 bytes (two 32-byte scalars), and the compressed public key is 33 bytes. The raw scheme is malleable: (r, s) and (r, n−s) are both valid signatures for the same message, which caused transaction-id problems in Bitcoin until BIP-62 mandated low-s signatures.
+A secp256k1 signature is 64 bytes (two 32-byte scalars), and the compressed public key is 33 bytes. The raw scheme is malleable: (r, s) and (r, n−s) are both valid signatures for the same message, which let third parties mutate Bitcoin transaction IDs until Bitcoin Core adopted the low-s rule, first proposed in BIP 62, as a relay policy in 2015 (SegWit later took signatures out of the transaction ID entirely).
 
 ## The post-quantum clock
 

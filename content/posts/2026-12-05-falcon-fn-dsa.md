@@ -10,7 +10,7 @@ canonical: /falcon-fn-dsa/
 url: /falcon-fn-dsa/
 ---
 
-FN-DSA (FFT over NTRU-Lattice Digital Signature Algorithm), drafted as **FIPS 206** with standardization still in progress, is NIST's compact post-quantum signature. It descends from the Falcon submission and produces the smallest signatures of any standardized post-quantum scheme, which is exactly why high-throughput systems keep converging on it despite a difficult implementation story.
+FN-DSA (FFT over NTRU-Lattice Digital Signature Algorithm), drafted as **FIPS 206** with standardization still in progress, is NIST's compact post-quantum signature. It descends from the Falcon submission and produces the smallest signatures of any NIST-selected post-quantum signature scheme, which is exactly why high-throughput systems keep converging on it despite a difficult implementation story.
 
 ## How it works
 
@@ -29,12 +29,12 @@ At roughly two-thirds of a kilobyte, Falcon-512 signatures are about five times 
 
 ## The floating-point problem
 
-The difficulty is signing. Computing the discrete Gaussian over FFT values requires floating-point arithmetic with careful error control, and floating-point code is notoriously hard to make constant-time across platforms. A timing leak in the sampler can leak the secret key. This implementation risk is the reason standardization has taken longer than ML-DSA's and why ML-DSA became the default despite its larger sizes. Deployments mitigate with fixed-point samplers, masked implementations, or hardware without the hazard, but each option costs engineering effort.
+The difficulty is signing. Computing the discrete Gaussian over FFT values needs floating-point arithmetic with tight error control, and that arithmetic is hard to keep constant-time across platforms. A timing leak in the sampler can leak the secret key. That risk, more than any cryptographic weakness, is what slowed its standardization. Deployments mitigate with fixed-point samplers, masked implementations, or integer-only ports such as the Cortex-M implementations, but each option costs engineering effort.
 
 ## Where it fits
 
 - **Algorand** has used Falcon signatures in its State Proofs since 2022, in production and at scale.
-- **Solana's** two client teams independently converged on Falcon as their post-quantum transaction signature candidate.
+- **Solana**: its two client teams independently converged on Falcon as their post-quantum transaction signature candidate ([details](/post-quantum-development-in-bitcoin-ethereum-and-solana/)).
 - Certificate chains and DNSSEC-style systems that pay per byte of signature are natural Falcon territory.
 - Constrained devices without a floating-point unit need fixed-point ports, several of which exist for Falcon's reference sampler.
 

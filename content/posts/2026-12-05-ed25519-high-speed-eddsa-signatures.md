@@ -10,7 +10,7 @@ canonical: /ed25519-high-speed-eddsa-signatures/
 url: /ed25519-high-speed-eddsa-signatures/
 ---
 
-Ed25519 is the EdDSA signature scheme over the Curve25519 elliptic curve, specified in RFC 8032. It signs deterministically, verifies quickly, and has fixed 32-byte public keys and 64-byte signatures. Solana, SSH, WireGuard, TLS 1.3, and a long list of modern protocols use it as their default signature.
+Ed25519 is the EdDSA signature scheme over the Curve25519 elliptic curve, specified in RFC 8032. It signs deterministically, verifies quickly, and has fixed 32-byte public keys and 64-byte signatures. Solana, OpenSSH, TLS 1.3, and a long list of modern protocols rely on it as a signature scheme.
 
 ## How it works
 
@@ -31,15 +31,15 @@ The nonce r comes from hashing the prefix and the message, not from a random num
 - Signature: 64 bytes (R and S, 32 bytes each)
 - Public key: 32 bytes
 - Verification: fast, with batch verification support that speeds up checking many signatures
-- Curve25519's complete addition formulas avoid the exceptional cases that made older curves branchy and timing-sensitive
+- The Edwards form of Curve25519 has complete addition formulas, which avoid the exceptional cases that made older curves branchy and timing-sensitive
 
 ## Where it is used
 
-Solana signs every transaction with Ed25519. OpenSSH made ed25519 the recommended user key type. WireGuard, TLS 1.3, certificate transparency logs, and package managers adopted it for the same reasons: small, fast, and hard to misuse.
+Solana signs every transaction with Ed25519. OpenSSH has generated Ed25519 keys by default since version 9.5 (2023). TLS 1.3, newer certificate transparency logs, and package managers adopted it for the same reasons: small, fast, and hard to misuse. WireGuard uses the same curve for key exchange, not for signatures.
 
 ## The post-quantum clock
 
-Ed25519's security rests on the elliptic-curve discrete logarithm problem, so Shor's algorithm breaks it just as it breaks [ECDSA](/ecdsa-elliptic-curve-digital-signature-algorithm/). Chains built on Ed25519 need the same post-quantum migration as Bitcoin and Ethereum: new address types and signature agility, swapping in [ML-DSA](/ml-dsa-dilithium/), [FN-DSA (Falcon)](/falcon-fn-dsa/), or hash-based schemes as they mature.
+Ed25519's security rests on the elliptic-curve discrete logarithm problem, so Shor's algorithm breaks it just as it breaks [ECDSA](/ecdsa-elliptic-curve-digital-signature-algorithm/). Chains built on Ed25519 need the same post-quantum migration as Bitcoin and Ethereum: new address types and signature agility, swapping in [ML-DSA](/ml-dsa-dilithium/), [FN-DSA (Falcon)](/falcon-fn-dsa/), or hash-based schemes as the chains adopt them.
 
 ## Related
 

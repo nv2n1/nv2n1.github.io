@@ -25,17 +25,19 @@ Because the selection is pseudo-random, the signer never has to remember which o
 | SLH-DSA-SHA2-128s | 32 B | 7,856 B | slow |
 | SLH-DSA-SHA2-128f | 32 B | 17,088 B | fast |
 | SLH-DSA-SHA2-192s | 48 B | 16,217 B | slow |
+| SLH-DSA-SHA2-192f | 48 B | 35,660 B | fast |
 | SLH-DSA-SHA2-256s | 64 B | 29,792 B | slow |
+| SLH-DSA-SHA2-256f | 64 B | 49,856 B | fast |
 
-The `s` (small) variants minimize signature size at the cost of slow signing; the `f` (fast) variants reverse the trade. SHA-KECCAK variants exist alongside the SHA-2 ones. Security levels map to 128, 192, and 256-bit collision resistance, all reducible to standard hash function properties: preimage and second-preimage resistance.
+The `s` (small) variants minimize signature size at the cost of slow signing; the `f` (fast) variants reverse the trade. SHAKE (Keccak-based) variants exist alongside the SHA-2 ones. Security levels of 128, 192, and 256 bits all reduce to standard hash function properties: preimage and second-preimage resistance.
 
 ## Where it fits
 
 - **Firmware signing** and **code signing** are the canonical deployments: signatures are verified once and infrequently, so size and signing speed hurt little, while the hash-only assumption gives decades of confidence.
-- Ethereum's Lean Ethereum roadmap specifies **leanSPHINCS**, a compressed SPHINCS-derived scheme, for transaction signatures.
+- Ethereum's Lean Ethereum roadmap specifies **leanSPHINCS**, a SNARK-friendly SPHINCS+ variant, for transaction signatures.
 - Anything that verifies far more often than it signs benefits from the asymmetry: slow signing happens offline once, fast verification happens everywhere.
 
-The costs are real, though: 8 to 30 KB signatures stress TLS handshakes, and signing can take tens of milliseconds to seconds. Where performance matters and the lattice assumption is trusted, [ML-DSA](/ml-dsa-dilithium/) or [FN-DSA (Falcon)](/falcon-fn-dsa/) are the defaults; SLH-DSA is the insurance policy that survives a lattice break.
+The costs are real, though: 8 to 50 KB signatures stress TLS handshakes, and signing can take tens of milliseconds to seconds. Where performance matters and the lattice assumption is trusted, [ML-DSA](/ml-dsa-dilithium/) or [FN-DSA (Falcon)](/falcon-fn-dsa/) are the defaults; SLH-DSA is the insurance policy that survives a lattice break.
 
 ## Related
 

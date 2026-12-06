@@ -14,9 +14,9 @@ XMSS (the eXtended Merkle Signature Scheme), specified in **RFC 8391**, is the s
 
 ## How it works
 
-An XMSS key pair generates 2^h WOTS+ leaves (h is the tree height, typically 10 to 20). Each message is signed with the next unused leaf, and the signature includes that leaf's WOTS+ signature plus the Merkle authentication path that certifies it against the root, which is the public key.
+An XMSS key pair spans 2^h WOTS+ one-time key pairs (h is the tree height, typically 10 to 20). Each message is signed with the next unused leaf, and the signature includes that leaf's WOTS+ signature plus the Merkle authentication path that certifies it against the root, which is the public key.
 
-The signature sizes stay small: a WOTS+ signature (~2.1 KB) plus an authentication path of h hashes. For h = 16, a signature is roughly 2.6 KB with a 32-byte public key. Multi-tree variants (XMSS^MT) stack several layers to get up to billions of signatures with slightly larger signatures.
+The signature sizes stay small: a WOTS+ signature (~2.1 KB) plus an authentication path of h hashes. For h = 16, a signature is roughly 2.7 KB with a 64-byte public key (the Merkle root plus a seed). Multi-tree variants (XMSS^MT) stack several layers to get up to billions of signatures with slightly larger signatures.
 
 ## The state discipline
 
@@ -30,7 +30,7 @@ XMSS is **stateful**: the signer must persist the one-time leaf counter and neve
 
 ## Where it fits
 
-- The **Quantum Resistant Ledger** has used XMSS signatures since its 2018 launch, the longest-running blockchain deployment of hash-based signatures.
+- The **Quantum Resistant Ledger** has used XMSS signatures since its 2018 launch, the longest-running blockchain deployment of XMSS.
 - Firmware and secure boot chains use XMSS/LMS where a single authoritative signer, low signature volume, and strict state control make the statefulness manageable.
 - NIST SP 800-208 endorses it for exactly these patterns, with explicit warnings about state management.
 

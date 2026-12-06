@@ -21,7 +21,7 @@ The **Winternitz parameter w** controls the trade-off:
 - Larger w means fewer, longer chains: smaller signatures, more hashing per signature
 - Smaller w means more, shorter chains: bigger signatures, faster signing
 
-A checksum appended to the message is what makes the scheme sound: without it, an attacker could lower published digit values, and walking a chain forward from a lower point is easy.
+A checksum appended to the message is what makes the scheme sound: hash chains only walk forward, so without it an attacker could take an honest signature and hash its way to any message whose digits are all at least as large. Raising a message digit raises the checksum digit too, and lowering that one would require inverting the hash.
 
 ## The one-time constraint
 
@@ -31,7 +31,7 @@ Blockchains are unusual in that they can enforce the constraint on-chain. A vaul
 
 ## Size and speed
 
-At 32-byte hashes and w = 16, a WOTS+ signature is about 2.1 KB (67 chain values); the public key is the same order. Larger w shrinks signatures and increases hashing time. Both key and signature are a few kilobytes at practical parameters, larger than ECDSA's 64 bytes by two orders of magnitude, but built from nothing but a hash function: the same conservative assumption as [SLH-DSA](/slh-dsa-sphincs-plus/) and [XMSS](/xmss-stateful-hash-based-signatures/).
+At 32-byte hashes and w = 16, a WOTS+ signature is about 2.1 KB (67 chain values); the public key is the same order. Larger w shrinks signatures and increases hashing time. Both key and signature are a few kilobytes at practical parameters, roughly thirty times the size of an ECDSA signature, but built from nothing but a hash function: the same conservative assumption as [SLH-DSA](/slh-dsa-sphincs-plus/) and [XMSS](/xmss-stateful-hash-based-signatures/).
 
 ## Composing into many-time schemes
 
