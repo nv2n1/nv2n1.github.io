@@ -1,5 +1,5 @@
 ---
-title: "Getting a Sourced Bash Script\u2019s Own Path"
+title: "Getting a Sourced Bash Script's Own Path"
 date: 2018-03-24 11:49:58 +0000
 modified: 2026-12-06 01:00:00 +0000
 author: "Eric Ma"

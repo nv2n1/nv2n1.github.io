@@ -1,5 +1,5 @@
 ---
-title: "Configuring Chrome\u2019s Proxy Settings from the Linux Command Line"
+title: "Configuring Chrome's Proxy Settings from the Linux Command Line"
 date: 2018-03-24 08:15:46 +0000
 modified: 2026-04-12 16:54:27 +0000
 author: "Q A"
