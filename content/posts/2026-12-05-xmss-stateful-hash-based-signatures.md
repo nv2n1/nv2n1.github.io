@@ -14,7 +14,7 @@ XMSS (the eXtended Merkle Signature Scheme), specified in **RFC 8391**, is the s
 
 ## How it works
 
-An XMSS key pair spans 2^h WOTS+ one-time key pairs (h is the tree height, typically 10 to 20). Each message is signed with the next unused leaf, and the signature includes that leaf's WOTS+ signature plus the Merkle authentication path that certifies it against the root, which is the public key.
+An XMSS key pair spans 2^h WOTS+ one-time key pairs (h is the tree height, typically 10 to 20). Each message is signed with the next unused leaf, and the signature includes that leaf's WOTS+ signature plus the Merkle authentication path that certifies it against the root, which anchors the public key.
 
 The signature sizes stay small: a WOTS+ signature (~2.1 KB) plus an authentication path of h hashes. For h = 16, a signature is roughly 2.7 KB with a 64-byte public key (the Merkle root plus a seed). Multi-tree variants (XMSS^MT) stack several layers to get up to billions of signatures with slightly larger signatures.
 

@@ -17,7 +17,7 @@ BLS (Boneh-Lynn-Shacham) signatures, introduced in 2001, turn a bilinear pairing
 BLS works in two elliptic-curve groups, G1 and G2, connected by a bilinear pairing e. Public keys sit in G1 and signatures in G2 (Ethereum's arrangement), and bilinearity lets a scalar pass from one group to the other: e(aP, Q) = e(P, Q)^a = e(P, aQ).
 
 - Signing: σ = sk · H(m)
-- Verifying: check e(G, σ) = e(pk, H(m))
+- Verifying: check e(G, σ) = e(pk, H(m)), where G generates G1
 
 The signature is a single curve point, and signing is deterministic: each message has exactly one valid signature per key. On the BLS12-381 curve that Ethereum adopted, a signature is 96 bytes (in G2) and a compressed public key is 48 bytes (in G1).
 
@@ -28,7 +28,7 @@ Because pairing verification is multiplicative, signatures add:
 - For signatures over the same message, σ₁ + σ₂ + … + σₙ verifies as one pairing check: e(G, Σσᵢ) = e(Σpkᵢ, H(m))
 - For distinct messages, the sum still verifies, but the check becomes e(G, Σσᵢ) = Π e(pkᵢ, H(mᵢ)), one pairing per message
 
-This turns thousands of signatures per block into one. Ethereum's beacon chain aggregates validator attestations exactly this way; Chia and DFINITY (the Internet Computer) rely on BLS as well; drand builds threshold BLS on the same math for a different property, splitting one key across many nodes. Post-quantum schemes have no equivalent aggregation with anything near this efficiency, which is why Ethereum pairs BLS with a hash-based migration plan rather than a drop-in replacement.
+This turns hundreds of signatures per committee into one. Ethereum's beacon chain aggregates validator attestations exactly this way; Chia and DFINITY (the Internet Computer) rely on BLS as well; drand builds threshold BLS on the same math for a different property, splitting one key across many nodes. Post-quantum schemes have no equivalent aggregation with anything near this efficiency, which is why Ethereum pairs BLS with a hash-based migration plan rather than a drop-in replacement.
 
 ## The rogue-key caveat
 

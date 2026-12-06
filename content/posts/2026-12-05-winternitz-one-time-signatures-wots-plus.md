@@ -21,11 +21,11 @@ The **Winternitz parameter w** controls the trade-off:
 - Larger w means fewer, longer chains: smaller signatures, more hashing per signature
 - Smaller w means more, shorter chains: bigger signatures, faster signing
 
-A checksum appended to the message is what makes the scheme sound: hash chains only walk forward, so without it an attacker could take an honest signature and hash its way to any message whose digits are all at least as large. Raising a message digit raises the checksum digit too, and lowering that one would require inverting the hash.
+A checksum appended to the message is what makes the scheme sound: hash chains only walk forward, so without it an attacker could take an honest signature and hash its way to any message whose digits are all at least as large. Raising a message digit lowers the checksum digit, and lowering that one would require inverting the hash.
 
 ## The one-time constraint
 
-The name says it: a WOTS+ key pair must sign **one** message. Each signature publishes chain values that sit "partway up" the chains; an attacker collecting two signatures over different messages can combine the intermediate values and reconstruct chain ends that the owner never published, forging at will.
+The name says it: a WOTS+ key pair must sign **one** message. Each signature publishes chain values that sit "partway up" the chains; an attacker collecting two signatures over different messages can combine the intermediate values and from them forge signatures for messages the owner never signed.
 
 Blockchains are unusual in that they can enforce the constraint on-chain. A vault program can reject a second use of the same signing leaf, or require the whole leaf to be consumed and replaced, which turns a cryptographic footgun into a protocol rule. That is the pattern Solana's Winternitz Vault uses.
 

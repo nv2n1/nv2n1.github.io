@@ -29,7 +29,7 @@ At roughly two-thirds of a kilobyte, Falcon-512 signatures are about five times 
 
 ## The floating-point problem
 
-The difficulty is signing. Computing the discrete Gaussian over FFT values needs floating-point arithmetic with tight error control, and that arithmetic is hard to keep constant-time across platforms. A timing leak in the sampler can leak the secret key. That risk, more than any cryptographic weakness, is what slowed its standardization. Deployments mitigate with fixed-point samplers, masked implementations, or integer-only ports such as the Cortex-M implementations, but each option costs engineering effort.
+The difficulty is signing. Computing the discrete Gaussian over FFT values needs floating-point arithmetic with tight error control, and that arithmetic is hard to keep constant-time across platforms. A timing leak in the sampler can leak the secret key. That risk, more than any cryptographic weakness, is what slowed its standardization. Deployments mitigate with fixed-point samplers, masked implementations, or integer-only samplers such as the byte-wise constant-time sampler, but each option costs engineering effort.
 
 ## Where it fits
 
