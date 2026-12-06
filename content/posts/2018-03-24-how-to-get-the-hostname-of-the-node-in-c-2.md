@@ -1,5 +1,5 @@
 ---
-title: "Retrieving the Node\u2019s Hostname in C++"
+title: "Retrieving the Node's Hostname in C++"
 date: 2018-03-24 11:52:27 +0000
 modified: 2026-04-12 16:59:49 +0000
 author: "Q A"

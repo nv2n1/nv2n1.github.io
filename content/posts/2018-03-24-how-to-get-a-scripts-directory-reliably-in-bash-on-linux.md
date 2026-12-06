@@ -1,5 +1,5 @@
 ---
-title: "Finding a Bash Script\u2019s Directory Reliably"
+title: "Finding a Bash Script's Directory Reliably"
 date: 2018-03-24 11:49:30 +0000
 modified: 2026-12-06 06:00:00 +0000
 author: "Eric Ma"

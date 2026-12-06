@@ -1,5 +1,5 @@
 ---
-title: "How to Find and Change a User\u2019s UID on Linux"
+title: "How to Find and Change a User's UID on Linux"
 date: 2018-03-24 11:43:05 +0000
 modified: 2026-12-06 00:00:00 +0000
 author: "Eric Ma"

@@ -1,5 +1,5 @@
 ---
-title: "Getting a Node\u2019s Hostname in Python"
+title: "Getting a Node's Hostname in Python"
 date: 2018-03-24 11:52:23 +0000
 modified: 2026-04-12 16:42:04 +0000
 author: "Q A"
