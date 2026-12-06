@@ -87,7 +87,7 @@ This joins lines that start with non-whitespace to the previous line.
 perl -0777 -pe 's/pattern/replacement/g; s/\n\z/\n/'
 ```
 
-**Anchors behave differently:** With `-0777`, `^` and `$` still match line boundaries unless you use `/m` modifier. Use `\A` and `\z` for string start/end:
+**Anchors behave differently:** With `-0777`, `^` and `$` still match line boundaries unless you use the `/m` modifier. Use `\A` and `\z` for string start/end:
 
 ``` perl
 perl -0777 -pe 's|\A.*?</PRE>||s'  # Remove everything up to first </PRE>

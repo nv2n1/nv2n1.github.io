@@ -32,7 +32,7 @@ The longer a transaction sits in the chain, the more blocks build on top of it, 
 
 **Majority attack ([51% attack](/51-attack-101/))**: If an attacker controls \>50% of the network's hashing power (PoW) or staked capital (PoS), they can secretly build a longer valid chain parallel to the public one. They spend coins on the public chain, then release their longer chain, which "undoes" those transactions. The attacker's coins are now in their pocket and the transaction is erased.
 
-Most modern networks make this prohibitively expensive. Bitcoin's miners collect roughly \$8 to \$10 billion a year in block subsidies and fees at late-2026 prices; a sustained attack would cost more than most attackers could gain; attacking it would cost more than the attacker could gain.
+Most modern networks make this prohibitively expensive. Bitcoin's miners collect roughly \$8 to \$10 billion a year in block subsidies and fees at late-2026 prices; a sustained attack would cost more than most attackers could gain.
 
 **Finney attack**: The attacker secretly pre-mines a block that spends the same coins, pays a merchant who accepts 0-confirmation payments, then releases the block. Requires significant hashpower but less than 51%.
 

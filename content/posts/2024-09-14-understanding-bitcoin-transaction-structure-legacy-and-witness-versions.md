@@ -51,7 +51,7 @@ The 2017 [SegWit upgrade](/what-is-btc-segwit-and-its-impact-on-transaction-fees
 
 **Backward Compatibility**: Nodes updated gradually. Pre-SegWit nodes treat witness programs as anyone-can-spend scripts, so they neither enforce nor validate the witness data: a deliberate design choice to avoid a hard fork.
 
-SegWit adoption solved the technical groundwork for Lightning Network, allowing reliable payment channels.
+SegWit adoption laid the technical groundwork for Lightning Network, allowing reliable payment channels.
 
 ## Taproot (SegWit v1)
 

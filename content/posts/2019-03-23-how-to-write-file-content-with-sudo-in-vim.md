@@ -47,7 +47,7 @@ Your undo history stays intact. You don't lose your edits or have to reopen the 
 
 ## Why Not Just Quit and Reopen?
 
-Some people suggest `:q!`, then `sudo vim file`, then retypng everything. Don't do that. Using `:w !sudo tee %` keeps your undo history, avoids reopening the file entirely, and handles the permission issue transparently.
+Some people suggest `:q!`, then `sudo vim file`, then retyping everything. Don't do that. Using `:w !sudo tee %` keeps your undo history, avoids reopening the file entirely, and handles the permission issue transparently.
 
 ## Practical Example
 
