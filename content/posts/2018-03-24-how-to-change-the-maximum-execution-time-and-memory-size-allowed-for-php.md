@@ -1,5 +1,5 @@
 ---
-title: "Configure PHP\u2019s Maximum Execution Time and Memory Limits"
+title: "Configure PHP's Maximum Execution Time and Memory Limits"
 date: 2018-03-24 08:17:32 +0000
 modified: 2026-12-06 13:00:00 +0000
 author: "Q A"
