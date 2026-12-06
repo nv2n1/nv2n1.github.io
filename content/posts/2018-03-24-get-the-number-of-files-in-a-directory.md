@@ -56,7 +56,7 @@ find . -type f | wc -l
 find . -maxdepth 1 -type f -printf '.' | wc -c
 ```
 
-This outputs one character per file and counts characters instead of lines. Handles edge cases better than line-based counting and slightly faster on very large directories.
+This outputs one character per file and counts characters instead of lines. Handles edge cases better than line-based counting and is slightly faster on very large directories.
 
 ### Using bash arrays with globbing (simplest for interactive use)
 

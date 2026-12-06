@@ -22,7 +22,7 @@ As of 2026, expect to pay:
 - **Country-code domains**: \$10–25/year
 - **Premium/short domains**: Often \$50–500+/year
 
-The deep discounts (under \$5) almost always come with catch: auto-renewal at full price, bundled hosting requirements, or aggressive upselling during checkout.
+The deep discounts (under \$5) almost always come with a catch: auto-renewal at full price, bundled hosting requirements, or aggressive upselling during checkout.
 
 ## Where to Find Deals
 

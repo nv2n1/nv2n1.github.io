@@ -10,7 +10,7 @@ canonical: /how-can-i-recover-data-from-my-crashed-hard-drive/
 url: /how-can-i-recover-data-from-my-crashed-hard-drive/
 ---
 
-When a hard drive fails physically, data recovery becomes challenging but sometimes possible. If the drive isn't recognized by the system or showing signs of mechanical failure, professional recovery services may be necessary, but they're expensive. Before going that route, you can attempt recovery yourself using open-source tools.
+When a hard drive fails physically, data recovery becomes challenging but sometimes possible. If the drive isn't recognized by the system or is showing signs of mechanical failure, professional recovery services may be necessary, but they're expensive. Before going that route, you can attempt recovery yourself using open-source tools.
 
 ## When to attempt DIY recovery
 
