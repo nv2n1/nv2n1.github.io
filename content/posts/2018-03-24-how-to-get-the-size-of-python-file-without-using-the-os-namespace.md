@@ -24,7 +24,7 @@ size = file_path.stat().st_size
 print(f"File size: {size} bytes")
 ```
 
-This is the preferred method in modern Python (3.4+). The `stat()` method returns a `os.stat_result` object, and `st_size` gives you the file size in bytes. It's clean, cross-platform, and handles paths elegantly.
+This is the preferred method in modern Python (3.4+). The `stat()` method returns an `os.stat_result` object, and `st_size` gives you the file size in bytes. It's clean, cross-platform, and handles paths elegantly.
 
 ## Using open() with seek()
 
