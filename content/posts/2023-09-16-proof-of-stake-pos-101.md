@@ -10,7 +10,7 @@ canonical: /proof-of-stake-pos-101/
 url: /proof-of-stake-pos-101/
 ---
 
-Proof of Stake is a consensus mechanism that secures blockchain networks by having validators lock up cryptocurrency as collateral. Instead of the energy-intensive mining required by Proof of Work, PoS creates economic incentives: validators earn rewards for honest participation, and lose staked funds if they misbehave or go offline. This “slashing” mechanism makes attacking the network prohibitively expensive.
+Proof of Stake is a consensus mechanism that secures blockchain networks by having validators lock up cryptocurrency as collateral. Instead of the energy-intensive mining required by [Proof of Work](/proof-of-work-pow-101/), PoS creates economic incentives: validators earn rewards for honest participation, and lose staked funds if they misbehave or go offline. This “slashing” mechanism makes attacking the network prohibitively expensive.
 
 ## How It Works
 
@@ -20,7 +20,7 @@ To validate transactions, you must lock up a minimum amount of the network’s n
 
 **Selection and Block Proposal**
 
-The network uses algorithms like Proof of Authority (PoA) or Practical Byzantine Fault Tolerance (PBFT) to select validators for each round. Selection probability typically scales with stake amount, though most modern systems include randomization to prevent predictability.
+The network selects block proposers pseudorandomly, weighted by stake (Ethereum uses a RANDAO beacon), and then finalizes blocks through [BFT-style voting](/byzantine-faults-101/), such as Ethereum's Casper FFG or CometBFT (formerly Tendermint). Selection probability typically scales with stake amount, though most modern systems include randomization to prevent predictability.
 
 **Slashing Conditions**
 
@@ -31,15 +31,15 @@ Validators face penalties for:
 - Going offline for extended periods
 - Violating protocol rules
 
-The severity varies by offense. Minor infractions might result in 1% stake loss; major attacks can forfeit 30% or more. This economic model replaces PoW’s hardware arms race with a capital requirements model.
+The severity varies by offense. On Ethereum, a lone slashing violation costs 1/32 of the validator's effective balance (about 3%), and the penalty grows toward the entire balance when many validators are slashed at the same time. This economic model replaces PoW’s hardware arms race with a capital requirements model.
 
 ## Advantages
 
 **Energy Efficiency**: PoS uses ~99.95% less electricity than PoW. A single validator node runs on commodity hardware drawing typical CPU/network power, not specialized ASICs running constantly.
 
-**Accessibility**: Liquid staking protocols (Lido, Rocket Pool, Eigenlayer) let you stake fractional amounts without running infrastructure. Staking pools distribute risk across hundreds or thousands of participants.
+**Accessibility**: Liquid staking protocols (Lido, Rocket Pool) let you stake fractional amounts without running infrastructure. Staking pools distribute risk across hundreds or thousands of participants.
 
-**Economic Security**: The network’s security is directly tied to the asset’s value. An attacker must control a majority stake, which would crash the token’s price, destroying their own collateral. This makes 51% attacks economically irrational.
+**Economic Security**: The network’s security is directly tied to the asset’s value. An attacker must control a majority stake, which would crash the token’s price, destroying their own collateral. This makes [51% attacks](/51-attack-101/) economically irrational.
 
 ## Disadvantages and Real Challenges
 
@@ -55,11 +55,11 @@ The severity varies by offense. Minor infractions might result in 1% stake loss;
 
 **Restaking and Dual Security**
 
-Restaking (pioneered by EigenLayer) lets validators use already-staked ETH to secure additional services (bridges, oracles, sidechains) without depositing more capital. This multiplies the economic security of established networks across the ecosystem. It also creates new slashing vectors, as restaked funds face penalties from multiple protocols simultaneously.
+Restaking ([pioneered by EigenLayer on Ethereum](/ethereum-101/)) lets validators use already-staked ETH to secure additional services (bridges, oracles, sidechains) without depositing more capital. This multiplies the economic security of established networks across the ecosystem. It also creates new slashing vectors, as restaked funds face penalties from multiple protocols simultaneously.
 
 **Shared Security Models**
 
-Newer chains no longer build validator networks from scratch. Cosmos and Polkadot use shared security where smaller networks leverage larger networks’ validator sets. This reduces bootstrapping costs but introduces dependencies and potential single points of failure.
+Newer chains no longer build validator networks from scratch. Polkadot's parachains share the Relay Chain's validator set, and Cosmos offers the same as an opt-in option (Interchain Security, where a consumer chain rents the Cosmos Hub's validators); other Cosmos zones run their own validators and connect over IBC. This reduces bootstrapping costs but introduces dependencies and potential single points of failure.
 
 **Institutional Infrastructure**
 
@@ -67,7 +67,7 @@ Bitcoin spot ETFs and Ethereum staking derivatives (stETH, rETH) attracted large
 
 **Solo Staking Still Viable**
 
-Despite institutional growth, solo staking remains practical with tools like Ethereum’s Staking Deposit CLI and node operators like Nethermind. Running your own validator node costs ~\$800-1200 annually in hardware and electricity, with rewards currently around 3-4% APY on 32 ETH.
+Despite institutional growth, solo staking remains practical with tools like Ethereum’s Staking Deposit CLI and execution clients such as Nethermind or Geth, paired with a consensus client. Running your own validator node costs ~\$800-1200 annually in hardware and electricity, with rewards around 2.6% APY as of 2026.
 
 ## Practical Considerations
 

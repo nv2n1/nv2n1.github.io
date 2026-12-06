@@ -39,30 +39,32 @@ This 3f+1 quorum requirement exists because honest nodes must maintain a superma
 
 ## Consensus Algorithms
 
+For how PoW, PoS, and their variants compare, see [Understanding Blockchain Consensus Mechanisms](/consensus-algorithm-101/).
+
 **Practical Byzantine Fault Tolerance (PBFT)** is the canonical approach, designed by Miguel Castro and Barbara Liskov in 1999. PBFT works in rounds with a designated leader (primary) that proposes blocks. Nodes vote on proposals, and consensus is reached when 2f+1 nodes agree. If the primary is faulty, a view change replaces it.
 
 PBFT has O(n²) message complexity, making it expensive for large networks. Modern variants improve this:
 
-- **Tendermint** (used by Cosmos) implements BFT consensus with fixed validators and instant finality. No forks are possible: once a block reaches consensus, it’s irreversible.
+- **CometBFT** (formerly Tendermint, used by Cosmos) implements BFT consensus with a rotating validator set and instant finality. No forks are possible: once a block reaches consensus, it’s irreversible.
 - **PBFT variants** like Istanbul BFT reduce communication overhead while maintaining Byzantine tolerance.
-- **Delegated Proof of Stake (DPoS)** systems like EOS use BFT-like mechanisms but add staking penalties and reputation to discourage Byzantine behavior economically.
+- **[Delegated Proof of Stake (DPoS)](/proof-of-stake-pos-101/)** systems like EOS use BFT-like mechanisms but add staking penalties and reputation to discourage Byzantine behavior economically.
 
-**Proof of Work (PoW)** systems like Bitcoin use probabilistic consensus instead: Byzantine nodes are throttled by the cost of computational work, so corrupting the network becomes economically irrational. This doesn’t guarantee instant finality but makes reverting transactions exponentially more expensive over time.
+**[Proof of Work (PoW)](/proof-of-work-pow-101/)** systems like Bitcoin use probabilistic consensus instead: Byzantine nodes are throttled by the cost of computational work, so corrupting the network becomes economically irrational. This doesn’t guarantee instant finality but makes reverting transactions exponentially more expensive over time.
 
 ## Practical Implementation Considerations
 
 When designing Byzantine-tolerant systems, account for:
 
-- **Network partitions**: BFT systems must handle split-brain scenarios. Most block consensus under network partition to avoid confirming conflicting transactions on both sides.
-- **Synchrony assumptions**: Fully synchronous systems assume known network latency bounds (unrealistic). Most production systems assume partial synchrony: eventual fairness without strict timing guarantees.
+- **Network partitions**: BFT systems must handle split-brain scenarios. Most BFT systems halt consensus during a network partition to avoid confirming conflicting transactions on both sides.
+- **Synchrony assumptions**: Fully synchronous systems assume known network latency bounds (unrealistic). Most production systems assume partial synchrony: message delays are bounded, but the bound is unknown in advance.
 - **Leader election**: If your primary fails or acts Byzantine, replacing it requires coordination. This is expensive and can stall the network.
-- **Validator rotation**: Fixed validators create centralization risk. Systems like Ethereum 2.0 use validator slashing: penalizing Byzantine behavior by destroying the faulty node’s stake.
+- **Validator rotation**: Fixed validators create centralization risk. Systems like Ethereum use validator slashing: penalizing Byzantine behavior by destroying the faulty node’s stake.
 
 ## Real-World Trade-offs
 
-Stronger Byzantine tolerance costs throughput and latency. Ethereum’s Proof of Stake achieves ~12-second finality with probabilistic guarantees. Tendermint reaches finality in seconds with stronger guarantees but at lower transaction throughput. Bitcoin trades finality time for simplicity and decentralization: finality is assumed after ~6 confirmations (roughly 1 hour), not instantaneous.
+Stronger Byzantine tolerance costs throughput and latency. Ethereum's Proof of Stake includes a new block every ~12 seconds and reaches economic finality after two epochs (~13 minutes). Tendermint reaches finality in seconds with stronger guarantees but at lower transaction throughput. Bitcoin trades finality time for simplicity and decentralization: finality is assumed after ~6 confirmations (roughly 1 hour), not instantaneous.
 
-Most production systems don’t require 3f+1 because they operate in permissioned settings. A private consortium blockchain with 11 validators (tolerating 3 faults) is practical; a public network would need hundreds to thousands of validators, creating different failure modes entirely.
+Permissioned systems rarely need thousands of nodes because they operate in controlled settings. A private consortium blockchain with 11 validators (tolerating 3 faults) is practical; a public network would need hundreds to thousands of validators, creating different failure modes entirely.
 
 ## Detecting Byzantine Behavior
 
@@ -72,6 +74,6 @@ Systems can detect Byzantine nodes through:
 - **Protocol violations**: Signing invalid blocks, double-voting, or skipping agreed-upon steps.
 - **Equivocation detection**: Cryptographic proof that a node violated consensus rules, used to slash staked tokens.
 
-In Tendermint and Ethereum 2.0, Byzantine behavior is recorded on-chain, enabling automatic penalties. In PBFT, view changes and evidence of misbehavior prevent the faulty node from further damage.
+In Tendermint and Ethereum, Byzantine behavior is recorded on-chain, enabling automatic penalties. In PBFT, view changes and evidence of misbehavior prevent the faulty node from further damage.
 
 The key insight: Byzantine fault tolerance isn’t about making systems immune to faults: it’s about ensuring faults don’t compromise agreement among honest nodes.
