@@ -10,7 +10,7 @@ canonical: /how-to-statically-link-c-and-c-programs-on-linux-with-gcc/
 url: /how-to-statically-link-c-and-c-programs-on-linux-with-gcc/
 ---
 
-Static linking embeds all library code directly into your binary. On Linux, this sounds straightforward but glibc introduces complications that pure static binaries don't truly exist: the C library still loads dynamic features at runtime like NSS (Name Service Switch), locale data, and character set converters. Understanding these constraints is essential before committing to static linking.
+Static linking embeds all library code directly into your binary. On Linux, this sounds straightforward but glibc introduces complications that mean pure static binaries don't truly exist: the C library still loads dynamic features at runtime like NSS (Name Service Switch), locale data, and character set converters. Understanding these constraints is essential before committing to static linking.
 
 ## When Static Linking Makes Sense
 
