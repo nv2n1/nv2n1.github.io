@@ -100,7 +100,7 @@ echo "${result% }"  # remove trailing space
 - `tr` is fastest for simple newline removal
 - `paste` excels at joining fixed numbers of lines
 - `sed` works well in pipelines without intermediate files
-- `awk` best for conditional logic or field manipulation
+- `awk` is best for conditional logic or field manipulation
 - Bash loops are slowest but most readable for complex logic
 
 For files over 1GB, avoid loading entirely into memory. Use streaming tools (`sed`, `awk`, `tr`) or process in chunks with `split`.

@@ -113,7 +113,7 @@ cat /var/log/screen/mysession.log
 tail -f /var/log/screen/mysession.log
 ```
 
-If running screen under a unprivileged user, adjust directory ownership accordingly to avoid permission issues.
+If running screen under an unprivileged user, adjust directory ownership accordingly to avoid permission issues.
 
 ### Performance considerations
 

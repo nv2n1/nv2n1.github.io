@@ -109,7 +109,7 @@ RewriteRule . /index.php [L]
 # END WordPress
 ```
 
-After moving files, log in at `https://example.com/wordpress/wp-admin/` and go to **Settings → Permalinks**. WordPress will attempt to update the `.htaccess` file automatically. If you see "Update .htaccess" message, copy the displayed rules manually into your root `.htaccess`.
+After moving files, log in at `https://example.com/wordpress/wp-admin/` and go to **Settings → Permalinks**. WordPress will attempt to update the `.htaccess` file automatically. If you see the "Update .htaccess" message, copy the displayed rules manually into your root `.htaccess`.
 
 ## Nginx Configuration
 
