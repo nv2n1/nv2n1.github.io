@@ -45,7 +45,7 @@ BIOS provides only basic text menus and keyboard navigation. UEFI firmware (like
 
 **Architecture Support**
 
-BIOS was built for x86-32 and never properly scaled to x86-64. UEFI designed from the ground up for 64-bit systems. ARM-based systems (Apple Silicon, certain servers) use UEFI exclusively.
+BIOS was built for x86-32 and never properly scaled to x86-64. UEFI was designed from the ground up for 64-bit systems. ARM-based systems (Apple Silicon, certain servers) use UEFI exclusively.
 
 ## Compatibility Considerations
 

@@ -36,7 +36,7 @@ The `force` option keeps the screen blank even when keys are pressed, useful for
 setterm -blank poke
 ```
 
-The `poke` option unblank the screen immediately, restoring display output.
+The `poke` option unblanks the screen immediately, restoring display output.
 
 ### Checking blank status
 
