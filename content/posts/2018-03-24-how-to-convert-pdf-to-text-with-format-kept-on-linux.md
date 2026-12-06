@@ -20,7 +20,7 @@ The simplest approach is `pdftotext`, which comes with most distributions as par
 pdftotext -layout file.pdf file.txt
 ```
 
-The `-layout` flag tells pdftotext to maintain the original physical layout as closely as possible, preserving column structure, spacing, and text positioning. Without it, the tool would “undo” the layout and output text in reading order instead.
+The `-layout` flag tells pdftotext to maintain the original physical layout as closely as possible, preserving column structure, spacing, and text positioning. Without it, the tool would "undo" the layout and output text in reading order instead.
 
 You can also combine `-layout` with other useful options:
 
@@ -65,7 +65,7 @@ Pandoc often produces cleaner output for documents with consistent formatting.
 
 ## Handling scanned PDFs
 
-If your PDF contains scanned images rather than embedded text, you’ll need OCR:
+If your PDF contains scanned images rather than embedded text, you'll need OCR:
 
 ``` bash
 # Install tesseract if not already present
@@ -87,7 +87,7 @@ pdftotext -layout -f 1 -l 1 file.pdf test.txt
 cat test.txt
 ```
 
-Check that tables remain aligned, column spacing is preserved, and multi-column layouts haven’t collapsed. If the output is poor, try the HTML conversion route or pandoc instead.
+Check that tables remain aligned, column spacing is preserved, and multi-column layouts haven't collapsed. If the output is poor, try the HTML conversion route or pandoc instead.
 
 ## Troubleshooting Common Issues
 

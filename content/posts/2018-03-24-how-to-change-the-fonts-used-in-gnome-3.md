@@ -10,7 +10,7 @@ canonical: /how-to-change-the-fonts-used-in-gnome-3/
 url: /how-to-change-the-fonts-used-in-gnome-3/
 ---
 
-The default GNOME Settings application doesn’t expose font configuration options. You’ll need additional tools to customize system fonts, but you have several approaches depending on your GNOME version and preferences.
+The default GNOME Settings application doesn't expose font configuration options. You'll need additional tools to customize system fonts, but you have several approaches depending on your GNOME version and preferences.
 
 ## Using GNOME Tweaks
 
@@ -44,7 +44,7 @@ Launch GNOME Tweaks from your application menu or run:
 gnome-tweaks
 ```
 
-Navigate to **Fonts** in the left sidebar. You’ll find options to configure:
+Navigate to **Fonts** in the left sidebar. You'll find options to configure:
 
 - **Interface Font**: used in window titles and menus
 - **Document Font**: default font for text editors and documents
@@ -78,7 +78,7 @@ gsettings get org.gnome.desktop.interface font-name
 
 ## Installing Additional Fonts
 
-Before changing fonts, ensure they’re installed on your system.
+Before changing fonts, ensure they're installed on your system.
 
 Check available fonts:
 
@@ -121,7 +121,7 @@ Values range from 0.75 to 2.0. This scales all fonts proportionally system-wide.
 
 **Missing fonts after installation**: Run `fc-cache -fv` and restart GNOME (log out and back in, or restart the display server).
 
-**Terminal fonts unchanged**: Terminal emulator settings override system fonts. Configure them in your terminal’s preferences (GNOME Terminal Settings → Appearance).
+**Terminal fonts unchanged**: Terminal emulator settings override system fonts. Configure them in your terminal's preferences (GNOME Terminal Settings → Appearance).
 
 ## Additional Tips and Best Practices
 

@@ -4,7 +4,7 @@ name: "sync-available"
 section: "8"
 letter: "s"
 url: "/docs/linux/man/8-sync-available/"
-description: "sync-available – sync dpkg’s available database with apt’s database"
+description: "sync-available – sync dpkg's available database with apt's database"
 ---
 
 <p>sync-available &#8211; sync dpkg&#8217;s available database with apt&#8217;s database</p>

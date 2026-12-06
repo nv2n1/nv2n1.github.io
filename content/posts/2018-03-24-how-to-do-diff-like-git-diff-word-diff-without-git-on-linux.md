@@ -97,7 +97,7 @@ For source code comparisons, `git diff` remains superior if the files are in a r
 
 Effective Git usage goes beyond knowing individual commands. Consider adopting a branching strategy that suits your team size. Feature branching works well for small teams, while GitFlow or trunk-based development scales better for larger organizations.
 
-Always write descriptive commit messages. A good commit message explains what changed and why, not just what. Use the imperative mood: “Add feature” not “Added feature”.
+Always write descriptive commit messages. A good commit message explains what changed and why, not just what. Use the imperative mood: "Add feature" not "Added feature".
 
 ## Useful Git Shortcuts
 

@@ -10,11 +10,11 @@ canonical: /how-to-set-up-mysql-replication/
 url: /how-to-set-up-mysql-replication/
 ---
 
-MySQL replication lets you maintain synchronized copies of your database across multiple servers. This is essential for high availability, read scaling, and backups. Here’s how to configure it properly.
+MySQL replication lets you maintain synchronized copies of your database across multiple servers. This is essential for high availability, read scaling, and backups. Here's how to configure it properly.
 
 ## Prerequisites
 
-You need at least two MySQL instances: a primary (source) and one or more replicas. Both should run the same or compatible MySQL versions. MySQL 5.7+ and 8.0 are standard in 2026; if you’re stuck on older versions, plan an upgrade.
+You need at least two MySQL instances: a primary (source) and one or more replicas. Both should run the same or compatible MySQL versions. MySQL 5.7+ and 8.0 are standard in 2026; if you're stuck on older versions, plan an upgrade.
 
 ## Primary server configuration
 
@@ -50,11 +50,11 @@ Check the current binary log position:
 SHOW MASTER STATUS;
 ```
 
-Note the `File` and `Position` values: you’ll need these when setting up replicas.
+Note the `File` and `Position` values: you'll need these when setting up replicas.
 
 ## Replica server configuration
 
-Edit the replica’s `/etc/mysql/mysql.conf.d/mysqld.cnf`:
+Edit the replica's `/etc/mysql/mysql.conf.d/mysqld.cnf`:
 
 ``` ini
 [mysqld]
@@ -166,7 +166,7 @@ Check replica lag periodically:
 SHOW REPLICA STATUS\G
 ```
 
-Monitor `Seconds_Behind_Master`: if it’s consistently high, investigate slow queries or network latency. Use `Performance_Schema` tables for deeper analysis:
+Monitor `Seconds_Behind_Master`: if it's consistently high, investigate slow queries or network latency. Use `Performance_Schema` tables for deeper analysis:
 
 ``` sql
 SELECT * FROM performance_schema.replication_applier_status_by_worker;

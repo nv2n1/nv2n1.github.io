@@ -20,7 +20,7 @@ ImageMagick provides the `magick` command (the modern equivalent to the older `c
 magick input.svg output.png
 ```
 
-For basic conversions, that’s all you need. To control output dimensions:
+For basic conversions, that's all you need. To control output dimensions:
 
 ``` bash
 magick -density 150 input.svg -resize 800x600 output.png
@@ -111,9 +111,9 @@ magick -limit memory 512MB input.svg output.png
 
 ### Which tool to choose
 
-Use **ImageMagick** for simple conversions, batch processing, and when you need lightweight command-line solutions. It’s fast and handles standard SVGs well.
+Use **ImageMagick** for simple conversions, batch processing, and when you need lightweight command-line solutions. It's fast and handles standard SVGs well.
 
-Use **Inkscape** when dealing with complex SVGs, embedded fonts, or when you need precise control over rendering. It’s heavier but more robust for edge cases.
+Use **Inkscape** when dealing with complex SVGs, embedded fonts, or when you need precise control over rendering. It's heavier but more robust for edge cases.
 
 Both tools are available in standard repositories:
 

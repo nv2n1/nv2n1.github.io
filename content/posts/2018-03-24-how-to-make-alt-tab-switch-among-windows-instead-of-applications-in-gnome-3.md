@@ -10,16 +10,16 @@ canonical: /how-to-make-alt-tab-switch-among-windows-instead-of-applications-in-
 url: /how-to-make-alt-tab-switch-among-windows-instead-of-applications-in-gnome-3/
 ---
 
-GNOME’s default Alt-Tab behavior switches between applications, grouping all windows from the same app together. If you work with multiple windows in a single application (multiple browser tabs, text editors, or terminals), this becomes frustrating. Here’s how to change it to window-based switching.
+GNOME's default Alt-Tab behavior switches between applications, grouping all windows from the same app together. If you work with multiple windows in a single application (multiple browser tabs, text editors, or terminals), this becomes frustrating. Here's how to change it to window-based switching.
 
 ## Using the Alternate Tab Extension
 
-The simplest approach is enabling GNOME’s built-in Alternate Tab extension, which replaces application-based switching with window-focused switching.
+The simplest approach is enabling GNOME's built-in Alternate Tab extension, which replaces application-based switching with window-focused switching.
 
 **GUI method:**
 
 1.  Open the Extensions application
-2.  Search for “Alternate Tab”
+2.  Search for "Alternate Tab"
 3.  Toggle the switch to enable it
 
 After activation, Alt-Tab cycles through individual windows instead of jumping between applications.
@@ -41,7 +41,7 @@ After installation, reload GNOME Shell or log out and back in. You can reload wi
 
 ## Direct dconf Configuration
 
-If you prefer not to use extensions, modify GNOME’s switcher behavior directly:
+If you prefer not to use extensions, modify GNOME's switcher behavior directly:
 
 ``` bash
 dconf write /org/gnome/shell/window-switcher/current-workspace-only true
@@ -80,7 +80,7 @@ gsettings set org.gnome.desktop.wm.keybindings switch-applications-backward "['<
 - Check version compatibility: `gnome-shell --version`
 - Disable conflicting extensions (check Extensions app for other switcher-related extensions)
 
-**Extension won’t install:**
+**Extension won't install:**
 
 - Verify your GNOME version matches extension requirements at extensions.gnome.org
 - For GNOME 45+, most extensions require manual compilation if not packaged for your distribution
@@ -88,11 +88,11 @@ gsettings set org.gnome.desktop.wm.keybindings switch-applications-backward "['<
 **Need to see what each window contains:**
 
 - Enable window previews by setting `dconf write /org/gnome/shell/window-switcher/show-thumbnails true`
-- This shows small previews of each window’s content, useful when multiple windows share the same application
+- This shows small previews of each window's content, useful when multiple windows share the same application
 
 ## Resetting to Default
 
-To restore GNOME’s default behavior:
+To restore GNOME's default behavior:
 
 ``` bash
 gsettings reset org.gnome.desktop.wm.keybindings switch-windows

@@ -10,7 +10,7 @@ canonical: /how-to-merge-2-a-libraries-to-one-a-library-on-linux/
 url: /how-to-merge-2-a-libraries-to-one-a-library-on-linux/
 ---
 
-When you have multiple static libraries (.a files) and need to combine them into a single archive, GNU `ar` provides several approaches. The most straightforward method uses `ar`‘s MRI mode for clarity and maintainability.
+When you have multiple static libraries (.a files) and need to combine them into a single archive, GNU `ar` provides several approaches. The most straightforward method uses `ar`'s MRI mode for clarity and maintainability.
 
 ## Using ar MRI Mode
 
@@ -34,7 +34,7 @@ This creates a new archive `libmerged.a` containing all object files from both i
 
 ## Using ar with Object Extraction
 
-An alternative approach that’s more portable and doesn’t rely on MRI mode is to extract all object files and re-archive them:
+An alternative approach that's more portable and doesn't rely on MRI mode is to extract all object files and re-archive them:
 
 ``` bash
 mkdir -p merge_tmp
@@ -79,7 +79,7 @@ nm libmerged.a | head -20
 
 ## Considerations for Build Systems
 
-If you’re using CMake, modern practice is to use object libraries instead of manually merging:
+If you're using CMake, modern practice is to use object libraries instead of manually merging:
 
 ``` cmake
 add_library(libfirst OBJECT source1.c)
@@ -107,7 +107,7 @@ When merging libraries, ensure there are no duplicate symbols. If both libraries
 comm -23 <(nm libfirst.a | grep ' T ' | awk '{print $3}' | sort) <(nm libsecond.a | grep ' T ' | awk '{print $3}' | sort)
 ```
 
-The MRI approach is recommended for production use because it’s explicit, version-controllable, and clearly documents which libraries are being merged. The object extraction method is most portable if you’re working with non-GNU toolchains.
+The MRI approach is recommended for production use because it's explicit, version-controllable, and clearly documents which libraries are being merged. The object extraction method is most portable if you're working with non-GNU toolchains.
 
 ## 2026 Best Practices and Advanced Techniques
 

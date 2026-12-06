@@ -5,7 +5,7 @@ name: "hpitree"
 section: "1"
 letter: "h"
 url: "/docs/linux/man/1-hpitree/"
-description: "hpitree – A openhpi sample application that shows in details the resources (rpt’s) and resources’ manamegement instruments (rdr’s) data structures of the managed openHPI complex."
+description: "hpitree – A openhpi sample application that shows in details the resources (rpt's) and resources' manamegement instruments (rdr's) data structures of the managed openHPI complex."
 ---
 
 <p> hpitree &#8211; A openhpi sample application that shows in details the resources (rpt&#8217;s) and resources&#8217; manamegement instruments (rdr&#8217;s) data structures of the managed openHPI complex. </p>

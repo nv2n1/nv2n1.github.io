@@ -28,7 +28,7 @@ Verify the change took effect:
 cat /proc/sys/net/ipv6/conf/all/disable_ipv6
 ```
 
-A value of `1` confirms IPv6 is disabled; `0` means it’s enabled.
+A value of `1` confirms IPv6 is disabled; `0` means it's enabled.
 
 ## Disable IPv6 Without Reboot
 

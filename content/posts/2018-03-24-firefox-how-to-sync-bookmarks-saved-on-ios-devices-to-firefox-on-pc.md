@@ -10,7 +10,7 @@ canonical: /firefox-how-to-sync-bookmarks-saved-on-ios-devices-to-firefox-on-pc/
 url: /firefox-how-to-sync-bookmarks-saved-on-ios-devices-to-firefox-on-pc/
 ---
 
-Firefox on iOS has improved significantly since the early days, but understanding what syncs and what doesn’t remains important for managing bookmarks across devices.
+Firefox on iOS has improved significantly since the early days, but understanding what syncs and what doesn't remains important for managing bookmarks across devices.
 
 ## Current sync capabilities
 
@@ -39,9 +39,9 @@ Once enabled, bookmarks should begin syncing within minutes.
 
 ## Troubleshooting sync issues
 
-If bookmarks aren’t syncing between iOS and desktop:
+If bookmarks aren't syncing between iOS and desktop:
 
-- **Check your account**: Ensure you’re logged into the same Firefox account on both devices
+- **Check your account**: Ensure you're logged into the same Firefox account on both devices
 - **Verify internet connection**: Both devices need active internet access for sync to work
 - **Check sync settings**: Go to Settings → Sync on both devices and confirm sync is enabled
 - **Force a manual sync**: Pull down from the top of the Firefox iOS screen and release to manually trigger sync

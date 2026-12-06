@@ -42,7 +42,7 @@ Package-managed installations typically configure environment variables automati
 
 **Oracle JDK or other distributions:**
 
-Manual tarball or RPM installations usually land in `/opt/java/` or `/usr/java/`. You’ll need to configure variables manually.
+Manual tarball or RPM installations usually land in `/opt/java/` or `/usr/java/`. You'll need to configure variables manually.
 
 **Checking existing Java setup:**
 
@@ -80,7 +80,7 @@ The number at the end (here `1`) is the priority: higher numbers take precedence
 
 ## Manual Configuration (When Necessary)
 
-If you’re not using package managers or `update-alternatives`, configure variables in `~/.bashrc` or `~/.zshrc`:
+If you're not using package managers or `update-alternatives`, configure variables in `~/.bashrc` or `~/.zshrc`:
 
 ``` bash
 export JAVA_HOME=/opt/java/jdk-21
@@ -113,7 +113,7 @@ export JAVA_HOME=/opt/java/default
 
 ## CLASSPATH (Usually Not Required)
 
-Modern Java doesn’t use `CLASSPATH` by default: the classpath is set by each application or build tool. Only set it if a legacy application explicitly requires it:
+Modern Java doesn't use `CLASSPATH` by default: the classpath is set by each application or build tool. Only set it if a legacy application explicitly requires it:
 
 ``` bash
 export CLASSPATH=.:$JAVA_HOME/lib/*:$CLASSPATH
@@ -140,7 +140,7 @@ Expected output for Java 21:
 
 ## Troubleshooting
 
-**“command not found: java”**
+**"command not found: java"**
 
 Verify the path exists and is in PATH:
 
@@ -160,7 +160,7 @@ which java
 
 Remove conflicting paths from your shell rc file or use `update-alternatives --config java` to prioritize the correct version.
 
-**Build tools can’t find the JDK**
+**Build tools can't find the JDK**
 
 Maven, Gradle, and other build tools check `JAVA_HOME` explicitly, separate from `PATH`. Always set it:
 

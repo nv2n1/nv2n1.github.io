@@ -10,13 +10,13 @@ canonical: /how-to-install-deb-packages-on-fedora/
 url: /how-to-install-deb-packages-on-fedora/
 ---
 
-Fedora uses RPM packages managed by DNF, but you’ll occasionally encounter software distributed only as .deb files (Debian format). You have several options: convert the .deb to RPM, extract and repackage it, or use containerization. Here’s what works in practice.
+Fedora uses RPM packages managed by DNF, but you'll occasionally encounter software distributed only as .deb files (Debian format). You have several options: convert the .deb to RPM, extract and repackage it, or use containerization. Here's what works in practice.
 
 ## Using alien to convert .deb to RPM
 
 The simplest approach is `alien`, a tool designed to convert between package formats.
 
-Install alien from Fedora’s repositories:
+Install alien from Fedora's repositories:
 
 ``` bash
 sudo dnf install alien
@@ -38,12 +38,12 @@ The `-r` flag tells alien to create an RPM. You can also use `-c` to create a .t
 
 ## Important caveats with alien conversion
 
-Converting packages across distributions isn’t seamless. Alien does basic dependency mapping, but:
+Converting packages across distributions isn't seamless. Alien does basic dependency mapping, but:
 
 - Dependencies listed in the original .deb may not map correctly to Fedora package names
 - Pre/post-install scripts may fail or behave unexpectedly
 - Library versions and paths can differ between Debian and Fedora systems
-- Alien doesn’t resolve transitive dependencies: you’ll need to install them manually
+- Alien doesn't resolve transitive dependencies: you'll need to install them manually
 
 Always inspect what alien is doing before committing:
 
@@ -69,7 +69,7 @@ sudo cp -r usr/* /usr/
 sudo cp -r etc/* /etc/
 ```
 
-This approach bypasses package management entirely, so track what you’ve installed manually. It’s useful for single binaries or libraries but not recommended for complex software.
+This approach bypasses package management entirely, so track what you've installed manually. It's useful for single binaries or libraries but not recommended for complex software.
 
 ## Using containers instead
 
@@ -89,7 +89,7 @@ Before converting, inspect the .deb:
 dpkg -I package.deb
 ```
 
-This shows metadata, dependencies, and scripts. Compare the listed dependencies against what’s available in Fedora:
+This shows metadata, dependencies, and scripts. Compare the listed dependencies against what's available in Fedora:
 
 ``` bash
 dnf search package-name
@@ -99,7 +99,7 @@ If critical dependencies are missing or have different names, conversion will li
 
 ## When to avoid conversion
 
-Don’t convert packages for:
+Don't convert packages for:
 
 - System-critical software (databases, web servers with complex config)
 - Software requiring specific library versions

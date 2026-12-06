@@ -4,7 +4,7 @@ name: "ipx_cmd"
 section: "8"
 letter: "i"
 url: "/docs/linux/man/8-ipx_cmd/"
-description: "ipx_cmd – bridge between Novell’s SCMD driver and local IPX network"
+description: "ipx_cmd – bridge between Novell's SCMD driver and local IPX network"
 ---
 
 <p>ipx_cmd &#8211; bridge between Novell&#8217;s SCMD driver and local IPX network</p>

@@ -10,7 +10,7 @@ canonical: /windows-7-repetitively-tried-to-update-but-failed-every-time-i-boot-
 url: /windows-7-repetitively-tried-to-update-but-failed-every-time-i-boot-windows-7/
 ---
 
-Windows 7 stuck in an update loop (where Windows Update fails repeatedly and triggers automatic reboots) is a frustrating problem that stems from a corrupted or problematic update package. The system keeps attempting to install the same failed update on each boot, creating a cycle you can’t escape without intervention.
+Windows 7 stuck in an update loop (where Windows Update fails repeatedly and triggers automatic reboots) is a frustrating problem that stems from a corrupted or problematic update package. The system keeps attempting to install the same failed update on each boot, creating a cycle you can't escape without intervention.
 
 ## Identify the Problematic Update
 
@@ -19,7 +19,7 @@ The first step is finding which update is causing the failure. You have a few op
 **Check Windows Update history:**
 
 1.  Open **Control Panel** → **Windows Update** → **View update history**
-2.  Look for updates with a “Failed” status
+2.  Look for updates with a "Failed" status
 3.  Note the KB number (e.g., KB3033929) and installation date
 
 **Check the Windows Update log:**
@@ -40,13 +40,13 @@ Or view the detailed log at:
 If updates keep triggering automatic reboots before you can work, you need breathing room:
 
 1.  Boot into Safe Mode with Networking (press F8 during startup, or use Shift+Restart on login screen)
-2.  Once in Safe Mode, Windows Update won’t auto-install updates
-3.  Open Services (services.msc) and disable “Windows Update” temporarily
+2.  Once in Safe Mode, Windows Update won't auto-install updates
+3.  Open Services (services.msc) and disable "Windows Update" temporarily
 4.  This gives you time to diagnose without constant reboots
 
 ## Fix the Failed Update
 
-Once you’ve identified the problematic KB:
+Once you've identified the problematic KB:
 
 **Option 1: Remove the update**
 
@@ -64,13 +64,13 @@ Replace `3033929` with your actual KB number. This removes the failed update ent
 
         wusa "C:\path\to\KB3033929.msu" /quiet /norestart
 
-This bypasses Windows Update’s automatic process and often succeeds where the automatic updater fails.
+This bypasses Windows Update's automatic process and often succeeds where the automatic updater fails.
 
 **Option 3: Delay or block the update**
 If the update is known to cause issues on certain systems, you can prevent it from installing:
 
 1.  Open **Control Panel** → **Windows Update** → **Change settings**
-2.  Set updates to “Download updates but let me choose whether to install them”
+2.  Set updates to "Download updates but let me choose whether to install them"
 3.  When the problematic update appears, uncheck it before installation
 
 ## Clear the Windows Update Cache
@@ -95,12 +95,12 @@ This can take 10-20 minutes and requires admin Command Prompt.
 
 After applying any fix:
 
-1.  Re-enable Windows Update in Services (set to “Automatic”)
+1.  Re-enable Windows Update in Services (set to "Automatic")
 2.  Boot normally (not Safe Mode)
 3.  Manually check for updates: **Control Panel** → **Windows Update** → **Check for updates**
 4.  Monitor the first few boots to ensure the loop has stopped
 
-If the same update keeps failing after multiple attempts, it’s likely incompatible with your system configuration: in which case removing it permanently (Option 1) is the right call.
+If the same update keeps failing after multiple attempts, it's likely incompatible with your system configuration: in which case removing it permanently (Option 1) is the right call.
 
 ## 2026 Comprehensive Guide: Best Practices
 

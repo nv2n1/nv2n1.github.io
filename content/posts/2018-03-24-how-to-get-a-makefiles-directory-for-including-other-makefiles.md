@@ -101,7 +101,7 @@ Each call to `$(lastword $(MAKEFILE_LIST))` returns the correct file for that co
 
 ## Common pitfall: pwd vs SELF_DIR
 
-Don’t confuse this with using `$(PWD)` or shell commands like `$(shell pwd)`. Those depend on where Make was invoked from, not where the Makefile is located. Using `MAKEFILE_LIST` is the correct, reliable approach that works in any invocation context.
+Don't confuse this with using `$(PWD)` or shell commands like `$(shell pwd)`. Those depend on where Make was invoked from, not where the Makefile is located. Using `MAKEFILE_LIST` is the correct, reliable approach that works in any invocation context.
 
 ## Quick Reference
 

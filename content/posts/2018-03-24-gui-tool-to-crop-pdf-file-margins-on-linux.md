@@ -38,7 +38,7 @@ sudo pacman -S krop
 
 **Usage:**
 
-Launch it with `krop` and open your PDF. You can draw crop regions directly on the pages and preview changes before applying them. It’s minimal but effective for straightforward cropping tasks.
+Launch it with `krop` and open your PDF. You can draw crop regions directly on the pages and preview changes before applying them. It's minimal but effective for straightforward cropping tasks.
 
 ### Pdfcrop (Command-Line Alternative)
 
@@ -100,7 +100,7 @@ If you have LibreOffice installed, you can open PDFs in Draw, manually adjust cr
 libreoffice --draw document.pdf
 ```
 
-This works but isn’t as streamlined as dedicated tools.
+This works but isn't as streamlined as dedicated tools.
 
 ### Batch Processing with ImageMagick
 

@@ -5,7 +5,7 @@ name: "maildropfilter"
 section: "7"
 letter: "m"
 url: "/docs/linux/man/7-maildropfilter/"
-description: "maildropfilter – maildrop’s filtering language"
+description: "maildropfilter – maildrop's filtering language"
 ---
 
 <p>maildropfilter &#8211; maildrop&#8217;s filtering language </p>

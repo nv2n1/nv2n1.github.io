@@ -30,7 +30,7 @@ After modifying the file, reload the NameNode configuration without a full resta
 hdfs dfsadmin -reconfig namenode properties
 ```
 
-This approach (available in Hadoop 2.8+) applies the new factor to subsequently written files immediately without disrupting running jobs. If you’re on an older Hadoop version or prefer a clean restart, bounce the NameNode and DataNodes, but only during a maintenance window.
+This approach (available in Hadoop 2.8+) applies the new factor to subsequently written files immediately without disrupting running jobs. If you're on an older Hadoop version or prefer a clean restart, bounce the NameNode and DataNodes, but only during a maintenance window.
 
 ## Overriding Replication for Specific Files
 
@@ -58,7 +58,7 @@ Check the current replication status of files using `hdfs fsck`:
 hdfs fsck / -files -blocks -locations
 ```
 
-This output shows each file’s block locations and replica count. Filter for specific files:
+This output shows each file's block locations and replica count. Filter for specific files:
 
 ``` bash
 hdfs fsck /user/data/ -files -blocks -locations | grep your-file
@@ -78,11 +78,11 @@ This shows live and dead DataNodes, used and available capacity, and block under
 
 **Bounds and validation:** HDFS enforces minimum and maximum replication constraints. Setting `dfs.replication` higher than your number of DataNodes means HDFS replicates to all available nodes but cannot reach the target factor: the NameNode logs warnings. A value of 0 is invalid; HDFS requires at least 1 replica per block.
 
-**Rack topology:** If you’ve configured rack awareness (via `net.topology.script.file.name` or cloud provider integration), HDFS places replicas across racks by default. With a replication factor of 3, the standard placement is 2 replicas on one rack and 1 on another, surviving both node and rack outages.
+**Rack topology:** If you've configured rack awareness (via `net.topology.script.file.name` or cloud provider integration), HDFS places replicas across racks by default. With a replication factor of 3, the standard placement is 2 replicas on one rack and 1 on another, surviving both node and rack outages.
 
 **Write latency and disk usage:** Increasing replication raises write latency and multiplies disk consumption. Decreasing it saves space but reduces fault tolerance. Factor in your SLA requirements, available storage, and network bandwidth before adjusting.
 
-**De-replication timing:** Lowering the replication factor doesn’t immediately delete excess replicas. The NameNode instructs DataNodes to remove them gradually (controlled by `dfs.namenode.replication.interval` and `dfs.namenode.replication.pending.timeout.sec`) to avoid overwhelming the cluster with delete operations. Use `hdfs dfsadmin -report` to track under-replicated and over-replicated blocks during the transition.
+**De-replication timing:** Lowering the replication factor doesn't immediately delete excess replicas. The NameNode instructs DataNodes to remove them gradually (controlled by `dfs.namenode.replication.interval` and `dfs.namenode.replication.pending.timeout.sec`) to avoid overwhelming the cluster with delete operations. Use `hdfs dfsadmin -report` to track under-replicated and over-replicated blocks during the transition.
 
 ## Production Workflow
 

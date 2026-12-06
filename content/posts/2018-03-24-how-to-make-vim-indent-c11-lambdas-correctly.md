@@ -10,7 +10,7 @@ canonical: /how-to-make-vim-indent-c11-lambdas-correctly/
 url: /how-to-make-vim-indent-c11-lambdas-correctly/
 ---
 
-Vim’s default indentation can mangle C++11 lambdas, treating them like nested blocks instead of closures. The lambda body gets indented too far relative to the enclosing statement.
+Vim's default indentation can mangle C++11 lambdas, treating them like nested blocks instead of closures. The lambda body gets indented too far relative to the enclosing statement.
 
 ## The Problem
 
@@ -52,7 +52,7 @@ setlocal cindent
 setlocal cino=j1,(0,ws,Ws
 ```
 
-The critical setting is `cino=j1,(0,ws,Ws`. Here’s what each part does:
+The critical setting is `cino=j1,(0,ws,Ws`. Here's what each part does:
 
 - `j1`: Handle anonymous classes (including lambdas) with one level of indentation. This is the core fix; it tells Vim to treat lambda bodies like Java anonymous classes.
 - `(0`: Arguments in parentheses are not indented relative to the opening paren.
@@ -106,13 +106,13 @@ If you need further customization, common additions include:
 - `g{N}`: Indent C++ scope declarations (public, private) by N spaces.
 - `E{N}`: Add N spaces when opening braces are not followed by a value.
 
-Experiment with these values to match your team’s style guide. Run `:help cinoptions` in Vim for the full reference.
+Experiment with these values to match your team's style guide. Run `:help cinoptions` in Vim for the full reference.
 
 ## Testing Your Setup
 
 After updating your vimrc, reload it with `:source $MYVIMRC` or restart Vim. Then use `=` (the indent operator) on your lambda expressions to apply the new rules. Select the problematic section with `V` (line select) and press `=` to auto-indent.
 
-If indentation still doesn’t match expectations, verify that `cindent` is active (`:set cindent?`) and confirm your `cino` setting with `:set cino?`.
+If indentation still doesn't match expectations, verify that `cindent` is active (`:set cindent?`) and confirm your `cino` setting with `:set cino?`.
 
 ## 2026 Best Practices and Advanced Techniques
 

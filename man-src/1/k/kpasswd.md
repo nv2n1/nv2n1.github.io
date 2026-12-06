@@ -5,7 +5,7 @@ name: "kpasswd"
 section: "1"
 letter: "k"
 url: "/docs/linux/man/1-kpasswd/"
-description: "kpasswd – change a user’s Kerberos password"
+description: "kpasswd – change a user's Kerberos password"
 ---
 
 <p> kpasswd &#8211; change a user&#8217;s Kerberos password</p>

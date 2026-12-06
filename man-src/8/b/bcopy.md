@@ -4,7 +4,7 @@ name: "bcopy"
 section: "8"
 letter: "b"
 url: "/docs/linux/man/8-bcopy/"
-description: "bcopy – Bacula’s ‘Copy from tape’"
+description: "bcopy – Bacula's 'Copy from tape'"
 ---
 
 <p>&nbsp;<wbr>bcopy &#8211; Bacula&#8217;s&nbsp;<wbr>&#8216;Copy from tape&#8217;</p>

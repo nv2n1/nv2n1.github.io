@@ -26,7 +26,7 @@ description: "mongoc_read_prefs_t – A read preference abstraction"
 <dd>In most situations, operations read from among the nearest secondary members, but if no secondaries are available, operations read from the primary.</dd></dl>
 <dl COMPACT>
 <dt><code>MONGOC_READ_NEAREST</code></dt>
-<dd>Operations read from among the nearest members of the replica set, irrespective of the member’s type.</dd></dl>
+<dd>Operations read from among the nearest members of the replica set, irrespective of the member's type.</dd></dl>
 <h2>Tag Sets</h2>
 <p>Tag sets allow you to specify custom read preferences and write concerns so that your application can target operations to specific members. </p>
 <p> Custom read preferences and write concerns evaluate tags sets in different ways: read preferences consider the value of a tag when selecting a member to read from. while write concerns ignore the value of a tag to when selecting a member except to consider whether or not the value is unique. </p>

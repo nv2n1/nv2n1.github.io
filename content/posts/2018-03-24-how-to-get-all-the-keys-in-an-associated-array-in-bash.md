@@ -10,7 +10,7 @@ canonical: /how-to-get-all-the-keys-in-an-associated-array-in-bash/
 url: /how-to-get-all-the-keys-in-an-associated-array-in-bash/
 ---
 
-Bash associative arrays store key-value pairs, and you’ll often need to iterate over or collect just the keys. There are multiple approaches, each with different use cases.
+Bash associative arrays store key-value pairs, and you'll often need to iterate over or collect just the keys. There are multiple approaches, each with different use cases.
 
 ### Setting up an example
 
@@ -92,7 +92,7 @@ Output:
 
 ### Common pitfalls
 
-**Don’t use unquoted expansion:**
+**Don't use unquoted expansion:**
 
 ``` bash
 # Wrong: breaks on keys with spaces
@@ -101,9 +101,9 @@ for key in ${!aa[@]}; do
 done
 ```
 
-This would split “a b” into two separate iterations.
+This would split "a b" into two separate iterations.
 
-\**Don’t use \`*\` in array expansion:\*\*
+\**Don't use \`*\` in array expansion:\*\*
 
 ``` bash
 # Wrong: concatenates all keys into one string
@@ -114,11 +114,11 @@ This gives you a single string instead of an array, making it hard to process in
 
 **Use `[0]` indexing carefully:**
 
-Associative array indices aren’t numeric: don’t assume you can loop with numeric indices like `${aa[0]}`. Always use the key expansion `${!aa[@]}`.
+Associative array indices aren't numeric: don't assume you can loop with numeric indices like `${aa[0]}`. Always use the key expansion `${!aa[@]}`.
 
 ### Key ordering note
 
-Bash associative arrays don’t maintain insertion order. If you need keys in a specific sequence, you’ll need to sort them explicitly:
+Bash associative arrays don't maintain insertion order. If you need keys in a specific sequence, you'll need to sort them explicitly:
 
 ``` bash
 for key in $(printf '%s\n' "${!aa[@]}" | sort); do
@@ -130,7 +130,7 @@ The pattern `printf '%s\n' "${!aa[@]}" | sort` pipes each key to `sort`, which h
 
 ### Summary
 
-For most cases, iterate directly with `for key in "${!aa[@]}"`. It’s safe, readable, and handles edge cases. If you need the keys as a separate array for multiple operations, use `aakeys=("${!aa[@]}")` and always reference it with `"${aakeys[@]}"`.
+For most cases, iterate directly with `for key in "${!aa[@]}"`. It's safe, readable, and handles edge cases. If you need the keys as a separate array for multiple operations, use `aakeys=("${!aa[@]}")` and always reference it with `"${aakeys[@]}"`.
 
 ## 2026 Best Practices and Advanced Techniques
 

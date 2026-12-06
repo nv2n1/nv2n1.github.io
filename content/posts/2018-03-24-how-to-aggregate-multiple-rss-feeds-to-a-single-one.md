@@ -14,7 +14,7 @@ Aggregating multiple RSS feeds into a single source is essential for monitoring 
 
 ## Self-Hosted Feed Readers
 
-**Miniflux** is the modern standard for self-hosted feed aggregation. Written in Go, it’s lightweight, actively maintained, and provides a clean web interface plus REST API for programmatic access.
+**Miniflux** is the modern standard for self-hosted feed aggregation. Written in Go, it's lightweight, actively maintained, and provides a clean web interface plus REST API for programmatic access.
 
 Deploy with Docker:
 
@@ -168,7 +168,7 @@ for entry in all_entries:
 
 **Inoreader** is a commercial service with advanced aggregation, filtering, search, and team collaboration. No self-hosting required.
 
-FeedBurner is no longer recommended: it’s in maintenance mode with minimal support.
+FeedBurner is no longer recommended: it's in maintenance mode with minimal support.
 
 ## Choosing Your Approach
 

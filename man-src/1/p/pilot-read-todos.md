@@ -5,7 +5,7 @@ name: "pilot-read-todos"
 section: "1"
 letter: "p"
 url: "/docs/linux/man/1-pilot-read-todos/"
-description: "pilot-read-todos – Syncronize your Palm ToDo application’s database with your desktop machine."
+description: "pilot-read-todos – Syncronize your Palm ToDo application's database with your desktop machine."
 ---
 
 <p> pilot-read-todos &#8211; Syncronize your Palm ToDo application&#8217;s database with your desktop machine.</p>

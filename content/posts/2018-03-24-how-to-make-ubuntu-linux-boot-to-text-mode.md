@@ -86,7 +86,7 @@ To revert the GRUB change, remove `text` from `GRUB_CMDLINE_LINUX`, then run `su
 
 ## Checking your display manager
 
-If you’re using the GRUB method but still boot to the GUI, your display manager may be starting anyway. Check which one is active:
+If you're using the GRUB method but still boot to the GUI, your display manager may be starting anyway. Check which one is active:
 
 ``` bash
 systemctl status display-manager
@@ -102,13 +102,13 @@ Or whichever manager you have installed.
 
 ## SSH access without display manager
 
-If you’re managing a remote Ubuntu system, you don’t need to change the boot target. Keep the GUI running and just use SSH:
+If you're managing a remote Ubuntu system, you don't need to change the boot target. Keep the GUI running and just use SSH:
 
 ``` bash
 ssh user@hostname
 ```
 
-This gives you text mode access without affecting the server’s graphical environment, which may still be useful for local console work or troubleshooting.
+This gives you text mode access without affecting the server's graphical environment, which may still be useful for local console work or troubleshooting.
 
 ## Related Linux Commands
 

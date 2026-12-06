@@ -10,11 +10,11 @@ canonical: /how-to-send-post-request-in-javascript/
 url: /how-to-send-post-request-in-javascript/
 ---
 
-Sending POST requests from client-side JavaScript is a common task, and you have several modern options. The approach you choose depends on your project’s dependencies and browser support requirements.
+Sending POST requests from client-side JavaScript is a common task, and you have several modern options. The approach you choose depends on your project's dependencies and browser support requirements.
 
 ## Fetch API (Recommended for Modern Projects)
 
-The Fetch API is the modern standard and requires no external library. It’s built into all current browsers and handles JSON by default:
+The Fetch API is the modern standard and requires no external library. It's built into all current browsers and handles JSON by default:
 
 ``` javascript
 fetch("/fileview", {
@@ -98,7 +98,7 @@ Install Axios via npm: `npm install axios`
 
 ## jQuery.post() (Legacy)
 
-If you’re maintaining older code with jQuery already included, the `.post()` method still works:
+If you're maintaining older code with jQuery already included, the `.post()` method still works:
 
 ``` javascript
 $.post("/fileview", { file: filename }, function(data) {
@@ -112,13 +112,13 @@ However, jQuery is rarely added to new projects today.
 
 ## Key Considerations
 
-**Error Handling**: Fetch doesn’t reject on HTTP error status codes (4xx, 5xx): you must check `response.ok` or `response.status`. Axios rejects the promise automatically, making it easier to catch errors.
+**Error Handling**: Fetch doesn't reject on HTTP error status codes (4xx, 5xx): you must check `response.ok` or `response.status`. Axios rejects the promise automatically, making it easier to catch errors.
 
-**Content-Type**: Always explicitly set the `Content-Type` header when sending JSON to avoid issues with some servers. Fetch defaults to `application/x-www-form-urlencoded` if you don’t set it.
+**Content-Type**: Always explicitly set the `Content-Type` header when sending JSON to avoid issues with some servers. Fetch defaults to `application/x-www-form-urlencoded` if you don't set it.
 
 **CORS**: Browser same-origin policy applies to all methods. If your POST target is on a different domain, the server must send appropriate CORS headers.
 
-**Request Timeout**: Fetch doesn’t have built-in timeout support. Use `AbortController` for timeout behavior:
+**Request Timeout**: Fetch doesn't have built-in timeout support. Use `AbortController` for timeout behavior:
 
 ``` javascript
 const controller = new AbortController();
@@ -139,7 +139,7 @@ fetch("/fileview", {
 
 Axios handles timeouts natively: `axios.post(url, data, { timeout: 5000 })`
 
-**Recommendation**: Use Fetch for new projects: it’s a standard API with no dependencies. Choose Axios if you’re already using it or need its convenience features. Avoid jQuery.post() for new code.
+**Recommendation**: Use Fetch for new projects: it's a standard API with no dependencies. Choose Axios if you're already using it or need its convenience features. Avoid jQuery.post() for new code.
 
 ## 2026 Best Practices and Advanced Techniques
 

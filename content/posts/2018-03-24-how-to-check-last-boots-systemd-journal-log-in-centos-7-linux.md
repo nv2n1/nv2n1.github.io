@@ -10,11 +10,11 @@ canonical: /how-to-check-last-boots-systemd-journal-log-in-centos-7-linux/
 url: /how-to-check-last-boots-systemd-journal-log-in-centos-7-linux/
 ---
 
-The command `journalctl -b -1` should show the previous boot’s journal, but on many systems it returns:
+The command `journalctl -b -1` should show the previous boot's journal, but on many systems it returns:
 
     Failed to look up boot -1: No such boot ID in journal
 
-This happens because persistent journal storage isn’t enabled by default. Without it, journald only keeps logs in volatile memory (`/run/log/journal`), which gets cleared on shutdown.
+This happens because persistent journal storage isn't enabled by default. Without it, journald only keeps logs in volatile memory (`/run/log/journal`), which gets cleared on shutdown.
 
 ## Enable Persistent Journal Storage
 
@@ -132,7 +132,7 @@ This command shows the actual disk consumption and the configured limits. On sys
 
 ## 2026 Best Practices and Advanced Techniques
 
-For Viewing the Previous Boot’s systemd Journal on CentOS 7, understanding both the fundamentals and modern practices ensures you can work efficiently and avoid common pitfalls. This guide extends the core article with practical advice for 2026 workflows.
+For Viewing the Previous Boot's systemd Journal on CentOS 7, understanding both the fundamentals and modern practices ensures you can work efficiently and avoid common pitfalls. This guide extends the core article with practical advice for 2026 workflows.
 
 ## Troubleshooting and Debugging
 

@@ -47,7 +47,7 @@ For UEFI systems:
 sudo grub2-mkconfig -o /etc/grub2-efi.cfg
 ```
 
-If you’re unsure which to use, run the firmware check above and use the corresponding command.
+If you're unsure which to use, run the firmware check above and use the corresponding command.
 
 ## Debian and Ubuntu
 
@@ -59,7 +59,7 @@ sudo update-grub
 
 This is the recommended approach on Debian/Ubuntu systems. It detects your firmware type and kernel setup, then updates the appropriate configuration file.
 
-For manual regeneration on Debian/Ubuntu (note: no “2” in the command name):
+For manual regeneration on Debian/Ubuntu (note: no "2" in the command name):
 
 ``` bash
 sudo grub-mkconfig -o /boot/grub/grub.cfg
@@ -120,7 +120,7 @@ sudo grep -A 5 "^menuentry 'CentOS" /etc/grub2.cfg
 
 ## Troubleshooting
 
-**“grub2-mkconfig: command not found”**
+**"grub2-mkconfig: command not found"**
 
 Install GRUB2 tools for your distribution:
 

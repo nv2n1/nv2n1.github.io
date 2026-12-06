@@ -26,15 +26,15 @@ These are ideal for diagrams, documentation, and architectural drawings since th
 
 **Freepik** provides both free and premium server photography. Filter by license to find images suitable for your use case: check attribution requirements before publishing.
 
-**Unsplash** and **Pexels** both host high-quality data center and server room photos under permissive licenses (typically CC0 or similar). Search for “data center,” “server room,” or “server rack” to find relevant shots.
+**Unsplash** and **Pexels** both host high-quality data center and server room photos under permissive licenses (typically CC0 or similar). Search for "data center," "server room," or "server rack" to find relevant shots.
 
-**Google’s Data Center Gallery** lets you view actual Google infrastructure. While not all images are free for reuse, it’s useful for understanding real-world server environments and can inspire architectural decisions or documentation design.
+**Google's Data Center Gallery** lets you view actual Google infrastructure. While not all images are free for reuse, it's useful for understanding real-world server environments and can inspire architectural decisions or documentation design.
 
 ### OpenStack and Cloud Provider Images
 
 If you need server images for actual infrastructure provisioning rather than visual assets:
 
-**OpenStack public clouds** offer pre-built OS images (Ubuntu, Debian, CentOS, etc.) at no cost. Check your cloud provider’s image library directly.
+**OpenStack public clouds** offer pre-built OS images (Ubuntu, Debian, CentOS, etc.) at no cost. Check your cloud provider's image library directly.
 
 **AWS**, **Azure**, and **DigitalOcean** all provide free tier eligibility with standard Linux distributions. You can download these images or use them directly without purchasing.
 
@@ -44,10 +44,10 @@ If you need server images for actual infrastructure provisioning rather than vis
 
 - Always verify the license before using images commercially or in public-facing content
 - For technical documentation, SVG icons work better than raster images: they remain crisp at any scale
-- If you’re documenting infrastructure, consider using **Graphviz** or **draw.io** to generate consistent diagrams programmatically rather than relying on static images
+- If you're documenting infrastructure, consider using **Graphviz** or **draw.io** to generate consistent diagrams programmatically rather than relying on static images
 - For system architecture diagrams, **PlantUML** or **Mermaid** can generate diagrams from text, making version control easier
 
-Choose based on your actual need: vector graphics for clean, scalable diagrams; photography for visual storytelling or blog headers; and actual cloud images if you’re deploying real infrastructure.
+Choose based on your actual need: vector graphics for clean, scalable diagrams; photography for visual storytelling or blog headers; and actual cloud images if you're deploying real infrastructure.
 
 ## Quick Reference
 

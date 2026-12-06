@@ -28,7 +28,7 @@ This handles the most common case: decoding URL-encoded strings where spaces bec
 
 ## Handling Different Encoding Standards
 
-By default, `unquote()` assumes UTF-8 encoding. If you’re dealing with different character encodings, specify the `encoding` parameter:
+By default, `unquote()` assumes UTF-8 encoding. If you're dealing with different character encodings, specify the `encoding` parameter:
 
 ``` python
 from urllib.parse import unquote
@@ -59,7 +59,7 @@ print(decoded_params)
 # Output: {'q': ['hello world'], 'filter': ['tech&news']}
 ```
 
-This approach is safer than decoding the entire URL at once, since the scheme and domain shouldn’t contain encoded characters.
+This approach is safer than decoding the entire URL at once, since the scheme and domain shouldn't contain encoded characters.
 
 ## Working with Plus Signs
 

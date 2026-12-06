@@ -14,7 +14,7 @@ LVM (Logical Volume Manager) lets you combine multiple physical disks into flexi
 
 ## Prerequisites
 
-This assumes you have two or more unformatted disk devices available. In this example, we’ll use `/dev/sdb` and `/dev/sdc`. Identify your disks using:
+This assumes you have two or more unformatted disk devices available. In this example, we'll use `/dev/sdb` and `/dev/sdc`. Identify your disks using:
 
 ``` bash
 lsblk
@@ -84,7 +84,7 @@ Output will show device name, size, and allocation status.
 
 ## Create the Volume Group
 
-Combine the physical volumes into a single volume group. We’ll call it `vg_xen`:
+Combine the physical volumes into a single volume group. We'll call it `vg_xen`:
 
 ``` bash
 sudo vgcreate vg_xen /dev/sdb1 /dev/sdc1
@@ -96,7 +96,7 @@ Check the new volume group:
 sudo vgs
 ```
 
-You’ll see the total size (sum of both physical volumes minus LVM metadata overhead), free space, and extent information.
+You'll see the total size (sum of both physical volumes minus LVM metadata overhead), free space, and extent information.
 
 ## Activate the Volume Group
 

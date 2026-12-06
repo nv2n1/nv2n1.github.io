@@ -4,7 +4,7 @@ name: "collectd-exec"
 section: "5"
 letter: "c"
 url: "/docs/linux/man/5-collectd-exec/"
-description: "collectd-exec – Documentation of collectd’s \"exec plugin\""
+description: "collectd-exec – Documentation of collectd's \"exec plugin\""
 ---
 
 <p>collectd-exec &#8211; Documentation of collectd&#8217;s &quot;exec plugin&quot;</p>

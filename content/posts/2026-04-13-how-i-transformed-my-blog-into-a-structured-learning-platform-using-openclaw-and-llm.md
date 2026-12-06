@@ -21,7 +21,7 @@ Systutorials.com had accumulated 1,383 posts over years, but the organization wa
 - **Navigation:** Difficult for visitors to discover related posts
 - **Maintenance:** Hard to identify gaps and opportunities for improvement
 
-I knew I needed to reorganize the site, but manually organizing 1,383 posts seemed overwhelming. That’s where OpenClaw and LLMs came in.
+I knew I needed to reorganize the site, but manually organizing 1,383 posts seemed overwhelming. That's where OpenClaw and LLMs came in.
 
 ### My Approach
 
@@ -33,7 +33,7 @@ I broke the transformation into three phases:
 
 ### Phase 1: Content Extension
 
-This was the biggest challenge. I needed to extend 1,363 posts to meet the 500-word threshold. Doing this manually would have taken months. Instead, I wrote a script using OpenClaw’s API access and LLM capabilities.
+This was the biggest challenge. I needed to extend 1,363 posts to meet the 500-word threshold. Doing this manually would have taken months. Instead, I wrote a script using OpenClaw's API access and LLM capabilities.
 
 The process looked like this:
 
@@ -42,7 +42,7 @@ The process looked like this:
 - **Content Generation:** Generate topic-specific sections (best practices, troubleshooting, advanced topics)
 - **Quality Control:** Verify each post meets 500-word target before marking complete
 
-I learned a key lesson here: topic-specific content beats generic filler every time. Instead of adding boilerplate text, I had the LLM generate relevant additions for each post’s actual subject matter. This made the extensions genuinely valuable to readers.
+I learned a key lesson here: topic-specific content beats generic filler every time. Instead of adding boilerplate text, I had the LLM generate relevant additions for each post's actual subject matter. This made the extensions genuinely valuable to readers.
 
 The results were impressive:
 
@@ -78,8 +78,8 @@ Hubs solve the discoverability problem. A visitor interested in machine learning
 
 LLMs excel at content extension and topic analysis when you provide clear instructions. The key is specificity:
 
-- **Clear Prompts:** Don’t just say “extend content”: specify what to add
-- **Context Awareness:** Understand the post’s topic before generating extensions
+- **Clear Prompts:** Don't just say "extend content": specify what to add
+- **Context Awareness:** Understand the post's topic before generating extensions
 - **Quality Thresholds:** Minimum word counts prevent thin, low-value content
 
 #### OpenClaw Integration
@@ -109,9 +109,9 @@ The transformation delivered significant improvements across the board:
 
 This was accomplished through about 7 hours of automated work, with OpenClaw and the LLM doing the heavy lifting. The foundation is now solid.
 
-### What’s Next
+### What's Next
 
-The infrastructure is in place, but there’s always room for improvement:
+The infrastructure is in place, but there's always room for improvement:
 
 - **Learning Path Refinement:** Add curated progression paths within academies
 - **Interactive Elements:** Quizzes, code challenges, and hands-on exercises
@@ -122,6 +122,6 @@ The infrastructure is in place, but there’s always room for improvement:
 
 Using OpenClaw and LLMs transformed systutorials.com from a disorganized archive into a structured learning platform. The key lesson: treat content quality and discoverability as continuous improvement processes, not one-time projects.
 
-With the right tools and a systematic approach, even large archives can be systematically improved while maintaining content integrity. The combination of OpenClaw’s automation capabilities and LLMs’ content understanding made this transformation feasible in hours rather than months.
+With the right tools and a systematic approach, even large archives can be systematically improved while maintaining content integrity. The combination of OpenClaw's automation capabilities and LLMs' content understanding made this transformation feasible in hours rather than months.
 
-If you’re facing similar challenges with a large content archive, I hope this experience helps you see what’s possible. The tools exist: you just need a structured approach to use them effectively.
+If you're facing similar challenges with a large content archive, I hope this experience helps you see what's possible. The tools exist: you just need a structured approach to use them effectively.

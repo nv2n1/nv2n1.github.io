@@ -10,11 +10,11 @@ canonical: /how-to-upgrade-packages-installed-by-elpa-in-emacs/
 url: /how-to-upgrade-packages-installed-by-elpa-in-emacs/
 ---
 
-ELPA (Emacs Lisp Package Archive) packages receive regular updates. Keeping your packages current ensures you have the latest features and bug fixes. Here’s how to upgrade ELPA packages in Emacs.
+ELPA (Emacs Lisp Package Archive) packages receive regular updates. Keeping your packages current ensures you have the latest features and bug fixes. Here's how to upgrade ELPA packages in Emacs.
 
 ## Interactive Upgrade (Recommended)
 
-Use Emacs’s built-in package manager:
+Use Emacs's built-in package manager:
 
 1.  Open the package list: `M-x list-packages`
 2.  Press **U** to mark all upgradable packages

@@ -32,7 +32,7 @@ dependencies {
 }
 ```
 
-If you’re managing dependencies manually, download the JAR from the MySQL website and place it in `WEB-INF/lib/`, then restart your application server.
+If you're managing dependencies manually, download the JAR from the MySQL website and place it in `WEB-INF/lib/`, then restart your application server.
 
 ## Direct Connections: Learning Only
 
@@ -73,11 +73,11 @@ This approach works but is unsuitable for production. Creating a new connection 
 %>
 ```
 
-This is acceptable for educational purposes or trivial scripts, but don’t use it in any application handling real traffic.
+This is acceptable for educational purposes or trivial scripts, but don't use it in any application handling real traffic.
 
 ## Connection Pooling with Tomcat JNDI
 
-Connection pooling reuses connections across requests, eliminating the overhead of establishing new connections. Tomcat’s built-in pooling via JNDI is reliable and requires no additional dependencies.
+Connection pooling reuses connections across requests, eliminating the overhead of establishing new connections. Tomcat's built-in pooling via JNDI is reliable and requires no additional dependencies.
 
 Configure the datasource in `$CATALINA_BASE/conf/context.xml` or in an application-specific context file:
 
@@ -220,17 +220,17 @@ Use a proper logging framework like SLF4J with Logback in production rather than
 
 ## Connection Pool Monitoring
 
-Monitor your pool’s health in production. Tomcat exposes pool statistics via JMX. Check for:
+Monitor your pool's health in production. Tomcat exposes pool statistics via JMX. Check for:
 
 - High `numActive` (connections in use): May indicate a connection leak or insufficient pool size
-- Low `numIdle` (idle connections): Increase `maxTotal` if you’re regularly hitting limits
+- Low `numIdle` (idle connections): Increase `maxTotal` if you're regularly hitting limits
 - High wait times: Increase pool size or optimize slow queries
 
 Use a monitoring tool like Prometheus with the Tomcat JMX exporter to track these metrics over time.
 
 ## Alternative: HikariCP
 
-For applications requiring advanced pooling features or better performance, use HikariCP instead of Tomcat’s pooling:
+For applications requiring advanced pooling features or better performance, use HikariCP instead of Tomcat's pooling:
 
 ``` xml
 <dependency>
@@ -279,4 +279,4 @@ Then call the DAO from a servlet and forward the result to JSP for rendering.
 
 ## Summary
 
-Use connection pooling for all production systems: either Tomcat’s built-in JNDI pooling or HikariCP. Always use `PreparedStatement` for any query with parameters. Enable SSL/TLS and proper timeout settings. Log errors rather than exposing them to clients. For new projects, avoid embedding JDBC in JSP; separate data access into a DAO layer or use a modern ORM framework.
+Use connection pooling for all production systems: either Tomcat's built-in JNDI pooling or HikariCP. Always use `PreparedStatement` for any query with parameters. Enable SSL/TLS and proper timeout settings. Log errors rather than exposing them to clients. For new projects, avoid embedding JDBC in JSP; separate data access into a DAO layer or use a modern ORM framework.

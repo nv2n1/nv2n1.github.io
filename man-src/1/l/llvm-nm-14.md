@@ -5,15 +5,15 @@ name: "llvm-nm-14"
 section: "1"
 letter: "l"
 url: "/docs/linux/man/1-llvm-nm-14/"
-description: "llvm-nm – list LLVM bitcode and object file’s symbol table"
+description: "llvm-nm – list LLVM bitcode and object file's symbol table"
 ---
 
 <p> llvm-nm &#8211; list LLVM bitcode and object file&#8217;s symbol table </p>
 <h2>SYNOPSIS</h2>
-<p> <code>llvm-nm</code> [<i>options</i>] [<i>filenames…</i>]</p>
+<p> <code>llvm-nm</code> [<i>options</i>] [<i>filenames...</i>]</p>
 <h2>DESCRIPTION</h2>
 <p> The <code>llvm-nm</code> utility lists the names of symbols from LLVM bitcode files, object files, and archives. Each symbol is listed along with some simple information about its provenance. If no filename is specified, <i>a.out</i> is used as the input. If <i>&#8211;</i> is used as a filename, <code>llvm-nm</code> will read a file from its standard input stream. </p>
-<p> <code>llvm-nm</code>’s default output format is the traditional BSD <code>nm</code> output format. Each such output record consists of an (optional) 8-digit hexadecimal address, followed by a type code character, followed by a name, for each symbol. One record is printed per line; fields are separated by spaces. When the address is omitted, it is replaced by 8 spaces. </p>
+<p> <code>llvm-nm</code>'s default output format is the traditional BSD <code>nm</code> output format. Each such output record consists of an (optional) 8-digit hexadecimal address, followed by a type code character, followed by a name, for each symbol. One record is printed per line; fields are separated by spaces. When the address is omitted, it is replaced by 8 spaces. </p>
 <p> The supported type code characters are as follows. Where both lower and upper-case characters are listed for the same meaning, a lower-case character represents a local symbol, whilst an upper-case character represents a global (external) symbol: </p>
 <p> a, A Absolute symbol. </p>
 <p> b, B Uninitialized data (bss) object. </p>
@@ -35,7 +35,7 @@ description: "llvm-nm – list LLVM bitcode and object file’s symbol table"
 <p> W Defined weak symbol other than an ELF object symbol. This definition will only be used if no regular definitions exist in a link. If multiple weak definitions and no regular definitions exist, one of the weak definitions will be used. </p>
 <p> &#8211; Mach-O: N_STAB symbol. </p>
 <p> ? Something unrecognizable. </p>
-<p> Because LLVM bitcode files typically contain objects that are not considered to have addresses until they are linked into an executable image or dynamically compiled “just-in-time”, <code>llvm-nm</code> does not print an address for any symbol in an LLVM bitcode file, even symbols which are defined in the bitcode file.</p>
+<p> Because LLVM bitcode files typically contain objects that are not considered to have addresses until they are linked into an executable image or dynamically compiled "just-in-time", <code>llvm-nm</code> does not print an address for any symbol in an LLVM bitcode file, even symbols which are defined in the bitcode file.</p>
 <h2>OPTIONS</h2>
 <dl>
 <dt><code>-B</code></dt>
@@ -59,13 +59,13 @@ description: "llvm-nm – list LLVM bitcode and object file’s symbol table"
 <dt><code>-m</code></dt>
 <dd> Use Darwin format. Alias for <code>&#8211;format=darwin</code>.</dd>
 <dt><code>&#8211;no-demangle</code></dt>
-<dd> Don’t demangle symbol names. This is the default.</dd>
+<dd> Don't demangle symbol names. This is the default.</dd>
 <dt><code>&#8211;no-llvm-bc</code></dt>
 <dd> Disable the LLVM bitcode reader.</dd>
 <dt><code>&#8211;no-sort, -p</code></dt>
 <dd> Show symbols in the order encountered.</dd>
 <dt><code>&#8211;no-weak</code></dt>
-<dd> Don’t print weak symbols.</dd>
+<dd> Don't print weak symbols.</dd>
 <dt><code>&#8211;numeric-sort, -n, -v</code></dt>
 <dd> Sort symbols by address.</dd>
 <dt><code>&#8211;portability, -P</code></dt>
@@ -77,7 +77,7 @@ description: "llvm-nm – list LLVM bitcode and object file’s symbol table"
 <dt><code>&#8211;print-size, -S</code></dt>
 <dd> Show symbol size as well as address (not applicable for Mach-O).</dd>
 <dt><code>&#8211;quiet</code></dt>
-<dd> Suppress ‘no symbols’ diagnostic.</dd>
+<dd> Suppress 'no symbols' diagnostic.</dd>
 <dt><code>&#8211;radix=&lt;RADIX&gt;, -t</code></dt>
 <dd> Specify the radix of the symbol address(es). Values accepted are <i>d</i> (decimal), <i>x</i> (hexadecimal) and <i>o</i> (octal).</dd>
 <dt><code>&#8211;reverse-sort, -r</code></dt>

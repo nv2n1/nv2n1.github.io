@@ -10,25 +10,25 @@ canonical: /how-to-change-config_hz-parameter-for-linux-kernel/
 url: /how-to-change-config_hz-parameter-for-linux-kernel/
 ---
 
-CONFIG_HZ sets the kernel’s internal timer interrupt frequency (measured in Hz). This determines how often the kernel’s scheduler runs and how fine-grained process preemption can be. The default value is typically 250 Hz on most distributions, though some set it to 1000 Hz for lower latency workloads.
+CONFIG_HZ sets the kernel's internal timer interrupt frequency (measured in Hz). This determines how often the kernel's scheduler runs and how fine-grained process preemption can be. The default value is typically 250 Hz on most distributions, though some set it to 1000 Hz for lower latency workloads.
 
 Higher CONFIG_HZ values (like 1000 Hz) reduce scheduling latency and improve responsiveness for interactive tasks, but increase CPU overhead and power consumption. Lower values (100 Hz) reduce overhead but increase latency. Real-time and embedded systems often tune this parameter based on workload requirements.
 
 ## Checking Current CONFIG_HZ
 
-First, determine your kernel’s current CONFIG_HZ setting:
+First, determine your kernel's current CONFIG_HZ setting:
 
 ``` bash
 cat /boot/config-$(uname -r) | grep CONFIG_HZ
 ```
 
-On many systems, you can also infer it from the kernel’s timer interrupt frequency:
+On many systems, you can also infer it from the kernel's timer interrupt frequency:
 
 ``` bash
 grep "^CONFIG_HZ" /boot/config-$(uname -r)
 ```
 
-If the config file isn’t available, check the running kernel’s jiffy rate:
+If the config file isn't available, check the running kernel's jiffy rate:
 
 ``` bash
 dmesg | grep -i "HZ"
@@ -36,7 +36,7 @@ dmesg | grep -i "HZ"
 
 ## Rebuilding the Kernel
 
-Changing CONFIG_HZ requires recompiling the kernel: there’s no runtime adjustment. Here’s the process:
+Changing CONFIG_HZ requires recompiling the kernel: there's no runtime adjustment. Here's the process:
 
 ### 1. Obtain Kernel Sources
 

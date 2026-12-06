@@ -10,7 +10,7 @@ canonical: /how-to-add-google-as-the-search-engine-in-firefox-on-linux-mint/
 url: /how-to-add-google-as-the-search-engine-in-firefox-on-linux-mint/
 ---
 
-Firefox ships with several search engines pre-configured, but the default varies by region and Mozilla’s partnerships. If you want Google as your primary search engine on Linux Mint, the process is straightforward. Background on why Mint omits Google by default: see [adding Google to Firefox on Linux Mint](/how-to-add-google-to-firefox-in-linux-mint-as-default-search-engine/).
+Firefox ships with several search engines pre-configured, but the default varies by region and Mozilla's partnerships. If you want Google as your primary search engine on Linux Mint, the process is straightforward. Background on why Mint omits Google by default: see [adding Google to Firefox on Linux Mint](/how-to-add-google-to-firefox-in-linux-mint-as-default-search-engine/).
 
 ## Access Firefox Search Settings
 
@@ -18,42 +18,42 @@ Open Firefox and navigate to `about:preferences#search` in the address bar, or g
 
 ## Set Google as Default
 
-Under the “Default Search Engine” section, you’ll see a dropdown menu. Click it and select **Google** from the list. If Google isn’t visible, it likely means your Firefox build doesn’t have it pre-installed: you’ll need to add it manually (see below).
+Under the "Default Search Engine" section, you'll see a dropdown menu. Click it and select **Google** from the list. If Google isn't visible, it likely means your Firefox build doesn't have it pre-installed: you'll need to add it manually (see below).
 
 Firefox will immediately apply this change, and all searches from the address bar and search box will use Google.
 
 ## Add Google Manually (If Needed)
 
-If Google doesn’t appear in your search engine list:
+If Google doesn't appear in your search engine list:
 
 1.  Visit `google.com` in a new tab
 2.  Click the address bar and look for a search engine icon (usually appears on the right side of the address bar)
-3.  Click the icon and select **“Add”** when prompted
+3.  Click the icon and select **"Add"** when prompted
 4.  Return to `about:preferences#search` and set Google as default
 
-Some Linux Mint installations use privacy-focused defaults like DuckDuckGo or Startpage. If you prefer Google’s search capabilities despite privacy trade-offs, this method overrides those defaults.
+Some Linux Mint installations use privacy-focused defaults like DuckDuckGo or Startpage. If you prefer Google's search capabilities despite privacy trade-offs, this method overrides those defaults.
 
 ## Manage Search Shortcuts
 
-While you’re in the search settings, you can configure search keywords for quick searching. For example:
+While you're in the search settings, you can configure search keywords for quick searching. For example:
 
-- Click the three-dot menu next to any search engine and select **“Edit”**
+- Click the three-dot menu next to any search engine and select **"Edit"**
 - Assign a keyword (e.g., `g` for Google, `w` for Wikipedia)
 - Then type `g linux tutorials` in the address bar to search Google directly without navigating there first
 
 ## Remove Other Search Engines
 
-If you want a cleaner setup, remove search engines you don’t use:
+If you want a cleaner setup, remove search engines you don't use:
 
 1.  Go to `about:preferences#search`
-2.  Hover over any engine under “One-Click Search Engines”
+2.  Hover over any engine under "One-Click Search Engines"
 3.  Click the **X** button to remove it
 
 The default search engine cannot be deleted, only changed.
 
 ## Verify Your Changes Persist
 
-Search settings sync across devices if you’re logged into a Firefox Account. If you’re not syncing, your preferences stay local to that profile. Test by searching from the address bar: results should come from Google immediately.
+Search settings sync across devices if you're logged into a Firefox Account. If you're not syncing, your preferences stay local to that profile. Test by searching from the address bar: results should come from Google immediately.
 
 ## Related Linux Commands
 

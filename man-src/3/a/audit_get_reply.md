@@ -5,7 +5,7 @@ name: "audit_get_reply"
 section: "3"
 letter: "a"
 url: "/docs/linux/man/3-audit_get_reply/"
-description: "audit_get_reply – Get the audit system’s reply"
+description: "audit_get_reply – Get the audit system's reply"
 ---
 
 <p> audit_get_reply &#8211; Get the audit system&#8217;s reply</p>

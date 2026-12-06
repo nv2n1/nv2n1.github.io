@@ -57,7 +57,7 @@ $sref-&gt;$ *;
 <p> On 64-bit platforms, the internal array functions now use 64-bit offsets, allowing Perl arrays to hold more than 2**31 elements, if you have the memory available. </p>
 <p> The regular expression engine now supports strings longer than 2**31 characters. [perl #112790, #116907] </p>
 <p> The functions PerlIO_get_bufsiz, PerlIO_get_cnt, PerlIO_set_cnt and PerlIO_set_ptrcnt now have SSize_t, rather than int, return values and parameters.</p>
-<h3>use locale now works on UTF-8 locales</h3>
+<h3>use locale now works on UTF-8 locales</h3>
 <p> Until this release, only single-byte locales, such as the ISO 8859 series were supported. Now, the increasingly common multi-byte UTF-8 locales are also supported. A UTF-8 locale is one in which the character set is Unicode and the encoding is UTF-8. The POSIX <tt>&quot;LC_CTYPE&quot;</tt> category operations (case changing (like <tt>&quot;lc()&quot;</tt>, <tt>&quot;</tt>\U&quot;</code>), and character classification (<code>&quot;\w&quot;</code>, <code>&quot;\D&quot;</code>, <code>&quot;qr/[[:punct:]]/&quot;</code>)) under such a locale work just as if not under locale, but instead as if under <code>&quot;use feature &#8216;unicode_strings&#8217;&quot;</code>, except taint rules are followed. Sorting remains by code point order in this release. [perl #56820].  </p>
 <h3>use locale now compiles on systems without locale ability</h3>
 <p> Previously doing this caused the program to not compile. Within its scope the program behaves as if in the ``C&#8217;&#8216; locale. Thus programs written for platforms that support locales can run on locale-less platforms without change. Attempts to change the locale away from the ``C&#8217;&#8216; locale will, of course, fail.  </p>

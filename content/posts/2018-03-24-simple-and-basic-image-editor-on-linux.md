@@ -19,16 +19,16 @@ sudo dnf install pinta        # Fedora
 sudo apt install pinta        # Ubuntu
 ```
 
-Pinta provides a clean interface with layers, effects, and adjustment tools. It’s modeled after Paint.NET and is ideal for screenshots, simple compositions, and quick photo adjustments. Key features include unlimited undo history, layer support, and over 35 adjustment and effect tools.
+Pinta provides a clean interface with layers, effects, and adjustment tools. It's modeled after Paint.NET and is ideal for screenshots, simple compositions, and quick photo adjustments. Key features include unlimited undo history, layer support, and over 35 adjustment and effect tools.
 
-## KolourPaint: KDE’s Paint Application
+## KolourPaint: KDE's Paint Application
 
 ```wp-block-code
 sudo dnf install kolourpaint   # Fedora
 sudo apt install kolourpaint   # Ubuntu
 ```
 
-A straightforward raster image editor that’s perfect for quick image manipulation tasks like cropping, resizing, adding text, and basic drawing. Lighter than Pinta with fewer features but faster to launch.
+A straightforward raster image editor that's perfect for quick image manipulation tasks like cropping, resizing, adding text, and basic drawing. Lighter than Pinta with fewer features but faster to launch.
 
 ## Nomacs: Fast Image Viewer with Editing
 

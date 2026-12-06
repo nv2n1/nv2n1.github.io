@@ -4,7 +4,7 @@ name: "backup-manager-purge"
 section: "8"
 letter: "b"
 url: "/docs/linux/man/8-backup-manager-purge/"
-description: "backup-manager-purge – backup-manager’s wrapper for outdating files"
+description: "backup-manager-purge – backup-manager's wrapper for outdating files"
 ---
 
 <p>backup-manager-purge &#8211; backup-manager&#8217;s wrapper for outdating files</p>

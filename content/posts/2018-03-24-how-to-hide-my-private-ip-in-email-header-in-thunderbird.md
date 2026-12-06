@@ -17,20 +17,20 @@ For example, you might see:
     Received: from [192.168.1.2] (example.com [1.2.3.4])
         by mail.example.com (Postfix) with ESMTPSA id 92CD297DEA;
 
-The `[192.168.1.2]` is your private IP leaking through. The public IP (`1.2.3.4`) is expected and fine: that’s what the server actually sees. But the private IP shouldn’t be there.
+The `[192.168.1.2]` is your private IP leaking through. The public IP (`1.2.3.4`) is expected and fine: that's what the server actually sees. But the private IP shouldn't be there.
 
 ## Why This Happens
 
-When Thunderbird connects to your SMTP server, it sends an HELO or EHLO command that includes a hostname or IP address. If Thunderbird can’t determine a proper hostname, it sends your local IP address instead. The mail server then includes this in the Received header of outgoing messages.
+When Thunderbird connects to your SMTP server, it sends an HELO or EHLO command that includes a hostname or IP address. If Thunderbird can't determine a proper hostname, it sends your local IP address instead. The mail server then includes this in the Received header of outgoing messages.
 
 ## The Fix
 
-You need to configure Thunderbird’s HELO argument to use something generic instead of your real IP. Access Thunderbird’s configuration directly:
+You need to configure Thunderbird's HELO argument to use something generic instead of your real IP. Access Thunderbird's configuration directly:
 
 1.  Go to **Preferences** (or **Settings** on Linux) → **Advanced** → **General**
 2.  Click the **Config Editor** button
 3.  Search for `mail.smtpserver.default.hello_argument`
-4.  If the preference doesn’t exist, right-click in the list and select **New** → **String**
+4.  If the preference doesn't exist, right-click in the list and select **New** → **String**
 5.  Set the value to `localhost`
 
 After this change, your headers will look like:
@@ -50,21 +50,21 @@ If you have multiple SMTP servers configured, the preference key changes. Instea
 - `mail.smtpserver.smtp1.hello_argument`
 - `mail.smtpserver.smtp2.hello_argument`
 
-You can find the exact key by searching for `smtpserver` in the config editor and identifying your server’s ID.
+You can find the exact key by searching for `smtpserver` in the config editor and identifying your server's ID.
 
 ## Alternative Values
 
-You don’t have to use `localhost`. Other options include:
+You don't have to use `localhost`. Other options include:
 
 - `localhost`: Generic, widely accepted
 - `mail.example.com`: If you own a domain (more convincing but less private)
 - Any FQDN that resolves to something reasonable
 
-Using `localhost` is usually the safest bet. It’s a valid hostname that doesn’t leak information about your network or location.
+Using `localhost` is usually the safest bet. It's a valid hostname that doesn't leak information about your network or location.
 
 ## Verify the Change
 
-Send a test email to an address you can access (like Gmail), and check the full headers to confirm the private IP no longer appears. Most webmail providers show raw headers in a “Show original” or “View message source” option.
+Send a test email to an address you can access (like Gmail), and check the full headers to confirm the private IP no longer appears. Most webmail providers show raw headers in a "Show original" or "View message source" option.
 
 This change applies immediately in Thunderbird 91 and later. Earlier versions may require a restart.
 

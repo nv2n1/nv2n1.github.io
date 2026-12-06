@@ -10,7 +10,7 @@ canonical: /how-to-convert-tiff-images-from-rgb-color-to-cmyk-color-on-linux/
 url: /how-to-convert-tiff-images-from-rgb-color-to-cmyk-color-on-linux/
 ---
 
-When submitting images to publishers or print shops, you’ll often need CMYK color space instead of RGB. The conversion is straightforward on Linux using ImageMagick’s `convert` command.
+When submitting images to publishers or print shops, you'll often need CMYK color space instead of RGB. The conversion is straightforward on Linux using ImageMagick's `convert` command.
 
 ## Basic conversion
 
@@ -90,7 +90,7 @@ Should output:
 
 ## Using ImageMagick 7+
 
-If you’re running ImageMagick 7 or later, the command syntax is identical. Check your version:
+If you're running ImageMagick 7 or later, the command syntax is identical. Check your version:
 
 ``` bash
 convert --version
@@ -98,11 +98,11 @@ convert --version
 
 ## Common issues
 
-**File size bloat**: If your output file is much larger than expected, ensure you’re using compression. Uncompressed CMYK is memory-intensive.
+**File size bloat**: If your output file is much larger than expected, ensure you're using compression. Uncompressed CMYK is memory-intensive.
 
 **Color shift**: Simple colorspace conversion can shift colors noticeably. Always request a color profile from your printer and use profile-based conversion instead.
 
-**Transparency loss**: CMYK doesn’t support transparency. If your image has an alpha channel, convert to a solid background first:
+**Transparency loss**: CMYK doesn't support transparency. If your image has an alpha channel, convert to a solid background first:
 
 ``` bash
 convert from.tif -background white -alpha remove -colorspace CMYK -compress LZW to.tif

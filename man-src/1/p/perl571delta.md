@@ -5,7 +5,7 @@ name: "perl571delta"
 section: "1"
 letter: "p"
 url: "/docs/linux/man/1-perl571delta/"
-description: "perl571delta – what’s new for perl v5.7.1"
+description: "perl571delta – what's new for perl v5.7.1"
 ---
 
 <p> perl571delta &#8211; what&#8217;s new for perl v5.7.1 </p>

@@ -63,13 +63,13 @@ pactl list sources | grep -A2 "Name:"
 
 ## Wayland Desktop Capture
 
-X11 grab doesn’t work on Wayland. Use `pipewire` instead:
+X11 grab doesn't work on Wayland. Use `pipewire` instead:
 
 ``` bash
 ffmpeg -f pipewire -i - -c:v libx264 -preset fast output.mp4
 ```
 
-Or capture a specific window via PipeWire’s screencast protocol. Most modern desktop environments (GNOME 42+, KDE Plasma 5.27+) support this natively through `xdg-desktop-portal-*` implementations.
+Or capture a specific window via PipeWire's screencast protocol. Most modern desktop environments (GNOME 42+, KDE Plasma 5.27+) support this natively through `xdg-desktop-portal-*` implementations.
 
 ## Reducing CPU Usage
 
@@ -80,7 +80,7 @@ ffmpeg -f x11grab -s 1920x1080 -r 30 -i :0.0+0,0 \
   -c:v libx264 -preset ultrafast -crf 28 -thread_queue_size 512 output.mp4
 ```
 
-Use `ultrafast` preset for live streaming or when CPU is constrained. If you’re willing to spend more time encoding, switch to `libx265` (H.265/HEVC) with lower bitrate:
+Use `ultrafast` preset for live streaming or when CPU is constrained. If you're willing to spend more time encoding, switch to `libx265` (H.265/HEVC) with lower bitrate:
 
 ``` bash
 ffmpeg -f x11grab -s 1920x1080 -r 30 -i :0.0+0,0 \
@@ -95,7 +95,7 @@ To capture a single window instead of the entire desktop, first get its window I
 xdotool search --name "Firefox"
 ```
 
-Then use that window’s geometry:
+Then use that window's geometry:
 
 ``` bash
 WINDOW_ID=$(xdotool search --name "Firefox" | head -1)
@@ -110,7 +110,7 @@ ffmpeg -f x11grab -s 1920x1080 -r 30 -i :0.0+100,100 output.mp4
 
 ## Common Issues
 
-**“Permission denied” or “Cannot connect to display”:** Set the correct DISPLAY variable:
+**"Permission denied" or "Cannot connect to display":** Set the correct DISPLAY variable:
 
 ``` bash
 export DISPLAY=:0

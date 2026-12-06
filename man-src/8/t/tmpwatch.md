@@ -4,7 +4,7 @@ name: "tmpwatch"
 section: "8"
 letter: "t"
 url: "/docs/linux/man/8-tmpwatch/"
-description: "tmpwatch – removes files which haven’t been accessed for a period of time"
+description: "tmpwatch – removes files which haven't been accessed for a period of time"
 ---
 
 <p>tmpwatch &#8211; removes files which haven&#8217;t been accessed for a period of time</p>

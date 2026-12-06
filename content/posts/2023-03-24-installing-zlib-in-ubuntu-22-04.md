@@ -10,7 +10,7 @@ canonical: /installing-zlib-in-ubuntu-22-04/
 url: /installing-zlib-in-ubuntu-22-04/
 ---
 
-Zlib is a critical compression library used across the Linux ecosystem. You’ll need it for compiling software from source, as it’s a dependency for git, libpng, openssl, and countless other tools. If you’ve hit a “zlib.h: No such file or directory” error during compilation, this is what you need.
+Zlib is a critical compression library used across the Linux ecosystem. You'll need it for compiling software from source, as it's a dependency for git, libpng, openssl, and countless other tools. If you've hit a "zlib.h: No such file or directory" error during compilation, this is what you need.
 
 ## Quick Install
 
@@ -19,7 +19,7 @@ sudo apt update
 sudo apt install zlib1g-dev
 ```
 
-That’s it. On a fresh Ubuntu server, this should be one of your first installations if you plan to compile anything.
+That's it. On a fresh Ubuntu server, this should be one of your first installations if you plan to compile anything.
 
 ## What Gets Installed
 
@@ -45,7 +45,7 @@ This should output a version number (typically 1.2.11 or 1.3.x). You can also ch
 ls /usr/include/zlib.h
 ```
 
-## When Zlib Isn’t Available via APT
+## When Zlib Isn't Available via APT
 
 If you need a newer version than what Ubuntu provides, you can compile from source:
 
@@ -69,19 +69,19 @@ export LD_LIBRARY_PATH="/usr/local/lib:$LD_LIBRARY_PATH"
 
 ## Common Compilation Errors
 
-**Error: “zlib.h: No such file or directory”**
+**Error: "zlib.h: No such file or directory"**
 
 ``` bash
 sudo apt install zlib1g-dev
 ```
 
-**Error: “cannot find -lz”**
+**Error: "cannot find -lz"**
 
-This means zlib1g-dev isn’t installed. Same fix as above.
+This means zlib1g-dev isn't installed. Same fix as above.
 
-**Error: “undefined reference to ‘compress2′”**
+**Error: "undefined reference to 'compress2′"**
 
-The library isn’t being linked. Add `-lz` to your linker flags:
+The library isn't being linked. Add `-lz` to your linker flags:
 
 ``` bash
 gcc myprogram.c -o myprogram -lz
@@ -101,13 +101,13 @@ While newer compression algorithms like Zstandard (zstd) and Brotli offer better
 
 **Universal Support**: Every major programming language (Python, Node.js, Go, Rust, C++) has built-in or readily available Zlib bindings. This makes it the safest choice for compressing data that needs to move between different systems or languages.
 
-**Legacy Compatibility**: Countless existing tools, file formats (PNG, ZIP, PDF), and network protocols depend on Zlib. You’ll encounter it constantly in real-world systems.
+**Legacy Compatibility**: Countless existing tools, file formats (PNG, ZIP, PDF), and network protocols depend on Zlib. You'll encounter it constantly in real-world systems.
 
-**Lightweight**: For most use cases, Zlib’s modest performance overhead is acceptable, and the library footprint is tiny.
+**Lightweight**: For most use cases, Zlib's modest performance overhead is acceptable, and the library footprint is tiny.
 
 ## Related Libraries
 
-If you’re setting up a development environment, also consider:
+If you're setting up a development environment, also consider:
 
 ``` bash
 sudo apt install libssl-dev libcurl4-openssl-dev libreadline-dev libbz2-dev

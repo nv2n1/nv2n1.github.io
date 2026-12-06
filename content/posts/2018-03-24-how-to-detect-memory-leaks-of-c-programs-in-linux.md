@@ -14,7 +14,7 @@ Memory leak detection is critical for C program reliability. Several tools work 
 
 ## AddressSanitizer (ASan)
 
-AddressSanitizer is the first tool to reach for in 2026. It’s compiler-integrated, fast, and catches a broader range of memory errors than older tools.
+AddressSanitizer is the first tool to reach for in 2026. It's compiler-integrated, fast, and catches a broader range of memory errors than older tools.
 
 Compile with sanitizer flags:
 
@@ -48,7 +48,7 @@ ASAN_OPTIONS=detect_leaks=1:detect_races=0 ./your_program
 
 ## Valgrind
 
-Valgrind remains valuable for deep debugging when ASan doesn’t catch something or when you need detailed allocation history. It instruments the binary at runtime without requiring recompilation.
+Valgrind remains valuable for deep debugging when ASan doesn't catch something or when you need detailed allocation history. It instruments the binary at runtime without requiring recompilation.
 
 Basic usage:
 
@@ -94,11 +94,11 @@ gcc -fsanitize=leak -g -O1 -o your_program your_program.c
 ./your_program
 ```
 
-This is useful when ASan’s memory overhead is problematic on resource-constrained systems, though you lose detection of buffer overflows and use-after-free errors.
+This is useful when ASan's memory overhead is problematic on resource-constrained systems, though you lose detection of buffer overflows and use-after-free errors.
 
 ## gperftools (Google Performance Tools)
 
-For production-like profiling with minimal overhead, Google’s heap profiler works well:
+For production-like profiling with minimal overhead, Google's heap profiler works well:
 
 ``` bash
 sudo apt install google-perftools libgoogle-perftools-dev
@@ -112,17 +112,17 @@ HEAPPROFILE=/tmp/heap_profile ./your_program
 pprof --text /tmp/heap_profile.0001.heap
 ```
 
-gperftools adds roughly 2-5% overhead and integrates naturally into long-running services. It’s useful for finding leak patterns in production scenarios where ASan isn’t suitable.
+gperftools adds roughly 2-5% overhead and integrates naturally into long-running services. It's useful for finding leak patterns in production scenarios where ASan isn't suitable.
 
 ## Static Analysis
 
-Clang’s static analyzer catches obvious issues at compile time:
+Clang's static analyzer catches obvious issues at compile time:
 
 ``` bash
 scan-build gcc -Wall -Wextra your_program.c
 ```
 
-This catches use-after-free and null pointer dereferences statically but won’t detect runtime leaks. Run it as part of your build process, not as a substitute for runtime tools.
+This catches use-after-free and null pointer dereferences statically but won't detect runtime leaks. Run it as part of your build process, not as a substitute for runtime tools.
 
 ## Practical Workflow
 

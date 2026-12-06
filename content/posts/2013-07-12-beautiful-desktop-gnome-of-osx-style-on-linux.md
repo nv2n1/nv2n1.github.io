@@ -94,7 +94,7 @@ Recommended sources for minimal/macOS-style wallpapers:
 
 KDE offers more granular control. Access customization through System Settings:
 
-1.  **Appearance** → Global Theme (select macOS-inspired options like “MacSierra”)
+1.  **Appearance** → Global Theme (select macOS-inspired options like "MacSierra")
 2.  **Appearance** → Colors (choose Breeze Light or MacOS-style variants)
 3.  **Appearance** → Fonts (San Francisco if available, or similar sans-serif)
 4.  **Workspace Behavior** → Activities/Edges (adjust to preference)
@@ -107,7 +107,7 @@ macOS commonly uses San Francisco or system fonts. Equivalent recommendations fo
 
 - **Inter**: modern, clean sans-serif
 - **Ubuntu Font Family**: well-hinted for screen display
-- **Roboto**: Google’s widely-supported alternative
+- **Roboto**: Google's widely-supported alternative
 
 Change system fonts in GNOME Tweaks (Fonts section) or KDE System Settings.
 

@@ -14,12 +14,12 @@ Setting up OpenVPN on an iPhone with Ovpn Spider requires a few specific steps s
 
 ## Prerequisites
 
-You’ll need:
+You'll need:
 
 - An iPhone running iOS 12 or later
 - The OpenVPN Connect app installed from the App Store
 - A valid .ovpn configuration file from Ovpn Spider
-- Access to Ovpn Spider’s website to download your VPN profile
+- Access to Ovpn Spider's website to download your VPN profile
 
 ## Downloading Your Configuration File
 
@@ -33,19 +33,19 @@ Open the OpenVPN Connect app on your iPhone. The import process differs slightly
 
 **For iOS 13 and later:**
 
-1.  Tap the “+” button to add a new profile
-2.  Select “Import Profile”
-3.  Choose “From File”
+1.  Tap the "+" button to add a new profile
+2.  Select "Import Profile"
+3.  Choose "From File"
 4.  Navigate to your downloaded .ovpn file
-5.  Review the profile details and tap “Add”
-6.  You may be prompted to allow VPN configuration: tap “Allow”
+5.  Review the profile details and tap "Add"
+6.  You may be prompted to allow VPN configuration: tap "Allow"
 
 **For older iOS versions:**
 Use the Files app to navigate to your .ovpn file, then tap it directly. iOS will prompt you to open it with OpenVPN Connect.
 
 ## Connecting to the VPN
 
-Once imported, your Ovpn Spider profile appears in the OpenVPN Connect app’s profile list. Tap the profile and then toggle the connection switch to connect. You’ll see a key icon in the iPhone status bar when the VPN is active.
+Once imported, your Ovpn Spider profile appears in the OpenVPN Connect app's profile list. Tap the profile and then toggle the connection switch to connect. You'll see a key icon in the iPhone status bar when the VPN is active.
 
 ## Important Considerations
 
@@ -53,7 +53,7 @@ Once imported, your Ovpn Spider profile appears in the OpenVPN Connect app’s p
 
 **App-level access:** Unlike desktop VPNs, iOS VPNs configured at the system level affect all apps unless you use per-app VPN settings (available in iOS 14+). You can configure which apps route through the VPN in Settings \> General \> VPN & Device Management.
 
-**Certificate or authentication issues:** If you encounter connection errors, verify the .ovpn file is valid and hasn’t been corrupted during transfer. Some configuration files require additional credentials: check Ovpn Spider’s documentation for your chosen server.
+**Certificate or authentication issues:** If you encounter connection errors, verify the .ovpn file is valid and hasn't been corrupted during transfer. Some configuration files require additional credentials: check Ovpn Spider's documentation for your chosen server.
 
 **Battery and data usage:** VPN connections consume more battery and data. Monitor these if using a free service with potential bandwidth throttling.
 

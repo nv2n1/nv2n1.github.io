@@ -10,7 +10,7 @@ description: "dh_auto_install – automatically runs make install or similar"
 
 <p> dh_auto_install &#8211; automatically runs make install or similar </p>
 <h2>SYNOPSIS</h2>
-<p> <code>dh_auto_install</code> [<i>build system options</i>] [<i>debhelper options</i>] [<code>&#8212;</code> <i>params</i>]</p>
+<p> <code>dh_auto_install</code> [<i>build system options</i>] [<i>debhelper options</i>] [<code>&#8212;</code> <i>params</i>]</p>
 <h2>DESCRIPTION</h2>
 <p> <code>dh_auto_install</code> is a debhelper program that tries to automatically install built files. It does so by running the appropriate command for the build system it detects the package uses. For example, if there&#8217;s a <i>Makefile</i> and it contains a <code>install</code> target, then this is done by running <code>make</code> (or <code>MAKE</code>, if the environment variable is set). If there is a <i>setup.py</i> or <i>Build.PL</i>, it is used. Note that the Ant build system does not support installation, so <code>dh_auto_install</code> will not install files built using Ant. </p>
 <p> Unless <code>&#8211;destdir</code> option is specified, the files are installed into debian/<i>package</i>/ if there is only one binary package. In the multiple binary package case, the files are instead installed into <i>debian/tmp/</i>, and should be moved from there to the appropriate package build directory using <i><a href="/docs/linux/man/1-dh_install/">dh_install</a></i>(1). </p>

@@ -10,7 +10,7 @@ canonical: /using-meta-tag-in-hmtl-head-to-redirect-pages/
 url: /using-meta-tag-in-hmtl-head-to-redirect-pages/
 ---
 
-The `<meta>` refresh tag provides a client-side redirect mechanism when server-side options aren’t available. While inferior to HTTP redirects for SEO and performance, it serves legitimate use cases: static hosting environments without backend access, transition screens for deprecated pages, or temporary migration notices.
+The `<meta>` refresh tag provides a client-side redirect mechanism when server-side options aren't available. While inferior to HTTP redirects for SEO and performance, it serves legitimate use cases: static hosting environments without backend access, transition screens for deprecated pages, or temporary migration notices.
 
 ## Basic Syntax
 
@@ -92,7 +92,7 @@ A delayed redirect with visible countdown gives users context and time to react:
 
 ## Preserving Query Parameters
 
-Meta refresh doesn’t automatically carry query strings. Use JavaScript to forward parameters dynamically:
+Meta refresh doesn't automatically carry query strings. Use JavaScript to forward parameters dynamically:
 
 ``` html
 <!DOCTYPE html>

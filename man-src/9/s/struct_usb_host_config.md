@@ -4,7 +4,7 @@ name: "struct_usb_host_config"
 section: "9"
 letter: "s"
 url: "/docs/linux/man/9-struct_usb_host_config/"
-description: "struct_usb_host_config – representation of a device’s configuration"
+description: "struct_usb_host_config – representation of a device's configuration"
 ---
 
 <p>struct_usb_host_config &#8211; representation of a device&#8217;s configuration</p>

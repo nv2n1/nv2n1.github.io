@@ -25,7 +25,7 @@ Use `lstat()` when you need to detect and handle symlinks separately. Use `stat(
 
 ## Basic implementation
 
-Here’s a working example:
+Here's a working example:
 
 ``` cpp
 #include <sys/stat.h>

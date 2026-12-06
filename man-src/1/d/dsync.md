@@ -5,7 +5,7 @@ name: "dsync"
 section: "1"
 letter: "d"
 url: "/docs/linux/man/1-dsync/"
-description: "dsync – Dovecot’s mailbox synchronization utility"
+description: "dsync – Dovecot's mailbox synchronization utility"
 ---
 
 <p> dsync &#8211; Dovecot&#8217;s mailbox synchronization utility</p>

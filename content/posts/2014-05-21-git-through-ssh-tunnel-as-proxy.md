@@ -43,7 +43,7 @@ ssh user@proxy.example.com "which nc"
 
 ## ProxyJump (Recommended Approach)
 
-SSH 7.3+ (released 2016) supports `ProxyJump`, which is the modern, recommended method. It’s simpler than `ProxyCommand` and doesn’t require netcat on the proxy.
+SSH 7.3+ (released 2016) supports `ProxyJump`, which is the modern, recommended method. It's simpler than `ProxyCommand` and doesn't require netcat on the proxy.
 
 Add this to `~/.ssh/config` on your local machine:
 
@@ -85,7 +85,7 @@ SSH chains the connections automatically in order.
 
 ## Legacy Method: ProxyCommand with netcat
 
-If you’re stuck with older SSH versions or need explicit control, use `ProxyCommand`:
+If you're stuck with older SSH versions or need explicit control, use `ProxyCommand`:
 
     Host git-server.example.com
       User git
@@ -97,7 +97,7 @@ The `ProxyCommand` works as follows:
 - `ssh -q user@proxy.example.com`: connects to the proxy quietly
 - `nc %h %p`: uses netcat on the proxy to relay traffic to `%h` (the Git server) on port `%p` (22 for SSH)
 
-This method requires `nc` on the proxy. If it’s missing:
+This method requires `nc` on the proxy. If it's missing:
 
 ``` bash
 ssh user@proxy.example.com "which nc || which ncat"
@@ -158,13 +158,13 @@ Enable verbose Git output:
 GIT_SSH_COMMAND="ssh -v" git clone git@git-server.example.com:repo.git
 ```
 
-If using `ProxyCommand` and netcat, verify it’s working on the proxy:
+If using `ProxyCommand` and netcat, verify it's working on the proxy:
 
 ``` bash
 ssh user@proxy.example.com "echo 'test' | nc git-server.example.com 22"
 ```
 
-If `nc` isn’t available, switch to `ProxyJump` instead. [Multi-hop SSH connections](/direct-multi-hop-ssh-connection/) covers `ProxyJump` in detail.
+If `nc` isn't available, switch to `ProxyJump` instead. [Multi-hop SSH connections](/direct-multi-hop-ssh-connection/) covers `ProxyJump` in detail.
 
 Check that your proxy host can actually reach the Git server by hostname and port:
 
@@ -172,4 +172,4 @@ Check that your proxy host can actually reach the Git server by hostname and por
 ssh user@proxy.example.com "ssh -v git@git-server.example.com"
 ```
 
-If the proxy can’t resolve the Git server’s hostname, ensure DNS is configured or add an entry to the proxy’s `/etc/hosts`.
+If the proxy can't resolve the Git server's hostname, ensure DNS is configured or add an entry to the proxy's `/etc/hosts`.

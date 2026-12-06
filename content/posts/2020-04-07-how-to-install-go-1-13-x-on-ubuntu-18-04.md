@@ -10,7 +10,7 @@ canonical: /how-to-install-go-1-13-x-on-ubuntu-18-04/
 url: /how-to-install-go-1-13-x-on-ubuntu-18-04/
 ---
 
-When you need a specific Go version on Ubuntu, the default package manager often lags behind. Production systems like Kubernetes, Hyperledger Fabric, and other projects frequently require versions newer than what’s available in standard repositories. This guide covers system-level installation that allows multiple versions to coexist.
+When you need a specific Go version on Ubuntu, the default package manager often lags behind. Production systems like Kubernetes, Hyperledger Fabric, and other projects frequently require versions newer than what's available in standard repositories. This guide covers system-level installation that allows multiple versions to coexist.
 
 ## Remove existing Go installations
 
@@ -158,7 +158,7 @@ This allows testing changes across multiple modules without publishing intermedi
 
 ## Non-interactive shell environments
 
-Cron jobs and systemd services don’t source `/etc/profile.d/` by default, so you need to configure them explicitly.
+Cron jobs and systemd services don't source `/etc/profile.d/` by default, so you need to configure them explicitly.
 
 **For systemd services**, set environment variables in the unit file:
 
@@ -178,7 +178,7 @@ go build ./...
 
 ## Troubleshooting
 
-**Go still points to the old version**: Check your shell’s startup files. Bash reads `~/.bashrc` and zsh reads `~/.zshrc`: ensure no conflicting `PATH` definitions override `/etc/profile.d/`. Verify with:
+**Go still points to the old version**: Check your shell's startup files. Bash reads `~/.bashrc` and zsh reads `~/.zshrc`: ensure no conflicting `PATH` definitions override `/etc/profile.d/`. Verify with:
 
 ``` bash
 echo $PATH
@@ -207,7 +207,7 @@ wget https://go.dev/dl/go1.23.4.linux-amd64.tar.gz.sha256
 sha256sum -c go1.23.4.linux-amd64.tar.gz.sha256
 ```
 
-**Runtime issues with CGO**: If you’re using cgo (C/C++ bindings), ensure you have the necessary build tools installed:
+**Runtime issues with CGO**: If you're using cgo (C/C++ bindings), ensure you have the necessary build tools installed:
 
 ``` bash
 sudo apt install build-essential pkg-config

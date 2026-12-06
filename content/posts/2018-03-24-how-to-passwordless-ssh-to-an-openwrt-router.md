@@ -10,15 +10,15 @@ canonical: /how-to-passwordless-ssh-to-an-openwrt-router/
 url: /how-to-passwordless-ssh-to-an-openwrt-router/
 ---
 
-OpenWrt runs Dropbear as its SSH server instead of OpenSSH. While Dropbear supports RSA and modern key types, the authorized_keys file lives in a different location, which causes `ssh-copy-id` to fail silently. Here’s how to set up key-based authentication properly.
+OpenWrt runs Dropbear as its SSH server instead of OpenSSH. While Dropbear supports RSA and modern key types, the authorized_keys file lives in a different location, which causes `ssh-copy-id` to fail silently. Here's how to set up key-based authentication properly.
 
-## Why ssh-copy-id doesn’t work
+## Why ssh-copy-id doesn't work
 
-`ssh-copy-id` looks for `~/.ssh/authorized_keys` on the remote system, which is OpenSSH’s default. Dropbear uses `/etc/dropbear/authorized_keys` instead. Additionally, on OpenWrt the root filesystem often uses limited storage, so permissions and file handling can differ from standard Linux distributions.
+`ssh-copy-id` looks for `~/.ssh/authorized_keys` on the remote system, which is OpenSSH's default. Dropbear uses `/etc/dropbear/authorized_keys` instead. Additionally, on OpenWrt the root filesystem often uses limited storage, so permissions and file handling can differ from standard Linux distributions.
 
 ## Prerequisites
 
-Make sure you have an SSH key pair on your local machine. If you don’t have one yet, generate it:
+Make sure you have an SSH key pair on your local machine. If you don't have one yet, generate it:
 
 ``` bash
 ssh-keygen -t ed25519 -C "your-email@example.com"
@@ -40,7 +40,7 @@ Then append your public key:
 cat ~/.ssh/id_ed25519.pub | ssh root@YOUR_OPENWRT_ROUTER "cat >> /etc/dropbear/authorized_keys"
 ```
 
-Replace `id_ed25519.pub` with `id_rsa.pub` if you’re using RSA keys.
+Replace `id_ed25519.pub` with `id_rsa.pub` if you're using RSA keys.
 
 ## Verify permissions
 

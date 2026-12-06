@@ -10,16 +10,16 @@ canonical: /how-to-flush-a-cached-redirect-by-chrome/
 url: /how-to-flush-a-cached-redirect-by-chrome/
 ---
 
-Chrome aggressively caches HTTP redirects (especially 301 (permanent) and 308 redirects) as a performance optimization. The cache persists across browser sessions, which causes real problems when you’ve updated redirect rules and need to test them immediately.
+Chrome aggressively caches HTTP redirects (especially 301 (permanent) and 308 redirects) as a performance optimization. The cache persists across browser sessions, which causes real problems when you've updated redirect rules and need to test them immediately.
 
-## Understanding Chrome’s Redirect Cache Behavior
+## Understanding Chrome's Redirect Cache Behavior
 
 Chrome stores redirect information at the browser level, separate from typical page caches. This means:
 
 - 301 and 308 redirects are cached indefinitely (until explicitly cleared)
 - 302 and 307 redirects are cached per-session only
 - The cache survives browser restarts and even reinstalls in some cases
-- Standard cache clearing doesn’t always remove redirect caches
+- Standard cache clearing doesn't always remove redirect caches
 
 ## Method 1: Clear Site Data (Most Effective)
 
@@ -27,22 +27,22 @@ This is the fastest way to clear cached redirects for a specific domain:
 
 1.  Navigate to the affected domain in Chrome
 2.  Click the lock icon (or info icon) in the address bar
-3.  Select “Cookies and site data”
-4.  Click “Manage” to open the detailed storage view
-5.  Click “Remove all shown” to delete all cached data for that domain
+3.  Select "Cookies and site data"
+4.  Click "Manage" to open the detailed storage view
+5.  Click "Remove all shown" to delete all cached data for that domain
 
-This clears cookies, localStorage, sessionStorage, cache storage, and cached redirects in a single action. Use this approach when you’ve changed redirects and need to test immediately.
+This clears cookies, localStorage, sessionStorage, cache storage, and cached redirects in a single action. Use this approach when you've changed redirects and need to test immediately.
 
 ## Method 2: Clear All Browser Cache (Nuclear Option)
 
-When targeted clearing doesn’t work:
+When targeted clearing doesn't work:
 
 1.  Press `Ctrl+Shift+Delete` (Windows/Linux) or `Cmd+Shift+Delete` (macOS)
-2.  Set the time range to “All time”
-3.  Check “Cookies and other site data” and “Cached images and files”
-4.  Click “Clear data”
+2.  Set the time range to "All time"
+3.  Check "Cookies and other site data" and "Cached images and files"
+4.  Click "Clear data"
 
-This removes cached data across all sites, so reserve it for situations where you can’t identify which specific domain is causing issues.
+This removes cached data across all sites, so reserve it for situations where you can't identify which specific domain is causing issues.
 
 ## Method 3: DevTools Hard Refresh
 
@@ -50,9 +50,9 @@ For quick testing during development:
 
 1.  Open DevTools (`F12` or `Ctrl+Shift+I`)
 2.  Right-click the browser refresh button
-3.  Select “Empty cache and hard refresh”
+3.  Select "Empty cache and hard refresh"
 
-This bypasses the cache for a single page load but doesn’t permanently clear the redirect cache. Chrome will re-cache the redirect on the next visit, so use this only for immediate testing.
+This bypasses the cache for a single page load but doesn't permanently clear the redirect cache. Chrome will re-cache the redirect on the next visit, so use this only for immediate testing.
 
 ## Prevent Redirect Caching During Development
 
@@ -124,17 +124,17 @@ For quick validation, open an incognito/private window. Each incognito session s
 
 1.  Press `Ctrl+Shift+N` (Windows/Linux) or `Cmd+Shift+N` (macOS)
 2.  Test your redirect in the new window
-3.  The incognito cache doesn’t persist after the window closes
+3.  The incognito cache doesn't persist after the window closes
 
 This is useful for verifying changes without manually clearing caches repeatedly.
 
 ## Other Browsers
 
-**Firefox**: Press `Ctrl+Shift+Delete`, select “All” for time range, check “Cache”
+**Firefox**: Press `Ctrl+Shift+Delete`, select "All" for time range, check "Cache"
 
-**Safari**: Enable the Develop menu in preferences, then select Develop → “Empty Web Caches”
+**Safari**: Enable the Develop menu in preferences, then select Develop → "Empty Web Caches"
 
-**Edge**: Uses Chromium’s cache system; follow the same methods as Chrome
+**Edge**: Uses Chromium's cache system; follow the same methods as Chrome
 
 ## Production Troubleshooting
 

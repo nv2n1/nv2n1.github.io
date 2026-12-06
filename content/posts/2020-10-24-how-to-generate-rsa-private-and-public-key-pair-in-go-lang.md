@@ -10,7 +10,7 @@ canonical: /how-to-generate-rsa-private-and-public-key-pair-in-go-lang/
 url: /how-to-generate-rsa-private-and-public-key-pair-in-go-lang/
 ---
 
-Go’s standard library provides everything needed to generate RSA key pairs and save them in PEM format. Here are the essential packages:
+Go's standard library provides everything needed to generate RSA key pairs and save them in PEM format. Here are the essential packages:
 
 **crypto/rsa**: Implements RSA encryption per PKCS \#1 and RFC 8017. The `GenerateKey()` function creates a keypair of specified bit size.
 
@@ -22,7 +22,7 @@ Go’s standard library provides everything needed to generate RSA key pairs and
 
 ## Basic Key Generation
 
-Here’s a straightforward example that generates a 2048-bit RSA keypair and writes both keys to PEM files:
+Here's a straightforward example that generates a 2048-bit RSA keypair and writes both keys to PEM files:
 
 ``` go
 package main

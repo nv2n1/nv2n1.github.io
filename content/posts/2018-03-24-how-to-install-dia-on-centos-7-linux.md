@@ -10,7 +10,7 @@ canonical: /how-to-install-dia-on-centos-7-linux/
 url: /how-to-install-dia-on-centos-7-linux/
 ---
 
-Dia is a GTK+ based diagram creation program for Linux. It supports flowcharts, network diagrams, circuit diagrams, UML diagrams, and many other types. Here’s how to install and get started with Dia on CentOS 7.
+Dia is a GTK+ based diagram creation program for Linux. It supports flowcharts, network diagrams, circuit diagrams, UML diagrams, and many other types. Here's how to install and get started with Dia on CentOS 7.
 
 ## Install Dia from EPEL
 
@@ -97,7 +97,7 @@ You can create custom shapes for Dia. A shape is defined in an XML file with a `
 ~/.dia/shapes/my_custom.shape
 ```
 
-Each shape file defines the geometry (SVG path), connection points, and text boxes. Place custom shapes in `~/.dia/shapes/` and they’ll appear in a new sheet in the toolbox.
+Each shape file defines the geometry (SVG path), connection points, and text boxes. Place custom shapes in `~/.dia/shapes/` and they'll appear in a new sheet in the toolbox.
 
 ## Alternatives to Dia
 
@@ -109,7 +109,7 @@ While Dia is functional, there are more modern diagramming tools available:
 - **Mermaid**: Text-based diagram generation (integrates with Markdown)
 - **PlantUML**: Text-based UML diagram generation
 
-For quick network or flowchart diagrams, Dia remains a solid lightweight choice that doesn’t require an internet connection or modern web browser.
+For quick network or flowchart diagrams, Dia remains a solid lightweight choice that doesn't require an internet connection or modern web browser.
 
 ## Batch Processing with Dia
 

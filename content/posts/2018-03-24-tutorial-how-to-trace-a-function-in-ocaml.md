@@ -10,7 +10,7 @@ canonical: /tutorial-how-to-trace-a-function-in-ocaml/
 url: /tutorial-how-to-trace-a-function-in-ocaml/
 ---
 
-The `#trace` directive in OCaml’s interactive toplevel (ocaml or utop) logs function calls and returns, showing you exactly what arguments go in and what values come back out. This is invaluable for debugging recursive functions and understanding execution flow.
+The `#trace` directive in OCaml's interactive toplevel (ocaml or utop) logs function calls and returns, showing you exactly what arguments go in and what values come back out. This is invaluable for debugging recursive functions and understanding execution flow.
 
 ### Basic Usage
 

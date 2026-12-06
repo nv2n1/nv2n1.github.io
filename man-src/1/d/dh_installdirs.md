@@ -10,7 +10,7 @@ description: "dh_installdirs – create subdirectories in package build director
 
 <p> dh_installdirs &#8211; create subdirectories in package build directories </p>
 <h2>SYNOPSIS</h2>
-<p> <code>dh_installdirs</code> [<i>debhelper options</i>] [<code>-A</code>] [<i>dir</i> &#8230;]</p>
+<p> <code>dh_installdirs</code> [<i>debhelper options</i>] [<code>-A</code>] [<i>dir</i> &#8230;]</p>
 <h2>DESCRIPTION</h2>
 <p> <code>dh_installdirs</code> is a debhelper program that is responsible for creating subdirectories in package build directories. </p>
 <p> Many packages can get away with omitting the call to <code>dh_installdirs</code> completely. Notably, other <code>dh_*</code> commands are expected to create directories as needed.</p>

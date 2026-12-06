@@ -4,7 +4,7 @@ name: "xkbsetcompatmap"
 section: "3"
 letter: "x"
 url: "/docs/linux/man/3-xkbsetcompatmap/"
-description: "XkbSetCompatMap – Modify the server’s compatibility map"
+description: "XkbSetCompatMap – Modify the server's compatibility map"
 ---
 
 <p>XkbSetCompatMap &#8211; Modify the server&#8217;s compatibility map </p>

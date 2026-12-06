@@ -10,7 +10,7 @@ description: "dh_installchangelogs – install changelogs into package build dir
 
 <p> dh_installchangelogs &#8211; install changelogs into package build directories </p>
 <h2>SYNOPSIS</h2>
-<p> <code>dh_installchangelogs</code> [<i>debhelper options</i>] [<code>-k</code>] [<code>-X</code><i>item</i>] [<i>upstream</i>]</p>
+<p> <code>dh_installchangelogs</code> [<i>debhelper options</i>] [<code>-k</code>] [<code>-X</code><i>item</i>] [<i>upstream</i>]</p>
 <h2>DESCRIPTION</h2>
 <p> <code>dh_installchangelogs</code> is a debhelper program that is responsible for installing changelogs into package build directories. </p>
 <p> An upstream <i>changelog</i> file may be specified as an option. </p>

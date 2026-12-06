@@ -17,7 +17,7 @@ Shrinking an ext4 filesystem on LVM is riskier than expanding: it requires the f
 Before starting:
 
 - **Backup everything**. A full backup of the data being resized is mandatory. Test the backup restoration.
-- **Calculate actual usage**: Run `df -h` and `du -sh` to see what’s actually consuming space. Identify files to delete if the filesystem is too full.
+- **Calculate actual usage**: Run `df -h` and `du -sh` to see what's actually consuming space. Identify files to delete if the filesystem is too full.
 - **Leave breathing room**: Never shrink to exactly the size of your data. Plan for 10–20% free space after the operation completes.
 - **Schedule downtime**: Block out time: this can take hours on filesystems larger than 500GB.
 - **Check for errors first**: Run `fsck.ext4 -n /dev/vg/lv_data` while mounted (read-only check) to catch corruption before shrinking.
@@ -39,7 +39,7 @@ umount /mnt/data
 
 This is non-negotiable. Shrinking touches allocation metadata that the kernel actively manages on a mounted filesystem. Unmounting prevents corruption and ensures safe metadata writes.
 
-Verify it’s unmounted:
+Verify it's unmounted:
 
 ``` bash
 lsblk | grep lv_data
@@ -74,7 +74,7 @@ Expected output:
     Reducing logical volume lv_data to 200.00 GiB
     Logical volume lv_data successfully resized
 
-**Don’t interrupt this.** On a 500GB filesystem with heavy fragmentation, this can take 2–4 hours. Monitor progress in another terminal:
+**Don't interrupt this.** On a 500GB filesystem with heavy fragmentation, this can take 2–4 hours. Monitor progress in another terminal:
 
 ``` bash
 lvs -o lv_name,lv_size vg
@@ -113,7 +113,7 @@ You can allocate this to other LVs or leave it available for future growth.
 
 ## Removing a Physical Volume (Optional)
 
-If you’re decommissioning the disk entirely:
+If you're decommissioning the disk entirely:
 
 ### Move data off the PV
 
@@ -128,7 +128,7 @@ vgs vg
 lvs -o +devices vg
 ```
 
-The move can take hours on large LVs. Don’t interrupt it.
+The move can take hours on large LVs. Don't interrupt it.
 
 ### Remove the PV from the VG
 
@@ -207,6 +207,6 @@ Run your workloads on the shrunken filesystem for at least 24 hours before remov
 ## Common Failure Points
 
 - **Partition not aligned**: Shrinking to an unaligned sector boundary can cause partition table corruption on GPT disks. Use `parted` defaults or calculate alignment explicitly (typically 1MB boundaries).
-- **Not enough free space on other PVs**: `pvmove` fails if the target PVs can’t hold the migrated data. Check `vgs` output before running it.
+- **Not enough free space on other PVs**: `pvmove` fails if the target PVs can't hold the migrated data. Check `vgs` output before running it.
 - **Filesystem too fragmented**: Highly fragmented ext4 filesystems resize slowly. Use `e4defrag` before shrinking if the operation stalls.
-- **Kernel doesn’t reread partition table**: `partprobe` doesn’t always work. Reboot if partition changes don’t take effect.
+- **Kernel doesn't reread partition table**: `partprobe` doesn't always work. Reboot if partition changes don't take effect.

@@ -5,7 +5,7 @@ name: "ubuntu-distro-info"
 section: "1"
 letter: "u"
 url: "/docs/linux/man/1-ubuntu-distro-info/"
-description: "ubuntu-distro-info – provides information about Ubuntu’s distributions"
+description: "ubuntu-distro-info – provides information about Ubuntu's distributions"
 ---
 
 <p> ubuntu-distro-info &#8211; provides information about Ubuntu&#8217;s distributions </p>

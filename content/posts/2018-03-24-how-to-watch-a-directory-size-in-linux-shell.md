@@ -20,7 +20,7 @@ The `watch` command repeatedly runs a command at set intervals:
 watch -n 1 du -sh /path/to/dir
 ```
 
-This updates every 1 second (`-n 1`) and shows the total size in human-readable format. Press `q` to exit. The `du` command can be resource-intensive on large directories, so if you’re monitoring frequently, increase the interval:
+This updates every 1 second (`-n 1`) and shows the total size in human-readable format. Press `q` to exit. The `du` command can be resource-intensive on large directories, so if you're monitoring frequently, increase the interval:
 
 ``` bash
 watch -n 5 du -sh /var/log /tmp /home

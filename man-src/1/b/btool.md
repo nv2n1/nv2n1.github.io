@@ -5,7 +5,7 @@ name: "btool"
 section: "1"
 letter: "b"
 url: "/docs/linux/man/1-btool/"
-description: "btool – Barry Project’s program to interface with BlackBerry handheld"
+description: "btool – Barry Project's program to interface with BlackBerry handheld"
 ---
 
 <p> <code>btool</code> &#8211; Barry Project&#8217;s program to interface with BlackBerry handheld </p>

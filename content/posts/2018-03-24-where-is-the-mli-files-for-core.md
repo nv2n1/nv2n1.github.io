@@ -68,7 +68,7 @@ Core provides interface files for all its modules. Some frequently referenced on
 
 \*\*With Merlin/ocaml-lsp:\*\*
 
-If you use Merlin or ocaml-lsp (for VS Code’s OCaml Platform extension), `M-x merlin-type-enclosing` or “Go to Definition” automatically opens the correct `.mli` file.
+If you use Merlin or ocaml-lsp (for VS Code's OCaml Platform extension), `M-x merlin-type-enclosing` or "Go to Definition" automatically opens the correct `.mli` file.
 
 \*\*Manual lookup:\*\*
 
@@ -102,7 +102,7 @@ For most non-Unix-specific modules (List, Option, String, Map, etc.), the interf
 
 \## Troubleshooting Missing .mli Files
 
-\*\*”Unbound module Core”:\*\*
+\*\*"Unbound module Core":\*\*
 
 Make sure Core is installed in your current switch:
 
@@ -111,7 +111,7 @@ opam list | grep core
 opam install core
 ```
 
-\*\*Can’t find .mli after install:\*\*
+\*\*Can't find .mli after install:\*\*
 
 Rebuild the package documentation:
 
@@ -121,7 +121,7 @@ opam reinstall core
 
 \*\*Wrong switch:\*\*
 
-Verify you’re using the right OPAM switch:
+Verify you're using the right OPAM switch:
 
 ```wp-block-code
 opam switch show
@@ -141,7 +141,7 @@ This generates browsable HTML documentation from the .mli files with proper cros
 
 \## Generating Documentation for Your Project
 
-If you’re building a library that uses Core, generate docs for your own .mli files:
+If you're building a library that uses Core, generate docs for your own .mli files:
 
 ```wp-block-code
 # Install odoc
@@ -160,7 +160,7 @@ The generated HTML appears in `_build/default/_doc/_html/`.
 
 \## Working with .mli Files in Practice
 
-When developing OCaml libraries, writing .mli files is considered best practice. Here’s a typical workflow:
+When developing OCaml libraries, writing .mli files is considered best practice. Here's a typical workflow:
 
 \*\*1. Write the interface first (.mli):\*\*
 
@@ -186,4 +186,4 @@ let make_config ~verbose ~max_size = { verbose; max_size }
 \*\*3. The .mli acts as the public API contract.\*\*
 Any value not listed in the .mli is private to the module.
 
-This pattern (interface-driven development) is central to OCaml’s module system and helps catch errors early.
+This pattern (interface-driven development) is central to OCaml's module system and helps catch errors early.

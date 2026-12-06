@@ -4,7 +4,7 @@ name: "smbpasswd"
 section: "8"
 letter: "s"
 url: "/docs/linux/man/8-smbpasswd/"
-description: "smbpasswd – change a user’s SMB password"
+description: "smbpasswd – change a user's SMB password"
 ---
 
 <p>smbpasswd &#8211; change a user&#8217;s SMB password</p>

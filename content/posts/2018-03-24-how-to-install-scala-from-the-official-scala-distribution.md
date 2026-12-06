@@ -10,11 +10,11 @@ canonical: /how-to-install-scala-from-the-official-scala-distribution/
 url: /how-to-install-scala-from-the-official-scala-distribution/
 ---
 
-When your distro’s package repositories lag behind, installing Scala directly from the official release is straightforward. This approach works on any Linux system with Java already installed.
+When your distro's package repositories lag behind, installing Scala directly from the official release is straightforward. This approach works on any Linux system with Java already installed.
 
 ### Prerequisites
 
-You’ll need a JDK installed. On most systems:
+You'll need a JDK installed. On most systems:
 
 ``` bash
 # Debian/Ubuntu
@@ -136,7 +136,7 @@ This handles PATH configuration automatically and supports easy version switchin
 
 ### Troubleshooting
 
-If `scala` command isn’t found after installation, check that `/etc/profile.d/scala.sh` exists and is sourced. New shell sessions will load it automatically; existing sessions need `source /etc/profile.d/scala.sh`.
+If `scala` command isn't found after installation, check that `/etc/profile.d/scala.sh` exists and is sourced. New shell sessions will load it automatically; existing sessions need `source /etc/profile.d/scala.sh`.
 
 For development, pin your Scala version in build files (sbt, Maven, Gradle) rather than relying on system PATH, ensuring consistent builds across environments.
 

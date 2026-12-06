@@ -78,7 +78,7 @@ The fill character persists across operations.
 
 ### Practical Example: Tabular Output
 
-Here’s a realistic scenario formatting a data table:
+Here's a realistic scenario formatting a data table:
 
 ``` cpp
 #include <iostream>

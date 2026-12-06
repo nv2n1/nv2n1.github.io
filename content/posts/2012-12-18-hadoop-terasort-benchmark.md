@@ -10,7 +10,7 @@ canonical: /hadoop-terasort-benchmark/
 url: /hadoop-terasort-benchmark/
 ---
 
-TeraSort is Hadoop’s standard benchmark for measuring distributed sorting performance across clusters. It consists of three components: TeraGen generates random input data, TeraSort performs the distributed sort, and TeraValidate confirms the output is globally sorted. The lighter-weight Sort benchmark is in [a simple sort benchmark on Hadoop](/simple-sort-benchmark-on-hadoop/).
+TeraSort is Hadoop's standard benchmark for measuring distributed sorting performance across clusters. It consists of three components: TeraGen generates random input data, TeraSort performs the distributed sort, and TeraValidate confirms the output is globally sorted. The lighter-weight Sort benchmark is in [a simple sort benchmark on Hadoop](/simple-sort-benchmark-on-hadoop/).
 
 Modern Hadoop deployments typically run on Hadoop 3.x or higher, with improvements in YARN resource management, better performance tuning options, and more efficient data handling. Cloud-native alternatives like AWS EMR, Google Dataproc, or Azure HDInsight are also popular for new deployments.
 
@@ -33,7 +33,7 @@ hadoop jar hadoop-*examples*.jar teragen 1000000000 /data/teragen-input
 
 ### Controlling Parallelism
 
-TeraGen’s performance depends on the number of map tasks. Specify mappers explicitly via `-D mapreduce.job.maps`:
+TeraGen's performance depends on the number of map tasks. Specify mappers explicitly via `-D mapreduce.job.maps`:
 
 ``` bash
 hadoop jar hadoop-*examples*.jar teragen \

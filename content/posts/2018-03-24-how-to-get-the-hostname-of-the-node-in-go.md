@@ -10,7 +10,7 @@ canonical: /how-to-get-the-hostname-of-the-node-in-go/
 url: /how-to-get-the-hostname-of-the-node-in-go/
 ---
 
-Go’s `os` package provides a straightforward function to retrieve the system’s hostname:
+Go's `os` package provides a straightforward function to retrieve the system's hostname:
 
 ``` go
 package main
@@ -34,7 +34,7 @@ The `os.Hostname()` function returns a string containing the hostname and an err
 
 ## Behavior in Container Environments
 
-In containerized deployments, `os.Hostname()` returns the container’s hostname, which is typically the Pod name in Kubernetes or the container ID in Docker. This is usually what you want for logging and tracing, but it’s not reliable for service discovery.
+In containerized deployments, `os.Hostname()` returns the container's hostname, which is typically the Pod name in Kubernetes or the container ID in Docker. This is usually what you want for logging and tracing, but it's not reliable for service discovery.
 
 Example in Kubernetes:
 
@@ -43,7 +43,7 @@ Example in Kubernetes:
 
 ## Service Discovery and Registration
 
-For actual service discovery, don’t rely on `os.Hostname()` alone. Instead, use proper service discovery mechanisms:
+For actual service discovery, don't rely on `os.Hostname()` alone. Instead, use proper service discovery mechanisms:
 
 **Kubernetes Service Discovery:**
 
@@ -142,7 +142,7 @@ Use `os.Hostname()` for:
 - Internal metrics and telemetry
 - Configuration that needs per-instance values
 
-Don’t use it for:
+Don't use it for:
 
 - Service discovery (use Kubernetes DNS, Consul, or etcd)
 - Load balancing decisions

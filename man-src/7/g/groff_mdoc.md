@@ -4,7 +4,7 @@ name: "groff_mdoc"
 section: "7"
 letter: "g"
 url: "/docs/linux/man/7-groff_mdoc/"
-description: "‘ macro is mandatory. If not specified, headers, footers and page layout defaults will not be set and things will be rather unpleasant. The NAME section consists of at least three items. The first ..."
+description: "' macro is mandatory. If not specified, headers, footers and page layout defaults will not be set and things will be rather unpleasant. The NAME section consists of at least three items. The first ..."
 ---
 
 <p><code>groff_mdoc</code> &#8211; reference for groff&#8217;s mdoc implementation</p>

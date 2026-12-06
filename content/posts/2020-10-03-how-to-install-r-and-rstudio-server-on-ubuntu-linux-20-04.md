@@ -10,9 +10,9 @@ canonical: /how-to-install-r-and-rstudio-server-on-ubuntu-linux-20-04/
 url: /how-to-install-r-and-rstudio-server-on-ubuntu-linux-20-04/
 ---
 
-R is a language and environment for statistical computing and graphics. It’s free software under the GPL license and provides extensive statistical and graphical capabilities through numerous contributed packages.
+R is a language and environment for statistical computing and graphics. It's free software under the GPL license and provides extensive statistical and graphical capabilities through numerous contributed packages.
 
-The R environment package is available in Ubuntu’s standard repositories. Install it with:
+The R environment package is available in Ubuntu's standard repositories. Install it with:
 
 ``` bash
 sudo apt update
@@ -60,7 +60,7 @@ Verify that the service is running:
 sudo systemctl status rstudio-server
 ```
 
-If the service isn’t running, start it with:
+If the service isn't running, start it with:
 
 ``` bash
 sudo systemctl start rstudio-server
@@ -76,7 +76,7 @@ For local access, use `http://localhost:8787`.
 
 Log in with any valid Ubuntu system user account. The username and password must correspond to a real user on the system.
 
-Once logged in, you’ll have access to the RStudio IDE with a console, script editor, package manager, and file browser.
+Once logged in, you'll have access to the RStudio IDE with a console, script editor, package manager, and file browser.
 
 ## Useful RStudio Server Management Commands
 
@@ -160,7 +160,7 @@ If users cannot log in, check that their system account exists:
 id username
 ```
 
-If RStudio Server won’t start, check the log:
+If RStudio Server won't start, check the log:
 
 ``` bash
 tail /var/log/rstudio/rstudio-server.log

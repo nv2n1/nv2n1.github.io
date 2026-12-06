@@ -5,7 +5,7 @@ name: "soapsuds"
 section: "1"
 letter: "s"
 url: "/docs/linux/man/1-soapsuds/"
-description: "soapsuds – Mono’s Remoting Proxy Generator"
+description: "soapsuds – Mono's Remoting Proxy Generator"
 ---
 
 <p> soapsuds &#8211; Mono&#8217;s Remoting Proxy Generator</p>

@@ -69,11 +69,11 @@ int main()
 }
 ```
 
-The additional `std::cin.tie(nullptr)` call flushes the output buffer before reading input. This is generally safe to disable when you’re not interleaving input and output (common in competitive programming and batch processing).
+The additional `std::cin.tie(nullptr)` call flushes the output buffer before reading input. This is generally safe to disable when you're not interleaving input and output (common in competitive programming and batch processing).
 
 ## When to Use cin vs scanf
 
-- **Use optimized cin**: When writing modern C++ code in a single-language project. It’s type-safe, integrates with the C++ type system, and performs well with optimizations applied.
+- **Use optimized cin**: When writing modern C++ code in a single-language project. It's type-safe, integrates with the C++ type system, and performs well with optimizations applied.
 - **Use scanf**: Only in legacy C codebases or when interoperating with C libraries that expect C-style I/O.
 
 ## Important Caveats

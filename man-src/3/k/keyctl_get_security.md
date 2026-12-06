@@ -5,7 +5,7 @@ name: "keyctl_get_security"
 section: "3"
 letter: "k"
 url: "/docs/linux/man/3-keyctl_get_security/"
-description: "keyctl_get_security – Retrieve a key’s security context"
+description: "keyctl_get_security – Retrieve a key's security context"
 ---
 
 <p> keyctl_get_security &#8211; Retrieve a key&#8217;s security context </p>

@@ -11,7 +11,7 @@ url: /rtl8192cu-driver-for-centos-7/
 ---
 
 \[md\]
-The RTL8192cu is a legacy USB WiFi adapter that’s still in use, but it has known stability issues on modern kernels. If your adapter keeps dropping connections or fails to resume after sleep, you’re likely hitting the same power management bug that affects many devices.
+The RTL8192cu is a legacy USB WiFi adapter that's still in use, but it has known stability issues on modern kernels. If your adapter keeps dropping connections or fails to resume after sleep, you're likely hitting the same power management bug that affects many devices.
 
 \## Disable Power Management
 

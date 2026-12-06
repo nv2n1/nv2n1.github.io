@@ -5,7 +5,7 @@ name: "byobu-silent"
 section: "1"
 letter: "b"
 url: "/docs/linux/man/1-byobu-silent/"
-description: "byobu-silent- Silence all of Byobu’s status indicators, eliminate the hardstatus line, and the window list"
+description: "byobu-silent- Silence all of Byobu's status indicators, eliminate the hardstatus line, and the window list"
 ---
 
 <p> byobu-silent- Silence all of Byobu&#8217;s status indicators, eliminate the hardstatus line, and the window list </p>

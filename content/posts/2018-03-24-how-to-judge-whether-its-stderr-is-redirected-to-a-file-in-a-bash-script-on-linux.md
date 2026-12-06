@@ -104,7 +104,7 @@ This approach reads `/proc/self/fd/2`, which contains symlinks to the actual fil
 
 ## Practical application in error handling
 
-Here’s a complete example that adapts behavior based on STDERR redirection:
+Here's a complete example that adapts behavior based on STDERR redirection:
 
 ``` bash
 #!/bin/bash
@@ -156,7 +156,7 @@ Test it:
 ## Important notes
 
 - The `-t` test is POSIX-compliant and works across all UNIX-like systems
-- File descriptor 2 specifically refers to STDERR; don’t confuse with 1 (stdout)
+- File descriptor 2 specifically refers to STDERR; don't confuse with 1 (stdout)
 - When both stdout and stderr are redirected together (`2>&1`), both the `-t 1` and `-t 2` tests will fail
 - This approach works in subshells and functions too
 - The `/proc/self/fd` approach is Linux-specific; use `-t` for portability

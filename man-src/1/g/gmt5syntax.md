@@ -5,7 +5,7 @@ name: "gmt5syntax"
 section: "1"
 letter: "g"
 url: "/docs/linux/man/1-gmt5syntax/"
-description: "gmt5syntax – Convert old GMT script to use new ‘gmt <module>’ syntax"
+description: "gmt5syntax – Convert old GMT script to use new 'gmt <module>' syntax"
 ---
 
 <p> gmt5syntax &#8211; Convert old GMT script to use new &#8216;gmt &lt;module&gt;&#8217; syntax</p>

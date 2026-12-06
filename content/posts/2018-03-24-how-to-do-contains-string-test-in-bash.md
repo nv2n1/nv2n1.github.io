@@ -54,7 +54,7 @@ if echo "$string" | grep -q "pattern"; then
 fi
 ```
 
-The `-q` flag suppresses output and exits immediately on first match. This approach is slower because it spawns a new process, but it’s useful for complex patterns:
+The `-q` flag suppresses output and exits immediately on first match. This approach is slower because it spawns a new process, but it's useful for complex patterns:
 
 ``` bash
 # Match substring at word boundaries
@@ -80,7 +80,7 @@ case "$string" in
 esac
 ```
 
-This works in any POSIX shell but doesn’t support regex: only glob patterns.
+This works in any POSIX shell but doesn't support regex: only glob patterns.
 
 ## Performance comparison
 

@@ -10,7 +10,7 @@ canonical: /what-is-the-meaning-of-in-makefile/
 url: /what-is-the-meaning-of-in-makefile/
 ---
 
-The `@` symbol in Makefiles suppresses the echo of the command itself before execution. When you run a target, make normally prints each command to stdout before running it. Adding `@` before a command hides that echo, showing only the command’s output.
+The `@` symbol in Makefiles suppresses the echo of the command itself before execution. When you run a target, make normally prints each command to stdout before running it. Adding `@` before a command hides that echo, showing only the command's output.
 
 ## Basic example
 
@@ -34,7 +34,7 @@ all:
     @echo "For correctness test of basic get and put, run: make test;"
 ```
 
-Running this shows only the command’s output:
+Running this shows only the command's output:
 
     $ make
     For correctness test of basic get and put, run: make test;
@@ -43,7 +43,7 @@ Running this shows only the command’s output:
 
 Use `@` to clean up output when running echo statements, info messages, or other verbose commands. This is especially useful for user-facing targets or build summaries where you want a polished appearance.
 
-Avoid `@` when you need visibility into what’s actually executing, particularly in CI/CD pipelines, during debugging, or when running commands with side effects that you want to verify.
+Avoid `@` when you need visibility into what's actually executing, particularly in CI/CD pipelines, during debugging, or when running commands with side effects that you want to verify.
 
 ## Common patterns
 
@@ -75,7 +75,7 @@ deploy:
     @echo "Deployment complete"
 ```
 
-Here, the echo statements are hidden but the `docker push` command is printed so you can see what’s actually being executed.
+Here, the echo statements are hidden but the `docker push` command is printed so you can see what's actually being executed.
 
 ## Debugging and disabling @
 
@@ -85,7 +85,7 @@ To see all commands being executed (useful for troubleshooting), run make with `
 make --no-silent
 ```
 
-For detailed diagnostic information about make’s operation:
+For detailed diagnostic information about make's operation:
 
 ``` bash
 make -d

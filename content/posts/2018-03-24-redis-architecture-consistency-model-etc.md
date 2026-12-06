@@ -27,7 +27,7 @@ You can combine both mechanisms or use neither, depending on your consistency re
 
 ## Data Structures and Operations
 
-Redis supports atomic operations on rich data structures: strings, hashes, lists, sets, sorted sets, streams, and others. Each operation on these structures is atomic: there’s no partial state visible to other clients.
+Redis supports atomic operations on rich data structures: strings, hashes, lists, sets, sorted sets, streams, and others. Each operation on these structures is atomic: there's no partial state visible to other clients.
 
 For example, INCR on a counter is guaranteed to be atomic, as is LPUSH on a list. However, operations spanning multiple keys require Lua scripting or transactions for consistency guarantees.
 
@@ -48,7 +48,7 @@ Operations execute in the order received, and the effects are immediately visibl
 
 Redis supports master-replica replication for high availability. Replicas apply commands from the master asynchronously, introducing a replication lag where replicas may temporarily serve stale data.
 
-This is **eventual consistency**: replicas eventually converge on the master’s state, but there’s no guarantee of strong consistency in the replication topology. If the master fails before a write reaches replicas, that write is lost even if acknowledged to the client.
+This is **eventual consistency**: replicas eventually converge on the master's state, but there's no guarantee of strong consistency in the replication topology. If the master fails before a write reaches replicas, that write is lost even if acknowledged to the client.
 
 For applications requiring strong consistency across multiple nodes, consider:
 
@@ -67,7 +67,7 @@ Cluster provides per-key strong consistency but not across keys stored on differ
 
 Redis MULTI/EXEC transactions provide ACID semantics for command sequences, but only when commands target keys within a single slot (in Cluster) or the single instance (in standalone mode).
 
-Lua scripts execute atomically as a single operation from the server’s perspective. Clients cannot interleave operations into a running script, making Lua useful for ensuring consistency across multiple keys:
+Lua scripts execute atomically as a single operation from the server's perspective. Clients cannot interleave operations into a running script, making Lua useful for ensuring consistency across multiple keys:
 
 ``` lua
 local current = redis.call('GET', KEYS[1])
@@ -87,4 +87,4 @@ Script atomicity applies only within a single Redis instance, not across replica
 - **Cluster**: Horizontal scaling, but complexity increases significantly and some operations become more expensive
 - **Hybrid approaches**: Use Redis for caching with a durable database as source of truth
 
-Choose your consistency model based on what data you’re storing. Cache misses are acceptable; losing payment data is not. Design your application accordingly rather than expecting Redis to provide guarantees it doesn’t offer.
+Choose your consistency model based on what data you're storing. Cache misses are acceptable; losing payment data is not. Design your application accordingly rather than expecting Redis to provide guarantees it doesn't offer.

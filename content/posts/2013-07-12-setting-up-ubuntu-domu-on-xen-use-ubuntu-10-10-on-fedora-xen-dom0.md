@@ -10,7 +10,7 @@ canonical: /setting-up-ubuntu-domu-on-xen-use-ubuntu-10-10-on-fedora-xen-dom0/
 url: /setting-up-ubuntu-domu-on-xen-use-ubuntu-10-10-on-fedora-xen-dom0/
 ---
 
-This post describes Xen DomU setup procedures from the early 2010s. While Xen remains critical infrastructure for cloud providers like AWS EC2 and Citrix Hypervisor, it’s rarely deployed for new on-premises virtualization projects.
+This post describes Xen DomU setup procedures from the early 2010s. While Xen remains critical infrastructure for cloud providers like AWS EC2 and Citrix Hypervisor, it's rarely deployed for new on-premises virtualization projects.
 
 **For modern Linux virtualization, consider:**
 
@@ -19,7 +19,7 @@ This post describes Xen DomU setup procedures from the early 2010s. While Xen re
 - **Containers (Docker, Podman, Kubernetes)**: For workload isolation without full VM overhead
 - **Cloud services (AWS, Azure, GCP)**: For managed infrastructure
 
-If you’re maintaining an existing Xen deployment or working with legacy enterprise infrastructure, the concepts below remain relevant. Otherwise, invest your time in KVM-based solutions.
+If you're maintaining an existing Xen deployment or working with legacy enterprise infrastructure, the concepts below remain relevant. Otherwise, invest your time in KVM-based solutions.
 
 ## Understanding Xen Architecture
 
@@ -41,7 +41,7 @@ Key differences from KVM:
 
 ## Installation Media and DomU Creation
 
-Xen DomU requires special installation media. Standard live ISO images won’t boot under the hypervisor. Use the network installer instead:
+Xen DomU requires special installation media. Standard live ISO images won't boot under the hypervisor. Use the network installer instead:
 
 ``` bash
 wget https://archive.ubuntu.com/ubuntu/dists/jammy/main/installer-amd64/current/images/netboot/mini.iso
@@ -85,9 +85,9 @@ The `-c` flag connects the console. Complete the installation wizard using the t
 
 ## Booting the Installed Guest
 
-After installation, pygrub may fail to boot Ubuntu correctly because it doesn’t fully understand Ubuntu’s GRUB configuration. The reliable approach is to extract the kernel and initramfs from the guest disk and boot them directly from Dom0.
+After installation, pygrub may fail to boot Ubuntu correctly because it doesn't fully understand Ubuntu's GRUB configuration. The reliable approach is to extract the kernel and initramfs from the guest disk and boot them directly from Dom0.
 
-First, mount the guest’s root filesystem:
+First, mount the guest's root filesystem:
 
 ``` bash
 mkdir -p /mnt/guest
@@ -102,7 +102,7 @@ cp /mnt/guest/boot/vmlinuz-* /home/xen/vm-ubuntu/
 cp /mnt/guest/boot/initrd.img-* /home/xen/vm-ubuntu/
 ```
 
-Extract the root filesystem UUID from the guest’s GRUB configuration:
+Extract the root filesystem UUID from the guest's GRUB configuration:
 
 ``` bash
 grep "root=" /mnt/guest/boot/grub/grub.cfg | head -n1
@@ -147,7 +147,7 @@ umount "$GUEST_MOUNT"
 xl reboot vm-ubuntu
 ```
 
-Store guest configuration files in version control to track changes. Consider libvirt’s Xen driver if you need a unified management interface across multiple hypervisors.
+Store guest configuration files in version control to track changes. Consider libvirt's Xen driver if you need a unified management interface across multiple hypervisors.
 
 ## Deprecation Path
 

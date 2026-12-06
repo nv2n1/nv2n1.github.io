@@ -32,7 +32,7 @@ Combine both in one command:
 git checkout -b feature-name
 ```
 
-In Git 2.23+, the `switch` command is the preferred approach: it’s cleaner and more explicit than `checkout`, which conflates multiple operations:
+In Git 2.23+, the `switch` command is the preferred approach: it's cleaner and more explicit than `checkout`, which conflates multiple operations:
 
 ``` bash
 git switch -c feature-name
@@ -76,7 +76,7 @@ Compare specific branches to see what commits differ:
 git log main..feature-name
 ```
 
-This shows commits in `feature-name` that aren’t in `main`.
+This shows commits in `feature-name` that aren't in `main`.
 
 ## Merging Branches
 
@@ -244,7 +244,7 @@ See all branches with their upstream tracking status:
 git branch -vv
 ```
 
-This shows which remote branch each local branch tracks and whether it’s ahead or behind.
+This shows which remote branch each local branch tracks and whether it's ahead or behind.
 
 Get a quick overview of unpushed commits:
 
@@ -252,4 +252,4 @@ Get a quick overview of unpushed commits:
 git log origin/main..main
 ```
 
-This shows commits on your local main that haven’t been pushed yet.
+This shows commits on your local main that haven't been pushed yet.

@@ -66,11 +66,11 @@ Or use ls:
 ls -li file1
 ```
 
-The third column shows the hard link count. If it’s greater than 1, the file has hard links.
+The third column shows the hard link count. If it's greater than 1, the file has hard links.
 
 ### Important considerations
 
-Hard links can only exist on the same filesystem. If `find` returns only the original file, either no hard links exist, or they’re on a different filesystem. Use `-xdev` to stay within a single filesystem, or remove it if you’re searching across multiple mounted filesystems.
+Hard links can only exist on the same filesystem. If `find` returns only the original file, either no hard links exist, or they're on a different filesystem. Use `-xdev` to stay within a single filesystem, or remove it if you're searching across multiple mounted filesystems.
 
 When searching root-owned files or restricted directories, run the command with appropriate privileges:
 
@@ -80,7 +80,7 @@ sudo find / -xdev -samefile /etc/passwd
 
 ### Practical example
 
-To find all hard links to a configuration file and verify they’re identical:
+To find all hard links to a configuration file and verify they're identical:
 
 ``` bash
 find /etc -xdev -samefile /etc/hosts

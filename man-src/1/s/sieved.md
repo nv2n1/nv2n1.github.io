@@ -5,7 +5,7 @@ name: "sieved"
 section: "1"
 letter: "s"
 url: "/docs/linux/man/1-sieved/"
-description: "sieve-dump – Pigeonhole’s Sieve script binary dump tool"
+description: "sieve-dump – Pigeonhole's Sieve script binary dump tool"
 ---
 
 <p> sieve-dump &#8211; Pigeonhole&#8217;s Sieve script binary dump tool </p>

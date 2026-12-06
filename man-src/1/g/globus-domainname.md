@@ -5,7 +5,7 @@ name: "globus-domainname"
 section: "1"
 letter: "g"
 url: "/docs/linux/man/1-globus-domainname/"
-description: "globus-domainname – Print the local system’s DNS domain name"
+description: "globus-domainname – Print the local system's DNS domain name"
 ---
 
 <p> globus-domainname &#8211; Print the local system&#8217;s DNS domain name </p>

@@ -5,7 +5,7 @@ name: "check-bios-nx"
 section: "1"
 letter: "c"
 url: "/docs/linux/man/1-check-bios-nx/"
-description: "check-bios-nx – determine if BIOS has blocked CPU’s NX capabilities"
+description: "check-bios-nx – determine if BIOS has blocked CPU's NX capabilities"
 ---
 
 <p> <code>check-bios-nx</code> &#8211; determine if BIOS has blocked CPU&#8217;s NX capabilities</p>

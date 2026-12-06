@@ -10,18 +10,18 @@ canonical: /how-to-adjust-the-system-partition-c-size-of-windows/
 url: /how-to-adjust-the-system-partition-c-size-of-windows/
 ---
 
-Windows Disk Management has built-in limitations for resizing partitions: it often won’t let you extend the C: drive even when unallocated space exists on the disk. If you’ve hit that wall, third-party partition tools can handle the job more flexibly.
+Windows Disk Management has built-in limitations for resizing partitions: it often won't let you extend the C: drive even when unallocated space exists on the disk. If you've hit that wall, third-party partition tools can handle the job more flexibly.
 
 ## Why Disk Management Falls Short
 
-Disk Management can only extend a volume into *adjacent* unallocated space on the same disk. If your free space isn’t directly next to the C: drive, or if you’re working with certain partition layouts, you’re stuck. This is where dedicated partition tools become necessary.
+Disk Management can only extend a volume into *adjacent* unallocated space on the same disk. If your free space isn't directly next to the C: drive, or if you're working with certain partition layouts, you're stuck. This is where dedicated partition tools become necessary.
 
 ## Open-Source Options (Recommended for Linux-like Control)
 
-**GParted**: The safest choice for partition work. It’s live-bootable (via GParted Live USB) and works on Windows NTFS partitions without booting into Windows.
+**GParted**: The safest choice for partition work. It's live-bootable (via GParted Live USB) and works on Windows NTFS partitions without booting into Windows.
 
 - Boot from a GParted Live USB
-- Right-click the C: partition and select “Resize/Move”
+- Right-click the C: partition and select "Resize/Move"
 - Drag the partition boundary to claim unallocated space
 - Apply changes and reboot
 
@@ -47,11 +47,11 @@ This approach eliminates the risk of Windows locking files during resizing.
 
 5.  **Defragment before shrinking**: If shrinking a partition, defragment it first to move files away from the partition boundary. Use `Optimize-Volume -DriveLetter C -Defrag` in PowerShell.
 
-6.  **Apply changes from outside Windows**: For maximum safety, use GParted Live or boot the partition tool’s recovery environment rather than running it within Windows.
+6.  **Apply changes from outside Windows**: For maximum safety, use GParted Live or boot the partition tool's recovery environment rather than running it within Windows.
 
 ## Modern Alternative: Dynamic Disks
 
-If you’re building a new system, consider using Windows Storage Spaces instead of traditional partitioning. It’s more flexible for resizing and doesn’t require third-party tools:
+If you're building a new system, consider using Windows Storage Spaces instead of traditional partitioning. It's more flexible for resizing and doesn't require third-party tools:
 
 ``` powershell
 New-StoragePool -FriendlyName "PoolName" -StorageSubsystemFriendlyName "Windows Storage*" -PhysicalDisks (Get-PhysicalDisk -CanPool $True)

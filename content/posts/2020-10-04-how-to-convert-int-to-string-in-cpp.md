@@ -31,7 +31,7 @@ int main() {
 
 This function converts signed and unsigned integers to their string representation. It handles the conversion internally and returns a `std::string` directly, eliminating buffer management concerns.
 
-One caveat: `std::to_string()` can throw `std::bad_alloc` if memory allocation fails during string creation. For most applications this is not a concern, but if you’re working in extremely memory-constrained environments or need guaranteed exception handling, catch the exception explicitly:
+One caveat: `std::to_string()` can throw `std::bad_alloc` if memory allocation fails during string creation. For most applications this is not a concern, but if you're working in extremely memory-constrained environments or need guaranteed exception handling, catch the exception explicitly:
 
 ``` cpp
 try {
@@ -107,7 +107,7 @@ For simple conversions, `std::to_string()` and `snprintf()` have comparable perf
 
 ## Which Method to Use
 
-- **std::to_string()**: Use this for C++11 and later projects. It’s concise, safe, and idiomatic.
+- **std::to_string()**: Use this for C++11 and later projects. It's concise, safe, and idiomatic.
 - **std::stringstream**: Choose this when building complex strings or needing format control beyond basic decimal representation.
 - **snprintf()**: Reserve this for legacy code, embedded systems, or situations requiring guaranteed buffer control without exceptions.
 

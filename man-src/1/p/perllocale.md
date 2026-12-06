@@ -61,7 +61,7 @@ perllocale - Perl locale handling (internationalization and localization)
 </dt><dd> <b>Perl must believe that the locale system is supported</b>. If it does, <tt>&quot;perl -V:d_setlocale&quot;</tt> will say that the value for <tt>&quot;d_setlocale&quot;</tt> is <tt>&quot;define&quot;</tt>.</dd></dl>
  
 
- If you want a Perl application to process and present your data according to a particular locale, the application code should include the <tt>&quot;use locale&quot;</tt> pragma (see ``The ''use locale`` pragma'') where appropriate, and <b>at least one</b> of the following must be true:
+ If you want a Perl application to process and present your data according to a particular locale, the application code should include the <tt>&quot;use locale&quot;</tt> pragma (see ``The ''use locale`` pragma'') where appropriate, and <b>at least one</b> of the following must be true:
 <dl>
 <dt>1.
 </dt><dd> <b>The locale-determining environment variables (see ``</b><b>ENVIRONMENT''</b><b>) must be correctly set up</b> at the time the application is started, either by yourself or by whomever set up your system account; or
@@ -72,11 +72,11 @@ perllocale - Perl locale handling (internationalization and localization)
 
 <h3>The use locale pragma</h3>
 
- Starting in Perl 5.28, this pragma may be used in multi-threaded applications on systems that have thread-safe locale ability. Some caveats apply, see ``Multi-threaded'' below. On systems without this capability, or in earlier Perls, do NOT use this pragma in scripts that have multiple threads active. The locale in these cases is not local to a single thread. Another thread may change the locale at any time, which could cause at a minimum that a given thread is operating in a locale it isn't expecting to be in. On some platforms, segfaults can also occur. The locale change need not be explicit; some operations cause perl to change the locale itself. You are vulnerable simply by having done a <tt>&quot;use locale&quot;</tt>. 
+ Starting in Perl 5.28, this pragma may be used in multi-threaded applications on systems that have thread-safe locale ability. Some caveats apply, see ``Multi-threaded'' below. On systems without this capability, or in earlier Perls, do NOT use this pragma in scripts that have multiple threads active. The locale in these cases is not local to a single thread. Another thread may change the locale at any time, which could cause at a minimum that a given thread is operating in a locale it isn't expecting to be in. On some platforms, segfaults can also occur. The locale change need not be explicit; some operations cause perl to change the locale itself. You are vulnerable simply by having done a <tt>&quot;use locale&quot;</tt>. 
 
- By default, Perl itself (outside the POSIX module) ignores the current locale. The <tt>&quot;use locale&quot;</tt> pragma tells Perl to use the current locale for some operations. Starting in v5.16, there are optional parameters to this pragma, described below, which restrict which operations are affected by it. 
+ By default, Perl itself (outside the POSIX module) ignores the current locale. The <tt>&quot;use locale&quot;</tt> pragma tells Perl to use the current locale for some operations. Starting in v5.16, there are optional parameters to this pragma, described below, which restrict which operations are affected by it. 
 
- The current locale is set at execution time by <b>setlocale()</b> described below. If that function hasn't yet been called in the course of the program's execution, the current locale is that which was determined by the ``ENVIRONMENT'' in effect at the start of the program. If there is no valid environment, the current locale is whatever the system default has been set to. On POSIX systems, it is likely, but not necessarily, the ``C'' locale. On Windows, the default is set via the computer's <tt>&quot;Control Panel-&gt;Regional and Language Options&quot;</tt> (or its current equivalent). 
+ The current locale is set at execution time by <b>setlocale()</b> described below. If that function hasn't yet been called in the course of the program's execution, the current locale is that which was determined by the ``ENVIRONMENT'' in effect at the start of the program. If there is no valid environment, the current locale is whatever the system default has been set to. On POSIX systems, it is likely, but not necessarily, the ``C'' locale. On Windows, the default is set via the computer's <tt>&quot;Control Panel-&gt;Regional and Language Options&quot;</tt> (or its current equivalent). 
 
  The operations that are affected by locale are:
 <dl>
@@ -99,7 +99,7 @@ perllocale - Perl locale handling (internationalization and localization)
  Note that all C programs (including the perl interpreter, which is written in C) always have an underlying locale. That locale is the ``C'' locale unless changed by a call to <b>setlocale()</b>. When Perl starts up, it changes the underlying locale to the one which is indicated by the ``ENVIRONMENT''. When using the POSIX module or writing XS code, it is important to keep in mind that the underlying locale may be something other than ``C'', even if the program hasn't explicitly changed it. 
 </dd></dl>
 
-<dt><b>Lingering effects of </b>&quot;use locale&quot;
+<dt><b>Lingering effects of </b>&quot;use locale&quot;
 </dt><dd> Certain Perl operations that are set-up within the scope of a <tt>&quot;use locale&quot;</tt> retain that effect even outside the scope. These include:
 </dd><dl>
 <dl>
@@ -136,7 +136,7 @@ perllocale - Perl locale handling (internationalization and localization)
 </dl>
  
 
- The default behavior is restored with the <tt>&quot;no locale&quot;</tt> pragma, or upon reaching the end of the block enclosing <tt>&quot;use locale&quot;</tt>. Note that <tt>&quot;use locale&quot;</tt> calls may be nested, and that what is in effect within an inner scope will revert to the outer scope's rules at the end of the inner scope. 
+ The default behavior is restored with the <tt>&quot;no locale&quot;</tt> pragma, or upon reaching the end of the block enclosing <tt>&quot;use locale&quot;</tt>. Note that <tt>&quot;use locale&quot;</tt> calls may be nested, and that what is in effect within an inner scope will revert to the outer scope's rules at the end of the inner scope. 
 
  The string result of any operation that uses locale information is tainted, as it is possible for a locale to be untrustworthy. See ``SECURITY''. 
 
@@ -167,7 +167,7 @@ perllocale - Perl locale handling (internationalization and localization)
  use locale ':not_ctype';
 </pre> 
 
- both of which mean to enable locale awarness of all categories but <tt>&quot;LC_CTYPE&quot;</tt>. Only one category argument may be specified in a <tt>&quot;use locale&quot;</tt> if it is of the negated form. 
+ both of which mean to enable locale awarness of all categories but <tt>&quot;LC_CTYPE&quot;</tt>. Only one category argument may be specified in a <tt>&quot;use locale&quot;</tt> if it is of the negated form. 
 
  Prior to v5.22 only one form of the pragma with arguments is available: 
 
@@ -181,7 +181,7 @@ perllocale - Perl locale handling (internationalization and localization)
  use locale qw(:messages :monetary :numeric :time);
 </pre> 
 
- We use the term ``nearly'', because <tt>&quot;:not_characters&quot;</tt> also turns on <tt>&quot;use feature 'unicode_strings'&quot;</tt> within its scope. This form is less useful in v5.20 and later, and is described fully in ``Unicode and UTF-8'', but briefly, it tells Perl to not use the character portions of the locale definition, that is the <tt>&quot;LC_CTYPE&quot;</tt> and <tt>&quot;LC_COLLATE&quot;</tt> categories. Instead it will use the native character set (extended by Unicode). When using this parameter, you are responsible for getting the external character set translated into the native/Unicode one (which it already will be if it is one of the increasingly popular UTF-8 locales). There are convenient ways of doing this, as described in ``Unicode and UTF-8''.
+ We use the term ``nearly'', because <tt>&quot;:not_characters&quot;</tt> also turns on <tt>&quot;use feature 'unicode_strings'&quot;</tt> within its scope. This form is less useful in v5.20 and later, and is described fully in ``Unicode and UTF-8'', but briefly, it tells Perl to not use the character portions of the locale definition, that is the <tt>&quot;LC_CTYPE&quot;</tt> and <tt>&quot;LC_COLLATE&quot;</tt> categories. Instead it will use the native character set (extended by Unicode). When using this parameter, you are responsible for getting the external character set translated into the native/Unicode one (which it already will be if it is one of the increasingly popular UTF-8 locales). There are convenient ways of doing this, as described in ``Unicode and UTF-8''.
 
 <h3>The setlocale function</h3>
 
@@ -365,7 +365,7 @@ setlocale(LC_CTYPE, $old_locale);
 
 <h3>The localeconv function</h3>
 
- The <tt>&quot;POSIX::localeconv()&quot;</tt> function allows you to get particulars of the locale-dependent numeric formatting information specified by the current underlying <tt>&quot;LC_NUMERIC&quot;</tt> and <tt>&quot;LC_MONETARY&quot;</tt> locales (regardless of whether called from within the scope of <tt>&quot;use locale&quot;</tt> or not). (If you just want the name of the current locale for a particular category, use <tt>&quot;POSIX::setlocale()&quot;</tt> with a single parameter---see ``The setlocale function''.) 
+ The <tt>&quot;POSIX::localeconv()&quot;</tt> function allows you to get particulars of the locale-dependent numeric formatting information specified by the current underlying <tt>&quot;LC_NUMERIC&quot;</tt> and <tt>&quot;LC_MONETARY&quot;</tt> locales (regardless of whether called from within the scope of <tt>&quot;use locale&quot;</tt> or not). (If you just want the name of the current locale for a particular category, use <tt>&quot;POSIX::setlocale()&quot;</tt> with a single parameter---see ``The setlocale function''.) 
 
  
 use POSIX qw(locale_h);
@@ -444,7 +444,7 @@ print "$abday_1? [$yesstr/$nostr] ";
 
 <h3>Category LC_COLLATE: Collation: Text Comparisons and Sorting</h3>
 
- In the scope of a <tt>&quot;use locale&quot;</tt> form that includes collation, Perl looks to the <tt>&quot;LC_COLLATE&quot;</tt> environment variable to determine the application's notions on collation (ordering) of characters. For example, ``b'' follows ``a'' in Latin alphabets, but where do ``á'' and ``å'' belong? And while ``color'' follows ``chocolate'' in English, what about in traditional Spanish? 
+ In the scope of a <tt>&quot;use locale&quot;</tt> form that includes collation, Perl looks to the <tt>&quot;LC_COLLATE&quot;</tt> environment variable to determine the application's notions on collation (ordering) of characters. For example, ``b'' follows ``a'' in Latin alphabets, but where do ``á'' and ``å'' belong? And while ``color'' follows ``chocolate'' in English, what about in traditional Spanish? 
 
  The following collations all make sense and you may meet any of them if you <tt>&quot;use locale&quot;</tt>. 
 
@@ -469,7 +469,7 @@ print "$abday_1? [$yesstr/$nostr] ";
         print +(sort grep /\w/, map { chr } 0..255), &quot;\n&quot;;
 </pre> 
 
- This machine-native collation (which is what you get unless <tt>&quot;use locale&quot;</tt> has appeared earlier in the same block) must be used for sorting raw binary data, whereas the locale-dependent collation of the first example is useful for natural text. 
+ This machine-native collation (which is what you get unless <tt>&quot;use locale&quot;</tt> has appeared earlier in the same block) must be used for sorting raw binary data, whereas the locale-dependent collation of the first example is useful for natural text. 
 
  As noted in ``USING LOCALES'', <tt>&quot;cmp&quot;</tt> compares according to the current collation locale when <tt>&quot;use locale&quot;</tt> is in effect, but falls back to a char-by-char comparison for strings that the locale says are equal. You can use <tt>&quot;POSIX::strcoll()&quot;</tt> if you don't want this fall-back: 
 
@@ -503,11 +503,11 @@ print "locale collation ignores case\n" if $xfrm_string eq strxfrm("mixed-case s
 
 <h3>Category LC_CTYPE: Character Types</h3>
 
- In the scope of a <tt>&quot;use locale&quot;</tt> form that includes <tt>&quot;LC_CTYPE&quot;</tt>, Perl obeys the <tt>&quot;LC_CTYPE&quot;</tt> locale setting. This controls the application's notion of which characters are alphabetic, numeric, punctuation, <i>etc</i>. This affects Perl's <tt>&quot;\w&quot;</tt> regular expression metanotation, which stands for alphanumeric characters---that is, alphabetic, numeric, and the platform's native underscore. (Consult perlre for more information about regular expressions.) Thanks to <tt>&quot;LC_CTYPE&quot;</tt>, depending on your locale setting, characters like ``æ'', ``ð'', ``ß'', and ``ø'' may be understood as <tt>&quot;\w&quot;</tt> characters. It also affects things like <tt>&quot;\s&quot;</tt>, <tt>&quot;\D&quot;</tt>, and the POSIX character classes, like <tt>&quot;[[:graph:]]&quot;</tt>. (See perlrecharclass for more information on all these.) 
+ In the scope of a <tt>&quot;use locale&quot;</tt> form that includes <tt>&quot;LC_CTYPE&quot;</tt>, Perl obeys the <tt>&quot;LC_CTYPE&quot;</tt> locale setting. This controls the application's notion of which characters are alphabetic, numeric, punctuation, <i>etc</i>. This affects Perl's <tt>&quot;\w&quot;</tt> regular expression metanotation, which stands for alphanumeric characters---that is, alphabetic, numeric, and the platform's native underscore. (Consult perlre for more information about regular expressions.) Thanks to <tt>&quot;LC_CTYPE&quot;</tt>, depending on your locale setting, characters like ``æ'', ``ð'', ``ß'', and ``ø'' may be understood as <tt>&quot;\w&quot;</tt> characters. It also affects things like <tt>&quot;\s&quot;</tt>, <tt>&quot;\D&quot;</tt>, and the POSIX character classes, like <tt>&quot;[[:graph:]]&quot;</tt>. (See perlrecharclass for more information on all these.) 
 
  The <tt>&quot;LC_CTYPE&quot;</tt> locale also provides the map used in transliterating characters between lower and uppercase. This affects the case-mapping functions---<tt>&quot;fc()&quot;</tt>, <tt>&quot;lc()&quot;</tt>, <tt>&quot;lcfirst()&quot;</tt>, <tt>&quot;uc()&quot;</tt>, and <tt>&quot;ucfirst()&quot;</tt>; case-mapping interpolation with <tt>&quot;\F&quot;</tt>, <tt>&quot;\l&quot;</tt>, <tt>&quot;\L&quot;</tt>, <tt>&quot;\u&quot;</tt>, or <tt>&quot;\U&quot;</tt> in double-quoted strings and <tt>&quot;s///&quot;</tt> substitutions; and case-insensitive regular expression pattern matching using the <tt>&quot;i&quot;</tt> modifier. 
 
- Starting in v5.20, Perl supports UTF-8 locales for <tt>&quot;LC_CTYPE&quot;</tt>, but otherwise Perl only supports single-byte locales, such as the ISO 8859 series. This means that wide character locales, for example for Asian languages, are not well-supported. Use of these locales may cause core dumps. If the platform has the capability for Perl to detect such a locale, starting in Perl v5.22, Perl will warn, default enabled, using the <tt>&quot;locale&quot;</tt> warning category, whenever such a locale is switched into. The UTF-8 locale support is actually a superset of POSIX locales, because it is really full Unicode behavior as if no <tt>&quot;LC_CTYPE&quot;</tt> locale were in effect at all (except for tainting; see ``SECURITY''). POSIX locales, even UTF-8 ones, are lacking certain concepts in Unicode, such as the idea that changing the case of a character could expand to be more than one character. Perl in a UTF-8 locale, will give you that expansion. Prior to v5.20, Perl treated a UTF-8 locale on some platforms like an ISO 8859-1 one, with some restrictions, and on other platforms more like the ``C'' locale. For releases v5.16 and v5.18, <tt>&quot;use locale 'not_characters&quot;</tt> could be used as a workaround for this (see ``Unicode and UTF-8''). 
+ Starting in v5.20, Perl supports UTF-8 locales for <tt>&quot;LC_CTYPE&quot;</tt>, but otherwise Perl only supports single-byte locales, such as the ISO 8859 series. This means that wide character locales, for example for Asian languages, are not well-supported. Use of these locales may cause core dumps. If the platform has the capability for Perl to detect such a locale, starting in Perl v5.22, Perl will warn, default enabled, using the <tt>&quot;locale&quot;</tt> warning category, whenever such a locale is switched into. The UTF-8 locale support is actually a superset of POSIX locales, because it is really full Unicode behavior as if no <tt>&quot;LC_CTYPE&quot;</tt> locale were in effect at all (except for tainting; see ``SECURITY''). POSIX locales, even UTF-8 ones, are lacking certain concepts in Unicode, such as the idea that changing the case of a character could expand to be more than one character. Perl in a UTF-8 locale, will give you that expansion. Prior to v5.20, Perl treated a UTF-8 locale on some platforms like an ISO 8859-1 one, with some restrictions, and on other platforms more like the ``C'' locale. For releases v5.16 and v5.18, <tt>&quot;use locale 'not_characters&quot;</tt> could be used as a workaround for this (see ``Unicode and UTF-8''). 
 
  Note that there are quite a few things that are unaffected by the current locale. Any literal character is the native character for the given platform. Hence 'A' means the character at code point 65 on ASCII platforms, and 193 on EBCDIC. That may or may not be an 'A' in the current locale, if that locale even has an 'A'. Similarly, all the escape sequences for particular characters, <tt>&quot;\n&quot;</tt> for example, always mean the platform's native one. This means, for example, that <tt>&quot;\N&quot;</tt> in regular expressions (every character but new-line) works on the platform character set. 
 
@@ -721,7 +721,7 @@ print "\n";
  eval &quot;1,2 + 1.5&quot;
 </pre> 
 
- and the result is not what you likely expected. No warnings are generated. If you do string <tt>&quot;eval&quot;</tt>'s within the scope of <tt>&quot;use locale&quot;</tt>, you should instead change the <tt>&quot;eval&quot;</tt> line to do something like: 
+ and the result is not what you likely expected. No warnings are generated. If you do string <tt>&quot;eval&quot;</tt>'s within the scope of <tt>&quot;use locale&quot;</tt>, you should instead change the <tt>&quot;eval&quot;</tt> line to do something like: 
 
  <pre>
  print eval &quot;no locale; $a + 1.5&quot;;
@@ -737,7 +737,7 @@ print "\n";
 
 <h3>Backward compatibility</h3>
 
- Versions of Perl prior to 5.004 <b>mostly</b> ignored locale information, generally behaving as if something similar to the <tt>&quot;C&quot;</tt> locale were always in force, even if the program environment suggested otherwise (see ``The setlocale function''). By default, Perl still behaves this way for backward compatibility. If you want a Perl application to pay attention to locale information, you <b>must</b> use the <tt>&quot;use locale&quot;</tt> pragma (see ``The ''use locale`` pragma'') or, in the unlikely event that you want to do so for just pattern matching, the <tt>&quot;/l&quot;</tt> regular expression modifier (see ``Character set modifiers'' in perlre) to instruct it to do so. 
+ Versions of Perl prior to 5.004 <b>mostly</b> ignored locale information, generally behaving as if something similar to the <tt>&quot;C&quot;</tt> locale were always in force, even if the program environment suggested otherwise (see ``The setlocale function''). By default, Perl still behaves this way for backward compatibility. If you want a Perl application to pay attention to locale information, you <b>must</b> use the <tt>&quot;use locale&quot;</tt> pragma (see ``The ''use locale`` pragma'') or, in the unlikely event that you want to do so for just pattern matching, the <tt>&quot;/l&quot;</tt> regular expression modifier (see ``Character set modifiers'' in perlre) to instruct it to do so. 
 
  Versions of Perl from 5.002 to 5.003 did use the <tt>&quot;LC_CTYPE&quot;</tt> information if available; that is, <tt>&quot;\w&quot;</tt> did understand what were the letters according to the locale environment variables. The problem was that the user had no control over the feature: if the C library supported locales, Perl used them.
 

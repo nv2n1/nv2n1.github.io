@@ -5,7 +5,7 @@ name: "bsmtp"
 section: "1"
 letter: "b"
 url: "/docs/linux/man/1-bsmtp/"
-description: "bsmtp – Bacula’s SMTP client (mail submission program)"
+description: "bsmtp – Bacula's SMTP client (mail submission program)"
 ---
 
 <p>&nbsp;<wbr>bsmtp &#8211; Bacula&#8217;s SMTP client&nbsp;<wbr>(mail submission program)</p>

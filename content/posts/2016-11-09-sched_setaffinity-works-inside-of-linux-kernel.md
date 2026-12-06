@@ -45,13 +45,13 @@ When you invoke `sched_setaffinity()`, the kernel follows this execution path:
 
 ## The \_\_set_cpus_allowed_ptr Function
 
-After validation, `__set_cpus_allowed_ptr()` contains the core logic. It updates the task’s CPU affinity mask and determines the appropriate migration strategy based on task state:
+After validation, `__set_cpus_allowed_ptr()` contains the core logic. It updates the task's CPU affinity mask and determines the appropriate migration strategy based on task state:
 
-**Task is running or about to run (TASK_WAKING)**: The kernel calls `stop_one_cpu()` to send an inter-processor interrupt (IPI) to the source CPU. This preempts the running task and triggers `migration_cpu_stop()` with the highest priority. This approach is necessary because you cannot safely dequeue a task from a runqueue while it’s executing on that CPU.
+**Task is running or about to run (TASK_WAKING)**: The kernel calls `stop_one_cpu()` to send an inter-processor interrupt (IPI) to the source CPU. This preempts the running task and triggers `migration_cpu_stop()` with the highest priority. This approach is necessary because you cannot safely dequeue a task from a runqueue while it's executing on that CPU.
 
 **Task is queued on a runqueue but not currently running**: The kernel performs a direct dequeue-and-enqueue operation without interrupting the source CPU. This avoids IPI overhead for non-running tasks.
 
-**Task is blocked or waiting**: Only the affinity mask is updated. No queue migration occurs since the task isn’t executing anywhere yet. When the task wakes, the scheduler respects the new affinity constraints.
+**Task is blocked or waiting**: Only the affinity mask is updated. No queue migration occurs since the task isn't executing anywhere yet. When the task wakes, the scheduler respects the new affinity constraints.
 
 ## The stop_one_cpu Mechanism
 
@@ -93,9 +93,9 @@ Running in stop-machine context guarantees that no other tasks will preempt `mig
 
 The actual queue migration happens in `move_queued_task()` and `enqueue_task()`:
 
-- `dequeue_task()` removes the task from the source CPU’s runqueue with load balancing adjustments
-- The task structure’s CPU assignment is updated
-- `enqueue_task()` adds the task to the destination CPU’s runqueue
+- `dequeue_task()` removes the task from the source CPU's runqueue with load balancing adjustments
+- The task structure's CPU assignment is updated
+- `enqueue_task()` adds the task to the destination CPU's runqueue
 - The scheduler determines whether to run the migrated task immediately (if the destination CPU is idle) or place it in the appropriate queue position based on scheduling class and priority
 
 The operation maintains per-CPU runqueue integrity and load balancing data structures throughout.
@@ -104,11 +104,11 @@ The operation maintains per-CPU runqueue integrity and load balancing data struc
 
 **Immediate Effect for Running Tasks**: For actively running tasks, migration happens almost immediately via IPI. The task will be preempted and moved. For queued tasks, migration happens at the next scheduling opportunity.
 
-**Validation**: The kernel validates that the new mask is valid and contains at least one online CPU. If the current CPU isn’t in the new mask, immediate migration is forced.
+**Validation**: The kernel validates that the new mask is valid and contains at least one online CPU. If the current CPU isn't in the new mask, immediate migration is forced.
 
-**NUMA Considerations**: On NUMA systems, affinity changes don’t automatically adjust memory locality. You may also want to use `numactl` or `numa_migrate_pages()` to move memory pages after changing CPU affinity.
+**NUMA Considerations**: On NUMA systems, affinity changes don't automatically adjust memory locality. You may also want to use `numactl` or `numa_migrate_pages()` to move memory pages after changing CPU affinity.
 
-**Busy Loops and Polling**: If a task is in a tight polling loop with strict affinity constraints, the CPU has no opportunity to execute the migration interrupt until the task yields control. Consider adding explicit yield points if you’re debugging affinity-related issues.
+**Busy Loops and Polling**: If a task is in a tight polling loop with strict affinity constraints, the CPU has no opportunity to execute the migration interrupt until the task yields control. Consider adding explicit yield points if you're debugging affinity-related issues.
 
 **Runqueue Lock Contention**: For systems with many CPUs, frequent affinity changes can cause runqueue lock contention. Batch affinity changes when possible.
 
@@ -184,9 +184,9 @@ When you call `sched_setaffinity()`, the kernel:
 1.  Validates the input mask and caller permissions
 2.  Checks task state to determine the migration strategy
 3.  For running tasks: Sends IPI to source CPU to trigger atomic migration via `migration_cpu_stop()`
-4.  For queued tasks: Directly dequeues from source and enqueues to destination CPU’s runqueue
+4.  For queued tasks: Directly dequeues from source and enqueues to destination CPU's runqueue
 5.  For blocked tasks: Updates only the affinity mask; migration happens when the task wakes
-6.  Updates the task structure’s CPU assignment and affinity mask
+6.  Updates the task structure's CPU assignment and affinity mask
 7.  Returns immediately; actual runqueue movement completes on the destination CPU
 
 This design ensures tasks never execute on CPUs outside their affinity mask while minimizing lock contention and IPI overhead for non-running tasks.

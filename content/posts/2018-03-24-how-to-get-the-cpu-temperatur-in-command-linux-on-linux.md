@@ -50,7 +50,7 @@ Once configured, use the `sensors` command to display all detected temperatures:
 sensors
 ```
 
-You’ll see output like this:
+You'll see output like this:
 
     coretemp-isa-0000
     Adapter: ISA adapter
@@ -61,7 +61,7 @@ You’ll see output like this:
 
 ## Extract Specific Core Temperature
 
-If you need to extract a single core’s temperature programmatically, use `sensors -u` for uniform output:
+If you need to extract a single core's temperature programmatically, use `sensors -u` for uniform output:
 
 ``` bash
 sensors -u | grep "Core 0" | grep "input" | awk '{print $2}'
@@ -109,7 +109,7 @@ Then run `psensors` to display a graphical interface.
 
 ## Scripting Example
 
-Here’s a practical script to log CPU temperatures:
+Here's a practical script to log CPU temperatures:
 
 ``` bash
 #!/bin/bash

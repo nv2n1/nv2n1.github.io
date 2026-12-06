@@ -5,7 +5,7 @@ name: "retrace-server-interact"
 section: "1"
 letter: "r"
 url: "/docs/linux/man/1-retrace-server-interact/"
-description: "retrace-server-interact – use Retrace server’s chroot for interactive debugging."
+description: "retrace-server-interact – use Retrace server's chroot for interactive debugging."
 ---
 
 <p> retrace-server-interact &#8211; use Retrace server&#8217;s chroot for interactive debugging. </p>

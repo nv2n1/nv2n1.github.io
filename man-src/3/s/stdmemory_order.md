@@ -360,6 +360,6 @@ One notable exception is Visual Studio, where, with default settings, every vola
 <p>* MOESI_protocol </p>
 <p>&nbsp;This section is incomplete<br/>
 &nbsp;Reason: let&#8217;s find good refs on QPI, MOESI, and maybe Dragon </p>
-<p>* x86-TSO:_A_Rigorous_and_Usable_Programmer’s_Model_for_x86_Multiprocessors P. Sewell et. al., 2010<br/>
+<p>* x86-TSO:_A_Rigorous_and_Usable_Programmer's_Model_for_x86_Multiprocessors P. Sewell et. al., 2010<br/>
 * A_Tutorial_Introduction_to_the_ARM_and_POWER_Relaxed_Memory_Models P. Sewell et al, 2012<br/>
 * MESIF:_A_Two-Hop_Cache_Coherency_Protocol_for_Point-to-Point_Interconnects J.R. Goodman, H.H.J. Hum, 2009</p>

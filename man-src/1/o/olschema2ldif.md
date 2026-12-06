@@ -4,7 +4,7 @@ name: "olschema2ldif"
 section: "1"
 letter: "o"
 url: "/docs/linux/man/1-olschema2ldif/"
-description: "oLschema2ldif – Converts LDAP schema’s to LDB-compatible LDIF"
+description: "oLschema2ldif – Converts LDAP schema's to LDB-compatible LDIF"
 ---
 
 <p>oLschema2ldif &#8211; Converts LDAP schema&#8217;s to LDB-compatible LDIF </p>

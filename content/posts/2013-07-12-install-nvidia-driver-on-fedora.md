@@ -68,7 +68,7 @@ After rebooting, verify the driver loaded correctly:
 nvidia-smi
 ```
 
-You should see GPU information displayed. Check kernel logs if the driver didn’t load:
+You should see GPU information displayed. Check kernel logs if the driver didn't load:
 
 ``` bash
 sudo journalctl -u akmods -n 50
@@ -77,13 +77,13 @@ dmesg | grep -i nvidia
 
 ### Nouveau Blacklisting
 
-RPM Fusion automatically adds nouveau blacklist rules during installation. Verify they’re in place:
+RPM Fusion automatically adds nouveau blacklist rules during installation. Verify they're in place:
 
 ``` bash
 cat /etc/modprobe.d/blacklist-nouveau.conf
 ```
 
-You should see entries blacklisting the nouveau driver. This prevents conflicts with NVIDIA’s kernel module.
+You should see entries blacklisting the nouveau driver. This prevents conflicts with NVIDIA's kernel module.
 
 If nouveau is still loaded despite blacklisting, regenerate your initramfs:
 
@@ -93,7 +93,7 @@ sudo dracut --force
 
 ### Wayland Considerations
 
-If you’re using Wayland, NVIDIA driver support varies by release. For optimal stability, GNOME on X11 remains more mature. You can select the session type at login or check your current session:
+If you're using Wayland, NVIDIA driver support varies by release. For optimal stability, GNOME on X11 remains more mature. You can select the session type at login or check your current session:
 
 ``` bash
 echo $XDG_SESSION_TYPE

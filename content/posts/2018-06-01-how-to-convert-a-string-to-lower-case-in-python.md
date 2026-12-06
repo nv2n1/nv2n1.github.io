@@ -124,7 +124,7 @@ for line in sys.stdin:
 
 ## String Immutability Considerations
 
-Strings in Python are immutable: `lower()` doesn’t modify the original string; it returns a new one:
+Strings in Python are immutable: `lower()` doesn't modify the original string; it returns a new one:
 
 ``` python
 original = "Hello"

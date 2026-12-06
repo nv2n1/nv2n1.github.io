@@ -10,17 +10,17 @@ canonical: /debug-linux-kernel-less-efforts/
 url: /debug-linux-kernel-less-efforts/
 ---
 
-When you need to debug kernel behavior without full instrumentation frameworks, module parameters offer a pragmatic shortcut. Rather than immediately reaching for perf, kprobes, or eBPF, you can add simple toggles and state tracking directly in the code you’re investigating, then control them at runtime through sysfs.
+When you need to debug kernel behavior without full instrumentation frameworks, module parameters offer a pragmatic shortcut. Rather than immediately reaching for perf, kprobes, or eBPF, you can add simple toggles and state tracking directly in the code you're investigating, then control them at runtime through sysfs.
 
-Frameworks like perf, kprobes, and eBPF are powerful but carry overhead. If you’re debugging a specific subsystem and need quick answers (how long a process runs on CPU, what conditions trigger a bug, whether certain code paths execute) injecting minimal instrumentation with runtime control beats rebuilding the kernel repeatedly.
+Frameworks like perf, kprobes, and eBPF are powerful but carry overhead. If you're debugging a specific subsystem and need quick answers (how long a process runs on CPU, what conditions trigger a bug, whether certain code paths execute) injecting minimal instrumentation with runtime control beats rebuilding the kernel repeatedly.
 
 The technique is straightforward: add `module_param` declarations to export kernel variables, then read and write them via `/sys/module/*/parameters/` at runtime.
 
 ## Example: Tracing Scheduler Timeslices
 
-Let’s trace how long a specific process executes before context switching. You’ll add module parameters to enable/disable tracing and specify a target PID, then log execution time when that process yields the CPU.
+Let's trace how long a specific process executes before context switching. You'll add module parameters to enable/disable tracing and specify a target PID, then log execution time when that process yields the CPU.
 
-Here’s a minimal patch to `kernel/sched/core.c`:
+Here's a minimal patch to `kernel/sched/core.c`:
 
 ``` c
 #include <linux/moduleparam.h>
@@ -62,7 +62,7 @@ static void __sched __schedule(bool preempt)
 
 ## Runtime Control via sysfs
 
-Once you’ve added module parameters, control them at runtime without recompiling:
+Once you've added module parameters, control them at runtime without recompiling:
 
 Enable debugging for a specific process:
 
@@ -111,7 +111,7 @@ echo 1 > /sys/kernel/debug/tracing/events/sched/sched_switch/enable
 cat /sys/kernel/debug/tracing/trace_pipe
 ```
 
-**ftrace**: The kernel’s built-in function tracer handles scheduler events and function calls without code changes:
+**ftrace**: The kernel's built-in function tracer handles scheduler events and function calls without code changes:
 
 ``` bash
 echo function > /sys/kernel/debug/tracing/current_tracer
@@ -128,12 +128,12 @@ trace-cmd report
 
 ## When to Use Each Approach
 
-- **Module parameters**: Quick one-off investigations in code you’re already modifying, feature flags you control at runtime, collecting data in kernel logs. Best for prototyping and temporary debugging.
+- **Module parameters**: Quick one-off investigations in code you're already modifying, feature flags you control at runtime, collecting data in kernel logs. Best for prototyping and temporary debugging.
 - **Tracepoints**: Standardized event logging, production-safe, works across kernel versions without code changes.
 - **bpftrace**: Complex filtering, aggregation, and statistical analysis. Requires kernel 4.4+, ideal for performance analysis on live systems.
 - **ftrace**: Function-level tracing and call graph analysis, minimal overhead, suitable for long-term investigation.
 
-If you’re modifying scheduler code anyway, module parameters cost almost nothing and give you immediate runtime control. For unmodified kernels, reach for bpftrace or ftrace first.
+If you're modifying scheduler code anyway, module parameters cost almost nothing and give you immediate runtime control. For unmodified kernels, reach for bpftrace or ftrace first.
 
 ## Best Practices
 

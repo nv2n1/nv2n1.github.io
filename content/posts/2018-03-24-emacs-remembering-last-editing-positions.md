@@ -10,7 +10,7 @@ canonical: /emacs-remembering-last-editing-positions/
 url: /emacs-remembering-last-editing-positions/
 ---
 
-Emacs doesn’t restore your cursor to the last editing position by default: Vim does this out of the box. Fortunately, `save-place-mode` is built into Emacs and requires minimal configuration to enable this behavior. For more quality-of-life tweaks, see [Emacs tips and howtos](/emacs-tips-and-howtos/).
+Emacs doesn't restore your cursor to the last editing position by default: Vim does this out of the box. Fortunately, `save-place-mode` is built into Emacs and requires minimal configuration to enable this behavior. For more quality-of-life tweaks, see [Emacs tips and howtos](/emacs-tips-and-howtos/).
 
 ## Basic Setup
 
@@ -20,7 +20,7 @@ Add this to your `~/.emacs.d/init.el`:
 (save-place-mode 1)
 ```
 
-That’s all you need. The mode automatically saves your cursor position when you close a file and restores it the next time you visit that file. Position data is stored in `~/.emacs.d/places` by default.
+That's all you need. The mode automatically saves your cursor position when you close a file and restores it the next time you visit that file. Position data is stored in `~/.emacs.d/places` by default.
 
 If you want to customize the storage location:
 
@@ -31,7 +31,7 @@ If you want to customize the storage location:
 
 ## Configuration with use-package
 
-If you’re using `use-package` for package management:
+If you're using `use-package` for package management:
 
 ```elisp
 (use-package saveplace
@@ -52,7 +52,7 @@ By default, `save-place-mode` saves positions for most files. You can exclude sp
       "\\(?:COMMIT_EDITMSG\\|hg-editor-[0-9a-z]+\\.txt\\|svn-commitmessage\\.[0-9a-z]+\\)")
 ```
 
-This excludes commit message files from version control systems, which is useful since you typically don’t need to return to the same position in a commit message.
+This excludes commit message files from version control systems, which is useful since you typically don't need to return to the same position in a commit message.
 
 You can also limit the total number of positions remembered:
 
@@ -62,7 +62,7 @@ You can also limit the total number of positions remembered:
 
 ## Dired Buffer Positions
 
-By default, `save-place-mode` doesn’t save scroll positions in Dired buffers. Enable this with:
+By default, `save-place-mode` doesn't save scroll positions in Dired buffers. Enable this with:
 
 ```elisp
 (setq save-place-dired-regexp "\\`/")  ;; Save positions for all dired buffers
@@ -99,7 +99,7 @@ Combine `save-place-mode` with `winner-mode` to restore both buffer positions an
 
 ### Recent Files Integration
 
-`save-place-mode` integrates seamlessly with `recentf-mode`. If you’re using `recentf` to track recently opened files, saved positions will be restored automatically:
+`save-place-mode` integrates seamlessly with `recentf-mode`. If you're using `recentf` to track recently opened files, saved positions will be restored automatically:
 
 ```elisp
 (recentf-mode 1)
@@ -108,7 +108,7 @@ Combine `save-place-mode` with `winner-mode` to restore both buffer positions an
 
 ## Troubleshooting
 
-If positions aren’t being restored, verify the mode is enabled:
+If positions aren't being restored, verify the mode is enabled:
 
 ```elisp
 (message "save-place-mode: %s" (if save-place-mode "enabled" "disabled"))
@@ -120,9 +120,9 @@ Check that the `~/.emacs.d/places` file exists and is readable:
 ls -la ~/.emacs.d/places
 ```
 
-If the file doesn’t exist after closing a buffer, it will be created automatically on the next kill.
+If the file doesn't exist after closing a buffer, it will be created automatically on the next kill.
 
-Narrowed buffers will correctly restore to their position within the narrowed range, so you don’t need special handling for those cases.
+Narrowed buffers will correctly restore to their position within the narrowed range, so you don't need special handling for those cases.
 
 Clear the saved positions if you want to start fresh:
 

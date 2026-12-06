@@ -5,7 +5,7 @@ name: "magic"
 section: "5"
 letter: "m"
 url: "/docs/linux/man/5-magic/"
-description: "magic – file command’s magic pattern file"
+description: "magic – file command's magic pattern file"
 ---
 
 <p> <code>magic</code> - file command&#8217;s magic pattern file </p>

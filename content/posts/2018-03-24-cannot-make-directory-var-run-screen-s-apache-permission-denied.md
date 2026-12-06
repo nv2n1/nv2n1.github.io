@@ -10,7 +10,7 @@ canonical: /cannot-make-directory-var-run-screen-s-apache-permission-denied/
 url: /cannot-make-directory-var-run-screen-s-apache-permission-denied/
 ---
 
-The error “Cannot make directory ‘/var/run/screen/S-apache’: Permission denied” typically means the screen session directory can’t be created under `/var/run/screen/`. This happens when screen lacks proper permissions or when security policies block the operation. For the no-root workaround variant, see [running screen on a host without root](/how-to-run-screen-on-a-linux-host-reporting-cannot-make-directory-var-run-screen-permission-denied/).
+The error "Cannot make directory '/var/run/screen/S-apache': Permission denied" typically means the screen session directory can't be created under `/var/run/screen/`. This happens when screen lacks proper permissions or when security policies block the operation. For the no-root workaround variant, see [running screen on a host without root](/how-to-run-screen-on-a-linux-host-reporting-cannot-make-directory-var-run-screen-permission-denied/).
 
 ## Verify screen installation and permissions
 
@@ -37,7 +37,7 @@ $ sudo chmod 775 /var/run/screen
 $ sudo chgrp screen /var/run/screen
 ```
 
-If screen isn’t installed or permissions are mangled, reinstall it:
+If screen isn't installed or permissions are mangled, reinstall it:
 
 ``` bash
 # CentOS/RHEL
@@ -91,7 +91,7 @@ $ sudo -u apache screen -S test -X quit
 
 ## Additional considerations
 
-If you’re running apache under a different user (not the default `apache`), replace it with the actual username. The group permission issue is the most common cause: screen relies on the `screen` group to manage the runtime directory, and without proper setgid permissions, unprivileged users can’t create their session directories.
+If you're running apache under a different user (not the default `apache`), replace it with the actual username. The group permission issue is the most common cause: screen relies on the `screen` group to manage the runtime directory, and without proper setgid permissions, unprivileged users can't create their session directories.
 
 On modern systems with systemd, `/var/run` is mounted as a tmpfs that gets recreated on boot. If permissions reset after reboot, create a tmpfiles.d configuration:
 

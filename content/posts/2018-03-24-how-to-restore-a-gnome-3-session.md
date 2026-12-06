@@ -16,7 +16,7 @@ GNOME can automatically restore your session: reopening all applications and win
 
 To enable automatic session restoration in GNOME:
 
-1.  Open **Settings** → **General** (or search “Session” in Activities)
+1.  Open **Settings** → **General** (or search "Session" in Activities)
 2.  Look for **Automatic Problem Reporting** or similar session options
 3.  Enable the option to automatically restore your session on login
 
@@ -40,7 +40,7 @@ For finer control, you can manage sessions through the **Session and Startup** a
 
 ## Limitations and Considerations
 
-Session restoration doesn’t guarantee that:
+Session restoration doesn't guarantee that:
 
 - Unsaved work in applications will be preserved
 - Network connections or temporary resources will remain active

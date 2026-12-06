@@ -12,7 +12,7 @@ url: /how-to-clear-git-history-in-local-and-remote-branches/
 
 Git tracks every commit, allowing you to inspect the full change history of a repository. However, this history accumulates storage overhead, especially problematic when large files were accidentally committed. If you need to discard all history and keep only the current code state, you can rebuild a branch with a single commit. For surgical rewrites that keep selected history, see [cleaning a commit history with git filter-repo](/how-to-clean-commit-history-of-a-repository/).
 
-This approach works by creating an orphaned branch, committing current files to it, and replacing the original branch. It’s commonly needed for accidentally-versioned large binaries, credentials, or when migrating a repository to a fresh state.
+This approach works by creating an orphaned branch, committing current files to it, and replacing the original branch. It's commonly needed for accidentally-versioned large binaries, credentials, or when migrating a repository to a fresh state.
 
 ## Clear the Master (or Main) Branch
 
@@ -42,7 +42,7 @@ Delete the old branch and rename the temporary branch to take its place.
 git push -f origin master
 ```
 
-Force push to the remote. The `-f` flag is required because you’ve rewritten history. Coordinate with your team before doing this on shared repos.
+Force push to the remote. The `-f` flag is required because you've rewritten history. Coordinate with your team before doing this on shared repos.
 
 **Alternative for `main` branches:**
 
@@ -90,8 +90,8 @@ git reset --hard origin/main
 
 - **Backup first**: Force pushing rewrites history permanently. Create a backup clone before proceeding.
 - **Notify your team**: Anyone with local clones must run the fetch/reset commands. This causes merge conflicts if anyone has unpushed work.
-- **Check for large files**: If your goal is removing accidentally-committed large files, consider `git filter-repo` instead. History rewriting alone doesn’t reduce repository size if large files remain in the new single commit. You’d need to actually remove those files before committing to the orphan branch.
-- **Refs and tags**: This process doesn’t remove old tag references. Use `git push origin --delete refs/tags/tagname` if needed.
+- **Check for large files**: If your goal is removing accidentally-committed large files, consider `git filter-repo` instead. History rewriting alone doesn't reduce repository size if large files remain in the new single commit. You'd need to actually remove those files before committing to the orphan branch.
+- **Refs and tags**: This process doesn't remove old tag references. Use `git push origin --delete refs/tags/tagname` if needed.
 - **CI/CD pipelines**: Update any deployment scripts or build systems that may reference old commit SHAs.
 
 ## Using BFG as an Alternative

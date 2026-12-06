@@ -10,7 +10,7 @@ canonical: /whats-wrong-with-the-messages-like-unrecovdata-10b8b-badcrc-and-fail
 url: /whats-wrong-with-the-messages-like-unrecovdata-10b8b-badcrc-and-failed-command-read-fpdma-queued-on-linux/
 ---
 
-These kernel messages from the libata driver indicate SATA link-layer errors between your drive and controller. They look alarming, but they’re usually fixable, and the fix is typically hardware-related, not a software or drive firmware issue.
+These kernel messages from the libata driver indicate SATA link-layer errors between your drive and controller. They look alarming, but they're usually fixable, and the fix is typically hardware-related, not a software or drive firmware issue.
 
 ## What These Error Messages Mean
 
@@ -22,22 +22,22 @@ When you see messages like this in `dmesg`:
     ata4.00: failed command: READ FPDMA QUEUED
     ata4: hard resetting link
 
-Here’s what’s happening:
+Here's what's happening:
 
 - **BadCRC**: A cyclic redundancy check error occurred at the link layer. The SATA cable or connection failed to transmit data cleanly.
-- **UnrecovData**: The interface detected a data integrity error that it couldn’t recover from.
+- **UnrecovData**: The interface detected a data integrity error that it couldn't recover from.
 - **10B8B**: An encoding error in the 8B/10B link protocol (used by SATA).
 - **READ FPDMA QUEUED**: The command that was executing when the error occurred (FPDMA = First Party Direct Memory Access, a Native Command Queuing operation).
 - **Emask 0x10**: ATA bus error (not a drive command error: a hardware communication problem).
 - **hard resetting link**: The driver is attempting to recover by resetting the SATA link.
 
-The key thing: **SMART shows no errors** because these are not disk faults: they’re communication faults between the drive and controller.
+The key thing: **SMART shows no errors** because these are not disk faults: they're communication faults between the drive and controller.
 
 ## Why SMART Checks Pass
 
 Your `smartctl` output looks healthy: SMART overall-health assessment passed, no current pending sectors, no offline uncorrectable sectors, and the UDMA_CRC_Error_Count is only 5 (low). This is actually diagnostic information that narrows down the problem.
 
-If the drive itself were failing, you’d see:
+If the drive itself were failing, you'd see:
 
 - Current_Pending_Sector \> 0
 - Offline_Uncorrectable \> 0
@@ -72,7 +72,7 @@ The second most common cause, especially if you see these errors sporadically:
 
 - Check that the SATA power connector is fully seated and not loose.
 - If the drive is in an external enclosure or backplane, reseat it.
-- Check that your PSU isn’t overloaded (use `turbostat` or monitor power draw).
+- Check that your PSU isn't overloaded (use `turbostat` or monitor power draw).
 - Test with a known-good power supply if available.
 
 ### 3. Incompatible Drive/Controller Negotiation
@@ -82,7 +82,7 @@ Some drive and controller combinations have issues negotiating the SATA speed. T
 **Fix**:
 
 - Try forcing a different SATA speed in BIOS (if available).
-- Update the drive firmware to the latest version. For your Seagate ST2000DM001-1CH164, check Seagate’s support site.
+- Update the drive firmware to the latest version. For your Seagate ST2000DM001-1CH164, check Seagate's support site.
 - Update the chipset/SATA controller driver or BIOS.
 
 ### 4. SATA Controller or Motherboard Issue
@@ -156,7 +156,7 @@ cat /sys/class/ata_link/link*/sata_spd_limit
 cat /sys/class/ata_link/link*/sata_spd
 ```
 
-If the speed keeps negotiating down (from 6 Gbps to 3 Gbps), that’s a sign of repeated errors forcing fallback.
+If the speed keeps negotiating down (from 6 Gbps to 3 Gbps), that's a sign of repeated errors forcing fallback.
 
 ### Step 5: Test the Cable and Power
 
@@ -169,7 +169,7 @@ If the speed keeps negotiating down (from 6 Gbps to 3 Gbps), that’s a sign of 
 
 ### If Errors Stop After Cable Replacement
 
-You’ve found your problem. No further action needed beyond replacing any damaged hardware.
+You've found your problem. No further action needed beyond replacing any damaged hardware.
 
 ### If Errors Continue
 
@@ -183,9 +183,9 @@ You’ve found your problem. No further action needed beyond replacing any damag
 - Replace cables every few years if the drive is frequently hot-swapped.
 - Keep SATA cables away from power supplies and other heat sources.
 - Ensure adequate power supply capacity (20% headroom minimum).
-- Don’t overload a single power rail with too many drives.
+- Don't overload a single power rail with too many drives.
 - Use quality SATA cables and connectors.
 
 ## Key Takeaway
 
-These errors are **communication problems, not data loss**. The kernel driver’s recovery mechanism (link reset) works, as evidenced by your log showing `SATA link up 6.0 Gbps` and `EH complete` (error handling complete) after the error sequence. However, repeated errors will eventually exhaust the drive’s reliability. Start with the cheapest fix (a new SATA cable), then move to power and firmware updates if needed.
+These errors are **communication problems, not data loss**. The kernel driver's recovery mechanism (link reset) works, as evidenced by your log showing `SATA link up 6.0 Gbps` and `EH complete` (error handling complete) after the error sequence. However, repeated errors will eventually exhaust the drive's reliability. Start with the cheapest fix (a new SATA cable), then move to power and firmware updates if needed.

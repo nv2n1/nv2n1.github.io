@@ -26,7 +26,7 @@ By default, `sysctl -p` reads from `/etc/sysctl.conf`. You can specify a differe
 sudo sysctl -p /etc/sysctl.d/99-custom.conf
 ```
 
-This is useful if you’ve split your configuration across multiple files in `/etc/sysctl.d/`, which is the modern practice for organizing kernel parameters.
+This is useful if you've split your configuration across multiple files in `/etc/sysctl.d/`, which is the modern practice for organizing kernel parameters.
 
 ## Loading All sysctl Configuration Files
 
@@ -78,7 +78,7 @@ sudo sysctl -p 2>&1 | grep -i error
 
 **Permission-denied errors**: Some parameters require elevated privileges. Always run `sysctl -p` or `sysctl -w` with `sudo`.
 
-**Changes don’t persist across reboot**: If you applied changes with `sysctl -w` but didn’t edit `/etc/sysctl.conf` or files in `/etc/sysctl.d/`, they’ll revert on reboot.
+**Changes don't persist across reboot**: If you applied changes with `sysctl -w` but didn't edit `/etc/sysctl.conf` or files in `/etc/sysctl.d/`, they'll revert on reboot.
 
 **SELinux/AppArmor restrictions**: In hardened environments, you may encounter permission issues even with sudo. Check security policy logs if changes fail.
 
@@ -86,7 +86,7 @@ sudo sysctl -p 2>&1 | grep -i error
 
 - Use `/etc/sysctl.d/` for custom parameters rather than editing `/etc/sysctl.conf` directly. This keeps your changes separate from distribution defaults.
 - Name files descriptively: `/etc/sysctl.d/50-network-tuning.conf`
-- Document why you’re changing parameters: kernel tuning often requires explanation for future maintainers.
+- Document why you're changing parameters: kernel tuning often requires explanation for future maintainers.
 - Test changes in a non-production environment first, especially for networking or memory parameters that can impact system stability.
 
 ## Quick Reference
@@ -97,11 +97,11 @@ Practice in a test environment before making changes on production systems. Keep
 
 ## 2026 Best Practices
 
-This article extends “How to Apply sysctl.conf Changes Without Rebooting” with practical guidance. Modern development practices emphasize security, performance, and maintainability. Follow these guidelines to build robust, production-ready systems.
+This article extends "How to Apply sysctl.conf Changes Without Rebooting" with practical guidance. Modern development practices emphasize security, performance, and maintainability. Follow these guidelines to build robust, production-ready systems.
 
 ## 2026 Comprehensive Guide for Bash
 
-This article extends “How to Apply sysctl.conf Changes Without Rebooting” with advanced techniques and best practices for 2026. Following modern guidelines ensures reliable, maintainable, and secure systems.
+This article extends "How to Apply sysctl.conf Changes Without Rebooting" with advanced techniques and best practices for 2026. Following modern guidelines ensures reliable, maintainable, and secure systems.
 
 ### Advanced Implementation Strategies
 

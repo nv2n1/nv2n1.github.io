@@ -4,7 +4,7 @@ name: "staff_selinux"
 section: "8"
 letter: "s"
 url: "/docs/linux/man/8-staff_selinux/"
-description: "staff_u – Administrator’s unprivileged user – Security Enhanced Linux Policy"
+description: "staff_u – Administrator's unprivileged user – Security Enhanced Linux Policy"
 ---
 
 <p>staff_u &#8211; <code>Administrator&#8217;s unprivileged user</code> &#8211; Security Enhanced Linux Policy </p>

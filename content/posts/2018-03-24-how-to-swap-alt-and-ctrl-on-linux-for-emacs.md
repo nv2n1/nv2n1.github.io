@@ -14,7 +14,7 @@ Emacs makes heavy use of Ctrl, and many users find it ergonomically difficult to
 
 ## Emacs-Only Configuration (Simplest)
 
-If you only want this behavior in Emacs and don’t need system-wide remapping, configure it directly in your init file:
+If you only want this behavior in Emacs and don't need system-wide remapping, configure it directly in your init file:
 
 ```elisp
 (setq x-alt-keysym 'control)
@@ -87,7 +87,7 @@ gsettings get org.gnome.desktop.input-sources xkb-options
 
 1.  Open System Settings
 2.  Navigate to Input Devices → Keyboard → Advanced
-3.  Enable “Ctrl position” and select your preferred swap option
+3.  Enable "Ctrl position" and select your preferred swap option
 4.  Click Apply
 
 ## Legacy: xmodmap (X11 Only)
@@ -117,7 +117,7 @@ For persistence, add to `~/.xinitrc`:
 xmodmap ~/.xmodmap
 ```
 
-## Finding Your Keyboard’s Keycodes
+## Finding Your Keyboard's Keycodes
 
 Keycodes vary by keyboard layout and hardware. Find the correct codes for your keyboard:
 
@@ -142,8 +142,8 @@ Use `xev` to verify correct key mappings by pressing keys in the window and watc
 
 **Mappings reset after login:** Ensure your startup file is executable and placed in the correct location. For display managers, `~/.xprofile` is more reliable than `~/.xinitrc`.
 
-**Wayland session ignores xmodmap:** Wayland doesn’t use xmodmap. Use XKB method or your desktop environment’s settings instead.
+**Wayland session ignores xmodmap:** Wayland doesn't use xmodmap. Use XKB method or your desktop environment's settings instead.
 
 **Keycodes differ between login sessions:** Some display managers source files differently. Test your configuration in a virtual terminal (Ctrl+Alt+F2) before relying on GUI startup.
 
-**Emacs still sees old bindings:** If using the Emacs-only approach, ensure you’ve restarted Emacs after adding the configuration, and verify with `C-h k` (describe-key) to check what Emacs sees.
+**Emacs still sees old bindings:** If using the Emacs-only approach, ensure you've restarted Emacs after adding the configuration, and verify with `C-h k` (describe-key) to check what Emacs sees.

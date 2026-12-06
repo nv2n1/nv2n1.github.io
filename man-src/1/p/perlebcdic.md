@@ -57,7 +57,7 @@ description: "perlebcdic – Considerations for running Perl on EBCDIC platforms
 <p> A string encoded in UTF-EBCDIC may be longer (very rarely shorter) than one encoded in UTF-8. Perl extends both UTF-8 and UTF-EBCDIC so that they can encode code points above the Unicode maximum of U+10FFFF. Both extensions are constructed to allow encoding of any code point that fits in a 64-bit word. </p>
 <p> UTF-EBCDIC is defined by Unicode Technical Report #16 &lt;<a rel="nofollow" href="http://www.unicode.org/reports/tr16">http://www.unicode.org/reports/tr16</a>&gt; (often referred to as just TR16). It is defined based on CCSID 1047, not allowing for the differences for other code pages. This allows for easy interchange of text between computers running different code pages, but makes it unusable, without adaptation, for Perl on those other code pages. </p>
 <p> The reason for this unusability is that a fundamental assumption of Perl is that the characters it cares about for parsing and lexical analysis are the same whether or not the text is in UTF-8. For example, Perl expects the character <tt>&quot;[&quot;</tt> to have the same representation, no matter if the string containing it (or program text) is UTF-8 encoded or not. To ensure this, Perl adapts UTF-EBCDIC to the particular code page so that all characters it expects to be UTF-8 invariant are in fact UTF-8 invariant. This means that text generated on a computer running one version of Perl&#8217;s UTF-EBCDIC has to be translated to be intelligible to a computer running another. </p>
-<p> TR16 implies a method to extend UTF-EBCDIC to encode points up through <tt>&quot;2 ** 31 - 1&quot;</tt>. Perl uses this method for code points up through <tt>&quot;2 ** 30 - 1&quot;</tt>, but uses an incompatible method for larger ones, to enable it to handle much larger code points than otherwise.</p>
+<p> TR16 implies a method to extend UTF-EBCDIC to encode points up through <tt>&quot;2 ** 31 - 1&quot;</tt>. Perl uses this method for code points up through <tt>&quot;2 ** 30 - 1&quot;</tt>, but uses an incompatible method for larger ones, to enable it to handle much larger code points than otherwise.</p>
 <h3>Using Encode</h3>
 <p> Starting from Perl 5.8 you can use the standard module Encode to translate from EBCDIC to Latin-1 code points. Encode knows about more EBCDIC character sets than Perl can currently be compiled to run on. </p>
 <p>use Encode &#8216;from_to&#8217;;<br/>
@@ -90,7 +90,7 @@ print $f &#8220;Hello World!
 &#8221; in ASCII, CP 0037 EBCDIC, ISO 8859-1 (Latin-1) (in this example identical to ASCII since only ASCII characters were printed), and UTF-EBCDIC (in this example identical to normal EBCDIC since only characters that don&#8217;t differ between EBCDIC and UTF-EBCDIC were printed). See the documentation of Encode::PerlIO for details. </p>
 <p> As the PerlIO layer uses raw IO (bytes) internally, all this totally ignores things like the type of your filesystem (ASCII or EBCDIC).</p>
 <h2>SINGLE OCTET TABLES</h2>
-<p> The following tables list the ASCII and Latin 1 ordered sets including the subsets: C0 controls (0..31), ASCII graphics (32..7e), delete (7f), C1 controls (80..9f), and Latin-1 (a.k.a. ISO 8859-1) (a0..ff). In the table names of the Latin 1 extensions to ASCII have been labelled with character names roughly corresponding to <i>The Unicode Standard, Version 6.1</i> albeit with substitutions such as <tt>&quot;s/LATIN//&quot;</tt> and <tt>&quot;s/VULGAR//&quot;</tt> in all cases; <tt>&quot;s/CAPITAL LETTER//&quot;</tt> in some cases; and <tt>&quot;s/SMALL LETTER ([A-Z])/\l$1/&quot;</tt> in some other cases. Controls are listed using their Unicode 6.2 abbreviations. The differences between the 0037 and 1047 sets are flagged with <tt>&quot;**&quot;</tt>. The differences between the 1047 and POSIX-BC sets are flagged with <tt>&quot;##.&quot;</tt> All <tt>&quot;ord()&quot;</tt> numbers listed are decimal. If you would rather see this table listing octal values, then run the table (that is, the pod source text of this document, since this recipe may not work with a pod2_other_format translation) through:</p>
+<p> The following tables list the ASCII and Latin 1 ordered sets including the subsets: C0 controls (0..31), ASCII graphics (32..7e), delete (7f), C1 controls (80..9f), and Latin-1 (a.k.a. ISO 8859-1) (a0..ff). In the table names of the Latin 1 extensions to ASCII have been labelled with character names roughly corresponding to <i>The Unicode Standard, Version 6.1</i> albeit with substitutions such as <tt>&quot;s/LATIN//&quot;</tt> and <tt>&quot;s/VULGAR//&quot;</tt> in all cases; <tt>&quot;s/CAPITAL LETTER//&quot;</tt> in some cases; and <tt>&quot;s/SMALL LETTER ([A-Z])/\l$1/&quot;</tt> in some other cases. Controls are listed using their Unicode 6.2 abbreviations. The differences between the 0037 and 1047 sets are flagged with <tt>&quot;**&quot;</tt>. The differences between the 1047 and POSIX-BC sets are flagged with <tt>&quot;##.&quot;</tt> All <tt>&quot;ord()&quot;</tt> numbers listed are decimal. If you would rather see this table listing octal values, then run the table (that is, the pod source text of this document, since this recipe may not work with a pod2_other_format translation) through:</p>
 <dl>
 <dt>recipe 0</dt>
 <dd></dd></dl>
@@ -269,7 +269,7 @@ $is_ebcdic_POSIX_BC = ord(&#8216;[&#8216;) == 187;</p>
 &#8221; ne chr(10);<br/>
 #ILL ADVISED</p>
 <p> Obviously the first of these will fail to distinguish most ASCII platforms from either a CCSID 0037, a 1047, or a POSIX-BC EBCDIC platform since <tt>&quot;&quot;
-&quot; eq chr(13)&quot;</tt> under all of those coded character sets. But note too that because <tt>&quot;
+&quot; eq chr(13)&quot;</tt> under all of those coded character sets. But note too that because <tt>&quot;
 &quot;</tt> is <tt>&quot;chr(13)&quot;</tt> and <tt>&quot;
 &quot;</tt> is <tt>&quot;chr(10)&quot;</tt> on old Macintosh (which is an ASCII platform) the second <tt>$is_ascii</tt> test will lead to trouble there. </p>
 <p> To determine whether or not perl was built under an EBCDIC code page you can use the Config module like so: </p>
@@ -523,7 +523,7 @@ $is_ebcdic = $Config{&#8216;ebcdic&#8217;} eq &#8216;define&#8217;;</p>
 <p> Another way to write <code>&quot;Is_latin_1()&quot;</code> would be to use the characters in the range explicitly: </p>
 <pre><code>    sub Is_latin_1 {
         my $char = substr(shift,0,1);
-        $char =~ /[ ¡¢£¤¥¦§¨©ª«¬­®¯°±²³´µ¶·¸¹º»¼½¾¿ÀÁÂÃÄÅÆÇÈÉÊËÌÍÎÏ]
+        $char =~ /[ ¡¢£¤¥¦§¨©ª«¬­®¯°±²³´µ¶·¸¹º»¼½¾¿ÀÁÂÃÄÅÆÇÈÉÊËÌÍÎÏ]
                   [ÐÑÒÓÔÕÖ×ØÙÚÛÜÝÞßàáâãäåæçèéêëìíîïðñòóôõö÷øùúûüýþÿ]/x;
     }
 </code></pre>

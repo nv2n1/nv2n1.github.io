@@ -4,7 +4,7 @@ name: "studenttdistribution"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-studenttdistribution/"
-description: "ql/math/distributions/studenttdistribution.hpp – Student’s t-distribution."
+description: "ql/math/distributions/studenttdistribution.hpp – Student's t-distribution."
 ---
 
 <p>ql/math/distributions/studenttdistribution.hpp &#8211; Student&#8217;s t-distribution. </p>

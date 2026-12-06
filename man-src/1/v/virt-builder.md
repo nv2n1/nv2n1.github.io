@@ -244,7 +244,7 @@ virt - builder os - version[-o | --output DISKIMAGE][--size SIZE][--format raw |
 <dd> Select the size of the output disk, where the size can be specified using common names such as <tt>&quot;32G&quot;</tt> (32 gigabytes) etc. </dd>
 <p> Virt-builder will resize filesystems inside the disk image automatically. </p>
 <p> If the size is not specified, then one of two things happens. If the output is a file, then the size is the same as the template. If the output is a device, partition, etc then the size of that device is used. </p>
-<p> To specify size in bytes, the number must be followed by the lowercase letter <i>b</i>, eg: <tt>&quot;--size 10737418240b&quot;</tt>.</p>
+<p> To specify size in bytes, the number must be followed by the lowercase letter <i>b</i>, eg: <tt>&quot;--size 10737418240b&quot;</tt>.</p>
 <dt><code>&#8211;smp</code> N</dt>
 <dd> Enable N ≥ 2 virtual CPUs for <i>&#8211;run</i> scripts to use.</dd>
 <dt><code>&#8211;source</code> URL</dt>
@@ -253,7 +253,7 @@ virt - builder os - version[-o | --output DISKIMAGE][--size SIZE][--format raw |
 <p> See also &#8220;SOURCES OF TEMPLATES&#8221; below. </p>
 <p> Note that you should not point <i>&#8211;source</i> to sources that you don&#8217;t trust (unless the source is signed by someone you do trust). See also the <i>&#8211;no-network</i> option.</p>
 <dt><code>&#8211;no-warn-if-partition</code></dt>
-<dd> Do not emit a warning if the output device is a partition. This warning avoids a common user error when writing to a USB key or external drive, when you should normally write to the whole device (<i>&#8211;output /dev/sdX</i>), not to a partition on the device (<i>&#8211;output /dev/sdX1</i>). Use this option to <i>suppress</i> this warning.</dd>
+<dd> Do not emit a warning if the output device is a partition. This warning avoids a common user error when writing to a USB key or external drive, when you should normally write to the whole device (<i>&#8211;output /dev/sdX</i>), not to a partition on the device (<i>&#8211;output /dev/sdX1</i>). Use this option to <i>suppress</i> this warning.</dd>
 <dt><code>-v</code></dt>
 <dd>
 </dd><dt><code>&#8211;verbose</code></dt>
@@ -327,7 +327,7 @@ virt - builder os - version[-o | --output DISKIMAGE][--size SIZE][--format raw |
 <dd> Create symbolic link(s) in the guest, starting at <tt>&quot;LINK&quot;</tt> and pointing at <tt>&quot;TARGET&quot;</tt>.</dd>
 <dt><code>&#8211;mkdir</code> DIR</dt>
 <dd> Create a directory in the guest. </dd>
-<p> This uses <tt>&quot;mkdir -p&quot;</tt> so any intermediate directories are created, and it also works if the directory already exists.</p>
+<p> This uses <tt>&quot;mkdir -p&quot;</tt> so any intermediate directories are created, and it also works if the directory already exists.</p>
 <dt><code>&#8211;move</code> SOURCE:DEST</dt>
 <dd> Move files or directories inside the guest. </dd>
 <p> Wildcards cannot be used.</p>
@@ -622,13 +622,13 @@ virt - builder os - version[-o | --output DISKIMAGE][--size SIZE][--format raw |
 <p> Import the image into Glance (the OpenStack image store) by doing: </p>
 <p>glance image &#8211; create&#8211; name fedora &#8211; 20 &#8211; image&#8211; file fedora &#8211; 20.img &#8211;disk &#8211; format raw&#8211; container &#8211; format bare&#8211; is &#8211; public True</p>
 <p> The <i>&#8211;file</i> parameter is the virt-builder-generated disk image. It should match virt-builder&#8217;s <i>&#8211;output</i> option. The <i>&#8211;disk-format</i> parameter should match virt-builder&#8217;s <i>&#8211;format</i> option (or <tt>&quot;raw&quot;</tt> if you didn&#8217;t use that option). The <i>&#8211;container-format</i> should always be <tt>&quot;bare&quot;</tt> since virt-builder doesn&#8217;t put images into containers. </p>
-<p> You can use the <tt>&quot;glance image-show </tt>fedora-20-image<tt>&quot;</tt> command to display the properties of the image. </p>
+<p> You can use the <tt>&quot;glance image-show </tt>fedora-20-image<tt>&quot;</tt> command to display the properties of the image. </p>
 <p> To boot up an instance of your image on a Nova compute node, do: </p>
 <pre>
  nova boot fedora-20-server --image fedora-20-image \
    --flavor m1.medium
 </pre>
-<p> Use <tt>&quot;nova flavor-list&quot;</tt> to list possible machine flavors. Use <tt>&quot;nova list&quot;</tt> to list running instances. </p>
+<p> Use <tt>&quot;nova flavor-list&quot;</tt> to list possible machine flavors. Use <tt>&quot;nova list&quot;</tt> to list running instances. </p>
 <p> <i>Booting directly using qemu or </i><i>KVM</i><i></i> </p>
 <p> The qemu command line is not very stable or easy to use, hence libvirt should be used if possible. However a command line similar to the following could be used to boot the virtual machine: </p>
 <pre>

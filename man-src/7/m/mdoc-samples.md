@@ -4,7 +4,7 @@ name: "mdoc-samples"
 section: "7"
 letter: "m"
 url: "/docs/linux/man/7-mdoc-samples/"
-description: "‘ macro is mandatory. If not specified, the headers, footers and page layout defaults will not be set and things will be rather unpleasant. The Sx NAME section consists of at least three items. The..."
+description: "' macro is mandatory. If not specified, the headers, footers and page layout defaults will not be set and things will be rather unpleasant. The Sx NAME section consists of at least three items. The..."
 ---
 
 <p><code>mdoc.samples</code> &#8211; tutorial sampler for writing BSD manuals with <code>-mdoc</code></p>

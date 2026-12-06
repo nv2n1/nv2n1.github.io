@@ -14,7 +14,7 @@ Displaying widgets selectively based on page context, user conditions, or post-s
 
 ## Why Custom Implementation Over Plugins
 
-The Widget Logic plugin was the historical standard, but it’s no longer actively maintained. Modern WordPress has better native solutions. Building conditional widget logic yourself gives you full control, eliminates plugin dependencies, reduces performance overhead, and ensures compatibility with current WordPress versions.
+The Widget Logic plugin was the historical standard, but it's no longer actively maintained. Modern WordPress has better native solutions. Building conditional widget logic yourself gives you full control, eliminates plugin dependencies, reduces performance overhead, and ensures compatibility with current WordPress versions.
 
 ## WordPress Conditional Tags
 
@@ -34,7 +34,7 @@ WordPress provides conditional tags to detect the current page context:
 
 ## Method 1: Filtering Sidebars at Widget Render Time
 
-The most reliable approach uses the `sidebars_widgets` filter in a must-use plugin or your theme’s `functions.php`:
+The most reliable approach uses the `sidebars_widgets` filter in a must-use plugin or your theme's `functions.php`:
 
 ``` php
 <?php
@@ -207,7 +207,7 @@ function conditionally_hide_by_role( $sidebars_widgets ) {
 
 ## Debugging Widget Display Issues
 
-Add this to your theme’s `functions.php` temporarily to see which widgets are registered:
+Add this to your theme's `functions.php` temporarily to see which widgets are registered:
 
 ``` php
 <?php
@@ -223,7 +223,7 @@ function debug_widgets() {
 }
 ```
 
-Use your browser’s developer tools to inspect the HTML comment.
+Use your browser's developer tools to inspect the HTML comment.
 
 ## Where to Place Your Code
 

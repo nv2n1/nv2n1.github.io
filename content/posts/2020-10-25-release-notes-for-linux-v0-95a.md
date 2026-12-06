@@ -19,7 +19,7 @@ This document covers the Linux v0.95a root diskette release from March 17, 1992.
 Bash was replaced with `ash`, the BSD 4.3 `/bin/sh` implementation. This freed roughly 200KB on the root floppy, a significant saving when storage was measured in kilobytes. However, two known issues remained:
 
 - Backspace key occasionally failed on some virtual consoles (though it worked on most)
-- Job control support wasn’t yet adapted to Linux’s POSIX model, so `ash` had no job control functionality at that point
+- Job control support wasn't yet adapted to Linux's POSIX model, so `ash` had no job control functionality at that point
 
 **New utilities added**
 
@@ -30,7 +30,7 @@ Bash was replaced with `ash`, the BSD 4.3 `/bin/sh` implementation. This freed r
 
 **Filesystem hierarchy changes**
 
-Multiple utilities moved from `/usr/bin` to `/bin` to align with the Linux Directory Structure Standard (v1.0). These were utilities considered vital for filesystem recovery after corruption. Conversely, `init` and `update` moved from `/bin` to `/etc` since they shouldn’t be run directly from the command line by any user.
+Multiple utilities moved from `/usr/bin` to `/bin` to align with the Linux Directory Structure Standard (v1.0). These were utilities considered vital for filesystem recovery after corruption. Conversely, `init` and `update` moved from `/bin` to `/etc` since they shouldn't be run directly from the command line by any user.
 
 **Device and tool updates**
 
@@ -58,7 +58,7 @@ The following changes were being considered for future versions:
 
 - **Shared libraries**: in alpha testing to save additional space on the root floppy
 - **mtools**: generic DOS/Windows file access utilities
-- **Improved fdisk**: a single unified tool that wouldn’t require knowing drive geometry
+- **Improved fdisk**: a single unified tool that wouldn't require knowing drive geometry
 - **Enhanced shell**: fixing backspace issues, adding job control, integrating GNU readline
 - **Smaller utilities**: particularly seeking a compact text editor
 - **Refined installation**: better documentation and more robust installation scripts

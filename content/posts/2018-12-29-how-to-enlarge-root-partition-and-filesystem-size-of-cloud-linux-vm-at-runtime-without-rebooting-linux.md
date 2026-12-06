@@ -43,7 +43,7 @@ Get exact size in bytes:
 blockdev --getsize64 /dev/nvme0n1
 ```
 
-If the block device size hasn’t increased yet, the resize operation may still be pending on the cloud platform’s side. Wait a few moments and retry. Some providers require explicit resize confirmation in their management console.
+If the block device size hasn't increased yet, the resize operation may still be pending on the cloud platform's side. Wait a few moments and retry. Some providers require explicit resize confirmation in their management console.
 
 You can also check the partition size directly:
 
@@ -196,7 +196,7 @@ Install the required package:
 - Debian/Ubuntu: `apt-get install -y cloud-guest-utils`
 - RHEL/CentOS/Fedora: `dnf install -y cloud-utils-growpart`
 
-**Partition didn’t grow**
+**Partition didn't grow**
 
 Confirm the underlying block device was resized by your cloud provider. Run `lsblk` and verify the block device size exceeds the partition size. Some providers require additional steps or may take a few minutes before the resize is visible to the OS.
 
@@ -204,7 +204,7 @@ Confirm the underlying block device was resized by your cloud provider. Run `lsb
 
 The partition already uses the full block device. Proceed to resizing the filesystem.
 
-**`resize2fs` fails with “Device or resource busy”**
+**`resize2fs` fails with "Device or resource busy"**
 
 This is rare on a mounted filesystem. Avoid heavy I/O operations during the resize. Check for filesystem locks:
 
@@ -228,9 +228,9 @@ resize2fs /dev/nvme0n1p1
 
 Run `resize2fs` again. If the first run was interrupted, a second invocation will complete the operation.
 
-**`xfs_growfs` shows “input/output error”**
+**`xfs_growfs` shows "input/output error"**
 
-Ensure you’re using the mount point, not the device path:
+Ensure you're using the mount point, not the device path:
 
 ``` bash
 xfs_growfs /
@@ -259,5 +259,5 @@ partprobe /dev/nvme0n1
 - The filesystem resize happens online while mounted: no reboot needed.
 - Partition table changes are safe on modern systems; the kernel rereads the updated table without reboot.
 - For LVM setups, expand the physical volume and logical volume after growing the partition.
-- This works on AWS EC2, Google Cloud, Azure, DigitalOcean, and most major cloud providers, as long as they’ve expanded the underlying block device.
+- This works on AWS EC2, Google Cloud, Azure, DigitalOcean, and most major cloud providers, as long as they've expanded the underlying block device.
 - Monitor disk space growth after expansion. Set up monitoring alerts if the filesystem approaches capacity again.

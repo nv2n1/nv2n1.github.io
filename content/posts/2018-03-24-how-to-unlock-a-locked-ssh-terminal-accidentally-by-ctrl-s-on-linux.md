@@ -10,13 +10,13 @@ canonical: /how-to-unlock-a-locked-ssh-terminal-accidentally-by-ctrl-s-on-linux/
 url: /how-to-unlock-a-locked-ssh-terminal-accidentally-by-ctrl-s-on-linux/
 ---
 
-If you’ve accidentally frozen your SSH terminal with Ctrl+S, you’re experiencing flow control lock: a terminal feature that dates back to the era of slow serial connections. Your session isn’t actually hung; it’s just paused.
+If you've accidentally frozen your SSH terminal with Ctrl+S, you're experiencing flow control lock: a terminal feature that dates back to the era of slow serial connections. Your session isn't actually hung; it's just paused.
 
 ## The Quick Fix
 
 Press **Ctrl+Q** to unfreeze the terminal immediately.
 
-That’s it. Your session will resume and you can continue working.
+That's it. Your session will resume and you can continue working.
 
 ## Why This Happens
 
@@ -55,11 +55,11 @@ If you want to prevent this across all SSH connections, configure your local SSH
     Host *
         SetEnv TERM=xterm-256color
 
-Note: This doesn’t directly disable flow control, but you can also disable it in your local shell before connecting.
+Note: This doesn't directly disable flow control, but you can also disable it in your local shell before connecting.
 
 **Option 4: Remap in your terminal emulator**
 
-Most terminal emulators (GNOME Terminal, Konsole, iTerm2, etc.) allow you to customize key bindings. You can unbind Ctrl+S or map it to something else in your terminal’s preferences.
+Most terminal emulators (GNOME Terminal, Konsole, iTerm2, etc.) allow you to customize key bindings. You can unbind Ctrl+S or map it to something else in your terminal's preferences.
 
 ## Verify Flow Control Status
 
@@ -78,7 +78,7 @@ Look for `ixon` (output flow control) and `ixoff` (input flow control) in the ou
 - `stty -ixoff`: Disable input flow control
 - `stty -ixon -ixoff`: Disable both directions
 
-Most sysadmins disable this feature entirely since flow control isn’t needed over modern networks, but keep it in mind if you’re working on legacy systems or using serial connections.
+Most sysadmins disable this feature entirely since flow control isn't needed over modern networks, but keep it in mind if you're working on legacy systems or using serial connections.
 
 ## Additional Tips and Best Practices
 

@@ -5,7 +5,7 @@ name: "doveadm-user"
 section: "1"
 letter: "d"
 url: "/docs/linux/man/1-doveadm-user/"
-description: "doveadm-user – Perform a user lookup in Dovecot’s userdbs"
+description: "doveadm-user – Perform a user lookup in Dovecot's userdbs"
 ---
 
 <p> doveadm-user &#8211; Perform a user lookup in Dovecot&#8217;s userdbs</p>

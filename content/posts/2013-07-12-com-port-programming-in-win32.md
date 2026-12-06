@@ -80,7 +80,7 @@ if (!SetCommState(hCOM, &dcb)) {
 
 - Always initialize DCB with `ZeroMemory()` and set `DCBlength` before calling `GetCommState()`
 - Use the `CBR_*` constants for baud rates: `CBR_9600`, `CBR_115200`, `CBR_921600`
-- `CBR_115200` is standard for modern microcontroller boards; verify your device’s specification
+- `CBR_115200` is standard for modern microcontroller boards; verify your device's specification
 
 **Flow control configuration:**
 The `fDtrControl` and `fRtsControl` flags manage DTR and RTS lines. Set both to `ENABLE` when communicating with devices that require handshaking. For devices without hardware flow control, use `DTR_CONTROL_DISABLE` and `RTS_CONTROL_DISABLE`:
@@ -240,7 +240,7 @@ BOOL ReceiveData(HANDLE hCOM, void *buffer, DWORD max_length, DWORD *bytes_read)
 }
 ```
 
-This pattern ensures all data is transmitted even when the OS buffers partial writes. Decide retry behavior based on your application’s requirements.
+This pattern ensures all data is transmitted even when the OS buffers partial writes. Decide retry behavior based on your application's requirements.
 
 ## Clearing the Port Buffer
 

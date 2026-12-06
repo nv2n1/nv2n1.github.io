@@ -10,19 +10,19 @@ canonical: /how-to-run-gitbook-on-a-headless-server-make-calibre-run-in-headless
 url: /how-to-run-gitbook-on-a-headless-server-make-calibre-run-in-headless-server/
 ---
 
-When GitBook or other tools call Calibre’s `ebook-convert` command on a headless server, you’ll hit this error:
+When GitBook or other tools call Calibre's `ebook-convert` command on a headless server, you'll hit this error:
 
     RuntimeError: X server required. If you are running on a headless machine, use xvfb
 
-This happens because Calibre needs an X11 display server, even though you’re just converting files. The solution is to wrap `ebook-convert` with `xvfb-run`, which provides a virtual framebuffer.
+This happens because Calibre needs an X11 display server, even though you're just converting files. The solution is to wrap `ebook-convert` with `xvfb-run`, which provides a virtual framebuffer.
 
-## Why xvfb alone doesn’t work
+## Why xvfb alone doesn't work
 
-Simply installing xvfb isn’t enough. Tools like GitBook call `ebook-convert` directly without `xvfb-run`, so Calibre still can’t find a display. You need to intercept those calls.
+Simply installing xvfb isn't enough. Tools like GitBook call `ebook-convert` directly without `xvfb-run`, so Calibre still can't find a display. You need to intercept those calls.
 
 ## The wrapper approach
 
-Create a wrapper script at `/usr/local/bin/ebook-convert` that sits ahead of the real binary in your PATH. When anything calls `ebook-convert`, it’ll actually invoke `xvfb-run` instead.
+Create a wrapper script at `/usr/local/bin/ebook-convert` that sits ahead of the real binary in your PATH. When anything calls `ebook-convert`, it'll actually invoke `xvfb-run` instead.
 
 First, confirm the real `ebook-convert` location:
 
@@ -59,11 +59,11 @@ ebook-convert --version
 
 ## Why this works better than patching GitBook directly
 
-GitBook (or any other tool) has no idea it’s using a wrapper: it just calls `ebook-convert` normally. When you upgrade GitBook, your changes persist because you’re not modifying the application itself. The wrapper is transparent to all callers.
+GitBook (or any other tool) has no idea it's using a wrapper: it just calls `ebook-convert` normally. When you upgrade GitBook, your changes persist because you're not modifying the application itself. The wrapper is transparent to all callers.
 
 ## For containerized deployments
 
-If you’re running in Docker, you can bake this into your image. Add to your Dockerfile:
+If you're running in Docker, you can bake this into your image. Add to your Dockerfile:
 
 ``` dockerfile
 RUN apt-get update && apt-get install -y calibre xvfb
@@ -95,7 +95,7 @@ Each `xvfb-run` invocation creates and tears down a virtual X server. For batch 
 
 ## 2026 Best Practices and Advanced Techniques
 
-For Running Calibre’s ebook-convert on Headless Servers with Xvfb, understanding both the fundamentals and modern practices ensures you can work efficiently and avoid common pitfalls. This guide extends the core article with practical advice for 2026 workflows.
+For Running Calibre's ebook-convert on Headless Servers with Xvfb, understanding both the fundamentals and modern practices ensures you can work efficiently and avoid common pitfalls. This guide extends the core article with practical advice for 2026 workflows.
 
 ## Troubleshooting and Debugging
 

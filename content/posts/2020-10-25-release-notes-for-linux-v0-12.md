@@ -18,7 +18,7 @@ The Linux copyright was updated to conform with the GNU General Public License, 
 
 ## Installation Overview
 
-Installation for v0.12 closely parallels v0.11. You’ll need:
+Installation for v0.12 closely parallels v0.11. You'll need:
 
 - A disk image writing utility (equivalent to modern `dd` or imaging tools)
 - A partitioning tool (the DOS `fdisk`, `edpart.exe`, or similar)

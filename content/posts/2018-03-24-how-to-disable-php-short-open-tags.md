@@ -10,7 +10,7 @@ canonical: /how-to-disable-php-short-open-tags/
 url: /how-to-disable-php-short-open-tags/
 ---
 
-Short open tags (`<?` `?>`) create compatibility issues with XML declarations and are considered poor practice. While they’re disabled by default in modern PHP versions, you may need to manage this setting when working with legacy code or specific server configurations.
+Short open tags (`<?` `?>`) create compatibility issues with XML declarations and are considered poor practice. While they're disabled by default in modern PHP versions, you may need to manage this setting when working with legacy code or specific server configurations.
 
 ## Configuration Methods
 
@@ -44,13 +44,13 @@ sudo systemctl restart apache2
 
 ### Via .htaccess (Apache only)
 
-If you can’t modify `php.ini`, use `.htaccess` in your project root:
+If you can't modify `php.ini`, use `.htaccess` in your project root:
 
 ``` apache
 php_flag short_open_tag Off
 ```
 
-This requires `mod_php` and won’t work with PHP-FPM configurations.
+This requires `mod_php` and won't work with PHP-FPM configurations.
 
 ### Via .user.ini (PHP-FPM)
 
@@ -60,7 +60,7 @@ For PHP-FPM setups, create a `.user.ini` file in your project root:
 short_open_tag = Off
 ```
 
-This takes effect within seconds (check `user_ini.cache_ttl` in `php.ini` if changes don’t apply immediately).
+This takes effect within seconds (check `user_ini.cache_ttl` in `php.ini` if changes don't apply immediately).
 
 ### Via docker-compose or environment
 
@@ -94,7 +94,7 @@ Modern frameworks (Laravel, Symfony, Drupal) and CMSs (WordPress) enforce the fu
 - XHTML processing instructions
 - Server configurations where short tags are disabled
 
-PHP 8.0+ disables short open tags by default. If you’re stuck supporting legacy code that uses them, use a code migration tool instead:
+PHP 8.0+ disables short open tags by default. If you're stuck supporting legacy code that uses them, use a code migration tool instead:
 
 ``` bash
 # Find all short tags in your codebase

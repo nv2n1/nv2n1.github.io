@@ -14,7 +14,7 @@ GNOME uses `.desktop` files in `~/.config/autostart/` to launch applications whe
 
 ### Basic Setup
 
-Create a `.desktop` file in `~/.config/autostart/`. Here’s a minimal example:
+Create a `.desktop` file in `~/.config/autostart/`. Here's a minimal example:
 
 ``` ini
 [Desktop Entry]
@@ -27,7 +27,7 @@ Save this as `~/.config/autostart/myscript.desktop` and it will run on your next
 
 ### Real-World Example
 
-Here’s a practical `.desktop` file for starting a Python daemon:
+Here's a practical `.desktop` file for starting a Python daemon:
 
 ``` ini
 [Desktop Entry]
@@ -45,7 +45,7 @@ Key fields explained:
 - **Type**: Always `Application` for executable scripts
 - **Name**: Display name shown in GNOME settings
 - **Exec**: Full path to your script or command. Use absolute paths only
-- **Icon**: Icon name from your system’s icon theme (optional)
+- **Icon**: Icon name from your system's icon theme (optional)
 - **Terminal**: Set to `true` if your script needs a terminal window; `false` to run silently
 - **StartupNotify**: Shows a loading indicator while the app starts
 - **Comment**: Brief description (optional)
@@ -129,7 +129,7 @@ Remove an entry:
 rm ~/.config/autostart/example.desktop
 ```
 
-GNOME Settings also provides a UI to manage startup applications, though it’s typically limited. The command-line approach via `.desktop` files gives you more control.
+GNOME Settings also provides a UI to manage startup applications, though it's typically limited. The command-line approach via `.desktop` files gives you more control.
 
 ### Testing Before Adding to Autostart
 

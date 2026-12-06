@@ -5,7 +5,7 @@ name: "mozroots"
 section: "1"
 letter: "m"
 url: "/docs/linux/man/1-mozroots/"
-description: "mozroots – Download and import trusted root certificates from Mozilla’s LXR into Mono’s certificate store"
+description: "mozroots – Download and import trusted root certificates from Mozilla's LXR into Mono's certificate store"
 ---
 
 <p> mozroots &#8211; Download and import trusted root certificates from Mozilla&#8217;s LXR into Mono&#8217;s certificate store</p>

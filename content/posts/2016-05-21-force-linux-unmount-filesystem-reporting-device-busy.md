@@ -10,11 +10,11 @@ canonical: /force-linux-unmount-filesystem-reporting-device-busy/
 url: /force-linux-unmount-filesystem-reporting-device-busy/
 ---
 
-When you try to unmount a filesystem with `umount`, Linux may report “device is busy.” This is a safety mechanism: the kernel blocks unmounting when processes or kernel threads are actively accessing the partition or holding open files on it. Forcing an unmount without understanding what’s using the filesystem risks data corruption and data loss.
+When you try to unmount a filesystem with `umount`, Linux may report "device is busy." This is a safety mechanism: the kernel blocks unmounting when processes or kernel threads are actively accessing the partition or holding open files on it. Forcing an unmount without understanding what's using the filesystem risks data corruption and data loss.
 
-## Identify What’s Using the Filesystem
+## Identify What's Using the Filesystem
 
-Start here. Before you kill anything or force anything, figure out exactly what’s holding onto the mount.
+Start here. Before you kill anything or force anything, figure out exactly what's holding onto the mount.
 
 ### Using lsof
 
@@ -51,7 +51,7 @@ For more detail, add `-v`:
 fuser -v /mnt/data
 ```
 
-This shows the process name and type of access (read, write, etc.), helping you decide what’s safe to kill.
+This shows the process name and type of access (read, write, etc.), helping you decide what's safe to kill.
 
 ### Using pgrep and ps
 
@@ -72,7 +72,7 @@ If you know a process ID, see what it has open:
 lsof -p <PID>
 ```
 
-This is useful for debugging why a particular service can’t be shut down cleanly.
+This is useful for debugging why a particular service can't be shut down cleanly.
 
 ## Remount Instead of Unmounting
 
@@ -93,7 +93,7 @@ mount | grep /mnt/data
 
 ## Kill Identified Processes Cleanly
 
-Once you’ve confirmed which processes are safe to terminate, stop them gracefully first:
+Once you've confirmed which processes are safe to terminate, stop them gracefully first:
 
 ``` bash
 systemctl stop myservice
@@ -107,7 +107,7 @@ sleep 2
 umount /mnt/data
 ```
 
-Give processes a moment to exit cleanly. Check if they’re gone:
+Give processes a moment to exit cleanly. Check if they're gone:
 
 ``` bash
 lsof +D /mnt/data
@@ -128,7 +128,7 @@ fuser -k -9 /mnt/data
 umount /mnt/data
 ```
 
-**Warning**: killing a database process mid-transaction can corrupt data. Always check what you’re killing with `lsof` first. For databases like PostgreSQL or MySQL, use their admin tools instead:
+**Warning**: killing a database process mid-transaction can corrupt data. Always check what you're killing with `lsof` first. For databases like PostgreSQL or MySQL, use their admin tools instead:
 
 ``` bash
 pg_terminate_backend(<pid>);  -- in PostgreSQL
@@ -145,7 +145,7 @@ umount -l /mnt/data
 
 The filesystem becomes inaccessible from that mount point instantly, but processes with open files continue working until they close naturally. This is the standard approach for:
 
-- NFS mounts where the server is unreachable (processes won’t hang in D state)
+- NFS mounts where the server is unreachable (processes won't hang in D state)
 - Temporary mounts during system shutdown
 - USB drives that have stray file handles
 - Mounted container images or loop devices with lingering references
@@ -173,7 +173,7 @@ Use this only as a last resort. Force unmounting can:
 - Leave the filesystem in an inconsistent state
 - Leave orphaned processes in D state (uninterruptible sleep)
 
-It’s primarily meant for unreachable NFS systems where lazy unmount isn’t sufficient. On local filesystems, force unmount should almost never be necessary: lazy unmount handles nearly all real-world scenarios.
+It's primarily meant for unreachable NFS systems where lazy unmount isn't sufficient. On local filesystems, force unmount should almost never be necessary: lazy unmount handles nearly all real-world scenarios.
 
 ## NFS-Specific Handling
 
@@ -190,7 +190,7 @@ NFS mounts commonly hang when the server becomes unreachable. Lazy unmount is al
 umount -l /mnt/nfs
 ```
 
-For a mount that’s actively hanging, you can wrap the unmount with a timeout:
+For a mount that's actively hanging, you can wrap the unmount with a timeout:
 
 ``` bash
 timeout 5 umount /mnt/nfs || umount -l /mnt/nfs
@@ -216,26 +216,26 @@ cat /proc/locks | grep /mnt/data
 lsof +D /mnt/data | grep kernel
 ```
 
-For dynamically loaded kernel modules, check what’s loaded:
+For dynamically loaded kernel modules, check what's loaded:
 
 ``` bash
 lsmod | grep module_name
 ```
 
-If a kernel module holds the mount and you can’t unload it, try:
+If a kernel module holds the mount and you can't unload it, try:
 
 ``` bash
 rmmod module_name
 ```
 
-If removal fails because something depends on it, find what’s using it:
+If removal fails because something depends on it, find what's using it:
 
 ``` bash
 modinfo module_name
 lsmod | grep module_name
 ```
 
-If you can’t unload the module, lazy unmount is your only option short of rebooting.
+If you can't unload the module, lazy unmount is your only option short of rebooting.
 
 ## Reboot as Last Resort
 
@@ -260,11 +260,11 @@ To check if SysRq is enabled:
 cat /proc/sys/kernel/sysrq
 ```
 
-A value of `1` means it’s fully enabled. A value of `0` means it’s disabled for security.
+A value of `1` means it's fully enabled. A value of `0` means it's disabled for security.
 
 ## Practical Workflow
 
-1.  **Identify what’s using the filesystem**: `lsof +D /mnt/data` or `fuser -v /mnt/data`
+1.  **Identify what's using the filesystem**: `lsof +D /mnt/data` or `fuser -v /mnt/data`
 2.  **Stop services cleanly**: `systemctl stop myservice` or gracefully kill processes with `kill <PID>`
 3.  **Try remounting if you just need to change options**: `mount -o remount /mnt/data`
 4.  **Verify processes are gone**: `lsof +D /mnt/data` should return nothing
@@ -273,4 +273,4 @@ A value of `1` means it’s fully enabled. A value of `0` means it’s disabled 
 7.  **Force unmount only as absolute last resort**: `umount -f /mnt/data`
 8.  **Document why lazy or force unmounting was required**: it usually indicates a configuration or service shutdown issue worth fixing
 
-The majority of “device is busy” problems can be solved with `lsof`, cleanly stopping services, and a lazy unmount if needed. Jumping to force unmount is almost always wrong and indicates you need to investigate your service shutdown procedures.
+The majority of "device is busy" problems can be solved with `lsof`, cleanly stopping services, and a lazy unmount if needed. Jumping to force unmount is almost always wrong and indicates you need to investigate your service shutdown procedures.

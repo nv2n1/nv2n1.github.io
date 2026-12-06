@@ -28,7 +28,7 @@ Serial interrupt handling received optimization work, with measurable performanc
 
 **Buffer cache and memory management**
 
-Significant changes to the buffer cache and VM subsystem required updates to userspace tools. Programs like `ps` and `free` that read kernel memory directly could no longer function without source-level modifications. The kernel’s internal data structures had shifted enough that recompilation alone wouldn’t suffice.
+Significant changes to the buffer cache and VM subsystem required updates to userspace tools. Programs like `ps` and `free` that read kernel memory directly could no longer function without source-level modifications. The kernel's internal data structures had shifted enough that recompilation alone wouldn't suffice.
 
 The buffer cache now dynamically expands and contracts based on available free memory: a significant improvement over fixed allocation. Memory statistics became accessible via Shift+PrintScreen (with Ctrl+PrSc showing task information and Alt+PrSc displaying register contents).
 
@@ -66,10 +66,10 @@ A more comprehensive rewrite of TTY drivers inspired by Unix streams concepts wa
 
 **Patch integration**
 
-Many patches were submitted; some were merged while others were deferred. Contributors whose patches weren’t included were encouraged to resubmit against v0.97.
+Many patches were submitted; some were merged while others were deferred. Contributors whose patches weren't included were encouraged to resubmit against v0.97.
 
 ## Notes
 
-The dynamic buffer code supported variable-sized buffers, but the broader system (block device drivers, filesystem implementations, and related subsystems) couldn’t yet leverage this capability. Additional development work was needed to fully capitalize on the new infrastructure.
+The dynamic buffer code supported variable-sized buffers, but the broader system (block device drivers, filesystem implementations, and related subsystems) couldn't yet leverage this capability. Additional development work was needed to fully capitalize on the new infrastructure.
 
 The author solicited feedback on system performance, code clarity, and stability. While v0.97 aimed to resolve all known bugs, that goal remained aspirational rather than guaranteed.

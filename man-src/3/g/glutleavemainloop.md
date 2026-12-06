@@ -4,7 +4,7 @@ name: "glutleavemainloop"
 section: "3"
 letter: "g"
 url: "/docs/linux/man/3-glutleavemainloop/"
-description: "glutLeaveMainLoop – Breaks out of OpenGLUT’s glutMainLoop()"
+description: "glutLeaveMainLoop – Breaks out of OpenGLUT's glutMainLoop()"
 ---
 
 <p><code>glutLeaveMainLoop</code> &#8211; Breaks out of OpenGLUT&#8217;s glutMainLoop()</p>

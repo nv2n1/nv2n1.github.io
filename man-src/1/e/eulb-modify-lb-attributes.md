@@ -5,7 +5,7 @@ name: "eulb-modify-lb-attributes"
 section: "1"
 letter: "e"
 url: "/docs/linux/man/1-eulb-modify-lb-attributes/"
-description: "eulb-modify-lb-attributes – Modify a load balancer’s attributes"
+description: "eulb-modify-lb-attributes – Modify a load balancer's attributes"
 ---
 
 <p> eulb-modify-lb-attributes &#8211; Modify a load balancer&#8217;s attributes</p>

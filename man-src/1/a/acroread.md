@@ -71,7 +71,7 @@ description: "acroread – Adobe PDF Viewer for viewing PDF files on X Window Sy
  <code>pagemode=thumbs</code><br/>
  <code>pagemode=none (default)</code><br/>
  <code>scrollbar=1|0</code> &#8211; Turns scrollbars on or off.<br/>
- <code>search=wordList</code> &#8211; Opens the Search UI and performs a search for the specified word list in the document. Found words are highlighted in the document. The words must be enclosed in quotes and separated by spaces; for example: #search=”word1 word2”<br/>
+ <code>search=wordList</code> &#8211; Opens the Search UI and performs a search for the specified word list in the document. Found words are highlighted in the document. The words must be enclosed in quotes and separated by spaces; for example: #search="word1 word2"<br/>
  <code>toolbar=1|0</code> &#8211; Turns the toolbar on or off.<br/>
  <code>highlight=lt,rt,top,btm</code> &#8211; Highlights a specified rectangle on the displayed page. (Use the page command before this command.) The rectangle values are integers in a coordinate system where 0,0 is the top left of the visible page, regardless of document rotation.<br/>
  <code>help=indexcontentssearch</code> &#8211; Used only when opening a file from the command line or an Apple Event. Opens the document in the Help window, with the specified navigation panel selected.</dd></dl>

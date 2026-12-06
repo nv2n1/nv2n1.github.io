@@ -10,7 +10,7 @@ canonical: /how-to-remove-the-bottom-panel-in-gnome-3-classic/
 url: /how-to-remove-the-bottom-panel-in-gnome-3-classic/
 ---
 
-The bottom panel in GNOME Classic displays the window list via the “Window List” extension. If you don’t use it, there are several ways to remove it depending on your approach.
+The bottom panel in GNOME Classic displays the window list via the "Window List" extension. If you don't use it, there are several ways to remove it depending on your approach.
 
 ## Method 1: Context menu removal (Recommended)
 
@@ -18,16 +18,16 @@ The simplest approach if your GNOME version supports it:
 
 1.  Hover over a blank area of the bottom panel
 2.  Press **Ctrl + Super + Right Click**
-3.  Select “Remove This Panel” from the context menu
+3.  Select "Remove This Panel" from the context menu
 
 This works on modern GNOME Classic installations (GNOME 3.36+). The setting persists across sessions.
 
 ## Method 2: Disable the Window List extension
 
-If the context menu method doesn’t work or you want to keep the panel structure but hide the window list:
+If the context menu method doesn't work or you want to keep the panel structure but hide the window list:
 
 1.  Open **Extensions** application
-2.  Find “Window List” in the list
+2.  Find "Window List" in the list
 3.  Toggle it off
 
 Note that on some distributions (like Rocky Linux, AlmaLinux), GNOME Classic has the Window List extension as a hard dependency. Disabling it via the GUI may not prevent it from loading on startup.
@@ -62,11 +62,11 @@ You can manually delete the extension directory, but this bypasses package manag
 sudo rm -rf /usr/share/gnome-shell/extensions/window-list@gnome-shell-extensions.gcampax.github.com
 ```
 
-This method isn’t recommended because:
+This method isn't recommended because:
 
-- Package managers won’t track the removal
+- Package managers won't track the removal
 - System updates may reinstall it
-- Reinstalling the package won’t restore the extension files without additional steps
+- Reinstalling the package won't restore the extension files without additional steps
 
 Use this only if you fully understand the implications.
 
@@ -83,7 +83,7 @@ On Wayland sessions (the default on modern distributions), you may need to log o
 If you want to completely hide the panel without removing it:
 
 1.  Right-click the panel → Panel preferences
-2.  Set the panel to “autohide” mode
+2.  Set the panel to "autohide" mode
 3.  Adjust size to minimum if the option exists
 
 This keeps the extension installed but hides it when unused.

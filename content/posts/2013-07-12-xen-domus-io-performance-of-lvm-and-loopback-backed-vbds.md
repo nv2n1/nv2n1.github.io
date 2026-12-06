@@ -123,7 +123,7 @@ VM B performance:
 
 LVM-backed VBDs deliver 3–4× higher sequential write throughput (107–120 MB/s vs 18–23 MB/s) and similar read performance with lower CPU overhead. Random seek performance favors LVM (248–266 ops/sec vs 197–241 ops/sec).
 
-File-backed VBDs suffer from increased kernel I/O scheduling overhead and additional filesystem layer traversal. The aio backend (`tap:aio`) marginally improves over legacy file backend but doesn’t match LVM performance.
+File-backed VBDs suffer from increased kernel I/O scheduling overhead and additional filesystem layer traversal. The aio backend (`tap:aio`) marginally improves over legacy file backend but doesn't match LVM performance.
 
 **LVM Snapshot Impact**
 

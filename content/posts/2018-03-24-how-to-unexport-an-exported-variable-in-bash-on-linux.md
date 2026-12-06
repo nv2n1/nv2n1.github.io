@@ -21,7 +21,7 @@ export MODE=debug
 export -n MODE
 ```
 
-After running `export -n MODE`, the variable `MODE` still exists and contains the value `debug`, but it’s no longer exported. Child processes won’t see it in their environment.
+After running `export -n MODE`, the variable `MODE` still exists and contains the value `debug`, but it's no longer exported. Child processes won't see it in their environment.
 
 You can verify this with a subshell:
 
@@ -52,7 +52,7 @@ bash -c 'echo $MODE'  # outputs nothing
 
 ## Practical differences
 
-The distinction matters in scripts. If you’re working with inherited exports from a parent shell and need to prevent them from leaking into subprocesses, `export -n` is useful:
+The distinction matters in scripts. If you're working with inherited exports from a parent shell and need to prevent them from leaking into subprocesses, `export -n` is useful:
 
 ``` bash
 #!/bin/bash
@@ -62,7 +62,7 @@ export -n MODE  # Keep MODE locally, don't pass it down
 ./another_script.sh  # MODE won't be available here
 ```
 
-If you’re cleaning up after yourself or ensuring a variable doesn’t exist for any reason, `unset` is the right choice.
+If you're cleaning up after yourself or ensuring a variable doesn't exist for any reason, `unset` is the right choice.
 
 ## Check exported variables
 
@@ -76,7 +76,7 @@ This lists all exported variables in a format you can source into another shell 
 
 ## Edge cases
 
-Read-only variables can’t be unset. If you try to unset a read-only variable, you’ll get an error:
+Read-only variables can't be unset. If you try to unset a read-only variable, you'll get an error:
 
 ``` bash
 declare -r READONLY_VAR=value

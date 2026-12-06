@@ -10,7 +10,7 @@ canonical: /how-to-find-out-failed-disks-sata-ports-in-linux/
 url: /how-to-find-out-failed-disks-sata-ports-in-linux/
 ---
 
-Linux device names like `/dev/sda` and `/dev/sdb` are unreliable identifiers for physical hardware. They shift when you add, remove, or reseat drives, and there’s no guaranteed mapping between a SATA port and its device name. When a disk fails, you need to know exactly which physical slot to replace: guessing wrong takes down the wrong system.
+Linux device names like `/dev/sda` and `/dev/sdb` are unreliable identifiers for physical hardware. They shift when you add, remove, or reseat drives, and there's no guaranteed mapping between a SATA port and its device name. When a disk fails, you need to know exactly which physical slot to replace: guessing wrong takes down the wrong system.
 
 ## Get the Serial Number
 
@@ -23,7 +23,7 @@ sudo hdparm -i /dev/sdb | grep SerialNo
 SerialNo=5VP5DYYY
 ```
 
-If `hdparm` isn’t installed:
+If `hdparm` isn't installed:
 
 ``` bash
 # Debian/Ubuntu
@@ -48,7 +48,7 @@ cat /sys/block/sdb/device/serial
 
 ## Find the SATA Port
 
-Once you’ve identified the device name, map it to a physical port using sysfs and ATA information:
+Once you've identified the device name, map it to a physical port using sysfs and ATA information:
 
 ``` bash
 # Check ATA port assignment
@@ -99,11 +99,11 @@ sudo smartctl -a /dev/sdb
 sudo smartctl -A /dev/sdb | grep -E "Reallocated_Sector_Ct|Current_Pending_Sector"
 ```
 
-A failing disk typically shows increased reallocated sectors, pending sectors, or offline uncorrectable errors. If SMART reports healthy but you see kernel errors, the drive may be failing in ways SMART doesn’t detect: replace it anyway.
+A failing disk typically shows increased reallocated sectors, pending sectors, or offline uncorrectable errors. If SMART reports healthy but you see kernel errors, the drive may be failing in ways SMART doesn't detect: replace it anyway.
 
 ## Enable Proactive Monitoring
 
-Don’t wait for complete failure. Configure `smartd` to monitor all drives:
+Don't wait for complete failure. Configure `smartd` to monitor all drives:
 
 ``` bash
 sudo systemctl enable smartd
@@ -122,7 +122,7 @@ This catches degrading disks before they fail completely.
 
 ## Use UUIDs, Not Device Names
 
-Stop relying on device names in `/etc/fstab` and bootloader configs. They’re too fragile.
+Stop relying on device names in `/etc/fstab` and bootloader configs. They're too fragile.
 
 Get UUIDs for all filesystems:
 
@@ -178,7 +178,7 @@ sudo grub-mkconfig -o /boot/grub/grub.cfg
 
 5.  **Physically locate and replace the drive** using the serial number and SATA port information.
 
-6.  **After installing the replacement, verify it’s healthy:**
+6.  **After installing the replacement, verify it's healthy:**
 
     ``` bash
     # Rescan to detect the new drive

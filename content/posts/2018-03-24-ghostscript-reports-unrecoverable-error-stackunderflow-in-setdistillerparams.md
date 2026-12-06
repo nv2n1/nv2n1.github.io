@@ -15,7 +15,7 @@ When converting PostScript to PDF using ps2pdf with certain PDFSETTINGS options,
     GPL Ghostscript 9.10: Set UseCIEColor for UseDeviceIndependentColor to work properly.
     Unrecoverable error: stackunderflow in .setdistillerparams
 
-This occurs when Ghostscript’s internal stack runs out of expected values during PDF distiller parameter processing. The root cause is usually conflicting color space settings or incompatible parameter combinations that don’t work together.
+This occurs when Ghostscript's internal stack runs out of expected values during PDF distiller parameter processing. The root cause is usually conflicting color space settings or incompatible parameter combinations that don't work together.
 
 ## Quick fix: Disable color conversion
 
@@ -26,7 +26,7 @@ ps2pdf -dColorConversionStrategy=/LeaveColorUnchanged \
   -dPDFSETTINGS=/printer input.ps output.pdf
 ```
 
-This preserves your PostScript file’s original color spaces without triggering the distiller stack issue. Use this as your default approach for print workflows.
+This preserves your PostScript file's original color spaces without triggering the distiller stack issue. Use this as your default approach for print workflows.
 
 ## Alternative: Use prepress settings
 
@@ -80,7 +80,7 @@ The stackunderflow in `.setdistillerparams` indicates internal parameter stack e
 
 ## Version considerations
 
-If you’re running Ghostscript 9.10 or older (check with `gs --version`), update to a current version:
+If you're running Ghostscript 9.10 or older (check with `gs --version`), update to a current version:
 
 ``` bash
 sudo apt install ghostscript  # Debian/Ubuntu

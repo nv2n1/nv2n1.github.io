@@ -10,7 +10,7 @@ canonical: /wireless-driver-in-linux-mint-for-hp-mini-110-netbook/
 url: /wireless-driver-in-linux-mint-for-hp-mini-110-netbook/
 ---
 
-Linux Mint’s Driver Manager makes installing proprietary wireless drivers straightforward, but the process varies depending on your hardware and kernel version. For older HP Mini 110 netbooks with Broadcom BCM43xx chipsets, the bcmwl-kernel-source driver remains the most reliable option.
+Linux Mint's Driver Manager makes installing proprietary wireless drivers straightforward, but the process varies depending on your hardware and kernel version. For older HP Mini 110 netbooks with Broadcom BCM43xx chipsets, the bcmwl-kernel-source driver remains the most reliable option.
 
 ## Check Your Wireless Hardware
 
@@ -21,7 +21,7 @@ lspci | grep -i network
 lspci | grep -i wireless
 ```
 
-For Broadcom devices, you’ll see output like `Broadcom Inc. and subsidiaries BCM4312 802.11b/g LP-PHY`. You can also check with:
+For Broadcom devices, you'll see output like `Broadcom Inc. and subsidiaries BCM4312 802.11b/g LP-PHY`. You can also check with:
 
 ``` bash
 sudo lshw -C network
@@ -37,11 +37,11 @@ This is the easiest approach on Linux Mint:
 4.  Click **Install** and provide your password when prompted
 5.  Reboot when the installation completes
 
-**Important:** If you don’t have an active internet connection, use an Ethernet cable or connect via USB tethering from another device before starting the driver installation.
+**Important:** If you don't have an active internet connection, use an Ethernet cable or connect via USB tethering from another device before starting the driver installation.
 
 ## Manual Command-Line Installation
 
-If Driver Manager doesn’t detect your hardware or you prefer the terminal:
+If Driver Manager doesn't detect your hardware or you prefer the terminal:
 
 ``` bash
 sudo apt update
@@ -104,7 +104,7 @@ sudo apt install --reinstall bcmwl-kernel-source
 uname -r
 ```
 
-If you’re running an older kernel on a modern Linux Mint installation, consider updating or switching to the `broadcom-sta-dkms` package instead:
+If you're running an older kernel on a modern Linux Mint installation, consider updating or switching to the `broadcom-sta-dkms` package instead:
 
 ``` bash
 sudo apt install broadcom-sta-dkms
@@ -119,7 +119,7 @@ sudo apt remove bcmwl-kernel-source
 sudo modprobe brcmsmac
 ```
 
-Performance may be slightly lower, but it’s more stable on some hardware combinations and doesn’t require recompilation when the kernel updates.
+Performance may be slightly lower, but it's more stable on some hardware combinations and doesn't require recompilation when the kernel updates.
 
 ## Verify Your Connection
 

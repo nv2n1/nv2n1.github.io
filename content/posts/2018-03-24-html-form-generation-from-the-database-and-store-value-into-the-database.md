@@ -10,7 +10,7 @@ canonical: /html-form-generation-from-the-database-and-store-value-into-the-data
 url: /html-form-generation-from-the-database-and-store-value-into-the-database/
 ---
 
-When you need to store form submissions where different form types have different attributes, you’re essentially implementing an Entity-Attribute-Value (EAV) model. This is a common pattern for flexible schemas, but it requires careful design.
+When you need to store form submissions where different form types have different attributes, you're essentially implementing an Entity-Attribute-Value (EAV) model. This is a common pattern for flexible schemas, but it requires careful design.
 
 ### The Core Problem
 

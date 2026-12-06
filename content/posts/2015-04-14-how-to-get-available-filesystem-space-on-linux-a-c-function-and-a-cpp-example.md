@@ -146,7 +146,7 @@ Filesystem info for: /tmp
   Block size: 4096 bytes
 ```
 
-The path doesn’t need to be a mount point: `statvfs()` returns info for the filesystem containing that path. If the path doesn’t exist:
+The path doesn't need to be a mount point: `statvfs()` returns info for the filesystem containing that path. If the path doesn't exist:
 
 ``` bash
 $ ./fs_info /nonexistent/path

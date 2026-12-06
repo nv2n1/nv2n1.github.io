@@ -4,7 +4,7 @@ name: "xcb_change_save_set_checked"
 section: "3"
 letter: "x"
 url: "/docs/linux/man/3-xcb_change_save_set_checked/"
-description: "xcb_change_save_set – Changes a client’s save set"
+description: "xcb_change_save_set – Changes a client's save set"
 ---
 
 <p>xcb_change_save_set &#8211; Changes a client&#8217;s save set</p>

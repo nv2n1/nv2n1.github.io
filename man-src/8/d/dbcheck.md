@@ -4,7 +4,7 @@ name: "dbcheck"
 section: "8"
 letter: "d"
 url: "/docs/linux/man/8-dbcheck/"
-description: "dbcheck – Bacula’s Catalog Database Check/Clean program"
+description: "dbcheck – Bacula's Catalog Database Check/Clean program"
 ---
 
 <p>&nbsp;<wbr>dbcheck &#8211; Bacula&#8217;s Catalog Database Check/Clean program</p>

@@ -5,7 +5,7 @@ name: "nwfstime"
 section: "1"
 letter: "n"
 url: "/docs/linux/man/1-nwfstime/"
-description: "nwfstime – Display / Set a NetWare server’s date and time"
+description: "nwfstime – Display / Set a NetWare server's date and time"
 ---
 
 <p> nwfstime &#8211; Display / Set a NetWare server&#8217;s date and time</p>

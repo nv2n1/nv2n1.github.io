@@ -10,11 +10,11 @@ canonical: /how-to-clean-commit-history-of-a-repository/
 url: /how-to-clean-commit-history-of-a-repository/
 ---
 
-“Cleaning” history usually means rewriting it to remove large files, sensitive data, or to squash messy commits into logical units. This is destructive: it rewrites history and affects anyone who’s cloned the repo. Only do this on branches you control or coordinate with your team first. To discard history entirely rather than rewrite it, see [clearing git history in local and remote branches](/how-to-clear-git-history-in-local-and-remote-branches/).
+"Cleaning" history usually means rewriting it to remove large files, sensitive data, or to squash messy commits into logical units. This is destructive: it rewrites history and affects anyone who's cloned the repo. Only do this on branches you control or coordinate with your team first. To discard history entirely rather than rewrite it, see [clearing git history in local and remote branches](/how-to-clear-git-history-in-local-and-remote-branches/).
 
 ## git filter-repo: The Standard Tool
 
-`git filter-repo` replaced the deprecated `git filter-branch` years ago. It’s faster, safer, and handles complex rewrites without the footguns.
+`git filter-repo` replaced the deprecated `git filter-branch` years ago. It's faster, safer, and handles complex rewrites without the footguns.
 
 Install it via your package manager:
 
@@ -56,7 +56,7 @@ Where `mailmap.txt` maps old emails to new ones:
     New Name <new@example.com> <old@example.com>
     New Name <new@example.com> Old Name <old@example.com>
 
-**Important**: `filter-repo` rewrites all refs. After running it, you’ll need to force-push all branches:
+**Important**: `filter-repo` rewrites all refs. After running it, you'll need to force-push all branches:
 
 ``` bash
 git push --force-with-lease origin --all
@@ -81,7 +81,7 @@ This opens your editor with the last 5 commits. Commands available:
 
 After editing, save and exit. Git will apply the changes. If conflicts occur, resolve them and run `git rebase --continue`.
 
-**Use this only for unpushed commits or feature branches.** Don’t rebase shared history without team agreement.
+**Use this only for unpushed commits or feature branches.** Don't rebase shared history without team agreement.
 
 ## BFG Repo-Cleaner for Quick Removals
 
@@ -98,7 +98,7 @@ bfg --delete-folders node_modules
 bfg --replace-text secrets.txt
 ```
 
-BFG is faster for simple cases and less error-prone if you don’t need fine-grained control.
+BFG is faster for simple cases and less error-prone if you don't need fine-grained control.
 
 ## Safe Force Pushing
 
@@ -108,7 +108,7 @@ Rewriting history always requires a force push. Use `--force-with-lease` instead
 git push --force-with-lease origin branch-name
 ```
 
-`--force-with-lease` checks that no one else has pushed to the branch since your last fetch. If they have, the push is rejected. This prevents accidentally overwriting teammates’ work.
+`--force-with-lease` checks that no one else has pushed to the branch since your last fetch. If they have, the push is rejected. This prevents accidentally overwriting teammates' work.
 
 Standard `--force` blindly overwrites everything and should be avoided in shared repos.
 
@@ -128,10 +128,10 @@ git reset --hard <commit-hash>
 
 ## When NOT to Clean History
 
-Don’t rewrite history on:
+Don't rewrite history on:
 
 - The main/master branch of a shared repository
 - Long-lived branches with multiple contributors
 - Public repositories unless absolutely necessary (security breach, GDPR, etc.)
 
-For most teams, it’s safer to just accept messy history or create a new repo with a clean start.
+For most teams, it's safer to just accept messy history or create a new repo with a clean start.

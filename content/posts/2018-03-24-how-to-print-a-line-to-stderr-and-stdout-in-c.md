@@ -10,7 +10,7 @@ canonical: /how-to-print-a-line-to-stderr-and-stdout-in-c/
 url: /how-to-print-a-line-to-stderr-and-stdout-in-c/
 ---
 
-The fundamental distinction between standard output and standard error matters for proper program behavior, logging, and stream redirection. Here’s how to handle both correctly. For the shell-side equivalent, see [printing to stderr and stdout in bash](/how-to-print-a-line-to-stderr-and-stdout-in-bash/).
+The fundamental distinction between standard output and standard error matters for proper program behavior, logging, and stream redirection. Here's how to handle both correctly. For the shell-side equivalent, see [printing to stderr and stdout in bash](/how-to-print-a-line-to-stderr-and-stdout-in-bash/).
 
 ## Basic Approach with fprintf()
 

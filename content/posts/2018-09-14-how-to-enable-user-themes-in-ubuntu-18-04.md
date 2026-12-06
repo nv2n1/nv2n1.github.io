@@ -26,9 +26,9 @@ Enable the User Themes extension via command line:
 gnome-extensions enable user-theme@gnome-shell-extensions.gcn.mozilla.org
 ```
 
-Alternatively, open the Extensions app (search “Extensions” in Activities) and toggle User Themes on.
+Alternatively, open the Extensions app (search "Extensions" in Activities) and toggle User Themes on.
 
-Once enabled, open GNOME Tweaks, go to the Appearance tab, and select your desired shell theme from the “Shell” dropdown. This dropdown only appears when the User Themes extension is active.
+Once enabled, open GNOME Tweaks, go to the Appearance tab, and select your desired shell theme from the "Shell" dropdown. This dropdown only appears when the User Themes extension is active.
 
 Verify the extension is enabled:
 
@@ -59,9 +59,9 @@ After placing a theme, refresh it in GNOME Tweaks. On X11, press Alt+F2, type `r
 
 **Libadwaita and GTK4:** Since GNOME 40, core applications use Libadwaita, which enforces a standardized appearance. This means third-party shell themes may look visually inconsistent with native apps like Settings, Calendar, and Files. Libadwaita intentionally ignores legacy GTK3 theme customizations for these applications.
 
-**Native Accent Colors (GNOME 47+):** Ubuntu 24.10 and later include native system accent color support. Instead of installing a full shell theme, you can change your desktop’s color scheme directly in Settings → Appearance → Style. This applies consistently across the shell and Libadwaita applications without compatibility issues: a cleaner approach for most users.
+**Native Accent Colors (GNOME 47+):** Ubuntu 24.10 and later include native system accent color support. Instead of installing a full shell theme, you can change your desktop's color scheme directly in Settings → Appearance → Style. This applies consistently across the shell and Libadwaita applications without compatibility issues: a cleaner approach for most users.
 
-**Wayland Compatibility:** If running GNOME on Wayland (default in Ubuntu 22.04+), some older shell themes may render incorrectly due to Wayland’s stricter graphics compositing requirements. Check GNOME Look’s comments for Wayland compatibility notes before downloading. Test themes on your system before committing to them.
+**Wayland Compatibility:** If running GNOME on Wayland (default in Ubuntu 22.04+), some older shell themes may render incorrectly due to Wayland's stricter graphics compositing requirements. Check GNOME Look's comments for Wayland compatibility notes before downloading. Test themes on your system before committing to them.
 
 ## Theme Structure and Validation
 
@@ -74,9 +74,9 @@ Ensure your downloaded theme has the correct directory structure:
     ├── gtk-3.0/
     └── gtk-4.0/
 
-The `gnome-shell/` subdirectory with `gnome-shell.css` is essential. Themes missing this structure won’t appear in GNOME Tweaks.
+The `gnome-shell/` subdirectory with `gnome-shell.css` is essential. Themes missing this structure won't appear in GNOME Tweaks.
 
-Check file permissions if themes don’t appear:
+Check file permissions if themes don't appear:
 
 ``` bash
 ls -la ~/.local/share/themes/
@@ -92,11 +92,11 @@ To restore the standard GNOME look:
 gnome-extensions disable user-theme@gnome-shell-extensions.gcn.mozilla.org
 ```
 
-Or disable it via GNOME Tweaks by opening Appearance and setting the Shell theme to “Adwaita” (the default).
+Or disable it via GNOME Tweaks by opening Appearance and setting the Shell theme to "Adwaita" (the default).
 
 ## Troubleshooting
 
-**Theme doesn’t appear in GNOME Tweaks:**
+**Theme doesn't appear in GNOME Tweaks:**
 
 - Verify the extension is enabled: `gnome-extensions list | grep user-theme`
 - Restart the shell (Alt+F2, type `r` on X11; log out/in on Wayland)
@@ -105,11 +105,11 @@ Or disable it via GNOME Tweaks by opening Appearance and setting the Shell theme
 
 **Theme applies but looks broken or incomplete:**
 
-- Check the theme’s documentation for GNOME version requirements
+- Check the theme's documentation for GNOME version requirements
 - Confirm the theme is compatible with your GNOME version: `gnome-shell --version`
 - Try the theme on a fresh GNOME session to rule out conflicting settings
 
-**Extension won’t enable:**
+**Extension won't enable:**
 
 - Ensure GNOME Shell version matches the extension: `gnome-shell --version`
 - Reinstall extensions: `sudo apt install --reinstall gnome-shell-extensions`
@@ -117,6 +117,6 @@ Or disable it via GNOME Tweaks by opening Appearance and setting the Shell theme
 
 **Wayland theme rendering issues:**
 
-- Some GTK themes don’t work properly on Wayland. Try reverting to Adwaita to confirm
-- Report Wayland-specific issues on the theme’s repository with your GNOME and Wayland versions
+- Some GTK themes don't work properly on Wayland. Try reverting to Adwaita to confirm
+- Report Wayland-specific issues on the theme's repository with your GNOME and Wayland versions
 - Consider using native accent colors instead of full themes on Wayland systems

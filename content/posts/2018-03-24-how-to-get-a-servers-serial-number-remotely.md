@@ -10,7 +10,7 @@ canonical: /how-to-get-a-servers-serial-number-remotely/
 url: /how-to-get-a-servers-serial-number-remotely/
 ---
 
-Retrieving hardware serial numbers is essential for inventory management, warranty tracking, and identifying physical servers across your infrastructure. The standard approach uses `dmidecode`, which reads the system’s DMI (Desktop Management Interface) data.
+Retrieving hardware serial numbers is essential for inventory management, warranty tracking, and identifying physical servers across your infrastructure. The standard approach uses `dmidecode`, which reads the system's DMI (Desktop Management Interface) data.
 
 ## Using dmidecode
 
@@ -48,7 +48,7 @@ The response varies significantly depending on your infrastructure:
 
 ## Getting additional hardware info
 
-Beyond the serial number, you’ll often need related hardware identifiers:
+Beyond the serial number, you'll often need related hardware identifiers:
 
 ``` bash
 # Get product name
@@ -106,7 +106,7 @@ sudo chmod 440 /etc/sudoers.d/dmidecode-nopass
 
 ## Alternatives and fallbacks
 
-For systems where `dmidecode` isn’t available or doesn’t work (some containers, minimal systems):
+For systems where `dmidecode` isn't available or doesn't work (some containers, minimal systems):
 
 ``` bash
 # From /sys filesystem (no root required in some cases)
@@ -129,7 +129,7 @@ sudo lshw | grep serial
 
 ## 2026 Best Practices and Advanced Techniques
 
-For Retrieve a Server’s Serial Number Remotely, understanding both the fundamentals and modern practices ensures you can work efficiently and avoid common pitfalls. This guide extends the core article with practical advice for 2026 workflows.
+For Retrieve a Server's Serial Number Remotely, understanding both the fundamentals and modern practices ensures you can work efficiently and avoid common pitfalls. This guide extends the core article with practical advice for 2026 workflows.
 
 ## Troubleshooting and Debugging
 

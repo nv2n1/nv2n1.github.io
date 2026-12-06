@@ -10,7 +10,7 @@ canonical: /convert-hex-to-ascii-using-xxd/
 url: /convert-hex-to-ascii-using-xxd/
 ---
 
-Hex-encoded strings are common in system administration, debugging, and network packet analysis. Whether you’re examining binary data, decoding network protocols, or troubleshooting data encoding issues, you’ll often need to convert between hex and ASCII representations. For character-level ASCII arithmetic in the shell, see [getting the next character in the ASCII table](/how-to-get-the-one-characters-next-character-in-ascii-table-in-bash/).
+Hex-encoded strings are common in system administration, debugging, and network packet analysis. Whether you're examining binary data, decoding network protocols, or troubleshooting data encoding issues, you'll often need to convert between hex and ASCII representations. For character-level ASCII arithmetic in the shell, see [getting the next character in the ASCII table](/how-to-get-the-one-characters-next-character-in-ascii-table-in-bash/).
 
 `xxd` is the standard tool for this task on Unix-like systems. It creates hexdumps and reverses them back to binary form, which for ASCII means converting back to readable text.
 
@@ -22,7 +22,7 @@ Hex-encoded strings are common in system administration, debugging, and network 
     00000000: 6162 6364 6566 6768 696a 6b6c 6d6e 6f70  abcdefghijklmnop
     00000010: 7172 7374 7576 7778 797a 0a              qrstuvwxyz.
 
-The hex string for “abcdefghijklmnopqrstuvwxyz” is `6162636465666768696a6b6c6d6e6f707172737475767778797a0a`.
+The hex string for "abcdefghijklmnopqrstuvwxyz" is `6162636465666768696a6b6c6d6e6f707172737475767778797a0a`.
 
 ## Key xxd Options
 
@@ -32,7 +32,7 @@ For hex-to-ASCII conversion, these options matter:
 |----|----|
 | `-p` or `-plain` | Output plain hex dump without line numbers or column layout |
 | `-r` or `-revert` | Reverse mode: convert hex back to binary |
-| `-u` | Use uppercase hex letters (doesn’t affect conversion result) |
+| `-u` | Use uppercase hex letters (doesn't affect conversion result) |
 
 ## Converting Hex to ASCII
 
@@ -50,7 +50,7 @@ $ echo "6162636465666768696A6B6C6D6E6F707172737475767778797A0A" | xxd -p -r
 abcdefghijklmnopqrstuvwxyz
 ```
 
-Case doesn’t matter for the hex input: `xxd -r` handles both automatically.
+Case doesn't matter for the hex input: `xxd -r` handles both automatically.
 
 ## Practical Examples
 
@@ -84,7 +84,7 @@ Hello, World!
 
 **Converting hex with control characters and binary data:**
 
-Not all hex represents text. If your data contains null bytes or non-printable characters, `xxd -r -p` handles them correctly: you just won’t see them in terminal output:
+Not all hex represents text. If your data contains null bytes or non-printable characters, `xxd -r -p` handles them correctly: you just won't see them in terminal output:
 
 ``` bash
 $ echo "4865 6c00 6c6f" | xxd -r -p | od -c
@@ -101,7 +101,7 @@ $ echo "4865 6c" | xxd -r -p
 xxd: incomplete input
 ```
 
-**Line length and formatting:** For very long hex strings, `-p` ensures `xxd` doesn’t insert line breaks that would break the conversion:
+**Line length and formatting:** For very long hex strings, `-p` ensures `xxd` doesn't insert line breaks that would break the conversion:
 
 ``` bash
 # Without -p, long input may be split across lines

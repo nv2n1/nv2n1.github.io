@@ -12,9 +12,9 @@ url: /whats-the-difference-between-memory-coherence-and-consistency/
 
 These are often confused terms in concurrent programming and multiprocessor systems, but they address different problems in shared memory architectures.
 
-**Memory Coherence** deals with writes to the *same* memory location. A cache-coherent system ensures that any read of a data location returns the most recently written value. If CPU A writes to address X, then CPU B reads from address X, CPU B must see A’s write (unless something more recent overwrote it). Coherence prevents stale cached copies from being read.
+**Memory Coherence** deals with writes to the *same* memory location. A cache-coherent system ensures that any read of a data location returns the most recently written value. If CPU A writes to address X, then CPU B reads from address X, CPU B must see A's write (unless something more recent overwrote it). Coherence prevents stale cached copies from being read.
 
-**Memory Consistency** is about the *ordering* of all memory operations across different locations. It specifies when writes become visible globally and what ordering guarantees the system provides. A consistency model defines rules like: “Will a read-after-write to different addresses see the write?” or “How do operations from different processors appear to other processors?”
+**Memory Consistency** is about the *ordering* of all memory operations across different locations. It specifies when writes become visible globally and what ordering guarantees the system provides. A consistency model defines rules like: "Will a read-after-write to different addresses see the write?" or "How do operations from different processors appear to other processors?"
 
 ## The Practical Difference
 
@@ -56,7 +56,7 @@ while (!flag);
 printf("%d", x);  // Might print 0 even after checking flag!
 ```
 
-Without explicit synchronization (atomic operations, locks, or acquire/release semantics), you’re relying only on coherence. You need consistency guarantees to ensure thread 1 sees both writes in order.
+Without explicit synchronization (atomic operations, locks, or acquire/release semantics), you're relying only on coherence. You need consistency guarantees to ensure thread 1 sees both writes in order.
 
 In practice, use proper synchronization primitives (mutexes, atomics, memory barriers) rather than relying on implicit ordering. Different consistency models make different guarantees, and modern systems use weak consistency requiring explicit synchronization.
 

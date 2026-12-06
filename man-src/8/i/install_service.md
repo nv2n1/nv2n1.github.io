@@ -4,7 +4,7 @@ name: "install_service"
 section: "8"
 letter: "i"
 url: "/docs/linux/man/8-install_service/"
-description: "install_service – install initng‘s .ii files"
+description: "install_service – install initng's .ii files"
 ---
 
 <p>install_service &#8211; install <i>initng</i>&#8216;s .ii files</p>

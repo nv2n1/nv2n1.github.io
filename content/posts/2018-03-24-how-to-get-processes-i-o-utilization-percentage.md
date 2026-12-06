@@ -61,7 +61,7 @@ echo "Read: ${read_rate} MB/s"
 echo "Write: ${write_rate} MB/s"
 ```
 
-**Limitations**: This approach doesn’t give you percentage utilization relative to disk capacity. It only shows throughput.
+**Limitations**: This approach doesn't give you percentage utilization relative to disk capacity. It only shows throughput.
 
 ## Using `iotop`
 
@@ -77,7 +77,7 @@ Flags:
 - `-b`: Batch mode (non-interactive)
 - `-n 1`: Exit after one iteration
 
-Output includes `DISK READ`, `DISK WRITE`, and `IO%` columns. The `IO%` represents the percentage of time the disk was busy servicing that process’s I/O requests.
+Output includes `DISK READ`, `DISK WRITE`, and `IO%` columns. The `IO%` represents the percentage of time the disk was busy servicing that process's I/O requests.
 
 For continuous monitoring:
 
@@ -126,7 +126,7 @@ sudo bpftrace -e 'tracepoint:syscalls:sys_enter_read,
 
 This counts read/write syscalls by process name without overhead of context switching back to userspace.
 
-For production-grade monitoring, tools like **Cilium Hubble** and **Datadog** provide eBPF-based I/O telemetry that’s far more efficient than traditional tools.
+For production-grade monitoring, tools like **Cilium Hubble** and **Datadog** provide eBPF-based I/O telemetry that's far more efficient than traditional tools.
 
 ## Practical Considerations
 

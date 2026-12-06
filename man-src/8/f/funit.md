@@ -4,7 +4,7 @@ name: "funit"
 section: "8"
 letter: "f"
 url: "/docs/linux/man/8-funit/"
-description: "funit – runs frysk’s JUnit testsuite"
+description: "funit – runs frysk's JUnit testsuite"
 ---
 
 <p>funit &#8211; runs frysk&#8217;s JUnit testsuite</p>

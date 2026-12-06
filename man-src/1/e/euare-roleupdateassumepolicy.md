@@ -5,7 +5,7 @@ name: "euare-roleupdateassumepolicy"
 section: "1"
 letter: "e"
 url: "/docs/linux/man/1-euare-roleupdateassumepolicy/"
-description: "euare-roleupdateassumepolicy – Update a role’s trust policy, the policy that allows entities to assume a role"
+description: "euare-roleupdateassumepolicy – Update a role's trust policy, the policy that allows entities to assume a role"
 ---
 
 <p> euare-roleupdateassumepolicy &#8211; Update a role&#8217;s trust policy, the policy that allows entities to assume a role</p>

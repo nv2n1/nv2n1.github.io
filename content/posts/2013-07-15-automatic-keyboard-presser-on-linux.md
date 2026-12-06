@@ -23,7 +23,7 @@ sudo dnf install xvkbd
 sudo pacman -S xvkbd
 ```
 
-xvkbd is an X11 tool for sending keyboard and mouse input to the focused window. It’s lightweight and useful for straightforward automation tasks, but has significant limitations that make it unsuitable for critical workflows.
+xvkbd is an X11 tool for sending keyboard and mouse input to the focused window. It's lightweight and useful for straightforward automation tasks, but has significant limitations that make it unsuitable for critical workflows.
 
 ## Text Input Syntax
 
@@ -147,9 +147,9 @@ Focus your browser window and the refresh will run automatically. Press Ctrl+C t
 
 **Window focus is essential**: Input goes to whatever window has focus when the command runs. If the user switches windows, your script will type into the wrong place. Always verify the target window is active before sending input. This makes xvkbd unsuitable for unattended automation.
 
-**X11 only**: xvkbd doesn’t work on Wayland. Modern systems increasingly use Wayland, making xvkbd less viable for new deployments.
+**X11 only**: xvkbd doesn't work on Wayland. Modern systems increasingly use Wayland, making xvkbd less viable for new deployments.
 
-**Hard-coded delays are fragile**: If the system is slow or an application takes longer to respond than expected, timing breaks. There’s no reliable way to detect when a window is ready for input with xvkbd alone.
+**Hard-coded delays are fragile**: If the system is slow or an application takes longer to respond than expected, timing breaks. There's no reliable way to detect when a window is ready for input with xvkbd alone.
 
 **Application-dependent behavior**: Terminal emulators, web browsers, and text editors all handle keyboard input differently. Testing is mandatory for each target application.
 
@@ -193,7 +193,7 @@ pynput is better for complex logic and works across Linux, macOS, and Windows.
 
 ### Window manager keybindings: Native tiling WM automation
 
-If automating i3, Sway, or other tiling window managers, use native configuration instead of simulating keypresses. This is far more reliable and doesn’t depend on focus or timing.
+If automating i3, Sway, or other tiling window managers, use native configuration instead of simulating keypresses. This is far more reliable and doesn't depend on focus or timing.
 
 ### Desktop environment APIs: DBus for GNOME/KDE
 

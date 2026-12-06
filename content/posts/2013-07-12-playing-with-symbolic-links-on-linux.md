@@ -97,7 +97,7 @@ Get the canonical path without requiring the target to exist (useful for broken 
 readlink -e ./tt
 ```
 
-The `-e` flag works like `-f` but fails gracefully if the final target doesn’t exist.
+The `-e` flag works like `-f` but fails gracefully if the final target doesn't exist.
 
 ## Finding and Managing Symlinks
 
@@ -144,7 +144,7 @@ done
 
 ## Practical Scripting Patterns
 
-Safely create a symlink if it doesn’t already exist:
+Safely create a symlink if it doesn't already exist:
 
 ``` bash
 if [ ! -e ./tt ]; then
@@ -211,13 +211,13 @@ done
 ln -sfn target link
 ```
 
-**Moving targets**: Symlinks don’t update automatically when targets move. Relative symlinks break if the target moves; absolute symlinks only break if the target moves to a different absolute path. Test symlinks after moving content:
+**Moving targets**: Symlinks don't update automatically when targets move. Relative symlinks break if the target moves; absolute symlinks only break if the target moves to a different absolute path. Test symlinks after moving content:
 
 ``` bash
 find . -type l ! -exec test -e {} \; -print
 ```
 
-**Copy operations and symlinks**: The `cp` command dereferences symlinks by default, copying the target’s contents rather than the symlink itself:
+**Copy operations and symlinks**: The `cp` command dereferences symlinks by default, copying the target's contents rather than the symlink itself:
 
 ``` bash
 # Copy the target's contents, not the symlink

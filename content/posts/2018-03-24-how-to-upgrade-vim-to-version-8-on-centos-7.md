@@ -10,7 +10,7 @@ canonical: /how-to-upgrade-vim-to-version-8-on-centos-7/
 url: /how-to-upgrade-vim-to-version-8-on-centos-7/
 ---
 
-If you’re running an older CentOS or RHEL system with Vim 7.4, upgrading to Vim 8 or later gives you modern features like async I/O, jobs API, terminal emulator support, and better plugin performance. Here are the practical approaches.
+If you're running an older CentOS or RHEL system with Vim 7.4, upgrading to Vim 8 or later gives you modern features like async I/O, jobs API, terminal emulator support, and better plugin performance. Here are the practical approaches.
 
 ## Check Your Current Version
 
@@ -73,7 +73,7 @@ sudo make install
 
 The `--with-features=huge` flag enables all optional features. The interpreter flags (Python, Lua, Perl) allow plugins that depend on those languages to work properly.
 
-By default, `make install` places Vim in `/usr/local/bin`. Verify it’s in your PATH:
+By default, `make install` places Vim in `/usr/local/bin`. Verify it's in your PATH:
 
 ``` bash
 $ which vim
@@ -88,7 +88,7 @@ export PATH=/usr/local/bin:$PATH
 
 ## Option 3: Update Your Distribution (Long-Term Support)
 
-If you’re on CentOS 7, consider upgrading to a newer base OS. CentOS 7 reached end-of-life in June 2024. Upgrading to AlmaLinux 9 or Rocky Linux 9 gives you Vim 8+ in the default repos and several more years of security updates.
+If you're on CentOS 7, consider upgrading to a newer base OS. CentOS 7 reached end-of-life in June 2024. Upgrading to AlmaLinux 9 or Rocky Linux 9 gives you Vim 8+ in the default repos and several more years of security updates.
 
 ## Enabling Popular Vim Features After Upgrade
 

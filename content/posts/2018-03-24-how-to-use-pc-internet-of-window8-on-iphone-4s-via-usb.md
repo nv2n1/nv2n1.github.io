@@ -10,31 +10,31 @@ canonical: /how-to-use-pc-internet-of-window8-on-iphone-4s-via-usb/
 url: /how-to-use-pc-internet-of-window8-on-iphone-4s-via-usb/
 ---
 
-Tethering your iPhone to your computer’s internet connection via USB is useful when you need a stable, low-power connection or want to avoid wireless overhead. This guide covers the practical setup on Windows and how to configure your iPhone to use your PC’s internet.
+Tethering your iPhone to your computer's internet connection via USB is useful when you need a stable, low-power connection or want to avoid wireless overhead. This guide covers the practical setup on Windows and how to configure your iPhone to use your PC's internet.
 
 ## Windows USB Tethering Setup
 
 **On Windows 10/11:**
 
-1.  **Install iTunes or Apple Devices support**: Windows needs proper USB drivers to recognize your iPhone. Download from the Microsoft Store or Apple’s website.
+1.  **Install iTunes or Apple Devices support**: Windows needs proper USB drivers to recognize your iPhone. Download from the Microsoft Store or Apple's website.
 
 2.  **Connect your iPhone** via USB cable and trust the computer when prompted.
 
 3.  **Enable Personal Hotspot on iPhone:**
 
     - Go to Settings → Personal Hotspot
-    - Toggle “Allow Others to Connect”
+    - Toggle "Allow Others to Connect"
     - Note: Personal Hotspot typically requires an active cellular plan or WiFi connection on the phone itself
 
 4.  **Configure Windows to share internet:**
     - Open Settings → Network & Internet → Sharing
-    - Enable “Mobile hotspot”
+    - Enable "Mobile hotspot"
     - Select your iPhone as the network connection to share
     - Alternatively, use the Network Connections control panel (ncpa.cpl) to configure Internet Connection Sharing (ICS)
 
 **Using Internet Connection Sharing (ICS) directly:**
 
-Press `Win + R`, type `ncpa.cpl`, and open Network Connections. Right-click your active internet adapter, select Properties → Sharing tab. Check “Allow other network users to connect through this computer’s internet connection” and select your iPhone’s USB adapter from the dropdown.
+Press `Win + R`, type `ncpa.cpl`, and open Network Connections. Right-click your active internet adapter, select Properties → Sharing tab. Check "Allow other network users to connect through this computer's internet connection" and select your iPhone's USB adapter from the dropdown.
 
 ## iPhone Configuration
 
@@ -42,7 +42,7 @@ Once connected via USB:
 
 - Your iPhone should automatically recognize the USB connection as a network interface
 - Check Settings → General → About to verify the connection status
-- If the computer isn’t detected, try:
+- If the computer isn't detected, try:
   - Disconnect and reconnect the cable
   - Force-quit Settings and reopen it
   - Restart both devices
@@ -58,9 +58,9 @@ Once connected via USB:
 
 **No internet traffic flowing:**
 
-- Confirm your PC’s primary internet connection is active
-- Check Windows Firewall isn’t blocking the connection: allow it through if necessary
-- Verify the iPhone shows “Connected” under USB settings
+- Confirm your PC's primary internet connection is active
+- Check Windows Firewall isn't blocking the connection: allow it through if necessary
+- Verify the iPhone shows "Connected" under USB settings
 - Test connectivity: open Safari on the iPhone and load a webpage
 
 **Connection drops frequently:**
@@ -77,7 +77,7 @@ If USB tethering proves unreliable, consider:
 - **Bluetooth tethering**: Lower bandwidth but wireless
 - **Native iOS network apps**: Apps like Speedtest or iMessage will use cellular/WiFi directly without PC sharing
 
-USB tethering works well for brief periods or in environments where WiFi isn’t available, but for sustained use, wireless hotspot is generally more convenient on modern hardware.
+USB tethering works well for brief periods or in environments where WiFi isn't available, but for sustained use, wireless hotspot is generally more convenient on modern hardware.
 
 ## 2026 Comprehensive Guide: Best Practices
 

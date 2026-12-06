@@ -5,7 +5,7 @@ name: "bcc"
 section: "1"
 letter: "b"
 url: "/docs/linux/man/1-bcc/"
-description: "bcc – Bruce’s C compiler"
+description: "bcc – Bruce's C compiler"
 ---
 
 <p> bcc &#8211; Bruce&#8217;s C compiler </p>

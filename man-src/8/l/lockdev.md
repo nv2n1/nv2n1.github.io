@@ -4,7 +4,7 @@ name: "lockdev"
 section: "8"
 letter: "l"
 url: "/docs/linux/man/8-lockdev/"
-description: "Lockdev is a setgid binary, which provides a reliable way to put an exclusive lock in /var/lock to devices (e.g. ttyS0) using both FSSTND and SVr4 methods, so regular users don’t need write access ..."
+description: "Lockdev is a setgid binary, which provides a reliable way to put an exclusive lock in /var/lock to devices (e.g. ttyS0) using both FSSTND and SVr4 methods, so regular users don't need write access ..."
 ---
 
 <p><code>Lockdev</code> is a setgid binary, which provides a reliable way to put an exclusive lock in /var/lock to devices (e.g. ttyS0) using both FSSTND and SVr4 methods, so regular users don&#8217;t need write access there. This task is achieved through calls to the </p>

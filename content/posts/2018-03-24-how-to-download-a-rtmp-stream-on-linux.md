@@ -14,7 +14,7 @@ RTMP (Real Time Messaging Protocol) streams are still used for live broadcasts a
 
 ## Using ffmpeg (recommended)
 
-`ffmpeg` is the modern standard for working with RTMP streams. It’s widely available, well-maintained, and handles edge cases reliably:
+`ffmpeg` is the modern standard for working with RTMP streams. It's widely available, well-maintained, and handles edge cases reliably:
 
 ``` bash
 ffmpeg -i "rtmp://example.com/path/to/stream" -c copy output.mp4
@@ -48,7 +48,7 @@ ffmpeg -rtmp_socket_timeout 5000 -i "rtmp://example.com/path/to/stream" -c copy 
 rtmpdump -r "rtmp://example.com/path/to/stream" -o output.mp4
 ```
 
-It’s useful when you need to specify RTMP options directly:
+It's useful when you need to specify RTMP options directly:
 
 ``` bash
 rtmpdump -r "rtmp://example.com/app/live" -a "app/live" -W "http://example.com/player.swf" -p "http://example.com/" -o output.mp4
@@ -58,11 +58,11 @@ The `-W` flag points to the SWF player (sometimes required for authentication), 
 
 ## Finding the RTMP URL
 
-RTMP streams aren’t always obvious in a webpage’s HTML. Check:
+RTMP streams aren't always obvious in a webpage's HTML. Check:
 
-**Browser developer tools**: Open DevTools (F12), go to the Network tab, filter for requests containing “rtmp”, and look for the full stream URL in headers or request bodies.
+**Browser developer tools**: Open DevTools (F12), go to the Network tab, filter for requests containing "rtmp", and look for the full stream URL in headers or request bodies.
 
-**JavaScript obfuscation**: Search the page source for “rtmp”: it’s often embedded in JavaScript. Look for patterns like `rtmp://` or variables containing stream data.
+**JavaScript obfuscation**: Search the page source for "rtmp": it's often embedded in JavaScript. Look for patterns like `rtmp://` or variables containing stream data.
 
 **Browser cache**: In Firefox, press Ctrl+Shift+K and search through the console output or check about:cache for recent connections.
 
@@ -83,7 +83,7 @@ Once downloaded, verify the file integrity:
 ffprobe output.mp4
 ```
 
-This shows duration, codecs, bitrate, and any corruption issues. If the file seems incomplete or the stream was interrupted, `ffmpeg` and `rtmpdump` both support resuming: just re-run the same command and they’ll typically append or resume from where they stopped.
+This shows duration, codecs, bitrate, and any corruption issues. If the file seems incomplete or the stream was interrupted, `ffmpeg` and `rtmpdump` both support resuming: just re-run the same command and they'll typically append or resume from where they stopped.
 
 ## 2026 Comprehensive Guide: Best Practices
 

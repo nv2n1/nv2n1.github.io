@@ -42,7 +42,7 @@ On UEFI systems, use:
 sudo grub2-mkconfig -o /boot/efi/EFI/fedora/grub.cfg
 ```
 
-Reboot and select the “Xen” entry from the GRUB2 boot menu. To set it as the default, edit `/etc/default/grub`:
+Reboot and select the "Xen" entry from the GRUB2 boot menu. To set it as the default, edit `/etc/default/grub`:
 
 ``` bash
 GRUB_DEFAULT='Fedora (Xen hypervisor)'
@@ -141,7 +141,7 @@ Or for static IP:
     NETMASK=255.255.255.0
     GATEWAY=192.168.1.1
 
-Edit your physical network adapter’s configuration (e.g., `/etc/sysconfig/network-scripts/ifcfg-enp0s25`):
+Edit your physical network adapter's configuration (e.g., `/etc/sysconfig/network-scripts/ifcfg-enp0s25`):
 
     BRIDGE=xenbr0
 
@@ -255,7 +255,7 @@ Destroy a guest:
 xl destroy guest1
 ```
 
-Create a persistent guest that doesn’t auto-start:
+Create a persistent guest that doesn't auto-start:
 
 ``` bash
 xl create -p /etc/xen/vm-guest1.cfg
@@ -298,7 +298,7 @@ bridge link show
 ip link show
 ```
 
-Ensure guest vif devices are properly attached to the bridge. Check for the guest’s vif peer on the host:
+Ensure guest vif devices are properly attached to the bridge. Check for the guest's vif peer on the host:
 
 ``` bash
 ip link show | grep vif

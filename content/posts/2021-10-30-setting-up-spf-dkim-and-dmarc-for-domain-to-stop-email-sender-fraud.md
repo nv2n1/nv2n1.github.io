@@ -14,12 +14,12 @@ Email sender fraud remains a persistent problem in email infrastructure. Attacke
 
 ## Sender Policy Framework (SPF)
 
-Sender Policy Framework (SPF) is a DNS-based authentication method that lets receiving mail servers verify an email originates from an authorized sender for that domain. An SPF record is a TXT record in your domain’s DNS containing a policy that lists which IP addresses or mail servers are authorized to send email on behalf of your domain.
+Sender Policy Framework (SPF) is a DNS-based authentication method that lets receiving mail servers verify an email originates from an authorized sender for that domain. An SPF record is a TXT record in your domain's DNS containing a policy that lists which IP addresses or mail servers are authorized to send email on behalf of your domain.
 
 When a receiving mail server processes an incoming email, it:
 
-1.  Looks up the SPF record for the sender’s domain via DNS query
-2.  Extracts the sender’s IP address
+1.  Looks up the SPF record for the sender's domain via DNS query
+2.  Extracts the sender's IP address
 3.  Compares that IP against the authorized IPs listed in the SPF record
 4.  Accepts, rejects, or flags the email based on the match result
 
@@ -32,7 +32,7 @@ SPF is defined in RFC 7208.
 The `v=spf1` tag denotes the version. Common mechanisms include:
 
 - `ip4:` or `ip6:`: authorizes specific IP addresses
-- `include:`: references another domain’s SPF record
+- `include:`: references another domain's SPF record
 - `a:`, `mx:`: authorizes servers listed in A or MX records
 - `+all`: accept all (rarely used, insecure)
 - `~all`: soft-fail unauthorized senders (default)
@@ -46,7 +46,7 @@ dig -t TXT yourdomain.com +short | grep spf
 
 ## DomainKeys Identified Mail (DKIM)
 
-DomainKeys Identified Mail (DKIM) uses public-key cryptography to digitally sign emails. The receiving server verifies the signature against the sender’s public key published in DNS, ensuring the message wasn’t forged or modified in transit.
+DomainKeys Identified Mail (DKIM) uses public-key cryptography to digitally sign emails. The receiving server verifies the signature against the sender's public key published in DNS, ensuring the message wasn't forged or modified in transit.
 
 DKIM setup requires:
 
@@ -74,7 +74,7 @@ The fields mean:
 - `k=rsa`: key type (RSA is standard; ed25519 support is growing)
 - `p=`: the public key (base64-encoded)
 - `t=s` (optional): test mode flag
-- `t=y` (optional): domain owner’s assertion of DKIM deployment
+- `t=y` (optional): domain owner's assertion of DKIM deployment
 
 Mail hosting providers generate and manage DKIM keys. You typically paste the public key into your DNS; the provider keeps the private key on their mail servers.
 
@@ -119,7 +119,7 @@ dig -t TXT _dmarc.yourdomain.com +short
 
 **Monitor reports.** Set up aggregate report recipients (`rua=`) to track authentication success rates. Forensic reports (`ruf=`) are more verbose; use them only if needed for debugging.
 
-**Align identifiers.** DMARC checks alignment between the “From” header domain and SPF/DKIM domains. Subdomains may fail alignment; use `sp=` to set different policies.
+**Align identifiers.** DMARC checks alignment between the "From" header domain and SPF/DKIM domains. Subdomains may fail alignment; use `sp=` to set different policies.
 
 **Use strict rejection cautiously.** `p=reject` is powerful but risky. Legitimate mail might fail alignment or pass neither SPF nor DKIM. Confirm infrastructure is solid before deploying.
 

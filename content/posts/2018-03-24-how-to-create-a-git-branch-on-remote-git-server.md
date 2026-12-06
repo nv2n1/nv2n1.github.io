@@ -10,7 +10,7 @@ canonical: /how-to-create-a-git-branch-on-remote-git-server/
 url: /how-to-create-a-git-branch-on-remote-git-server/
 ---
 
-When you need to share work in progress or maintain a separate feature branch on a remote Git server, you’ll need to create a local branch and push it upstream. Here’s how to do it properly. Related remote operations: [renaming a branch on the remote](/how-to-rename-a-branch-name-in-the-remote-git-server/) and [deleting a remote tag](/how-to-delete-a-remote-git-tag-from-the-git-server/).
+When you need to share work in progress or maintain a separate feature branch on a remote Git server, you'll need to create a local branch and push it upstream. Here's how to do it properly. Related remote operations: [renaming a branch on the remote](/how-to-rename-a-branch-name-in-the-remote-git-server/) and [deleting a remote tag](/how-to-delete-a-remote-git-tag-from-the-git-server/).
 
 ## Basic workflow
 
@@ -28,7 +28,7 @@ Start by creating a new branch locally:
 git checkout -b feature/your-feature-name
 ```
 
-This creates a new branch based on your current branch (usually `main` or `master`) and switches you to it immediately. The `-b` flag tells Git to create the branch if it doesn’t exist.
+This creates a new branch based on your current branch (usually `main` or `master`) and switches you to it immediately. The `-b` flag tells Git to create the branch if it doesn't exist.
 
 Make your changes, stage them, and commit:
 
@@ -37,7 +37,7 @@ git add .
 git commit -m "Your descriptive commit message"
 ```
 
-Once you’re ready to share your work, push the branch to the remote:
+Once you're ready to share your work, push the branch to the remote:
 
 ``` bash
 git push origin feature/your-feature-name
@@ -66,7 +66,7 @@ The `-c` flag creates the branch, and the behavior is identical to `checkout -b`
 
 ## Checking your work
 
-Before pushing, verify which branch you’re on and what changes you’ve made:
+Before pushing, verify which branch you're on and what changes you've made:
 
 ``` bash
 git branch          # Shows all local branches

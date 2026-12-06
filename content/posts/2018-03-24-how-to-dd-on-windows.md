@@ -10,7 +10,7 @@ canonical: /how-to-dd-on-windows/
 url: /how-to-dd-on-windows/
 ---
 
-dd is a powerful utility for reading and writing raw data to block devices. While it’s a Linux standard, you have several options for using it on Windows systems.
+dd is a powerful utility for reading and writing raw data to block devices. While it's a Linux standard, you have several options for using it on Windows systems.
 
 ## WSL2: The Modern Approach
 
@@ -32,7 +32,7 @@ Windows drives mount as `/mnt/c`, `/mnt/d`, etc. Access storage and backup locat
 dd if=/mnt/c/backups/image.iso of=/dev/sdb bs=4M status=progress
 ```
 
-**Important:** Run PowerShell or Command Prompt as Administrator before launching WSL to access physical drives directly. Without Administrator privileges, you’ll get permission errors when attempting raw disk access.
+**Important:** Run PowerShell or Command Prompt as Administrator before launching WSL to access physical drives directly. Without Administrator privileges, you'll get permission errors when attempting raw disk access.
 
 **Verifying devices in WSL2:**
 
@@ -40,11 +40,11 @@ dd if=/mnt/c/backups/image.iso of=/dev/sdb bs=4M status=progress
 lsblk
 ```
 
-This shows all connected block devices with their sizes and mount points: essential for confirming you’re targeting the correct drive.
+This shows all connected block devices with their sizes and mount points: essential for confirming you're targeting the correct drive.
 
 ## Cygwin: The Compatibility Layer
 
-Cygwin provides a POSIX-compatible environment including dd, useful if you’re on older Windows versions (pre-21H2) or already use Cygwin for other tools.
+Cygwin provides a POSIX-compatible environment including dd, useful if you're on older Windows versions (pre-21H2) or already use Cygwin for other tools.
 
 **Setup:**
 
@@ -95,19 +95,19 @@ $dstFile.Close()
 
 **Use WSL2 if:**
 
-- You’re on Windows 10 (21H2+) or Windows 11
+- You're on Windows 10 (21H2+) or Windows 11
 - You need full dd functionality and performance
-- You’re already working with Linux tools and workflows
+- You're already working with Linux tools and workflows
 
 **Use Cygwin if:**
 
-- You’re on older Windows versions without WSL2 support
+- You're on older Windows versions without WSL2 support
 - You already have Cygwin installed for other POSIX utilities
-- You need Windows compatibility you can’t achieve with WSL2
+- You need Windows compatibility you can't achieve with WSL2
 
 **Use native tools (Rufus, Win32 Disk Imager) if:**
 
-- You’re only writing ISO images to USB drives
+- You're only writing ISO images to USB drives
 - You want the fastest setup with zero system-level configuration
 - You prefer GUI tools
 
@@ -139,4 +139,4 @@ dd is dangerous. It operates at the block device level and has no confirmation p
 
 4.  **Ensure proper permissions**: Both WSL2 and Cygwin require Administrator/root access. Running without proper elevation will either fail silently or produce incomplete writes.
 
-5.  **Test with small files first**: If you’re unfamiliar with dd on your setup, create a test file and write it to a USB drive you don’t need, then verify the output with `hexdump` or similar tools before working with critical backups.
+5.  **Test with small files first**: If you're unfamiliar with dd on your setup, create a test file and write it to a USB drive you don't need, then verify the output with `hexdump` or similar tools before working with critical backups.

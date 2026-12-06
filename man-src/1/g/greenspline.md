@@ -5,7 +5,7 @@ name: "greenspline"
 section: "1"
 letter: "g"
 url: "/docs/linux/man/1-greenspline/"
-description: "greenspline – Interpolate using Green’s functions for splines in 1-3 dimensions"
+description: "greenspline – Interpolate using Green's functions for splines in 1-3 dimensions"
 ---
 
 <p> greenspline &#8211; Interpolate using Green&#8217;s functions for splines in 1-3 dimensions</p>

@@ -4,7 +4,7 @@ name: "capsh"
 section: "8"
 letter: "c"
 url: "/docs/linux/man/8-capsh/"
-description: "capsh – ‘bash’ wrapper to raise and lower the bset and pI capabilities"
+description: "capsh – 'bash' wrapper to raise and lower the bset and pI capabilities"
 ---
 
 <p>capsh &#8211; &#8216;bash&#8217; wrapper to raise and lower the bset and pI capabilities</p>

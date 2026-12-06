@@ -10,7 +10,7 @@ canonical: /how-to-enable-rpm-fusion-for-centos-6-6/
 url: /how-to-enable-rpm-fusion-for-centos-6-6/
 ---
 
-RPM Fusion provides packages that Fedora and RHEL can’t ship by default due to patent, licensing, or trademark restrictions. This includes multimedia codecs, proprietary drivers, and other software. Here’s how to enable it on RHEL 9 and Rocky Linux.
+RPM Fusion provides packages that Fedora and RHEL can't ship by default due to patent, licensing, or trademark restrictions. This includes multimedia codecs, proprietary drivers, and other software. Here's how to enable it on RHEL 9 and Rocky Linux.
 
 ## Enable RPM Fusion Free and Non-Free
 
@@ -118,9 +118,9 @@ sudo dnf install rpmfusion-free-appstream-data
 killall gnome-software
 ```
 
-## What’s Available in RPM Fusion
+## What's Available in RPM Fusion
 
-**Free repository:** Open-source software that can’t be in Fedora due to patent concerns (multimedia codecs like x264, x265, AAC).
+**Free repository:** Open-source software that can't be in Fedora due to patent concerns (multimedia codecs like x264, x265, AAC).
 
 **Non-Free repository:** Proprietary software and drivers (Nvidia drivers, Steam, certain firmware).
 

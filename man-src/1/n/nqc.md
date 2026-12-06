@@ -5,7 +5,7 @@ name: "nqc"
 section: "1"
 letter: "n"
 url: "/docs/linux/man/1-nqc/"
-description: "nqc – A simple C-like language for Lego’s RCX programmable brick"
+description: "nqc – A simple C-like language for Lego's RCX programmable brick"
 ---
 
 <p> nqc &#8211; A simple C-like language for Lego&#8217;s RCX programmable brick</p>

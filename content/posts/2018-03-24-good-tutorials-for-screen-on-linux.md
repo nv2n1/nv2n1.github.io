@@ -10,13 +10,13 @@ canonical: /good-tutorials-for-screen-on-linux/
 url: /good-tutorials-for-screen-on-linux/
 ---
 
-GNU Screen is a terminal multiplexer that lets you manage multiple shell sessions within a single window. If you’re new to it, here are the best resources to get up to speed, plus practical tips for getting started.
+GNU Screen is a terminal multiplexer that lets you manage multiple shell sessions within a single window. If you're new to it, here are the best resources to get up to speed, plus practical tips for getting started.
 
 ## Getting Started with Screen
 
 For an introduction to the basics, start with **A quick tutorial on screen**. This gives you the fundamentals: creating sessions, switching between windows, and basic navigation.
 
-Once you’re comfortable with the core workflow, move on to **A dummies introduction to GNU Screen** for more depth on features like splitting panes, renaming windows, and session management. After that, **A guide to GNU Screen** covers intermediate and advanced use cases.
+Once you're comfortable with the core workflow, move on to **A dummies introduction to GNU Screen** for more depth on features like splitting panes, renaming windows, and session management. After that, **A guide to GNU Screen** covers intermediate and advanced use cases.
 
 ## Learning the Essentials
 
@@ -46,7 +46,7 @@ man screen | grep -A5 "split"
 
 ## Modern Alternatives to Consider
 
-While Screen remains widely used, **tmux** is now the more common choice in many environments. It offers similar functionality with a more intuitive configuration system. If you’re starting fresh, tmux might be worth considering instead. That said, Screen is still valuable to know: it’s installed on more systems by default and is often the fallback when tmux isn’t available.
+While Screen remains widely used, **tmux** is now the more common choice in many environments. It offers similar functionality with a more intuitive configuration system. If you're starting fresh, tmux might be worth considering instead. That said, Screen is still valuable to know: it's installed on more systems by default and is often the fallback when tmux isn't available.
 
 ## Practical Learning Strategy
 

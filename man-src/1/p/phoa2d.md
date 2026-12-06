@@ -5,7 +5,7 @@ name: "phoa2d"
 section: "1"
 letter: "p"
 url: "/docs/linux/man/1-phoa2d/"
-description: "phoa2d, phod2a – gcin’s Bopomofo tools"
+description: "phoa2d, phod2a – gcin's Bopomofo tools"
 ---
 
 <p> phoa2d, phod2a &#8211; gcin&#8217;s Bopomofo tools</p>

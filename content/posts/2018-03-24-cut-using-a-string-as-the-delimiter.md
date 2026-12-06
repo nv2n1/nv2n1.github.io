@@ -31,13 +31,13 @@ This splits each line on the string `delim` and prints fields 1 and 3.
 
 ### More Realistic Example
 
-If you’re parsing a file with `::|::` as a delimiter:
+If you're parsing a file with `::|::` as a delimiter:
 
 ``` bash
 awk -F '::\|::' '{print $1; print $3}' data.txt
 ```
 
-Note the escaped pipe character: awk’s `-F` interprets the argument as an extended regular expression, so special regex characters need escaping.
+Note the escaped pipe character: awk's `-F` interprets the argument as an extended regular expression, so special regex characters need escaping.
 
 ### Using FPAT for Complex Patterns
 
@@ -63,11 +63,11 @@ For simpler cases, `sed` can work too:
 sed 's/delim/\n/g' input.txt | head -n 3 | tail -n 1
 ```
 
-This converts the delimiter to newlines and extracts specific lines, but it’s less elegant for multiple fields.
+This converts the delimiter to newlines and extracts specific lines, but it's less elegant for multiple fields.
 
 ## perl for Maximum Flexibility
 
-If you’re already using perl in your scripts, it handles multi-character delimiters natively:
+If you're already using perl in your scripts, it handles multi-character delimiters natively:
 
 ``` bash
 perl -lane 'print $F[0], " ", $F[2]' -F 'delim' input.txt
@@ -84,7 +84,7 @@ The `-a` flag autosplits on the delimiter specified with `-F`, and `@F` contains
 | `sed`  | Yes (via regex)      | Good  | Medium      |
 | `perl` | Yes                  | Good  | Medium-High |
 
-For most cases, `awk` is the right choice: it’s universally available, handles complex delimiters, and the syntax is straightforward for field extraction.
+For most cases, `awk` is the right choice: it's universally available, handles complex delimiters, and the syntax is straightforward for field extraction.
 
 ## Practical Tips and Common Gotchas
 

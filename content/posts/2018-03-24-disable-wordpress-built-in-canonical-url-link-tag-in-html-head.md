@@ -18,7 +18,7 @@ Canonical URLs tell search engines which version of a page is authoritative. Whe
 
 ## Global Removal
 
-To disable WordPress’s built-in canonical link tag across your entire site, add this to your theme’s `functions.php` or a custom plugin:
+To disable WordPress's built-in canonical link tag across your entire site, add this to your theme's `functions.php` or a custom plugin:
 
 ``` php
 remove_action( 'wp_head', 'rel_canonical' );
@@ -38,7 +38,7 @@ add_action( 'wp_head', function() {
 }, 5 );
 ```
 
-The priority `5` ensures this runs before WordPress’s default canonical action (priority 10).
+The priority `5` ensures this runs before WordPress's default canonical action (priority 10).
 
 ## Custom Canonical URL Implementation
 
@@ -59,7 +59,7 @@ This approach lets you define your own canonical URL logic.
 
 ## Forum Plugin Example
 
-If you’re using a forum plugin like Mingle Forum that generates incorrect canonical URLs, you can override its behavior in the plugin’s class file. Locate the function that outputs the canonical tag and conditionally apply it:
+If you're using a forum plugin like Mingle Forum that generates incorrect canonical URLs, you can override its behavior in the plugin's class file. Locate the function that outputs the canonical tag and conditionally apply it:
 
 ``` php
 function setup_header() {
@@ -108,7 +108,7 @@ This ensures each forum thread has its own unique canonical URL instead of all p
 
 After modifying canonical URL behavior:
 
-1.  **Check the page source**: inspect the HTML head for the canonical link tag to verify it’s present or absent as intended
+1.  **Check the page source**: inspect the HTML head for the canonical link tag to verify it's present or absent as intended
 2.  **Validate with Search Console**: upload your sitemap and monitor coverage reports to ensure Google properly indexes all pages
 3.  **Use SEO tools**: tools like Screaming Frog or Ahrefs can identify canonical tag issues across your site
 

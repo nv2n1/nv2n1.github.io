@@ -10,13 +10,13 @@ canonical: /what-is-btc-segwit-and-its-impact-on-transaction-fees/
 url: /what-is-btc-segwit-and-its-impact-on-transaction-fees/
 ---
 
-Segregated Witness (SegWit) is a [Bitcoin](/bitcoin-101/) protocol upgrade activated in August 2017 that restructured how transaction data is encoded and validated. It’s foundational to modern Bitcoin usage and essential for understanding current fee dynamics and layer 2 scaling.
+Segregated Witness (SegWit) is a [Bitcoin](/bitcoin-101/) protocol upgrade activated in August 2017 that restructured how transaction data is encoded and validated. It's foundational to modern Bitcoin usage and essential for understanding current fee dynamics and layer 2 scaling.
 
 ## How SegWit Works
 
 Bitcoin transactions contain two main components: the transaction structure itself and the cryptographic signatures (witness data) proving you authorized the spend. Originally, signatures occupied roughly 60-65% of transaction data size.
 
-SegWit separates witness data into a distinct section outside the main transaction body. This didn’t change Bitcoin’s 1 MB block limit for base transaction data, but it allows signature data to be stored and counted separately. The result: approximately 4 MB of effective block capacity when accounting for witness data. The resulting layout is described in [Bitcoin Transaction Formats: Legacy vs. SegWit Explained](/understanding-bitcoin-transaction-structure-legacy-and-witness-versions/).
+SegWit separates witness data into a distinct section outside the main transaction body. This didn't change Bitcoin's 1 MB block limit for base transaction data, but it allows signature data to be stored and counted separately. The result: approximately 4 MB of effective block capacity when accounting for witness data. The resulting layout is described in [Bitcoin Transaction Formats: Legacy vs. SegWit Explained](/understanding-bitcoin-transaction-structure-legacy-and-witness-versions/).
 
 From a user perspective, this is invisible. The separation happens at the protocol level. What matters is the practical outcome: SegWit transactions use less block weight per transaction and therefore cost less in fees at the same feerate.
 
@@ -46,15 +46,15 @@ By 2026, over 80% of Bitcoin transactions use SegWit or Taproot. Legacy addresse
 The transaction malleability fix enabled trustless layer 2 protocols:
 
 - **Lightning Network**: Payment channels require confirmed transaction IDs. SegWit made this possible, and Lightning now carries routine off-chain payments on top of Bitcoin.
-- **Ordinals and Inscriptions**: Users encode arbitrary data in the witness section. While not SegWit’s intended purpose, this application demonstrated the upgrade’s flexibility.
-- **Sidechains and Statecoins**: Advanced protocols building on Bitcoin’s security layer depend on SegWit’s txid stability.
+- **Ordinals and Inscriptions**: Users encode arbitrary data in the witness section. While not SegWit's intended purpose, this application demonstrated the upgrade's flexibility.
+- **Sidechains and Statecoins**: Advanced protocols building on Bitcoin's security layer depend on SegWit's txid stability.
 
 ## Adoption Metrics
 
-SegWit adoption accelerated after 2021 when Taproot launched, which builds on SegWit’s infrastructure. Current on-chain data confirms that more than 80% of transactions use SegWit or Taproot. Major exchanges and custodians completed SegWit support years ago. If your wallet still generates legacy addresses by default, it’s a red flag.
+SegWit adoption accelerated after 2021 when Taproot launched, which builds on SegWit's infrastructure. Current on-chain data confirms that more than 80% of transactions use SegWit or Taproot. Major exchanges and custodians completed SegWit support years ago. If your wallet still generates legacy addresses by default, it's a red flag.
 
 ## Migration Considerations
 
-If you’re holding coins in legacy addresses, they remain secure: SegWit is not a security upgrade, it’s a data structure optimization. However, spending from legacy addresses incurs higher fees. Most modern wallets handle this automatically, consolidating legacy UTXOs to SegWit addresses during normal use.
+If you're holding coins in legacy addresses, they remain secure: SegWit is not a security upgrade, it's a data structure optimization. However, spending from legacy addresses incurs higher fees. Most modern wallets handle this automatically, consolidating legacy UTXOs to SegWit addresses during normal use.
 
 For new transactions, always use SegWit or Taproot addresses. The fee savings are immediate and compound significantly over time if you transact frequently. Taproot offers marginal additional benefits for complex scripts and privacy applications, but native SegWit is sufficient for standard sends and receives.

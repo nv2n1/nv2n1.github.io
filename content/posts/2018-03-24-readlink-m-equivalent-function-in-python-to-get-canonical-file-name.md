@@ -33,7 +33,7 @@ canonical_path = Path("./../folder/./file.txt").resolve(strict=False)
 print(canonical_path)
 ```
 
-If you’re on Python 3.9 or earlier, `strict` defaults to `False`, so the behavior is already permissive.
+If you're on Python 3.9 or earlier, `strict` defaults to `False`, so the behavior is already permissive.
 
 ## Using os.path.realpath()
 
@@ -46,7 +46,7 @@ canonical_path = os.path.realpath("./../folder/./file.txt")
 print(canonical_path)
 ```
 
-The main difference from `pathlib`: `os.path.realpath()` doesn’t require the path to exist (it resolves symlinks in the path but allows a non-existent final component).
+The main difference from `pathlib`: `os.path.realpath()` doesn't require the path to exist (it resolves symlinks in the path but allows a non-existent final component).
 
 ## Key Differences
 
@@ -54,7 +54,7 @@ The main difference from `pathlib`: `os.path.realpath()` doesn’t require the p
 |----|----|----|----|----|
 | `Path.resolve()` | pathlib | Follows | No (with strict=False) | Modern, recommended |
 | `os.path.realpath()` | os module | Follows | No | Older, still widely used |
-| `os.path.abspath()` | os module | Doesn’t follow | No | Normalizes path only |
+| `os.path.abspath()` | os module | Doesn't follow | No | Normalizes path only |
 
 Use `os.path.abspath()` if you just need normalization without symlink resolution.
 
@@ -117,7 +117,7 @@ For Windows compatibility, both methods handle backslashes correctly on Windows 
 
 **Comparisons**: Comparing two paths? Canonicalize first to reliably detect if they point to the same file.
 
-Use `pathlib.Path.resolve()` for new code: it’s clearer, more Pythonic, and integrates better with modern Python practices.
+Use `pathlib.Path.resolve()` for new code: it's clearer, more Pythonic, and integrates better with modern Python practices.
 
 ## 2026 Best Practices and Advanced Techniques
 

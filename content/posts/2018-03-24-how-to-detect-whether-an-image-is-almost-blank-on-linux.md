@@ -10,11 +10,11 @@ canonical: /how-to-detect-whether-an-image-is-almost-blank-on-linux/
 url: /how-to-detect-whether-an-image-is-almost-blank-on-linux/
 ---
 
-Detecting whether an image is predominantly blank, black, or contains minimal content is useful for automated workflows like batch processing, quality control, or identifying failed captures. Here’s how to do it reliably on Linux.
+Detecting whether an image is predominantly blank, black, or contains minimal content is useful for automated workflows like batch processing, quality control, or identifying failed captures. Here's how to do it reliably on Linux.
 
 ## Using ImageMagick
 
-ImageMagick’s `convert` command (or `magick` in newer versions) can extract image statistics to determine if an image is nearly blank.
+ImageMagick's `convert` command (or `magick` in newer versions) can extract image statistics to determine if an image is nearly blank.
 
 ### Basic approach with mean luminance
 
@@ -36,7 +36,7 @@ echo "Mean luminance: $mean_value"
 
 ### Better detection with threshold
 
-The mean alone isn’t always reliable: a nearly blank image might have a few bright pixels or slight noise. Use a more robust approach:
+The mean alone isn't always reliable: a nearly blank image might have a few bright pixels or slight noise. Use a more robust approach:
 
 ``` bash
 function isBlank() {
@@ -131,7 +131,7 @@ For most cases, standard deviation with a threshold between 100–500 works well
 
 Recent ImageMagick versions (7+) use `magick` instead of `convert`. The older `convert` command still works but is deprecated. Check your version with `magick -version`.
 
-If you’re working with very large images or high volumes, consider caching results in a database rather than re-analyzing the same images repeatedly.
+If you're working with very large images or high volumes, consider caching results in a database rather than re-analyzing the same images repeatedly.
 
 ## 2026 Comprehensive Guide: Best Practices
 

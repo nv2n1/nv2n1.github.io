@@ -10,7 +10,7 @@ canonical: /how-to-get-the-assembly-code-for-ocaml-code-generated-by-ocamlopt/
 url: /how-to-get-the-assembly-code-for-ocaml-code-generated-by-ocamlopt/
 ---
 
-To generate native assembly code (x86-64 asm, ARM64, etc.) from OCaml’s native compiler, use the `-S` flag along with other optimization-related options:
+To generate native assembly code (x86-64 asm, ARM64, etc.) from OCaml's native compiler, use the `-S` flag along with other optimization-related options:
 
 ``` bash
 ocamlopt -S -inline 20 -nodynlink not.ml -o not.opt
@@ -94,9 +94,9 @@ Bytecode assembly is generally simpler but runs on the OCaml virtual machine rat
 
 ## Platform-Specific Assembly
 
-OCamlopt generates platform-appropriate assembly. On ARM64 systems, you’ll see ARM64 instructions instead of x86-64. On systems with different ABIs, calling conventions and register usage will differ accordingly.
+OCamlopt generates platform-appropriate assembly. On ARM64 systems, you'll see ARM64 instructions instead of x86-64. On systems with different ABIs, calling conventions and register usage will differ accordingly.
 
-To check which architecture’s assembly you’re generating:
+To check which architecture's assembly you're generating:
 
 ``` bash
 file not.opt
@@ -116,7 +116,7 @@ The `-g` flag includes debugging symbols, making it easier to correlate assembly
 
 ## 2026 Best Practices and Advanced Techniques
 
-For Viewing Assembly Output from OCaml’s ocamlopt Compiler, understanding both fundamentals and modern practices ensures you can work efficiently and avoid common pitfalls. This guide extends the core article with practical advice for 2026 workflows.
+For Viewing Assembly Output from OCaml's ocamlopt Compiler, understanding both fundamentals and modern practices ensures you can work efficiently and avoid common pitfalls. This guide extends the core article with practical advice for 2026 workflows.
 
 ## Troubleshooting and Debugging
 

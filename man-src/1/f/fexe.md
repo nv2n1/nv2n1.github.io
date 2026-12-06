@@ -5,7 +5,7 @@ name: "fexe"
 section: "1"
 letter: "f"
 url: "/docs/linux/man/1-fexe/"
-description: "fexe – print a process or corefile’s executable path"
+description: "fexe – print a process or corefile's executable path"
 ---
 
 <p> fexe &#8211; print a process or corefile&#8217;s executable path </p>

@@ -4,7 +4,7 @@ name: "svnserve"
 section: "8"
 letter: "s"
 url: "/docs/linux/man/8-svnserve/"
-description: "svnserve – Server for the ‘svn’ repository access method"
+description: "svnserve – Server for the 'svn' repository access method"
 ---
 
 <p>svnserve &#8211; Server for the &#8216;svn&#8217; repository access method</p>

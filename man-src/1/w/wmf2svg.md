@@ -5,7 +5,7 @@ name: "wmf2svg"
 section: "1"
 letter: "w"
 url: "/docs/linux/man/1-wmf2svg/"
-description: "wmf2svg – Convert metafile image to W3C’s scalable vector graphic (SVG) format"
+description: "wmf2svg – Convert metafile image to W3C's scalable vector graphic (SVG) format"
 ---
 
 <p> wmf2svg &#8211; Convert metafile image to W3C&#8217;s scalable vector graphic (SVG) format </p>

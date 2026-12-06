@@ -10,17 +10,17 @@ canonical: /how-to-reset-the-keyboard-set-by-xmodmap-on-linux/
 url: /how-to-reset-the-keyboard-set-by-xmodmap-on-linux/
 ---
 
-When you’ve modified your keyboard layout or key bindings using xmodmap and need to revert to the default, setxkbmap is your primary tool. However, the approach depends on whether you’re running X11 or Wayland, and what aspects of the configuration you want to reset.
+When you've modified your keyboard layout or key bindings using xmodmap and need to revert to the default, setxkbmap is your primary tool. However, the approach depends on whether you're running X11 or Wayland, and what aspects of the configuration you want to reset.
 
 ## Check Your Session Type
 
-Before attempting any resets, verify whether you’re on X11 or Wayland:
+Before attempting any resets, verify whether you're on X11 or Wayland:
 
 ``` bash
 echo $XDG_SESSION_TYPE
 ```
 
-If this returns `wayland`, most of the xmodmap and setxkbmap commands below won’t work. Wayland sessions use the display server’s native input handling, so you’ll need to use your desktop environment’s keyboard settings (GNOME Settings, KDE System Settings, etc.) instead.
+If this returns `wayland`, most of the xmodmap and setxkbmap commands below won't work. Wayland sessions use the display server's native input handling, so you'll need to use your desktop environment's keyboard settings (GNOME Settings, KDE System Settings, etc.) instead.
 
 ## Basic Reset on X11
 
@@ -34,7 +34,7 @@ This resets your keyboard to the default layout for your locale, typically US En
 
 ## Check Current Configuration
 
-Before resetting, see what’s currently active:
+Before resetting, see what's currently active:
 
 ``` bash
 setxkbmap -query
@@ -66,7 +66,7 @@ setxkbmap -option ""
 
 ## Remove xmodmap Files
 
-If you’ve created custom xmodmap rules in `~/.Xmodmap` or `~/.xmodmaprc`, these files won’t be automatically cleared when you run setxkbmap. Prevent them from loading on session start:
+If you've created custom xmodmap rules in `~/.Xmodmap` or `~/.xmodmaprc`, these files won't be automatically cleared when you run setxkbmap. Prevent them from loading on session start:
 
 ``` bash
 # Rename for backup
@@ -133,7 +133,7 @@ This executes before your window manager starts. For systems without `~/.xprofil
 
 ## Wayland Keyboard Configuration
 
-On Wayland systems, keyboard configuration is handled by the display server and desktop environment. GNOME and KDE don’t use xmodmap or setxkbmap. Instead:
+On Wayland systems, keyboard configuration is handled by the display server and desktop environment. GNOME and KDE don't use xmodmap or setxkbmap. Instead:
 
 - **GNOME**: Settings \> Keyboard \> Input Sources or Keyboard Shortcuts
 - **KDE Plasma**: System Settings \> Input Devices \> Keyboard
@@ -153,6 +153,6 @@ If setxkbmap produces no visible effect:
 1.  Verify X11 is running: `echo $XDG_SESSION_TYPE` should return `x11`
 2.  Confirm X is accessible: `echo $DISPLAY` should show something like `:0` or `:1`
 3.  Check for conflicting configuration in startup scripts
-4.  Some desktop environments override xkb settings after login: check your DE’s keyboard settings
+4.  Some desktop environments override xkb settings after login: check your DE's keyboard settings
 
-If you’re certain X11 is running but changes don’t persist, the issue is usually an auto-loading xmodmap or xkb configuration file that reapplies your old settings on each login. Find and remove it.
+If you're certain X11 is running but changes don't persist, the issue is usually an auto-loading xmodmap or xkb configuration file that reapplies your old settings on each login. Find and remove it.

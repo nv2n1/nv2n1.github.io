@@ -10,7 +10,7 @@ canonical: /convert-movie-file-to-wav-and-mp3-file-using-mplayer-and-lame/
 url: /convert-movie-file-to-wav-and-mp3-file-using-mplayer-and-lame/
 ---
 
-Converting audio tracks from video files is useful for extracting soundtracks, creating audio-only versions for podcasts, or generating files optimized for audio playback. While MPlayer was historically used for this task, **ffmpeg** is now the standard tool: it’s actively maintained, more efficient, and handles both extraction and encoding in one step.
+Converting audio tracks from video files is useful for extracting soundtracks, creating audio-only versions for podcasts, or generating files optimized for audio playback. While MPlayer was historically used for this task, **ffmpeg** is now the standard tool: it's actively maintained, more efficient, and handles both extraction and encoding in one step.
 
 ## Installation
 

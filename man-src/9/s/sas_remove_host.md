@@ -4,7 +4,7 @@ name: "sas_remove_host"
 section: "9"
 letter: "s"
 url: "/docs/linux/man/9-sas_remove_host/"
-description: "sas_remove_host – tear down a Scsi_Host’s SAS data structures"
+description: "sas_remove_host – tear down a Scsi_Host's SAS data structures"
 ---
 
 <p>sas_remove_host &#8211; tear down a Scsi_Host&#8217;s SAS data structures</p>

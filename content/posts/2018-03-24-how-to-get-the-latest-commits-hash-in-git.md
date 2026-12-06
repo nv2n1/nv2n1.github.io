@@ -28,7 +28,7 @@ git log -1 --format="%h"
 
 ## Alternative format specifiers
 
-Git’s format option supports many useful specifiers beyond just hashes:
+Git's format option supports many useful specifiers beyond just hashes:
 
 ``` bash
 # Full hash
@@ -52,7 +52,7 @@ git log -1 --format="%h - %s (%an, %ai)"
 
 ## Using git rev-parse
 
-For getting just the commit hash, `git rev-parse` is often more efficient since it’s designed specifically for this:
+For getting just the commit hash, `git rev-parse` is often more efficient since it's designed specifically for this:
 
 ``` bash
 git rev-parse HEAD
@@ -64,11 +64,11 @@ This returns the full hash of the current HEAD. For the short hash:
 git rev-parse --short HEAD
 ```
 
-The advantage of `git rev-parse` is it’s lighter-weight than `git log` and has a clearer intent when you’re only interested in resolving a reference to a hash.
+The advantage of `git rev-parse` is it's lighter-weight than `git log` and has a clearer intent when you're only interested in resolving a reference to a hash.
 
 ## Practical usage in scripts
 
-In shell scripts and automation, you’ll typically see one of these patterns:
+In shell scripts and automation, you'll typically see one of these patterns:
 
 ``` bash
 # Store the hash for later use
@@ -84,7 +84,7 @@ git tag release-$(git rev-parse --short HEAD)
 
 ## Why not grep?
 
-While you can pipe `git log` output to grep, it’s unnecessary and fragile:
+While you can pipe `git log` output to grep, it's unnecessary and fragile:
 
 ``` bash
 # Avoid this approach
@@ -99,7 +99,7 @@ For most daily use, `git rev-parse HEAD` is the fastest and most reliable choice
 
 Effective Git usage goes beyond knowing individual commands. Consider adopting a branching strategy that suits your team size. Feature branching works well for small teams, while GitFlow or trunk-based development scales better for larger organizations.
 
-Always write descriptive commit messages. A good commit message explains what changed and why, not just what. Use the imperative mood: “Add feature” not “Added feature”.
+Always write descriptive commit messages. A good commit message explains what changed and why, not just what. Use the imperative mood: "Add feature" not "Added feature".
 
 ## Useful Git Shortcuts
 

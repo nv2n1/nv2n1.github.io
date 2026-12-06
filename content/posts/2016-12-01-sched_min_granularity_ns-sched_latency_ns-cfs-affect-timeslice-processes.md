@@ -110,7 +110,7 @@ static void check_preempt_tick(struct cfs_rq *cfs_rq, struct sched_entity *curr)
 }
 ```
 
-The key insight: `sched_min_granularity_ns` is a lower bound. Even if a task’s ideal slice is 1ms, it won’t be preempted until at least `sched_min_granularity_ns` has elapsed. This reduces context-switch overhead.
+The key insight: `sched_min_granularity_ns` is a lower bound. Even if a task's ideal slice is 1ms, it won't be preempted until at least `sched_min_granularity_ns` has elapsed. This reduces context-switch overhead.
 
 ## Wakeup Preemption and sched_wakeup_granularity_ns
 
@@ -130,7 +130,7 @@ Where `wakeup_gran` is calculated as:
 
     wakeup_granularity = sched_wakeup_granularity_ns × (waking_task_weight / total_weight)
 
-Preemption occurs only if the waking task’s vruntime lag exceeds its scaled wakeup granularity. This prevents thrashing from frequent short-lived wakeups (e.g., periodic timer callbacks) while still responsively scheduling I/O-bound tasks that have fallen behind.
+Preemption occurs only if the waking task's vruntime lag exceeds its scaled wakeup granularity. This prevents thrashing from frequent short-lived wakeups (e.g., periodic timer callbacks) while still responsively scheduling I/O-bound tasks that have fallen behind.
 
 ## Viewing and Modifying Parameters
 

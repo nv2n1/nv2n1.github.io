@@ -10,7 +10,7 @@ canonical: /how-to-wrap-and-not-wrap-lines-in-vim/
 url: /how-to-wrap-and-not-wrap-lines-in-vim/
 ---
 
-Line wrapping in Vim controls whether long lines display across multiple visual lines or extend beyond the window edge. This is purely visual: wrapping doesn’t modify your file. Understanding when to enable, disable, and configure wrapping is essential for different workflows.
+Line wrapping in Vim controls whether long lines display across multiple visual lines or extend beyond the window edge. This is purely visual: wrapping doesn't modify your file. Understanding when to enable, disable, and configure wrapping is essential for different workflows.
 
 ## Enable and Disable Wrapping
 

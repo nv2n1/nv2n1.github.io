@@ -5,7 +5,7 @@ name: "audit_setloginuid"
 section: "3"
 letter: "a"
 url: "/docs/linux/man/3-audit_setloginuid/"
-description: "audit_setloginuid – Set a program’s loginuid value"
+description: "audit_setloginuid – Set a program's loginuid value"
 ---
 
 <p> audit_setloginuid &#8211; Set a program&#8217;s loginuid value</p>

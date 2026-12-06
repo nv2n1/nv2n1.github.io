@@ -10,7 +10,7 @@ canonical: /how-to-totally-disable-firewall-or-iptables-on-fedora-20/
 url: /how-to-totally-disable-firewall-or-iptables-on-fedora-20/
 ---
 
-Fedora uses FirewallD as its default firewall management service. If you’re running servers in a trusted internal cluster or isolated environment where network-level filtering isn’t needed, you can disable it entirely. To run iptables instead of disabling filtering altogether, see [enabling iptables on CentOS 7/Fedora 20](/how-to-enable-iptables-on-centos-7-fedora-20/).
+Fedora uses FirewallD as its default firewall management service. If you're running servers in a trusted internal cluster or isolated environment where network-level filtering isn't needed, you can disable it entirely. To run iptables instead of disabling filtering altogether, see [enabling iptables on CentOS 7/Fedora 20](/how-to-enable-iptables-on-centos-7-fedora-20/).
 
 ## Stop and Disable FirewallD
 
@@ -33,7 +33,7 @@ You should see `inactive (dead)` in the output, with `disabled` shown in the uni
 
 ## What Actually Happens When You Disable FirewallD
 
-FirewallD manages nftables rules under the hood (iptables is deprecated on modern Fedora in favor of nftables). When you disable FirewallD, you’re removing the management layer that controls packet filtering at the kernel’s netfilter subsystem level.
+FirewallD manages nftables rules under the hood (iptables is deprecated on modern Fedora in favor of nftables). When you disable FirewallD, you're removing the management layer that controls packet filtering at the kernel's netfilter subsystem level.
 
 Disabling FirewallD also clears associated ruleset entries. Verify no firewall rules are active by checking the ruleset:
 
@@ -63,22 +63,22 @@ sudo systemctl enable firewalld
 sudo systemctl start firewalld
 ```
 
-FirewallD will restore its default policy based on your system’s zone configuration.
+FirewallD will restore its default policy based on your system's zone configuration.
 
 ## Working with iptables Directly (Legacy Systems)
 
-If you’re working with older Fedora systems or need direct iptables manipulation instead of FirewallD, modern Fedora has deprecated iptables in favor of nftables. If you absolutely need iptables-legacy for compatibility:
+If you're working with older Fedora systems or need direct iptables manipulation instead of FirewallD, modern Fedora has deprecated iptables in favor of nftables. If you absolutely need iptables-legacy for compatibility:
 
 ``` bash
 sudo dnf install iptables-legacy
 sudo update-alternatives --set iptables /usr/sbin/iptables-legacy
 ```
 
-Note that this approach requires disabling FirewallD first, since both cannot manage the same netfilter rules simultaneously. For new deployments, manage nftables directly or stick with FirewallD’s abstractions.
+Note that this approach requires disabling FirewallD first, since both cannot manage the same netfilter rules simultaneously. For new deployments, manage nftables directly or stick with FirewallD's abstractions.
 
 ## A Safer Alternative: Use Trusted Zones
 
-Rather than disabling the firewall entirely, consider using FirewallD’s trusted zone for internal traffic. This maintains defense-in-depth while avoiding full exposure:
+Rather than disabling the firewall entirely, consider using FirewallD's trusted zone for internal traffic. This maintains defense-in-depth while avoiding full exposure:
 
 ``` bash
 sudo firewall-cmd --permanent --zone=trusted --add-source=10.0.0.0/8
@@ -107,7 +107,7 @@ Before disabling FirewallD on production systems, verify:
 - You have an alert mechanism for unauthorized access attempts
 - You can quickly re-enable and reapply rules if needed
 
-For most workloads, using FirewallD’s zones and services is the right balance between security and operational simplicity.
+For most workloads, using FirewallD's zones and services is the right balance between security and operational simplicity.
 
 ## 2026 Comprehensive Guide: Best Practices
 

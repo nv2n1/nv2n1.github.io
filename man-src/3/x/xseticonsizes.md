@@ -4,7 +4,7 @@ name: "xseticonsizes"
 section: "3"
 letter: "x"
 url: "/docs/linux/man/3-xseticonsizes/"
-description: "XAllocIconSize, XSetIconSizes, XGetIconSizes, XIconSize – allocate icon size structure and set or read a window’s WM_ICON_SIZES property"
+description: "XAllocIconSize, XSetIconSizes, XGetIconSizes, XIconSize – allocate icon size structure and set or read a window's WM_ICON_SIZES property"
 ---
 
 <p>XAllocIconSize, XSetIconSizes, XGetIconSizes, XIconSize &#8211; allocate icon size structure and set or read a window&#8217;s WM_ICON_SIZES property </p>

@@ -496,7 +496,7 @@ description: "orterun, mpirun, mpiexec – Execute serial and parallel jobs in O
 <p> To find the available component types under the MCA architecture, or to find the available parameters for a specific component, use the <i>ompi_info</i> command. See the <i><a href="/docs/linux/man/1-ompi_info/">ompi_info</a>(1)</i> man page for detailed information on the command.</p>
 <h3>Setting MCA parameters and environment variables from file.</h3>
 <p>The <i>-tune</i> command line option and its synonym <i>-mca mca_base_envar_file_prefix</i> allows a user to set mca parameters and environment variables with the syntax described below. This option requires a single file or list of files separated by &quot;,&quot; to follow. </p>
-<p> A valid line in the file may contain zero or many &quot;-x&quot;, &quot;-mca&quot;, or “&#8211;mca” arguments. The following patterns are supported: -mca var val -mca var &quot;val&quot; -x var=val -x var. If any argument is duplicated in the file, the last value read will be used. </p>
+<p> A valid line in the file may contain zero or many &quot;-x&quot;, &quot;-mca&quot;, or "&#8211;mca" arguments. The following patterns are supported: -mca var val -mca var &quot;val&quot; -x var=val -x var. If any argument is duplicated in the file, the last value read will be used. </p>
 <p> MCA parameters and environment specified on the command line have higher precedence than variables specified in the file.</p>
 <h3>Running as root</h3>
 <p>The Open MPI team strongly advises against executing <i>mpirun</i> as the root user. MPI applications should be run as regular (non-root) users. </p>

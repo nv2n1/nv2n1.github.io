@@ -10,21 +10,21 @@ canonical: /materials-for-learning-ocaml/
 url: /materials-for-learning-ocaml/
 ---
 
-OCaml is a practical functional language with strong static typing and pattern matching. If you’re coming from systems programming or looking to add functional paradigms to your toolkit, these resources will accelerate your learning.
+OCaml is a practical functional language with strong static typing and pattern matching. If you're coming from systems programming or looking to add functional paradigms to your toolkit, these resources will accelerate your learning.
 
 ## Primary Learning Resources
 
 **Real World OCaml** by Yaron Minsky, Anil Madhavapeddy, and Jason Hickey remains the standard reference for modern OCaml development. The online version covers OCaml 5.x features and includes practical examples relevant to production use. Start here.
 
-**Introduction to Objective Caml** by Jason Hickey provides solid theoretical foundations with clear explanations of functional concepts. It bridges imperative and functional thinking effectively if you’re transitioning from C-style languages.
+**Introduction to Objective Caml** by Jason Hickey provides solid theoretical foundations with clear explanations of functional concepts. It bridges imperative and functional thinking effectively if you're transitioning from C-style languages.
 
-**The OCaml Manual** at <a href="https://ocaml.org/manual/" rel="nofollow noopener" target="_blank">https://ocaml.org/manual/</a> is authoritative for language semantics, the standard library, and compiler toolchain. Check this when behavior isn’t obvious: OCaml’s type system and module system have nuances worth understanding deeply.
+**The OCaml Manual** at <a href="https://ocaml.org/manual/" rel="nofollow noopener" target="_blank">https://ocaml.org/manual/</a> is authoritative for language semantics, the standard library, and compiler toolchain. Check this when behavior isn't obvious: OCaml's type system and module system have nuances worth understanding deeply.
 
 ## Structured Learning Paths
 
-Harvard’s CS51 course uses OCaml as its teaching language and materials are publicly available. The curriculum deliberately teaches functional programming principles before introducing practical optimizations.
+Harvard's CS51 course uses OCaml as its teaching language and materials are publicly available. The curriculum deliberately teaches functional programming principles before introducing practical optimizations.
 
-Cornell’s CS3110 (Data Structures and Functional Programming) includes its OCaml Style Guide, which remains current. Style consistency matters in functional code where type signatures carry semantic weight.
+Cornell's CS3110 (Data Structures and Functional Programming) includes its OCaml Style Guide, which remains current. Style consistency matters in functional code where type signatures carry semantic weight.
 
 ## Development Environment Setup
 
@@ -70,7 +70,7 @@ Build with `dune build` and run with `dune exec bin/main.exe`.
 
 ## Pattern Matching and Type-Driven Development
 
-OCaml’s pattern matching is a primary strength. Practice with concrete examples:
+OCaml's pattern matching is a primary strength. Practice with concrete examples:
 
 ``` ocaml
 type color = Red | Green | Blue
@@ -104,7 +104,7 @@ Write code that lets the type checker guide you. Leave unimplemented cases with 
 
 ## Understanding the Ecosystem
 
-OCaml’s syntax differs significantly from C-style languages. The Caml programming guidelines and CS3110 style guide help you write idiomatic code that other developers recognize.
+OCaml's syntax differs significantly from C-style languages. The Caml programming guidelines and CS3110 style guide help you write idiomatic code that other developers recognize.
 
 Standard libraries and tools:
 
@@ -178,11 +178,11 @@ let sum = fold (fun acc x -> acc + x) 0 numbers
 
 ## Real-World Usage
 
-Jane Street publishes OCaml content regularly on their tech blog (<a href="https://blog.janestreet.com" rel="nofollow noopener" target="_blank">https://blog.janestreet.com</a>). They use OCaml for production trading systems at scale: their posts on performance, tooling, and design patterns reflect constraints you’ll face in real projects.
+Jane Street publishes OCaml content regularly on their tech blog (<a href="https://blog.janestreet.com" rel="nofollow noopener" target="_blank">https://blog.janestreet.com</a>). They use OCaml for production trading systems at scale: their posts on performance, tooling, and design patterns reflect constraints you'll face in real projects.
 
 ## Tradeoffs to Consider
 
-OCaml isn’t a universal solution. Before committing it to a production project:
+OCaml isn't a universal solution. Before committing it to a production project:
 
 - **Community size**: smaller than Python or Rust means fewer libraries for niche domains
 - **Module system**: powerful but has a steep learning curve

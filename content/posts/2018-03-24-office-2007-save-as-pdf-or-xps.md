@@ -10,11 +10,11 @@ canonical: /office-2007-save-as-pdf-or-xps/
 url: /office-2007-save-as-pdf-or-xps/
 ---
 
-If you’re working with Microsoft Office 2007, converting documents to PDF or XPS format requires an additional add-in since native support wasn’t built into the original release.
+If you're working with Microsoft Office 2007, converting documents to PDF or XPS format requires an additional add-in since native support wasn't built into the original release.
 
 ## Installing the Save as PDF or XPS Add-in
 
-Microsoft provides a free add-in that enables PDF and XPS export across eight Office 2007 applications. Download it from Microsoft’s support site:
+Microsoft provides a free add-in that enables PDF and XPS export across eight Office 2007 applications. Download it from Microsoft's support site:
 
 **Microsoft Save as PDF or XPS Add-in for Office 2007**
 
@@ -26,7 +26,7 @@ Install the add-in by running the downloaded executable and following the setup 
 
 ## Using the Export Feature
 
-Once installed, you’ll find the export option in your Office application’s menu:
+Once installed, you'll find the export option in your Office application's menu:
 
 1.  Open your document
 2.  Click **File** → **Save As** (or in some applications, look for **Export to PDF/XPS**)
@@ -34,11 +34,11 @@ Once installed, you’ll find the export option in your Office application’s m
 4.  Choose your output location and filename
 5.  Click **Save**
 
-The XPS format (XML Paper Specification) was Microsoft’s alternative to PDF but never gained widespread adoption. PDF is the recommended standard for cross-platform document sharing.
+The XPS format (XML Paper Specification) was Microsoft's alternative to PDF but never gained widespread adoption. PDF is the recommended standard for cross-platform document sharing.
 
 ## Important Notes
 
-**Office 2007 is obsolete.** If you’re still using it, consider upgrading to a modern Office version or switching to free alternatives:
+**Office 2007 is obsolete.** If you're still using it, consider upgrading to a modern Office version or switching to free alternatives:
 
 - **LibreOffice**: Full PDF export support built-in, works across Windows, macOS, and Linux
 - **Microsoft 365**: Current Office subscription with native PDF export and superior formatting

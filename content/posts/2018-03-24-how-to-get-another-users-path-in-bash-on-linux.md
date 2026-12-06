@@ -10,7 +10,7 @@ canonical: /how-to-get-another-users-path-in-bash-on-linux/
 url: /how-to-get-another-users-path-in-bash-on-linux/
 ---
 
-When running scripts as root, you often need to execute commands with the environment of a different user. The most reliable way to retrieve another user’s PATH is by spawning a login shell under that user’s context.
+When running scripts as root, you often need to execute commands with the environment of a different user. The most reliable way to retrieve another user's PATH is by spawning a login shell under that user's context.
 
 ### Basic Approach
 
@@ -48,7 +48,7 @@ Or with `env`:
 user1path=$(su - user1 -c 'env' | awk -F'=' '/^PATH=/{print $2}')
 ```
 
-### Practical Example: Running Commands with Another User’s Environment
+### Practical Example: Running Commands with Another User's Environment
 
 Once you have the PATH, you might need to use it to run commands:
 
@@ -67,7 +67,7 @@ echo "Command found at: $command_output"
 
 **Login vs Non-Login Shells:** The `-` flag is critical. Without it, `su user1 -c 'echo $PATH'` runs a non-login shell, which may not load all environment initialization scripts. Always use `su - user1` when you need the complete user environment.
 
-**Sudo as Alternative:** If `su` requires a password or isn’t available, `sudo` can work:
+**Sudo as Alternative:** If `su` requires a password or isn't available, `sudo` can work:
 
 ``` bash
 user1path=$(sudo -u user1 -i env | grep '^PATH=' | cut -d'=' -f2-)
@@ -83,7 +83,7 @@ The `-i` flag mimics login shell behavior similar to `su -`.
 user1path=$(su - "$user1" -c 'echo $PATH')
 ```
 
-### Checking If a Command Exists in Another User’s PATH
+### Checking If a Command Exists in Another User's PATH
 
 A common use case is determining whether a command is available to another user:
 
@@ -109,11 +109,11 @@ diff /tmp/user1_env.txt /tmp/user2_env.txt
 
 This reveals environment variable differences quickly.
 
-The key takeaway: use `su - user -c 'command'` when you need another user’s environment, and always include the `-` flag to ensure login shell initialization.
+The key takeaway: use `su - user -c 'command'` when you need another user's environment, and always include the `-` flag to ensure login shell initialization.
 
 ## 2026 Comprehensive Guide: Best Practices
 
-This extended guide covers How to Access Another User’s PATH in Bash with advanced techniques and troubleshooting tips for 2026. Following modern best practices ensures reliable, maintainable, and secure systems.
+This extended guide covers How to Access Another User's PATH in Bash with advanced techniques and troubleshooting tips for 2026. Following modern best practices ensures reliable, maintainable, and secure systems.
 
 ## Advanced Implementation Strategies
 
@@ -151,4 +151,4 @@ Modern operations emphasize automation, observability, and version control. Use 
 
 ## Quick Reference Summary
 
-This comprehensive guide provides extended knowledge for How to Access Another User’s PATH in Bash. For specialized requirements, refer to official documentation. Practice in test environments before production deployment. Keep backups of critical configurations and data.
+This comprehensive guide provides extended knowledge for How to Access Another User's PATH in Bash. For specialized requirements, refer to official documentation. Practice in test environments before production deployment. Keep backups of critical configurations and data.

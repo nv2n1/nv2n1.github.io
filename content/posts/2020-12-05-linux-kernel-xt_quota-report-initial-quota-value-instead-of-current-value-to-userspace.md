@@ -16,7 +16,7 @@ The `xt_quota` netfilter module reports quota values back to userspace for tools
 
 Originally, the `xt_quota` module copied the *current* quota value back to userspace after each packet match. This created issues:
 
-- **iptables-save couldn’t restore rules accurately**: the running value kept changing as traffic consumed the quota
+- **iptables-save couldn't restore rules accurately**: the running value kept changing as traffic consumed the quota
 - **Rule removal failed**: matching specific quota rules became unreliable because the stored value diverged from the initial configuration
 - **State persistence broke**: saving and reloading firewall rules lost the original quota constraint
 
@@ -65,13 +65,13 @@ The output now shows the original quota limits you configured, not the depleted 
 
 ## Working with xt_quota Today
 
-If you’re using quota rules in modern kernels, the behavior is transparent. Set a quota rule:
+If you're using quota rules in modern kernels, the behavior is transparent. Set a quota rule:
 
 ``` bash
 iptables -A INPUT -m quota --quota 1000000 -j ACCEPT
 ```
 
-The 1,000,000 byte limit is stored as the “initial quota.” Internally, the kernel tracks how much remains, but userspace always sees the original 1,000,000 value when you query rules.
+The 1,000,000 byte limit is stored as the "initial quota." Internally, the kernel tracks how much remains, but userspace always sees the original 1,000,000 value when you query rules.
 
 Check rule details:
 
@@ -81,7 +81,7 @@ iptables -L INPUT -v -n
 
 The quota column shows the configured limit, not the runtime counter. If you save and restore the ruleset, quotas reset to their original values: the expected behavior for firewall configuration management.
 
-This patch represents a design fix that aligns the kernel’s internal state tracking with userspace policy persistence: a foundational requirement for reliable firewall administration.
+This patch represents a design fix that aligns the kernel's internal state tracking with userspace policy persistence: a foundational requirement for reliable firewall administration.
 
 ## 2026 Best Practices and Advanced Techniques
 

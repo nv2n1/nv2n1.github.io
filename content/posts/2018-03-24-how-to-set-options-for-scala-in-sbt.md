@@ -64,7 +64,7 @@ scalacOptions ++= Seq("-deprecation", "-feature")
 scalacOptions.in(Test) += "-Ywarn-unused:implicits"
 ```
 
-This ensures tests don’t fail on warnings that are acceptable in production code.
+This ensures tests don't fail on warnings that are acceptable in production code.
 
 ## Scala Version-Specific Options
 

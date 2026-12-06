@@ -5,7 +5,7 @@ name: "xdg-email"
 section: "1"
 letter: "x"
 url: "/docs/linux/man/1-xdg-email/"
-description: "xdg-email – command line tool for sending mail using the user’s preferred e-mail composer"
+description: "xdg-email – command line tool for sending mail using the user's preferred e-mail composer"
 ---
 
 <p> xdg-email &#8211; command line tool for sending mail using the user&#8217;s preferred e-mail composer </p>

@@ -4,7 +4,7 @@ name: "glutpostwindowoverlayredisplay"
 section: "3"
 letter: "g"
 url: "/docs/linux/man/3-glutpostwindowoverlayredisplay/"
-description: "glutPostWindowOverlayRedisplay – Posts a redisplay to the indicated window’s layer."
+description: "glutPostWindowOverlayRedisplay – Posts a redisplay to the indicated window's layer."
 ---
 
 <p><code>glutPostWindowOverlayRedisplay</code> &#8211; Posts a redisplay to the indicated window&#8217;s layer.</p>

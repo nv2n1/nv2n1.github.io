@@ -105,7 +105,7 @@ perlmacosx - Perl under Mac OS X
 
  Mac OS X ships with a dynamically-loaded libperl, but the default for this release is to compile a static libperl. The reason for this is pre-binding. Dynamic libraries can be pre-bound to a specific address in memory in order to decrease load time. To do this, one needs to be aware of the location and size of all previously-loaded libraries. Apple collects this information as part of their overall OS build process, and thus has easy access to it when building Perl, but ordinary users would need to go to a great deal of effort to obtain the information needed for pre-binding. 
 
- You can override the default and build a shared libperl if you wish (Configure ... -Duseshrplib). 
+ You can override the default and build a shared libperl if you wish (Configure ... -Duseshrplib). 
 
  With Mac OS X 10.4 ``Tiger'' and newer, there is almost no performance penalty for non-prebound libraries. Earlier releases will suffer a greater load time than either the static library, or Apple's pre-bound dynamic library.
 

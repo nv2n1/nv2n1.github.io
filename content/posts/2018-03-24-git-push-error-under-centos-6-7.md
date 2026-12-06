@@ -10,7 +10,7 @@ canonical: /git-push-error-under-centos-6-7/
 url: /git-push-error-under-centos-6-7/
 ---
 
-When pushing to GitHub over HTTPS, you’ll see:
+When pushing to GitHub over HTTPS, you'll see:
 
     error: The requested URL returned error: 403 Forbidden while accessing https://github.com/username/repo.git
     fatal: HTTP request failed
@@ -34,11 +34,11 @@ GitHub now requires Personal Access Tokens instead of passwords. This is the qui
 3.  Select scopes:
     - `repo`: full repository access
     - `workflow`: if you use GitHub Actions
-4.  Copy the token immediately (you won’t see it again)
+4.  Copy the token immediately (you won't see it again)
 
 ### Configure Git to Use the Token
 
-Use Git’s credential helper instead of storing credentials in plaintext:
+Use Git's credential helper instead of storing credentials in plaintext:
 
 ``` bash
 git config --global credential.helper store
@@ -131,7 +131,7 @@ Example output:
 
 **PAT has correct permissions but still getting 403:**
 
-Verify the token hasn’t expired. GitHub tokens can have expiration dates. Go back to Settings and check **Expiration** date. If expired, delete and regenerate.
+Verify the token hasn't expired. GitHub tokens can have expiration dates. Go back to Settings and check **Expiration** date. If expired, delete and regenerate.
 
 **SSH authentication failing:**
 
@@ -149,7 +149,7 @@ Verify the public key is actually added to GitHub (not the private key). Test wi
 ssh -vT git@github.com
 ```
 
-**Getting “fatal: could not read Username”:**
+**Getting "fatal: could not read Username":**
 
 You have a misconfigured remote URL. Check:
 
@@ -183,4 +183,4 @@ If you need to authenticate for a single push without saving credentials:
 git push https://your-username:your-token@github.com/your-username/your-repo.git main
 ```
 
-Don’t store this in your shell history. Use a credential helper instead for regular work.
+Don't store this in your shell history. Use a credential helper instead for regular work.

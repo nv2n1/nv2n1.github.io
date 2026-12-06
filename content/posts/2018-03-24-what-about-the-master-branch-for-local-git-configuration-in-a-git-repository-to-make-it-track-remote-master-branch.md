@@ -10,7 +10,7 @@ canonical: /what-about-the-master-branch-for-local-git-configuration-in-a-git-re
 url: /what-about-the-master-branch-for-local-git-configuration-in-a-git-repository-to-make-it-track-remote-master-branch/
 ---
 
-By default, Git doesn’t automatically configure your local branch to track its remote counterpart. You need to explicitly set up this tracking relationship so that `git pull` and `git push` know which remote branch to synchronize with.
+By default, Git doesn't automatically configure your local branch to track its remote counterpart. You need to explicitly set up this tracking relationship so that `git pull` and `git push` know which remote branch to synchronize with.
 
 ## Setting Up Tracking for an Existing Branch
 
@@ -20,7 +20,7 @@ If you already have a local branch and want it to track a remote branch, use:
 git branch --set-upstream-to=origin/main main
 ```
 
-Replace `main` with your actual branch name if it’s different. This command configures your local `main` branch to track `origin/main`.
+Replace `main` with your actual branch name if it's different. This command configures your local `main` branch to track `origin/main`.
 
 You can verify the tracking relationship with:
 
@@ -36,13 +36,13 @@ This shows all branches with their tracking status. Output looks like:
 
 ## Setting Up Tracking During Checkout
 
-When switching to a remote branch that doesn’t exist locally, Git can automatically create a local tracking branch:
+When switching to a remote branch that doesn't exist locally, Git can automatically create a local tracking branch:
 
 ``` bash
 git checkout main
 ```
 
-If `main` doesn’t exist locally but `origin/main` does, Git creates it and sets up tracking automatically. This is the simplest approach for new work.
+If `main` doesn't exist locally but `origin/main` does, Git creates it and sets up tracking automatically. This is the simplest approach for new work.
 
 ## Setting Up Tracking During Push
 
@@ -52,7 +52,7 @@ When pushing a new branch for the first time, use the `-u` flag:
 git push -u origin feature-branch
 ```
 
-This pushes your branch and sets up tracking in one step. Without `-u`, the branch gets pushed but `git pull` won’t know where to pull from later.
+This pushes your branch and sets up tracking in one step. Without `-u`, the branch gets pushed but `git pull` won't know where to pull from later.
 
 ## Shorthand: git branch -u
 
@@ -79,7 +79,7 @@ git config branch.main.merge
 
 ## Default Branch Names
 
-Most repositories now use `main` as the default branch instead of `master`. When you clone a repository, Git automatically checks out the default branch and sets up tracking for it. If you’re working with an older repository still using `master`, the same commands apply: just substitute `master` for `main`.
+Most repositories now use `main` as the default branch instead of `master`. When you clone a repository, Git automatically checks out the default branch and sets up tracking for it. If you're working with an older repository still using `master`, the same commands apply: just substitute `master` for `main`.
 
 ## Why This Matters
 
@@ -87,16 +87,16 @@ With tracking set up correctly:
 
 - `git pull` knows which remote branch to fetch and merge from
 - `git push` defaults to the correct remote branch
-- `git status` shows how many commits you’re ahead or behind the remote
+- `git status` shows how many commits you're ahead or behind the remote
 - Tools and scripts can determine the upstream branch automatically
 
-Without tracking, you’d need to explicitly specify the remote and branch name every time: `git pull origin main` instead of just `git pull`.
+Without tracking, you'd need to explicitly specify the remote and branch name every time: `git pull origin main` instead of just `git pull`.
 
 ## Git Workflow Tips
 
 Effective Git usage goes beyond knowing individual commands. Consider adopting a branching strategy that suits your team size. Feature branching works well for small teams, while GitFlow or trunk-based development scales better for larger organizations.
 
-Always write descriptive commit messages. A good commit message explains what changed and why, not just what. Use the imperative mood: “Add feature” not “Added feature”.
+Always write descriptive commit messages. A good commit message explains what changed and why, not just what. Use the imperative mood: "Add feature" not "Added feature".
 
 ## Useful Git Shortcuts
 

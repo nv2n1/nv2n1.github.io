@@ -14,7 +14,7 @@ KDE Plasma 6 provides straightforward touchpad configuration through the graphic
 
 ## GUI Configuration
 
-Navigate to **System Settings → Input Devices → Touchpad**. You’ll find the “Tap to Click” toggle under the “Tapping” section. Enable it to map single-finger taps to left-button clicks.
+Navigate to **System Settings → Input Devices → Touchpad**. You'll find the "Tap to Click" toggle under the "Tapping" section. Enable it to map single-finger taps to left-button clicks.
 
 Additional options here include:
 
@@ -27,7 +27,7 @@ KDE Plasma 6 relies on libinput for touchpad handling on both X11 and Wayland se
 
 ## Command-Line Configuration
 
-If Settings doesn’t recognize your touchpad or you need scripted configuration, use `xinput` (X11) or check your device through libinput directly:
+If Settings doesn't recognize your touchpad or you need scripted configuration, use `xinput` (X11) or check your device through libinput directly:
 
 ``` bash
 # List input devices
@@ -56,25 +56,25 @@ For Wayland sessions, libinput configuration happens at a lower level. Create or
 
 ## Gestures and Advanced Options
 
-KDE Plasma 6’s Wayland implementation handles multi-touch gestures natively:
+KDE Plasma 6's Wayland implementation handles multi-touch gestures natively:
 
 - **Three-finger swipe up/down**: Virtual desktop switching
 - **Three-finger swipe left/right**: Application switching
 - **Four-finger pinch**: Overview / Activities
 
-Configure these in **System Settings → Shortcuts → Global Shortcuts** by searching for “gesture.” Gesture responsiveness is significantly improved in Wayland compared to legacy X11 sessions.
+Configure these in **System Settings → Shortcuts → Global Shortcuts** by searching for "gesture." Gesture responsiveness is significantly improved in Wayland compared to legacy X11 sessions.
 
-For laptops with pressure-sensitive trackpads, the “Pressure Range” slider in the Touchpad settings lets you adjust how firmly you need to press for a tap to register. This is useful if your hardware supports it.
+For laptops with pressure-sensitive trackpads, the "Pressure Range" slider in the Touchpad settings lets you adjust how firmly you need to press for a tap to register. This is useful if your hardware supports it.
 
 ## Troubleshooting
 
-If tapping doesn’t work after enabling the setting:
+If tapping doesn't work after enabling the setting:
 
 1.  Check that your touchpad is recognized: `cat /proc/bus/input/devices | grep -i touch`
-2.  Verify the device supports tapping: `xinput list-props <id>` should show “Tapping Enabled”
+2.  Verify the device supports tapping: `xinput list-props <id>` should show "Tapping Enabled"
 3.  If using X11, ensure the Synaptics or libinput driver is loaded (check `Xorg.log`)
 4.  On Wayland, restart the session to apply libinput changes: log out and back in
-5.  Some older hardware may not support tap-to-click; check your laptop’s specifications
+5.  Some older hardware may not support tap-to-click; check your laptop's specifications
 
 For persistent issues, file a bug against libinput on GitLab with your device information: `cat /proc/bus/input/devices` output and `libinput debug-events` output while tapping.
 

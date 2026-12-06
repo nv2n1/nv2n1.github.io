@@ -10,7 +10,7 @@ canonical: /how-to-add-gmail-smtp-in-thunderbird/
 url: /how-to-add-gmail-smtp-in-thunderbird/
 ---
 
-Gmail requires OAuth2 authentication for SMTP access: direct passwords have been disabled entirely. This is the only supported method for sending mail through Gmail in Thunderbird, whether you’re using a personal or Workspace account.
+Gmail requires OAuth2 authentication for SMTP access: direct passwords have been disabled entirely. This is the only supported method for sending mail through Gmail in Thunderbird, whether you're using a personal or Workspace account.
 
 ## OAuth2 Setup
 
@@ -28,8 +28,8 @@ When you click **OK**, Thunderbird launches a browser window asking you to sign 
 
 This approach beats password authentication in several ways:
 
-- Your real password never leaves Google’s servers
-- You can revoke Thunderbird’s access anytime without changing your Gmail password
+- Your real password never leaves Google's servers
+- You can revoke Thunderbird's access anytime without changing your Gmail password
 - Google logs which apps have permissions to your account
 - Two-factor authentication works without configuration
 - Permissions are limited in scope: Thunderbird can only send mail, not read it
@@ -41,7 +41,7 @@ For Workspace accounts (user@company.com), the SMTP settings are identical, but 
 - Your Workspace admin must explicitly allow SMTP access for third-party applications
 - Use your full Workspace email address in the **User Name** field
 - The OAuth2 authorization flow works only if your admin has approved it
-- Contact your admin if the authorization window doesn’t appear or returns a permission error
+- Contact your admin if the authorization window doesn't appear or returns a permission error
 
 ## Troubleshooting Common Problems
 
@@ -51,14 +51,14 @@ Thunderbird may have cached stale credentials. Delete the Gmail account entirely
 
 **Failed to initialize OAuth2 during authorization**
 
-Verify you’re using your complete Gmail address including @gmail.com. For Workspace accounts, confirm with your admin that third-party SMTP access is enabled.
+Verify you're using your complete Gmail address including @gmail.com. For Workspace accounts, confirm with your admin that third-party SMTP access is enabled.
 
-**Authorization window doesn’t appear**
+**Authorization window doesn't appear**
 
 Check for network restrictions blocking the connection:
 
 - On Linux, verify your firewall allows Thunderbird to reach accounts.google.com: `sudo ufw allow out 443` (adjust for your firewall)
-- If using SELinux or AppArmor, check policies restricting Thunderbird’s network access
+- If using SELinux or AppArmor, check policies restricting Thunderbird's network access
 - Temporarily disable any local proxy or VPN to isolate the issue
 - Test DNS resolution: `nslookup accounts.google.com` or `dig accounts.google.com`
 
@@ -68,11 +68,11 @@ OAuth2 tokens expire after extended inactivity. Delete the account and re-author
 
 **Wrong port or connection type errors**
 
-STARTTLS requires port 587. Port 465 uses implicit TLS and won’t work with STARTTLS. Verify your firewall allows outbound connections on port 587: `telnet smtp.gmail.com 587` (expect a 220 response).
+STARTTLS requires port 587. Port 465 uses implicit TLS and won't work with STARTTLS. Verify your firewall allows outbound connections on port 587: `telnet smtp.gmail.com 587` (expect a 220 response).
 
 ## App Passwords as a Last Resort
 
-If OAuth2 won’t work despite troubleshooting, use an app password (less secure, but functional):
+If OAuth2 won't work despite troubleshooting, use an app password (less secure, but functional):
 
 1.  Visit <a href="https://myaccount.google.com" rel="nofollow noopener" target="_blank">myaccount.google.com</a> → **Security**
 2.  Enable **2-Step Verification** if not already active
@@ -81,7 +81,7 @@ If OAuth2 won’t work despite troubleshooting, use an app password (less secure
 5.  Google generates a 16-character password
 6.  In Thunderbird, set **Authentication method** to **Normal password** and paste this generated password
 
-This works but bypasses OAuth2’s security benefits. Use it only when OAuth2 fails after troubleshooting.
+This works but bypasses OAuth2's security benefits. Use it only when OAuth2 fails after troubleshooting.
 
 ## Enable Debug Logging
 
@@ -92,8 +92,8 @@ To diagnose persistent issues:
 3.  Restart Thunderbird and attempt to send
 4.  Check the generated logs for specific error messages
 
-The logs typically reveal token expiration, DNS resolution failures, firewall blocks, or authentication timeouts that aren’t obvious from user-facing errors.
+The logs typically reveal token expiration, DNS resolution failures, firewall blocks, or authentication timeouts that aren't obvious from user-facing errors.
 
 ## Verify the Configuration
 
-Send a test email to confirm everything works. Once OAuth2 is functioning, it requires no further adjustment unless you change Gmail’s security settings or explicitly revoke Thunderbird’s access through your Google Account security settings page.
+Send a test email to confirm everything works. Once OAuth2 is functioning, it requires no further adjustment unless you change Gmail's security settings or explicitly revoke Thunderbird's access through your Google Account security settings page.

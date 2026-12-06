@@ -10,11 +10,11 @@ canonical: /how-to-grep-a-tab-on-linux/
 url: /how-to-grep-a-tab-on-linux/
 ---
 
-Grep handles tab characters in a few different ways depending on your needs. Here’s what actually works. For matching across consecutive lines, see [matching two consecutive lines with grep](/how-to-grep-2-lines-using-grep-in-linux/).
+Grep handles tab characters in a few different ways depending on your needs. Here's what actually works. For matching across consecutive lines, see [matching two consecutive lines with grep](/how-to-grep-2-lines-using-grep-in-linux/).
 
 ### Using `\t` with extended regex
 
-The most straightforward approach uses grep’s extended regular expressions (`-E` flag):
+The most straightforward approach uses grep's extended regular expressions (`-E` flag):
 
 ``` bash
 grep -E '\t' filename.txt
@@ -30,7 +30,7 @@ You can also insert a literal tab in your search pattern using `Ctrl+V` followed
 grep '  ' filename.txt
 ```
 
-Press `Ctrl+V`, then press `Tab` to insert the actual character. This works with basic grep and doesn’t require the `-E` flag.
+Press `Ctrl+V`, then press `Tab` to insert the actual character. This works with basic grep and doesn't require the `-E` flag.
 
 ### With POSIX character classes
 
@@ -100,7 +100,7 @@ If searching large files with many lines, combine grep with other tools to reduc
 grep -E '\t' large_file.txt | grep 'specific_pattern'
 ```
 
-Or use grep’s `-m` flag to stop after N matches:
+Or use grep's `-m` flag to stop after N matches:
 
 ``` bash
 grep -m 10 -E '\t' filename.txt

@@ -5,7 +5,7 @@ name: "euca-describe-tags"
 section: "1"
 letter: "e"
 url: "/docs/linux/man/1-euca-describe-tags/"
-description: "euca-describe-tags – List tags associated with your account’s resources"
+description: "euca-describe-tags – List tags associated with your account's resources"
 ---
 
 <p> euca-describe-tags &#8211; List tags associated with your account&#8217;s resources</p>

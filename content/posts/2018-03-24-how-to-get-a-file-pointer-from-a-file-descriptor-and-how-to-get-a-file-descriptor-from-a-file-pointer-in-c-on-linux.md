@@ -10,7 +10,7 @@ canonical: /how-to-get-a-file-pointer-from-a-file-descriptor-and-how-to-get-a-fi
 url: /how-to-get-a-file-pointer-from-a-file-descriptor-and-how-to-get-a-file-descriptor-from-a-file-pointer-in-c-on-linux/
 ---
 
-When working with file I/O in C on Linux, you’ll often need to convert between low-level file descriptors (returned by `open()`, `socket()`, etc.) and higher-level `FILE` pointers (returned by `fopen()`). This is common when integrating different libraries or mixing POSIX I/O with standard C I/O.
+When working with file I/O in C on Linux, you'll often need to convert between low-level file descriptors (returned by `open()`, `socket()`, etc.) and higher-level `FILE` pointers (returned by `fopen()`). This is common when integrating different libraries or mixing POSIX I/O with standard C I/O.
 
 ## Getting a FILE Pointer from a File Descriptor
 
@@ -40,9 +40,9 @@ fclose(file);  // This also closes fd
 **Important points:**
 
 - The mode string (`"r"`, `"w"`, `"a"`, etc.) must be compatible with how the descriptor was originally opened
-- Don’t close the file descriptor separately after calling `fdopen()`: `fclose()` on the `FILE` pointer will close both
+- Don't close the file descriptor separately after calling `fdopen()`: `fclose()` on the `FILE` pointer will close both
 - If mode compatibility is wrong (e.g., `fdopen(fd, "w")` on a read-only descriptor), `fdopen()` succeeds but subsequent I/O will fail
-- The `FILE` stream doesn’t own the descriptor: if `fdopen()` fails, you must close the descriptor yourself
+- The `FILE` stream doesn't own the descriptor: if `fdopen()` fails, you must close the descriptor yourself
 
 ## Getting a File Descriptor from a FILE Pointer
 
@@ -75,7 +75,7 @@ fclose(file);
 **Important points:**
 
 - `fileno()` returns -1 on error (though failure is rare with valid `FILE` pointers)
-- The descriptor remains owned by the `FILE` stream: don’t close it directly
+- The descriptor remains owned by the `FILE` stream: don't close it directly
 - Closing the `FILE` pointer will close the descriptor
 - Changes made via the descriptor (seek position, flags) affect the `FILE` stream and vice versa
 

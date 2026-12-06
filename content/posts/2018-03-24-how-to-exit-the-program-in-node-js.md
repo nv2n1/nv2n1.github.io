@@ -20,7 +20,7 @@ The most direct method is `process.exit()`, which immediately terminates the Nod
 process.exit();
 ```
 
-This is a global method that doesn’t require imports. You can optionally pass an exit code:
+This is a global method that doesn't require imports. You can optionally pass an exit code:
 
 ``` javascript
 process.exit(0);  // success
@@ -39,7 +39,7 @@ Common exit codes in Node.js:
 - `130`: process killed by Ctrl+C (SIGINT)
 - `143`: process terminated by SIGTERM
 
-If you don’t specify a code, `process.exit()` defaults to `0`.
+If you don't specify a code, `process.exit()` defaults to `0`.
 
 ## Graceful Shutdown vs. Immediate Exit
 
@@ -123,7 +123,7 @@ process.on('uncaughtException', (error) => {
 Use `process.exit()` only when:
 
 - The application has encountered an unrecoverable error
-- You’ve already cleaned up resources (closed connections, files, etc.)
+- You've already cleaned up resources (closed connections, files, etc.)
 - Running in a container or with a process manager that can restart the application
 
 Avoid calling `process.exit()` in libraries or modules: let the application decide when to terminate. Process managers like PM2, systemd, or Docker handle restarts automatically, so exiting with the correct code is more important than trying to recover within the process.

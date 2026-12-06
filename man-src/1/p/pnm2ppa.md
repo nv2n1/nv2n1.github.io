@@ -5,7 +5,7 @@ name: "pnm2ppa"
 section: "1"
 letter: "p"
 url: "/docs/linux/man/1-pnm2ppa/"
-description: "pnm2ppa – convert portable anymap (PNM) images to HP’s PPA printer format."
+description: "pnm2ppa – convert portable anymap (PNM) images to HP's PPA printer format."
 ---
 
 <p> pnm2ppa &#8211; convert portable anymap (PNM) images to HP&#8217;s PPA printer format. </p>

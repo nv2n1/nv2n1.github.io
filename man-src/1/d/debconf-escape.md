@@ -5,7 +5,7 @@ name: "debconf-escape"
 section: "1"
 letter: "d"
 url: "/docs/linux/man/1-debconf-escape/"
-description: "debconf-escape – helper when working with debconf’s escape capability"
+description: "debconf-escape – helper when working with debconf's escape capability"
 ---
 
 <p> debconf-escape &#8211; helper when working with debconf&#8217;s escape capability </p>

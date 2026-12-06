@@ -10,14 +10,14 @@ canonical: /windows-7-mak-activation/
 url: /windows-7-mak-activation/
 ---
 
-Windows 7 reached end of support in January 2020. If you’re maintaining legacy Windows 7 Enterprise systems with Multiple Activation Keys (MAK), here’s how to handle activation for those remaining machines.
+Windows 7 reached end of support in January 2020. If you're maintaining legacy Windows 7 Enterprise systems with Multiple Activation Keys (MAK), here's how to handle activation for those remaining machines.
 
 MAK activation applies to Windows 7 Enterprise editions obtained through Microsoft Volume Licensing agreements. Each MAK has a limited number of allowed activations, so tracking usage is essential for compliance.
 
 ## Prerequisites
 
 - Windows 7 Enterprise edition installed
-- Valid MAK from your organization’s licensing agreement
+- Valid MAK from your organization's licensing agreement
 - Internet connectivity to Microsoft activation servers (or phone activation capability)
 - Administrator access to the system
 
@@ -57,11 +57,11 @@ slmgr.vbs /dlv
 
 **Connectivity Issues**
 
-Verify internet access and check firewall rules aren’t blocking Microsoft activation servers. Test connectivity to `activation.sls.microsoft.com` on port 443.
+Verify internet access and check firewall rules aren't blocking Microsoft activation servers. Test connectivity to `activation.sls.microsoft.com` on port 443.
 
 **MAK Activation Limit Exceeded**
 
-Each MAK has a maximum number of allowed activations. If you’ve hit the limit, contact Microsoft licensing to request a replacement key or additional activation count. Check current activation usage in your licensing portal.
+Each MAK has a maximum number of allowed activations. If you've hit the limit, contact Microsoft licensing to request a replacement key or additional activation count. Check current activation usage in your licensing portal.
 
 **Detailed Diagnostics**
 
@@ -81,7 +81,7 @@ If online activation fails persistently, use phone activation:
 slmgr.vbs /dti
 ```
 
-This generates an installation ID. Call the number provided by Windows and give the representative this ID. They’ll provide a confirmation ID to activate the system.
+This generates an installation ID. Call the number provided by Windows and give the representative this ID. They'll provide a confirmation ID to activate the system.
 
 ## Migration Path
 

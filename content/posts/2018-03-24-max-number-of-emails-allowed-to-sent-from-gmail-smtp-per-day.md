@@ -10,11 +10,11 @@ canonical: /max-number-of-emails-allowed-to-sent-from-gmail-smtp-per-day/
 url: /max-number-of-emails-allowed-to-sent-from-gmail-smtp-per-day/
 ---
 
-Gmail’s SMTP service is widely used for automated mail sending, but it enforces strict rate limits to prevent abuse. Understanding these limits is critical when building mail applications or batch sending systems.
+Gmail's SMTP service is widely used for automated mail sending, but it enforces strict rate limits to prevent abuse. Understanding these limits is critical when building mail applications or batch sending systems.
 
 ## Official Rate Limits
 
-Google’s official documentation on sending limits is at <a href="https://support.google.com/mail/answer/22839" rel="nofollow noopener" target="_blank">https://support.google.com/mail/answer/22839</a>. The key constraints are:
+Google's official documentation on sending limits is at <a href="https://support.google.com/mail/answer/22839" rel="nofollow noopener" target="_blank">https://support.google.com/mail/answer/22839</a>. The key constraints are:
 
 - **500 recipients per day maximum**: Sending to more than 500 unique recipients in a 24-hour period will trigger a temporary account disable
 - **100 recipients per message**: Individual messages can address at most 100 recipients (To, Cc, Bcc combined)
@@ -35,11 +35,11 @@ Staying well below the hard limits is essential. A practical approach:
 
 ## Important Notes on From Address
 
-When using SMTP, your Gmail account credentials authenticate the connection, but the `From:` header doesn’t have to be your Gmail address: it can be an alias or custom domain address. However, Gmail adds an additional `Reply-To` or `Sent-By` header showing your actual Gmail account for transparency and security.
+When using SMTP, your Gmail account credentials authenticate the connection, but the `From:` header doesn't have to be your Gmail address: it can be an alias or custom domain address. However, Gmail adds an additional `Reply-To` or `Sent-By` header showing your actual Gmail account for transparency and security.
 
 ## Limits for Other Providers
 
-If you’re evaluating alternatives:
+If you're evaluating alternatives:
 
 - **Sendgrid**: 100 emails/second (no daily limit with paid plans)
 - **AWS SES**: 50,000 emails/day in production (lower in sandbox)
@@ -54,12 +54,12 @@ See <a href="https://support.mailpoet.com/knowledgebase/lists-of-hosts-and-their
 When building an SMTP client for Gmail:
 
 1.  **Use TLS on port 587** (STARTTLS) rather than port 465 (deprecated implicit TLS)
-2.  **Enable “Less secure app access”** if using a non-Google app, or better yet, use <a href="https://developers.google.com/gmail/imap_smtp" rel="nofollow noopener" target="_blank">OAuth2 with Gmail API</a> for better security
-3.  **Implement request queuing** with delays between sends: don’t burst all 500 emails immediately
+2.  **Enable "Less secure app access"** if using a non-Google app, or better yet, use <a href="https://developers.google.com/gmail/imap_smtp" rel="nofollow noopener" target="_blank">OAuth2 with Gmail API</a> for better security
+3.  **Implement request queuing** with delays between sends: don't burst all 500 emails immediately
 4.  **Log all rejections** and investigate bounce codes (5xx = permanent, 4xx = temporary)
 5.  **Test with a small recipient list first** before scaling to your full audience
 
-For production mail systems, consider dedicated email services rather than SMTP relaying through personal Gmail accounts. They’re designed for scale, provide better deliverability, include bounce handling, and avoid account suspension risks.
+For production mail systems, consider dedicated email services rather than SMTP relaying through personal Gmail accounts. They're designed for scale, provide better deliverability, include bounce handling, and avoid account suspension risks.
 
 ## 2026 Comprehensive Guide: Best Practices
 

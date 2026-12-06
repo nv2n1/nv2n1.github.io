@@ -10,7 +10,7 @@ canonical: /how-to-sort-a-file-by-hexadecimal-numbers-on-linux-using-sort-comman
 url: /how-to-sort-a-file-by-hexadecimal-numbers-on-linux-using-sort-command/
 ---
 
-The `sort` command’s `-n` flag only handles decimal numbers. When you apply it to hexadecimal values, it falls back to lexicographic (alphabetical) sorting, which produces incorrect results since hex digits don’t follow numeric order alphabetically.
+The `sort` command's `-n` flag only handles decimal numbers. When you apply it to hexadecimal values, it falls back to lexicographic (alphabetical) sorting, which produces incorrect results since hex digits don't follow numeric order alphabetically.
 
 Given a file with hex addresses:
 
@@ -20,7 +20,7 @@ Given a file with hex addresses:
     200000020   reg1
     20400001000 status
 
-Running `sort -n` will misorder these because “2” comes before “4” alphabetically, placing `200000020` after entries starting with “4”: the opposite of the correct numeric order.
+Running `sort -n` will misorder these because "2" comes before "4" alphabetically, placing `200000020` after entries starting with "4": the opposite of the correct numeric order.
 
 ## Solution: Convert Hex to Decimal Before Sorting
 
@@ -49,7 +49,7 @@ Output:
 
 ## Handling Different Column Positions
 
-If hex values aren’t in the first column, adjust the field reference:
+If hex values aren't in the first column, adjust the field reference:
 
 ``` bash
 # Hex in second column

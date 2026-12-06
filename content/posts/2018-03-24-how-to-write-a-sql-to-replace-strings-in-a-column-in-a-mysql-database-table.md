@@ -22,7 +22,7 @@ WHERE condition;
 
 ### Simple example
 
-Replace all instances of “old_domain” with “new_domain” in the `email` column:
+Replace all instances of "old_domain" with "new_domain" in the `email` column:
 
 ``` sql
 UPDATE users
@@ -128,7 +128,7 @@ WHERE department_id = 5;
 ### Safe practices
 
 1.  **Back up before bulk updates**: Always maintain a recent database backup.
-2.  **Test on a development instance**: Verify the replacement logic doesn’t produce unexpected results.
+2.  **Test on a development instance**: Verify the replacement logic doesn't produce unexpected results.
 3.  **Use transactions for safety**: Wrap large updates in a transaction so you can roll back if needed:
 
 ``` sql

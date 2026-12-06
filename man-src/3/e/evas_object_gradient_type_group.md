@@ -4,7 +4,7 @@ name: "evas_object_gradient_type_group"
 section: "3"
 letter: "e"
 url: "/docs/linux/man/3-evas_object_gradient_type_group/"
-description: "Gradient Object Type Functions – Functions that set or get a gradient’s geometric type."
+description: "Gradient Object Type Functions – Functions that set or get a gradient's geometric type."
 ---
 
 <p>Gradient Object Type Functions &#8211; Functions that set or get a gradient&#8217;s geometric type. </p>

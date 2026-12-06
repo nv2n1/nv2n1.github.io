@@ -4,7 +4,7 @@ name: "ipsec_showhostkey"
 section: "8"
 letter: "i"
 url: "/docs/linux/man/8-ipsec_showhostkey/"
-description: "ipsec_showhostkey – show host’s authentication key"
+description: "ipsec_showhostkey – show host's authentication key"
 ---
 
 <p>ipsec_showhostkey &#8211; show host&#8217;s authentication key</p>

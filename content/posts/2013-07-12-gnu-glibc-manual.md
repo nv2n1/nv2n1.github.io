@@ -12,7 +12,7 @@ url: /gnu-glibc-manual/
 
 The C language itself provides no built-in mechanisms for input/output, memory management, string manipulation, or process control. These essential capabilities come from the C standard library: a collection of functions, macros, and data types that you link with your programs at compile time.
 
-The GNU C Library (glibc) is the standard C library used by Linux systems and implements the full ISO C standard, POSIX specifications, and numerous GNU extensions. If you’re writing C or C++ on Linux, you’re almost certainly using glibc.
+The GNU C Library (glibc) is the standard C library used by Linux systems and implements the full ISO C standard, POSIX specifications, and numerous GNU extensions. If you're writing C or C++ on Linux, you're almost certainly using glibc.
 
 ## Header Files and Organization
 
@@ -104,7 +104,7 @@ gcc myprogram.c -o myprogram -static
 
 ## Common glibc Issues and Troubleshooting
 
-**Version Mismatch**: The most common problem occurs when a binary compiled against a newer glibc runs on a system with an older glibc version. You’ll see errors like `version 'GLIBC_2.36' not found`.
+**Version Mismatch**: The most common problem occurs when a binary compiled against a newer glibc runs on a system with an older glibc version. You'll see errors like `version 'GLIBC_2.36' not found`.
 
 Check symbol versions required by a binary:
 
@@ -149,7 +149,7 @@ For mainstream Linux distributions (Debian, Ubuntu, Red Hat, SUSE), glibc is the
 - **uClibc-ng**: Embedded systems with very limited resources
 - **eglibc** (deprecated): Embedded variant, now merged back into glibc
 
-If you’re building applications for container deployment with Alpine Linux, you’ll use musl. For most server and desktop Linux environments, glibc is the only practical choice.
+If you're building applications for container deployment with Alpine Linux, you'll use musl. For most server and desktop Linux environments, glibc is the only practical choice.
 
 ## Security Considerations
 

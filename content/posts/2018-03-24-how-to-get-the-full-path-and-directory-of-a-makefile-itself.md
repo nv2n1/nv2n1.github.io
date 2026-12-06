@@ -10,11 +10,11 @@ canonical: /how-to-get-the-full-path-and-directory-of-a-makefile-itself/
 url: /how-to-get-the-full-path-and-directory-of-a-makefile-itself/
 ---
 
-When you’re working in a Makefile, you often need to reference files relative to where the Makefile itself is located. This is especially useful for multi-directory projects or when your build system needs to know its own location.
+When you're working in a Makefile, you often need to reference files relative to where the Makefile itself is located. This is especially useful for multi-directory projects or when your build system needs to know its own location.
 
 ## The Solution
 
-Make provides the `MAKEFILE_LIST` variable, which contains the names of all makefiles that have been read. You can use this to determine the Makefile’s directory:
+Make provides the `MAKEFILE_LIST` variable, which contains the names of all makefiles that have been read. You can use this to determine the Makefile's directory:
 
 ``` makefile
 MAKEFILE_DIR := $(dir $(abspath $(lastword $(MAKEFILE_LIST))))

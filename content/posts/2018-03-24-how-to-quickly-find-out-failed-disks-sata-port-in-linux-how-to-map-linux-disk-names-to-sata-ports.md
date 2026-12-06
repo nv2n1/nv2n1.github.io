@@ -10,7 +10,7 @@ canonical: /how-to-quickly-find-out-failed-disks-sata-port-in-linux-how-to-map-l
 url: /how-to-quickly-find-out-failed-disks-sata-port-in-linux-how-to-map-linux-disk-names-to-sata-ports/
 ---
 
-When a disk fails on a server with multiple drives, you need to identify which physical SATA port it’s connected to. Linux device names (sda, sdb, etc.) don’t necessarily map to SATA port order, especially after disk failures or in systems with mixed storage.
+When a disk fails on a server with multiple drives, you need to identify which physical SATA port it's connected to. Linux device names (sda, sdb, etc.) don't necessarily map to SATA port order, especially after disk failures or in systems with mixed storage.
 
 ## Using `lsblk` with Device Paths
 
@@ -20,7 +20,7 @@ The `lsblk` command provides a quick overview of all block devices:
 lsblk -o NAME,SIZE,SERIAL,DEVPATH
 ```
 
-The `DEVPATH` output shows the hardware path but doesn’t directly reveal SATA port numbers. For a clearer mapping, combine it with sysfs information:
+The `DEVPATH` output shows the hardware path but doesn't directly reveal SATA port numbers. For a clearer mapping, combine it with sysfs information:
 
 ``` bash
 for disk in /sys/block/sd*; do

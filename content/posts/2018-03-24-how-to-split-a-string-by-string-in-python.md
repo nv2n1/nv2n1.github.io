@@ -10,7 +10,7 @@ canonical: /how-to-split-a-string-by-string-in-python/
 url: /how-to-split-a-string-by-string-in-python/
 ---
 
-Python’s `str.split()` method splits a string by a separator and returns a list. Here are the common patterns. The bash equivalent is covered in [splitting a string by a string in bash](/how-to-split-a-string-by-string-in-bash/).
+Python's `str.split()` method splits a string by a separator and returns a list. Here are the common patterns. The bash equivalent is covered in [splitting a string by a string in bash](/how-to-split-a-string-by-string-in-bash/).
 
 ``` python
 "a string separated by space".split()
@@ -118,7 +118,7 @@ text.split(",")
 re.split(r'[,;]', text)
 ```
 
-For very large strings or repeated operations in loops, consider the performance difference, but in most cases it won’t matter.
+For very large strings or repeated operations in loops, consider the performance difference, but in most cases it won't matter.
 
 ## Quick Reference
 

@@ -45,7 +45,7 @@ The three parameters are:
 
 ## Handling Special Data Types
 
-`JSON.stringify()` handles most types, but has limitations with Dates, undefined values, and functions. Here’s how to handle them:
+`JSON.stringify()` handles most types, but has limitations with Dates, undefined values, and functions. Here's how to handle them:
 
 ``` javascript
 const data = {

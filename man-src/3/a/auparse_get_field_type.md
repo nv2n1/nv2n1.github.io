@@ -5,7 +5,7 @@ name: "auparse_get_field_type"
 section: "3"
 letter: "a"
 url: "/docs/linux/man/3-auparse_get_field_type/"
-description: "auparse_get_field_type – get current field’s data type"
+description: "auparse_get_field_type – get current field's data type"
 ---
 
 <p> auparse_get_field_type &#8211; get current field&#8217;s data type</p>

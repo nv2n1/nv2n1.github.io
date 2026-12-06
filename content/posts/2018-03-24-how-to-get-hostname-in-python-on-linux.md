@@ -49,11 +49,11 @@ hostname = os.uname().nodename
 print(hostname)
 ```
 
-This is equivalent to `socket.gethostname()` and retrieves the nodename from the system’s uname structure.
+This is equivalent to `socket.gethostname()` and retrieves the nodename from the system's uname structure.
 
 ### Shelling out to the hostname command
 
-For cases where you need to ensure you’re reading the actual system hostname (useful in containerized environments or when debugging):
+For cases where you need to ensure you're reading the actual system hostname (useful in containerized environments or when debugging):
 
 ``` python
 import subprocess
@@ -62,11 +62,11 @@ hostname = subprocess.check_output('hostname', text=True).strip()
 print(hostname)
 ```
 
-The `text=True` parameter (available in Python 3.7+) automatically decodes the output as a string. Don’t forget the `.strip()` to remove the trailing newline.
+The `text=True` parameter (available in Python 3.7+) automatically decodes the output as a string. Don't forget the `.strip()` to remove the trailing newline.
 
 ## Practical considerations
 
-**In containers:** Docker and other container runtimes assign a container ID as the hostname by default. If you’re deploying to Kubernetes, the pod hostname is the pod name by default. Be aware that `socket.gethostname()` returns the container ID, not a human-readable service name. Retrieve service identifiers from environment variables or configuration instead.
+**In containers:** Docker and other container runtimes assign a container ID as the hostname by default. If you're deploying to Kubernetes, the pod hostname is the pod name by default. Be aware that `socket.gethostname()` returns the container ID, not a human-readable service name. Retrieve service identifiers from environment variables or configuration instead.
 
 **Type safety:** Use type hints when building this into larger applications:
 
@@ -87,9 +87,9 @@ except (socket.error, OSError) as e:
     print(f"Failed to get FQDN: {e}")
 ```
 
-**Performance:** All of these methods are fast, but `socket.gethostname()` is the most efficient. If you’re calling it repeatedly in a loop, cache the result rather than calling it on each iteration.
+**Performance:** All of these methods are fast, but `socket.gethostname()` is the most efficient. If you're calling it repeatedly in a loop, cache the result rather than calling it on each iteration.
 
-**Which to use:** For most applications, `socket.gethostname()` or `os.uname().nodename` are sufficient and don’t require DNS lookups. Use `socket.getfqdn()` only when you specifically need the domain name. Avoid shelling out unless you have a specific reason: it’s slower and adds a subprocess dependency.
+**Which to use:** For most applications, `socket.gethostname()` or `os.uname().nodename` are sufficient and don't require DNS lookups. Use `socket.getfqdn()` only when you specifically need the domain name. Avoid shelling out unless you have a specific reason: it's slower and adds a subprocess dependency.
 
 ## Common Pitfalls and Best Practices
 

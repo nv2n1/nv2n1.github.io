@@ -5,7 +5,7 @@ name: "xfdesktop"
 section: "1"
 letter: "x"
 url: "/docs/linux/man/1-xfdesktop/"
-description: "xfdesktop – The Xfce 4 Desktop Environment’s desktop manager"
+description: "xfdesktop – The Xfce 4 Desktop Environment's desktop manager"
 ---
 
 <p> xfdesktop &#8211; The Xfce 4 Desktop Environment&#8217;s desktop manager</p>

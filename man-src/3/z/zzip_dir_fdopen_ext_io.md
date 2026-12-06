@@ -4,7 +4,7 @@ name: "zzip_dir_fdopen_ext_io"
 section: "3"
 letter: "z"
 url: "/docs/linux/man/3-zzip_dir_fdopen_ext_io/"
-description: "zzip_dir_fdopen, zzip_dir_fdopen_ext_io – …"
+description: "zzip_dir_fdopen, zzip_dir_fdopen_ext_io – ..."
 ---
 
 <p>zzip_dir_fdopen, zzip_dir_fdopen_ext_io &#8211; &#8230;</p>

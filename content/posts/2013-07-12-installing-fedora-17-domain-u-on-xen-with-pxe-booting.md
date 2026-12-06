@@ -33,7 +33,7 @@ Place these in a location accessible to Dom0, such as `/var/lib/xen/pxeboot/`.
 
 ## Domain-U Configuration
 
-Create a configuration file for the new Domain-U. Here’s a working example with modern conventions:
+Create a configuration file for the new Domain-U. Here's a working example with modern conventions:
 
     name="vm-10.1.0.235"
     vcpus=4
@@ -108,7 +108,7 @@ Press Ctrl+\] to exit the console.
 
 **Installation hangs or fails to fetch packages**: Verify network connectivity from the Domain-U. Check that the HTTP mirror URL is accessible and the interface configuration in the `extra` field is correct.
 
-**Boot fails with “block-attach” errors**: Ensure the LVM logical volume exists and is properly formatted. Check Dom0 LVM status with `lvs`.
+**Boot fails with "block-attach" errors**: Ensure the LVM logical volume exists and is properly formatted. Check Dom0 LVM status with `lvs`.
 
 **Network unreachable**: Verify the bridge configuration on Dom0:
 
@@ -138,4 +138,4 @@ Or configure the Domain-U for PV GRUB2 boot if preferred, allowing filesystem-ba
 - Monitor memory pressure: overcommitting memory leads to balloon driver activity and performance degradation
 - Use vif rate limiting if network QoS is required
 
-Xen remains a solid choice for production virtualization when KVM doesn’t meet specific requirements or when integrating with existing Xen infrastructure.
+Xen remains a solid choice for production virtualization when KVM doesn't meet specific requirements or when integrating with existing Xen infrastructure.

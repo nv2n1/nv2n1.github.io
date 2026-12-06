@@ -10,23 +10,23 @@ description: "clang – the Clang C, C++, and Objective-C compiler"
 
 <p> clang &#8211; the Clang C, C++, and Objective-C compiler </p>
 <h2>SYNOPSIS</h2>
-<p> <code>clang</code> [<i>options</i>] <i>filename …</i></p>
+<p> <code>clang</code> [<i>options</i>] <i>filename ...</i></p>
 <h2>DESCRIPTION</h2>
 <p> <code>clang</code> is a C, C++, and Objective-C compiler which encompasses preprocessing, parsing, optimization, code generation, assembly, and linking. Depending on which high-level mode setting is passed, Clang will stop before doing a full link. While Clang is highly integrated, it is important to understand the stages of compilation, to understand how to invoke it. These stages are:</p>
 <dl>
 <dt><code>Driver</code></dt>
 <dd> The clang executable is actually a small driver which controls the overall execution of other tools such as the compiler, assembler and linker. Typically you do not need to interact with the driver, but you transparently use it to run the other tools.</dd>
 <dt><code>Preprocessing</code></dt>
-<dd> This stage handles tokenization of the input source file, macro expansion, #include expansion and handling of other preprocessor directives. The output of this stage is typically called a “.i” (for C), “.ii” (for C++), “.mi” (for Objective-C), or “.mii” (for Objective-C++) file.</dd>
+<dd> This stage handles tokenization of the input source file, macro expansion, #include expansion and handling of other preprocessor directives. The output of this stage is typically called a ".i" (for C), ".ii" (for C++), ".mi" (for Objective-C), or ".mii" (for Objective-C++) file.</dd>
 <dt><code>Parsing and Semantic Analysis</code></dt>
-<dd> This stage parses the input file, translating preprocessor tokens into a parse tree. Once in the form of a parse tree, it applies semantic analysis to compute types for expressions as well and determine whether the code is well formed. This stage is responsible for generating most of the compiler warnings as well as parse errors. The output of this stage is an “Abstract Syntax Tree” (AST).</dd>
+<dd> This stage parses the input file, translating preprocessor tokens into a parse tree. Once in the form of a parse tree, it applies semantic analysis to compute types for expressions as well and determine whether the code is well formed. This stage is responsible for generating most of the compiler warnings as well as parse errors. The output of this stage is an "Abstract Syntax Tree" (AST).</dd>
 <dt><code>Code Generation and Optimization</code></dt>
-<dd> This stage translates an AST into low-level intermediate code (known as “LLVM IR”) and ultimately to machine code. This phase is responsible for optimizing the generated code and handling target-specific code generation. The output of this stage is typically called a “.s” file or “assembly” file. </dd>
-<p> Clang also supports the use of an integrated assembler, in which the code generator produces object files directly. This avoids the overhead of generating the “.s” file and of calling the target assembler.</p>
+<dd> This stage translates an AST into low-level intermediate code (known as "LLVM IR") and ultimately to machine code. This phase is responsible for optimizing the generated code and handling target-specific code generation. The output of this stage is typically called a ".s" file or "assembly" file. </dd>
+<p> Clang also supports the use of an integrated assembler, in which the code generator produces object files directly. This avoids the overhead of generating the ".s" file and of calling the target assembler.</p>
 <dt><code>Assembler</code></dt>
-<dd> This stage runs the target assembler to translate the output of the compiler into a target object file. The output of this stage is typically called a “.o” file or “object” file.</dd>
+<dd> This stage runs the target assembler to translate the output of the compiler into a target object file. The output of this stage is typically called a ".o" file or "object" file.</dd>
 <dt><code>Linker</code></dt>
-<dd> This stage runs the target linker to merge multiple object files into an executable or dynamic library. The output of this stage is typically called an “a.out”, “.dylib” or “.so” file. </dd>
+<dd> This stage runs the target linker to merge multiple object files into an executable or dynamic library. The output of this stage is typically called an "a.out", ".dylib" or ".so" file. </dd>
 <p> <code>Clang Static Analyzer</code> </p>
 <p> The Clang Static Analyzer is a tool that scans source code to try to find bugs through code analysis. This tool uses many parts of Clang and is built into the same driver. Please see &lt;<i><a rel="nofollow" href="https://clang-analyzer.llvm.org">https://clang-analyzer.llvm.org</a></i>&gt; for more details on how to use the static analyzer.</dl>
 <h2>OPTIONS</h2>
@@ -39,7 +39,7 @@ description: "clang – the Clang C, C++, and Objective-C compiler"
 <dt><code>-S</code></dt>
 <dd> Run the previous stages as well as LLVM generation and optimization stages and target-specific code generation, producing an assembly file.</dd>
 <dt><code>-c</code></dt>
-<dd> Run all of the above, plus the assembler, generating a target “.o” object file.</dd>
+<dd> Run all of the above, plus the assembler, generating a target ".o" object file.</dd>
 <dt><code>no stage selection option</code></dt>
 <dd> If no stage selection option is specified, all stages above are run, and the linker is run to combine the results into an executable or shared library.</dd></dl>
 <h3>Language Selection and Mode Options</h3>
@@ -176,7 +176,7 @@ description: "clang – the Clang C, C++, and Objective-C compiler"
 <dt><code>-fmath-errno</code></dt>
 <dd> Indicate that math functions should be treated as updating <code>errno</code>.</dd>
 <dt><code>-fpascal-strings</code></dt>
-<dd> Enable support for Pascal-style strings with “\pfoo”.</dd>
+<dd> Enable support for Pascal-style strings with "\pfoo".</dd>
 <dt><code>-fms-extensions</code></dt>
 <dd> Enable support for Microsoft extensions.</dd>
 <dt><code>-fmsc-version=</code></dt>
@@ -188,9 +188,9 @@ description: "clang – the Clang C, C++, and Objective-C compiler"
 <dt><code>-flax-vector-conversions</code></dt>
 <dd> Allow loose type checking rules for implicit vector conversions.</dd>
 <dt><code>-fblocks</code></dt>
-<dd> Enable the “Blocks” language feature.</dd>
+<dd> Enable the "Blocks" language feature.</dd>
 <dt><code>-fobjc-abi-version=version</code></dt>
-<dd> Select the Objective-C ABI version to use. Available versions are 1 (legacy “fragile” ABI), 2 (non-fragile ABI 1), and 3 (non-fragile ABI 2).</dd>
+<dd> Select the Objective-C ABI version to use. Available versions are 1 (legacy "fragile" ABI), 2 (non-fragile ABI 1), and 3 (non-fragile ABI 2).</dd>
 <dt><code>-fobjc-nonfragile-abi-version=&lt;version&gt;</code></dt>
 <dd> Select the Objective-C non-fragile ABI version to use by default. This will only be used as the Objective-C ABI when the non-fragile ABI is enabled (either via <i>-fobjc-nonfragile-abi</i>, or because it is the platform default).</dd>
 <dt><code>-fobjc-nonfragile-abi, -fno-objc-nonfragile-abi</code></dt>
@@ -209,7 +209,7 @@ description: "clang – the Clang C, C++, and Objective-C compiler"
 <h3>Code Generation Options</h3>
 <dl>
 <dt><code>-O0, -O1, -O2, -O3, -Ofast, -Os, -Oz, -Og, -O, -O4</code></dt>
-<dd> Specify which optimization level to use: <i>-O0</i> Means “no optimization”: this level compiles the fastest and generates the most debuggable code. </dd>
+<dd> Specify which optimization level to use: <i>-O0</i> Means "no optimization": this level compiles the fastest and generates the most debuggable code. </dd>
 <p> <i>-O1</i> Somewhere between <i>-O0</i> and <i>-O2</i>. </p>
 <p> <i>-O2</i> Moderate level of optimization which enables most optimizations. </p>
 <p> <i>-O3</i> Like <i>-O2</i>, except that it enables optimizations that take longer to perform or that may generate larger code (in an attempt to make the program run faster). </p>
@@ -226,7 +226,7 @@ description: "clang – the Clang C, C++, and Objective-C compiler"
 <p> This option should not be used when building static libraries for distribution to other machines because the debug info will contain references to the module cache on the machine the object files in the library were built on.</p>
 <dt><code>-fstandalone-debug -fno-standalone-debug</code></dt>
 <dd> Clang supports a number of optimizations to reduce the size of debug information in the binary. They work based on the assumption that the debug type information can be spread out over multiple compilation units. For instance, Clang will not emit type definitions for types that are not needed by a module and could be replaced with a forward declaration. Further, Clang will only emit type info for a dynamic C++ class in the module that contains the vtable for the class. </dd>
-<p> The <code>-fstandalone-debug</code> option turns off these optimizations. This is useful when working with 3rd-party libraries that don’t come with debug information. This is the default on Darwin. Note that Clang will never emit type information for types that are not referenced at all by the program.</p>
+<p> The <code>-fstandalone-debug</code> option turns off these optimizations. This is useful when working with 3rd-party libraries that don't come with debug information. This is the default on Darwin. Note that Clang will never emit type information for types that are not referenced at all by the program.</p>
 <dt><code>-fexceptions</code></dt>
 <dd> Enable generation of unwind information. This allows exceptions to be thrown through Clang compiled stack frames. This is on by default in x86-64.</dd>
 <dt><code>-ftrapv</code></dt>
@@ -236,10 +236,10 @@ description: "clang – the Clang C, C++, and Objective-C compiler"
 <dt><code>-fcommon, -fno-common</code></dt>
 <dd> This flag specifies that variables without initializers get common linkage. It can be disabled with <i>-fno-common</i>.</dd>
 <dt><code>-ftls-model=&lt;model&gt;</code></dt>
-<dd> Set the default thread-local storage (TLS) model to use for thread-local variables. Valid values are: “global-dynamic”, “local-dynamic”, “initial-exec” and “local-exec”. The default is “global-dynamic”. The default model can be overridden with the tls_model attribute. The compiler will try to choose a more efficient model if possible.</dd>
+<dd> Set the default thread-local storage (TLS) model to use for thread-local variables. Valid values are: "global-dynamic", "local-dynamic", "initial-exec" and "local-exec". The default is "global-dynamic". The default model can be overridden with the tls_model attribute. The compiler will try to choose a more efficient model if possible.</dd>
 <dt><code>-flto, -flto=full, -flto=thin, -emit-llvm</code></dt>
 <dd> Generate output files in LLVM formats, suitable for link time optimization. When used with <i>-S</i> this generates LLVM intermediate language assembly files, otherwise this generates LLVM bitcode format object files (which may be passed to the linker depending on the stage selection options). </dd>
-<p> The default for <i>-flto</i> is “full”, in which the LLVM bitcode is suitable for monolithic Link Time Optimization (LTO), where the linker merges all such modules into a single combined module for optimization. With “thin”, ThinLTO compilation is invoked instead.</dl>
+<p> The default for <i>-flto</i> is "full", in which the LLVM bitcode is suitable for monolithic Link Time Optimization (LTO), where the linker merges all such modules into a single combined module for optimization. With "thin", ThinLTO compilation is invoked instead.</dl>
 <h3>Driver Options</h3>
 <dl>
 <dt><code>-###</code></dt>
@@ -267,7 +267,7 @@ description: "clang – the Clang C, C++, and Objective-C compiler"
 <dt><code>-print-file-name=&lt;file&gt;</code></dt>
 <dd> Print the full library path of file.</dd>
 <dt><code>-print-libgcc-file-name</code></dt>
-<dd> Print the library path for the currently used compiler runtime library (“libgcc.a” or “libclang_rt.builtins.*.a”).</dd>
+<dd> Print the library path for the currently used compiler runtime library ("libgcc.a" or "libclang_rt.builtins.*.a").</dd>
 <dt><code>-print-prog-name=&lt;name&gt;</code></dt>
 <dd> Print the full program path of name.</dd>
 <dt><code>-print-search-dirs</code></dt>
@@ -275,7 +275,7 @@ description: "clang – the Clang C, C++, and Objective-C compiler"
 <dt><code>-save-temps</code></dt>
 <dd> Save intermediate compilation results.</dd>
 <dt><code>-save-stats, -save-stats=cwd, -save-stats=obj</code></dt>
-<dd> Save internal code generation (LLVM) statistics to a file in the current directory (<i>-save-stats</i>/”-save-stats=cwd”) or the directory of the output file (“-save-state=obj”).</dd>
+<dd> Save internal code generation (LLVM) statistics to a file in the current directory (<i>-save-stats</i>/"-save-stats=cwd") or the directory of the output file ("-save-state=obj").</dd>
 <dt><code>-integrated-as, -no-integrated-as</code></dt>
 <dd> Used to enable and disable, respectively, the use of the integrated assembler. Whether the integrated assembler is on by default is target dependent.</dd>
 <dt><code>-time</code></dt>
@@ -287,7 +287,7 @@ description: "clang – the Clang C, C++, and Objective-C compiler"
 <h3>Diagnostics Options</h3>
 <dl>
 <dt><code>-fshow-column, -fshow-source-location, -fcaret-diagnostics, -fdiagnostics-fixit-info, -fdiagnostics-parseable-fixits, -fdiagnostics-print-source-range-info, -fprint-source-range-info, -fdiagnostics-show-option, -fmessage-length</code></dt>
-<dd> These options control how Clang prints out information about diagnostics (errors and warnings). Please see the Clang User’s Manual for more information.</dd></dl>
+<dd> These options control how Clang prints out information about diagnostics (errors and warnings). Please see the Clang User's Manual for more information.</dd></dl>
 <h3>Preprocessor Options</h3>
 <dl>
 <dt><code>-D&lt;macroname&gt;=&lt;value&gt;</code></dt>
@@ -305,7 +305,7 @@ description: "clang – the Clang C, C++, and Objective-C compiler"
 <dt><code>-nostdlibinc</code></dt>
 <dd> Do not search the standard system directories for include files, but do search compiler builtin include directories.</dd>
 <dt><code>-nobuiltininc</code></dt>
-<dd> Do not search clang’s builtin directory for include files.</dd></dl>
+<dd> Do not search clang's builtin directory for include files.</dd></dl>
 <h2>ENVIRONMENT</h2>
 <dl>
 <dt><code>TMPDIR, TEMP, TMP</code></dt>

@@ -22,7 +22,7 @@ description: "dccp – Copy a file from or to a dCache server."
 <dt>
 </dt><dd> The URL of the destination file.</dd></dl>
 <h2>Description</h2>
-<p> The dccp utility provides a <a href="/docs/linux/man/1-cp/">cp</a>(1) like functionality on the dCache file system. The source must be a single file while the destination could be a directory name or a file name. If the directory is a destination, a new file with the same name as the source name will be created there and the contents of the source will be copied. If the final destination file exists in dCache, it won’t be overwritten and an error code will be returned. Files in regular file systems will always be overwritten if the -i option is not specified. If the source and the final destination file are located on a regular file system, the dccp utility can be used similar to the <a href="/docs/linux/man/1-cp/">cp</a>(1) program. </p>
+<p> The dccp utility provides a <a href="/docs/linux/man/1-cp/">cp</a>(1) like functionality on the dCache file system. The source must be a single file while the destination could be a directory name or a file name. If the directory is a destination, a new file with the same name as the source name will be created there and the contents of the source will be copied. If the final destination file exists in dCache, it won't be overwritten and an error code will be returned. Files in regular file systems will always be overwritten if the -i option is not specified. If the source and the final destination file are located on a regular file system, the dccp utility can be used similar to the <a href="/docs/linux/man/1-cp/">cp</a>(1) program. </p>
 <h2>Options</h2>
 <p> The following arguments are optional: </p>
 <p> -a</p>
@@ -73,7 +73,7 @@ description: "dccp – Copy a file from or to a dCache server."
 <p> -p &lt;first_port&gt;:&lt;last_port&gt; </p>
 <dl>
 <dt>
-</dt><dd> Bind the callback data connection to the specified TCP port/rangeSet port range. Delimited by the ’:’ character, the &lt;first_port&gt; is required but the &lt;last_port&gt; is optional.</dd></dl>
+</dt><dd> Bind the callback data connection to the specified TCP port/rangeSet port range. Delimited by the ':' character, the &lt;first_port&gt; is required but the &lt;last_port&gt; is optional.</dd></dl>
 <p> -P </p>
 <dl>
 <dt>

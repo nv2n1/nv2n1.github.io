@@ -10,20 +10,20 @@ canonical: /sending-email-from-mailx-command-in-linux-using-gmails-smtp/
 url: /sending-email-from-mailx-command-in-linux-using-gmails-smtp/
 ---
 
-The mailx (or s-nail on modern distributions) command remains useful for scripted email delivery, particularly when you need to send alerts or notifications automatically. Gmail’s SMTP service works well for this, though it requires TLS authentication and specific configuration.
+The mailx (or s-nail on modern distributions) command remains useful for scripted email delivery, particularly when you need to send alerts or notifications automatically. Gmail's SMTP service works well for this, though it requires TLS authentication and specific configuration.
 
 ## Prerequisites
 
-Most Linux distributions include mailx or s-nail by default. On systems using s-nail (Ubuntu 20.04+, Debian 11+, Fedora), the commands below work identically: just replace `mailx` with `s-nail`. You’ll also need either a Gmail account or, better, an App Password if you have 2-Step Verification enabled.
+Most Linux distributions include mailx or s-nail by default. On systems using s-nail (Ubuntu 20.04+, Debian 11+, Fedora), the commands below work identically: just replace `mailx` with `s-nail`. You'll also need either a Gmail account or, better, an App Password if you have 2-Step Verification enabled.
 
 ### Setting up an App Password
 
-If you use Google’s 2-Step Verification, you must generate an App Password rather than using your account password. This is more secure and can be revoked independently:
+If you use Google's 2-Step Verification, you must generate an App Password rather than using your account password. This is more secure and can be revoked independently:
 
 1.  Go to <a href="https://myaccount.google.com/apppasswords" rel="nofollow noopener" target="_blank">https://myaccount.google.com/apppasswords</a>
-2.  Select “Mail” and “Linux”
+2.  Select "Mail" and "Linux"
 3.  Google generates a 16-character password: use this instead of your Gmail password
-4.  If you don’t use 2-Step Verification, you can use your Gmail password directly, though App Passwords are still recommended
+4.  If you don't use 2-Step Verification, you can use your Gmail password directly, though App Passwords are still recommended
 
 ## Quick Command-Line Method
 
@@ -92,7 +92,7 @@ mailx -v -s "Subject Line" recipient@example.com
 
 ## Certificate/CA Bundle Issues
 
-If you encounter certificate verification errors despite `-S ssl-verify=ignore`, your system’s CA bundle might be outdated. Most modern distributions (Ubuntu 20.04+, Debian 11+, Fedora 36+) have current CA certificates.
+If you encounter certificate verification errors despite `-S ssl-verify=ignore`, your system's CA bundle might be outdated. Most modern distributions (Ubuntu 20.04+, Debian 11+, Fedora 36+) have current CA certificates.
 
 If you still experience issues, you can specify an alternative CA bundle:
 
@@ -100,7 +100,7 @@ If you still experience issues, you can specify an alternative CA bundle:
 -S ssl-ca-file=/etc/ssl/certs/ca-certificates.crt
 ```
 
-On older systems, you can use Firefox’s certificate store if available:
+On older systems, you can use Firefox's certificate store if available:
 
 ``` bash
 -S nss-config-dir=~/.mozilla/firefox/xxxxxxxx.default
@@ -156,9 +156,9 @@ echo "Body" | mailx -v -s "Subject" \
 
 Use the verbose flag (`-v`) to see SMTP negotiation details, which helps diagnose authentication or connectivity problems. If connection fails entirely, verify:
 
-- Gmail allows “Less secure app access” (if not using App Passwords)
+- Gmail allows "Less secure app access" (if not using App Passwords)
 - Firewall allows outbound connections on port 587
-- Your network doesn’t block SMTP
+- Your network doesn't block SMTP
 - The recipient address is valid
 
 ## Security Considerations

@@ -331,7 +331,7 @@ issuer_processing&nbsp;<wbr>=&nbsp;<wbr>&#8216;strict&#8217;: if issuer informat
 <p> <i>Example:</i><br/>
  plugin=&quot;10 /opt/external/bin/permis %P&quot; </p>
 <dt><code>lcas</code></dt>
-<dd>lcas library directory database &#8211; Call LCAS functions to check rule. Here library is path to shared library of LCAS, either absolute or relative to directory; directory is path to LCAS installation directory, equivalent of LCAS_DIR variable; database is path to LCAS database, equivalent to LCAS_DB_FILE variable. Each arguments except library is optional and may be either skipped or replaced with ’*’. </dd>
+<dd>lcas library directory database &#8211; Call LCAS functions to check rule. Here library is path to shared library of LCAS, either absolute or relative to directory; directory is path to LCAS installation directory, equivalent of LCAS_DIR variable; database is path to LCAS database, equivalent to LCAS_DB_FILE variable. Each arguments except library is optional and may be either skipped or replaced with '*'. </dd>
 <p> <i>Example:</i><br/>
  lcas=&quot;&quot; </p>
 <dt><code>remote</code></dt>
@@ -553,7 +553,7 @@ log &#8211; write to log fail about problem and continue executing job. </p>
  allowsubmit=&quot;mygroup&quot;<br/>
  allowsubmit=&quot;yourgroup&quot; </p>
 <dt><code>helper</code></dt>
-<dd>helper user executable arguments &#8211; associates an external program with A-REX. This program will be kept running under the account of the user specified by username. Currently only ’.’ is supported as username, corresponding to the user running A-REX. Every time this executable finishes it will be started again. This helper plugin mechanism can be used as an alternative to /etc/init.d or cron to (re)start external processes. </dd>
+<dd>helper user executable arguments &#8211; associates an external program with A-REX. This program will be kept running under the account of the user specified by username. Currently only '.' is supported as username, corresponding to the user running A-REX. Every time this executable finishes it will be started again. This helper plugin mechanism can be used as an alternative to /etc/init.d or cron to (re)start external processes. </dd>
 <p> <i>Example:</i><br/>
  helper=&quot;. /usr/local/bin/myutility&quot; </p>
 <dt><code>tmpdir</code></dt>

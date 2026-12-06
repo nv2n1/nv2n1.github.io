@@ -5,7 +5,7 @@ name: "spellintian"
 section: "1"
 letter: "s"
 url: "/docs/linux/man/1-spellintian/"
-description: "spellintian – simple spellchecker based on Lintian’s data files"
+description: "spellintian – simple spellchecker based on Lintian's data files"
 ---
 
 <p> spellintian &#8211; simple spellchecker based on Lintian&#8217;s data files </p>

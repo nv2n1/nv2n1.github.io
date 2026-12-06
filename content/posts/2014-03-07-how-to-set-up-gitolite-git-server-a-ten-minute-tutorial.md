@@ -69,7 +69,7 @@ This command:
 
 - Creates the unprivileged `git` user
 - Clones gitolite from GitHub
-- Installs gitolite to the user’s `~/bin`
+- Installs gitolite to the user's `~/bin`
 - Initializes gitolite with your public key
 
 You should see output confirming the creation of the `gitolite-admin` and `testing` repositories.
@@ -105,7 +105,7 @@ The directory structure:
 
 ### Adding a User
 
-Copy the user’s public key to `keydir/`:
+Copy the user's public key to `keydir/`:
 
 ``` bash
 cp /path/to/alice.pub keydir/alice.pub
@@ -173,7 +173,7 @@ Use regex patterns for flexible branch matching:
 
 ### Revoking Access
 
-Remove a user’s key and update configuration:
+Remove a user's key and update configuration:
 
 ``` bash
 rm keydir/alice.pub
@@ -236,13 +236,13 @@ ssh $GIT_USER@$GIT_SERVER gitolite access-info alice
 
 ## Troubleshooting
 
-**“Permission denied (publickey)” when cloning:**
+**"Permission denied (publickey)" when cloning:**
 
 - Verify your key filename in `keydir/` matches your username (e.g., `alice.pub` for user `alice`)
-- Confirm you’re using the correct private key: `ssh-add -l` to list loaded keys
+- Confirm you're using the correct private key: `ssh-add -l` to list loaded keys
 - Test SSH directly: `ssh -v git@$GIT_SERVER` to see which key is being used
 
-**Repository doesn’t exist after pushing to gitolite-admin:**
+**Repository doesn't exist after pushing to gitolite-admin:**
 
 - Ensure `git push` completed without errors
 - SSH to the server and verify: `sudo -u $GIT_USER ls ~/repositories/`
@@ -271,7 +271,7 @@ ssh $GIT_USER@$GIT_SERVER gitolite access-info alice
 
 Users can then push to any repository matching `my-project-*` on first push.
 
-**Post-receive hooks** run after pushes. Create `.git/hooks/post-receive` in the server’s gitolite directory for notifications, CI/CD triggers, or backups.
+**Post-receive hooks** run after pushes. Create `.git/hooks/post-receive` in the server's gitolite directory for notifications, CI/CD triggers, or backups.
 
 **Deploy keys** allow CI/CD systems read-only access without a user account:
 

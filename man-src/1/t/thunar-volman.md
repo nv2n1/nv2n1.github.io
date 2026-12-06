@@ -5,7 +5,7 @@ name: "thunar-volman"
 section: "1"
 letter: "t"
 url: "/docs/linux/man/1-thunar-volman/"
-description: "thunar-volman – controls configuration of thunar’s removable media"
+description: "thunar-volman – controls configuration of thunar's removable media"
 ---
 
 <p> thunar-volman &#8211; controls configuration of thunar&#8217;s removable media </p>

@@ -26,7 +26,7 @@ Several architecture-specific issues were addressed:
 
 ## Networking & Driver Core
 
-Network-layer improvements included fixes for ICMPv6 handling with CONFIG_IPV6=n, netdevice context helpers for NAT’d source addresses, and resolved memory leaks in QRTR tunnel operations. Several driver-specific updates were made:
+Network-layer improvements included fixes for ICMPv6 handling with CONFIG_IPV6=n, netdevice context helpers for NAT'd source addresses, and resolved memory leaks in QRTR tunnel operations. Several driver-specific updates were made:
 
 - **Storage**: Fixed write-beyond-bounds issues in dm-writecache, corrected dm-era metadata handling and bitset memory leaks, resolved btrfs extent buffer leaks, and addressed f2fs attribute handling.
 - **Network drivers**: Patched amd-xgbe PHY handling, corrected mvneta queue mapping, fixed axienet deferred probe handling, and resolved bnxt_en TX disable ordering issues.
@@ -62,11 +62,11 @@ Fixed APLL calculation on Aspeed AST2600-A2, corrected Alpha PLL type for QCom M
 
 ### Memory Management & RCU
 
-Fixed potential double-free in hugetlb_register_node(), corrected pte_unmap handling, improved fastpath for compaction’s migrateblock finding, and resolved RCU deferred wake-up ordering to prevent premature idle checks.
+Fixed potential double-free in hugetlb_register_node(), corrected pte_unmap handling, improved fastpath for compaction's migrateblock finding, and resolved RCU deferred wake-up ordering to prevent premature idle checks.
 
 ### Tracing & Debugging
 
-Improved perf tools DSO filtering when maps aren’t found, corrected Ampere eMag event naming, and fixed Intel PT processing for CYC and PSB packets. Debugfs became more robust against improper input and premature initialization access.
+Improved perf tools DSO filtering when maps aren't found, corrected Ampere eMag event naming, and fixed Intel PT processing for CYC and PSB packets. Debugfs became more robust against improper input and premature initialization access.
 
 ## Miscellaneous Fixes
 

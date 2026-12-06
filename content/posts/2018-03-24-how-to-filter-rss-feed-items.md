@@ -21,18 +21,18 @@ Filtering RSS feeds lets you reduce noise and focus on content that actually mat
 - Extract specific fields and restructure the output
 - Combine multiple feeds with rules applied
 
-Create a new feed, paste your source RSS URL, and set up rules like “keep only items containing: python” or “exclude items with: deprecated”.
+Create a new feed, paste your source RSS URL, and set up rules like "keep only items containing: python" or "exclude items with: deprecated".
 
-**Feedburner alternatives** like **Zapier** (<a href="https://zapier.com/" rel="nofollow noopener" target="_blank">https://zapier.com/</a>) can route RSS items to various actions based on conditions. You create a “Zap” that triggers when new feed items arrive, then apply filters:
+**Feedburner alternatives** like **Zapier** (<a href="https://zapier.com/" rel="nofollow noopener" target="_blank">https://zapier.com/</a>) can route RSS items to various actions based on conditions. You create a "Zap" that triggers when new feed items arrive, then apply filters:
 
 - Contains specific keywords
-- Doesn’t contain keywords
+- Doesn't contain keywords
 - Matches patterns or tags
 - Published by specific authors
 
 ## Filtering with command-line tools
 
-For more control, especially if you’re processing feeds regularly, use command-line utilities:
+For more control, especially if you're processing feeds regularly, use command-line utilities:
 
 **Using `xmllint` and `grep`:**
 
@@ -131,4 +131,4 @@ Save as `feed_filter.py`, make it executable, and call it from a cron job or sys
 - **Self-hosted readers**: Good for long-term, private feed management with complex rules
 - **Custom scripts**: Necessary when you need specific logic or multiple filtering stages
 
-Most feeds benefit from a combination: use your reader’s built-in filters for common keywords, and supplementary tools like Feed43 for edge cases where feeds lack proper categorization.
+Most feeds benefit from a combination: use your reader's built-in filters for common keywords, and supplementary tools like Feed43 for edge cases where feeds lack proper categorization.

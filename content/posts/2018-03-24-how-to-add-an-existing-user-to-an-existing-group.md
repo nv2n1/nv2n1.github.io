@@ -10,7 +10,7 @@ canonical: /how-to-add-an-existing-user-to-an-existing-group/
 url: /how-to-add-an-existing-user-to-an-existing-group/
 ---
 
-Use `usermod` to add a user to supplementary groups. The `-a` (append) flag is critical: without it, you’ll remove the user from all groups not explicitly listed.
+Use `usermod` to add a user to supplementary groups. The `-a` (append) flag is critical: without it, you'll remove the user from all groups not explicitly listed.
 
 ``` bash
 usermod -a -G group_name user_name
@@ -44,7 +44,7 @@ This shows all groups the user belongs to. You can also check `/etc/group` direc
 grep user_name /etc/group
 ```
 
-Note that group membership changes take effect on the user’s next login. If the user is currently logged in, they won’t see new group permissions until they log out and back in. For an active session, use `newgrp`:
+Note that group membership changes take effect on the user's next login. If the user is currently logged in, they won't see new group permissions until they log out and back in. For an active session, use `newgrp`:
 
 ``` bash
 newgrp group_name
@@ -98,7 +98,7 @@ The primary group (GID) is different from supplementary groups. Change it with:
 usermod -g primary_group user_name
 ```
 
-The user’s primary group determines ownership of newly created files. Supplementary groups grant additional permissions but don’t affect file ownership.
+The user's primary group determines ownership of newly created files. Supplementary groups grant additional permissions but don't affect file ownership.
 
 ### Prerequisites
 

@@ -10,11 +10,11 @@ canonical: /how-to-get-the-directory-path-and-file-name-from-a-absolute-path-in-
 url: /how-to-get-the-directory-path-and-file-name-from-a-absolute-path-in-c-on-linux/
 ---
 
-Parsing directory and filename components from an absolute path is a common task in systems programming. Linux provides `dirname()` and `basename()` functions for this purpose, but they have implementation-specific behaviors that can cause bugs if you’re not careful. The shell utilities version is in [getting the directory path and file name in bash](/how-to-get-the-directory-path-and-file-name-from-a-absolute-path-in-bash-on-linux/).
+Parsing directory and filename components from an absolute path is a common task in systems programming. Linux provides `dirname()` and `basename()` functions for this purpose, but they have implementation-specific behaviors that can cause bugs if you're not careful. The shell utilities version is in [getting the directory path and file name in bash](/how-to-get-the-directory-path-and-file-name-from-a-absolute-path-in-bash-on-linux/).
 
 ## Using dirname() and basename()
 
-The POSIX standard defines both functions, though the implementations vary. Here’s the safest approach:
+The POSIX standard defines both functions, though the implementations vary. Here's the safest approach:
 
 ``` c
 #include <libgen.h>
@@ -126,7 +126,7 @@ int main(void) {
 }
 ```
 
-This approach uses `strrchr()` to find the last forward slash, then calculates offsets with `%.*s` format specifier for precise substring printing. It’s more explicit about what’s happening and doesn’t modify the original path.
+This approach uses `strrchr()` to find the last forward slash, then calculates offsets with `%.*s` format specifier for precise substring printing. It's more explicit about what's happening and doesn't modify the original path.
 
 ## Comparing approaches
 

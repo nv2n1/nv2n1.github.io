@@ -10,7 +10,7 @@ canonical: /auto-completion-in-vim/
 url: /auto-completion-in-vim/
 ---
 
-Vim ships with built-in completion that many people don’t fully leverage. Before reaching for plugins, understand what’s already available:
+Vim ships with built-in completion that many people don't fully leverage. Before reaching for plugins, understand what's already available:
 
 - `Ctrl+N` / `Ctrl+P`: Basic keyword completion from open buffers and loaded files
 - `Ctrl+X Ctrl+F`: Filename completion
@@ -45,7 +45,7 @@ var lspServers = [
 autocmd VimEnter * call lsp.InitializeServers(lspServers)
 ```
 
-You’ll need language servers installed. Install via your system package manager or `npm install -g`:
+You'll need language servers installed. Install via your system package manager or `npm install -g`:
 
 ``` bash
 # Python
@@ -119,11 +119,11 @@ set completeopt=menu,menuone,noselect
 set pumheight=15
 ```
 
-Avoid the old omnicomplete + separate plugin approach: it’s fragmented and harder to maintain. LSP gives you uniform behavior across languages and matches modern IDE expectations without the bloat.
+Avoid the old omnicomplete + separate plugin approach: it's fragmented and harder to maintain. LSP gives you uniform behavior across languages and matches modern IDE expectations without the bloat.
 
 ## Troubleshooting
 
-**Completion doesn’t appear**: Verify your language server is installed and in PATH. Check `:LspStatus` in Vim 9.1.
+**Completion doesn't appear**: Verify your language server is installed and in PATH. Check `:LspStatus` in Vim 9.1.
 
 **Slow completion**: Some language servers are resource-heavy (especially typescript-language-server). Consider debouncing with `completeparam` or switching servers.
 
@@ -131,7 +131,7 @@ Avoid the old omnicomplete + separate plugin approach: it’s fragmented and har
 
 ## 2026 Best Practices and Advanced Techniques
 
-For Vim’s Autocompletion: A Complete Guide, understanding both fundamentals and modern practices ensures you can work efficiently and avoid common pitfalls. This guide extends the core article with practical advice for 2026 workflows.
+For Vim's Autocompletion: A Complete Guide, understanding both fundamentals and modern practices ensures you can work efficiently and avoid common pitfalls. This guide extends the core article with practical advice for 2026 workflows.
 
 ## Troubleshooting and Debugging
 

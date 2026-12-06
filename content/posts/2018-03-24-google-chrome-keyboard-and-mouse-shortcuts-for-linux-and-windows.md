@@ -85,7 +85,7 @@ url: /google-chrome-keyboard-and-mouse-shortcuts-for-linux-and-windows/
 
 ## Linux-Specific Notes
 
-On Linux, Alt+F for the menu varies by desktop environment. GNOME and KDE handle keyboard navigation differently: if Alt+F doesn’t work in your window manager, try right-clicking the title bar or use the three-dot menu button instead.
+On Linux, Alt+F for the menu varies by desktop environment. GNOME and KDE handle keyboard navigation differently: if Alt+F doesn't work in your window manager, try right-clicking the title bar or use the three-dot menu button instead.
 
 For keyboard navigation without a mouse, use Tab to cycle through page elements and Enter to activate links or buttons. In many Linux environments, you can also use Alt+number to jump directly to a tab.
 

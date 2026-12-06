@@ -5,7 +5,7 @@ name: "masktest"
 section: "1"
 letter: "m"
 url: "/docs/linux/man/1-masktest/"
-description: "masktest – Find differences in wildcard matching between Samba’s implementation and that of a remote server."
+description: "masktest – Find differences in wildcard matching between Samba's implementation and that of a remote server."
 ---
 
 <p> masktest &#8211; Find differences in wildcard matching between Samba&#8217;s implementation and that of a remote server. </p>

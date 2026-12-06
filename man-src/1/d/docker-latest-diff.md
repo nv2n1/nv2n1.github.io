@@ -5,7 +5,7 @@ name: "docker-latest-diff"
 section: "1"
 letter: "d"
 url: "/docs/linux/man/1-docker-latest-diff/"
-description: "docker-diff – Inspect changes on a container’s filesystem"
+description: "docker-diff – Inspect changes on a container's filesystem"
 ---
 
 <p> docker-diff &#8211; Inspect changes on a container&#8217;s filesystem </p>

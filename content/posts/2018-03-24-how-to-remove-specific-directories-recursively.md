@@ -47,7 +47,7 @@ For a simpler approach, let `find` handle the deletion directly:
 find ./ -name ".svn" -type d -delete
 ```
 
-This is cleaner and doesn’t require piping to `xargs`. The `-delete` action removes the found items directly and is generally more efficient for large directory trees.
+This is cleaner and doesn't require piping to `xargs`. The `-delete` action removes the found items directly and is generally more efficient for large directory trees.
 
 ## Removing multiple directory types
 
@@ -67,7 +67,7 @@ Always verify what will be deleted before running the actual command:
 find ./ -name ".svn" -type d
 ```
 
-Run this first to see the matching directories. Once you’re confident, add the deletion action.
+Run this first to see the matching directories. Once you're confident, add the deletion action.
 
 ## Excluding certain paths
 
@@ -83,7 +83,7 @@ This removes all `.svn` directories except those under the `./preserve/` directo
 
 For very large directory trees (millions of files), using `find -delete` is faster than piping through `xargs rm -rf` because it eliminates the subprocess overhead. However, both approaches are efficient compared to recursive shell scripts.
 
-If you need to log what’s being deleted, switch back to xargs with a verbose flag:
+If you need to log what's being deleted, switch back to xargs with a verbose flag:
 
 ``` bash
 find ./ -name ".svn" -type d -print0 | xargs -0 -v rm -rf

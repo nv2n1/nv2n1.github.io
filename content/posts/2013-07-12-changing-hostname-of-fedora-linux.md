@@ -10,7 +10,7 @@ canonical: /changing-hostname-of-fedora-linux/
 url: /changing-hostname-of-fedora-linux/
 ---
 
-Fedora has evolved its hostname management over the years. Modern versions use systemd and the `/etc/hostname` file, while older releases relied on `/etc/sysconfig/network`. Here’s how to handle both scenarios.
+Fedora has evolved its hostname management over the years. Modern versions use systemd and the `/etc/hostname` file, while older releases relied on `/etc/sysconfig/network`. Here's how to handle both scenarios.
 
 ## Using hostnamectl (Recommended)
 
@@ -61,7 +61,7 @@ hostnamectl
 
 ## Persistent DNS Configuration
 
-Changing the hostname alone doesn’t update your system’s DNS configuration. For a fully functional setup, also update `/etc/hosts`:
+Changing the hostname alone doesn't update your system's DNS configuration. For a fully functional setup, also update `/etc/hosts`:
 
 ``` bash
 sudo nano /etc/hosts
@@ -110,7 +110,7 @@ hostnamectl status
 
 ## Checking Hostname Propagation
 
-If you’ve set a fully qualified domain name, verify DNS resolution:
+If you've set a fully qualified domain name, verify DNS resolution:
 
 ``` bash
 nslookup myhostname.example.com
@@ -131,7 +131,7 @@ This is useful for testing before making permanent changes.
 
 ## Common Pitfalls
 
-Avoid spaces and special characters in hostnames: use only lowercase letters, numbers, and hyphens. Keep hostnames under 253 characters and individual labels under 63 characters per DNS standards. If you’re managing multiple systems, ensure hostnames are unique within your network to prevent connectivity and identification issues.
+Avoid spaces and special characters in hostnames: use only lowercase letters, numbers, and hyphens. Keep hostnames under 253 characters and individual labels under 63 characters per DNS standards. If you're managing multiple systems, ensure hostnames are unique within your network to prevent connectivity and identification issues.
 
 ## Troubleshooting Common Issues
 

@@ -5,7 +5,7 @@ name: "bidentify"
 section: "1"
 letter: "b"
 url: "/docs/linux/man/1-bidentify/"
-description: "bidentify – Barry Project’s program to identify BlackBerry handhelds"
+description: "bidentify – Barry Project's program to identify BlackBerry handhelds"
 ---
 
 <p> <code>bidentify</code> &#8211; Barry Project&#8217;s program to identify BlackBerry handhelds </p>

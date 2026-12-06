@@ -10,7 +10,7 @@ canonical: /how-to-parse-post-data-in-node-js/
 url: /how-to-parse-post-data-in-node-js/
 ---
 
-When handling POST requests in Node.js, you need to read the incoming data stream and parse it. The approach varies depending on whether you’re using raw Node.js `http` module, Express, or another framework.
+When handling POST requests in Node.js, you need to read the incoming data stream and parse it. The approach varies depending on whether you're using raw Node.js `http` module, Express, or another framework.
 
 ## Using Express (Recommended)
 
@@ -46,7 +46,7 @@ app.post('/api/data', (req, res) => {
 
 ## Raw Node.js HTTP Module
 
-If you’re working with the core `http` module without Express, you’ll manually handle the stream:
+If you're working with the core `http` module without Express, you'll manually handle the stream:
 
 ``` javascript
 const http = require('http');
@@ -125,7 +125,7 @@ console.log(params.get('name'));
 
 ## Size Limits and Security
 
-Always set reasonable limits. Express’s built-in parsers default to 100KB for URL-encoded and 100KB for JSON. Increase only if needed:
+Always set reasonable limits. Express's built-in parsers default to 100KB for URL-encoded and 100KB for JSON. Increase only if needed:
 
 ``` javascript
 app.use(express.urlencoded({ 

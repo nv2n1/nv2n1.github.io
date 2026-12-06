@@ -10,13 +10,13 @@ canonical: /block-ads-in-wordpress-while-mobile-view/
 url: /block-ads-in-wordpress-while-mobile-view/
 ---
 
-When you wrap your WordPress site in a native Android app using WebView, Google’s AdSense policy prohibits serving those ads through the app wrapper. You need to hide AdSense on mobile views while keeping them on desktop, and ideally detect when your site is loaded inside a WebView to block ads there too. For other template-level tweaks, see [showing excerpts on archive pages](/excerpt-in-homepage-category-tag-and-author-pages-for-wordpress-theme-twenty-thriteen/).
+When you wrap your WordPress site in a native Android app using WebView, Google's AdSense policy prohibits serving those ads through the app wrapper. You need to hide AdSense on mobile views while keeping them on desktop, and ideally detect when your site is loaded inside a WebView to block ads there too. For other template-level tweaks, see [showing excerpts on archive pages](/excerpt-in-homepage-category-tag-and-author-pages-for-wordpress-theme-twenty-thriteen/).
 
 ## Detecting Mobile and WebView Context
 
-The `wp_is_mobile()` function works for basic mobile detection, but it won’t distinguish between a browser and a WebView wrapper. For better control, you need to detect the WebView User-Agent specifically.
+The `wp_is_mobile()` function works for basic mobile detection, but it won't distinguish between a browser and a WebView wrapper. For better control, you need to detect the WebView User-Agent specifically.
 
-Add this to your theme’s `functions.php`:
+Add this to your theme's `functions.php`:
 
 ``` php
 function is_webview_app() {
@@ -39,7 +39,7 @@ function should_show_adsense() {
 
 ## Method 1: Direct Theme Code
 
-If you’ve added AdSense code directly in your theme files (like `sidebar.php`, `single.php`, etc.), wrap the ads:
+If you've added AdSense code directly in your theme files (like `sidebar.php`, `single.php`, etc.), wrap the ads:
 
 ``` php
 <?php if ( should_show_adsense() ) : ?>
@@ -60,7 +60,7 @@ If you’ve added AdSense code directly in your theme files (like `sidebar.php`,
 
 For plugins like Advanced Ads, Mediavine, or AdThrive, check their settings first. Most modern ad plugins have built-in options to disable ads on mobile or specific conditions.
 
-If using a simpler plugin that doesn’t have mobile options, you can filter its output:
+If using a simpler plugin that doesn't have mobile options, you can filter its output:
 
 ``` php
 add_filter( 'the_content', function( $content ) {
@@ -105,7 +105,7 @@ If you use caching plugins, you **must** separate caches for mobile and desktop,
 **WP Super Cache:**
 
 - Go to Settings → WP Super Cache
-- Check “Cache mobile requests separately” under Advanced
+- Check "Cache mobile requests separately" under Advanced
 - This ensures mobile views get cached without ads
 
 **LiteSpeed Cache:**
@@ -117,7 +117,7 @@ Header set Cache-Control "private"
 
 **WP Rocket:**
 
-- Settings → Mobile → Check “Enable mobile cache”
+- Settings → Mobile → Check "Enable mobile cache"
 - This automatically handles mobile-specific caching
 
 **Cloudflare:**
@@ -155,7 +155,7 @@ body.no-ads .adsbygoogle {
 Test your WebView detection:
 
 - Use Chrome DevTools to spoof User-Agents
-- Test with actual Android WebView by loading your site in Android Studio’s WebView component
+- Test with actual Android WebView by loading your site in Android Studio's WebView component
 - Check browser console for any JavaScript errors loading ad code
 
 Combine server-side detection with caching optimization to ensure ads never serve through your app wrapper while maintaining monetization on web browsers.

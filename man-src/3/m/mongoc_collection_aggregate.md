@@ -4,7 +4,7 @@ name: "mongoc_collection_aggregate"
 section: "3"
 letter: "m"
 url: "/docs/linux/man/3-mongoc_collection_aggregate/"
-description: "mongoc_collection_aggregate() – This function shall execute an aggregation query on the underlying ‘collection’. The bson ‘pipeline’ is not validated, simply passed along as appropriate to the serv..."
+description: "mongoc_collection_aggregate() – This function shall execute an aggregation query on the underlying 'collection'. The bson 'pipeline' is not validated, simply passed along as appropriate to the serv..."
 ---
 
 <p>mongoc_collection_aggregate() &#8211; This function shall execute an aggregation query on the underlying &#8216;collection&#8217;. The bson &#8216;pipeline&#8217; is not validated, simply passed along as appropriate to the server. As such, compatibility and errors should be validated in the appropriate server documentation.</p>

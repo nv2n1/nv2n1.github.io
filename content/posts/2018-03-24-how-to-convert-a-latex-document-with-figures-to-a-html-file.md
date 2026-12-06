@@ -14,7 +14,7 @@ Converting LaTeX to HTML while preserving figures is essential when publishing t
 
 ## tex4ht (htlatex)
 
-tex4ht is the most reliable option for LaTeX documents with figures, math, and complex formatting. It’s part of the TeX Live distribution and available on all major platforms.
+tex4ht is the most reliable option for LaTeX documents with figures, math, and complex formatting. It's part of the TeX Live distribution and available on all major platforms.
 
 Install via package manager:
 
@@ -58,7 +58,7 @@ Common options:
 
 Standard `\includegraphics` commands convert automatically, but you may need to adjust based on figure format and location.
 
-If figures use PDF format and aren’t converting properly:
+If figures use PDF format and aren't converting properly:
 
 ``` bash
 # Convert PDF figures to PNG at high resolution
@@ -184,4 +184,4 @@ html/%.html: %.tex
 - tex4ht has limited TikZ support; convert TikZ to SVG or PDF first
 - Use `\immediate\write18` in TeX to externalize graphics
 
-tex4ht remains the practical standard for LaTeX-to-HTML conversion with figures. Choose Pandoc only if your document is simple and doesn’t rely on LaTeX-specific features.
+tex4ht remains the practical standard for LaTeX-to-HTML conversion with figures. Choose Pandoc only if your document is simple and doesn't rely on LaTeX-specific features.

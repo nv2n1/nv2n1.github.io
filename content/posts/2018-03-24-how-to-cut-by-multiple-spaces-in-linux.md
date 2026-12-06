@@ -10,7 +10,7 @@ canonical: /how-to-cut-by-multiple-spaces-in-linux/
 url: /how-to-cut-by-multiple-spaces-in-linux/
 ---
 
-When you’re processing text with varying amounts of whitespace between fields, the standard `cut` command falls short. Given input like this:
+When you're processing text with varying amounts of whitespace between fields, the standard `cut` command falls short. Given input like this:
 
     a b  c      d
 
@@ -32,7 +32,7 @@ To extract multiple fields, adjust the field range:
 echo "a b  c      d" | tr -s ' ' | cut -d ' ' -f 2-3
 ```
 
-This approach works well in pipelines and is efficient for large files, but remember it only handles space characters. If you need to handle tabs or other whitespace, you’ll need to adjust:
+This approach works well in pipelines and is efficient for large files, but remember it only handles space characters. If you need to handle tabs or other whitespace, you'll need to adjust:
 
 ``` bash
 echo "a b  c      d" | tr -s '[:space:]' ' ' | cut -d ' ' -f 2
@@ -82,7 +82,7 @@ When you assign a string with unquoted variable expansion to an array, bash auto
 
 ## Comparison
 
-For most use cases, **awk is your best choice**: it’s concise, handles any amount of whitespace, and is available on every Unix-like system. Use `tr` with `cut` if you’re already using `cut` for other operations in the same pipeline. Avoid `sed` regex approaches unless you need its specific features: they’re harder to maintain.
+For most use cases, **awk is your best choice**: it's concise, handles any amount of whitespace, and is available on every Unix-like system. Use `tr` with `cut` if you're already using `cut` for other operations in the same pipeline. Avoid `sed` regex approaches unless you need its specific features: they're harder to maintain.
 
 When processing large files repeatedly, test performance with `time` to see if the extra processing from `tr` adds meaningful overhead, but in practice the difference is negligible for typical workloads.
 

@@ -4,7 +4,7 @@ name: "collectd-threshold"
 section: "5"
 letter: "c"
 url: "/docs/linux/man/5-collectd-threshold/"
-description: "collectd-threshold – Documentation of collectd’s Threshold plugin"
+description: "collectd-threshold – Documentation of collectd's Threshold plugin"
 ---
 
 <p>collectd-threshold &#8211; Documentation of collectd&#8217;s Threshold plugin</p>

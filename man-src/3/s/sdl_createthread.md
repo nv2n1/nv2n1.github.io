@@ -4,7 +4,7 @@ name: "sdl_createthread"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-sdl_createthread/"
-description: "SDL_CreateThread – Creates a new thread of execution that shares its parent’s properties."
+description: "SDL_CreateThread – Creates a new thread of execution that shares its parent's properties."
 ---
 
 <p>SDL_CreateThread &#8211; Creates a new thread of execution that shares its parent&#8217;s properties.</p>

@@ -10,11 +10,11 @@ canonical: /how-to-install-musl-libc-on-linux-mint-17/
 url: /how-to-install-musl-libc-on-linux-mint-17/
 ---
 
-musl libc is a lightweight C library implementation that’s useful for creating statically-linked binaries, containerized applications, and embedded systems. It’s the standard C library in Alpine Linux and increasingly common in production environments.
+musl libc is a lightweight C library implementation that's useful for creating statically-linked binaries, containerized applications, and embedded systems. It's the standard C library in Alpine Linux and increasingly common in production environments.
 
 ## Installation from distribution repositories
 
-The simplest approach is installing musl from your distribution’s repositories:
+The simplest approach is installing musl from your distribution's repositories:
 
 ``` bash
 sudo apt update
@@ -77,7 +77,7 @@ Then reference it explicitly in your builds:
 
 **Option 2: Third-party PPAs (if available)**
 
-Some community maintainers publish updated musl packages, though availability varies. Check your distribution’s package search before relying on external sources.
+Some community maintainers publish updated musl packages, though availability varies. Check your distribution's package search before relying on external sources.
 
 ## Common use cases
 
@@ -112,7 +112,7 @@ musl-gcc -static -o app-musl app.c
 
 ## Troubleshooting
 
-If musl-gcc isn’t found after installation, ensure `/usr/bin` is in your PATH or use the full path to the binary. On systems with multiple libc implementations, explicitly pass the musl-gcc wrapper rather than relying on symlinks.
+If musl-gcc isn't found after installation, ensure `/usr/bin` is in your PATH or use the full path to the binary. On systems with multiple libc implementations, explicitly pass the musl-gcc wrapper rather than relying on symlinks.
 
 For compilation errors mentioning missing headers, verify musl-dev is installed:
 
@@ -120,7 +120,7 @@ For compilation errors mentioning missing headers, verify musl-dev is installed:
 dpkg -l | grep musl
 ```
 
-Some GNU extensions (like qsort_r) aren’t available in musl. Check the <a href="https://musl.libc.org/compatibility.html" rel="nofollow noopener" target="_blank">musl compatibility documentation</a> if code fails to compile.
+Some GNU extensions (like qsort_r) aren't available in musl. Check the <a href="https://musl.libc.org/compatibility.html" rel="nofollow noopener" target="_blank">musl compatibility documentation</a> if code fails to compile.
 
 ## Troubleshooting Common Issues
 

@@ -14,7 +14,7 @@ description: "llvm-exegesis – LLVM Machine Instruction Benchmark"
 <h2>DESCRIPTION</h2>
 <p> <code>llvm-exegesis</code> is a benchmarking tool that uses information available in LLVM to measure host machine instruction characteristics like latency, throughput, or port decomposition. </p>
 <p> Given an LLVM opcode name and a benchmarking mode, <code>llvm-exegesis</code> generates a code snippet that makes execution as serial (resp. as parallel) as possible so that we can measure the latency (resp. inverse throughput/uop decomposition) of the instruction. The code snippet is jitted and executed on the host subtarget. The time taken (resp. resource usage) is measured using hardware performance counters. The result is printed out as YAML to the standard output. </p>
-<p> The main goal of this tool is to automatically (in)validate the LLVM’s TableDef scheduling models. To that end, we also provide analysis of the results. </p>
+<p> The main goal of this tool is to automatically (in)validate the LLVM's TableDef scheduling models. To that end, we also provide analysis of the results. </p>
 <p> <code>llvm-exegesis</code> can also benchmark arbitrary user-provided code snippets.</p>
 <h2>EXAMPLE 1: BENCHMARKING INSTRUCTIONS</h2>
 <p> Assume you have an X86-64 machine. To measure the latency of a single instruction, run: </p>
@@ -54,12 +54,12 @@ $ llvm-exegesis -mode=latency -opcode-index=-1
 <pre>
 $ echo &quot;vzeroupper&quot; | llvm-exegesis -mode=uops -snippets-file=-
 </pre>
-<p> Real-life code snippets typically depend on registers or memory. <code>llvm-exegesis</code> checks the liveliness of registers (i.e. any register use has a corresponding def or is a “live in”). If your code depends on the value of some registers, you have two options:</p>
+<p> Real-life code snippets typically depend on registers or memory. <code>llvm-exegesis</code> checks the liveliness of registers (i.e. any register use has a corresponding def or is a "live in"). If your code depends on the value of some registers, you have two options:</p>
 <dl>
 <dt>&bull;</dt>
 <dd> Mark the register as requiring a definition. <code>llvm-exegesis</code> will automatically assign a value to the register. This can be done using the directive <i>LLVM-EXEGESIS-DEFREG &lt;reg name&gt; &lt;hex_value&gt;</i>, where <i>&lt;hex_value&gt;</i> is a bit pattern used to fill <i>&lt;reg_name&gt;</i>. If <i>&lt;hex_value&gt;</i> is smaller than the register width, it will be sign-extended.</dd>
 <dt>&bull;</dt>
-<dd> Mark the register as a “live in”. <code>llvm-exegesis</code> will benchmark using whatever value was in this registers on entry. This can be done using the directive <i>LLVM-EXEGESIS-LIVEIN &lt;reg name&gt;</i>. </dd>
+<dd> Mark the register as a "live in". <code>llvm-exegesis</code> will benchmark using whatever value was in this registers on entry. This can be done using the directive <i>LLVM-EXEGESIS-LIVEIN &lt;reg name&gt;</i>. </dd>
 <p> For example, the following code snippet depends on the values of XMM1 (which will be set by the tool) and the memory buffer passed in RDI (live in). </p>
 <pre>
 # LLVM-EXEGESIS-LIVEIN RDI
@@ -112,7 +112,7 @@ cluster_id,opcode_name,config,sched_class
 <p> <i>latency</i> mode can be make use of either RDTSC or LBR. <i>latency[LBR]</i> is only available on X86 (at least <i>Skylake</i>). To run in <i>latency</i> mode, a positive value must be specified for <i>x86-lbr-sample-period</i> and <i>–repetition-mode=loop</i>. </p>
 <p> In <i>analysis</i> mode, you also need to specify at least one of the <i>-analysis-clusters-output-file=</i> and <i>-analysis-inconsistencies-output-file=</i>.</p>
 <dt><code>-x86-lbr-sample-period=&lt;nBranches/sample&gt;</code></dt>
-<dd> Specify the LBR sampling period &#8211; how many branches before we take a sample. When a positive value is specified for this option and when the mode is <i>latency</i>, we will use LBRs for measuring. On choosing the “right” sampling period, a small value is preferred, but throttling could occur if the sampling is too frequent. A prime number should be used to avoid consistently skipping certain blocks.</dd>
+<dd> Specify the LBR sampling period &#8211; how many branches before we take a sample. When a positive value is specified for this option and when the mode is <i>latency</i>, we will use LBRs for measuring. On choosing the "right" sampling period, a small value is preferred, but throttling could occur if the sampling is too frequent. A prime number should be used to avoid consistently skipping certain blocks.</dd>
 <dt><code>-repetition-mode=[duplicate|loop|min]</code></dt>
 <dd> Specify the repetition mode. <i>duplicate</i> will create a large, straight line basic block with <i>num-repetitions</i> instructions (repeating the snippet <i>num-repetitions</i>/<i>snippet size</i> times). <i>loop</i> will, optionally, duplicate the snippet until the loop body contains at least <i>loop-body-size</i> instructions, and then wrap the result in a loop which will execute <i>num-repetitions</i> instructions (thus, again, repeating the snippet <i>num-repetitions</i>/<i>snippet size</i> times). The <i>loop</i> mode, especially with loop unrolling tends to better hide the effects of the CPU frontend on architectures that cache decoded instructions, but consumes a register for counting iterations. If performing an analysis over many opcodes, it may be best to instead use the <i>min</i> mode, which will run each other mode, and produce the minimal measured result.</dd>
 <dt><code>-num-repetitions=&lt;Number of repetitions&gt;</code></dt>
@@ -122,9 +122,9 @@ cluster_id,opcode_name,config,sched_class
 <dt><code>-max-configs-per-opcode=&lt;value&gt;</code></dt>
 <dd> Specify the maximum configurations that can be generated for each opcode. By default this is <i>1</i>, meaning that we assume that a single measurement is enough to characterize an opcode. This might not be true of all instructions: for example, the performance characteristics of the LEA instruction on X86 depends on the value of assigned registers and immediates. Setting a value of <i>-max-configs-per-opcode</i> larger than <i>1</i> allows <i>llvm-exegesis</i> to explore more configurations to discover if some register or immediate assignments lead to different performance characteristics.</dd>
 <dt><code>-benchmarks-file=&lt;/path/to/file&gt;</code></dt>
-<dd> File to read (<i>analysis</i> mode) or write (<i>latency</i>/<i>uops</i>/<i>inverse_throughput</i> modes) benchmark results. “-” uses stdin/stdout.</dd>
+<dd> File to read (<i>analysis</i> mode) or write (<i>latency</i>/<i>uops</i>/<i>inverse_throughput</i> modes) benchmark results. "-" uses stdin/stdout.</dd>
 <dt><code>-analysis-clusters-output-file=&lt;/path/to/file&gt;</code></dt>
-<dd> If provided, write the analysis clusters as CSV to this file. “-” prints to stdout. By default, this analysis is not run.</dd>
+<dd> If provided, write the analysis clusters as CSV to this file. "-" prints to stdout. By default, this analysis is not run.</dd>
 <dt><code>-analysis-inconsistencies-output-file=&lt;/path/to/file&gt;</code></dt>
 <dd> If non-empty, write inconsistencies found during analysis to this file. <i>&#8211;</i> prints to stdout. By default, this analysis is not run.</dd>
 <dt><code>-analysis-clustering=[dbscan,naive]</code></dt>

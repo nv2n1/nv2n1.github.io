@@ -10,7 +10,7 @@ canonical: /scanf-is-dangerous-but-what-is-the-reason/
 url: /scanf-is-dangerous-but-what-is-the-reason/
 ---
 
-The claim that `scanf` is dangerous gets thrown around frequently, but the reasons aren’t always clear. Most people point to `%s` causing buffer overflows and recommend `fgets` as the solution. That’s part of it, but not the core problem.
+The claim that `scanf` is dangerous gets thrown around frequently, but the reasons aren't always clear. Most people point to `%s` causing buffer overflows and recommend `fgets` as the solution. That's part of it, but not the core problem.
 
 The real issues with `scanf` break down into two categories: string handling and arithmetic input.
 
@@ -30,14 +30,14 @@ char buffer[10];
 scanf("%9s", buffer);  // Safe: reads at most 9 characters
 ```
 
-This works, but it’s easy to forget or get wrong. Using `fgets` is more explicit:
+This works, but it's easy to forget or get wrong. Using `fgets` is more explicit:
 
 ``` c
 char buffer[10];
 fgets(buffer, sizeof(buffer), stdin);
 ```
 
-So yes, `scanf` with `%s` is inconvenient and error-prone for string input. But this isn’t the core danger.
+So yes, `scanf` with `%s` is inconvenient and error-prone for string input. But this isn't the core danger.
 
 ## The Real Problem: Arithmetic Input
 
@@ -50,7 +50,7 @@ int value;
 scanf("%d", &value);  // User enters "abc"
 ```
 
-That `'a'` stays in the buffer. Your next `scanf` call will immediately fail trying to read it. This creates a cascade of failures that’s hard to recover from:
+That `'a'` stays in the buffer. Your next `scanf` call will immediately fail trying to read it. This creates a cascade of failures that's hard to recover from:
 
 ``` c
 int a, b;
@@ -59,7 +59,7 @@ scanf("%d", &b);      // This fails immediately without reading
 // Now you have unread input in the stream
 ```
 
-Unlike `gets`, `scanf` doesn’t overflow buffers. Unlike `fgets`, it can’t be used safely for arbitrary input validation. The real problem is that `scanf` is **designed for predictable, well-formatted input**, not user input.
+Unlike `gets`, `scanf` doesn't overflow buffers. Unlike `fgets`, it can't be used safely for arbitrary input validation. The real problem is that `scanf` is **designed for predictable, well-formatted input**, not user input.
 
 ## What Should You Use Instead?
 
@@ -113,7 +113,7 @@ if (std::cin >> value) {
 
 ## Bottom Line
 
-`scanf` isn’t inherently broken for strings: you can use `%Ns` safely with a width specifier. The fundamental issue is that it was designed for predictable input and provides no clean way to handle parse failures or unexpected input formats. For interactive user input, `fgets` with `strtol`/`strtod` or C++ streams give you the control and error handling you actually need.
+`scanf` isn't inherently broken for strings: you can use `%Ns` safely with a width specifier. The fundamental issue is that it was designed for predictable input and provides no clean way to handle parse failures or unexpected input formats. For interactive user input, `fgets` with `strtol`/`strtod` or C++ streams give you the control and error handling you actually need.
 
 ## 2026 Comprehensive Guide: Best Practices
 

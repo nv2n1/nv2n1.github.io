@@ -10,16 +10,16 @@ canonical: /how-to-change-another-process-environment-variable-in-linux/
 url: /how-to-change-another-process-environment-variable-in-linux/
 ---
 
-Each process on Linux has its own environment variable namespace. While normally isolated, there are scenarios where you might need to modify a running process’s environment: usually for debugging, testing, or dynamic configuration changes.
+Each process on Linux has its own environment variable namespace. While normally isolated, there are scenarios where you might need to modify a running process's environment: usually for debugging, testing, or dynamic configuration changes.
 
-The standard approach uses GDB’s ability to call functions within a running process. This works by attaching GDB to the target process and invoking `putenv()` directly in the process’s memory space.
+The standard approach uses GDB's ability to call functions within a running process. This works by attaching GDB to the target process and invoking `putenv()` directly in the process's memory space.
 
 ## Prerequisites and Limitations
 
 Before attempting this method, understand its constraints:
 
-- **Requires root access** (via `sudo`) to attach to processes you don’t own
-- **Only affects environment variables not yet cached**: if the application or its libraries have already read and cached an environment variable, the change won’t be visible to code using the cached value
+- **Requires root access** (via `sudo`) to attach to processes you don't own
+- **Only affects environment variables not yet cached**: if the application or its libraries have already read and cached an environment variable, the change won't be visible to code using the cached value
 - **Stops the process during attachment**: execution pauses while GDB is attached
 - **GDB must be installed**: some minimal containers or hardened systems may not have it available
 - **Works best on dynamically-linked binaries**: statically-linked binaries with inlined stdlib functions may not respond as expected
@@ -45,7 +45,7 @@ The procedure is straightforward:
 
 ## Practical Example
 
-Here’s a complete demonstration. First, create a test program that continuously reads an environment variable:
+Here's a complete demonstration. First, create a test program that continuously reads an environment variable:
 
 ``` cpp
 #include <cstdlib>
@@ -100,7 +100,7 @@ The original process resumes execution and now outputs:
 
 ## Why Changes May Not Take Effect
 
-If you modify an environment variable but the process doesn’t reflect the change, the application has likely cached the value. Common scenarios:
+If you modify an environment variable but the process doesn't reflect the change, the application has likely cached the value. Common scenarios:
 
 - **Early initialization caching**: Configuration libraries like `dotenv` or `python-decouple` read environment variables at startup and store them in memory
 - **Library caching**: Language runtimes (Python, Node.js, Java) may cache `os.environ`, `process.env`, or similar structures
@@ -112,7 +112,7 @@ To verify whether a change took effect, check if the application actually calls 
 $ sudo strace -p 52824 -e trace=getenv
 ```
 
-If you don’t see `getenv` calls after modifying the environment, the application is using a cached value and this technique won’t help.
+If you don't see `getenv` calls after modifying the environment, the application is using a cached value and this technique won't help.
 
 ## Alternative Approaches
 

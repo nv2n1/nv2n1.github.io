@@ -4,7 +4,7 @@ name: "zzip_open_shared_io"
 section: "3"
 letter: "z"
 url: "/docs/linux/man/3-zzip_open_shared_io/"
-description: "zzip_open, zzip_open_ext_io, zzip_open_shared_io – …"
+description: "zzip_open, zzip_open_ext_io, zzip_open_shared_io – ..."
 ---
 
 <p>zzip_open, zzip_open_ext_io, zzip_open_shared_io &#8211; &#8230;</p>

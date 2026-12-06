@@ -10,7 +10,7 @@ description: "dh_gencontrol – generate and install control file"
 
 <p> dh_gencontrol &#8211; generate and install control file </p>
 <h2>SYNOPSIS</h2>
-<p> <code>dh_gencontrol</code> [<i>debhelper options</i>] [<code>&#8212;</code> <i>params</i>]</p>
+<p> <code>dh_gencontrol</code> [<i>debhelper options</i>] [<code>&#8212;</code> <i>params</i>]</p>
 <h2>DESCRIPTION</h2>
 <p> <code>dh_gencontrol</code> is a debhelper program that is responsible for generating control files, and installing them into the <i></i><i>DEBIAN</i><i></i> directory with the proper permissions. </p>
 <p> This program is merely a wrapper around <i><a href="/docs/linux/man/1-dpkg-gencontrol/">dpkg-gencontrol</a></i>(1), which calls it once for each package being acted on (plus related dbgsym packages), and passes in some additional useful flags. </p>

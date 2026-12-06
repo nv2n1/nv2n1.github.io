@@ -85,7 +85,7 @@ lsblk
 ls -l /dev/xvdb
 ```
 
-If the device doesn’t appear immediately, check dmesg on both Dom0 and the guest for errors.
+If the device doesn't appear immediately, check dmesg on both Dom0 and the guest for errors.
 
 ## Detaching Disks
 
@@ -114,7 +114,7 @@ This shows both the frontend device name (in the guest) and backend identifier.
 
 ## Persistence Across Reboots
 
-Dynamic attachment does not persist across DomU reboots. To make the attachment permanent, add it to the DomU’s configuration file (usually in `/etc/xen/vm-228.cfg` or `/etc/xen/vm-228`):
+Dynamic attachment does not persist across DomU reboots. To make the attachment permanent, add it to the DomU's configuration file (usually in `/etc/xen/vm-228.cfg` or `/etc/xen/vm-228`):
 
     disk = [ 'phy:vg_xen/vm-228-large,xvdb,w' ]
 

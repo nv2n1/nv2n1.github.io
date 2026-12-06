@@ -4,7 +4,7 @@ name: "ntfsinfo"
 section: "8"
 letter: "n"
 url: "/docs/linux/man/8-ntfsinfo/"
-description: "ntfsinfo – dump a file’s attributes"
+description: "ntfsinfo – dump a file's attributes"
 ---
 
 <p>ntfsinfo &#8211; dump a file&#8217;s attributes</p>

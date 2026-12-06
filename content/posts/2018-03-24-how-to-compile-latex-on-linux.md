@@ -142,7 +142,7 @@ pdflatex document.tex
 
 ### Memory Issues with Large Documents
 
-For documents with many images or complex graphics, increase TeX’s memory:
+For documents with many images or complex graphics, increase TeX's memory:
 
 ``` bash
 pdflatex -interaction=nonstopmode --extra-mem-bot=10000000 document.tex
@@ -156,7 +156,7 @@ Verify fonts are installed on your system:
 fc-list | grep "Font Name"
 ```
 
-Specify fonts explicitly in your document’s preamble:
+Specify fonts explicitly in your document's preamble:
 
 ``` latex
 \usepackage{fontspec}

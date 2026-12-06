@@ -238,7 +238,7 @@ description: "koi8-u – Ukrainian character set encoded in octal, decimal, and 
 <td>232</td>
 <td>154</td>
 <td>9A</td>
-<td ALIGN=center> </td>
+<td ALIGN=center> </td>
 <td>NO-BREAK SPACE
 </td>
 </tr>

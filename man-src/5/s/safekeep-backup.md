@@ -4,7 +4,7 @@ name: "safekeep-backup"
 section: "5"
 letter: "s"
 url: "/docs/linux/man/5-safekeep-backup/"
-description: "safekeep.backup – Configuration file for a ‘"
+description: "safekeep.backup – Configuration file for a '"
 ---
 
 <p>safekeep.backup &#8211; Configuration file for a &#8216;</p>

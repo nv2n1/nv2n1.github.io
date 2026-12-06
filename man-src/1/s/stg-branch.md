@@ -5,7 +5,7 @@ name: "stg-branch"
 section: "1"
 letter: "s"
 url: "/docs/linux/man/1-stg-branch/"
-description: "stg-branch – Branch operations: switch, list, create, rename, delete, …"
+description: "stg-branch – Branch operations: switch, list, create, rename, delete, ..."
 ---
 
 <p> stg-branch &#8211; Branch operations: switch, list, create, rename, delete, &#8230; </p>

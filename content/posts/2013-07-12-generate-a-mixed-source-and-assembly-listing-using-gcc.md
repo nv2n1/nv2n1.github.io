@@ -27,7 +27,7 @@ The `-S` flag intermixes source code (from `-g` symbols) with disassembly. For C
 objdump -SC binary > listing.txt
 ```
 
-To use Intel syntax instead of AT&T (GCC’s default):
+To use Intel syntax instead of AT&T (GCC's default):
 
 ``` bash
 objdump -S -M intel binary > listing.txt
@@ -35,7 +35,7 @@ objdump -S -M intel binary > listing.txt
 
 This approach is cleaner than older methods because it separates compilation from listing generation, making it easier to work with existing binaries and avoiding the complexity of passing assembler flags.
 
-## Using GCC’s Assembler Flags (Alternative)
+## Using GCC's Assembler Flags (Alternative)
 
 If you need to generate listings during compilation, use the `-Wa,-adhln` flags:
 
@@ -121,7 +121,7 @@ int main()
 }
 ```
 
-The combined listing shows each function’s prologue and epilogue (stack frame setup/teardown) aligned with their source lines, making it easy to understand calling conventions and register allocation decisions.
+The combined listing shows each function's prologue and epilogue (stack frame setup/teardown) aligned with their source lines, making it easy to understand calling conventions and register allocation decisions.
 
 ## Comparing Optimization Levels
 
@@ -138,7 +138,7 @@ gcc -g -O3 source.c -o binary_O3
 objdump -S binary_O3 > opt3.txt
 ```
 
-At `-O0`, you’ll see obvious one-to-one source-to-instruction mapping. At `-O2` and `-O3`, the compiler reorders instructions, eliminates dead code, inlines functions, and restructures loops: sometimes making single source lines compile to dozens of instructions or disappear entirely.
+At `-O0`, you'll see obvious one-to-one source-to-instruction mapping. At `-O2` and `-O3`, the compiler reorders instructions, eliminates dead code, inlines functions, and restructures loops: sometimes making single source lines compile to dozens of instructions or disappear entirely.
 
 ## Filtering Large Outputs
 
@@ -154,7 +154,7 @@ Or use awk to print lines around a specific function:
 objdump -S binary | awk '/^[0-9a-f]* </ && !/my_function>/ && f {exit} /<my_function>:/ {f=1} f' | head -n 50
 ```
 
-To extract and save a function’s assembly:
+To extract and save a function's assembly:
 
 ``` bash
 objdump -S binary | awk '/^[0-9a-f]* </ && !/target_function>/ && f {exit} /<target_function>:/ {f=1} f' > function.asm
@@ -170,18 +170,18 @@ Each non-empty line contains:
 - **Operands**: Registers, memory addresses, or immediate values
 - **Source line**: (if available) The corresponding source code line
 
-CFI directives (`.cfi_*`) encode call frame information for stack unwinding. These aren’t executable code but are used by debuggers (GDB, LLDB) and exception handling mechanisms (libunwind) to traverse the stack correctly during debugging or unwinding exceptions.
+CFI directives (`.cfi_*`) encode call frame information for stack unwinding. These aren't executable code but are used by debuggers (GDB, LLDB) and exception handling mechanisms (libunwind) to traverse the stack correctly during debugging or unwinding exceptions.
 
 ## Architecture Considerations
 
-Assembly output is architecture-specific. The examples above use x86-64 with AT&T syntax (GCC’s default). On other architectures, instruction names and register conventions differ:
+Assembly output is architecture-specific. The examples above use x86-64 with AT&T syntax (GCC's default). On other architectures, instruction names and register conventions differ:
 
 - **ARM**: `ldr`, `str`, `bl` instead of `movl`, `call`
 - **ARM64 (AArch64)**: `ldr`, `str`, `bl` with 64-bit registers
 - **RISC-V**: `addi`, `sw`, `jal` with different register naming
 - **PowerPC**: Different register conventions and instruction formats
 
-Check your target architecture’s instruction set documentation for specific details. Force Intel syntax with:
+Check your target architecture's instruction set documentation for specific details. Force Intel syntax with:
 
 ``` bash
 objdump -S -M intel binary > listing.txt
@@ -216,4 +216,4 @@ Combine mixed listings with a debugger for efficient analysis:
 5.  Step through assembly while viewing the source-instruction correlation
 6.  Compare behavior at different optimization levels to spot compiler-related issues
 
-Mixed source-assembly listings are invaluable for understanding compiler behavior, optimizing hot code paths, debugging low-level issues, and reverse-engineering binaries where source isn’t available.
+Mixed source-assembly listings are invaluable for understanding compiler behavior, optimizing hot code paths, debugging low-level issues, and reverse-engineering binaries where source isn't available.

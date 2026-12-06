@@ -90,7 +90,7 @@ description: "cpupower-monitor – Report processor frequency and idle statistic
 <p> cpupower monitor cat /dev/zero &gt;/dev/null </p>
 <p> Does not work as expected, because the measured output is redirected to /dev/null. This could get workarounded by putting the line into an own, tiny shell script. Hit CTRL-c to terminate the command and get the measure output displayed. </p>
 <h2>REFERENCES</h2>
-<p> &quot;BIOS and Kernel Developer’s Guide (BKDG) for AMD Family 14h Processors&quot; <a rel="nofollow" href="http://support.amd.com/us/Processor_TechDocs/43170.pdf">http://support.amd.com/us/Processor_TechDocs/43170.pdf</a> </p>
+<p> &quot;BIOS and Kernel Developer's Guide (BKDG) for AMD Family 14h Processors&quot; <a rel="nofollow" href="http://support.amd.com/us/Processor_TechDocs/43170.pdf">http://support.amd.com/us/Processor_TechDocs/43170.pdf</a> </p>
 <p> &quot;Intel® Turbo Boost Technology in Intel® Core&#x2122; Microarchitecture (Nehalem) Based Processors&quot; <a rel="nofollow" href="http://download.intel.com/design/processor/applnots/320354.pdf">http://download.intel.com/design/processor/applnots/320354.pdf</a> </p>
 <p> &quot;Intel® 64 and IA-32 Architectures Software Developer&#8217;s Manual Volume 3B: System Programming Guide&quot; <a rel="nofollow" href="http://www.intel.com/products/processor/manuals">http://www.intel.com/products/processor/manuals</a> </p>
 <h2>FILES</h2>

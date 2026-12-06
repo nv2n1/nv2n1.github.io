@@ -5,7 +5,7 @@ name: "libssh2_session_abstract"
 section: "3"
 letter: "l"
 url: "/docs/linux/man/3-libssh2_session_abstract/"
-description: "libssh2_session_abstract – return a pointer to a session’s abstract pointer"
+description: "libssh2_session_abstract – return a pointer to a session's abstract pointer"
 ---
 
 <p> libssh2_session_abstract &#8211; return a pointer to a session&#8217;s abstract pointer</p>

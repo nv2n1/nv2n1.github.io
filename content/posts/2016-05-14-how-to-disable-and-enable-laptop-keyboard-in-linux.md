@@ -10,17 +10,17 @@ canonical: /how-to-disable-and-enable-laptop-keyboard-in-linux/
 url: /how-to-disable-and-enable-laptop-keyboard-in-linux/
 ---
 
-When you dock a laptop with an external USB keyboard, the built-in keyboard becomes a nuisance: it’s too easy to brush keys while typing and trigger unwanted input. Rather than disabling the keyboard at the BIOS level or physically disconnecting it, you can use the `xinput` tool to disable and re-enable it from within your Linux session.
+When you dock a laptop with an external USB keyboard, the built-in keyboard becomes a nuisance: it's too easy to brush keys while typing and trigger unwanted input. Rather than disabling the keyboard at the BIOS level or physically disconnecting it, you can use the `xinput` tool to disable and re-enable it from within your Linux session.
 
 ## Prerequisites
 
-You’ll need:
+You'll need:
 
 - `xinput` installed (included by default on most X11 desktop environments)
 - An external USB keyboard connected before disabling the laptop keyboard
 - Access to a terminal or SSH session to re-enable if needed
 
-If `xinput` isn’t installed, grab it from your distro’s repos:
+If `xinput` isn't installed, grab it from your distro's repos:
 
 ``` bash
 # Debian/Ubuntu
@@ -41,7 +41,7 @@ First, list all input devices to identify your laptop keyboard:
 xinput list
 ```
 
-You’ll see output like this:
+You'll see output like this:
 
     ⎡ Virtual core pointer                      id=2    [master pointer  (3)]
     ⎜ ↳ Virtual core XTEST pointer                  id=4    [slave pointer   (2)]
@@ -69,13 +69,13 @@ To disable the laptop keyboard, detach it from the master keyboard device:
 xinput float <ID>
 ```
 
-Replace `<ID>` with your laptop keyboard’s ID. For example:
+Replace `<ID>` with your laptop keyboard's ID. For example:
 
 ``` bash
 xinput float 10
 ```
 
-The `float` command detaches the device from its master, effectively disabling it. You should immediately stop receiving input from the laptop keyboard. Test by pressing keys: they won’t register.
+The `float` command detaches the device from its master, effectively disabling it. You should immediately stop receiving input from the laptop keyboard. Test by pressing keys: they won't register.
 
 ## Re-enabling the Keyboard
 
@@ -153,9 +153,9 @@ You can bind these scripts to keyboard shortcuts in your desktop environment for
 
 - The master keyboard device ID is usually `3`, but verify with `xinput list` if the re-enable script fails.
 - Changes persist only during your X11 session. Rebooting resets everything.
-- If you disable the keyboard without an external keyboard connected, you’ll need to SSH in or restart to recover.
+- If you disable the keyboard without an external keyboard connected, you'll need to SSH in or restart to recover.
 - Some hybrid-sleep or hibernation events may require you to run the disable script again after resuming.
 
 ## Alternatives
 
-If you prefer permanent solutions, check your laptop’s BIOS settings: many allow disabling internal keyboards entirely. Alternatively, use your desktop environment’s accessibility settings under “Physical Keyboard” if available, though `xinput` is more reliable and reversible.
+If you prefer permanent solutions, check your laptop's BIOS settings: many allow disabling internal keyboards entirely. Alternatively, use your desktop environment's accessibility settings under "Physical Keyboard" if available, though `xinput` is more reliable and reversible.

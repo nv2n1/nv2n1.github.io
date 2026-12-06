@@ -20,13 +20,13 @@ First, verify whether your adapter is recognized:
 lsusb | grep -i realtek
 ```
 
-If nothing appears, the driver isn’t loaded. Check if the kernel module exists:
+If nothing appears, the driver isn't loaded. Check if the kernel module exists:
 
 ``` bash
 modprobe -n rtl8188eu 2>&1
 ```
 
-If this returns an error, you’ll need to compile the driver.
+If this returns an error, you'll need to compile the driver.
 
 ## Install build dependencies
 
@@ -103,7 +103,7 @@ echo "rtl8188eu" | sudo tee /etc/modules-load.d/rtl8188eu.conf
 
 If the driver fails to compile, check for known issues with your kernel version in the GitHub repository. Some older kernel versions have compatibility problems.
 
-If the interface appears but doesn’t connect, you may need to install firmware:
+If the interface appears but doesn't connect, you may need to install firmware:
 
 ``` bash
 sudo dnf install linux-firmware
@@ -115,7 +115,7 @@ If you encounter persistent issues with unstable connections, consider:
 - Building against the latest kernel-devel package
 - Checking system logs: `sudo journalctl -u systemd-udevd -f`
 - Testing with `iw` commands instead of older `iwconfig` for debugging
-- Updating the driver source if you’re several commits behind
+- Updating the driver source if you're several commits behind
 
 For ongoing issues, monitor the <a href="https://github.com/lwfinger/rtl8188eu" rel="nofollow noopener" target="_blank">lwfinger/rtl8188eu GitHub repository</a> for bug reports matching your kernel version and platform.
 

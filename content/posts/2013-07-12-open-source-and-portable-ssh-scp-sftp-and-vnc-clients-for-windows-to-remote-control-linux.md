@@ -10,11 +10,11 @@ canonical: /open-source-and-portable-ssh-scp-sftp-and-vnc-clients-for-windows-to
 url: /open-source-and-portable-ssh-scp-sftp-and-vnc-clients-for-windows-to-remote-control-linux/
 ---
 
-**PuTTY** remains a solid choice for SSH access from Windows. It’s lightweight, portable (no installation required), and handles key-based authentication well. Download the `.exe` version for portability.
+**PuTTY** remains a solid choice for SSH access from Windows. It's lightweight, portable (no installation required), and handles key-based authentication well. Download the `.exe` version for portability.
 
-For a more modern terminal experience, **Git Bash** (included with Git for Windows) gives you native OpenSSH on Windows. If you’re on Windows 10+, the built-in OpenSSH client (`ssh` command in PowerShell or Command Prompt) is production-ready and worth using first before reaching for third-party tools.
+For a more modern terminal experience, **Git Bash** (included with Git for Windows) gives you native OpenSSH on Windows. If you're on Windows 10+, the built-in OpenSSH client (`ssh` command in PowerShell or Command Prompt) is production-ready and worth using first before reaching for third-party tools.
 
-**MobaXterm** is another option if you need an all-in-one solution with X11 forwarding, though it’s heavier than PuTTY.
+**MobaXterm** is another option if you need an all-in-one solution with X11 forwarding, though it's heavier than PuTTY.
 
 ## SCP and SFTP Clients
 
@@ -33,7 +33,7 @@ sftp user@remote
 
 **TightVNC** is lightweight and portable, making it suitable for restricted Windows environments where you lack admin rights.
 
-**RealVNC Viewer** (free but not open source) handles special keys like Alt+Tab better than some alternatives. It’s also portable.
+**RealVNC Viewer** (free but not open source) handles special keys like Alt+Tab better than some alternatives. It's also portable.
 
 **UltraVNC** is another open-source option with good performance and support for compression.
 

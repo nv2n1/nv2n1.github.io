@@ -10,21 +10,21 @@ canonical: /how-to-disable-auto-mounting-on-linux-mint-cinnamon/
 url: /how-to-disable-auto-mounting-on-linux-mint-cinnamon/
 ---
 
-Linux Mint’s Cinnamon desktop automatically mounts removable media like USB drives and external hard drives by default. If you prefer manual control over when and how storage devices are mounted, you can disable this behavior through Nemo, the Cinnamon file manager.
+Linux Mint's Cinnamon desktop automatically mounts removable media like USB drives and external hard drives by default. If you prefer manual control over when and how storage devices are mounted, you can disable this behavior through Nemo, the Cinnamon file manager.
 
 ## Disable Auto-Mounting via Nemo Preferences
 
-The simplest approach is to configure Nemo’s mounting behavior directly:
+The simplest approach is to configure Nemo's mounting behavior directly:
 
 1.  Open **Nemo** (the file manager)
 2.  Click **Edit** in the menu bar
 3.  Select **Preferences**
 4.  Navigate to the **Behavior** tab
-5.  Look for the **“Automatically mount removable media”** option and uncheck it
-6.  Also uncheck **“Automatically open a folder when media is inserted”** if you want to prevent automatic folder windows from opening
+5.  Look for the **"Automatically mount removable media"** option and uncheck it
+6.  Also uncheck **"Automatically open a folder when media is inserted"** if you want to prevent automatic folder windows from opening
 7.  Close the preferences window
 
-After this change, USB drives and other removable media will no longer mount automatically when connected. You’ll need to right-click the device in Nemo’s sidebar and select **“Mount”** when you want to access it.
+After this change, USB drives and other removable media will no longer mount automatically when connected. You'll need to right-click the device in Nemo's sidebar and select **"Mount"** when you want to access it.
 
 ## Alternative: Disable via systemd and udisks
 
@@ -49,7 +49,7 @@ This method persists across desktop environment changes and affects mounting beh
 
 ## Verify the Changes
 
-To confirm auto-mounting is disabled, connect a USB drive and verify it doesn’t appear in Nemo’s sidebar or doesn’t automatically mount. You can check mount status manually:
+To confirm auto-mounting is disabled, connect a USB drive and verify it doesn't appear in Nemo's sidebar or doesn't automatically mount. You can check mount status manually:
 
 ``` bash
 lsblk
@@ -61,10 +61,10 @@ This command shows all block devices and their mount points. If your USB drive a
 
 To restore the default behavior, simply reverse these steps:
 
-- In Nemo: Edit → Preferences → Behavior → check “Automatically mount removable media” again
+- In Nemo: Edit → Preferences → Behavior → check "Automatically mount removable media" again
 - Via systemd: Set `AutoMount=true` in `/etc/udisks2/udisks2.conf` and restart udisks2
 
-Note that if you’re using other file managers like Nautilus (GNOME Files) or Dolphin (KDE), they have their own auto-mount settings in their respective preferences dialogs.
+Note that if you're using other file managers like Nautilus (GNOME Files) or Dolphin (KDE), they have their own auto-mount settings in their respective preferences dialogs.
 
 ## Related Linux Commands
 

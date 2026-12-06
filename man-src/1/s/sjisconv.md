@@ -5,7 +5,7 @@ name: "sjisconv"
 section: "1"
 letter: "s"
 url: "/docs/linux/man/1-sjisconv/"
-description: "sjisconv – convert a TeX document in SJIS encoding into `preprocessed’ form."
+description: "sjisconv – convert a TeX document in SJIS encoding into `preprocessed' form."
 ---
 
 <p> sjisconv &#8211; convert a TeX document in SJIS encoding into `preprocessed&#8217; form. </p>

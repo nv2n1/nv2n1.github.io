@@ -10,7 +10,7 @@ canonical: /add-via-to-the-tweet-button-of-addthis-share/
 url: /add-via-to-the-tweet-button-of-addthis-share/
 ---
 
-AddThis provides social sharing buttons for websites. If you’re using the AddThis Tweet button and want to add a `via` parameter (to attribute tweets to a specific Twitter account), here’s how to configure it.
+AddThis provides social sharing buttons for websites. If you're using the AddThis Tweet button and want to add a `via` parameter (to attribute tweets to a specific Twitter account), here's how to configure it.
 
 ## AddThis Tweet Button with via Parameter
 
@@ -30,7 +30,7 @@ Modify the AddThis button configuration to include the `tw:via` attribute:
 </div>
 ```
 
-The `tw:via` attribute adds “via @YourTwitterHandle” to the pre-filled tweet text. The `tw:related` attribute suggests an additional account to follow after tweeting.
+The `tw:via` attribute adds "via @YourTwitterHandle" to the pre-filled tweet text. The `tw:related` attribute suggests an additional account to follow after tweeting.
 
 ## Additional Tweet Button Attributes
 
@@ -43,9 +43,9 @@ AddThis supports several Twitter-specific attributes:
 - `tw:count="horizontal|vertical|none"`: Count box position
 - `tw:lang="en"`: Language for the tweet button interface
 
-## Using Twitter’s Native Share Button
+## Using Twitter's Native Share Button
 
-If you don’t need AddThis’s analytics or other sharing platforms, Twitter provides a native share button with simpler configuration:
+If you don't need AddThis's analytics or other sharing platforms, Twitter provides a native share button with simpler configuration:
 
 ```wp-block-code
 <a href="https://twitter.com/intent/tweet?via=YourHandle&text=Check+this+out&url=https://example.com"
@@ -77,18 +77,18 @@ Parameters for the intent URL:
 
 ## AddThis Alternatives (2026)
 
-AddThis was shut down by Oracle in May 2023. If you’re still using AddThis code, it no longer works. Here are modern alternatives:
+AddThis was shut down by Oracle in May 2023. If you're still using AddThis code, it no longer works. Here are modern alternatives:
 
 - **ShareThis**: Similar sharing widget, free tier available
 - **AddToAny**: Lightweight sharing buttons with wide platform support
-- **Native share buttons**: Use each platform’s official button (best performance)
+- **Native share buttons**: Use each platform's official button (best performance)
 - **Web Share API**: Browser-native sharing dialog for mobile: `navigator.share({title, text, url})`
 
 For most sites in 2026, using native platform buttons or the Web Share API provides better performance and privacy than third-party sharing widgets.
 
 ## Implementing Web Share API
 
-The modern approach to sharing on the web uses the browser’s native sharing dialog:
+The modern approach to sharing on the web uses the browser's native sharing dialog:
 
 ```wp-block-code
 // Check if Web Share API is supported
@@ -107,7 +107,7 @@ if (navigator.share) {
 }
 ```
 
-Browser support is excellent in 2026: all major mobile browsers and most desktop browsers support it. For browsers that don’t, provide a clipboard fallback.
+Browser support is excellent in 2026: all major mobile browsers and most desktop browsers support it. For browsers that don't, provide a clipboard fallback.
 
 ## Migrating from AddThis
 

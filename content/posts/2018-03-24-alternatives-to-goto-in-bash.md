@@ -10,7 +10,7 @@ canonical: /alternatives-to-goto-in-bash/
 url: /alternatives-to-goto-in-bash/
 ---
 
-Bash doesn’t have a goto statement, and that’s intentional. The language is designed to encourage cleaner control flow patterns that are easier to debug and maintain. When you feel the urge to jump around in your script, there’s almost always a better approach.
+Bash doesn't have a goto statement, and that's intentional. The language is designed to encourage cleaner control flow patterns that are easier to debug and maintain. When you feel the urge to jump around in your script, there's almost always a better approach.
 
 ## Functions and Early Return
 
@@ -209,7 +209,7 @@ Each step returns early on failure, with cleanup handled at that point.
 
 ## Avoiding eval-Based Workarounds
 
-Older code sometimes uses `eval` to simulate goto with dynamically generated code. Don’t do this:
+Older code sometimes uses `eval` to simulate goto with dynamically generated code. Don't do this:
 
 ``` bash
 # Anti-pattern - avoid

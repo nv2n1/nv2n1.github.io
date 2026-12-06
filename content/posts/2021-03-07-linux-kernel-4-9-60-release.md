@@ -29,17 +29,17 @@ The fix removes buggy special-case code and delegates to the more robust `split_
 
 **eCryptfs revoked key dereference fix**
 
-The eCryptfs subsystem failed to validate that authentication token keys weren’t revoked before dereferencing their payloads. A revoked key has a NULL payload, and though `request_key()` skips revoked keys, a race window existed where keys could be revoked before acquisition of the key semaphore. The fix adds a NULL payload check in `ecryptfs_get_key_payload_data()` and returns `-EKEYREVOKED` on failure.
+The eCryptfs subsystem failed to validate that authentication token keys weren't revoked before dereferencing their payloads. A revoked key has a NULL payload, and though `request_key()` skips revoked keys, a race window existed where keys could be revoked before acquisition of the key semaphore. The fix adds a NULL payload check in `ecryptfs_get_key_payload_data()` and returns `-EKEYREVOKED` on failure.
 
 ### Input Device and HID Fixes
 
 **Input: gtco out-of-bounds access**
 
-The Wacom gtco device driver’s `parse_hid_report_descriptor()` had an insufficient bounds check in its main loop. While checking `i < length` for single-byte reads, the loop body attempted multi-byte reads without verifying sufficient buffer space remained, causing out-of-bounds memory access.
+The Wacom gtco device driver's `parse_hid_report_descriptor()` had an insufficient bounds check in its main loop. While checking `i < length` for single-byte reads, the loop body attempted multi-byte reads without verifying sufficient buffer space remained, causing out-of-bounds memory access.
 
 **Input: elan_i2c ACPI table expansion**
 
-Added ELAN0611 device ID to the elan_i2c driver’s ACPI match table to support Lenovo IdeaPad 320-15IKB and IdeaPad 520 touchpads that were previously unrecognized.
+Added ELAN0611 device ID to the elan_i2c driver's ACPI match table to support Lenovo IdeaPad 320-15IKB and IdeaPad 520 touchpads that were previously unrecognized.
 
 **ALSA: hda/realtek ALC236/ALC3204 support**
 
@@ -49,7 +49,7 @@ Added initial codec support for Realtek ALC236 and ALC3204 audio codecs with pro
 
 **fuse: READDIRPLUS entry skipping**
 
-When fuse’s READDIRPLUS implementation encountered a signal interrupting directory enumeration, it incorrectly updated the directory position context after a failed `dir_emit()`, causing the subsequent read to skip one directory entry. The fix ensures context position only advances on successful directory entry emission.
+When fuse's READDIRPLUS implementation encountered a signal interrupting directory enumeration, it incorrectly updated the directory position context after a failed `dir_emit()`, causing the subsequent read to skip one directory entry. The fix ensures context position only advances on successful directory entry emission.
 
 **SCSI sg driver off-by-one**
 
@@ -57,7 +57,7 @@ A previous fix for an off-by-one error in `sg_fill_request_table()` was accident
 
 **zfcp storage adapter recovery race**
 
-The zfcp Fibre Channel driver’s error recovery code accessed uninitialized parent pointers in `zfcp_erp_action` structures during recovery trace logging. When fresh zfcp objects were added to parent lists, accessing their erp_action fields before the first recovery enqueue could dereference NULL pointers. The fix initializes all parent pointers immediately upon `zfcp_erp_action` initialization, before the container object becomes externally accessible.
+The zfcp Fibre Channel driver's error recovery code accessed uninitialized parent pointers in `zfcp_erp_action` structures during recovery trace logging. When fresh zfcp objects were added to parent lists, accessing their erp_action fields before the first recovery enqueue could dereference NULL pointers. The fix initializes all parent pointers immediately upon `zfcp_erp_action` initialization, before the container object becomes externally accessible.
 
 ### CAN Bus and Networking
 
@@ -65,12 +65,12 @@ The zfcp Fibre Channel driver’s error recovery code accessed uninitialized par
 
 Two fixes for Kvaser CAN USB adapters:
 
-- Ignore `CMD_FLUSH_QUEUE_REPLY` messages from Leaf v2 firmware (v4.1.844+) that switched queue flushing from asynchronous to synchronous, preventing “Unhandled message (68)” warnings
+- Ignore `CMD_FLUSH_QUEUE_REPLY` messages from Leaf v2 firmware (v4.1.844+) that switched queue flushing from asynchronous to synchronous, preventing "Unhandled message (68)" warnings
 - Corrected error reporting in `kvaser_usb_flush_queue()` to print the correct return value on failure
 
 **sun4i CAN loopback mode**
 
-Fixed loopback mode operation by setting the correct hardware flag and removing an improper “presume” mode configuration.
+Fixed loopback mode operation by setting the correct hardware flag and removing an improper "presume" mode configuration.
 
 **cfg80211 wireless connect/disconnect**
 
@@ -97,11 +97,11 @@ The spidev user-space interface header was missing an include for `linux/ioctl.h
 
 **xhci USB host controller**
 
-The xhci driver’s `xhci_stop_device()` function called `xhci_queue_stop_endpoint()` without checking return values, which could fail if the hardware was already halted. This caused indefinite waits for command completion that never occurred, creating deadlock conditions. The fix checks each return value and bails out on error, also preventing command structure memory leaks.
+The xhci driver's `xhci_stop_device()` function called `xhci_queue_stop_endpoint()` without checking return values, which could fail if the hardware was already halted. This caused indefinite waits for command completion that never occurred, creating deadlock conditions. The fix checks each return value and bails out on error, also preventing command structure memory leaks.
 
 **AMD Radeon powerplay initialization**
 
-An uninitialized `refresh_rate` variable in AMD’s powerplay display gap configuration caused VCE ring test failures during system sleep (S3) on Polaris10 GPUs.
+An uninitialized `refresh_rate` variable in AMD's powerplay display gap configuration caused VCE ring test failures during system sleep (S3) on Polaris10 GPUs.
 
 ### Other Improvements
 

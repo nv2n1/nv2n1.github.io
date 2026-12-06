@@ -4,7 +4,7 @@ name: "collectd-java"
 section: "5"
 letter: "c"
 url: "/docs/linux/man/5-collectd-java/"
-description: "collectd-java – Documentation of collectd’s \"java plugin\""
+description: "collectd-java – Documentation of collectd's \"java plugin\""
 ---
 
 <p>collectd-java &#8211; Documentation of collectd&#8217;s &quot;java plugin&quot;</p>

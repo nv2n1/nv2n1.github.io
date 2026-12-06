@@ -10,13 +10,13 @@ canonical: /how-to-resume-a-printing-job-on-hp-printer-if-the-paper-runs-out-on-
 url: /how-to-resume-a-printing-job-on-hp-printer-if-the-paper-runs-out-on-linux/
 ---
 
-When your HP printer runs out of paper mid-job on Linux, the print queue pauses and won’t resume automatically once you reload paper. You need to either clear the error state physically or use CUPS commands to resume printing.
+When your HP printer runs out of paper mid-job on Linux, the print queue pauses and won't resume automatically once you reload paper. You need to either clear the error state physically or use CUPS commands to resume printing.
 
 ## Physical Reset Method
 
 The quickest approach for most HP printers is to trigger the paper-detect sensor:
 
-1.  Open the printer’s access cover (usually the top or front panel)
+1.  Open the printer's access cover (usually the top or front panel)
 2.  Close it firmly without touching internal components
 3.  The out-of-paper error clears
 4.  The print job resumes automatically
@@ -69,13 +69,13 @@ Access the CUPS admin panel at `http://localhost:631`:
 
 ## Check HP Printer Status Directly
 
-For networked HP printers, query the printer’s web interface directly:
+For networked HP printers, query the printer's web interface directly:
 
 ``` bash
 curl -s http://<printer-ip>/hp/device/this.xml | grep -i "paper\|error"
 ```
 
-Or access the printer’s web UI in a browser at `http://<printer-ip>` to view:
+Or access the printer's web UI in a browser at `http://<printer-ip>` to view:
 
 - Paper tray status
 - Error conditions

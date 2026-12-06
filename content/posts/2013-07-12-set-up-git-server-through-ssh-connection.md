@@ -30,7 +30,7 @@ sudo dnf install git
 sudo useradd -m -d /home/git -s /usr/sbin/nologin git
 ```
 
-Restrict the git user to Git operations only by setting the shell to `nologin` or `git-shell`. If using `git-shell`, add it to `/etc/shells` first to avoid “invalid shell” errors:
+Restrict the git user to Git operations only by setting the shell to `nologin` or `git-shell`. If using `git-shell`, add it to `/etc/shells` first to avoid "invalid shell" errors:
 
 ``` bash
 echo /usr/bin/git-shell | sudo tee -a /etc/shells
@@ -47,7 +47,7 @@ sudo chmod 755 /home/git/git-shell-commands
 
 **Set up SSH key access:**
 
-On your local machine, generate an SSH key if you don’t have one:
+On your local machine, generate an SSH key if you don't have one:
 
 ``` bash
 ssh-keygen -t ed25519 -f ~/.ssh/id_ed25519 -C "your-email@example.com"
@@ -59,7 +59,7 @@ Copy your public key to the server:
 ssh-copy-id -i ~/.ssh/id_ed25519.pub git@example.org
 ```
 
-If `ssh-copy-id` isn’t available, manually append your key:
+If `ssh-copy-id` isn't available, manually append your key:
 
 ``` bash
 cat ~/.ssh/id_ed25519.pub | ssh username@example.org "sudo tee -a /home/git/.ssh/authorized_keys"

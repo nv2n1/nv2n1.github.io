@@ -5,7 +5,7 @@ name: "yuv2lav"
 section: "1"
 letter: "y"
 url: "/docs/linux/man/1-yuv2lav/"
-description: "yuv2lav – encodes lavtool’s raw YUV frame streams into MJPEG files"
+description: "yuv2lav – encodes lavtool's raw YUV frame streams into MJPEG files"
 ---
 
 <p> yuv2lav &#8211; encodes lavtool&#8217;s raw YUV frame streams into MJPEG files</p>

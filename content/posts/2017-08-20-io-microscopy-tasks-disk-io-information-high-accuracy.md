@@ -12,7 +12,7 @@ url: /io-microscopy-tasks-disk-io-information-high-accuracy/
 
 Most popular task monitoring tools (top, iotop, procfs) sample disk I/O information at granularity limited by kernel timer frequency: typically once per second. This sampling rate misses short-lived I/O bursts and makes it difficult to accurately measure which tasks are truly I/O bound. eBPF and kernel tracepoints let you capture microsecond-level accuracy without heavy overhead. For the storage-side picture of what the drive itself can deliver, see [Measuring SSD performance](/common-ssd-read-write-throughput/).
 
-## Why Sampling Isn’t Enough
+## Why Sampling Isn't Enough
 
 Standard Linux task accounting collects I/O statistics via kernel timer interrupts. On most systems, this means updates happen every 10ms at best, but often only once per second. Tools reading `/proc/[pid]/io` or using the taskstats interface inherit this limitation.
 
@@ -40,7 +40,7 @@ The approach:
 
 ## Implementation with eBPF
 
-Here’s a practical eBPF program that hooks block I/O tracepoints and tracks latency per task:
+Here's a practical eBPF program that hooks block I/O tracepoints and tracks latency per task:
 
 ``` c
 // biolatency.c - measure block I/O latency per task
@@ -146,7 +146,7 @@ This will output a real-time view of I/O operations per task, updated every seco
 
 ## Kernel Requirements and Compatibility
 
-Modern kernels (5.10+) have stable `bpf_get_current_task_btf()` and improved tracepoint support. If running on older kernels (4.1–5.9), you may need to adjust task_struct field accesses. The nanosecond timing accuracy issues present in earlier kernels were fixed in stable kernels 5.1+, so modern deployments won’t encounter them.
+Modern kernels (5.10+) have stable `bpf_get_current_task_btf()` and improved tracepoint support. If running on older kernels (4.1–5.9), you may need to adjust task_struct field accesses. The nanosecond timing accuracy issues present in earlier kernels were fixed in stable kernels 5.1+, so modern deployments won't encounter them.
 
 ## Production Considerations
 

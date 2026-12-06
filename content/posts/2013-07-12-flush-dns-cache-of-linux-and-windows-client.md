@@ -40,7 +40,7 @@ If your system uses NetworkManager alongside systemd-resolved:
 sudo systemctl restart NetworkManager
 ```
 
-This restarts the DNS integration but doesn’t always flush all caches. For thorough clearing, combine it with:
+This restarts the DNS integration but doesn't always flush all caches. For thorough clearing, combine it with:
 
 ``` bash
 sudo systemctl restart systemd-resolved
@@ -138,11 +138,11 @@ Navigate to:
 
     chrome://net-internals/#dns
 
-Click “Clear host cache” to flush Chrome’s DNS cache. You can also view recent DNS queries on this page.
+Click "Clear host cache" to flush Chrome's DNS cache. You can also view recent DNS queries on this page.
 
 ### Firefox
 
-Firefox doesn’t expose a direct DNS cache flush in the UI. Instead, restart the browser or access `about:networking#dns` to view DNS information. For debugging, use:
+Firefox doesn't expose a direct DNS cache flush in the UI. Instead, restart the browser or access `about:networking#dns` to view DNS information. For debugging, use:
 
 ``` bash
 about:config

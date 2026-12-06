@@ -10,7 +10,7 @@ canonical: /enable-debugging-with-cmake/
 url: /enable-debugging-with-cmake/
 ---
 
-To enable debugging, configure your CMake build with `CMAKE_BUILD_TYPE` set to `Debug`. This tells CMake to invoke the compiler with the `-g` flag, generating debug symbols that tools like gdb and lldb need. From your project’s root directory:
+To enable debugging, configure your CMake build with `CMAKE_BUILD_TYPE` set to `Debug`. This tells CMake to invoke the compiler with the `-g` flag, generating debug symbols that tools like gdb and lldb need. From your project's root directory:
 
 ``` bash
 cmake -DCMAKE_BUILD_TYPE=Debug -B build
@@ -20,7 +20,7 @@ make
 
 The `-B build` flag creates a separate build directory, which is standard practice and keeps your source tree clean.
 
-If you’re using Ninja instead of Make (faster incremental builds):
+If you're using Ninja instead of Make (faster incremental builds):
 
 ``` bash
 cmake -DCMAKE_BUILD_TYPE=Debug -B build -G Ninja
@@ -28,7 +28,7 @@ cd build
 ninja
 ```
 
-For multi-configuration generators like Visual Studio or Xcode, `CMAKE_BUILD_TYPE` doesn’t apply. Instead, specify the config during the build step:
+For multi-configuration generators like Visual Studio or Xcode, `CMAKE_BUILD_TYPE` doesn't apply. Instead, specify the config during the build step:
 
 ``` bash
 cmake -B build -G "Visual Studio 17 2022"
@@ -45,7 +45,7 @@ cd build
 make
 ```
 
-This uses `-O2` optimization with `-g` flags, giving you debuggable code that runs at closer to release speed. It’s a good middle ground for debugging complex issues in realistic conditions.
+This uses `-O2` optimization with `-g` flags, giving you debuggable code that runs at closer to release speed. It's a good middle ground for debugging complex issues in realistic conditions.
 
 ## Starting a Debugging Session
 
@@ -61,7 +61,7 @@ Or with arguments:
 gdb --args ./build/your_binary arg1 arg2
 ```
 
-For lldb (LLVM’s debugger, standard on macOS):
+For lldb (LLVM's debugger, standard on macOS):
 
 ``` bash
 lldb ./build/your_binary
@@ -75,7 +75,7 @@ lldb ./build/your_binary
 - `break file.cpp:42`: break at a specific line
 - `run` or `r`: start execution
 - `continue` or `c`: resume until next breakpoint
-- `next` or `n`: execute next line (doesn’t step into functions)
+- `next` or `n`: execute next line (doesn't step into functions)
 - `step` or `s`: step into the next function call
 - `finish`: execute until current function returns
 
@@ -134,7 +134,7 @@ This ensures new developers get a debuggable build by default.
 
 ## Remote Debugging
 
-For debugging on another machine, use gdb’s remote protocol:
+For debugging on another machine, use gdb's remote protocol:
 
 On the target machine (your server):
 
@@ -150,7 +150,7 @@ gdb ./your_binary
 (gdb) continue
 ```
 
-This is essential for embedded systems and server-side debugging where you can’t easily run a graphical debugger.
+This is essential for embedded systems and server-side debugging where you can't easily run a graphical debugger.
 
 ## 2026 Comprehensive Guide: Best Practices
 

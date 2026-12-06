@@ -10,7 +10,7 @@ canonical: /notes-software-development-linux-beginners/
 url: /notes-software-development-linux-beginners/
 ---
 
-Before writing code, get comfortable with fundamental Linux commands. You’ll use these daily:
+Before writing code, get comfortable with fundamental Linux commands. You'll use these daily:
 
 - **File operations**: `ls`, `cd`, `cat`, `less`
 - **Text search**: `grep`, `ripgrep` (rg)
@@ -26,7 +26,7 @@ man ssh
 man grep
 ```
 
-Use `--help` flags for quick syntax reminders, and leverage online resources when offline docs aren’t enough.
+Use `--help` flags for quick syntax reminders, and leverage online resources when offline docs aren't enough.
 
 Essential commands to bookmark early:
 
@@ -79,7 +79,7 @@ Modern distributions also support `flatpak` and `snap` for containerized package
 
 ### Building Software from Source
 
-When a package isn’t available in your distro’s repository, you’ll compile from source. Check the project’s README first, then follow these typical steps:
+When a package isn't available in your distro's repository, you'll compile from source. Check the project's README first, then follow these typical steps:
 
 ``` bash
 tar xzf project.tar.gz
@@ -114,7 +114,7 @@ Your choice of editor significantly impacts workflow. Options range from simple 
 - **JetBrains IDEs**: feature-rich but resource-intensive
 - **Helix**: modern Rust-written editor gaining traction
 
-Start simple. Master one editor rather than jumping between them. If vim seems overwhelming, use nano or VS Code until you’re ready to invest time in deeper editor mastery.
+Start simple. Master one editor rather than jumping between them. If vim seems overwhelming, use nano or VS Code until you're ready to invest time in deeper editor mastery.
 
 ## Build Systems and Compilation
 
@@ -179,12 +179,12 @@ Avoid ad-hoc debugging in production. Implement proper logging from the start.
 
 ## Getting Started in Practice
 
-You don’t need to master everything immediately. Follow this path:
+You don't need to master everything immediately. Follow this path:
 
-1.  Install a Linux distribution you’re comfortable with
-2.  Learn your distro’s package manager: install a few packages to practice
+1.  Install a Linux distribution you're comfortable with
+2.  Learn your distro's package manager: install a few packages to practice
 3.  Choose a simple editor (nano is fine to start)
 4.  Build something small: a shell script, a simple C program, a Python script
 5.  Deploy it to a test environment and run it
 
-Within a few weeks of regular work, core commands become muscle memory. The shell feels less intimidating. You’ll develop habits that make Linux development fast and productive.
+Within a few weeks of regular work, core commands become muscle memory. The shell feels less intimidating. You'll develop habits that make Linux development fast and productive.

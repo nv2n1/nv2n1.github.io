@@ -10,13 +10,13 @@ canonical: /skype-crashes-because-it-cannot-read-data-from-cdocuments-and-settin
 url: /skype-crashes-because-it-cannot-read-data-from-cdocuments-and-settingsadministratorlocal-settingstemp/
 ---
 
-Skype periodically fails to start with a “system is unavailable” error when it can’t read or write to the user’s temporary directory. This typically happens when the temp folder becomes corrupted, has permission issues, or contains orphaned Skype cache files that prevent proper initialization.
+Skype periodically fails to start with a "system is unavailable" error when it can't read or write to the user's temporary directory. This typically happens when the temp folder becomes corrupted, has permission issues, or contains orphaned Skype cache files that prevent proper initialization.
 
 ## Understand the Problem
 
 On Windows, each user account has a temporary directory (equivalent to `/tmp` on Linux) where applications store session data and cache files. For the Administrator user on older Windows versions, this was located at `C:\Documents and Settings\Administrator\Local Settings\Temp`. Modern Windows uses `C:\Users\[Username]\AppData\Local\Temp` instead.
 
-When Skype can’t access this directory due to corruption or permission restrictions, it fails to start cleanly.
+When Skype can't access this directory due to corruption or permission restrictions, it fails to start cleanly.
 
 ## Solution 1: Clear Skype Cache Files (Quickest Fix)
 
@@ -30,7 +30,7 @@ Before resetting the entire temp directory, try clearing just the Skype-related 
 
 ## Solution 2: Repair Temp Directory Permissions
 
-If clearing cache doesn’t work, you may have permission issues. Right-click the Temp folder and check properties:
+If clearing cache doesn't work, you may have permission issues. Right-click the Temp folder and check properties:
 
 1.  Go to `C:\Users\[YourUsername]\AppData\Local\Temp`
 2.  Right-click → **Properties** → **Security** tab
@@ -40,15 +40,15 @@ If clearing cache doesn’t work, you may have permission issues. Right-click th
 
 ## Solution 3: Change the Temp Directory Path (Nuclear Option)
 
-If the temp folder is severely corrupted and you can’t repair it:
+If the temp folder is severely corrupted and you can't repair it:
 
 **On Windows 10/11:**
 
 1.  Press `Win + X` and select **System**
-2.  Click **Advanced system settings** (or search for “Environment Variables”)
+2.  Click **Advanced system settings** (or search for "Environment Variables")
 3.  Under **System variables**, locate `TEMP` and `TMP`
 4.  Click **Edit** and change the path to a new location (e.g., `C:\Temp`)
-5.  Create the new directory if it doesn’t exist
+5.  Create the new directory if it doesn't exist
 6.  Click **OK** and restart your computer
 
 **On older Windows (XP/Vista/7):**
@@ -61,7 +61,7 @@ If the temp folder is severely corrupted and you can’t repair it:
 
 ## Solution 4: Reinstall or Reset Skype
 
-If Skype still won’t start after clearing temp files:
+If Skype still won't start after clearing temp files:
 
 1.  Close Skype completely
 2.  Open **Settings** → **Apps** → **Apps & features**

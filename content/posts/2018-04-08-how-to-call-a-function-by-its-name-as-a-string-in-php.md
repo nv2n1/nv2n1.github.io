@@ -10,7 +10,7 @@ canonical: /how-to-call-a-function-by-its-name-as-a-string-in-php/
 url: /how-to-call-a-function-by-its-name-as-a-string-in-php/
 ---
 
-PHP lets you call functions dynamically when you don’t know the function name until runtime. This is essential for plugin systems, routing handlers, API dispatchers, and configuration-driven logic. The approach you choose affects both performance and safety.
+PHP lets you call functions dynamically when you don't know the function name until runtime. This is essential for plugin systems, routing handlers, API dispatchers, and configuration-driven logic. The approach you choose affects both performance and safety.
 
 ## Direct Variable Function Invocation
 
@@ -21,7 +21,7 @@ $func = 'strlen';
 echo $func('hello');  // outputs: 5
 ```
 
-This works for any function in the global namespace, but it has no built-in error handling. If the function doesn’t exist, you’ll get a fatal error.
+This works for any function in the global namespace, but it has no built-in error handling. If the function doesn't exist, you'll get a fatal error.
 
 Always validate before calling:
 
@@ -186,6 +186,6 @@ for ($i = 0; $i < 1000000; $i++) {
 }
 ```
 
-Variable functions avoid the function call overhead of `call_user_func()`. In modern PHP (8.0+), the performance gap is negligible unless you’re in a critical loop with millions of iterations.
+Variable functions avoid the function call overhead of `call_user_func()`. In modern PHP (8.0+), the performance gap is negligible unless you're in a critical loop with millions of iterations.
 
 For most application code, use `call_user_func()` or callable type hints for safety and clarity. Reserve direct variable functions for performance-critical paths where you control all inputs.

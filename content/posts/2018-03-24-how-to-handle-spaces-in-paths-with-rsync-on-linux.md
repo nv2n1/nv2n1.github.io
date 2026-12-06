@@ -10,7 +10,7 @@ canonical: /how-to-handle-spaces-in-paths-with-rsync-on-linux/
 url: /how-to-handle-spaces-in-paths-with-rsync-on-linux/
 ---
 
-Spaces in file and directory paths are a common source of rsync failures. When paths contain spaces, the shell interprets them as argument separators unless you properly escape or quote them. Here’s how to handle this correctly.
+Spaces in file and directory paths are a common source of rsync failures. When paths contain spaces, the shell interprets them as argument separators unless you properly escape or quote them. Here's how to handle this correctly.
 
 ## The core issue
 
@@ -34,7 +34,7 @@ This works for most cases, but be careful with shell variables and special chara
 
 ## Solution 2: Single quotes (safer for literal paths)
 
-Single quotes prevent all shell expansion, making them safer when you don’t need variable substitution:
+Single quotes prevent all shell expansion, making them safer when you don't need variable substitution:
 
 ``` bash
 rsync -av '/home/user/my documents/' remote:/backup/
@@ -98,7 +98,7 @@ Wrap both local and remote paths in quotes.
 
 ## Common pitfalls
 
-**Don’t forget quotes in scripts**: even in bash scripts, use quotes. Unquoted variables and globs expand before rsync receives them:
+**Don't forget quotes in scripts**: even in bash scripts, use quotes. Unquoted variables and globs expand before rsync receives them:
 
 ``` bash
 # Wrong

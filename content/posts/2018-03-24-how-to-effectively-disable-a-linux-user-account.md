@@ -10,7 +10,7 @@ canonical: /how-to-effectively-disable-a-linux-user-account/
 url: /how-to-effectively-disable-a-linux-user-account/
 ---
 
-Disabling a user account is a common administrative task. Whether you’re offboarding an employee, removing an unused service account, or securing a compromised account, there are several approaches depending on your requirements. To end the user's running sessions right now as well, see [kicking off a user on a Linux box](/how-to-kick-off-a-user-on-a-linux-box/).
+Disabling a user account is a common administrative task. Whether you're offboarding an employee, removing an unused service account, or securing a compromised account, there are several approaches depending on your requirements. To end the user's running sessions right now as well, see [kicking off a user on a Linux box](/how-to-kick-off-a-user-on-a-linux-box/).
 
 ## Lock the account with usermod
 
@@ -28,7 +28,7 @@ Verify the lock:
 sudo grep username /etc/shadow
 ```
 
-You’ll see something like `username:!$6$...`: the `!` indicates a locked account.
+You'll see something like `username:!$6$...`: the `!` indicates a locked account.
 
 To unlock later:
 
@@ -70,7 +70,7 @@ Or use `/bin/false`. The difference is minimal: both prevent shell access, thoug
 sudo grep username /etc/passwd
 ```
 
-This approach is useful for service accounts that need filesystem ownership but shouldn’t allow human login.
+This approach is useful for service accounts that need filesystem ownership but shouldn't allow human login.
 
 ## Combine methods for robust security
 
@@ -132,7 +132,7 @@ sudo userdel -r username
 
 If using container orchestration or cloud infrastructure, disabling local accounts is often unnecessary: remove the user from access control systems (LDAP, IAM policies, SSH key management) instead. For containerized deployments, rebuild images without the user rather than disabling within running containers.
 
-For systems using systemd user services, note that disabling a user account doesn’t automatically stop their user-level systemd processes. Stop them explicitly:
+For systems using systemd user services, note that disabling a user account doesn't automatically stop their user-level systemd processes. Stop them explicitly:
 
 ``` bash
 sudo systemctl stop --all --user -M username@

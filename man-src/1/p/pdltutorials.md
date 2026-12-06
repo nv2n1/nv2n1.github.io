@@ -4,7 +4,7 @@ name: "pdltutorials"
 section: "1"
 letter: "p"
 url: "/docs/linux/man/1-pdltutorials/"
-description: "PDL::Tutorials – A guide to PDL’s tutorial documentation."
+description: "PDL::Tutorials – A guide to PDL's tutorial documentation."
 ---
 
 <p>PDL::Tutorials &#8211; A guide to PDL&#8217;s tutorial documentation. </p>

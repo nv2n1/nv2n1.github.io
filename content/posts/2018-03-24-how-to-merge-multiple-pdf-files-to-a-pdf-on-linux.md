@@ -10,7 +10,7 @@ canonical: /how-to-merge-multiple-pdf-files-to-a-pdf-on-linux/
 url: /how-to-merge-multiple-pdf-files-to-a-pdf-on-linux/
 ---
 
-Merging PDFs on Linux is straightforward with several tools available, each suited to different needs. Whether you need a quick command-line merge or want to reorder pages visually, here’s what works best.
+Merging PDFs on Linux is straightforward with several tools available, each suited to different needs. Whether you need a quick command-line merge or want to reorder pages visually, here's what works best.
 
 ## pdfunite: The Simplest Approach
 

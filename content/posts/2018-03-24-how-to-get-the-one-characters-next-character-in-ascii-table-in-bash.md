@@ -96,7 +96,7 @@ echo -n 'ABC' | od -An -td1
 
 ## Practical Example: ROT13-style Cipher
 
-Here’s a real-world use case that rotates characters within their range:
+Here's a real-world use case that rotates characters within their range:
 
 ``` bash
 #!/bin/bash

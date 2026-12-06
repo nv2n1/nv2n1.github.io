@@ -14,9 +14,9 @@ The built-in Print Screen workflow is cumbersome: capture, open Paint, paste, cr
 
 ## Snipping Tool and Snip & Sketch
 
-On Windows 7, the **Snipping Tool** is available through the Start menu. Press the Windows key, type “snipping tool”, and launch it. You get basic capture modes: free-form, rectangular, window, and full screen. After capturing, you can annotate and save directly.
+On Windows 7, the **Snipping Tool** is available through the Start menu. Press the Windows key, type "snipping tool", and launch it. You get basic capture modes: free-form, rectangular, window, and full screen. After capturing, you can annotate and save directly.
 
-On Windows 8 and later, **Snip & Sketch** is the successor. It’s faster and more capable, with built-in OCR, markup tools, and clipboard integration. Launch it with `Win + Shift + S` to open the capture overlay immediately.
+On Windows 8 and later, **Snip & Sketch** is the successor. It's faster and more capable, with built-in OCR, markup tools, and clipboard integration. Launch it with `Win + Shift + S` to open the capture overlay immediately.
 
 ## Windows 10+ Screenshot Shortcuts
 

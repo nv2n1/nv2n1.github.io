@@ -10,19 +10,19 @@ canonical: /friendly-wordpress-navigation-using-page-numbers-instead-of-next-and
 url: /friendly-wordpress-navigation-using-page-numbers-instead-of-next-and-previous-links/
 ---
 
-Numbered page navigation improves user experience and gives you better control over how visitors browse your content. Rather than forcing users through “previous/next” links, numbered pagination lets them jump directly to specific archive or search results pages.
+Numbered page navigation improves user experience and gives you better control over how visitors browse your content. Rather than forcing users through "previous/next" links, numbered pagination lets them jump directly to specific archive or search results pages.
 
 ## Why Use Numbered Pagination
 
 **User Experience**: Visitors can skip directly to the page they need without clicking through sequentially. This matters when you have dozens of archive pages or search results spanning many pages.
 
-**SEO Benefits**: Numbered pagination creates a tighter internal linking structure that helps search engines crawl and index your site’s content pages more effectively. It also signals the depth and organization of your content.
+**SEO Benefits**: Numbered pagination creates a tighter internal linking structure that helps search engines crawl and index your site's content pages more effectively. It also signals the depth and organization of your content.
 
-**Flexibility**: You control how many page links display and how pagination renders, making it easier to match your site’s design system.
+**Flexibility**: You control how many page links display and how pagination renders, making it easier to match your site's design system.
 
 ## Basic Implementation
 
-WordPress provides the `paginate_links()` function to handle numbered pagination. Create a file called `pagination.php` in your theme’s `template-parts` directory:
+WordPress provides the `paginate_links()` function to handle numbered pagination. Create a file called `pagination.php` in your theme's `template-parts` directory:
 
 ``` php
 <?php
@@ -68,15 +68,15 @@ echo '</nav>';
 
 Key points in this implementation:
 
-- Checks `max_num_pages <= 1` to avoid displaying pagination when there’s only one page
+- Checks `max_num_pages <= 1` to avoid displaying pagination when there's only one page
 - Uses `get_query_var()` to safely retrieve the current page number
-- Respects your site’s permalink structure (with or without trailing slashes)
+- Respects your site's permalink structure (with or without trailing slashes)
 - Includes security checks with `ABSPATH` and proper escaping
 - Uses `aria-label` for better accessibility instead of deprecated `role` attributes
 
 ## Styling Modern Pagination
 
-Add this CSS to your theme’s stylesheet. It uses flexbox for responsive alignment:
+Add this CSS to your theme's stylesheet. It uses flexbox for responsive alignment:
 
 ``` css
 .pagination {
@@ -168,7 +168,7 @@ The `get_template_part()` function is cleaner than direct includes and respects 
 
 ## Customizing Pagination Parameters
 
-The main parameters you’ll adjust in `paginate_links()`:
+The main parameters you'll adjust in `paginate_links()`:
 
 - **mid_size**: Number of page links shown around the current page (default: 2). Set to 3 or higher for larger pagination blocks.
 - **end_size**: Number of page links at the beginning and end (default: 1).
@@ -208,11 +208,11 @@ if ( $pages ) {
 }
 ```
 
-This approach maintains WordPress’s pagination logic while letting you use semantic `<ol>` instead of `<ul>`, which is appropriate for numbered page lists.
+This approach maintains WordPress's pagination logic while letting you use semantic `<ol>` instead of `<ul>`, which is appropriate for numbered page lists.
 
 ## SEO Considerations
 
-If you’re implementing pagination on archive pages, add rel links to your theme’s `<head>`:
+If you're implementing pagination on archive pages, add rel links to your theme's `<head>`:
 
 ``` php
 <?php

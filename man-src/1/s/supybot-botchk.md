@@ -5,7 +5,7 @@ name: "supybot-botchk"
 section: "1"
 letter: "s"
 url: "/docs/linux/man/1-supybot-botchk/"
-description: "supybot-botchk – A script to start Supybot if it’s not already running."
+description: "supybot-botchk – A script to start Supybot if it's not already running."
 ---
 
 <p> supybot-botchk &#8211; A script to start Supybot if it&#8217;s not already running.</p>

@@ -5,7 +5,7 @@ name: "bacula-tray-monitor"
 section: "1"
 letter: "b"
 url: "/docs/linux/man/1-bacula-tray-monitor/"
-description: "bacula-tray-monitor – Bacula’s ‘System Tray’ monitor"
+description: "bacula-tray-monitor – Bacula's 'System Tray' monitor"
 ---
 
 <p>&nbsp;<wbr>bacula-tray-monitor &#8211; Bacula&#8217;s&nbsp;<wbr>&#8216;System Tray&#8217;&nbsp;<wbr>monitor </p>

@@ -4,7 +4,7 @@ name: "xsettransientforhint"
 section: "3"
 letter: "x"
 url: "/docs/linux/man/3-xsettransientforhint/"
-description: "XSetTransientForHint, XGetTransientForHint – set or read a window’s WM_TRANSIENT_FOR property"
+description: "XSetTransientForHint, XGetTransientForHint – set or read a window's WM_TRANSIENT_FOR property"
 ---
 
 <p>XSetTransientForHint, XGetTransientForHint &#8211; set or read a window&#8217;s WM_TRANSIENT_FOR property </p>

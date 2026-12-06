@@ -14,11 +14,11 @@ Finding reliable, free image hosting is essential for developers, bloggers, and 
 
 ## Imgur
 
-Imgur remains the straightforward choice for quick image sharing and temporary hosting. You can upload without an account, get an instant shareable link, and deletion happens after 6 months of inactivity (or immediately if you choose). The free tier is genuinely unrestricted for basic use. It’s best for screenshots, memes, or temporary documentation: not for critical assets you need to guarantee will exist in a year.
+Imgur remains the straightforward choice for quick image sharing and temporary hosting. You can upload without an account, get an instant shareable link, and deletion happens after 6 months of inactivity (or immediately if you choose). The free tier is genuinely unrestricted for basic use. It's best for screenshots, memes, or temporary documentation: not for critical assets you need to guarantee will exist in a year.
 
 ## Cloudinary
 
-Cloudinary’s free tier is genuinely generous for developers. You get 25 GB of storage and 25 GB of monthly bandwidth, which covers most small-to-medium projects. The real value is the transformations: resize on-the-fly with URL parameters, auto-format for WebP/AVIF, apply filters, crop intelligently, and optimize automatically.
+Cloudinary's free tier is genuinely generous for developers. You get 25 GB of storage and 25 GB of monthly bandwidth, which covers most small-to-medium projects. The real value is the transformations: resize on-the-fly with URL parameters, auto-format for WebP/AVIF, apply filters, crop intelligently, and optimize automatically.
 
 Example transform URL:
 
@@ -32,7 +32,7 @@ For project assets (logos, diagrams, screenshots in documentation), storing imag
 
     https://raw.githubusercontent.com/username/repo/main/assets/image.png
 
-GitHub’s rough file size limit is 100 MB per file, and repos have practical storage limits, so don’t use this for a photo gallery. But for technical documentation and project assets, it’s excellent: version history, no third-party dependencies, and no account management.
+GitHub's rough file size limit is 100 MB per file, and repos have practical storage limits, so don't use this for a photo gallery. But for technical documentation and project assets, it's excellent: version history, no third-party dependencies, and no account management.
 
 ## Unsplash and Pexels
 
@@ -40,11 +40,11 @@ These are curated stock photo libraries, not personal image hosts. Unsplash has 
 
 ## Staticaly (for static files)
 
-If you’re hosting from GitHub but want faster CDN delivery, Staticaly acts as a CDN layer for GitHub content. Link structure:
+If you're hosting from GitHub but want faster CDN delivery, Staticaly acts as a CDN layer for GitHub content. Link structure:
 
     https://cdn.staticaly.com/gh/username/repo@main/assets/image.png
 
-It’s free, cached globally, and pulls directly from your repo. Useful for blogs and static sites where load speed matters.
+It's free, cached globally, and pulls directly from your repo. Useful for blogs and static sites where load speed matters.
 
 ## Choosing your service
 

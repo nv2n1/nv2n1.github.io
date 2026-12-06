@@ -10,7 +10,7 @@ canonical: /how-to-print-a-line-to-stderr-and-stdout-in-c-2/
 url: /how-to-print-a-line-to-stderr-and-stdout-in-c-2/
 ---
 
-In C++, you have several ways to output to standard output and standard error streams. The choice depends on your project’s requirements and whether you’re working with older codebases or modern C++. For the shell-side equivalent, see [printing to stderr and stdout in bash](/how-to-print-a-line-to-stderr-and-stdout-in-bash/).
+In C++, you have several ways to output to standard output and standard error streams. The choice depends on your project's requirements and whether you're working with older codebases or modern C++. For the shell-side equivalent, see [printing to stderr and stdout in bash](/how-to-print-a-line-to-stderr-and-stdout-in-bash/).
 
 ## Using std::cout and std::cerr
 
@@ -66,7 +66,7 @@ int main() {
 }
 ```
 
-The `fprintf()` approach is useful when you need specific formatting without the overhead of C++ iostreams, though it’s generally considered less idiomatic in modern C++.
+The `fprintf()` approach is useful when you need specific formatting without the overhead of C++ iostreams, though it's generally considered less idiomatic in modern C++.
 
 ## Flushing Output
 
@@ -83,7 +83,7 @@ int main() {
 }
 ```
 
-If output isn’t appearing as expected, use `.flush()` or `std::endl` to force it immediately.
+If output isn't appearing as expected, use `.flush()` or `std::endl` to force it immediately.
 
 ## Handling Streams in Production Code
 

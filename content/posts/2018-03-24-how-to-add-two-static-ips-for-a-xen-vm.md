@@ -10,7 +10,7 @@ canonical: /how-to-add-two-static-ips-for-a-xen-vm/
 url: /how-to-add-two-static-ips-for-a-xen-vm/
 ---
 
-Configuring multiple static IP addresses on a Xen VM is useful for hosting multiple services, SSL certificates, or failover scenarios. The approach depends on your underlying Linux distribution and whether you’re using traditional network configuration or modern network managers.
+Configuring multiple static IP addresses on a Xen VM is useful for hosting multiple services, SSL certificates, or failover scenarios. The approach depends on your underlying Linux distribution and whether you're using traditional network configuration or modern network managers.
 
 ## Using ip Command for Immediate Changes
 
@@ -27,7 +27,7 @@ Verify the addresses are active:
 ip addr show eth0
 ```
 
-This approach works immediately but won’t persist across reboots. Use it for testing or temporary configurations.
+This approach works immediately but won't persist across reboots. Use it for testing or temporary configurations.
 
 ## Persistent Configuration with Netplan (Ubuntu/Debian)
 
@@ -139,7 +139,7 @@ Check listening services are bound to specific IPs:
 sudo ss -tulpn | grep LISTEN
 ```
 
-If services bind to all interfaces (`0.0.0.0`), they’ll respond on any configured IP. Bind to specific IPs in your application or web server configuration if needed.
+If services bind to all interfaces (`0.0.0.0`), they'll respond on any configured IP. Bind to specific IPs in your application or web server configuration if needed.
 
 ## Additional Tips and Best Practices
 

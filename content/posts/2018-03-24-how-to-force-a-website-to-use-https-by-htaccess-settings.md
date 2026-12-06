@@ -10,7 +10,7 @@ canonical: /how-to-force-a-website-to-use-https-by-htaccess-settings/
 url: /how-to-force-a-website-to-use-https-by-htaccess-settings/
 ---
 
-Forcing HTTPS on your website protects visitor data and improves SEO. The most common method is using `.htaccess` with Apache’s `mod_rewrite` module to redirect all HTTP requests to HTTPS.
+Forcing HTTPS on your website protects visitor data and improves SEO. The most common method is using `.htaccess` with Apache's `mod_rewrite` module to redirect all HTTP requests to HTTPS.
 
 ## Basic HTTPS redirect
 
@@ -145,7 +145,7 @@ This comprehensive guide provides extended knowledge for Force HTTPS Redirects w
 
 ## 2026 Comprehensive Guide for Systemd
 
-This article extends “Force HTTPS Redirects with .htaccess” with advanced techniques and best practices for 2026. Following modern guidelines ensures reliable, maintainable, and secure systems.
+This article extends "Force HTTPS Redirects with .htaccess" with advanced techniques and best practices for 2026. Following modern guidelines ensures reliable, maintainable, and secure systems.
 
 ### Advanced Implementation Strategies
 

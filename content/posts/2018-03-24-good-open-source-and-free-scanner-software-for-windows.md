@@ -14,7 +14,7 @@ If you need to scan documents on Windows, several solid open-source options exis
 
 ## NAPS2 (Not Another PDF Scanner 2)
 
-NAPS2 remains the top recommendation for Windows scanning. It’s straightforward, actively maintained, and handles most scanner hardware without headaches.
+NAPS2 remains the top recommendation for Windows scanning. It's straightforward, actively maintained, and handles most scanner hardware without headaches.
 
 **What it does:**
 
@@ -45,7 +45,7 @@ ScanTailor is specialized for post-processing scanned documents. Use it after sc
 
 ## Tesseract OCR
 
-If you need to extract text from scanned images, Tesseract is the standard open-source tool. It’s command-line based but powerful.
+If you need to extract text from scanned images, Tesseract is the standard open-source tool. It's command-line based but powerful.
 
 ``` bash
 tesseract input.png output.txt
@@ -63,13 +63,13 @@ For a complete scanning workflow on Windows:
 
 ## Hardware Compatibility
 
-Before choosing software, verify your scanner works with Windows drivers. Most modern scanners support WIA (Windows Image Acquisition), which both NAPS2 and Windows’ built-in scan app recognize. Older or specialized scanners may need TWAIN drivers from the manufacturer.
+Before choosing software, verify your scanner works with Windows drivers. Most modern scanners support WIA (Windows Image Acquisition), which both NAPS2 and Windows' built-in scan app recognize. Older or specialized scanners may need TWAIN drivers from the manufacturer.
 
-Test your scanner with NAPS2 first: if it doesn’t show up in the scanner list, check Device Manager to confirm Windows recognizes the hardware.
+Test your scanner with NAPS2 first: if it doesn't show up in the scanner list, check Device Manager to confirm Windows recognizes the hardware.
 
 ## Alternative: Built-in Windows Scan App
 
-Windows 10/11 includes a basic Scan app. It’s adequate for simple jobs but lacks features like batch scanning, format options, and page reordering. Use it for quick one-off scans; use NAPS2 for regular workflows.
+Windows 10/11 includes a basic Scan app. It's adequate for simple jobs but lacks features like batch scanning, format options, and page reordering. Use it for quick one-off scans; use NAPS2 for regular workflows.
 
 ## Quick Reference
 

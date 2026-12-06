@@ -5,7 +5,7 @@ name: "xbuild"
 section: "1"
 letter: "x"
 url: "/docs/linux/man/1-xbuild/"
-description: "xbuild – Mono’s tool to build MSBuild project files"
+description: "xbuild – Mono's tool to build MSBuild project files"
 ---
 
 <p> xbuild &#8211; Mono&#8217;s tool to build MSBuild project files</p>

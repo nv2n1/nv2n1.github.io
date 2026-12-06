@@ -10,7 +10,7 @@ canonical: /fclose-close-a-stream/
 url: /fclose-close-a-stream/
 ---
 
-`fclose()` closes a file stream and disassociates it from its underlying file descriptor. It’s part of the C standard library, defined in `<stdio.h>`.
+`fclose()` closes a file stream and disassociates it from its underlying file descriptor. It's part of the C standard library, defined in `<stdio.h>`.
 
 ``` c
 #include <stdio.h>
@@ -58,7 +58,7 @@ if (fclose(fp) == EOF) {
 
 A frequently overlooked issue: `fclose()` only flushes user-space buffers managed by the C library. Data may still reside in kernel buffers and not be physically written to disk. For applications handling critical data, this distinction matters.
 
-If you call `fsync()` after `fclose()`, it won’t work:
+If you call `fsync()` after `fclose()`, it won't work:
 
 ``` c
 FILE *fp = fopen("data.txt", "w");
@@ -95,7 +95,7 @@ if (fclose(fp) == EOF) {
 }
 ```
 
-If metadata synchronization isn’t needed, use `fdatasync()` instead for better performance:
+If metadata synchronization isn't needed, use `fdatasync()` instead for better performance:
 
 ``` c
 if (fdatasync(fd) == -1) {
@@ -110,7 +110,7 @@ if (fclose(fp) == EOF) {
 }
 ```
 
-Even `fsync()` doesn’t guarantee durability on all storage systems. Network filesystems, certain SSDs with write caches, and storage arrays may still lose data after a crash. For critical applications, investigate your storage layer and consider additional measures like replication or write-ahead logging.
+Even `fsync()` doesn't guarantee durability on all storage systems. Network filesystems, certain SSDs with write caches, and storage arrays may still lose data after a crash. For critical applications, investigate your storage layer and consider additional measures like replication or write-ahead logging.
 
 ## Basic Example
 
@@ -203,14 +203,14 @@ if (fclose(fp) == EOF) {
 
 ## Common Mistakes
 
-**Double close**: Don’t close the same stream twice:
+**Double close**: Don't close the same stream twice:
 
 ``` c
 fclose(fp);
 fclose(fp);  // Undefined behavior
 ```
 
-**Use after close**: Don’t read from or write to a closed stream:
+**Use after close**: Don't read from or write to a closed stream:
 
 ``` c
 fclose(fp);

@@ -10,11 +10,11 @@ canonical: /how-to-install-hyperledger-fabric-2-0-in-ubuntu-18-04/
 url: /how-to-install-hyperledger-fabric-2-0-in-ubuntu-18-04/
 ---
 
-Hyperledger Fabric is a modular, enterprise-grade [consortium blockchain](/blockchain-101/) platform. While its official documentation is comprehensive, deploying a test network from scratch requires configuring multiple dependencies and tools: a process that’s time-consuming for new users. This guide covers both automated and manual setup approaches to get a working Fabric network running quickly.
+Hyperledger Fabric is a modular, enterprise-grade [consortium blockchain](/blockchain-101/) platform. While its official documentation is comprehensive, deploying a test network from scratch requires configuring multiple dependencies and tools: a process that's time-consuming for new users. This guide covers both automated and manual setup approaches to get a working Fabric network running quickly.
 
 ## Prerequisites
 
-You’ll need:
+You'll need:
 
 - Ubuntu 24.04 LTS (or compatible Linux distribution)
 - A user account with sudo privileges
@@ -152,7 +152,7 @@ You should see three containers: one orderer node (`orderer.example.com`) and tw
 ./network.sh createChannel -c mychannel
 ```
 
-Wait for the output confirming “Channel ‘mychannel’ created.” Verify by checking the peer logs:
+Wait for the output confirming "Channel 'mychannel' created." Verify by checking the peer logs:
 
 ``` bash
 docker logs peer0.org1.example.com
@@ -247,7 +247,7 @@ To perform a complete cleanup, including removing generated certificates and cha
 
 ### Docker permission denied errors
 
-Ensure your user is in the docker group and you’ve relogged or run `newgrp docker`. Verify with:
+Ensure your user is in the docker group and you've relogged or run `newgrp docker`. Verify with:
 
 ``` bash
 groups $USER
@@ -290,7 +290,7 @@ free -h
 
 ### Module resolution errors during chaincode deployment
 
-When deploying Go chaincodes, verify `go.mod` exists in the chaincode directory and contains correct dependency versions. If using external modules, ensure they’re publicly accessible.
+When deploying Go chaincodes, verify `go.mod` exists in the chaincode directory and contains correct dependency versions. If using external modules, ensure they're publicly accessible.
 
 ### Network connectivity issues
 

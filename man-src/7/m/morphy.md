@@ -4,7 +4,7 @@ name: "morphy"
 section: "7"
 letter: "m"
 url: "/docs/linux/man/7-morphy/"
-description: "morphy – discussion of WordNet’s morphological processing"
+description: "morphy – discussion of WordNet's morphological processing"
 ---
 
 <p>morphy &#8211; discussion of WordNet&#8217;s morphological processing</p>

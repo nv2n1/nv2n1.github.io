@@ -12,7 +12,7 @@ url: /what-are-the-differences-between-bios-and-uefi/
 
 **Storage Limitations**
 
-BIOS uses MBR (Master Boot Record) partitioning, which maxes out at 2.2TB addressable space due to 32-bit LBA limitations. UEFI uses GPT (GUID Partition Table), supporting drives up to 9.4 zettabytes theoretically: practically unlimited for current hardware. If you’re deploying systems with large storage arrays or NVMe drives, UEFI is mandatory.
+BIOS uses MBR (Master Boot Record) partitioning, which maxes out at 2.2TB addressable space due to 32-bit LBA limitations. UEFI uses GPT (GUID Partition Table), supporting drives up to 9.4 zettabytes theoretically: practically unlimited for current hardware. If you're deploying systems with large storage arrays or NVMe drives, UEFI is mandatory.
 
 **Boot Process**
 
@@ -26,7 +26,7 @@ BIOS performs sequential hardware detection through interrupt calls, which adds 
 
 **Secure Boot**
 
-BIOS has no cryptographic verification mechanism. UEFI’s Secure Boot validates bootloader signatures using public key cryptography before executing code. This prevents bootkit and rootkit installation at the firmware level. However, Secure Boot requires:
+BIOS has no cryptographic verification mechanism. UEFI's Secure Boot validates bootloader signatures using public key cryptography before executing code. This prevents bootkit and rootkit installation at the firmware level. However, Secure Boot requires:
 
 - Properly signed kernels (Linux distributions ship with this now)
 - Keys managed through mokutil on Linux
@@ -55,13 +55,13 @@ On Linux, UEFI requires:
 - bootloader with UEFI support (GRUB 2, systemd-boot, rEFInd)
 - GPT-formatted disk
 
-Check your system’s firmware mode:
+Check your system's firmware mode:
 
 ``` bash
 cat /sys/firmware/efi/fw_platform_size
 ```
 
-If this returns `64`, you’re in UEFI mode. If the file doesn’t exist, you’re in BIOS (CSM) mode.
+If this returns `64`, you're in UEFI mode. If the file doesn't exist, you're in BIOS (CSM) mode.
 
 ## Current State
 
@@ -74,7 +74,7 @@ Legacy BIOS persists only in:
 - Specialized industrial equipment
 - Virtual environments explicitly configured for it
 
-If you’re deploying new infrastructure, assume UEFI. If supporting older systems, verify firmware mode before installing or upgrading the OS: mixing BIOS and UEFI approaches on the same system causes boot failures.
+If you're deploying new infrastructure, assume UEFI. If supporting older systems, verify firmware mode before installing or upgrading the OS: mixing BIOS and UEFI approaches on the same system causes boot failures.
 
 ## Additional Tips and Best Practices
 

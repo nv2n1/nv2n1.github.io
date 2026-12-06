@@ -5,7 +5,7 @@ name: "fpm2"
 section: "1"
 letter: "f"
 url: "/docs/linux/man/1-fpm2/"
-description: "fpm2 – Figaro’s Password Manager 2"
+description: "fpm2 – Figaro's Password Manager 2"
 ---
 
 <p> fpm2 &#8211; Figaro&#8217;s Password Manager 2</p>

@@ -5,7 +5,7 @@ name: "gnutls_session_get_server_random"
 section: "3"
 letter: "g"
 url: "/docs/linux/man/3-gnutls_session_get_server_random/"
-description: "gnutls_session_get_server_random – get the session’s server random value"
+description: "gnutls_session_get_server_random – get the session's server random value"
 ---
 
 <p> gnutls_session_get_server_random &#8211; get the session&#8217;s server random value</p>

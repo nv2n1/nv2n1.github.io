@@ -4,7 +4,7 @@ name: "nsd-notify"
 section: "8"
 letter: "n"
 url: "/docs/linux/man/8-nsd-notify/"
-description: "nsd-notify – program to send NOTIFY’s to remote nameservers."
+description: "nsd-notify – program to send NOTIFY's to remote nameservers."
 ---
 
 <p><code>nsd-notify </code> &#8211; program to send NOTIFY&#8217;s to remote nameservers.</p>

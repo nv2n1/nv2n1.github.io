@@ -5,7 +5,7 @@ name: "gpg-preset-passphrase"
 section: "1"
 letter: "g"
 url: "/docs/linux/man/1-gpg-preset-passphrase/"
-description: "gpg-preset-passphrase – Put a passphrase into gpg-agent’s cache"
+description: "gpg-preset-passphrase – Put a passphrase into gpg-agent's cache"
 ---
 
 <p> <code>gpg-preset-passphrase</code> &#8211; Put a passphrase into gpg-agent&#8217;s cache </p>

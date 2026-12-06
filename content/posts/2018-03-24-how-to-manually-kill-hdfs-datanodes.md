@@ -10,7 +10,7 @@ canonical: /how-to-manually-kill-hdfs-datanodes/
 url: /how-to-manually-kill-hdfs-datanodes/
 ---
 
-When `stop-dfs.sh` fails to cleanly terminate DataNode processes, you’re left with orphaned Java processes consuming resources and potentially causing cluster issues. This happens most often after ungraceful cluster shutdowns or when the standard stop script encounters communication problems with specific nodes.
+When `stop-dfs.sh` fails to cleanly terminate DataNode processes, you're left with orphaned Java processes consuming resources and potentially causing cluster issues. This happens most often after ungraceful cluster shutdowns or when the standard stop script encounters communication problems with specific nodes.
 
 ## Understanding the Problem
 
@@ -18,7 +18,7 @@ The typical symptom is `stop-dfs.sh` reporting that certain nodes have no DataNo
 
     hdfs-node-000208: no datanode to stop
 
-This occurs because the NameNode can’t communicate with the DataNode (network issues, hung process, or misconfiguration), so the graceful shutdown protocol never reaches that node. The Java process persists orphaned on the filesystem.
+This occurs because the NameNode can't communicate with the DataNode (network issues, hung process, or misconfiguration), so the graceful shutdown protocol never reaches that node. The Java process persists orphaned on the filesystem.
 
 ## Quick Single-Node Approach
 
@@ -79,7 +79,7 @@ This runs up to 10 concurrent SSH sessions, which is reasonable for most cluster
 
 ## Verification
 
-After killing processes, verify they’re gone:
+After killing processes, verify they're gone:
 
 ``` bash
 for node in $(cat /etc/hadoop/conf/workers); do
@@ -102,4 +102,4 @@ The scripts above use `kill -9` (SIGKILL) for certainty, but understand the trad
 
 - `kill -15` (SIGTERM) gives the process a chance to shut down gracefully, but may hang indefinitely on a stuck process
 - `kill -9` terminates immediately, but DataNode may not have flushed buffers or closed block replicas cleanly
-- For stray processes that `stop-dfs.sh` couldn’t reach, `-9` is justified since graceful shutdown already failed
+- For stray processes that `stop-dfs.sh` couldn't reach, `-9` is justified since graceful shutdown already failed

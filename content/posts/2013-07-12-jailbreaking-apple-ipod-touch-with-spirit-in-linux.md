@@ -79,9 +79,9 @@ passwd
 
 ## Why this is obsolete
 
-iOS evolved significantly after version 3.2. Apple introduced Code Signing, Secure Boot, and ASLR protections that made Spirit’s approach unworkable. Modern jailbreaks use entirely different techniques: exploiting kernel vulnerabilities rather than relying on iTunes synchronization exploits.
+iOS evolved significantly after version 3.2. Apple introduced Code Signing, Secure Boot, and ASLR protections that made Spirit's approach unworkable. Modern jailbreaks use entirely different techniques: exploiting kernel vulnerabilities rather than relying on iTunes synchronization exploits.
 
-Legacy devices running iOS 3.x are no longer functional for most modern services (app stores, security updates, TLS certificates expired years ago). While jailbreaking historical devices remains interesting from a technical perspective, there’s no practical reason to do so today.
+Legacy devices running iOS 3.x are no longer functional for most modern services (app stores, security updates, TLS certificates expired years ago). While jailbreaking historical devices remains interesting from a technical perspective, there's no practical reason to do so today.
 
 ## 2026 Best Practices and Advanced Techniques
 

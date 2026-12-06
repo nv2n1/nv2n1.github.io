@@ -126,11 +126,11 @@ For filesystem operations like `openat()` or `fstatat()`, you can work with rela
 
 ## 2026 Best Practices
 
-This article extends “Fixed-Size Path Buffers in C: Using PATH_MAX and NAME_MAX” with practical guidance. Modern development practices emphasize security, performance, and maintainability. Follow these guidelines to build robust, production-ready systems.
+This article extends "Fixed-Size Path Buffers in C: Using PATH_MAX and NAME_MAX" with practical guidance. Modern development practices emphasize security, performance, and maintainability. Follow these guidelines to build robust, production-ready systems.
 
 ## 2026 Comprehensive Guide for Bash
 
-This article extends “Fixed-Size Path Buffers in C: Using PATH_MAX and NAME_MAX” with advanced techniques and best practices for 2026. Following modern guidelines ensures reliable, maintainable, and secure systems.
+This article extends "Fixed-Size Path Buffers in C: Using PATH_MAX and NAME_MAX" with advanced techniques and best practices for 2026. Following modern guidelines ensures reliable, maintainable, and secure systems.
 
 ### Advanced Implementation Strategies
 
@@ -164,7 +164,7 @@ For more information on bash, consult official documentation and community resou
 
 ## 2026 Comprehensive Guide for Hadoop
 
-This article extends “Fixed-Size Path Buffers in C: Using PATH_MAX and NAME_MAX” with advanced techniques and best practices for 2026. Following modern guidelines ensures reliable, maintainable, and secure systems.
+This article extends "Fixed-Size Path Buffers in C: Using PATH_MAX and NAME_MAX" with advanced techniques and best practices for 2026. Following modern guidelines ensures reliable, maintainable, and secure systems.
 
 ### Advanced Implementation Strategies
 

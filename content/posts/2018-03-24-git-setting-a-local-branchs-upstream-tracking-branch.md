@@ -10,7 +10,7 @@ canonical: /git-setting-a-local-branchs-upstream-tracking-branch/
 url: /git-setting-a-local-branchs-upstream-tracking-branch/
 ---
 
-Tracking branches link your local branch to a remote branch, enabling `git pull` and `git push` to work without specifying the remote and branch name each time. Here’s how to configure this.
+Tracking branches link your local branch to a remote branch, enabling `git pull` and `git push` to work without specifying the remote and branch name each time. Here's how to configure this.
 
 ### The basic command
 
@@ -54,7 +54,7 @@ git clone -b demo origin repo-name
 git checkout demo
 ```
 
-If a local branch doesn’t exist but a matching remote branch does, git automatically creates the local branch with tracking configured.
+If a local branch doesn't exist but a matching remote branch does, git automatically creates the local branch with tracking configured.
 
 ### Creating and tracking in one step
 
@@ -79,7 +79,7 @@ Output shows the upstream relationship:
     * feature-x abc1234 [origin/feature-x] commit message
       main     def5678 [origin/main: ahead 2] commit message
 
-The `[origin/feature-x]` notation shows the tracking branch. “ahead” or “behind” indicates commits not yet synchronized.
+The `[origin/feature-x]` notation shows the tracking branch. "ahead" or "behind" indicates commits not yet synchronized.
 
 For more detail, inspect the git config directly:
 
@@ -133,14 +133,14 @@ With tracking configured, these simplified commands work correctly:
 
 - `git pull` fetches and merges from the tracked remote branch
 - `git push` pushes to the tracked remote branch
-- `git status` shows how many commits you’re ahead or behind
+- `git status` shows how many commits you're ahead or behind
 - `git rebase` without arguments rebases onto the tracked branch
 
-Without tracking, you’d need to specify the remote and branch every time: `git pull origin demo` and `git push origin demo`.
+Without tracking, you'd need to specify the remote and branch every time: `git pull origin demo` and `git push origin demo`.
 
 ## 2026 Best Practices and Advanced Techniques
 
-For Setting a local branch’s upstream tracking branch, understanding both the fundamentals and modern practices ensures you can work efficiently and avoid common pitfalls. This guide extends the core article with practical advice for 2026 workflows.
+For Setting a local branch's upstream tracking branch, understanding both the fundamentals and modern practices ensures you can work efficiently and avoid common pitfalls. This guide extends the core article with practical advice for 2026 workflows.
 
 ## Troubleshooting and Debugging
 

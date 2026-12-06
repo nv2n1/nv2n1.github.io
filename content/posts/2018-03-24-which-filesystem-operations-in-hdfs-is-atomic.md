@@ -27,7 +27,7 @@ All other operations carry no atomicity guarantees.
 
 ### Practical Implications
 
-The atomic file creation operation is the most commonly used for distributed coordination. Here’s a typical locking pattern:
+The atomic file creation operation is the most commonly used for distributed coordination. Here's a typical locking pattern:
 
 ``` java
 FileSystem fs = FileSystem.get(configuration);
@@ -54,7 +54,7 @@ Be aware of these constraints:
 
 - **Directory operations are limited**: Only single `mkdir()` is atomic. Creating nested directories (`mkdirs()`) is not. If you need atomic nested directory creation, create each level separately and handle races.
 
-- **Rename semantics vary**: HDFS renames are atomic, but the behavior when the destination exists depends on configuration. Test your Hadoop version’s behavior explicitly.
+- **Rename semantics vary**: HDFS renames are atomic, but the behavior when the destination exists depends on configuration. Test your Hadoop version's behavior explicitly.
 
 ### Using Rename for Atomic Writes
 

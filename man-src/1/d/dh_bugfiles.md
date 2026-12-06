@@ -10,7 +10,7 @@ description: "dh_bugfiles – install bug reporting customization files into pac
 
 <p> dh_bugfiles &#8211; install bug reporting customization files into package build directories </p>
 <h2>SYNOPSIS</h2>
-<p> <code>dh_bugfiles</code> [<code>-A</code>] [<i>debhelper options</i>]</p>
+<p> <code>dh_bugfiles</code> [<code>-A</code>] [<i>debhelper options</i>]</p>
 <h2>DESCRIPTION</h2>
 <p> <code>dh_bugfiles</code> is a debhelper program that is responsible for installing bug reporting customization files (bug scripts and/or bug control files and/or presubj files) into package build directories.</p>
 <h2>FILES</h2>

@@ -4,7 +4,7 @@ name: "wicd-wired-settings-conf"
 section: "5"
 letter: "w"
 url: "/docs/linux/man/5-wicd-wired-settings-conf/"
-description: "wicd-wired-settings.conf – controls Wicd’s wired network settings"
+description: "wicd-wired-settings.conf – controls Wicd's wired network settings"
 ---
 
 <p>wicd-wired-settings.conf &#8211; controls Wicd&#8217;s wired network settings</p>

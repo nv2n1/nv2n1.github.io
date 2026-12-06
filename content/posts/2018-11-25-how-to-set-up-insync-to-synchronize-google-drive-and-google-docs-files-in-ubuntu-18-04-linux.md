@@ -10,11 +10,11 @@ canonical: /how-to-set-up-insync-to-synchronize-google-drive-and-google-docs-fil
 url: /how-to-set-up-insync-to-synchronize-google-drive-and-google-docs-files-in-ubuntu-18-04-linux/
 ---
 
-Google Drive remains the dominant cloud storage platform, but Linux users still lack an official client. Insync fills this gap: it’s a third-party sync tool that actually works well and maintains local file access rather than relying on virtual filesystems.
+Google Drive remains the dominant cloud storage platform, but Linux users still lack an official client. Insync fills this gap: it's a third-party sync tool that actually works well and maintains local file access rather than relying on virtual filesystems.
 
 ## Why Insync Over Alternatives
 
-Insync’s main advantage is that Google Drive files appear in your actual filesystem with proper directory structure and filenames. Unlike GNOME Online Accounts, which uses virtual mounts only accessible through Nautilus, Insync gives you real files you can access from any application.
+Insync's main advantage is that Google Drive files appear in your actual filesystem with proper directory structure and filenames. Unlike GNOME Online Accounts, which uses virtual mounts only accessible through Nautilus, Insync gives you real files you can access from any application.
 
 The most valuable feature for many users is Google Docs/Sheets/Slides conversion. Insync can download converted copies of these files (as DOCX, XLSX, or PPTX) whether you created them or they were shared with you. Changes sync bidirectionally. This is genuinely useful for backup purposes and for workflows where you need native Office files alongside cloud documents.
 
@@ -100,7 +100,7 @@ Launch Insync from your application menu or run:
 insync start
 ```
 
-The first time, you’ll see the authentication window. Click to authorize access to your Google account. Insync only requests Google Drive permissions: it doesn’t ask for full account access.
+The first time, you'll see the authentication window. Click to authorize access to your Google account. Insync only requests Google Drive permissions: it doesn't ask for full account access.
 
 Once authorized, Insync begins syncing immediately. By default, it creates an `~/Insync` folder containing your Drive contents mirrored locally.
 
@@ -111,9 +111,9 @@ To enable Office file conversion (essential if you work with Google Docs):
 1.  Right-click the Insync system tray icon → **Preferences**
 2.  Select your Google account
 3.  Under **File Conversion**, check:
-    - “Convert Google Docs to .docx”
-    - “Convert Google Sheets to .xlsx”
-    - “Convert Google Slides to .pptx”
+    - "Convert Google Docs to .docx"
+    - "Convert Google Sheets to .xlsx"
+    - "Convert Google Slides to .pptx"
 
 Insync will download converted versions alongside the original files. Edits to converted files sync back to Google Drive.
 
@@ -133,7 +133,7 @@ For large Drive accounts, you can selectively sync folders:
 
 1.  Open Insync preferences
 2.  Under your account, click **Selective Sync**
-3.  Uncheck folders you don’t need locally
+3.  Uncheck folders you don't need locally
 
 This saves bandwidth and disk space for archived or rarely-accessed content.
 

@@ -5,7 +5,7 @@ name: "getunwind"
 section: "2"
 letter: "g"
 url: "/docs/linux/man/2-getunwind/"
-description: "getunwind – copy the unwind data to caller’s buffer"
+description: "getunwind – copy the unwind data to caller's buffer"
 ---
 
 <p> getunwind &#8211; copy the unwind data to caller&#8217;s buffer </p>

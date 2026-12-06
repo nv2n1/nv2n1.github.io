@@ -20,7 +20,7 @@ Consider renaming files by appending `.bak` to each filename. You might try:
 echo "myfile.txt" | xargs mv {} {}.bak
 ```
 
-This fails because `xargs` doesn’t expand `{}`: it’s just literal text. The `mv` command receives `myfile.txt {} {}.bak`, which isn’t valid syntax.
+This fails because `xargs` doesn't expand `{}`: it's just literal text. The `mv` command receives `myfile.txt {} {}.bak`, which isn't valid syntax.
 
 ## Solution: Use -I with a Placeholder
 
@@ -76,7 +76,7 @@ find . -type f | xargs -I FILE bash -c '[[ -f FILE ]] && echo "Processing FILE" 
 
 ## Performance Considerations
 
-Since `-I` processes one item at a time, it’s slower than batching:
+Since `-I` processes one item at a time, it's slower than batching:
 
 ``` bash
 # Slow: one invocation per file

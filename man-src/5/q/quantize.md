@@ -4,7 +4,7 @@ name: "quantize"
 section: "5"
 letter: "q"
 url: "/docs/linux/man/5-quantize/"
-description: "Quantize – ImageMagick’s color reduction algorithm."
+description: "Quantize – ImageMagick's color reduction algorithm."
 ---
 
 <p>Quantize &#8211; ImageMagick&#8217;s color reduction algorithm.</p>

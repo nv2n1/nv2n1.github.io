@@ -4,7 +4,7 @@ name: "rdate"
 section: "8"
 letter: "r"
 url: "/docs/linux/man/8-rdate/"
-description: "rdate – set the system’s date from a remote host"
+description: "rdate – set the system's date from a remote host"
 ---
 
 <p><code>rdate</code> &#8211; set the system&#8217;s date from a remote host</p>

@@ -10,13 +10,13 @@ canonical: /evolution-save-data-configure-files-linux/
 url: /evolution-save-data-configure-files-linux/
 ---
 
-Evolution is a full-featured personal information management suite that handles email, contacts, calendars, and tasks. It includes enterprise features like native Microsoft Exchange support and integrates deeply with GNOME’s ecosystem. To troubleshoot issues, migrate data, back up configurations, or secure your setup, you need to know where Evolution stores everything.
+Evolution is a full-featured personal information management suite that handles email, contacts, calendars, and tasks. It includes enterprise features like native Microsoft Exchange support and integrates deeply with GNOME's ecosystem. To troubleshoot issues, migrate data, back up configurations, or secure your setup, you need to know where Evolution stores everything.
 
 Evolution follows the XDG Base Directory Specification, which standardizes where applications store their files. This means its configuration and data are distributed across three main locations under your home directory.
 
 ## Password Storage with GNOME Keyring
 
-Evolution doesn’t store passwords as plain text. Instead, it delegates password storage to GNOME Keyring, which encrypts credentials at rest. The keyring is unlocked automatically when you log in, so passwords remain inaccessible to other users or processes.
+Evolution doesn't store passwords as plain text. Instead, it delegates password storage to GNOME Keyring, which encrypts credentials at rest. The keyring is unlocked automatically when you log in, so passwords remain inaccessible to other users or processes.
 
 If you need to view, edit, or delete stored passwords, use Seahorse (the GNOME Keyring GUI):
 
@@ -36,11 +36,11 @@ Account configurations (including IMAP, POP, Exchange, and CalDAV settings) are 
 
     $HOME/.config/evolution/sources/
 
-Each account gets its own `.source` file in this directory. These are text-based configuration files that define connection parameters, authentication methods, and sync intervals. Editing these directly isn’t recommended; use the GUI instead. However, they’re valuable for backup or migration purposes.
+Each account gets its own `.source` file in this directory. These are text-based configuration files that define connection parameters, authentication methods, and sync intervals. Editing these directly isn't recommended; use the GUI instead. However, they're valuable for backup or migration purposes.
 
 ### Keyboard Shortcuts
 
-Evolution’s keyboard shortcut mappings are stored in:
+Evolution's keyboard shortcut mappings are stored in:
 
     $HOME/.config/evolution/accels
 
@@ -137,7 +137,7 @@ When moving Evolution to a new machine:
 3.  Restore the backup
 4.  Restart Evolution and let it re-synchronize with servers
 
-For sensitive data, verify that `~/.local/share/evolution/` lives on encrypted storage. If you’re concerned about email exposure, consider storing the mail directory on a separate encrypted partition or using full-disk encryption.
+For sensitive data, verify that `~/.local/share/evolution/` lives on encrypted storage. If you're concerned about email exposure, consider storing the mail directory on a separate encrypted partition or using full-disk encryption.
 
 ## Troubleshooting
 

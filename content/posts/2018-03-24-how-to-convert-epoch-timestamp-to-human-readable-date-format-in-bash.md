@@ -109,7 +109,7 @@ Common `date` format codes:
 
 ## Using Bash Arithmetic (Fallback)
 
-If `date` isn’t available or you need arithmetic operations on timestamps:
+If `date` isn't available or you need arithmetic operations on timestamps:
 
 ``` bash
 #!/bin/bash

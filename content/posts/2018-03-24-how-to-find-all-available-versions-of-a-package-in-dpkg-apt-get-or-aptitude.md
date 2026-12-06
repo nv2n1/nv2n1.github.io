@@ -20,7 +20,7 @@ The most direct method is `apt-cache showpkg`, which lists all available version
 apt-cache showpkg thunderbird
 ```
 
-This output shows version numbers, the repositories they’re available from, and reverse dependencies. The format is verbose, but useful when you need to see exactly which repositories provide each version.
+This output shows version numbers, the repositories they're available from, and reverse dependencies. The format is verbose, but useful when you need to see exactly which repositories provide each version.
 
 ## Using apt-cache policy (cleaner output)
 
@@ -50,7 +50,7 @@ On Ubuntu 16.04 and newer, `apt list` provides cleaner output:
 apt list --all-versions thunderbird
 ```
 
-This shows each available version with its repository in an easy-to-scan format. Add `--upgradable` to see only versions newer than what’s installed:
+This shows each available version with its repository in an easy-to-scan format. Add `--upgradable` to see only versions newer than what's installed:
 
 ``` bash
 apt list --upgradable
@@ -58,7 +58,7 @@ apt list --upgradable
 
 ## Installing a specific version
 
-Once you’ve identified the version you want, install it explicitly:
+Once you've identified the version you want, install it explicitly:
 
 ``` bash
 sudo apt install thunderbird=1:31.1.1+build1-0ubuntu0.14.04.1
@@ -78,7 +78,7 @@ sudo apt-mark unhold thunderbird
 
 ## Checking PPAs and third-party sources
 
-If you’re using PPAs (Personal Package Archives), versions may differ. Check which PPAs provide a package:
+If you're using PPAs (Personal Package Archives), versions may differ. Check which PPAs provide a package:
 
 ``` bash
 apt-cache policy thunderbird | grep -A 5 "Candidate:"
@@ -92,7 +92,7 @@ apt-cache policy
 
 ## Finding versions in specific Ubuntu releases
 
-If you need to check what version is available in a different Ubuntu release, you can query Launchpad or the package tracker directly, or temporarily enable that release’s sources and run `apt update` followed by the commands above.
+If you need to check what version is available in a different Ubuntu release, you can query Launchpad or the package tracker directly, or temporarily enable that release's sources and run `apt update` followed by the commands above.
 
 ## Related Linux Commands
 

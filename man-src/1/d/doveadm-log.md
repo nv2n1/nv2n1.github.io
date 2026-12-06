@@ -5,7 +5,7 @@ name: "doveadm-log"
 section: "1"
 letter: "d"
 url: "/docs/linux/man/1-doveadm-log/"
-description: "doveadm-log – Locate, test or reopen Dovecot’s log files"
+description: "doveadm-log – Locate, test or reopen Dovecot's log files"
 ---
 
 <p> doveadm-log &#8211; Locate, test or reopen Dovecot&#8217;s log files</p>

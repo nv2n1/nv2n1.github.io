@@ -38,7 +38,7 @@ MY_VAR="hello world"
 export MY_VAR
 ```
 
-Without `export`, a script called from this shell won’t see the variable:
+Without `export`, a script called from this shell won't see the variable:
 
 ```wp-block-code
 TEST="only here"
@@ -95,7 +95,7 @@ DEBUG=1 ./my-script.sh
 NODE_ENV=production PORT=3000 node server.js
 ```
 
-This is the preferred pattern for passing configuration to scripts and daemons: the variable doesn’t pollute your shell environment.
+This is the preferred pattern for passing configuration to scripts and daemons: the variable doesn't pollute your shell environment.
 
 ## Special Variable Syntax
 
@@ -151,7 +151,7 @@ echo $PATH
 
 ## Variable Scope and Subshells
 
-Child processes inherit exported variables, but changes in a child don’t affect the parent:
+Child processes inherit exported variables, but changes in a child don't affect the parent:
 
 ```wp-block-code
 export MY_VAR="parent"
@@ -162,7 +162,7 @@ echo "Parent: $MY_VAR"
 # Parent: parent
 ```
 
-This is a common gotcha when trying to set variables from inside a pipeline or subshell: the parent shell won’t see the change.
+This is a common gotcha when trying to set variables from inside a pipeline or subshell: the parent shell won't see the change.
 
 ## Quick Reference
 

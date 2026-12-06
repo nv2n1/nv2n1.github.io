@@ -14,13 +14,13 @@ Package managers on Debian and Ubuntu systems maintain detailed logs of all inst
 
 ## Log File Locations
 
-The main log files you’ll work with are:
+The main log files you'll work with are:
 
 - `/var/log/dpkg.log`: Low-level package management operations logged by dpkg
 - `/var/log/apt/history.log`: High-level apt operations (installs, upgrades, removals)
 - `/var/log/aptitude`: Operations performed through aptitude (if used)
 
-Note that `/var/log/apt/history.log` is rotated regularly, so older entries move to compressed files like `/var/log/apt/history.log.1.gz`. For historical records beyond what’s in the uncompressed file, you’ll need to decompress and search those.
+Note that `/var/log/apt/history.log` is rotated regularly, so older entries move to compressed files like `/var/log/apt/history.log.1.gz`. For historical records beyond what's in the uncompressed file, you'll need to decompress and search those.
 
 ## Finding Recently Installed Packages
 
@@ -89,7 +89,7 @@ awk '/install/ {print $1, $2, $4, $5, $6}' /var/log/dpkg.log
 
 ## Using journalctl for Recent Activity
 
-Modern systems also log package manager operations to systemd’s journal. You can query it directly:
+Modern systems also log package manager operations to systemd's journal. You can query it directly:
 
 ``` bash
 journalctl -u apt -u unattended-upgrades --no-pager
@@ -97,7 +97,7 @@ journalctl -u apt -u unattended-upgrades --no-pager
 
 This is particularly useful on systems where log rotation has cleared the traditional log files.
 
-## Finding a Specific Package’s History
+## Finding a Specific Package's History
 
 To trace when a particular package was installed or modified:
 
@@ -113,7 +113,7 @@ grep "vim" /var/log/dpkg.log*
 
 ## Permissions Caveat
 
-The apt history log is readable only by root or users in the sudo group. If you need non-root access, you’ll need to adjust permissions or have a privileged user run the grep command with sudo.
+The apt history log is readable only by root or users in the sudo group. If you need non-root access, you'll need to adjust permissions or have a privileged user run the grep command with sudo.
 
 ## Troubleshooting Common Issues
 

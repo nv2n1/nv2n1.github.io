@@ -14,11 +14,11 @@ Finding quality free images for your website means balancing availability, licen
 
 ## Google Image Search (with license filtering)
 
-Google Images remains useful for locating free content, but the licensing filter is critical. Use the Advanced Search and filter by usage rights: specifically “free to use, share, or modify, even commercially.” This narrows results significantly and reduces legal risk.
+Google Images remains useful for locating free content, but the licensing filter is critical. Use the Advanced Search and filter by usage rights: specifically "free to use, share, or modify, even commercially." This narrows results significantly and reduces legal risk.
 
-The direct link with free usage rights pre-selected is available through Google’s advanced image search tool. Filter by your specific needs (color, size, file type) to save time.
+The direct link with free usage rights pre-selected is available through Google's advanced image search tool. Filter by your specific needs (color, size, file type) to save time.
 
-**Important caveat:** Google’s license detection isn’t perfect. Always verify the actual license on the source website before using an image commercially or modifying it.
+**Important caveat:** Google's license detection isn't perfect. Always verify the actual license on the source website before using an image commercially or modifying it.
 
 ## Specialized Free Image Repositories
 
@@ -42,7 +42,7 @@ These platforms explicitly license content for reuse and are more reliable than 
 
 Before using any image:
 
-- Check the **explicit license** on the source platform, not just Google’s claim
+- Check the **explicit license** on the source platform, not just Google's claim
 - Verify **commercial use** is permitted (critical for business sites)
 - Confirm **attribution requirements**: some free licenses require visible credit
 - Check **modification rights** if you plan to crop, resize, or edit

@@ -5,7 +5,7 @@ name: "pppob"
 section: "1"
 letter: "p"
 url: "/docs/linux/man/1-pppob/"
-description: "pppob – Barry Project’s program to access the Blackberry modem for pppd"
+description: "pppob – Barry Project's program to access the Blackberry modem for pppd"
 ---
 
 <p> <code>pppob</code> &#8211; Barry Project&#8217;s program to access the Blackberry modem for pppd </p>

@@ -4,7 +4,7 @@ name: "zzip_dirfd"
 section: "3"
 letter: "z"
 url: "/docs/linux/man/3-zzip_dirfd/"
-description: "zzip_dirhandle, zzip_dirfd – …"
+description: "zzip_dirhandle, zzip_dirfd – ..."
 ---
 
 <p>zzip_dirhandle, zzip_dirfd &#8211; &#8230;</p>

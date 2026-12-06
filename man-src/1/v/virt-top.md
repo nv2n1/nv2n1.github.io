@@ -5,7 +5,7 @@ name: "virt-top"
 section: "1"
 letter: "v"
 url: "/docs/linux/man/1-virt-top/"
-description: "virt-top – ‘top’-like utility for virtualization stats"
+description: "virt-top – 'top'-like utility for virtualization stats"
 ---
 
 <p> virt-top &#8211; &#8216;top&#8217;-like utility for virtualization stats </p>

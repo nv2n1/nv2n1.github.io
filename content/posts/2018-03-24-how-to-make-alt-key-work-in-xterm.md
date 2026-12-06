@@ -10,7 +10,7 @@ canonical: /how-to-make-alt-key-work-in-xterm/
 url: /how-to-make-alt-key-work-in-xterm/
 ---
 
-Xterm doesn’t send Alt key escape sequences by default, which breaks Alt-based keybindings in Vim, Emacs, shell readline, and other applications. Here’s how to fix it across different terminal setups.
+Xterm doesn't send Alt key escape sequences by default, which breaks Alt-based keybindings in Vim, Emacs, shell readline, and other applications. Here's how to fix it across different terminal setups.
 
 ## Xterm Configuration
 
@@ -25,7 +25,7 @@ xrdb -merge ~/.Xresources
 xterm &
 ```
 
-This tells xterm to send the ESC prefix when Alt is pressed, which is the standard escape sequence most terminal applications expect. You can verify it’s working by running `cat` and pressing Alt+a: you should see `^[a` (where `^[` is the escape character).
+This tells xterm to send the ESC prefix when Alt is pressed, which is the standard escape sequence most terminal applications expect. You can verify it's working by running `cat` and pressing Alt+a: you should see `^[a` (where `^[` is the escape character).
 
 If you want Alt to work *without* sending escape sequences (some applications prefer this), use instead:
 
@@ -50,7 +50,7 @@ cat
 
 ## Modern Terminal Alternatives
 
-If you’re starting fresh, consider alternatives that handle Alt key bindings more intuitively:
+If you're starting fresh, consider alternatives that handle Alt key bindings more intuitively:
 
 **Alacritty**: GPU-accelerated, fast, minimal config (YAML):
 
@@ -77,11 +77,11 @@ All of these handle Alt key sequences correctly by default and let you rebind th
 
 ## Troubleshooting
 
-If Alt still doesn’t work in xterm after applying `metaSendsEscape`:
+If Alt still doesn't work in xterm after applying `metaSendsEscape`:
 
 1.  Check that your resource file was loaded: `xrdb -query | grep metaSendsEscape`
-2.  Ensure you’re not overriding it elsewhere in `~/.Xdefaults` or global X resource files
-3.  Some window managers reset X resources at startup: add the command to your WM’s startup script instead
+2.  Ensure you're not overriding it elsewhere in `~/.Xdefaults` or global X resource files
+3.  Some window managers reset X resources at startup: add the command to your WM's startup script instead
 4.  Test with a specific key in your application: in Vim, `:imap <M-a> hello` and press Alt+a in insert mode
 
 For shell keybindings, verify readline recognizes Alt keys by checking `bind -P | grep meta`.

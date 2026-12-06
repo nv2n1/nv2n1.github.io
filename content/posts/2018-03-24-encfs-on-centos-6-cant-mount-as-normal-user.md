@@ -91,7 +91,7 @@ If the error persists after adding the user to the fuse group:
 
 - **Verify the fuse package is installed**: `rpm -q fuse fuse-libs` on RHEL/CentOS/Rocky Linux
 - **Check if fusermount3 exists**: Modern systems use `fusermount3`. Verify with `which fusermount3`
-- **Confirm SELinux isn’t blocking access**: Check `sudo audit2allow -a` for denied operations
+- **Confirm SELinux isn't blocking access**: Check `sudo audit2allow -a` for denied operations
 - **Test with a fresh login**: SSH in as the user in a new session rather than using `su` or `sudo su`
 
 ## Security Considerations

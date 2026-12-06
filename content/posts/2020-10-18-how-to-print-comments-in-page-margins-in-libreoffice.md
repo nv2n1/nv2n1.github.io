@@ -34,7 +34,7 @@ The **Comments** dropdown in the LibreOffice Writer print tab offers several opt
 - **Place at end of document**: All comments are collected and printed after the main document content
 - **Only marks**: Displays only the comment markers without the actual comment text
 
-Choose the option that best fits your workflow. For most collaborative editing scenarios, “Place in margins” provides the clearest visual context.
+Choose the option that best fits your workflow. For most collaborative editing scenarios, "Place in margins" provides the clearest visual context.
 
 ## Working with Tracked Changes
 

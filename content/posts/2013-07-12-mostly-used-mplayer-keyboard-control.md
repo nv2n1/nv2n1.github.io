@@ -10,7 +10,7 @@ canonical: /mostly-used-mplayer-keyboard-control/
 url: /mostly-used-mplayer-keyboard-control/
 ---
 
-MPlayer is largely unmaintained; **mpv** is the actively developed fork that handles 95% of these commands with compatible bindings. That said, if you’re still running MPlayer or need legacy support, here’s what you need to know.
+MPlayer is largely unmaintained; **mpv** is the actively developed fork that handles 95% of these commands with compatible bindings. That said, if you're still running MPlayer or need legacy support, here's what you need to know.
 
 MPlayer uses a fully configurable keyboard control layer. Most of these shortcuts work in mpv as well, though some have been renamed or require filter syntax adjustments. Check the <a href="https://mpv.io/manual/stable/" rel="nofollow noopener" target="_blank">mpv manual</a> for mpv-specific details.
 
@@ -105,7 +105,7 @@ MPlayer uses a fully configurable keyboard control layer. Most of these shortcut
 : Move subtitles up/down.
 
 **f**
-: Toggle “forced subtitles” display.
+: Toggle "forced subtitles" display.
 
 ## Display and Video
 
@@ -179,7 +179,7 @@ If MPlayer was compiled with GUI support, these keys take precedence:
 
 ## Modern Alternative: mpv
 
-If starting fresh, use **mpv** instead. It’s faster, better maintained, and most keybindings are identical. The main differences:
+If starting fresh, use **mpv** instead. It's faster, better maintained, and most keybindings are identical. The main differences:
 
 - Screenshot: **s** (built-in, no filter needed)
 - Cycle tracks: **\#** for audio, **\_** for video (same as MPlayer)

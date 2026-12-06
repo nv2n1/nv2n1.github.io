@@ -4,7 +4,7 @@ name: "snmp"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-snmp/"
-description: "SNMP – The Perl5 ‘SNMP’ Extension Module for the Net-SNMP SNMP package."
+description: "SNMP – The Perl5 'SNMP' Extension Module for the Net-SNMP SNMP package."
 ---
 
 <p>SNMP &#8211; The Perl5 &#8216;SNMP&#8217; Extension Module for the Net-SNMP SNMP package. </p>

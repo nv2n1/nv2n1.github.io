@@ -5,7 +5,7 @@ name: "glxgears"
 section: "1"
 letter: "g"
 url: "/docs/linux/man/1-glxgears/"
-description: "glxgears – “gears” demo for GLX"
+description: "glxgears – "gears" demo for GLX"
 ---
 
 <p> glxgears &#8211; &#8220;gears&#8221; demo for GLX </p>

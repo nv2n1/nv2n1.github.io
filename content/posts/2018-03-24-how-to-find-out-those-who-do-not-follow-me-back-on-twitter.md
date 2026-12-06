@@ -10,24 +10,24 @@ canonical: /how-to-find-out-those-who-do-not-follow-me-back-on-twitter/
 url: /how-to-find-out-those-who-do-not-follow-me-back-on-twitter/
 ---
 
-If you follow accounts but they don’t follow you back, you’ll want a reliable way to identify those one-sided relationships. Here’s how to approach it in 2026.
+If you follow accounts but they don't follow you back, you'll want a reliable way to identify those one-sided relationships. Here's how to approach it in 2026.
 
 ### Native X/Twitter Tools
 
-X’s official analytics and settings have evolved. While the platform doesn’t provide a built-in “find non-followers” feature in the main UI, you can use:
+X's official analytics and settings have evolved. While the platform doesn't provide a built-in "find non-followers" feature in the main UI, you can use:
 
-**Through X’s official web interface:**
+**Through X's official web interface:**
 
-- Navigate to your profile and check “Followers” and “Following” lists manually for smaller accounts
-- Use X’s advanced search operators to cross-reference, though this is tedious at scale
+- Navigate to your profile and check "Followers" and "Following" lists manually for smaller accounts
+- Use X's advanced search operators to cross-reference, though this is tedious at scale
 
-For serious account management, you’ll need third-party tools since the native experience remains limited.
+For serious account management, you'll need third-party tools since the native experience remains limited.
 
 ### Recommended Third-Party Tools
 
 **TweetDeck (now X Pro/Premium feature)**
 
-- X’s official dashboard tool
+- X's official dashboard tool
 - Allows better list management and following metrics
 - Integrated if you have an X Premium subscription
 
@@ -52,7 +52,7 @@ For serious account management, you’ll need third-party tools since the native
 
 ### API-Based Solution Example
 
-If you’re comfortable with code, here’s a Python outline using `tweepy`:
+If you're comfortable with code, here's a Python outline using `tweepy`:
 
 ``` python
 import tweepy
@@ -78,27 +78,27 @@ not_following_back = following - followers
 print(f"Accounts you follow that don't follow back: {len(not_following_back)}")
 ```
 
-You’ll need X API credentials from the developer portal and proper rate limit handling for large accounts.
+You'll need X API credentials from the developer portal and proper rate limit handling for large accounts.
 
 ### Important Considerations
 
 **API Rate Limits:** X enforces strict rate limits. Large follower lists require patience and may need pagination over time.
 
-**Bot Detection:** Aggressive unfollowing (especially automated) can trigger X’s spam detection. Unfollow strategically and gradually.
+**Bot Detection:** Aggressive unfollowing (especially automated) can trigger X's spam detection. Unfollow strategically and gradually.
 
 **Privacy:** Some third-party tools request full account access. Review their privacy policies: use only established, reputable services.
 
-**Data Accuracy:** Real-time accuracy isn’t guaranteed. X’s systems have slight delays in updating follower counts and relationships.
+**Data Accuracy:** Real-time accuracy isn't guaranteed. X's systems have slight delays in updating follower counts and relationships.
 
 ### Practical Workflow
 
 1.  Determine your actual need: are you cleaning followers for a business account or just curious?
-2.  Start with X Pro’s native tools if you have a subscription
-3.  For detailed analytics, try SocialBlade or similar for a week’s free trial
+2.  Start with X Pro's native tools if you have a subscription
+3.  For detailed analytics, try SocialBlade or similar for a week's free trial
 4.  If managing hundreds of accounts, the API approach is most efficient and controllable
 5.  When unfollowing, do it in small batches over days to avoid spam flags
 
-The landscape has shifted from older tools toward either X’s official products or API-driven solutions, as many standalone third-party tools have reduced functionality due to API restrictions implemented by X.
+The landscape has shifted from older tools toward either X's official products or API-driven solutions, as many standalone third-party tools have reduced functionality due to API restrictions implemented by X.
 
 ## 2026 Comprehensive Guide: Best Practices
 

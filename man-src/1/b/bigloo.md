@@ -5,7 +5,7 @@ name: "bigloo"
 section: "1"
 letter: "b"
 url: "/docs/linux/man/1-bigloo/"
-description: "bigloo v2.3 – `a practical Scheme compiler’"
+description: "bigloo v2.3 – `a practical Scheme compiler'"
 ---
 
 <p> bigloo v2.3 &#8211; `a practical Scheme compiler&#8217;</p>

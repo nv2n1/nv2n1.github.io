@@ -17,7 +17,7 @@ RAID0 (striping) on enterprise RAID controllers like Broadcom MegaRAID is used t
 - Physical or IPMI/console access to the server BIOS
 - New disk(s) physically installed and detected by the controller
 - Clear understanding that RAID0 offers zero fault tolerance: any single disk failure destroys all data on the array
-- Controller firmware up to date (check Broadcom’s support site for your specific model)
+- Controller firmware up to date (check Broadcom's support site for your specific model)
 
 ## Step 1: Initialize Disks to Unconfigured Good Status
 
@@ -25,17 +25,17 @@ New disks arrive in an unconfigured state and must be initialized before RAID co
 
 **Via MegaRAID BIOS Interface:**
 
-1.  Reboot and enter the MegaRAID controller BIOS (typically Ctrl+H during POST; check your server’s boot messages)
+1.  Reboot and enter the MegaRAID controller BIOS (typically Ctrl+H during POST; check your server's boot messages)
 2.  Navigate to **Physical View** or **Disk Groups → Physical Disks**
 3.  Select the new disk and press Enter
 4.  Choose **Make Unconf Good** or **Initialize Disk**
 5.  Confirm the operation
 
-The disk status should now display as “Unconf Good” or “Online (Unconfigured)”. Verify disk details (capacity, model, firmware version) in this view. Some newer firmware versions auto-initialize new disks; consult your controller’s release notes if disks appear ready without manual intervention.
+The disk status should now display as "Unconf Good" or "Online (Unconfigured)". Verify disk details (capacity, model, firmware version) in this view. Some newer firmware versions auto-initialize new disks; consult your controller's release notes if disks appear ready without manual intervention.
 
 ## Step 2: Create the RAID0 Array
 
-Once disks show “Unconf Good” status, configure them into a RAID group.
+Once disks show "Unconf Good" status, configure them into a RAID group.
 
 **Via MegaRAID Configuration Wizard:**
 
@@ -157,7 +157,7 @@ Consult your specific controller and server documentation for remote RAID config
 
 **Disks not detected:**
 
-- Verify disks are fully seated in the controller’s backplane
+- Verify disks are fully seated in the controller's backplane
 - Check BIOS for drive enumeration
 - Update controller firmware to latest version
 

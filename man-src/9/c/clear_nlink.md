@@ -4,7 +4,7 @@ name: "clear_nlink"
 section: "9"
 letter: "c"
 url: "/docs/linux/man/9-clear_nlink/"
-description: "clear_nlink – directly zero an inode’s link count"
+description: "clear_nlink – directly zero an inode's link count"
 ---
 
 <p>clear_nlink &#8211; directly zero an inode&#8217;s link count</p>

@@ -10,7 +10,7 @@ canonical: /filter-away-non-printable-ascii-characters-on-linux/
 url: /filter-away-non-printable-ascii-characters-on-linux/
 ---
 
-When processing text files or command output, non-printable ASCII characters corrupt formatting, break parsing, or create unexpected behavior. You need the right tool for your specific case, whether you’re stripping control characters, handling UTF-8, or cleaning up embedded escape sequences. For translating characters rather than removing them, see [converting text case on Linux](/how-to-convert-all-text-from-upper-case-to-lower-case-on-linux/).
+When processing text files or command output, non-printable ASCII characters corrupt formatting, break parsing, or create unexpected behavior. You need the right tool for your specific case, whether you're stripping control characters, handling UTF-8, or cleaning up embedded escape sequences. For translating characters rather than removing them, see [converting text case on Linux](/how-to-convert-all-text-from-upper-case-to-lower-case-on-linux/).
 
 ## Understanding Printable ASCII
 
@@ -31,7 +31,7 @@ The `tr` command is the fastest and most efficient tool for this job. Use `-c` (
 tr -cd '[:print:]\n\t\r' < input.txt > output.txt
 ```
 
-This keeps the POSIX `[:print:]` class (all printable characters and space), plus newlines, tabs, and carriage returns. If your system doesn’t support POSIX classes, use hex escapes:
+This keeps the POSIX `[:print:]` class (all printable characters and space), plus newlines, tabs, and carriage returns. If your system doesn't support POSIX classes, use hex escapes:
 
 ``` bash
 tr -cd '\x20-\x7E\x09\x0A\x0D' < input.txt > output.txt
@@ -133,4 +133,4 @@ tail -f application.log | tr -d '[\x00-\x08\x0B\x0C\x0E-\x1F\x7F]'
 
 **Testing what characters are present:** Use `od -c input.txt | head` to see all characters in octal, or `hexdump -C input.txt | head` for hex view.
 
-Choose `tr` for straightforward filtering: it’s fast, simple, and reliable. Use `sed` when combining filtering with other transformations. Avoid overthinking it; the hex range `\x00-\x08\x0B\x0C\x0E-\x1F\x7F` removes all problematic control characters without damaging valid data.
+Choose `tr` for straightforward filtering: it's fast, simple, and reliable. Use `sed` when combining filtering with other transformations. Avoid overthinking it; the hex range `\x00-\x08\x0B\x0C\x0E-\x1F\x7F` removes all problematic control characters without damaging valid data.

@@ -10,12 +10,12 @@ canonical: /keep-firefox-open-after-closing-the-last-tab/
 url: /keep-firefox-open-after-closing-the-last-tab/
 ---
 
-By default, Firefox closes the entire window when you close the last tab. This can be annoying if you’re used to keeping the browser window open. Here’s how to change this behavior and other useful tab management tips.
+By default, Firefox closes the entire window when you close the last tab. This can be annoying if you're used to keeping the browser window open. Here's how to change this behavior and other useful tab management tips.
 
 ## Prevent Firefox from Closing: about:config
 
 1.  Open a new tab and type `about:config` in the address bar
-2.  Click “Accept the Risk and Continue”
+2.  Click "Accept the Risk and Continue"
 3.  In the search box, type `browser.tabs.closeWindowWithLastTab`
 4.  Double-click the entry to change it from `true` to `false`
 
@@ -41,7 +41,7 @@ The `user.js` file is read on every Firefox startup and overrides any changes ma
 
 ## Other Essential Tab Preferences
 
-While you’re in about:config, these related settings improve tab management:
+While you're in about:config, these related settings improve tab management:
 
 **Move new tabs next to the current tab (instead of at the end):**
 
@@ -94,7 +94,7 @@ Firefox extensions that enhance tab handling:
 - **OneTab**: Convert all open tabs into a shareable list to save memory
 - **Tree Style Tab**: Display tabs in a vertical tree hierarchy in the sidebar
 - **Sidebery**: Modern vertical tab bar with bookmarks and containers
-- **Multi-account Containers**: Mozilla’s official extension for isolating tabs by context (work, personal, banking)
+- **Multi-account Containers**: Mozilla's official extension for isolating tabs by context (work, personal, banking)
 
 ## Firefox Container Tabs
 
@@ -111,7 +111,7 @@ Right-click the New Tab button or use the Containers extension to open a tab in 
 
 If you tend to accumulate tabs, Firefox has built-in memory management:
 
-- **Tab unload**: Firefox automatically unloads tabs you haven’t viewed recently, freeing memory while keeping them visible
+- **Tab unload**: Firefox automatically unloads tabs you haven't viewed recently, freeing memory while keeping them visible
 - **about:unloads**: Manually see which tabs are loaded and unload specific ones
 - **about:performance**: See which tabs and extensions are using the most resources
 

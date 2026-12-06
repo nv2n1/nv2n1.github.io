@@ -4,7 +4,7 @@ name: "mongoc_collection_count"
 section: "3"
 letter: "m"
 url: "/docs/linux/man/3-mongoc_collection_count/"
-description: "mongoc_collection_count() – This function shall execute a count query on the underlying ‘collection’. The bson ‘query’ is not validated, simply passed along as appropriate to the server. As such, c..."
+description: "mongoc_collection_count() – This function shall execute a count query on the underlying 'collection'. The bson 'query' is not validated, simply passed along as appropriate to the server. As such, c..."
 ---
 
 <p>mongoc_collection_count() &#8211; This function shall execute a count query on the underlying &#8216;collection&#8217;. The bson &#8216;query&#8217; is not validated, simply passed along as appropriate to the server. As such, compatibility and errors should be validated in the appropriate server documentation.</p>

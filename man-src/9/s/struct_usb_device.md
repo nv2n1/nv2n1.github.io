@@ -4,7 +4,7 @@ name: "struct_usb_device"
 section: "9"
 letter: "s"
 url: "/docs/linux/man/9-struct_usb_device/"
-description: "struct_usb_device – kernel’s representation of a USB device"
+description: "struct_usb_device – kernel's representation of a USB device"
 ---
 
 <p>struct_usb_device &#8211; kernel&#8217;s representation of a USB device</p>

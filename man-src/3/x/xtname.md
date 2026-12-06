@@ -4,7 +4,7 @@ name: "xtname"
 section: "3"
 letter: "x"
 url: "/docs/linux/man/3-xtname/"
-description: "XtName – obtain widget’s name"
+description: "XtName – obtain widget's name"
 ---
 
 <p>XtName &#8211; obtain widget&#8217;s name </p>

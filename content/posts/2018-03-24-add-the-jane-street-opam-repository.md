@@ -10,7 +10,7 @@ canonical: /add-the-jane-street-opam-repository/
 url: /add-the-jane-street-opam-repository/
 ---
 
-The Jane Street OPAM repository contains specialized OCaml packages and libraries maintained by Jane Street, including their popular Core library and related tools. You’ll need to add this repository to your OPAM configuration to access these packages.
+The Jane Street OPAM repository contains specialized OCaml packages and libraries maintained by Jane Street, including their popular Core library and related tools. You'll need to add this repository to your OPAM configuration to access these packages.
 
 ### Method 1: Clone and Add Locally
 
@@ -96,7 +96,7 @@ If `opam update` fails after adding the repository, verify:
 - The branch name exists in the repository: `git ls-remote https://github.com/janestreet/opam-repository.git | grep core-branch`
 - Your OPAM version is current: `opam --version`
 
-If you’re using a very old OPAM version (pre-2.0), consider upgrading, as repository management has improved significantly.
+If you're using a very old OPAM version (pre-2.0), consider upgrading, as repository management has improved significantly.
 
 ## Quick Reference
 

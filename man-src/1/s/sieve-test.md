@@ -5,7 +5,7 @@ name: "sieve-test"
 section: "1"
 letter: "s"
 url: "/docs/linux/man/1-sieve-test/"
-description: "sieve-test – Pigeonhole’s Sieve script tester"
+description: "sieve-test – Pigeonhole's Sieve script tester"
 ---
 
 <p> sieve-test &#8211; Pigeonhole&#8217;s Sieve script tester</p>

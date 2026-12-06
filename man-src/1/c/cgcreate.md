@@ -15,7 +15,7 @@ description: "cgcreate – create new cgroup(s)"
 <p> The command creates new cgroup(s) defined by the options <code>-g</code>. </p>
 <dl>
 <dt><code>-a &lt;agid&gt;:&lt;auid&gt;</code></dt>
-<dd> defines the name of the user and the group which own the rest of the defined control group’s files. These users are allowed to set subsystem parameters and create subgroups. The default value is the same as has the parent cgroup. </dd>
+<dd> defines the name of the user and the group which own the rest of the defined control group's files. These users are allowed to set subsystem parameters and create subgroups. The default value is the same as has the parent cgroup. </dd>
 <dt><code>-d, &#8211;dperm=mode</code></dt>
 <dd> sets the permissions of a control groups directory. The permissions needs to be specified as octal numbers e.g. <code>-d 775</code>. </dd>
 <dt><code>-f, &#8211;fperm=mode</code></dt>

@@ -4,7 +4,7 @@ name: "tspi_tpm_getstatus"
 section: "3"
 letter: "t"
 url: "/docs/linux/man/3-tspi_tpm_getstatus/"
-description: "Tspi_TPM_GetStatus – query the TPM’s status"
+description: "Tspi_TPM_GetStatus – query the TPM's status"
 ---
 
 <p>TCG Software Stack Developer&#8217;s Reference<br/>

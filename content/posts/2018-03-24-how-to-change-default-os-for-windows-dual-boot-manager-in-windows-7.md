@@ -10,7 +10,7 @@ canonical: /how-to-change-default-os-for-windows-dual-boot-manager-in-windows-7/
 url: /how-to-change-default-os-for-windows-dual-boot-manager-in-windows-7/
 ---
 
-If you’re running a dual-boot system with Windows, you’ll need to configure which operating system loads by default. The method depends on your Windows version and whether you’re using legacy BIOS or UEFI firmware.
+If you're running a dual-boot system with Windows, you'll need to configure which operating system loads by default. The method depends on your Windows version and whether you're using legacy BIOS or UEFI firmware.
 
 ## Windows 7 and Vista: System Properties Method
 
@@ -18,11 +18,11 @@ For Windows 7 systems using the traditional boot manager:
 
 1.  Open Control Panel and navigate to **System and Security** → **System**
 2.  Click **Advanced system settings** in the left sidebar
-3.  Under the **Advanced** tab, click **Settings** in the “Startup and Recovery” section
+3.  Under the **Advanced** tab, click **Settings** in the "Startup and Recovery" section
 4.  In the **System startup** dropdown, select your preferred default OS
 5.  Click **OK** and restart to apply changes
 
-This modifies the boot configuration data through the GUI, so you don’t need direct file editing. The changes persist across reboots.
+This modifies the boot configuration data through the GUI, so you don't need direct file editing. The changes persist across reboots.
 
 ## Windows 8 and Later: Using bcdedit
 
@@ -72,7 +72,7 @@ bcdedit /delete {GUID}
 
 ## UEFI and Secure Boot Considerations
 
-On UEFI systems with Secure Boot enabled, bcdedit commands may fail with “Access Denied” errors. In this case:
+On UEFI systems with Secure Boot enabled, bcdedit commands may fail with "Access Denied" errors. In this case:
 
 1.  Restart your system and enter UEFI/BIOS setup (usually F2, F12, or Del during startup)
 2.  Temporarily disable Secure Boot
@@ -80,7 +80,7 @@ On UEFI systems with Secure Boot enabled, bcdedit commands may fail with “Acce
 4.  Re-enable Secure Boot if desired
 5.  Ensure the EFI boot partition is present and properly configured
 
-Some UEFI implementations also let you set boot order directly in firmware. This overrides Windows configuration, so if bcdedit changes don’t take effect, check BIOS/UEFI boot order settings.
+Some UEFI implementations also let you set boot order directly in firmware. This overrides Windows configuration, so if bcdedit changes don't take effect, check BIOS/UEFI boot order settings.
 
 ## Troubleshooting Boot Menu Issues
 
@@ -90,8 +90,8 @@ If no boot menu appears at all, the timeout may be set to 0. Run:
 bcdedit /timeout 10
 ```
 
-If bcdedit returns “Access Denied,” ensure you’re running Command Prompt as Administrator (right-click → Run as Administrator).
+If bcdedit returns "Access Denied," ensure you're running Command Prompt as Administrator (right-click → Run as Administrator).
 
-If the system boots directly to one OS without any prompt and you can’t enter a menu, check your BIOS/UEFI settings to verify both boot drives are detected and enabled. Some firmware requires explicit EFI partition configuration to present a boot menu.
+If the system boots directly to one OS without any prompt and you can't enter a menu, check your BIOS/UEFI settings to verify both boot drives are detected and enabled. Some firmware requires explicit EFI partition configuration to present a boot menu.
 
 For advanced multi-boot setups with Linux, BSD, or other non-Windows systems, consider using GRUB as your primary bootloader instead of the Windows bootloader. This gives you more flexibility in managing boot order and timeout across all operating systems.

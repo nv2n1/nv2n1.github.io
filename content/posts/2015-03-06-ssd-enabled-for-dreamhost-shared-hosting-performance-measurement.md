@@ -10,7 +10,7 @@ canonical: /ssd-enabled-for-dreamhost-shared-hosting-performance-measurement/
 url: /ssd-enabled-for-dreamhost-shared-hosting-performance-measurement/
 ---
 
-SSD storage is standard across modern hosting providers. DreamHost and competitors have shifted entirely to SSD-backed shared hosting. The marketing claim of “200% faster page loads” deserves skepticism, but SSD-backed hosting does deliver measurable I/O improvements for realistic workloads.
+SSD storage is standard across modern hosting providers. DreamHost and competitors have shifted entirely to SSD-backed shared hosting. The marketing claim of "200% faster page loads" deserves skepticism, but SSD-backed hosting does deliver measurable I/O improvements for realistic workloads.
 
 This post covers practical performance measurement techniques on a shared hosting account where you lack root access: the actual constraint most shared hosting users face.
 
@@ -120,7 +120,7 @@ For shared hosting workloads (WordPress, static sites, small applications):
 Comparison points:
 
 - HDD-based shared hosting: 10–20 MB/s
-- SSD shared hosting: 50–100 MB/s (what you’re testing)
+- SSD shared hosting: 50–100 MB/s (what you're testing)
 - NVMe VPS: 500+ MB/s (different price tier)
 - Local SSD laptop: 400–600 MB/s
 
@@ -133,7 +133,7 @@ SSD-backed shared hosting performs well for:
 - **Application code loading**: PHP opcode caches and Python bytecode compilation work better with responsive disk I/O
 - **Log aggregation**: Web server and application logs flush to disk faster
 
-Where you’ll still hit limits:
+Where you'll still hit limits:
 
 - **Bulk file operations**: Migrations and backups still require time proportional to data size
 - **High concurrency**: Thousands of simultaneous requests will saturate I/O regardless of SSD speed

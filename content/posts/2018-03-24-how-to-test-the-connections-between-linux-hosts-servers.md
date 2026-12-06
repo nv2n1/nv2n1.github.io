@@ -10,11 +10,11 @@ canonical: /how-to-test-the-connections-between-linux-hosts-servers/
 url: /how-to-test-the-connections-between-linux-hosts-servers/
 ---
 
-When you need to verify that two Linux systems can communicate over a specific protocol and port, you have several solid options. Let’s cover the most practical approaches.
+When you need to verify that two Linux systems can communicate over a specific protocol and port, you have several solid options. Let's cover the most practical approaches.
 
 ## Using nc (netcat)
 
-The `nc` command remains a reliable choice for quick connectivity tests. It’s widely available and requires no special setup.
+The `nc` command remains a reliable choice for quick connectivity tests. It's widely available and requires no special setup.
 
 ### TCP connection test
 
@@ -54,7 +54,7 @@ nc -l 10.0.3.48 1048
 
 ### Timeout for non-interactive testing
 
-For scripted tests, add a timeout so nc doesn’t hang:
+For scripted tests, add a timeout so nc doesn't hang:
 
 ``` bash
 nc -w 2 10.0.3.48 1048
@@ -70,7 +70,7 @@ For TCP connections only, `telnet` provides instant feedback:
 telnet 10.0.3.48 1048
 ```
 
-If the connection succeeds, you’ll see a blank prompt. If it fails, you’ll get a connection refused or timeout message immediately. Press Ctrl+\] then type `quit` to exit.
+If the connection succeeds, you'll see a blank prompt. If it fails, you'll get a connection refused or timeout message immediately. Press Ctrl+\] then type `quit` to exit.
 
 ## Using /dev/tcp and /dev/udp
 
@@ -84,7 +84,7 @@ timeout 3 bash -c 'cat < /dev/null > /dev/tcp/10.0.3.48/1048' && echo "Connected
 timeout 3 bash -c 'echo "test" > /dev/udp/10.0.3.48/1048' && echo "Sent" || echo "Failed"
 ```
 
-This approach is useful when nc or telnet aren’t available.
+This approach is useful when nc or telnet aren't available.
 
 ## Finding listening ports
 
@@ -128,7 +128,7 @@ nmap -p 1000-2000 10.0.3.48
 
 ## Using curl for HTTP/HTTPS services
 
-If you’re testing web service connectivity:
+If you're testing web service connectivity:
 
 ``` bash
 # Test HTTP connectivity with response headers
@@ -172,4 +172,4 @@ sudo firewall-cmd --list-ports
 4.  If it fails, check firewall rules, routing, and SELinux policies
 5.  Check application logs if the port is listening but communication fails
 
-Choose the tool based on what’s available in your environment and what you need to verify. For quick one-off tests, nc or telnet work well. For automated testing or when standard tools are missing, the /dev/tcp approach is reliable. For comprehensive port scanning, nmap is the right choice.
+Choose the tool based on what's available in your environment and what you need to verify. For quick one-off tests, nc or telnet work well. For automated testing or when standard tools are missing, the /dev/tcp approach is reliable. For comprehensive port scanning, nmap is the right choice.

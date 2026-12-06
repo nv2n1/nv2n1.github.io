@@ -4,7 +4,7 @@ name: "xtparent"
 section: "3"
 letter: "x"
 url: "/docs/linux/man/3-xtparent/"
-description: "XtParent – obtain widget’s parent widget id"
+description: "XtParent – obtain widget's parent widget id"
 ---
 
 <p>XtParent &#8211; obtain widget&#8217;s parent widget id </p>

@@ -125,7 +125,7 @@ prefix='[ERROR] & '
 sed "s/^/${prefix//&/\\&}/" file.txt
 ```
 
-**Empty lines**: All methods handle empty lines correctly: they’ll receive the prefix with no content after it.
+**Empty lines**: All methods handle empty lines correctly: they'll receive the prefix with no content after it.
 
 **File permissions**: When using `-i`, ensure your user has write permissions on the file and its directory.
 

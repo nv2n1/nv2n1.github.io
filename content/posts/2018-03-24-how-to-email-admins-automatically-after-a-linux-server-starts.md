@@ -10,7 +10,7 @@ canonical: /how-to-email-admins-automatically-after-a-linux-server-starts/
 url: /how-to-email-admins-automatically-after-a-linux-server-starts/
 ---
 
-Managing a cluster of servers, you’ll want to be notified when they come back online after restarts or unexpected reboots. Email notifications on boot let you track infrastructure changes and catch potential issues early.
+Managing a cluster of servers, you'll want to be notified when they come back online after restarts or unexpected reboots. Email notifications on boot let you track infrastructure changes and catch potential issues early.
 
 ## Using crontab @reboot
 
@@ -113,7 +113,7 @@ For Gmail or other providers requiring authentication, `ssmtp` is simpler than `
 
 ## Practical Example: Boot Notification with System Info
 
-Here’s a more detailed script that includes useful diagnostics:
+Here's a more detailed script that includes useful diagnostics:
 
 ``` bash
 #!/bin/bash
@@ -141,7 +141,7 @@ TO_ADDR="ops-team@example.com"
 
 ## Troubleshooting
 
-If emails aren’t sending:
+If emails aren't sending:
 
 - Check that `postfix` or `ssmtp` is running: `systemctl status postfix`
 - Verify mail logs: `tail -f /var/log/mail.log`

@@ -5,7 +5,7 @@ name: "dspam_dump"
 section: "1"
 letter: "d"
 url: "/docs/linux/man/1-dspam_dump/"
-description: "dspam_dump – produce a dump of a user’s metadata"
+description: "dspam_dump – produce a dump of a user's metadata"
 ---
 
 <p> dspam_dump &#8211; produce a dump of a user&#8217;s metadata</p>

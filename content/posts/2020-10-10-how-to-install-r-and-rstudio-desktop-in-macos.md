@@ -16,7 +16,7 @@ The simplest way to install R on macOS is through Homebrew:
 brew install r
 ```
 
-If you don’t have Homebrew installed, install it first from <a href="https://brew.sh" rel="nofollow noopener" target="_blank">https://brew.sh</a>.
+If you don't have Homebrew installed, install it first from <a href="https://brew.sh" rel="nofollow noopener" target="_blank">https://brew.sh</a>.
 
 Verify the installation by launching R from the terminal:
 
@@ -47,7 +47,7 @@ With R installed, you can now add RStudio Desktop for a more convenient IDE expe
 
 ### First-Run Configuration
 
-When RStudio opens, it automatically detects your R installation. You’ll see three panels:
+When RStudio opens, it automatically detects your R installation. You'll see three panels:
 
 - Console (bottom left), where you type R commands
 - Environment/History (top right): shows loaded variables and command history
@@ -55,7 +55,7 @@ When RStudio opens, it automatically detects your R installation. You’ll see t
 
 ## Verify Both Installations
 
-In RStudio’s Console panel, run:
+In RStudio's Console panel, run:
 
 ``` r
 version
@@ -89,9 +89,9 @@ which R
 
 If R is in `/opt/homebrew/bin/R` (Apple Silicon) rather than `/usr/local/bin/R`, RStudio should still find it automatically. If not, you can manually specify the R version in **Tools → Global Options → General → R Sessions**.
 
-**Graphics don’t display:** Make sure you have X11 or a compatible graphics backend. On modern Macs, RStudio uses native macOS graphics by default, so this is rarely an issue.
+**Graphics don't display:** Make sure you have X11 or a compatible graphics backend. On modern Macs, RStudio uses native macOS graphics by default, so this is rarely an issue.
 
-**Performance on Apple Silicon:** If you’re on an M1/M2/M3 Mac, ensure you download the Apple Silicon version of RStudio. The Intel version works via Rosetta but will be slower.
+**Performance on Apple Silicon:** If you're on an M1/M2/M3 Mac, ensure you download the Apple Silicon version of RStudio. The Intel version works via Rosetta but will be slower.
 
 ## Additional Tips and Best Practices
 

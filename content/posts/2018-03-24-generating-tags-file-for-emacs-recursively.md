@@ -10,7 +10,7 @@ canonical: /generating-tags-file-for-emacs-recursively/
 url: /generating-tags-file-for-emacs-recursively/
 ---
 
-The built-in etags command doesn’t recursively traverse directories by default, but generating TAGS files across your entire project is straightforward with the right tools and setup. For teaching ctags about custom file extensions, see [making ctags recognize specific files as C source](/how-to-make-ctags-recognize-specific-files-with-certain-extensions-as-c-source-files/).
+The built-in etags command doesn't recursively traverse directories by default, but generating TAGS files across your entire project is straightforward with the right tools and setup. For teaching ctags about custom file extensions, see [making ctags recognize specific files as C source](/how-to-make-ctags-recognize-specific-files-with-certain-extensions-as-c-source-files/).
 
 ## Using ctags (Recommended)
 
@@ -54,7 +54,7 @@ ctags -e -R --languages=Python .
 
 ## Using etags with find
 
-If you’re restricted to the standard etags command, combine it with find:
+If you're restricted to the standard etags command, combine it with find:
 
 ``` bash
 find . -type f \( -name "*.py" -o -name "*.js" -o -name "*.c" \) ! -path "*/node_modules/*" ! -path "*/.git/*" | xargs etags -
@@ -133,7 +133,7 @@ Emacs 29+ includes eglot, a built-in Language Server Protocol client that provid
          (go-mode . eglot-ensure)))
 ```
 
-LSP handles symbol definitions dynamically, provides real-time diagnostics, and scales better with large codebases. However, TAGS files remain useful for offline work, legacy projects, or when LSP servers aren’t available for your language.
+LSP handles symbol definitions dynamically, provides real-time diagnostics, and scales better with large codebases. However, TAGS files remain useful for offline work, legacy projects, or when LSP servers aren't available for your language.
 
 For hybrid workflows, keep TAGS generation but use eglot as your primary navigation tool. The two approaches coexist without conflict.
 

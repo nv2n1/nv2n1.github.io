@@ -46,7 +46,7 @@ The output shows repair progress and success status. For verbose output:
 repair table mybb_sessions extended;
 ```
 
-The `extended` option performs a slower but more thorough repair, checking every row. Use this if standard repair doesn’t fully resolve corruption.
+The `extended` option performs a slower but more thorough repair, checking every row. Use this if standard repair doesn't fully resolve corruption.
 
 ## Repairing Multiple Tables
 
@@ -64,11 +64,11 @@ repair table mybb.*;
 
 ## Repairing via phpMyAdmin
 
-If command-line access isn’t available:
+If command-line access isn't available:
 
 1.  Log into phpMyAdmin
 2.  Select the `mybb` database from the left sidebar
-3.  Click the “SQL” tab
+3.  Click the "SQL" tab
 4.  Paste and execute: `repair table mybb_sessions;`
 
 ## Using myisamchk (for MyISAM tables)
@@ -89,7 +89,7 @@ systemctl start mysql
 
 ## InnoDB Table Repair
 
-InnoDB tables (modern MySQL default) use different recovery mechanisms. If `repair table` doesn’t work for InnoDB:
+InnoDB tables (modern MySQL default) use different recovery mechanisms. If `repair table` doesn't work for InnoDB:
 
 ``` sql
 alter table mybb_sessions engine=InnoDB;

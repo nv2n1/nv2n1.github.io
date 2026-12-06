@@ -20,7 +20,7 @@ Several web-based tools can scan your site and report broken links:
 - **<a href="https://www.deadlinkchecker.com/" rel="nofollow noopener" target="_blank">https://www.deadlinkchecker.com/</a>**: Another straightforward checker with a simple interface.
 - **Google Search Console**: If your site is indexed, check the Coverage report for crawl errors that indicate unreachable pages.
 
-These tools are convenient if you want a quick scan without setup, but they have limitations: they may timeout on large sites, can’t check authenticated content, and may be throttled if you have many pages.
+These tools are convenient if you want a quick scan without setup, but they have limitations: they may timeout on large sites, can't check authenticated content, and may be throttled if you have many pages.
 
 ## Command-Line Approach with wget
 
@@ -31,7 +31,7 @@ wget --spider -r -o /tmp/wget.log http://yoursite.com
 grep "HTTP request sent, awaiting response" /tmp/wget.log | grep -E "40[34]|50[0-9]"
 ```
 
-The `--spider` flag doesn’t actually download files, just checks headers. Broken links return 4xx or 5xx status codes.
+The `--spider` flag doesn't actually download files, just checks headers. Broken links return 4xx or 5xx status codes.
 
 For a more detailed report, parse the log more thoroughly:
 
@@ -103,7 +103,7 @@ The `-r 10` limits recursion depth. Output shows broken links, timeouts, and red
 linkchecker -r 5 --output=html http://yoursite.com > report.html
 ```
 
-`linkchecker` respects `robots.txt`, handles authentication, and can check FTP links too. It’s slower than `wget` but more thorough.
+`linkchecker` respects `robots.txt`, handles authentication, and can check FTP links too. It's slower than `wget` but more thorough.
 
 ## Monitoring Redirects and Status Codes
 

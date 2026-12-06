@@ -17,7 +17,7 @@ capifax - a FAX send application for CAPI
 
  
 
- capifax is an application to send faxes via CAPI; you need a CAPI capable ISDN card with the appropriate drivers. The final argument must be the phone number of the receiving fax machine. This stuff is based heavily on AVM’s CAPI-adk for linux.
+ capifax is an application to send faxes via CAPI; you need a CAPI capable ISDN card with the appropriate drivers. The final argument must be the phone number of the receiving fax machine. This stuff is based heavily on AVM's CAPI-adk for linux.
 
 <h2>OPTIONS</h2>
 
@@ -27,7 +27,7 @@ capifax - a FAX send application for CAPI
 </dd><dt>-c<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>callerNumber
 </dt><dd> the phone number used as the sender.
 </dd><dt>-i station_ID
-</dt><dd> the sender’s station ID. Typically the company name or similar.
+</dt><dd> the sender's station ID. Typically the company name or similar.
 </dd><dt>-h header
 </dt><dd> title of sent document.</dd></dl>
 

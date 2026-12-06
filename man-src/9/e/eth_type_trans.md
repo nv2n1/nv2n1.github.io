@@ -4,7 +4,7 @@ name: "eth_type_trans"
 section: "9"
 letter: "e"
 url: "/docs/linux/man/9-eth_type_trans/"
-description: "eth_type_trans – determine the packet’s protocol ID."
+description: "eth_type_trans – determine the packet's protocol ID."
 ---
 
 <p>eth_type_trans &#8211; determine the packet&#8217;s protocol ID.</p>

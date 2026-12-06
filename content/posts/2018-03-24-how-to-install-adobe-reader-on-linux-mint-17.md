@@ -10,7 +10,7 @@ canonical: /how-to-install-adobe-reader-on-linux-mint-17/
 url: /how-to-install-adobe-reader-on-linux-mint-17/
 ---
 
-Adobe Reader (acroread) is rarely the best choice for Linux users anymore. It’s unmaintained, doesn’t receive security updates, and performs poorly compared to modern alternatives. This guide covers better options and how to set up a functional PDF viewer on Linux Mint.
+Adobe Reader (acroread) is rarely the best choice for Linux users anymore. It's unmaintained, doesn't receive security updates, and performs poorly compared to modern alternatives. This guide covers better options and how to set up a functional PDF viewer on Linux Mint.
 
 ## Why Not Adobe Reader?
 
@@ -35,7 +35,7 @@ xdg-mime default evince.desktop application/pdf
 
 ### Okular
 
-Okular is feature-rich with support for annotations, form filling, and advanced search. It’s ideal if you work with PDFs frequently.
+Okular is feature-rich with support for annotations, form filling, and advanced search. It's ideal if you work with PDFs frequently.
 
 ``` bash
 sudo apt install okular
@@ -49,7 +49,7 @@ xdg-mime default okularApplication_pdf.desktop application/pdf
 
 ### Firefox
 
-If you prefer an in-browser experience, Firefox’s built-in PDF viewer works well for most use cases:
+If you prefer an in-browser experience, Firefox's built-in PDF viewer works well for most use cases:
 
 ``` bash
 sudo apt install firefox
@@ -120,14 +120,14 @@ sudo snap install evince
 
 ## Troubleshooting
 
-If PDFs won’t open with your chosen viewer:
+If PDFs won't open with your chosen viewer:
 
 - Verify the `.desktop` file exists: `ls /usr/share/applications/ | grep viewer-name`
 - Reset to system defaults: `xdg-mime query default application/pdf`
 - Test from the command line: `evince file.pdf` (or your chosen viewer)
 - Check file permissions: `ls -l /path/to/file.pdf`
 
-For Mint-specific issues, ensure your desktop environment’s file manager is configured to use the system’s default handler (usually Files/Caja).
+For Mint-specific issues, ensure your desktop environment's file manager is configured to use the system's default handler (usually Files/Caja).
 
 ## Conclusion
 

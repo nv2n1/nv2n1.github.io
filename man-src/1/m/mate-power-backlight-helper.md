@@ -5,7 +5,7 @@ name: "mate-power-backlight-helper"
 section: "1"
 letter: "m"
 url: "/docs/linux/man/1-mate-power-backlight-helper/"
-description: "mate-power-backlight-helper – helper application for MATE’s power management backlight control"
+description: "mate-power-backlight-helper – helper application for MATE's power management backlight control"
 ---
 
 <p> mate-power-backlight-helper &#8211; helper application for MATE&#8217;s power management backlight control</p>

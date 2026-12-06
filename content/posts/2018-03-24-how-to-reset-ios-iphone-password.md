@@ -10,11 +10,11 @@ canonical: /how-to-reset-ios-iphone-password/
 url: /how-to-reset-ios-iphone-password/
 ---
 
-If you’ve forgotten your iPhone passcode, you’ll need to erase the device and set it up again. Apple provides several official methods, but recovery mode is the most straightforward and reliable approach for most users.
+If you've forgotten your iPhone passcode, you'll need to erase the device and set it up again. Apple provides several official methods, but recovery mode is the most straightforward and reliable approach for most users.
 
 ## Before You Start
 
-Recovery mode will completely erase your iPhone. Make sure you have a backup if possible, though if you’re locked out, this may not be an option. You’ll need a Mac or Windows computer with current iTunes or Finder installed, plus a USB cable.
+Recovery mode will completely erase your iPhone. Make sure you have a backup if possible, though if you're locked out, this may not be an option. You'll need a Mac or Windows computer with current iTunes or Finder installed, plus a USB cable.
 
 ## Reset via Recovery Mode (Mac and Windows)
 
@@ -28,11 +28,11 @@ This method works on iPhones running iOS 5 and later:
 **Connect to your computer:**
 
 3.  Press and hold the Home button (or Volume Down button on iPhone X and later), then immediately plug the USB cable into your device while continuing to hold the button.
-4.  Keep holding until you see the “Connect to \[computer\]” or recovery mode screen. Don’t release when the Apple logo appears.
+4.  Keep holding until you see the "Connect to \[computer\]" or recovery mode screen. Don't release when the Apple logo appears.
 
 **On your Mac or Windows PC:**
 
-5.  If you’re on macOS Catalina or later, open **Finder**. On earlier Mac versions or Windows, open **iTunes**.
+5.  If you're on macOS Catalina or later, open **Finder**. On earlier Mac versions or Windows, open **iTunes**.
 6.  Your computer will detect the device in recovery mode and display an alert.
 7.  Click **Restore** (or the equivalent option in your version).
 8.  The system will download the latest iOS version and reinstall it on your device.
@@ -44,23 +44,23 @@ If you have access to another device or computer:
 
 1.  Go to **iCloud.com** or use Find My on another Apple device.
 2.  Select your locked iPhone.
-3.  Choose “Erase iPhone” to remotely wipe it.
+3.  Choose "Erase iPhone" to remotely wipe it.
 4.  Set it up again when prompted.
 
-This approach doesn’t require a computer with iTunes or Finder, making it faster if you have internet access.
+This approach doesn't require a computer with iTunes or Finder, making it faster if you have internet access.
 
 ## Device Disabled After Multiple Wrong Attempts
 
-If you’ve entered the wrong passcode multiple times, your iPhone will display “iPhone is disabled.” Recovery mode is still your solution: follow the steps above to erase and restore it.
+If you've entered the wrong passcode multiple times, your iPhone will display "iPhone is disabled." Recovery mode is still your solution: follow the steps above to erase and restore it.
 
 ## For iPhone 15 and Later Models
 
-Newer iPhones use USB-C instead of Lightning. The process is identical, but you’ll use a USB-C cable instead. Also note that iPhone 15 and later may use the Volume Down button instead of Home button for recovery mode entry (hold Volume Down while plugging in).
+Newer iPhones use USB-C instead of Lightning. The process is identical, but you'll use a USB-C cable instead. Also note that iPhone 15 and later may use the Volume Down button instead of Home button for recovery mode entry (hold Volume Down while plugging in).
 
 ## Important Notes
 
 - Your iPhone will lose all data unless you restore from a backup during setup.
-- Make sure your computer’s software is up to date before attempting recovery mode.
+- Make sure your computer's software is up to date before attempting recovery mode.
 - If recovery mode fails repeatedly, your device may have a hardware issue requiring Apple Support.
 
 For detailed Apple support, check their official <a href="https://support.apple.com/en-us/HT204306" rel="nofollow noopener" target="_blank">Forgot passcode page</a>.

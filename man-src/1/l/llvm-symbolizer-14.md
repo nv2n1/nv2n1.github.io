@@ -10,12 +10,12 @@ description: "llvm-symbolizer – convert addresses into source code locations"
 
 <p> llvm-symbolizer &#8211; convert addresses into source code locations </p>
 <h2>SYNOPSIS</h2>
-<p> <code>llvm-symbolizer</code> [<i>options</i>] [<i>addresses…</i>]</p>
+<p> <code>llvm-symbolizer</code> [<i>options</i>] [<i>addresses...</i>]</p>
 <h2>DESCRIPTION</h2>
 <p> <code>llvm-symbolizer</code> reads object file names and addresses from the command-line and prints corresponding source code locations to standard output. </p>
 <p> If no address is specified on the command-line, it reads the addresses from standard input. If no object file is specified on the command-line, but addresses are, or if at any time an input value is not recognized, the input is simply echoed to the output. </p>
-<p> A positional argument or standard input value can be preceded by “DATA” or “CODE” to indicate that the address should be symbolized as data or executable code respectively. If neither is specified, “CODE” is assumed. DATA is symbolized as address and symbol size rather than line number. </p>
-<p> Object files can be specified together with the addresses either on standard input or as positional arguments on the command-line, following any “DATA” or “CODE” prefix. </p>
+<p> A positional argument or standard input value can be preceded by "DATA" or "CODE" to indicate that the address should be symbolized as data or executable code respectively. If neither is specified, "CODE" is assumed. DATA is symbolized as address and symbol size rather than line number. </p>
+<p> Object files can be specified together with the addresses either on standard input or as positional arguments on the command-line, following any "DATA" or "CODE" prefix. </p>
 <p> <code>llvm-symbolizer</code> parses options from the environment variable <code>LLVM_SYMBOLIZER_OPTS</code> after parsing options from the command line. <code>LLVM_SYMBOLIZER_OPTS</code> is primarily useful for supplementing the command-line options when <code>llvm-symbolizer</code> is invoked by another program or runtime.</p>
 <h2>EXAMPLES</h2>
 <p> All of the following examples use the following two source files as input. They use a mixture of C-style and C++-style linkage to illustrate how these names are printed differently (see <i>&#8211;demangle</i>). </p>
@@ -102,7 +102,7 @@ bar
 6295592 4
 </pre>
 <p> Example 5 &#8211; path-style options: </p>
-<p> This example uses the same source file as above, but the source file’s full path is /tmp/foo/test.cpp and is compiled as follows. The first case shows the default absolute path, the second –basenames, and the third shows –relativenames. </p>
+<p> This example uses the same source file as above, but the source file's full path is /tmp/foo/test.cpp and is compiled as follows. The first case shows the default absolute path, the second –basenames, and the third shows –relativenames. </p>
 <p>$ pwd / tmp<br/>
             $ clang &#8211;<br/>
     g foo / test.cpp &#8211; o test.elf $ llvm &#8211; symbolizer&#8211; obj = test.elf 0x4004a0 main / tmp / foo / test.cpp : 15 : 0 $ llvm &#8211; symbolizer&#8211; obj = test.elf 0x4004a0 &#8211;basenames<br/>
@@ -117,7 +117,7 @@ bar
 <dt><code>&#8211;adjust-vma &lt;offset&gt;</code></dt>
 <dd> Add the specified offset to object file addresses when performing lookups. This can be used to perform lookups as if the object were relocated by the offset.</dd>
 <dt><code>&#8211;basenames, -s</code></dt>
-<dd> Print just the file’s name without any directories, instead of the absolute path.</dd>
+<dd> Print just the file's name without any directories, instead of the absolute path.</dd>
 <dt><code>&#8211;demangle, -C</code></dt>
 <dd> Print demangled function names, if the names are mangled (e.g. the mangled name <i>_Z3bazv</i> becomes <i>baz()</i>, whilst the non-mangled name <i>foz</i> is printed as is). Defaults to true.</dd>
 <dt><code>&#8211;dwp &lt;path&gt;</code></dt>
@@ -131,13 +131,13 @@ bar
 <dt><code>&#8211;inlining, &#8211;inlines, -i</code></dt>
 <dd> If a source code location is in an inlined function, prints all the inlined frames. This is the default.</dd>
 <dt><code>&#8211;no-inlines</code></dt>
-<dd> Don’t print inlined frames.</dd>
+<dd> Don't print inlined frames.</dd>
 <dt><code>&#8211;no-demangle</code></dt>
-<dd> Don’t print demangled function names.</dd>
+<dd> Don't print demangled function names.</dd>
 <dt><code>&#8211;obj &lt;path&gt;, &#8211;exe, -e</code></dt>
 <dd> Path to object file to be symbolized. If <code>&#8211;</code> is specified, read the object directly from the standard input stream.</dd>
 <dt><code>&#8211;output-style &lt;LLVM|GNU|JSON&gt;</code></dt>
-<dd> Specify the preferred output style. Defaults to <code>LLVM</code>. When the output style is set to <code>GNU</code>, the tool follows the style of GNU’s <code>addr2line</code>. The differences from the <code>LLVM</code> style are:</dd>
+<dd> Specify the preferred output style. Defaults to <code>LLVM</code>. When the output style is set to <code>GNU</code>, the tool follows the style of GNU's <code>addr2line</code>. The differences from the <code>LLVM</code> style are:</dd>
 <dt>&bull;</dt>
 <dd> Does not print the column of a source code location.</dd>
 <dt>&bull;</dt>
@@ -145,7 +145,7 @@ bar
 <dt>&bull;</dt>
 <dd> Does not replace the name of an inlined function with the name of the topmost caller when inlined frames are not shown.</dd>
 <dt>&bull;</dt>
-<dd> Prints an address’s debug-data discriminator when it is non-zero. One way to produce discriminators is to compile with clang’s -fdebug-info-for-profiling.</dd>
+<dd> Prints an address's debug-data discriminator when it is non-zero. One way to produce discriminators is to compile with clang's -fdebug-info-for-profiling.</dd>
 <dt><code>JSON</code> style provides a machine readable output in JSON. If addresses are</dt>
 <dd> supplied via stdin, the output JSON will be a series of individual objects. Otherwise, all results will be contained in a single array. </dd>
 <p>$ llvm-symbolizer &#8211;obj=inlined.elf 0x4004be 0x400486 -p<br/>
@@ -225,7 +225,7 @@ $ llvm - symbolizer-- obj = test.elf 0x400490 --print - source - context - lines
 }
 </code></pre>
 <dt><code>&#8211;relativenames</code></dt>
-<dd> Print the file’s path relative to the compilation directory, instead of the absolute path. If the command-line to the compiler included the full path, this will be the same as the default.</dd>
+<dd> Print the file's path relative to the compilation directory, instead of the absolute path. If the command-line to the compiler included the full path, this will be the same as the default.</dd>
 <dt><code>&#8211;verbose</code></dt>
 <dd> Print verbose address, line and column information. </dd>
 <pre>
@@ -268,7 +268,7 @@ _main
 /tmp/source_x86_64.cc:8
 </pre>
 <dt><code>&#8211;dsym-hint &lt;path/to/file.dSYM&gt;</code></dt>
-<dd> If the debug info for a binary isn’t present in the default location, look for the debug info at the .dSYM path provided via this option. This flag can be used multiple times.</dd></dl>
+<dd> If the debug info for a binary isn't present in the default location, look for the debug info at the .dSYM path provided via this option. This flag can be used multiple times.</dd></dl>
 <h2>EXIT STATUS</h2>
 <p> <code>llvm-symbolizer</code> returns 0. Other exit codes imply an internal program error.</p>
 <h2>SEE ALSO</h2>

@@ -39,12 +39,12 @@ description: "memaslap – libmemcached Documentation"
 <p> For memaslap, both TCP and UDP use non-blocking network IO. All the network events are managed by libevent as memcached. The network module of memaslap is similar to memcached. Libevent can ensure memaslap can handle network very efficiently.</p>
 <h3>Effective implementation of multi-threads and concurrency</h3>
 <p> Memslap has the similar implementation of multi-threads to memcached. Memslap creates one or more self-governed threads; each thread is bound with one CPU core if the system testss setting CPU core affinity. </p>
-<p> In addition, each thread has a libevent to manage the events of the network; each thread has one or more self-governed concurrencies; and each concurrency has one or more socket connections. All the concurrencies don’t communicate with each other even though they are in the same thread. </p>
+<p> In addition, each thread has a libevent to manage the events of the network; each thread has one or more self-governed concurrencies; and each concurrency has one or more socket connections. All the concurrencies don't communicate with each other even though they are in the same thread. </p>
 <p> Memslap can create thousands of socket connections, and each concurrency has tens of socket connections. Each concurrency randomly or sequentially selects one socket connection from its socket connection pool to run, so memaslap can ensure each concurrency handles one socket connection at any given time. Users can specify the number of concurrency and socket connections of each concurrency according to their expected workload.</p>
 <h3>Effective implementation of generating key and value</h3>
 <p> In order to improve time efficiency and space efficiency, memaslap creates a random characters table with 10M characters. All the suffixes of keys and values are generated from this random characters table. </p>
-<p> Memslap uses the offset in the character table and the length of the string to identify a string. It can save much memory. Each key contains two parts, a prefix and a suffix. The prefix is an uint64_t, 8 bytes. In order to verify the data set before, memaslap need to ensure each key is unique, so it uses the prefix to identify a key. The prefix cannot include illegal characters, such as ‘r’, ‘n’, ‘0’ and ‘ ‘. And memaslap has an algorithm to ensure that. </p>
-<p> Memslap doesn’t generate all the objects (key-value pairs) at the beginning. It only generates enough objects to fill the task window (default 10K objects) of each concurrency. Each object has the following basic information, key prefix, key suffix offset in the character table, key length, value offset in the character table, and value length. </p>
+<p> Memslap uses the offset in the character table and the length of the string to identify a string. It can save much memory. Each key contains two parts, a prefix and a suffix. The prefix is an uint64_t, 8 bytes. In order to verify the data set before, memaslap need to ensure each key is unique, so it uses the prefix to identify a key. The prefix cannot include illegal characters, such as 'r', 'n', '0' and ' '. And memaslap has an algorithm to ensure that. </p>
+<p> Memslap doesn't generate all the objects (key-value pairs) at the beginning. It only generates enough objects to fill the task window (default 10K objects) of each concurrency. Each object has the following basic information, key prefix, key suffix offset in the character table, key length, value offset in the character table, and value length. </p>
 <p> In the work process, each concurrency sequentially or randomly selects an object from the window to do set operation or get operation. At the same time, each concurrency kicks objects out of its window and adds new object into it.</p>
 <h3>Simple but useful task scheduling</h3>
 <p> Memslap uses libevent to schedule all the concurrencies of threads, and each concurrency schedules tasks based on the local task window. Memslap assumes that if each concurrency keeps the same key distribution, value distribution and commands distribution, from outside, memaslap keeps all the distribution as a whole. Each task window includes a lot of objects, each object stores its basic information, such as key, value, expire time, and so on. At any time, all the objects in the window keep the same and fixed key and value distribution. If an object is overwritten, the value of the object will be updated. Memslap verifies the data or expire-time according to the object information stored in the task window. </p>
@@ -78,11 +78,11 @@ description: "memaslap – libmemcached Documentation"
 <p> TCP = true Limit throughput = false </p>
 <p> Facebook test = false Replication test = false</p>
 <h3>Key size, value size and command distribution.</h3>
-<p> All the distributions are read from the configuration file specified by user with “—cfg_cmd” option. If the user does not specify a configuration file, memaslap will run with the default distribution (key size = 64, value size = 1024, get/set = 9:1). For information on how to edit the configuration file, refer to the “Configuration File” section. </p>
+<p> All the distributions are read from the configuration file specified by user with "—cfg_cmd" option. If the user does not specify a configuration file, memaslap will run with the default distribution (key size = 64, value size = 1024, get/set = 9:1). For information on how to edit the configuration file, refer to the "Configuration File" section. </p>
 <p> The minimum key size is 16 bytes; the maximum key size is 250 bytes. The precision of proportion is 0.001. The proportion of distribution will be rounded to 3 decimal places. </p>
 <p> The minimum value size is 1 bytes; the maximum value size is 1M bytes. The precision of proportion is 0.001. The proportion of distribution will be rounded to 3 decimal places. Currently, memaslap only testss set and get commands. And it testss 100% set and 100% get. For 100% get, it will preset some objects to the server.</p>
 <h3>Multi-thread and concurrency</h3>
-<p> The high performance of memaslap benefits from the special schedule of thread and concurrency. It’s important to specify the proper number of them. The default number of threads is 1; the default number of concurrency is 16. The user can use “—threads” and “&#8211;concurrency” to specify these variables. </p>
+<p> The high performance of memaslap benefits from the special schedule of thread and concurrency. It's important to specify the proper number of them. The default number of threads is 1; the default number of concurrency is 16. The user can use "—threads" and "&#8211;concurrency" to specify these variables. </p>
 <p> If the system tests setting CPU affinity and the number of threads specified by the user is greater than 1, memaslap will try to bind each thread to a different CPU core. So if you want to get the best performance memaslap, it is better to specify the number of thread equal to the number of CPU cores. The number of threads specified by the user can also be less or greater than the number of CPU cores. Because of the limitation of implementation, the number of concurrencies could be the multiple of the number of threads.</p>
 <dl>
 <dt>1.</dt>
@@ -100,7 +100,7 @@ description: "memaslap – libmemcached Documentation"
 <p> &#8211;threads=16 &#8211;concurrency=512 </p>
 <p> &#8211;threads=24 &#8211;concurrency=288 </p>
 <p> The memaslap performs very well, when used to test the performance of memcached servers. Most of the time, the bottleneck is the network or the server. If for some reason the user wants to limit the performance of memaslap, there are two ways to do this: </p>
-<p> Decrease the number of threads and concurrencies. Use the option “&#8211;tps” that memaslap provides to limit the throughput. This option allows the user to get the expected throughput. For example, assume that the maximum throughput is 50 kops/s for a specific configuration, you can specify the throughput equal to or less than the maximum throughput using “&#8211;tps” option.</dl>
+<p> Decrease the number of threads and concurrencies. Use the option "&#8211;tps" that memaslap provides to limit the throughput. This option allows the user to get the expected throughput. For example, assume that the maximum throughput is 50 kops/s for a specific configuration, you can specify the throughput equal to or less than the maximum throughput using "&#8211;tps" option.</dl>
 <h3>Window size</h3>
 <p> Most of the time, the user does not need to specify the window size. The default window size is 10k. For Schooner Memcached, the user can specify different window sizes to get different cache miss rates based on the test case. Memslap testss cache miss rate between 0% and 100%. If you use this utility to test the performance of Schooner Memcached, you can specify a proper window size to get the expected cache miss rate. The formula for calculating window size is as follows: </p>
 <p> Assume that the key size is 128 bytes, and the value size is 2048 bytes, and concurrency=128. </p>
@@ -143,16 +143,16 @@ description: "memaslap – libmemcached Documentation"
 <p> For example: </p>
 <p> &#8211;stat_freq=20s </p>
 <p> Memslap will dump the statistics of the commands (get and set) at the frequency of every 20 seconds. </p>
-<p> For more information on the format of dumping statistic information, refer to “Format of Output” section.</p>
+<p> For more information on the format of dumping statistic information, refer to "Format of Output" section.</p>
 <h3>Multi-get</h3>
 <p> The user can use &quot;&#8211;division=&quot; or &quot;-d&quot; to specify multi-get keys count. Memslap by default does single get with TCP. Memslap also testss data verification and expire-time verification for multi-get. </p>
-<p> Memslap testss multi-get with both TCP and UDP. Because of the different implementation of the ASCII protocol and binary protocol, there are some differences between the two. For the ASCII protocol, memaslap sends one “multi-get” to the server once. For the binary protocol, memaslap sends several single get commands together as “multi-get” to the server.</p>
+<p> Memslap testss multi-get with both TCP and UDP. Because of the different implementation of the ASCII protocol and binary protocol, there are some differences between the two. For the ASCII protocol, memaslap sends one "multi-get" to the server once. For the binary protocol, memaslap sends several single get commands together as "multi-get" to the server.</p>
 <h3>UDP and TCP</h3>
-<p> Memslap testss both UDP and TCP. For TCP, memaslap does not reconnect the memcached server if socket connections are lost. If all the socket connections are lost or memcached server crashes, memaslap will exit. If the user specifies the “&#8211;reconnect” option when socket connections are lost, it will reconnect them. </p>
-<p> User can use “&#8211;udp” to enable the UDP feature, but UDP comes with some limitations: </p>
+<p> Memslap testss both UDP and TCP. For TCP, memaslap does not reconnect the memcached server if socket connections are lost. If all the socket connections are lost or memcached server crashes, memaslap will exit. If the user specifies the "&#8211;reconnect" option when socket connections are lost, it will reconnect them. </p>
+<p> User can use "&#8211;udp" to enable the UDP feature, but UDP comes with some limitations: </p>
 <p> UDP cannot set data more than 1400 bytes. </p>
 <p> UDP is not testsed by the binary protocol because the binary protocol of memcached does not tests that. </p>
-<p> UDP doesn’t tests reconnection.</p>
+<p> UDP doesn't tests reconnection.</p>
 <h3>Facebook test</h3>
 <p> Set data with TCP and multi-get with UDP. Specify the following options: </p>
 <p> &quot;&#8211;facebook &#8211;division=50&quot; </p>
@@ -163,7 +163,7 @@ description: "memaslap – libmemcached Documentation"
 <p> Memslap sets objects with the TCP socket, and multi-gets 50 objects once with the UDP socket. </p>
 <p> If you specify &quot;&#8211;division=50&quot;, the key size must be less that 25 bytes because the UDP packet size is 1400 bytes.</p>
 <h3>Replication test</h3>
-<p> For replication test, the user must specify at least two memcached servers. The user can use “—rep_write=” option to enable feature. </p>
+<p> For replication test, the user must specify at least two memcached servers. The user can use "—rep_write=" option to enable feature. </p>
 <p> For example: </p>
 <p> &#8211;servers=10.1.1.1:11211,10.1.1.2:11212 –rep_write=2 </p>
 <p> The above command means that there are 2 replication memcached servers, memaslap will set objects to both server 0 and server 1, get objects which are set to server 0 before from server 1, and also get objects which are set to server 1 before from server 0. If server 0 crashes, memaslap will only get objects from server 1. If server 0 comes back to life again, memaslap will reconnect server 0. If both server 0 and server 1 crash, memaslap will exit.</p>
@@ -176,7 +176,7 @@ description: "memaslap – libmemcached Documentation"
 <p> Start memaslap with &quot;&#8211;binary&quot; or &quot;-B&quot; options to enable this feature. It testss all the above features except UDP, because the latest memcached 1.3.3 does not implement binary UDP protocol. </p>
 <p> For example: </p>
 <p> &#8211;binary </p>
-<p> Since memcached 1.3.3 doesn&#8217;t implement binary UDP protocol, memaslap does not tests UDP. In addition, memcached 1.3.3 does not tests multi-get. If you specify &quot;&#8211;division=50&quot; option, it just sends 50 get commands together as “mulit-get” to the server.</p>
+<p> Since memcached 1.3.3 doesn&#8217;t implement binary UDP protocol, memaslap does not tests UDP. In addition, memcached 1.3.3 does not tests multi-get. If you specify &quot;&#8211;division=50&quot; option, it just sends 50 get commands together as "mulit-get" to the server.</p>
 <h2>CONFIGURATION FILE</h2>
 <p> This section describes the format of the configuration file. By default when no configuration file is specified memaslap reads the default one located at ~/.memaslap.cnf. </p>
 <p> Below is a sample configuration file: </p>
@@ -290,7 +290,7 @@ Ops TPS(ops / s) Net(M / s) Get_miss Min(us) Max(us)<br/>
 <p> Ops Total operations </p>
 <p> TPS Throughput, operations/second </p>
 <p> Net The rate of network </p>
-<p> Get_miss How many objects can’t be gotten </p>
+<p> Get_miss How many objects can't be gotten </p>
 <p> Min The minimum response time </p>
 <p> Max The maximum response time </p>
 <p> Avg: The average response time </p>
@@ -316,11 +316,11 @@ Ops TPS(ops / s) Net(M / s) Get_miss Min(us) Max(us)<br/>
 <p> Log2 Dist Geometric distribution based on logarithm 2 </p>
 <p> cmd_get Total get commands done </p>
 <p> cmd_set Total set commands done </p>
-<p> get_misses How many objects can’t be gotten from server </p>
-<p> verify_misses How many objects need to verify but can’t get them </p>
+<p> get_misses How many objects can't be gotten from server </p>
+<p> verify_misses How many objects need to verify but can't get them </p>
 <p> verify_failed How many objects with insistent value </p>
 <p> expired_get How many objects are expired but we get them </p>
-<p> unexpired_unget How many objects are unexpired but we can’t get them </p>
+<p> unexpired_unget How many objects are unexpired but we can't get them </p>
 <p> written_bytes Total written bytes </p>
 <p> read_bytes Total read bytes </p>
 <p> object_bytes Total object bytes </p>

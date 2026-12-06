@@ -10,7 +10,7 @@ canonical: /speeding-up-the-site-with-apache-gzip-compression/
 url: /speeding-up-the-site-with-apache-gzip-compression/
 ---
 
-HTTP compression reduces bandwidth usage and improves load times for clients. Apache’s mod_deflate and mod_brotli handle this transparently: the server compresses content before sending it, and modern browsers decompress it automatically.
+HTTP compression reduces bandwidth usage and improves load times for clients. Apache's mod_deflate and mod_brotli handle this transparently: the server compresses content before sending it, and modern browsers decompress it automatically.
 
 ## Enabling Compression via .htaccess
 
@@ -33,7 +33,7 @@ The `SetEnvIfNoCase` line prevents double-compression of already-compressed form
 
 ## Enabling via Apache Virtual Host Configuration
 
-If `.htaccess` isn’t available or `AllowOverride` is disabled, edit your virtual host configuration in `/etc/apache2/sites-available/`:
+If `.htaccess` isn't available or `AllowOverride` is disabled, edit your virtual host configuration in `/etc/apache2/sites-available/`:
 
 ``` apache
 <Directory /var/www/yoursite>
@@ -77,7 +77,7 @@ top -p $(pgrep -d ',' apache2)
 
 ## Excluding Specific URLs from Compression
 
-Exclude endpoints that shouldn’t be compressed (pre-compressed content, streaming, large downloads):
+Exclude endpoints that shouldn't be compressed (pre-compressed content, streaming, large downloads):
 
 ``` apache
 SetEnvIfNoCase Request_URI ^/api/download no-gzip

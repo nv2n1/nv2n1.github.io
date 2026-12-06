@@ -5,7 +5,7 @@ name: "logname"
 section: "1"
 letter: "l"
 url: "/docs/linux/man/1-logname/"
-description: "logname – print user’s login name"
+description: "logname – print user's login name"
 ---
 
 <p> logname &#8211; print user&#8217;s login name </p>

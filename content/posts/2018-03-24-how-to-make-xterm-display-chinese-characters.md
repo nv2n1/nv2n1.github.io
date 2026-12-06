@@ -31,7 +31,7 @@ Apply changes immediately:
 xrdb -merge ~/.Xresources
 ```
 
-Note: You’ll need to restart xterm for changes to take effect. Simply reloading resources won’t update a running instance.
+Note: You'll need to restart xterm for changes to take effect. Simply reloading resources won't update a running instance.
 
 ## Choose a CJK-capable font
 
@@ -67,7 +67,7 @@ For permanence, add the export to your `~/.bashrc` or `~/.zshrc`.
 
 ## Install CJK fonts
 
-If your chosen font isn’t installed:
+If your chosen font isn't installed:
 
 **Debian/Ubuntu:**
 
@@ -146,9 +146,9 @@ Look for font warnings in the terminal output.
 xrdb -query | grep -i utf8
 ```
 
-**Kill and restart xterm completely.** Resource reloading doesn’t update running instances; you must close and reopen xterm.
+**Kill and restart xterm completely.** Resource reloading doesn't update running instances; you must close and reopen xterm.
 
-**Check X font path**: if fonts aren’t being found:
+**Check X font path**: if fonts aren't being found:
 
 ``` bash
 xset q

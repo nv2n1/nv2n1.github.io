@@ -25,7 +25,7 @@ add_filter( 'excerpt_length', 'custom_excerpt_length' );
 
 Replace `35` with your desired word count. This filter affects all auto-generated excerpts produced by `the_excerpt()` calls.
 
-**Important:** This only applies to excerpts WordPress generates from post content. If you’ve manually set an excerpt in the post editor’s “Excerpt” field, WordPress uses that instead and ignores this filter.
+**Important:** This only applies to excerpts WordPress generates from post content. If you've manually set an excerpt in the post editor's "Excerpt" field, WordPress uses that instead and ignores this filter.
 
 ## Different excerpt lengths by post type or page
 
@@ -67,11 +67,11 @@ function custom_excerpt_more( $more ) {
 add_filter( 'excerpt_more', 'custom_excerpt_more' );
 ```
 
-This replaces the ellipsis with a “Read more” link that points to the full post.
+This replaces the ellipsis with a "Read more" link that points to the full post.
 
 ## Using a child theme
 
-If you’re using a third-party theme, create a child theme to protect your customizations during theme updates:
+If you're using a third-party theme, create a child theme to protect your customizations during theme updates:
 
 1.  Create the directory: `wp-content/themes/your-theme-child/`
 2.  Create `style.css` with a header identifying the parent:
@@ -114,11 +114,11 @@ function custom_excerpt_length( $length ) {
 add_filter( 'excerpt_length', 'custom_excerpt_length' );
 ```
 
-MU plugins are ideal for site-critical functionality that shouldn’t depend on theme or plugin activation state.
+MU plugins are ideal for site-critical functionality that shouldn't depend on theme or plugin activation state.
 
 ## Generate excerpts programmatically
 
-For complex scenarios where filters aren’t enough, generate excerpts in your templates directly:
+For complex scenarios where filters aren't enough, generate excerpts in your templates directly:
 
 ``` php
 <?php
@@ -135,8 +135,8 @@ After implementing your filter:
 - Check your homepage and archive pages to verify `the_excerpt()` displays correctly
 - Confirm manually-set excerpts still work (they should bypass your filter)
 - If using post-type conditionals, test each post type
-- Clear any caching plugin’s cache
-- Check the browser’s page source to ensure your custom “Read more” link appears
+- Clear any caching plugin's cache
+- Check the browser's page source to ensure your custom "Read more" link appears
 
 ## 2026 Comprehensive Guide: Best Practices
 

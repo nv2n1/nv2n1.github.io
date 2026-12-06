@@ -10,7 +10,7 @@ canonical: /how-to-get-the-epoch-timestamp-in-bash/
 url: /how-to-get-the-epoch-timestamp-in-bash/
 ---
 
-The `date` command is your primary tool for retrieving Unix epoch timestamps. It’s available on virtually all Unix-like systems and integrates seamlessly into scripts and command pipelines. To go the other way (epoch to readable date), see [converting epoch timestamps to human-readable dates](/how-to-convert-epoch-timestamp-to-human-readable-date-format-in-bash/).
+The `date` command is your primary tool for retrieving Unix epoch timestamps. It's available on virtually all Unix-like systems and integrates seamlessly into scripts and command pipelines. To go the other way (epoch to readable date), see [converting epoch timestamps to human-readable dates](/how-to-convert-epoch-timestamp-to-human-readable-date-format-in-bash/).
 
 ## Basic Epoch Timestamp
 
@@ -96,7 +96,7 @@ By default, `date +%s` always returns UTC epoch (regardless of your local timezo
 TZ=America/New_York date +%s
 ```
 
-This doesn’t change what epoch represents (it’s always UTC), but it affects how you interpret local time conversions.
+This doesn't change what epoch represents (it's always UTC), but it affects how you interpret local time conversions.
 
 ## Performance Considerations
 

@@ -15,9 +15,9 @@ description: "llc – LLVM static compiler"
 <p> The <code>llc</code> command compiles LLVM source inputs into assembly language for a specified architecture. The assembly language output can then be passed through a native assembler and linker to generate a native executable. </p>
 <p> The choice of architecture for the output assembly code is automatically determined from the input file, unless the <i>-march</i> option is used to override the default.</p>
 <h2>OPTIONS</h2>
-<p> If <code>filename</code> is “<code>&#8211;</code>” or omitted, <code>llc</code> reads from standard input. Otherwise, it will from <code>filename</code>. Inputs can be in either the LLVM assembly language format (<code>.ll</code>) or the LLVM bitcode format (<code>.bc</code>). </p>
-<p> If the <i>-o</i> option is omitted, then <code>llc</code> will send its output to standard output if the input is from standard input. If the <i>-o</i> option specifies “<code>&#8211;</code>”, then the output will also be sent to standard output. </p>
-<p> If no <i>-o</i> option is specified and an input file other than “<code>&#8211;</code>” is specified, then <code>llc</code> creates the output filename by taking the input filename, removing any existing <code>.bc</code> extension, and adding a <code>.s</code> suffix. </p>
+<p> If <code>filename</code> is "<code>&#8211;</code>" or omitted, <code>llc</code> reads from standard input. Otherwise, it will from <code>filename</code>. Inputs can be in either the LLVM assembly language format (<code>.ll</code>) or the LLVM bitcode format (<code>.bc</code>). </p>
+<p> If the <i>-o</i> option is omitted, then <code>llc</code> will send its output to standard output if the input is from standard input. If the <i>-o</i> option specifies "<code>&#8211;</code>", then the output will also be sent to standard output. </p>
+<p> If no <i>-o</i> option is specified and an input file other than "<code>&#8211;</code>" is specified, then <code>llc</code> creates the output filename by taking the input filename, removing any existing <code>.bc</code> extension, and adding a <code>.s</code> suffix. </p>
 <p> Other <code>llc</code> options are described below.</p>
 <h3>End-user Options</h3>
 <dl>
@@ -79,7 +79,7 @@ llvm-as &lt; /dev/null | llc -march=xyz -mattr=help
 <p> <i>basic</i> Basic register allocator. </p>
 <p> <i>fast</i> Fast register allocator. It is the default for unoptimized code. </p>
 <p> <i>greedy</i> Greedy register allocator. It is the default for optimized code. </p>
-<p> <i>pbqp</i> Register allocator based on ‘Partitioned Boolean Quadratic Programming’.</p>
+<p> <i>pbqp</i> Register allocator based on 'Partitioned Boolean Quadratic Programming'.</p>
 <dt><code>&#8211;spiller=&lt;spiller&gt;</code></dt>
 <dd> Specify the spiller to use for register allocators that support it. Currently this option is used only by the linear scan register allocator. The default <code>spiller</code> is <i>local</i>. Valid spillers are: </dd>
 <p> <i>simple</i> Simple spiller </p>

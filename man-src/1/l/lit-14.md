@@ -18,7 +18,7 @@ description: "lit – LLVM Integrated Tester"
 <p> By default <code>lit</code> will use a succinct progress display and will only print summary information for test failures. See <i>OUTPUT OPTIONS</i> for options controlling the <code>lit</code> progress display and output. </p>
 <p> <code>lit</code> also includes a number of options for controlling how tests are executed (specific features may depend on the particular test format). See <i>EXECUTION OPTIONS</i> for more information. </p>
 <p> Finally, <code>lit</code> also supports additional options for only running a subset of the options specified on the command line, see <i>SELECTION OPTIONS</i> for more information. </p>
-<p> <code>lit</code> parses options from the environment variable <code>LIT_OPTS</code> after parsing options from the command line. <code>LIT_OPTS</code> is primarily useful for supplementing or overriding the command-line options supplied to <code>lit</code> by <code>check</code> targets defined by a project’s build system. </p>
+<p> <code>lit</code> parses options from the environment variable <code>LIT_OPTS</code> after parsing options from the command line. <code>LIT_OPTS</code> is primarily useful for supplementing or overriding the command-line options supplied to <code>lit</code> by <code>check</code> targets defined by a project's build system. </p>
 <p> Users interested in the <code>lit</code> architecture or designing a <code>lit</code> testing implementation should see <i>LIT INFRASTRUCTURE</i>.</p>
 <h2>GENERAL OPTIONS</h2>
 <dl>
@@ -35,7 +35,7 @@ description: "lit – LLVM Integrated Tester"
 <dt><code>-q, &#8211;quiet</code></dt>
 <dd> Suppress any output except for test failures.</dd>
 <dt><code>-s, &#8211;succinct</code></dt>
-<dd> Show less output, for example don’t show information on tests that pass. Also show a progress bar, unless <code>&#8211;no-progress-bar</code> is specified.</dd>
+<dd> Show less output, for example don't show information on tests that pass. Also show a progress bar, unless <code>&#8211;no-progress-bar</code> is specified.</dd>
 <dt><code>-v, &#8211;verbose</code></dt>
 <dd> Show more information on test failures, for example the entire test output instead of just the test result.</dd>
 <dt><code>-vv, &#8211;echo-all-commands</code></dt>
@@ -54,11 +54,11 @@ description: "lit – LLVM Integrated Tester"
 <dd> Specify an additional <code>PATH</code> to use when searching for executables in tests.</dd>
 <dt><code>&#8211;vg</code></dt>
 <dd> Run individual tests under valgrind (using the memcheck tool). The <code>&#8211;error-exitcode</code> argument for valgrind is used so that valgrind failures will cause the program to exit with a non-zero status. </dd>
-<p> When this option is enabled, <code>lit</code> will also automatically provide a “<code>valgrind</code>” feature that can be used to conditionally disable (or expect failure in) certain tests.</p>
+<p> When this option is enabled, <code>lit</code> will also automatically provide a "<code>valgrind</code>" feature that can be used to conditionally disable (or expect failure in) certain tests.</p>
 <dt><code>&#8211;vg-arg=ARG</code></dt>
 <dd> When <i>&#8211;vg</i> is used, specify an additional argument to pass to <code>valgrind</code> itself.</dd>
 <dt><code>&#8211;vg-leak</code></dt>
-<dd> When <i>&#8211;vg</i> is used, enable memory leak checks. When this option is enabled, <code>lit</code> will also automatically provide a “<code>vg_leak</code>” feature that can be used to conditionally disable (or expect failure in) certain tests.</dd>
+<dd> When <i>&#8211;vg</i> is used, enable memory leak checks. When this option is enabled, <code>lit</code> will also automatically provide a "<code>vg_leak</code>" feature that can be used to conditionally disable (or expect failure in) certain tests.</dd>
 <dt><code>&#8211;time-tests</code></dt>
 <dd> Track the wall time individual tests take to execute and includes the results in the summary output. This is useful for determining which tests in a test suite take the most time to execute.</dd>
 <dt><code>&#8211;ignore-fail</code></dt>
@@ -78,7 +78,7 @@ description: "lit – LLVM Integrated Tester"
 <dt><code>&#8211;max-time=N</code></dt>
 <dd> Spend at most <code>N</code> seconds (approximately) running tests and then terminate. Note that this is not an alias for <i>&#8211;timeout</i>; the two are different kinds of maximums.</dd>
 <dt><code>&#8211;num-shards=M</code></dt>
-<dd> Divide the set of selected tests into <code>M</code> equal-sized subsets or “shards”, and run only one of them. Must be used with the <code>&#8211;run-shard=N</code> option, which selects the shard to run. The environment variable <code>LIT_NUM_SHARDS</code> can also be used in place of this option. These two options provide a coarse mechanism for partitioning large testsuites, for parallel execution on separate machines (say in a large testing farm).</dd>
+<dd> Divide the set of selected tests into <code>M</code> equal-sized subsets or "shards", and run only one of them. Must be used with the <code>&#8211;run-shard=N</code> option, which selects the shard to run. The environment variable <code>LIT_NUM_SHARDS</code> can also be used in place of this option. These two options provide a coarse mechanism for partitioning large testsuites, for parallel execution on separate machines (say in a large testing farm).</dd>
 <dt><code>&#8211;order={lexical,random,smart}</code></dt>
 <dd> Define the order in which tests are run. The supported values are:</dd>
 <dt>&bull;</dt>
@@ -141,7 +141,7 @@ LIT_XFAIL=&quot;affinity/kmp-hw-subset.c;libomptarget :: x86_64-pc-linux-gnu :: 
 <p> Depending on the test format tests may produce additional information about their status (generally only for failures). See the <i>OUTPUT OPTIONS</i> section for more information.</p>
 <h2>LIT INFRASTRUCTURE</h2>
 <p> This section describes the <code>lit</code> testing architecture for users interested in creating a new <code>lit</code> testing implementation, or extending an existing one. </p>
-<p> <code>lit</code> proper is primarily an infrastructure for discovering and running arbitrary tests, and to expose a single convenient interface to these tests. <code>lit</code> itself doesn’t know how to run tests, rather this logic is defined by <i>test suites</i>.</p>
+<p> <code>lit</code> proper is primarily an infrastructure for discovering and running arbitrary tests, and to expose a single convenient interface to these tests. <code>lit</code> itself doesn't know how to run tests, rather this logic is defined by <i>test suites</i>.</p>
 <h3>TEST SUITES</h3>
 <p> As described in <i>TEST DISCOVERY</i>, tests are always located inside a <i>test suite</i>. Test suites serve to define the format of the tests they contain, the logic for finding those tests, and any additional information to run the tests. </p>
 <p> <code>lit</code> identifies test suites as directories containing <code>lit.cfg</code> or <code>lit.site.cfg</code> files (see also <i>&#8211;config-prefix</i>). Test suites are initially discovered by recursively searching up the directory hierarchy for all the input files passed on the command line. You can use <i>&#8211;show-suites</i> to display the discovered test suites at startup. </p>
@@ -163,7 +163,7 @@ LIT_XFAIL=&quot;affinity/kmp-hw-subset.c;libomptarget :: x86_64-pc-linux-gnu :: 
 <p> <code>available_features</code> A set of features that can be used in <i>XFAIL</i>, <i>REQUIRES</i>, and <i>UNSUPPORTED</i> directives.</p>
 <h3>TEST DISCOVERY</h3>
 <p> Once test suites are located, <code>lit</code> recursively traverses the source directory (following <i>test_source_root</i>) looking for tests. When <code>lit</code> enters a sub-directory, it first checks to see if a nested test suite is defined in that directory. If so, it loads that test suite recursively, otherwise it instantiates a local test config for the directory (see <i>LOCAL CONFIGURATION FILES</i>). </p>
-<p> Tests are identified by the test suite they are contained within, and the relative path inside that suite. Note that the relative path may not refer to an actual file on disk; some test formats (such as <i>GoogleTest</i>) define “virtual tests” which have a path that contains both the path to the actual test file and a subpath to identify the virtual test.</p>
+<p> Tests are identified by the test suite they are contained within, and the relative path inside that suite. Note that the relative path may not refer to an actual file on disk; some test formats (such as <i>GoogleTest</i>) define "virtual tests" which have a path that contains both the path to the actual test file and a subpath to identify the virtual test.</p>
 <h3>LOCAL CONFIGURATION FILES</h3>
 <p> When <code>lit</code> loads a subdirectory in a test suite, it instantiates a local test configuration by cloning the configuration for the parent directory — the root of this configuration chain will always be a test suite. Once the test configuration is cloned <code>lit</code> checks for a <i>lit.local.cfg</i> file in the subdirectory. If present, this file will be loaded and can be used to specialize the configuration for each individual directory. This facility can be used to define subdirectories of optional tests, or to change other configuration parameters — for example, to change the test format, or the suffixes which identify test files.</p>
 <h3>SUBSTITUTIONS</h3>
@@ -434,7 +434,7 @@ LIT_XFAIL=&quot;affinity/kmp-hw-subset.c;libomptarget :: x86_64-pc-linux-gnu :: 
 ... log message ...
 &lt;log delineator&gt;
 </pre>
-<p> where <code>&lt;test name&gt;</code> should be the name of a preceding reported test, <code>&lt;log delineator&gt;</code> is a string of “*” characters <i>at least</i> four characters long (the recommended length is 20), and <code>&lt;trailing delineator&gt;</code> is an arbitrary (unparsed) string. </p>
+<p> where <code>&lt;test name&gt;</code> should be the name of a preceding reported test, <code>&lt;log delineator&gt;</code> is a string of "*" characters <i>at least</i> four characters long (the recommended length is 20), and <code>&lt;trailing delineator&gt;</code> is an arbitrary (unparsed) string. </p>
 <p> The following is an example of a test run output which consists of four tests A, B, C, and D, and a log message for the failing test C: </p>
 <pre>
 PASS: A (1 of 4)

@@ -4,7 +4,7 @@ name: "xsetwmsizehints"
 section: "3"
 letter: "x"
 url: "/docs/linux/man/3-xsetwmsizehints/"
-description: "XAllocSizeHints, XSetWMNormalHints, XGetWMNormalHints, XSetWMSizeHints, XGetWMSizeHints, XSizeHints – allocate size hints structure and set or read a window’s WM_NORMAL_HINTS property"
+description: "XAllocSizeHints, XSetWMNormalHints, XGetWMNormalHints, XSetWMSizeHints, XGetWMSizeHints, XSizeHints – allocate size hints structure and set or read a window's WM_NORMAL_HINTS property"
 ---
 
 <p>XAllocSizeHints, XSetWMNormalHints, XGetWMNormalHints, XSetWMSizeHints, XGetWMSizeHints, XSizeHints &#8211; allocate size hints structure and set or read a window&#8217;s WM_NORMAL_HINTS property </p>

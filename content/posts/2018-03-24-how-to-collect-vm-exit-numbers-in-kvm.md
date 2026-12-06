@@ -22,7 +22,7 @@ kvm_stat
 
 `kvm_stat` ships with KVM (sometimes as `/usr/share/kvm/kvm_stat`) and reads KVM tracepoints to show a live breakdown of exit reasons and their frequencies across all VMs. Run it as root. It needs tracing support enabled in the kernel and debugfs mounted at `/sys/kernel/debug`.
 
-If you’re running with SELinux or AppArmor, ensure your user has appropriate access to debugfs. On hardened systems, you may need to disable enforcing mode temporarily:
+If you're running with SELinux or AppArmor, ensure your user has appropriate access to debugfs. On hardened systems, you may need to disable enforcing mode temporarily:
 
 ``` bash
 semanage fcontext -a -t debugfs_t "/sys/kernel/debug(/.*)?"
@@ -61,7 +61,7 @@ This traces entries, exits, and page faults for a specific QEMU process, useful 
 
 ## ftrace Alternative
 
-If perf isn’t available or you prefer kernel tracing directly:
+If perf isn't available or you prefer kernel tracing directly:
 
 ``` bash
 echo 1 > /sys/kernel/debug/tracing/events/kvm/kvm_exit/enable

@@ -39,7 +39,7 @@ int main() {
 }
 ```
 
-Limitations are significant: fixed maximum size set at `hcreate()`, poor collision handling in some implementations, and minimal API. Use `hsearch()` only for simple tools or embedded scenarios where external dependencies aren’t acceptable.
+Limitations are significant: fixed maximum size set at `hcreate()`, poor collision handling in some implementations, and minimal API. Use `hsearch()` only for simple tools or embedded scenarios where external dependencies aren't acceptable.
 
 ## Modern Header-Only Libraries: uthash and khash
 
@@ -188,4 +188,4 @@ Key advantages:
 
 For most modern C projects, **uthash** or **khash** are the pragmatic default: they require no external build dependencies, compile quickly, and provide excellent performance with clean APIs. Choose uthash for type safety via macros; choose khash for minimal overhead and explicit control.
 
-If you’re integrating with large ecosystems, check whether your project already uses GLib (which includes its own hash table) before adding another dependency.
+If you're integrating with large ecosystems, check whether your project already uses GLib (which includes its own hash table) before adding another dependency.

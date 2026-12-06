@@ -5,7 +5,7 @@ name: "texdiff"
 section: "1"
 letter: "t"
 url: "/docs/linux/man/1-texdiff/"
-description: "texdiff – Compares two (La)TeX documents to create a merged version showing changes, similar to that of ‘Change Tracking’ in some word processors."
+description: "texdiff – Compares two (La)TeX documents to create a merged version showing changes, similar to that of 'Change Tracking' in some word processors."
 ---
 
 <p> <code>texdiff</code> &#8211; Compares two (La)TeX documents to create a merged version showing changes, similar to that of &#8216;Change Tracking&#8217; in some word processors. </p>

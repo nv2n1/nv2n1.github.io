@@ -10,9 +10,9 @@ canonical: /compiz-fusion-on-fedora/
 url: /compiz-fusion-on-fedora/
 ---
 
-Compiz Fusion is a lightweight 3D window manager and compositing system that can replace your standard window manager. While it’s rarely the default choice on modern Fedora installations, it remains available for users who want its visual effects and functionality.
+Compiz Fusion is a lightweight 3D window manager and compositing system that can replace your standard window manager. While it's rarely the default choice on modern Fedora installations, it remains available for users who want its visual effects and functionality.
 
-**Note:** Compiz development has slowed significantly. Most Fedora users today use Wayland-based desktops (GNOME, KDE Plasma) or X11 with Mutter/Kwin. Compiz works best on X11 sessions. If you’re on a Wayland session, you’ll need to switch to X11 at the login screen.
+**Note:** Compiz development has slowed significantly. Most Fedora users today use Wayland-based desktops (GNOME, KDE Plasma) or X11 with Mutter/Kwin. Compiz works best on X11 sessions. If you're on a Wayland session, you'll need to switch to X11 at the login screen.
 
 ## Installation
 
@@ -22,7 +22,7 @@ Install the necessary packages:
 sudo dnf install compiz ccsm fusion-icon emerald emerald-themes libcompizconfig compizconfig-python compiz-plugins-main compiz-plugins-extra
 ```
 
-Package availability can vary by Fedora version. If any package fails, it may no longer be in the repos: check `dnf search compiz` to see what’s currently available.
+Package availability can vary by Fedora version. If any package fails, it may no longer be in the repos: check `dnf search compiz` to see what's currently available.
 
 On newer Fedora versions (38+), you may need the `compiz-core` meta-package instead of individual packages. DNF will handle dependency resolution, so the above command should pull in most requirements automatically.
 
@@ -40,7 +40,7 @@ If you want Compiz to start automatically when you log in, add it to your sessio
 
 - **GNOME:** Add `fusion-icon` as a startup application via Settings → Startup Applications (or use `~/.config/autostart/fusion-icon.desktop`)
 - **KDE:** Add it to Autostart in System Settings
-- **For X11 only:** Edit `~/.xinitrc` or your display manager’s session config
+- **For X11 only:** Edit `~/.xinitrc` or your display manager's session config
 
 Example `~/.config/autostart/fusion-icon.desktop`:
 
@@ -69,14 +69,14 @@ This GUI tool lets you enable/disable plugins and tweak behavior. Key settings t
 - **Input:** Mouse and keyboard bindings
 - **General:** Rendering and performance tuning
 
-Be cautious with visual effects if you’re using integrated graphics or older hardware: enable selectively and monitor performance.
+Be cautious with visual effects if you're using integrated graphics or older hardware: enable selectively and monitor performance.
 
 ## Common Issues
 
-**Compiz won’t start or crashes immediately:**
+**Compiz won't start or crashes immediately:**
 
-- Ensure you’re on an X11 session, not Wayland
-- Check that your GPU drivers are installed properly (`glxinfo | grep "direct rendering"` should show “Yes”)
+- Ensure you're on an X11 session, not Wayland
+- Check that your GPU drivers are installed properly (`glxinfo | grep "direct rendering"` should show "Yes")
 - Try starting with minimal plugins: `COMPIZ_PLUGINS="" compiz`
 
 **Window decorations missing:**

@@ -4,7 +4,7 @@ name: "usb_ep_align"
 section: "9"
 letter: "u"
 url: "/docs/linux/man/9-usb_ep_align/"
-description: "usb_ep_align – returns len aligned to ep’s maxpacketsize."
+description: "usb_ep_align – returns len aligned to ep's maxpacketsize."
 ---
 
 <p>usb_ep_align &#8211; returns <i>len</i> aligned to ep&#8217;s maxpacketsize.</p>

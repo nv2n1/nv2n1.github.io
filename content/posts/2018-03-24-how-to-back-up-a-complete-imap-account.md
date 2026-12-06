@@ -279,7 +279,7 @@ Verify the correct CA bundle path for your system:
 - Debian/Ubuntu: `/etc/ssl/certs/ca-certificates.crt`
 - Arch: `/etc/ca-certificates/extracted/tls-ca-bundle.pem`
 
-Or fetch the server’s certificate directly:
+Or fetch the server's certificate directly:
 
 ``` bash
 openssl s_client -connect imap.example.com:993 -showcerts < /dev/null 2>/dev/null | grep -A 20 'BEGIN CERTIFICATE' > server.crt

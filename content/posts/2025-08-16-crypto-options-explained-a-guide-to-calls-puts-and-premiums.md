@@ -10,7 +10,7 @@ canonical: /crypto-options-explained-a-guide-to-calls-puts-and-premiums/
 url: /crypto-options-explained-a-guide-to-calls-puts-and-premiums/
 ---
 
-A crypto option gives you the right (but not the obligation) to buy or sell a cryptocurrency at a fixed price before a set date. Unlike a [futures contract](/crypto-futures-vs-perpetuals-key-differences-explained/), where you’re locked in, an option lets you walk away if the trade goes against you. Your downside is capped at the premium you paid.
+A crypto option gives you the right (but not the obligation) to buy or sell a cryptocurrency at a fixed price before a set date. Unlike a [futures contract](/crypto-futures-vs-perpetuals-key-differences-explained/), where you're locked in, an option lets you walk away if the trade goes against you. Your downside is capped at the premium you paid.
 
 ## Key Components
 
@@ -30,7 +30,7 @@ A crypto option gives you the right (but not the obligation) to buy or sell a cr
 
 **Yield Generation**: Sell options (write calls or puts) to earn premiums as passive income. Covered call strategies are popular: sell call options against your existing holdings and collect the premium. The downside is capped gains if the asset rallies hard.
 
-**Leverage**: Control a large amount of crypto with a small capital outlay. A \$1,000 premium might give you exposure to \$10,000 worth of BTC. If direction is correct, percentage returns far exceed spot trading. The tradeoff: you can lose 100% of the premium if you’re wrong.
+**Leverage**: Control a large amount of crypto with a small capital outlay. A \$1,000 premium might give you exposure to \$10,000 worth of BTC. If direction is correct, percentage returns far exceed spot trading. The tradeoff: you can lose 100% of the premium if you're wrong.
 
 ## The 2026 Options Landscape
 
@@ -56,7 +56,7 @@ Beyond price, option value is driven by:
 
 ## Practical Example
 
-You own 10 ETH trading at \$3,500. You’re bullish long-term but expect a 10% dip in the next month.
+You own 10 ETH trading at \$3,500. You're bullish long-term but expect a 10% dip in the next month.
 
 - Buy 3,150 puts on all 10 ETH, expiring in 30 days, for 50 USDC each (500 USDC total, about 1.4% of the position).
 - If ETH drops to \$3,000, each put is worth at least its intrinsic 150 USDC (1,500 USDC total), offsetting 30% of your 5,000 USDC spot loss, or 20% after the premium.
@@ -66,7 +66,7 @@ Alternatively, sell a 3,800 call on 5 ETH for 200 USDC. You keep the premium; if
 
 ## Risks and Considerations
 
-**Time Decay**: Options lose value every day as expiration approaches. If the market doesn’t move, you lose money: potentially 100% of your premium for long options.
+**Time Decay**: Options lose value every day as expiration approaches. If the market doesn't move, you lose money: potentially 100% of your premium for long options.
 
 **Complexity**: Multiple variables affect option prices. Misjudging volatility, time decay, or delta can be costly.
 

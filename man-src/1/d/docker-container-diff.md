@@ -5,7 +5,7 @@ name: "docker-container-diff"
 section: "1"
 letter: "d"
 url: "/docs/linux/man/1-docker-container-diff/"
-description: "docker-container-diff – Inspect changes to files or directories on a container’s filesystem"
+description: "docker-container-diff – Inspect changes to files or directories on a container's filesystem"
 ---
 
 <p> docker-container-diff &#8211; Inspect changes to files or directories on a container&#8217;s filesystem </p>

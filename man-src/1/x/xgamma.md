@@ -5,7 +5,7 @@ name: "xgamma"
 section: "1"
 letter: "x"
 url: "/docs/linux/man/1-xgamma/"
-description: "xgamma – Alter a monitor’s gamma correction through the X server"
+description: "xgamma – Alter a monitor's gamma correction through the X server"
 ---
 
 <p> xgamma &#8211; Alter a monitor&#8217;s gamma correction through the X server </p>

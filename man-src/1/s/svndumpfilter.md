@@ -5,7 +5,7 @@ name: "svndumpfilter"
 section: "1"
 letter: "s"
 url: "/docs/linux/man/1-svndumpfilter/"
-description: "svndumpfilter – Filter a subversion repository ‘dumpfile’."
+description: "svndumpfilter – Filter a subversion repository 'dumpfile'."
 ---
 
 <p> svndumpfilter &#8211; Filter a subversion repository &#8216;dumpfile&#8217;.</p>

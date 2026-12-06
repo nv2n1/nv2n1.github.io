@@ -10,7 +10,7 @@ canonical: /git-submodule-cheat-sheet/
 url: /git-submodule-cheat-sheet/
 ---
 
-Git submodules let you keep external repositories as subdirectories within your project while maintaining separate commit histories. They’re useful for managing dependencies, shared libraries, or multi-repo projects, but they require explicit commands to work properly. When submodules get into a bad state, see [resetting all submodules in git](/how-to-reset-all-submodules-in-git/).
+Git submodules let you keep external repositories as subdirectories within your project while maintaining separate commit histories. They're useful for managing dependencies, shared libraries, or multi-repo projects, but they require explicit commands to work properly. When submodules get into a bad state, see [resetting all submodules in git](/how-to-reset-all-submodules-in-git/).
 
 ## Adding a Submodule
 
@@ -41,13 +41,13 @@ git push
 
 ## Cloning Repositories with Submodules
 
-By default, `git clone` doesn’t fetch submodule contents. Clone with submodules included:
+By default, `git clone` doesn't fetch submodule contents. Clone with submodules included:
 
 ``` bash
 git clone --recursive https://github.com/user/repo.git
 ```
 
-If you’ve already cloned without `--recursive`, initialize and fetch all submodules:
+If you've already cloned without `--recursive`, initialize and fetch all submodules:
 
 ``` bash
 git submodule update --init --recursive
@@ -67,7 +67,7 @@ git clone --recursive --depth 1 https://github.com/user/repo.git
 
 ## Updating Submodules
 
-Fetch and merge the latest changes from each submodule’s remote tracking branch:
+Fetch and merge the latest changes from each submodule's remote tracking branch:
 
 ``` bash
 git submodule update --recursive --remote
@@ -159,7 +159,7 @@ Check submodule status in your working directory:
 git submodule status
 ```
 
-Output shows the commit hash and path for each submodule. A `+` prefix indicates uncommitted changes; a `-` prefix indicates the submodule isn’t initialized.
+Output shows the commit hash and path for each submodule. A `+` prefix indicates uncommitted changes; a `-` prefix indicates the submodule isn't initialized.
 
 ## Common Issues
 
@@ -171,7 +171,7 @@ git checkout main
 cd ..
 ```
 
-**Uncommitted submodule changes**: Modifications inside a submodule stay in that submodule’s repo: they don’t affect the parent repo unless you explicitly push from within the submodule. Always remember to commit and push submodule changes separately.
+**Uncommitted submodule changes**: Modifications inside a submodule stay in that submodule's repo: they don't affect the parent repo unless you explicitly push from within the submodule. Always remember to commit and push submodule changes separately.
 
 **`.gitmodules` merge conflicts**: If two branches modify submodule entries differently, manually resolve the conflict in `.gitmodules`, then:
 
@@ -180,7 +180,7 @@ git add .gitmodules
 git commit
 ```
 
-**Submodule appears as untracked directory**: This usually means the submodule wasn’t properly initialized. Run:
+**Submodule appears as untracked directory**: This usually means the submodule wasn't properly initialized. Run:
 
 ``` bash
 git submodule update --init --recursive

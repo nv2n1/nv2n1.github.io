@@ -29,7 +29,7 @@ When Bash encounters `&;`, it interprets this as:
 1.  `&`: run the previous command in the background
 2.  `;`: terminate the current command and start a new one
 
-However, the semicolon expects a command to follow it. Since there’s nothing between `&` and the next command, Bash tries to execute an empty command, which is invalid syntax.
+However, the semicolon expects a command to follow it. Since there's nothing between `&` and the next command, Bash tries to execute an empty command, which is invalid syntax.
 
 Think of it this way: `&;` is equivalent to writing:
 
@@ -49,7 +49,7 @@ Simply use `&` without the semicolon:
 ssh host1 hostname & ssh host2 hostname &
 ```
 
-The `&` operator already terminates the command and sends it to the background, so the next command starts automatically. You don’t need (and can’t use) a semicolon in between.
+The `&` operator already terminates the command and sends it to the background, so the next command starts automatically. You don't need (and can't use) a semicolon in between.
 
 ## Other Valid Approaches
 
@@ -82,7 +82,7 @@ The confusion often arises when mixing foreground and background commands. Here 
 - `command1 && command2`: runs command2 only if command1 succeeds
 - `command1 || command2`: runs command2 only if command1 fails
 
-Never put both `&` and `;` together expecting Bash to understand your intent. The shell will always interpret `&;` as “background operator followed by empty command,” which is a syntax error.
+Never put both `&` and `;` together expecting Bash to understand your intent. The shell will always interpret `&;` as "background operator followed by empty command," which is a syntax error.
 
 ## Practical Tips and Common Gotchas
 

@@ -20,11 +20,11 @@ The simplest method is passing kernel parameters via the `extra=` option when cr
 xl create domu-vm.cfg extra="single"
 ```
 
-Note: Modern Xen deployments use `xl` (the newer toolstack) rather than the deprecated `xm` command. If you’re still on `xm`, consider upgrading to `xl` as `xm` is no longer maintained.
+Note: Modern Xen deployments use `xl` (the newer toolstack) rather than the deprecated `xm` command. If you're still on `xm`, consider upgrading to `xl` as `xm` is no longer maintained.
 
 ## Making parameters permanent
 
-To apply kernel parameters persistently across reboots, add the `extra=` line directly to the DomU’s configuration file:
+To apply kernel parameters persistently across reboots, add the `extra=` line directly to the DomU's configuration file:
 
 ``` bash
 cat >> domu-vm.cfg << EOF
@@ -74,7 +74,7 @@ A typical DomU configuration with kernel parameters looks like this:
 
 ## Boot loader parameters with PV guests
 
-If your DomU uses PV (paravirtualized) boot with a bootloader like pygrub, the kernel parameters may be embedded in the guest’s bootloader configuration instead. In such cases, modify the guest’s grub configuration file and recreate the DomU:
+If your DomU uses PV (paravirtualized) boot with a bootloader like pygrub, the kernel parameters may be embedded in the guest's bootloader configuration instead. In such cases, modify the guest's grub configuration file and recreate the DomU:
 
 ``` bash
 # Inside the DomU or via mount
@@ -87,7 +87,7 @@ Then either reboot the DomU or recreate it with `xl create`.
 
 ## HVM guests with UEFI/BIOS
 
-For HVM (hardware virtual machine) guests, kernel parameters may be passed differently depending on whether the guest is using Xen’s built-in boot, UEFI, or traditional BIOS. HVM guests typically boot an OS bootloader within the guest, so kernel parameters are usually configured via that bootloader (GRUB, systemd-boot, etc.) rather than via `extra=`.
+For HVM (hardware virtual machine) guests, kernel parameters may be passed differently depending on whether the guest is using Xen's built-in boot, UEFI, or traditional BIOS. HVM guests typically boot an OS bootloader within the guest, so kernel parameters are usually configured via that bootloader (GRUB, systemd-boot, etc.) rather than via `extra=`.
 
 ## Checking active parameters
 

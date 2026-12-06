@@ -51,7 +51,7 @@ notify("System started");
 
 ## Using warn() for STDERR
 
-Perl’s `warn()` function automatically writes to STDERR and adds a newline:
+Perl's `warn()` function automatically writes to STDERR and adds a newline:
 
 ``` perl
 warn "This warning goes to STDERR\n";
@@ -93,7 +93,7 @@ Or disable buffering for a single filehandle:
 
 ## Real-World Example
 
-Here’s a practical pattern for logging errors while maintaining normal output:
+Here's a practical pattern for logging errors while maintaining normal output:
 
 ``` perl
 #!/usr/bin/perl

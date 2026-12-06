@@ -10,7 +10,7 @@ canonical: /how-to-find-the-hostname-of-an-ip-using-etc-hosts-if-it-has-the-mapp
 url: /how-to-find-the-hostname-of-an-ip-using-etc-hosts-if-it-has-the-mapping-on-linux/
 ---
 
-When you need to reverse-lookup an IP address against your local `/etc/hosts` file, several tools can help. This is different from a full DNS reverse lookup: you’re checking only against the static mappings on your local system.
+When you need to reverse-lookup an IP address against your local `/etc/hosts` file, several tools can help. This is different from a full DNS reverse lookup: you're checking only against the static mappings on your local system.
 
 ## Why this matters
 
@@ -18,7 +18,7 @@ By default, most hostname resolution tools check `/etc/hosts` first before query
 
 ## Using getent
 
-`getent` queries the local system’s name service switch (NSS) databases, including `/etc/hosts`:
+`getent` queries the local system's name service switch (NSS) databases, including `/etc/hosts`:
 
 ``` bash
 $ getent hosts 192.0.2.1
@@ -32,7 +32,7 @@ $ getent hosts 2001:db8::1
 2001:db8::1     ipv6-host.local
 ```
 
-The advantage of `getent` is that it respects your system’s NSS configuration in `/etc/nsswitch.conf`. If you have multiple sources configured (local files, LDAP, NIS, etc.), it will check them in order.
+The advantage of `getent` is that it respects your system's NSS configuration in `/etc/nsswitch.conf`. If you have multiple sources configured (local files, LDAP, NIS, etc.), it will check them in order.
 
 You can also query by hostname:
 
@@ -43,7 +43,7 @@ $ getent hosts webserver.local
 
 ## Using host command
 
-The `host` utility performs reverse DNS lookups. When given an IP address, it automatically detects whether you’ve provided IPv4 or IPv6 and does a reverse lookup:
+The `host` utility performs reverse DNS lookups. When given an IP address, it automatically detects whether you've provided IPv4 or IPv6 and does a reverse lookup:
 
 ``` bash
 $ host 192.0.2.1
@@ -68,7 +68,7 @@ $ grep "192.0.2.1" /etc/hosts
 192.0.2.1       webserver.local another-alias
 ```
 
-This approach is fast and doesn’t depend on NSS configuration, but it’s limited to simple string matching. It won’t handle CNAME records or DNS aliases, only the literal entries in the file.
+This approach is fast and doesn't depend on NSS configuration, but it's limited to simple string matching. It won't handle CNAME records or DNS aliases, only the literal entries in the file.
 
 To extract just the hostname(s):
 
@@ -86,7 +86,7 @@ $ dig +short -x 192.0.2.1
 webserver.local.
 ```
 
-To force `dig` to use only `/etc/hosts`, you’d need to configure it to use localhost as a nameserver, which isn’t practical in most setups.
+To force `dig` to use only `/etc/hosts`, you'd need to configure it to use localhost as a nameserver, which isn't practical in most setups.
 
 ## Handling multiple aliases
 
@@ -104,7 +104,7 @@ $ getent hosts 192.0.2.1
 
 ## Practical recommendation
 
-- **Use `getent hosts`** for reverse lookups that respect your system’s NSS configuration. It’s the most portable and predictable method.
+- **Use `getent hosts`** for reverse lookups that respect your system's NSS configuration. It's the most portable and predictable method.
 - **Use `grep` + `awk`** for quick one-off checks or in scripts where you want to avoid any daemon dependencies.
 - **Avoid `host`** if you specifically want to check only `/etc/hosts`, since it performs full DNS queries by default.
 

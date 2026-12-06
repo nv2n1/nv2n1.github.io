@@ -5,7 +5,7 @@ name: "euscale-set-instance-health"
 section: "1"
 letter: "e"
 url: "/docs/linux/man/1-euscale-set-instance-health/"
-description: "euscale-set-instance-health – Manually set an auto-scaling instance’s health status"
+description: "euscale-set-instance-health – Manually set an auto-scaling instance's health status"
 ---
 
 <p> euscale-set-instance-health &#8211; Manually set an auto-scaling instance&#8217;s health status</p>

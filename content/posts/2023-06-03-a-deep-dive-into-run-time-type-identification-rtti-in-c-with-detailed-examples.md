@@ -10,7 +10,7 @@ canonical: /a-deep-dive-into-run-time-type-identification-rtti-in-c-with-detaile
 url: /a-deep-dive-into-run-time-type-identification-rtti-in-c-with-detailed-examples/
 ---
 
-RTTI is a C++ mechanism that allows you to determine an object’s type at runtime. It’s essential when working with polymorphism and inheritance hierarchies, but it comes with trade-offs you need to understand.
+RTTI is a C++ mechanism that allows you to determine an object's type at runtime. It's essential when working with polymorphism and inheritance hierarchies, but it comes with trade-offs you need to understand.
 
 ## Key RTTI Operators
 
@@ -135,7 +135,7 @@ For performance-critical code (real-time systems, tight loops), prefer virtual d
 
 ## RTTI Disabled Scenarios
 
-If your compiler flag disables RTTI (e.g., `-fno-rtti` on GCC/Clang), `typeid()` and `dynamic_cast` won’t work. Some embedded or game engine builds disable it intentionally to reduce binary size. Check your build configuration if you encounter linker errors or unexpected null casts.
+If your compiler flag disables RTTI (e.g., `-fno-rtti` on GCC/Clang), `typeid()` and `dynamic_cast` won't work. Some embedded or game engine builds disable it intentionally to reduce binary size. Check your build configuration if you encounter linker errors or unexpected null casts.
 
 ## Summary
 

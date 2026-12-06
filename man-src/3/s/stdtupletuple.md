@@ -4,7 +4,7 @@ name: "stdtupletuple"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdtupletuple/"
-description: "std::tuple<Types…>::tuple – std::tuple<Types…>::tuple"
+description: "std::tuple<Types...>::tuple – std::tuple<Types...>::tuple"
 ---
 
 <p>std::tuple&lt;Types&#8230;&gt;::tuple &#8211; std::tuple&lt;Types&#8230;&gt;::tuple</p>

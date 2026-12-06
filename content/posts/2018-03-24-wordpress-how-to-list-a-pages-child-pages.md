@@ -14,7 +14,7 @@ The `wp_list_pages()` function is the standard way to display child pages of a p
 
 ## Basic Implementation
 
-Here’s a working example that displays all child pages of the current page:
+Here's a working example that displays all child pages of the current page:
 
 ``` php
 <h3>Pages under <?php the_title(); ?></h3>
@@ -31,7 +31,7 @@ Here’s a working example that displays all child pages of the current page:
 </div>
 ```
 
-Note the shift from global `$id` to `get_the_ID()`. The global `$id` variable isn’t reliable in all contexts (like custom queries or Gutenberg blocks), so `get_the_ID()` is the safer modern approach.
+Note the shift from global `$id` to `get_the_ID()`. The global `$id` variable isn't reliable in all contexts (like custom queries or Gutenberg blocks), so `get_the_ID()` is the safer modern approach.
 
 ## Common Parameters
 
@@ -61,7 +61,7 @@ To display child pages with their last modified date:
 ?>
 ```
 
-Using `get_option('date_format')` respects the site’s date settings rather than hardcoding a format.
+Using `get_option('date_format')` respects the site's date settings rather than hardcoding a format.
 
 ## Excluding Pages
 

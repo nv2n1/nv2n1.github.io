@@ -24,9 +24,9 @@ gsettings set org.gnome.desktop.input-sources xkb-options "['compose:none']"
 
 This modifies the compose key setting and should disable the emoji picker in most GNOME-based distributions.
 
-### If the Quick Method Doesn’t Work
+### If the Quick Method Doesn't Work
 
-The emoji picker is actually controlled by the media-keys plugin in GNOME Settings Daemon. If the above doesn’t work for your system, try this instead:
+The emoji picker is actually controlled by the media-keys plugin in GNOME Settings Daemon. If the above doesn't work for your system, try this instead:
 
 ``` bash
 gsettings set org.gnome.settings-daemon.plugins.media-keys emoji-hotkey "['']"
@@ -40,13 +40,13 @@ gsettings set org.gnome.settings-daemon.plugins.media-keys emoji-hotkey "disable
 
 ### Verifying Your Changes
 
-Check what’s currently set:
+Check what's currently set:
 
 ``` bash
 gsettings get org.gnome.settings-daemon.plugins.media-keys emoji-hotkey
 ```
 
-If it returns `@as []`, the hotkey is disabled. If you see something like `['<Super>period']`, it’s still active.
+If it returns `@as []`, the hotkey is disabled. If you see something like `['<Super>period']`, it's still active.
 
 ## Using dconf Editor for Visual Management
 
@@ -56,7 +56,7 @@ If you prefer a GUI, install and use `dconf-editor`:
 sudo apt install dconf-editor
 ```
 
-Then search for “emoji” in the editor and toggle the setting there. This is useful if you want to experiment without remembering exact key paths.
+Then search for "emoji" in the editor and toggle the setting there. This is useful if you want to experiment without remembering exact key paths.
 
 ## Rebinding to a Different Key
 
@@ -76,17 +76,17 @@ Replace `<Ctrl><Alt>e` with your preferred key combination. Use this format:
 
 ## Checking Your Desktop Environment
 
-Not all desktops use GNOME’s settings daemon. If you’re on:
+Not all desktops use GNOME's settings daemon. If you're on:
 
-- **KDE Plasma**: Look in System Settings \> Shortcuts \> Global Shortcuts, search for “emoji”
+- **KDE Plasma**: Look in System Settings \> Shortcuts \> Global Shortcuts, search for "emoji"
 - **Xfce/MATE**: Check the keyboard settings in the control center
-- **Wayland (any compositor)**: Settings vary by implementation; check your compositor’s config files
+- **Wayland (any compositor)**: Settings vary by implementation; check your compositor's config files
 
 For GNOME on Wayland or X11, the gsettings approach works consistently across both protocols.
 
 ## Making Changes Persistent
 
-Changes made via `gsettings` persist automatically in dconf. However, if you’re scripting this across multiple machines, save it to a script:
+Changes made via `gsettings` persist automatically in dconf. However, if you're scripting this across multiple machines, save it to a script:
 
 ``` bash
 #!/bin/bash
@@ -103,7 +103,7 @@ If you want to revert your changes:
 gsettings reset org.gnome.settings-daemon.plugins.media-keys emoji-hotkey
 ```
 
-This restores GNOME’s default behavior (Super + . opens the emoji picker).
+This restores GNOME's default behavior (Super + . opens the emoji picker).
 
 ------------------------------------------------------------------------
 

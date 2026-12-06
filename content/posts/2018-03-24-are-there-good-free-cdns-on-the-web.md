@@ -10,7 +10,7 @@ canonical: /are-there-good-free-cdns-on-the-web/
 url: /are-there-good-free-cdns-on-the-web/
 ---
 
-If you’re running a site with limited resources, a free CDN can significantly improve performance and reduce bandwidth costs. Here are the current options worth considering.
+If you're running a site with limited resources, a free CDN can significantly improve performance and reduce bandwidth costs. Here are the current options worth considering.
 
 ### Cloudflare
 
@@ -24,13 +24,13 @@ Cloudflare remains the most popular free CDN choice for good reason. Their free 
 - Basic WAF (Web Application Firewall) rules
 - Page Rules for cache control
 
-Setup is straightforward: change your nameservers to Cloudflare’s, and traffic automatically routes through their network. Performance gains are typically noticeable for static assets, and you get threat protection without extra configuration. The free tier has reasonable limits (3 page rules, limited WAF rules) but works well for small to medium sites.
+Setup is straightforward: change your nameservers to Cloudflare's, and traffic automatically routes through their network. Performance gains are typically noticeable for static assets, and you get threat protection without extra configuration. The free tier has reasonable limits (3 page rules, limited WAF rules) but works well for small to medium sites.
 
 ### Bunny CDN
 
 <a href="https://bunny.com" rel="nofollow noopener" target="_blank">https://bunny.com</a>
 
-A solid alternative with a free tier that’s more generous than Cloudflare in some ways. Bunny offers:
+A solid alternative with a free tier that's more generous than Cloudflare in some ways. Bunny offers:
 
 - Fast edge network across 70+ locations
 - Affordable pay-as-you-go pricing with free tier allowance
@@ -38,13 +38,13 @@ A solid alternative with a free tier that’s more generous than Cloudflare in s
 - Video streaming optimization
 - Lower latency in some regions compared to competitors
 
-You don’t need to change DNS; instead, you point your content to Bunny’s edge servers via CNAME records. This makes it easier to test without full migration. The free tier includes reasonable monthly bandwidth before charges apply.
+You don't need to change DNS; instead, you point your content to Bunny's edge servers via CNAME records. This makes it easier to test without full migration. The free tier includes reasonable monthly bandwidth before charges apply.
 
 ### jsDelivr
 
 <a href="https://www.jsdelivr.com" rel="nofollow noopener" target="_blank">https://www.jsdelivr.com</a>
 
-A free CDN specifically optimized for JavaScript, CSS, and font libraries. It’s ideal if you’re hosting open-source projects or need to distribute library files:
+A free CDN specifically optimized for JavaScript, CSS, and font libraries. It's ideal if you're hosting open-source projects or need to distribute library files:
 
 - Automatic minification and optimization
 - High performance for npm packages
@@ -55,13 +55,13 @@ A free CDN specifically optimized for JavaScript, CSS, and font libraries. It’
 
 **Cloudflare** works best if you want to migrate your entire domain and need DDoS protection alongside caching. The free tier covers basic needs.
 
-**Bunny CDN** is better if you want to cache specific content without DNS changes, or if you’re serving video. Pay-as-you-go pricing is transparent.
+**Bunny CDN** is better if you want to cache specific content without DNS changes, or if you're serving video. Pay-as-you-go pricing is transparent.
 
 **jsDelivr** is purpose-built for JavaScript libraries and open-source distributions.
 
-### What’s Outdated
+### What's Outdated
 
-CoralCDN, mentioned in older guides, is no longer maintained and shouldn’t be relied on for new projects. Its peer-to-peer approach was interesting but the network has effectively shut down.
+CoralCDN, mentioned in older guides, is no longer maintained and shouldn't be relied on for new projects. Its peer-to-peer approach was interesting but the network has effectively shut down.
 
 ### Setup Considerations
 
@@ -72,7 +72,7 @@ When choosing a free CDN:
 - **Monitoring**: Most free tiers include basic analytics. Check cache hit rates to ensure the CDN is actually caching your content.
 - **SSL/TLS**: Ensure end-to-end encryption is configured (origin server should also use HTTPS if handling sensitive data).
 
-For most small sites, Cloudflare’s free tier provides the best all-around value. If you need more flexibility or prefer not to change nameservers, Bunny CDN or jsDelivr are solid alternatives depending on your content type.
+For most small sites, Cloudflare's free tier provides the best all-around value. If you need more flexibility or prefer not to change nameservers, Bunny CDN or jsDelivr are solid alternatives depending on your content type.
 
 ## 2026 Comprehensive Guide: Best Practices
 

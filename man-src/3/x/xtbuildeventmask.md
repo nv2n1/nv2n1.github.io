@@ -4,7 +4,7 @@ name: "xtbuildeventmask"
 section: "3"
 letter: "x"
 url: "/docs/linux/man/3-xtbuildeventmask/"
-description: "XtBuildEventMask – retrieve a widget’s event mask"
+description: "XtBuildEventMask – retrieve a widget's event mask"
 ---
 
 <p>XtBuildEventMask &#8211; retrieve a widget&#8217;s event mask </p>

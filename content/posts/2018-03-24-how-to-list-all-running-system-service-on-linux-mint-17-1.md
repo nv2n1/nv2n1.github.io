@@ -10,7 +10,7 @@ canonical: /how-to-list-all-running-system-service-on-linux-mint-17-1/
 url: /how-to-list-all-running-system-service-on-linux-mint-17-1/
 ---
 
-Listing active services is essential for system monitoring and troubleshooting. Whether you’re investigating a hung process, checking if a daemon started correctly, or auditing what’s actually running on your system, knowing how to query service status quickly saves time.
+Listing active services is essential for system monitoring and troubleshooting. Whether you're investigating a hung process, checking if a daemon started correctly, or auditing what's actually running on your system, knowing how to query service status quickly saves time.
 
 ## Basic Command
 
@@ -68,7 +68,7 @@ For a top-like view of service resource consumption by cgroup:
 systemd-cgtop
 ```
 
-This tool displays CPU usage, memory consumption, and I/O metrics for each service in real time. It’s invaluable when tracking down resource-hungry daemons without spawning multiple monitoring tools.
+This tool displays CPU usage, memory consumption, and I/O metrics for each service in real time. It's invaluable when tracking down resource-hungry daemons without spawning multiple monitoring tools.
 
 ## Filtering and Searching
 
@@ -78,7 +78,7 @@ Pipe systemctl output to grep for targeted searches:
 systemctl list-units --type=service --all | grep mysql
 ```
 
-Or use systemctl’s built-in filtering:
+Or use systemctl's built-in filtering:
 
 ``` bash
 systemctl list-units --type=service --state=running --no-pager | grep -E "nginx|apache|mysql"

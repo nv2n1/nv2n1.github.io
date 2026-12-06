@@ -10,7 +10,7 @@ canonical: /how-to-install-jre-for-chrome-on-linux-x86-64/
 url: /how-to-install-jre-for-chrome-on-linux-x86-64/
 ---
 
-Java Runtime Environment (JRE) is required to run Java applications on Linux. On x86-64 systems, you have several installation options ranging from open-source to Oracle’s commercial builds.
+Java Runtime Environment (JRE) is required to run Java applications on Linux. On x86-64 systems, you have several installation options ranging from open-source to Oracle's commercial builds.
 
 ## Install OpenJDK (Recommended)
 
@@ -83,7 +83,7 @@ source /etc/profile.d/java.sh
 
 ## Install Oracle JRE
 
-Oracle’s JRE requires manual download and installation:
+Oracle's JRE requires manual download and installation:
 
 ```wp-block-code
 # Download from Oracle's website
@@ -97,7 +97,7 @@ sudo mv jre-17.* /usr/local/java/
 sudo alternatives --install /usr/bin/java java /usr/local/java/jre-17.*/bin/java 1
 ```
 
-Note: Oracle JRE has different licensing terms than OpenJDK. For most use cases, OpenJDK is functionally equivalent and doesn’t require a commercial license.
+Note: Oracle JRE has different licensing terms than OpenJDK. For most use cases, OpenJDK is functionally equivalent and doesn't require a commercial license.
 
 ## Verify JRE vs JDK
 
@@ -174,7 +174,7 @@ These images are regularly updated with security patches and are smaller than fu
 
 ## JRE Security Configuration
 
-For security-sensitive deployments, configure the JRE’s security policies:
+For security-sensitive deployments, configure the JRE's security policies:
 
 ```wp-block-code
 # Edit Java security policy

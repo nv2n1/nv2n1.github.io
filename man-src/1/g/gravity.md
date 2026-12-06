@@ -4,7 +4,7 @@ name: "gravity"
 section: "1"
 letter: "g"
 url: "/docs/linux/man/1-gravity/"
-description: "Gravity — compute the earth’s gravity field"
+description: "Gravity — compute the earth's gravity field"
 ---
 
 <p>Gravity &#8212; compute the earth&#8217;s gravity field </p>

@@ -32,11 +32,11 @@ func main() {
 }
 ```
 
-`os.ReadFile()` is the preferred method since Go 1.16. It’s a wrapper around `ioutil.ReadFile()` and handles opening, reading, and closing the file automatically. The function reads the entire file into memory, so be cautious with large files.
+`os.ReadFile()` is the preferred method since Go 1.16. It's a wrapper around `ioutil.ReadFile()` and handles opening, reading, and closing the file automatically. The function reads the entire file into memory, so be cautious with large files.
 
 ## For Large Files
 
-If you’re working with files larger than available RAM, use a buffered reader instead:
+If you're working with files larger than available RAM, use a buffered reader instead:
 
 ``` go
 package main

@@ -5,7 +5,7 @@ name: "wsdl"
 section: "1"
 letter: "w"
 url: "/docs/linux/man/1-wsdl/"
-description: "wsdl – Mono’s Web Service Proxy Generator"
+description: "wsdl – Mono's Web Service Proxy Generator"
 ---
 
 <p> wsdl &#8211; Mono&#8217;s Web Service Proxy Generator</p>

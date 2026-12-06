@@ -5,7 +5,7 @@ name: "intel_gtt"
 section: "1"
 letter: "i"
 url: "/docs/linux/man/1-intel_gtt/"
-description: "intel_gtt – Dump the contents of an Intel GPU’s GTT"
+description: "intel_gtt – Dump the contents of an Intel GPU's GTT"
 ---
 
 <p> intel_gtt &#8211; Dump the contents of an Intel GPU&#8217;s GTT</p>

@@ -28,7 +28,7 @@ description: "llvm-extract – extract a function from an LLVM module"
 <p> <code>–keep-const-init</code> Preserve the values of constant globals. </p>
 <p> <code>–recursive</code> Recursively extract all called functions </p>
 <p> <code>-help</code> Print a summary of command line options. </p>
-<p> <code>-o</code> <i>filename</i> Specify the output filename. If filename is “-” (the default), then <code>llvm-extract</code> sends its output to standard output. </p>
+<p> <code>-o</code> <i>filename</i> Specify the output filename. If filename is "-" (the default), then <code>llvm-extract</code> sends its output to standard output. </p>
 <p> <code>-S</code> Write output in LLVM intermediate language (instead of bitcode).</p>
 <h2>EXIT STATUS</h2>
 <p> If <code>llvm-extract</code> succeeds, it will exit with 0. Otherwise, if an error occurs, it will exit with a non-zero value.</p>

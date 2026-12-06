@@ -20,7 +20,7 @@ Start by listing all input devices to identify your internal keyboard:
 xinput list
 ```
 
-Look for an entry labeled something like “AT Translated Set 2 keyboard” or “Power Button”. The number in the leftmost column (e.g., `id=9`) is what you need. If you’re unsure which one is your internal keyboard, you can test by pressing keys on it and checking which device fires events:
+Look for an entry labeled something like "AT Translated Set 2 keyboard" or "Power Button". The number in the leftmost column (e.g., `id=9`) is what you need. If you're unsure which one is your internal keyboard, you can test by pressing keys on it and checking which device fires events:
 
 ``` bash
 xinput test <device-id>
@@ -30,7 +30,7 @@ Replace `<device-id>` with the ID number. Press keys on your internal keyboard a
 
 ## Disable the Keyboard
 
-Once you’ve identified the correct device, disable it with:
+Once you've identified the correct device, disable it with:
 
 ``` bash
 xinput disable <device-id>
@@ -77,7 +77,7 @@ systemctl --user start disable-keyboard.service
 
 **For X11 (traditional method):**
 
-Add to `~/.xinitrc` or your desktop environment’s startup script:
+Add to `~/.xinitrc` or your desktop environment's startup script:
 
 ``` bash
 xinput disable <device-id>
@@ -99,7 +99,7 @@ If `xinput` commands stop working after updates or configuration changes, you ca
 cat /proc/bus/input/devices | grep -A5 "keyboard"
 ```
 
-Look for a line like `Handlers=sysrq kbd leds event9`. The `event9` part is your event device. Verify it’s the internal keyboard:
+Look for a line like `Handlers=sysrq kbd leds event9`. The `event9` part is your event device. Verify it's the internal keyboard:
 
 ``` bash
 cat /dev/input/event9
@@ -125,13 +125,13 @@ This will return `1` if enabled or `0` if disabled.
 
 ## Troubleshooting
 
-If you disable the wrong device and can’t type, reboot into recovery mode or use SSH from another machine to re-enable it. Alternatively, if you have a working external keyboard connected, you can still use it to run `xinput enable`.
+If you disable the wrong device and can't type, reboot into recovery mode or use SSH from another machine to re-enable it. Alternatively, if you have a working external keyboard connected, you can still use it to run `xinput enable`.
 
-On Wayland sessions, `xinput` may not work reliably depending on your compositor. In that case, the evdev method is more dependable, or check your desktop environment’s accessibility settings for input device management options.
+On Wayland sessions, `xinput` may not work reliably depending on your compositor. In that case, the evdev method is more dependable, or check your desktop environment's accessibility settings for input device management options.
 
 ## 2026 Comprehensive Guide: Best Practices
 
-This extended guide covers Disabling Your Laptop’s Built-in Keyboard on Linux with advanced techniques and troubleshooting tips for 2026. Following modern best practices ensures reliable, maintainable, and secure systems.
+This extended guide covers Disabling Your Laptop's Built-in Keyboard on Linux with advanced techniques and troubleshooting tips for 2026. Following modern best practices ensures reliable, maintainable, and secure systems.
 
 ## Advanced Implementation Strategies
 
@@ -169,4 +169,4 @@ Modern operations emphasize automation, observability, and version control. Use 
 
 ## Quick Reference Summary
 
-This comprehensive guide provides extended knowledge for Disabling Your Laptop’s Built-in Keyboard on Linux. For specialized requirements, refer to official documentation. Practice in test environments before production deployment. Keep backups of critical configurations and data.
+This comprehensive guide provides extended knowledge for Disabling Your Laptop's Built-in Keyboard on Linux. For specialized requirements, refer to official documentation. Practice in test environments before production deployment. Keep backups of critical configurations and data.

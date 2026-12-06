@@ -10,7 +10,7 @@ canonical: /backup-linux-home-directory-using-rsync/
 url: /backup-linux-home-directory-using-rsync/
 ---
 
-rsync is a reliable choice for backing up your Linux home directory, especially when dealing with large files and incremental changes. Unlike git (which struggles with files \>5GB), rsync efficiently handles large files and only transfers what’s changed on subsequent runs. To skip volatile directories like caches, see [excluding directories from rsync](/how-to-exclude-directories-with-certain-names-from-rsync-on-linux/).
+rsync is a reliable choice for backing up your Linux home directory, especially when dealing with large files and incremental changes. Unlike git (which struggles with files \>5GB), rsync efficiently handles large files and only transfers what's changed on subsequent runs. To skip volatile directories like caches, see [excluding directories from rsync](/how-to-exclude-directories-with-certain-names-from-rsync-on-linux/).
 
 ## Basic Backup Command
 
@@ -26,7 +26,7 @@ Breaking down the flags:
 
 - `-a` (archive mode): Preserves permissions, timestamps, ownership, and recursively copies directories
 - `-v` (verbose): Shows files being transferred
-- `-x` (one-file-system): Doesn’t cross filesystem boundaries: useful for excluding mounted volumes like `/dev`, `/proc`, `/sys`
+- `-x` (one-file-system): Doesn't cross filesystem boundaries: useful for excluding mounted volumes like `/dev`, `/proc`, `/sys`
 - `-P`: Combines `--progress` (shows transfer progress) and `--partial` (keeps incomplete files if interrupted, allowing resumption)
 
 ## Practical Example
@@ -41,13 +41,13 @@ Note the trailing slash on the source: this copies the *contents* of your home d
 
 ## Handling Deletions
 
-By default, rsync preserves files in the destination that no longer exist in the source. This is intentional safety behavior. If you want rsync to mirror the source exactly (deleting files from the backup if they’re removed from your home directory), add the `--delete` flag:
+By default, rsync preserves files in the destination that no longer exist in the source. This is intentional safety behavior. If you want rsync to mirror the source exactly (deleting files from the backup if they're removed from your home directory), add the `--delete` flag:
 
 ``` bash
 rsync -avxP --delete ~/. /mnt/backup/home-backup/
 ```
 
-Use this carefully: it’s permanent.
+Use this carefully: it's permanent.
 
 ## Additional Useful Flags
 
@@ -92,11 +92,11 @@ rsync -avxP --delete --log-file=/var/log/rsync-backup.log ~/. /mnt/backup/home-b
 - **First run**: The initial backup will take time. Subsequent runs transfer only changed files.
 - **Bandwidth limiting**: Use `--bwlimit=KBPS` on remote backups to avoid saturating your connection.
 - **Symlinks**: rsync preserves symlinks by default with `-a`. Use `--copy-links` to copy symlink targets instead if needed.
-- **Checksums**: By default, rsync uses file modification time and size. Add `-c` (checksum) for strict verification if you suspect corruption, though it’s slower.
+- **Checksums**: By default, rsync uses file modification time and size. Add `-c` (checksum) for strict verification if you suspect corruption, though it's slower.
 
 ## Permission and Ownership
 
-If backing up as a non-root user, rsync preserves whatever permissions you can read. If files are owned by other users and you don’t have read access, rsync will skip them. For complete backups, run as root:
+If backing up as a non-root user, rsync preserves whatever permissions you can read. If files are owned by other users and you don't have read access, rsync will skip them. For complete backups, run as root:
 
 ``` bash
 sudo rsync -avxP --delete ~/. /mnt/backup/home-backup/

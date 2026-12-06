@@ -72,7 +72,7 @@ Pressing it repeatedly cycles the current line between top, middle, and bottom o
 
 ### Go to read-only files
 
-Toggle a buffer’s read-only mode:
+Toggle a buffer's read-only mode:
 
     C-x C-q
 
@@ -84,7 +84,7 @@ Convert CRLF to LF line endings:
 
     M-x replace-string RET C-q C-m RET RET
 
-Alternatively, set the file’s line ending mode explicitly:
+Alternatively, set the file's line ending mode explicitly:
 
     C-x RET c unix RET
 
@@ -94,7 +94,7 @@ Then save the file. For batch conversion across files, `dos2unix` is more effici
 
     C-S-backspace   ; kill-whole-line
 
-This removes the entire line and newline regardless of cursor position. If your terminal doesn’t support this key combination, define your own:
+This removes the entire line and newline regardless of cursor position. If your terminal doesn't support this key combination, define your own:
 
 ```elisp
 (global-set-key (kbd "C-c C-x") 'kill-whole-line)

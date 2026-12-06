@@ -10,7 +10,7 @@ canonical: /how-to-back-up-emails-from-the-email-server/
 url: /how-to-back-up-emails-from-the-email-server/
 ---
 
-If you’re syncing emails with tools like offlineimap, you might notice a problem: when an email is deleted from the server, it’s also deleted locally. That’s by design: offlineimap performs *synchronization*, not backup.
+If you're syncing emails with tools like offlineimap, you might notice a problem: when an email is deleted from the server, it's also deleted locally. That's by design: offlineimap performs *synchronization*, not backup.
 
 For actual backups, you need a tool that retrieves emails without deleting the originals. This post covers the best approaches in 2026.
 
@@ -92,7 +92,7 @@ type = Mboxrd
 path = ~/mail-backup.mbox
 ```
 
-Mbox is a single-file format that’s easier to archive but slower for large mailboxes.
+Mbox is a single-file format that's easier to archive but slower for large mailboxes.
 
 ## Verifying Your Backup
 
@@ -138,7 +138,7 @@ Or in your cron job:
 
 ## Incremental Backups
 
-getmail tracks which emails it’s already fetched, so running it multiple times won’t duplicate messages. This makes it ideal for regular incremental backups.
+getmail tracks which emails it's already fetched, so running it multiple times won't duplicate messages. This makes it ideal for regular incremental backups.
 
 ``` bash
 # First run: fetches everything
@@ -160,7 +160,7 @@ openssl s_client -connect imap.gmail.com:993
 openssl s_client -connect pop.gmail.com:995
 ```
 
-Check your firewall isn’t blocking port 993 (IMAP) or 995 (POP3).
+Check your firewall isn't blocking port 993 (IMAP) or 995 (POP3).
 
 For persistent issues, enable verbose logging:
 

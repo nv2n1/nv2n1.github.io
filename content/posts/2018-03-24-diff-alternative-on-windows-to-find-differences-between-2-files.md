@@ -10,7 +10,7 @@ canonical: /diff-alternative-on-windows-to-find-differences-between-2-files/
 url: /diff-alternative-on-windows-to-find-differences-between-2-files/
 ---
 
-The `diff` command on Linux is standard, but Windows doesn’t ship with an equivalent by default. You have several solid options depending on whether you prefer command-line or GUI tools.
+The `diff` command on Linux is standard, but Windows doesn't ship with an equivalent by default. You have several solid options depending on whether you prefer command-line or GUI tools.
 
 ## Command-Line Alternatives
 
@@ -37,7 +37,7 @@ If you have Git installed or WSL enabled, you get native `diff` access:
 diff file1.txt file2.txt
 ```
 
-WSL is increasingly the standard for developers on Windows who need Unix tools. It’s lightweight and integrates well with native Windows editors.
+WSL is increasingly the standard for developers on Windows who need Unix tools. It's lightweight and integrates well with native Windows editors.
 
 ## GUI Tools
 
@@ -63,7 +63,7 @@ If you already use Visual Studio Code, the built-in diff viewer is solid:
 code --diff file1.txt file2.txt
 ```
 
-Or right-click two files in the explorer and select “Compare Selected.”
+Or right-click two files in the explorer and select "Compare Selected."
 
 ## Which Should You Use?
 
@@ -72,7 +72,7 @@ Or right-click two files in the explorer and select “Compare Selected.”
 - **Dedicated tool**: Meld for something lightweight and cross-platform, or WinMerge if you prefer native Windows integration
 - **Professional workflows**: Beyond Compare if you need advanced features
 
-Most developers working on Windows these days lean toward WSL for consistency with production environments, then VSCode’s diff viewer for interactive comparisons.
+Most developers working on Windows these days lean toward WSL for consistency with production environments, then VSCode's diff viewer for interactive comparisons.
 
 ## Quick Reference
 

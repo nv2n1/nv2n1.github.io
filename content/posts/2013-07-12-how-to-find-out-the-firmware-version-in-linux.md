@@ -10,7 +10,7 @@ canonical: /how-to-find-out-the-firmware-version-in-linux/
 url: /how-to-find-out-the-firmware-version-in-linux/
 ---
 
-The firmware (BIOS/UEFI) on your system contains critical hardware settings and boot information. Knowing your firmware version is essential for updates, compatibility checks, and troubleshooting. Here’s how to find it.
+The firmware (BIOS/UEFI) on your system contains critical hardware settings and boot information. Knowing your firmware version is essential for updates, compatibility checks, and troubleshooting. Here's how to find it.
 
 ## Using dmidecode
 
@@ -90,7 +90,7 @@ On systemd systems, `hostnamectl` provides some firmware info:
 hostnamectl
 ```
 
-Look for the “Firmware” field in the output.
+Look for the "Firmware" field in the output.
 
 ## Using inxi
 
@@ -116,7 +116,7 @@ efibootmgr &>/dev/null && echo "UEFI" || echo "BIOS"
 
 ## Practical Use Cases
 
-**Before firmware updates:** Always check your current version against the vendor’s latest release to avoid unnecessary updates and ensure compatibility with your hardware and installed OS.
+**Before firmware updates:** Always check your current version against the vendor's latest release to avoid unnecessary updates and ensure compatibility with your hardware and installed OS.
 
 **Hardware troubleshooting:** Firmware versions can affect device driver compatibility, suspend/resume behavior, and hardware detection.
 

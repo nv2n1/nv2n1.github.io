@@ -14,7 +14,7 @@ Parsing RSS feeds in PHP remains a common requirement for content aggregation. T
 
 ## Basic RSS Feed Parsing
 
-PHP’s SimpleXML extension provides a straightforward way to parse RSS feeds:
+PHP's SimpleXML extension provides a straightforward way to parse RSS feeds:
 
 ``` php
 <?php
@@ -214,7 +214,7 @@ Install the HTML sanitizer via Composer: `composer require symfony/html-sanitize
 
 ## Practical Complete Example
 
-Here’s a complete function that ties everything together:
+Here's a complete function that ties everything together:
 
 ``` php
 <?php

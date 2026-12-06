@@ -10,7 +10,7 @@ canonical: /how-to-get-the-output-of-a-system-command-in-c/
 url: /how-to-get-the-output-of-a-system-command-in-c/
 ---
 
-When you need to execute a system command and capture its output in C, `popen()` is the standard approach. Unlike `system()`, which just runs a command, `popen()` gives you a file stream connected to the command’s stdout or stdin.
+When you need to execute a system command and capture its output in C, `popen()` is the standard approach. Unlike `system()`, which just runs a command, `popen()` gives you a file stream connected to the command's stdout or stdin.
 
 ## Basic Usage
 
@@ -20,9 +20,9 @@ The `popen()` function signature is:
 FILE *popen(const char *command, const char *type);
 ```
 
-The `type` parameter is either `"r"` to read the command’s output or `"w"` to write to the command’s stdin. You then read from (or write to) the returned `FILE*` stream using standard I/O functions.
+The `type` parameter is either `"r"` to read the command's output or `"w"` to write to the command's stdin. You then read from (or write to) the returned `FILE*` stream using standard I/O functions.
 
-Here’s a simple example that captures the output of `ls`:
+Here's a simple example that captures the output of `ls`:
 
 ``` c
 #include <stdio.h>
@@ -45,11 +45,11 @@ int main() {
 }
 ```
 
-Always close the pipe with `pclose()` when you’re done, not `fclose()`. This ensures the child process is properly waited for and the exit status is available if needed.
+Always close the pipe with `pclose()` when you're done, not `fclose()`. This ensures the child process is properly waited for and the exit status is available if needed.
 
 ## Capturing Output into a Buffer
 
-For many use cases, you’ll want to store the entire output in memory rather than processing it line-by-line. Here’s a robust approach:
+For many use cases, you'll want to store the entire output in memory rather than processing it line-by-line. Here's a robust approach:
 
 ``` c
 #include <stdio.h>
@@ -105,7 +105,7 @@ int main() {
 
 ## Getting the Exit Status
 
-If you need the command’s exit status, capture it from `pclose()`:
+If you need the command's exit status, capture it from `pclose()`:
 
 ``` c
 FILE *fp = popen("grep -q 'pattern' /etc/passwd", "r");
@@ -151,7 +151,7 @@ For complex scenarios, consider:
 - **`posix_spawn()`**: Lighter weight than fork, more portable than vfork
 - **Libraries**: Projects like `libuv` or `glib` provide higher-level abstractions
 
-For most straightforward cases where you’re running a fixed command and need its output, `popen()` remains the simplest and most portable choice.
+For most straightforward cases where you're running a fixed command and need its output, `popen()` remains the simplest and most portable choice.
 
 ## 2026 Comprehensive Guide: Best Practices
 

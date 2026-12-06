@@ -169,7 +169,7 @@ If you must mix both (not recommended), be aware that:
 2.  `node_modules` directory
 3.  Relative paths
 
-**Avoid circular dependencies:** If module A imports from B, and B imports from A, you’ll hit issues. Restructure to eliminate the cycle.
+**Avoid circular dependencies:** If module A imports from B, and B imports from A, you'll hit issues. Restructure to eliminate the cycle.
 
 **Package.json exports field:** For library authors, use the `exports` field to control what consumers can import:
 

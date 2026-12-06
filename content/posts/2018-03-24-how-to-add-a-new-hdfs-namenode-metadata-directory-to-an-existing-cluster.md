@@ -31,7 +31,7 @@ Before making any changes, create a complete backup of your current metadata dir
 tar czf /backup/namenode-metadata-$(date +%Y%m%d-%H%M%S).tar.gz /home/hadoop/hdfs/
 ```
 
-Keep this backup in a safe location separate from your cluster. If something goes wrong during the procedure, you’ll need this to recover.
+Keep this backup in a safe location separate from your cluster. If something goes wrong during the procedure, you'll need this to recover.
 
 ## Step 2: Stop the NameNode
 
@@ -125,7 +125,7 @@ ls -lh /home/hadoop/hdfs/current/
 ls -lh /home/hadoop/hdfs2/current/
 ```
 
-Both should have identical `fsimage_*` and `edits_*` files with matching timestamps. If one directory is empty or outdated, there’s a configuration problem: stop the NameNode and investigate before proceeding.
+Both should have identical `fsimage_*` and `edits_*` files with matching timestamps. If one directory is empty or outdated, there's a configuration problem: stop the NameNode and investigate before proceeding.
 
 ## Monitoring and Troubleshooting
 
@@ -135,8 +135,8 @@ If the NameNode fails to start with multiple directories configured, common issu
 - **Disk full**: Check available space with `df -h` on both mount points
 - **Mismatched metadata**: If directories diverge, you must restart with a single known-good directory and recopy
 
-If you need to remove a directory later, update hdfs-site.xml with only the desired directory, restart the NameNode, then clean up the removed directory’s files.
+If you need to remove a directory later, update hdfs-site.xml with only the desired directory, restart the NameNode, then clean up the removed directory's files.
 
 ## Performance Note
 
-Maintaining multiple metadata directories has a small I/O cost: each metadata update is written to all configured directories. In 2026 deployments with modern SSDs, this is typically negligible, but high-frequency metadata operations (millions of files) may show slight latency increases. Monitor your NameNode’s write latency before and after adding the secondary directory.
+Maintaining multiple metadata directories has a small I/O cost: each metadata update is written to all configured directories. In 2026 deployments with modern SSDs, this is typically negligible, but high-frequency metadata operations (millions of files) may show slight latency increases. Monitor your NameNode's write latency before and after adding the secondary directory.

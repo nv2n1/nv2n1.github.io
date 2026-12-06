@@ -10,7 +10,7 @@ canonical: /how-to-check-interrupts-lively-in-your-systems/
 url: /how-to-check-interrupts-lively-in-your-systems/
 ---
 
-Interrupts are fundamental to how your Linux system handles hardware and software events. Monitoring them in real-time helps identify performance bottlenecks, device driver issues, and CPU load imbalances. Here’s how to check interrupts effectively.
+Interrupts are fundamental to how your Linux system handles hardware and software events. Monitoring them in real-time helps identify performance bottlenecks, device driver issues, and CPU load imbalances. Here's how to check interrupts effectively.
 
 ## Quick Live Monitoring with `/proc/interrupts`
 
@@ -98,7 +98,7 @@ The mask is hexadecimal. For a 4-CPU system, `0xf` means all CPUs, `0x1` means C
 
 High interrupt rates on a single CPU can cause:
 
-- **CPU starvation**: threads don’t get scheduled
+- **CPU starvation**: threads don't get scheduled
 - **Cache thrashing**: context switching overhead
 - **Latency spikes**: time-sensitive applications suffer
 

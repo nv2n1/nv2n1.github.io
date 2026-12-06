@@ -14,7 +14,7 @@ There are several ways to retrieve the hostname of the current machine in Python
 
 ### Using `socket.gethostname()`
 
-The simplest and most common approach is the `socket` module, which is part of Python’s standard library:
+The simplest and most common approach is the `socket` module, which is part of Python's standard library:
 
 ``` python
 import socket
@@ -62,7 +62,7 @@ hostname = os.uname().nodename
 print(hostname)
 ```
 
-This won’t work on Windows and offers no advantage over `socket.gethostname()`, so it’s rarely necessary.
+This won't work on Windows and offers no advantage over `socket.gethostname()`, so it's rarely necessary.
 
 ### Getting Hostname in a Containerized Environment
 
@@ -155,7 +155,7 @@ For monitoring and logging systems, always cache the hostname at startup to avoi
 
 ## 2026 Best Practices and Advanced Techniques
 
-For Getting a Node’s Hostname in Python, understanding both the fundamentals and modern practices ensures you can work efficiently and avoid common pitfalls. This guide extends the core article with practical advice for 2026 workflows.
+For Getting a Node's Hostname in Python, understanding both the fundamentals and modern practices ensures you can work efficiently and avoid common pitfalls. This guide extends the core article with practical advice for 2026 workflows.
 
 ## Troubleshooting and Debugging
 

@@ -14,7 +14,7 @@ Go compiles quickly and `go run` handles small scripts, but a REPL is more pract
 
 ## gore
 
-<a href="https://github.com/motemen/gore" rel="nofollow noopener" target="_blank">gore</a> remains the most mature Go REPL. It’s actively maintained and handles most interactive development workflows.
+<a href="https://github.com/motemen/gore" rel="nofollow noopener" target="_blank">gore</a> remains the most mature Go REPL. It's actively maintained and handles most interactive development workflows.
 
 Install it:
 
@@ -58,11 +58,11 @@ gore> double(50)
 100
 ```
 
-The main limitation: gore creates temporary files and compiles each command, so performance isn’t instant. For one-liners it’s fine; for heavy iteration it can feel slow.
+The main limitation: gore creates temporary files and compiles each command, so performance isn't instant. For one-liners it's fine; for heavy iteration it can feel slow.
 
 ## go-interactive (gi)
 
-<a href="https://github.com/cosmos72/gomacro" rel="nofollow noopener" target="_blank">go-interactive</a> is another option, though less commonly used. It’s more experimental but can be faster for quick expressions.
+<a href="https://github.com/cosmos72/gomacro" rel="nofollow noopener" target="_blank">go-interactive</a> is another option, though less commonly used. It's more experimental but can be faster for quick expressions.
 
 ## Practical alternatives
 
@@ -74,13 +74,13 @@ If gore feels sluggish, consider:
 
 ## Why not use bash/sh directly?
 
-Some developers try piping Go code to `go run /dev/stdin`. This works but isn’t a true REPL: you lose state between commands and lack the convenience of gore’s `:import` and introspection commands.
+Some developers try piping Go code to `go run /dev/stdin`. This works but isn't a true REPL: you lose state between commands and lack the convenience of gore's `:import` and introspection commands.
 
 ``` bash
 echo 'package main; import ("fmt"); func main() { fmt.Println(1+1) }' | go run /dev/stdin
 ```
 
-It’s serviceable for one-off calculations but doesn’t replace an actual REPL for iterative work.
+It's serviceable for one-off calculations but doesn't replace an actual REPL for iterative work.
 
 ## Recommendation
 

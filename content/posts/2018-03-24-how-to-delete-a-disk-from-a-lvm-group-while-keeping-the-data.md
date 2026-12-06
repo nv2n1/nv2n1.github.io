@@ -19,7 +19,7 @@ Before starting, verify:
 - The VG has sufficient free space on remaining PVs to accommodate all data from the disk being removed
 - Check free space: `vgs -o vg_name,vg_free`
 - Ensure no logical volumes are using extents exclusively on the target PV
-- The system isn’t heavily I/O constrained during the move (plan for downtime or off-peak hours if possible)
+- The system isn't heavily I/O constrained during the move (plan for downtime or off-peak hours if possible)
 
 ### Step 1: Move the Data
 
@@ -86,7 +86,7 @@ This removes all LVM labels and headers from the device. Confirm removal:
 pvs /dev/sdb
 ```
 
-You should see “PV not found” or similar error.
+You should see "PV not found" or similar error.
 
 ### After Removal
 

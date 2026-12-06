@@ -107,8 +107,8 @@ Then add to your Fontconfig similarly:
 
 Modern Fedora repositories include:
 
-- `noto-fonts-cjk`: Google’s Noto Sans CJK, comprehensive and well-maintained
-- `source-han-sans-fonts` / `source-han-serif-fonts`: Adobe’s Source Han fonts
+- `noto-fonts-cjk`: Google's Noto Sans CJK, comprehensive and well-maintained
+- `source-han-sans-fonts` / `source-han-serif-fonts`: Adobe's Source Han fonts
 - `lato-fonts`: Good Latin coverage with reasonable Chinese support
 
 Stick with open-source fonts. Avoid proprietary Microsoft fonts; they violate licensing terms and open-source alternatives are now comparable in quality.
@@ -171,7 +171,7 @@ Then add to your Emacs configuration (`~/.config/emacs/init.el` or `~/.emacs.d/i
                     (font-spec :family "Noto Sans Mono CJK SC" :size 10)))
 ```
 
-Or use the simpler approach of aliasing your terminal’s emacs command to the wrapper script in your shell configuration.
+Or use the simpler approach of aliasing your terminal's emacs command to the wrapper script in your shell configuration.
 
 ## Verification
 
@@ -187,7 +187,7 @@ This lists all fonts with Chinese language support. Verify a specific font is in
 fc-list | grep "WenQuanYi\|UMing\|Noto Sans CJK"
 ```
 
-Restart your applications after modifying Fontconfig to load the new settings. Some applications cache font information and won’t reflect changes until restarted.
+Restart your applications after modifying Fontconfig to load the new settings. Some applications cache font information and won't reflect changes until restarted.
 
 ## Troubleshooting
 

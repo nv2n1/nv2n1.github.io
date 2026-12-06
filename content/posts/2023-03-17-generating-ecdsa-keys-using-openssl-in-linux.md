@@ -26,9 +26,9 @@ One caveat for the long term: ECDSA rests on the elliptic-curve discrete logarit
 
 The two most relevant ECDSA curves in 2026 are:
 
-**secp256k1 (K1)**: The Koblitz curve used by Bitcoin and Ethereum. It’s widely supported in blockchain tooling but not part of standard NIST recommendations. Preferred for cryptocurrency applications due to ecosystem standardization.
+**secp256k1 (K1)**: The Koblitz curve used by Bitcoin and Ethereum. It's widely supported in blockchain tooling but not part of standard NIST recommendations. Preferred for cryptocurrency applications due to ecosystem standardization.
 
-**prime256v1 / secp256r1 (R1)**: Also called P-256 or NIST P-256, this is the standard curve for TLS, HTTPS, and general-purpose cryptography. It’s NIST-approved and built into most system crypto libraries.
+**prime256v1 / secp256r1 (R1)**: Also called P-256 or NIST P-256, this is the standard curve for TLS, HTTPS, and general-purpose cryptography. It's NIST-approved and built into most system crypto libraries.
 
 ## Generating secp256k1 Keys
 

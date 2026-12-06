@@ -10,7 +10,7 @@ canonical: /ascii-table-and-ascii-code/
 url: /ascii-table-and-ascii-code/
 ---
 
-ASCII stands for American Standard Code for Information Interchange. It’s a 7-bit character encoding standard mapping numeric values (0-127) to printable characters and control codes. Since computers work with numbers at the lowest level, ASCII provides a universal way to represent text: each character has a unique numeric value.
+ASCII stands for American Standard Code for Information Interchange. It's a 7-bit character encoding standard mapping numeric values (0-127) to printable characters and control codes. Since computers work with numbers at the lowest level, ASCII provides a universal way to represent text: each character has a unique numeric value.
 
 Standardized in 1963, ASCII remains foundational to modern computing. Most character-encoding schemes today (UTF-8, UTF-16, ISO-8859-1) maintain backward compatibility with ASCII for the 0-127 range, meaning the first 128 characters are identical across these encodings.
 
@@ -140,12 +140,12 @@ Most control codes are obsolete for their original purposes, but a few remain re
 |-----|-----|------|------|-----|-----|------|------|-----|-----|------|------|-----|-----|------|------|
 | 0   | 000 | 0x00 | NUL  | 32  | 040 | 0x20 | SP   | 64  | 100 | 0x40 | @    | 96  | 140 | 0x60 | \`   |
 | 1   | 001 | 0x01 | SOH  | 33  | 041 | 0x21 | !    | 65  | 101 | 0x41 | A    | 97  | 141 | 0x61 | a    |
-| 2   | 002 | 0x02 | STX  | 34  | 042 | 0x22 | “    | 66  | 102 | 0x42 | B    | 98  | 142 | 0x62 | b    |
+| 2   | 002 | 0x02 | STX  | 34  | 042 | 0x22 | "    | 66  | 102 | 0x42 | B    | 98  | 142 | 0x62 | b    |
 | 3   | 003 | 0x03 | ETX  | 35  | 043 | 0x23 | \#   | 67  | 103 | 0x43 | C    | 99  | 143 | 0x63 | c    |
 | 4   | 004 | 0x04 | EOT  | 36  | 044 | 0x24 | \$   | 68  | 104 | 0x44 | D    | 100 | 144 | 0x64 | d    |
 | 5   | 005 | 0x05 | ENQ  | 37  | 045 | 0x25 | %    | 69  | 105 | 0x45 | E    | 101 | 145 | 0x65 | e    |
 | 6   | 006 | 0x06 | ACK  | 38  | 046 | 0x26 | &    | 70  | 106 | 0x46 | F    | 102 | 146 | 0x66 | f    |
-| 7   | 007 | 0x07 | BEL  | 39  | 047 | 0x27 | ‘    | 71  | 107 | 0x47 | G    | 103 | 147 | 0x67 | g    |
+| 7   | 007 | 0x07 | BEL  | 39  | 047 | 0x27 | '    | 71  | 107 | 0x47 | G    | 103 | 147 | 0x67 | g    |
 | 8   | 010 | 0x08 | BS   | 40  | 050 | 0x28 | (    | 72  | 110 | 0x48 | H    | 104 | 150 | 0x68 | h    |
 | 9   | 011 | 0x09 | TAB  | 41  | 051 | 0x29 | )    | 73  | 111 | 0x49 | I    | 105 | 151 | 0x69 | i    |
 | 10  | 012 | 0x0A | LF   | 42  | 052 | 0x2A | \*   | 74  | 112 | 0x4A | J    | 106 | 152 | 0x6A | j    |

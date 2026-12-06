@@ -4,7 +4,7 @@ name: "bscan"
 section: "8"
 letter: "b"
 url: "/docs/linux/man/8-bscan/"
-description: "bscan – Bacula’s ‘Scan tape’"
+description: "bscan – Bacula's 'Scan tape'"
 ---
 
 <p>&nbsp;<wbr>bscan &#8211; Bacula&#8217;s&nbsp;<wbr>&#8216;Scan tape&#8217;</p>

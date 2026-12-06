@@ -5,7 +5,7 @@ name: "barrybackup"
 section: "1"
 letter: "b"
 url: "/docs/linux/man/1-barrybackup/"
-description: "barrybackup – Barry Project’s backup program for the BlackBerry handheld"
+description: "barrybackup – Barry Project's backup program for the BlackBerry handheld"
 ---
 
 <p> <code>barrybackup</code> &#8211; Barry Project&#8217;s backup program for the BlackBerry handheld </p>

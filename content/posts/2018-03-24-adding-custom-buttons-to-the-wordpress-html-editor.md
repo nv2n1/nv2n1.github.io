@@ -10,11 +10,11 @@ canonical: /adding-custom-buttons-to-the-wordpress-html-editor/
 url: /adding-custom-buttons-to-the-wordpress-html-editor/
 ---
 
-WordPress’s Text/HTML editor can be extended with custom buttons for frequently used code snippets or shortcodes. This is useful for inserting boilerplate markup, custom shortcodes, or formatting helpers without manually typing them each time. Another `functions.php` tweak on this site: [hiding AdSense in WebView mobile views](/block-ads-in-wordpress-while-mobile-view/).
+WordPress's Text/HTML editor can be extended with custom buttons for frequently used code snippets or shortcodes. This is useful for inserting boilerplate markup, custom shortcodes, or formatting helpers without manually typing them each time. Another `functions.php` tweak on this site: [hiding AdSense in WebView mobile views](/block-ads-in-wordpress-while-mobile-view/).
 
 ## Basic Implementation
 
-Add this code to your theme’s `functions.php` or a custom plugin:
+Add this code to your theme's `functions.php` or a custom plugin:
 
 ``` php
 function add_custom_quicktags() {
@@ -91,7 +91,7 @@ add_action('admin_enqueue_scripts', 'add_custom_quicktags');
 
 ## Important Considerations
 
-**Text Editor Availability**: Custom quicktags only appear in the WordPress Text/HTML editor. The Block Editor (Gutenberg) uses a different system. For Block Editor support, you’d need to create a custom block instead.
+**Text Editor Availability**: Custom quicktags only appear in the WordPress Text/HTML editor. The Block Editor (Gutenberg) uses a different system. For Block Editor support, you'd need to create a custom block instead.
 
 **Escaping Special Characters**: If your markup contains quotes, escape them properly with backslashes as shown above: `\"` for double quotes.
 
@@ -103,7 +103,7 @@ add_action('admin_enqueue_scripts', 'add_custom_quicktags');
 
 ## Modern Alternative: Block Editor
 
-If you’re primarily using the Block Editor, consider creating a custom block or reusable block for frequently used content patterns. This provides better UI/UX than HTML editor buttons and works consistently across devices.
+If you're primarily using the Block Editor, consider creating a custom block or reusable block for frequently used content patterns. This provides better UI/UX than HTML editor buttons and works consistently across devices.
 
 ## 2026 Best Practices and Advanced Techniques
 

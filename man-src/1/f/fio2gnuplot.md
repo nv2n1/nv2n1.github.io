@@ -5,7 +5,7 @@ name: "fio2gnuplot"
 section: "1"
 letter: "f"
 url: "/docs/linux/man/1-fio2gnuplot/"
-description: "fio2gnuplot – Render fio’s output files with gnuplot"
+description: "fio2gnuplot – Render fio's output files with gnuplot"
 ---
 
 <p> <code>fio2gnuplot </code>&#8211; Render fio&#8217;s output files with gnuplot</p>

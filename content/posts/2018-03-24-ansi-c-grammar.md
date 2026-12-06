@@ -10,7 +10,7 @@ canonical: /ansi-c-grammar/
 url: /ansi-c-grammar/
 ---
 
-ANSI C is the standardized version of C defined in 1989, specifying the language’s syntax and semantics formally through a grammar. Understanding this grammar is essential for building tools that parse, analyze, or transform C code.
+ANSI C is the standardized version of C defined in 1989, specifying the language's syntax and semantics formally through a grammar. Understanding this grammar is essential for building tools that parse, analyze, or transform C code.
 
 ## Grammar Basics
 
@@ -77,7 +77,7 @@ bison -d grammar.y
 gcc -o parser grammar.tab.c lex.yy.c -lm
 ```
 
-You’ll also need a corresponding Lex (or Flex) lexer file to tokenize input:
+You'll also need a corresponding Lex (or Flex) lexer file to tokenize input:
 
 ``` lex
 %{

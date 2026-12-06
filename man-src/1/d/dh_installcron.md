@@ -10,7 +10,7 @@ description: "dh_installcron – install cron scripts into etc/cron.*"
 
 <p> dh_installcron &#8211; install cron scripts into etc/cron.* </p>
 <h2>SYNOPSIS</h2>
-<p> <code>dh_installcron</code> [<code>debhelper options</code>] [<code>&#8211;name=</code><i>name</i>]</p>
+<p> <code>dh_installcron</code> [<code>debhelper options</code>] [<code>&#8211;name=</code><i>name</i>]</p>
 <h2>DESCRIPTION</h2>
 <p> <code>dh_installcron</code> is a debhelper program that is responsible for installing cron scripts.</p>
 <h2>FILES</h2>

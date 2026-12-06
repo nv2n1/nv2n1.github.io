@@ -51,7 +51,7 @@ The callee must preserve these registers if it uses them. The caller cannot assu
 
 The stack must be 16-byte aligned *before* a `call` instruction. Since `call` pushes an 8-byte return address, the stack is 8 bytes misaligned at function entry. Most code compensates by immediately pushing another 8-byte value (like `rbp`) to restore alignment.
 
-The 128 bytes below `RSP` form a “red zone” that is safe from signal handlers. Functions can use this space for temporary data without allocating stack space, though signal handlers will overwrite it.
+The 128 bytes below `RSP` form a "red zone" that is safe from signal handlers. Functions can use this space for temporary data without allocating stack space, though signal handlers will overwrite it.
 
 ## Practical example
 

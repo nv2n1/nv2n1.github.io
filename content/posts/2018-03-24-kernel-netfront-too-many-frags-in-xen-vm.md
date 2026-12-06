@@ -10,12 +10,12 @@ canonical: /kernel-netfront-too-many-frags-in-xen-vm/
 url: /kernel-netfront-too-many-frags-in-xen-vm/
 ---
 
-Xen VMs sometimes log cryptic kernel messages about fragmentation that indicate a mismatch between the VM’s network driver and the host’s virtual interface settings:
+Xen VMs sometimes log cryptic kernel messages about fragmentation that indicate a mismatch between the VM's network driver and the host's virtual interface settings:
 
     kernel netfront: Too many frags
     skb rides the rocket
 
-These errors occur when the guest kernel’s netfront driver tries to send packets with more fragments than the backend can handle, or when scatter-gather (SG) and TSO (TCP Segmentation Offload) settings between the VM and Dom0 are misaligned. This typically manifests as network slowdowns, dropped packets, or connection issues.
+These errors occur when the guest kernel's netfront driver tries to send packets with more fragments than the backend can handle, or when scatter-gather (SG) and TSO (TCP Segmentation Offload) settings between the VM and Dom0 are misaligned. This typically manifests as network slowdowns, dropped packets, or connection issues.
 
 ## Identifying the Problem
 
@@ -46,7 +46,7 @@ ethtool -K eth0 tso off
 
 **On the host (Dom0):**
 
-Replace `vif1.0` with the actual virtual interface name (where `1` is your VM’s domain ID and `0` is the vif number):
+Replace `vif1.0` with the actual virtual interface name (where `1` is your VM's domain ID and `0` is the vif number):
 
 ``` bash
 ethtool -K vif1.0 sg off
@@ -105,15 +105,15 @@ systemctl enable disable-offload.service
 
 ## Why This Happens
 
-Older Xen versions (particularly 3.4.x with 2.6.32 kernels) had limitations in how the netfront driver and backend handled large scatter-gather lists. When SG and TSO are enabled on the guest but the backend can’t properly process the resulting fragments, packets exceed the maximum fragment count the driver expects. Disabling offloading at both layers ensures packets are handled uniformly.
+Older Xen versions (particularly 3.4.x with 2.6.32 kernels) had limitations in how the netfront driver and backend handled large scatter-gather lists. When SG and TSO are enabled on the guest but the backend can't properly process the resulting fragments, packets exceed the maximum fragment count the driver expects. Disabling offloading at both layers ensures packets are handled uniformly.
 
 ## Alternative: Update Xen and Kernel
 
-If you’re still running Xen 3.4.3 and 2.6.32, consider upgrading. Modern Xen versions (4.14+) and contemporary Linux kernels have significantly improved netfront handling and don’t typically exhibit this issue. Upgrading is the better long-term solution if your infrastructure supports it.
+If you're still running Xen 3.4.3 and 2.6.32, consider upgrading. Modern Xen versions (4.14+) and contemporary Linux kernels have significantly improved netfront handling and don't typically exhibit this issue. Upgrading is the better long-term solution if your infrastructure supports it.
 
 ## 2026 Best Practices and Advanced Techniques
 
-For Resolving “Too many frags” and “skb rides the rocket” Errors in Xen, understanding both the fundamentals and modern practices ensures you can work efficiently and avoid common pitfalls. This guide extends the core article with practical advice for 2026 workflows.
+For Resolving "Too many frags" and "skb rides the rocket" Errors in Xen, understanding both the fundamentals and modern practices ensures you can work efficiently and avoid common pitfalls. This guide extends the core article with practical advice for 2026 workflows.
 
 ## Troubleshooting and Debugging
 

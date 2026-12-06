@@ -50,7 +50,7 @@ dpkg-deb -c package.deb | awk '{print $NF}'
 
 \## Using apt-file for Remote Packages
 
-If you don’t have the .deb file downloaded and the package isn’t installed:
+If you don't have the .deb file downloaded and the package isn't installed:
 
 ```wp-block-code
 sudo apt install apt-file
@@ -58,7 +58,7 @@ sudo apt-file update
 apt-file list package-name
 ```
 
-This queries the package repository database to show what files the package would install. It works for any package in your configured repositories, even if you haven’t installed it.
+This queries the package repository database to show what files the package would install. It works for any package in your configured repositories, even if you haven't installed it.
 
 \## Using ar and tar for Manual Extraction
 

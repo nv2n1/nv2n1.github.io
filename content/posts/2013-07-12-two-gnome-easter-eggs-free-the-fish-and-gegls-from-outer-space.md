@@ -10,7 +10,7 @@ canonical: /two-gnome-easter-eggs-free-the-fish-and-gegls-from-outer-space/
 url: /two-gnome-easter-eggs-free-the-fish-and-gegls-from-outer-space/
 ---
 
-GNOME has hidden a few playful easter eggs in its desktop environment over the years. Two of the most well-known are “Free the Fish” and “Wanda the Fish”: small animated features that surprise unsuspecting users.
+GNOME has hidden a few playful easter eggs in its desktop environment over the years. Two of the most well-known are "Free the Fish" and "Wanda the Fish": small animated features that surprise unsuspecting users.
 
 ## Free the Fish (GNOME 2)
 
@@ -20,7 +20,7 @@ In GNOME 2, pressing **Alt+F2** and running this command:
 free the fish
 ```
 
-releases a small fish (Wanda) that swims across your desktop. The fish bounces around the screen edges and eventually disappears. It’s a harmless bit of fun that the GNOME developers included as a hidden feature.
+releases a small fish (Wanda) that swims across your desktop. The fish bounces around the screen edges and eventually disappears. It's a harmless bit of fun that the GNOME developers included as a hidden feature.
 
 You could also trigger it by running:
 
@@ -28,7 +28,7 @@ You could also trigger it by running:
 gnome-panel --run-dialog
 ```
 
-and typing “free the fish” in the dialog.
+and typing "free the fish" in the dialog.
 
 ## Getting Rid of Wanda
 
@@ -38,9 +38,9 @@ If Wanda is still swimming around and you want her gone, the most reliable metho
 killall gnome-panel
 ```
 
-The panel automatically restarts, and the fish disappears. If that doesn’t work, logging out and back in will also clear it.
+The panel automatically restarts, and the fish disappears. If that doesn't work, logging out and back in will also clear it.
 
-Some users reported that Wanda would reappear after being “freed.” To permanently prevent this:
+Some users reported that Wanda would reappear after being "freed." To permanently prevent this:
 
 ```wp-block-code
 gconftool-2 --set /apps/gnome-panel/global/enable_wanda --type bool false
@@ -56,11 +56,11 @@ gegls from outer space
 
 This launched a simple game where small alien creatures (gegls) would appear on your desktop and you could click on them. The game referenced GEGL (Generic Graphics Library), the image processing framework used by GIMP.
 
-The gegls game was a simple reflex-clicking challenge: aliens would appear at random positions on the screen and you’d try to click them before they disappeared. It kept score of how many you caught.
+The gegls game was a simple reflex-clicking challenge: aliens would appear at random positions on the screen and you'd try to click them before they disappeared. It kept score of how many you caught.
 
 ## Modern GNOME (3.x and Later)
 
-Most of these easter eggs were removed in GNOME 3 during the desktop rewrite. The new GNOME Shell doesn’t include “Free the Fish” or “Gegl from Outer Space” as built-in features. The **Alt+F2** run dialog still exists, but typing these commands no longer triggers any hidden behavior.
+Most of these easter eggs were removed in GNOME 3 during the desktop rewrite. The new GNOME Shell doesn't include "Free the Fish" or "Gegl from Outer Space" as built-in features. The **Alt+F2** run dialog still exists, but typing these commands no longer triggers any hidden behavior.
 
 However, GNOME 3 has its own lesser-known features:
 
@@ -72,9 +72,9 @@ However, GNOME 3 has its own lesser-known features:
 
 Desktop easter eggs are a tradition in software development. They show that developers have a sense of humor and make the software feel more human. Famous examples include:
 
-- **Google’s “do a barrel roll”**: search for it and the page rotates 360 degrees
-- **Firefox’s “about:robots”**: displays a robot-themed page
-- **Chrome’s dinosaur game**: press Space when offline to play
+- **Google's "do a barrel roll"**: search for it and the page rotates 360 degrees
+- **Firefox's "about:robots"**: displays a robot-themed page
+- **Chrome's dinosaur game**: press Space when offline to play
 - **apt-get moo**: displays an ASCII cow in Debian/Ubuntu
 
 These hidden features have become less common in modern software as companies focus on security and professional appearance. But they remain a beloved part of computing culture and open-source tradition.
@@ -83,7 +83,7 @@ These hidden features have become less common in modern software as companies fo
 
 While not technically easter eggs, GNOME has several hidden or hard-to-discover features worth knowing:
 
-**Tweak Tool:** Install GNOME Tweaks to access settings that aren’t exposed in the default Settings panel:
+**Tweak Tool:** Install GNOME Tweaks to access settings that aren't exposed in the default Settings panel:
 
 ```wp-block-code
 sudo dnf install gnome-tweaks    # Fedora

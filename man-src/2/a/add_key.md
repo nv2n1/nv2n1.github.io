@@ -5,7 +5,7 @@ name: "add_key"
 section: "2"
 letter: "a"
 url: "/docs/linux/man/2-add_key/"
-description: "add_key – add a key to the kernel’s key management facility"
+description: "add_key – add a key to the kernel's key management facility"
 ---
 
 <p> add_key &#8211; add a key to the kernel&#8217;s key management facility </p>

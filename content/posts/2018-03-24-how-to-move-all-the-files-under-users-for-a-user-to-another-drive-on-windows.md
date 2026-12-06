@@ -59,7 +59,7 @@ For new installations, consider OneDrive or other cloud sync solutions that offl
 
 Document your changes. Create a `.reg` file backup of the modified ProfileList key:
 
-1.  Right-click the SID key and select “Export”
+1.  Right-click the SID key and select "Export"
 2.  Save this file somewhere safe
 
 If Windows breaks after an update, you can restore by re-importing this registry file.
@@ -72,9 +72,9 @@ Get-ChildItem D:\UserProfiles\username -Recurse | Measure-Object -Property Lengt
 
 ## Real-World Considerations
 
-The registry method works reliably on Windows 7 and Windows 10, but Windows 11 has moved away from this approach. If you’re planning any major OS upgrade within the next few years, use folder redirection instead.
+The registry method works reliably on Windows 7 and Windows 10, but Windows 11 has moved away from this approach. If you're planning any major OS upgrade within the next few years, use folder redirection instead.
 
-For corporate/managed environments, Group Policy offers `Folder Redirection` as a supported mechanism that’s far cleaner than registry hacking.
+For corporate/managed environments, Group Policy offers `Folder Redirection` as a supported mechanism that's far cleaner than registry hacking.
 
 ## Summary
 

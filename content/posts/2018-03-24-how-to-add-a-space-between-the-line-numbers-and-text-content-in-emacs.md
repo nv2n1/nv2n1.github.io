@@ -14,7 +14,7 @@ Line number displays in Emacs can feel cramped without proper spacing. Modern Em
 
 ## Using display-line-numbers-mode
 
-`display-line-numbers-mode` is the standard in Emacs 25+ and should be your default choice. It’s faster and more maintainable than the older `linum-mode`.
+`display-line-numbers-mode` is the standard in Emacs 25+ and should be your default choice. It's faster and more maintainable than the older `linum-mode`.
 
 Enable it globally:
 
@@ -30,7 +30,7 @@ To add spacing between line numbers and text, set an explicit width:
 
 This allocates a 4-character space for line numbers plus padding. Adjust the number based on your file size and preference. For files with 100+ lines, use 4 or 5. For smaller files, 3 works fine.
 
-Alternatively, let Emacs calculate width dynamically based on your file’s total line count:
+Alternatively, let Emacs calculate width dynamically based on your file's total line count:
 
 ```elisp
 (setq display-line-numbers-width-start t)
@@ -52,7 +52,7 @@ The current line number stands out with bold text and contrasting background.
 
 ## Enable line numbers selectively
 
-You don’t always need line numbers everywhere. Hook into specific modes:
+You don't always need line numbers everywhere. Hook into specific modes:
 
 ```elisp
 (add-hook 'prog-mode-hook #'display-line-numbers-mode)
@@ -81,7 +81,7 @@ Use `'relative'` for relative numbering (useful with evil-mode or vim keybinding
 
 ## Legacy linum-mode
 
-If you’re on older Emacs or must use `linum-mode`, customize the format string:
+If you're on older Emacs or must use `linum-mode`, customize the format string:
 
 ```elisp
 (require 'linum)

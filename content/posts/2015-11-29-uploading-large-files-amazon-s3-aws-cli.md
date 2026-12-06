@@ -10,7 +10,7 @@ canonical: /uploading-large-files-amazon-s3-aws-cli/
 url: /uploading-large-files-amazon-s3-aws-cli/
 ---
 
-Install AWS CLI v2 through your system’s package manager for production deployments.
+Install AWS CLI v2 through your system's package manager for production deployments.
 
 On Debian/Ubuntu:
 
@@ -47,7 +47,7 @@ Set up credentials interactively:
 aws configure
 ```
 
-You’ll be prompted for AWS Access Key ID, Secret Access Key, default region, and output format. Credentials are stored in `~/.aws/credentials` and `~/.aws/config`.
+You'll be prompted for AWS Access Key ID, Secret Access Key, default region, and output format. Credentials are stored in `~/.aws/credentials` and `~/.aws/config`.
 
 For multiple environments, use named profiles:
 
@@ -107,7 +107,7 @@ Tuning these values depends on your network and system resources:
 - **multipart_chunksize:** Larger chunks (32MB-64MB) reduce overhead for gigabit networks; smaller chunks (8MB) work better on constrained connections
 - **max_bandwidth:** Limit concurrent bandwidth to avoid saturating your network connection
 - **multipart_threshold:** Files smaller than this threshold use a single request
-- **max_in_memory_upload_chunks:** Limits the number of parts buffered in memory; reduce this if you’re memory-constrained
+- **max_in_memory_upload_chunks:** Limits the number of parts buffered in memory; reduce this if you're memory-constrained
 
 Example upload with explicit settings and metadata:
 
@@ -193,8 +193,8 @@ Sync compares local file modification times with S3 object metadata and uploads 
 Common sync options:
 
 - **--delete:** Remove S3 objects not present in local directory (dangerous: test first)
-- \**--exclude “*.tmp”:\*\* Skip files matching the pattern
-- \**--include “*.log”:\*\* Upload only matching files (when combined with --exclude)
+- \**--exclude "*.tmp":\*\* Skip files matching the pattern
+- \**--include "*.log":\*\* Upload only matching files (when combined with --exclude)
 - **--no-progress:** Suppress per-file progress output
 - **--storage-class GLACIER:** Use Glacier for cheaper long-term storage
 
@@ -297,4 +297,4 @@ aws s3api put-bucket-logging \
   }'
 ```
 
-For production workflows handling large volumes, test your configuration with smaller files first. Consider S3 Transfer Acceleration if standard multipart uploads don’t meet latency requirements, but measure the performance gain against additional costs.
+For production workflows handling large volumes, test your configuration with smaller files first. Consider S3 Transfer Acceleration if standard multipart uploads don't meet latency requirements, but measure the performance gain against additional costs.

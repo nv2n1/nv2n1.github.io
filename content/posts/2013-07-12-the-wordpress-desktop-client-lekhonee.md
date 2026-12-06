@@ -12,7 +12,7 @@ url: /the-wordpress-desktop-client-lekhonee/
 
 Desktop clients for WordPress have largely fallen out of favor in recent years, but they still serve a niche purpose for users who prefer offline writing and batch publishing. Lekhonee was one such tool: a GNOME-based WordPress client that provided a lightweight alternative to the web interface.
 
-**Important context:** Lekhonee is no longer actively maintained. The Fedora project discontinued hosting on Fedora Hosted (which shut down in 2019), and the project hasn’t seen updates since the mid-2010s. This post documents it for historical reference only. For modern workflows, consider alternatives like the official WordPress web editor, Markdown-based static site generators, or text editor plugins.
+**Important context:** Lekhonee is no longer actively maintained. The Fedora project discontinued hosting on Fedora Hosted (which shut down in 2019), and the project hasn't seen updates since the mid-2010s. This post documents it for historical reference only. For modern workflows, consider alternatives like the official WordPress web editor, Markdown-based static site generators, or text editor plugins.
 
 ## Why Desktop Clients Mattered
 
@@ -33,9 +33,9 @@ Lekhonee attempted to deliver this with a straightforward feature set:
 
 ## Technical Setup (Historical)
 
-If you’re working with legacy WordPress installations or prefer this workflow, here’s what the setup involved:
+If you're working with legacy WordPress installations or prefer this workflow, here's what the setup involved:
 
-First, ensure XML-RPC is enabled in your WordPress installation. Navigate to **Settings → Writing** in your WordPress admin panel and verify that “XML-RPC” is enabled.
+First, ensure XML-RPC is enabled in your WordPress installation. Navigate to **Settings → Writing** in your WordPress admin panel and verify that "XML-RPC" is enabled.
 
 On Fedora systems, installation was straightforward via the package manager:
 
@@ -43,7 +43,7 @@ On Fedora systems, installation was straightforward via the package manager:
 sudo dnf install lekhonee-gnome
 ```
 
-For other distributions, you’d need to compile from source, which required GNOME development libraries.
+For other distributions, you'd need to compile from source, which required GNOME development libraries.
 
 ## Modern Alternatives
 
@@ -60,7 +60,7 @@ curl -X POST https://yoursite.com/wp-json/wp/v2/posts \
 
 **Markdown-based workflows:** Export WordPress content to Markdown, work locally, and use plugins like Markdown Editor for WordPress.
 
-**Static site generators:** Tools like Hugo or Jekyll with GitHub Pages or self-hosted deployment eliminate WordPress overhead entirely for blogs that don’t need dynamic features.
+**Static site generators:** Tools like Hugo or Jekyll with GitHub Pages or self-hosted deployment eliminate WordPress overhead entirely for blogs that don't need dynamic features.
 
 **Official WordPress mobile/web apps:** The WordPress.com app and modern Gutenberg editor have become significantly more capable than they were a decade ago.
 
@@ -71,10 +71,10 @@ The shift away from desktop WordPress clients happened for good reasons:
 - Web editors improved dramatically with Gutenberg and block-based editing
 - REST API provided programmatic access without XML-RPC limitations
 - Hosting and browser capabilities made web-based workflows more reliable
-- Maintenance burden on client developers wasn’t justified by user numbers
+- Maintenance burden on client developers wasn't justified by user numbers
 - Mobile-first publishing shifted focus to native apps and web interfaces
 
-If you find yourself wanting offline WordPress publishing today, you’re better served by a Markdown workflow, a proper CMS API integration, or simply accepting that web-based editing has become the practical standard.
+If you find yourself wanting offline WordPress publishing today, you're better served by a Markdown workflow, a proper CMS API integration, or simply accepting that web-based editing has become the practical standard.
 
 ## 2026 Comprehensive Guide: Best Practices
 

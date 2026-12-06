@@ -101,7 +101,7 @@ xfs_growfs /           # for XFS
 
 ## Installation
 
-After creating the domain configuration, create the guest filesystem and install the OS. Xen’s pygrub can chainload GRUB from the guest’s filesystem, or you can install via network using a kernel and ramdisk from the dom0.
+After creating the domain configuration, create the guest filesystem and install the OS. Xen's pygrub can chainload GRUB from the guest's filesystem, or you can install via network using a kernel and ramdisk from the dom0.
 
 For network-based installation, point `kernel` and `ramdisk` to your installer media, then boot the domain:
 

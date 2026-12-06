@@ -5,7 +5,7 @@ name: "doveadm"
 section: "1"
 letter: "d"
 url: "/docs/linux/man/1-doveadm/"
-description: "doveadm – Dovecot’s administration utility"
+description: "doveadm – Dovecot's administration utility"
 ---
 
 <p> doveadm &#8211; Dovecot&#8217;s administration utility</p>

@@ -10,7 +10,7 @@ canonical: /vim-formatting-cc-code/
 url: /vim-formatting-cc-code/
 ---
 
-Vim’s indentation system provides multiple approaches for formatting C/C++ code, from built-in operators to external formatters. The native tools work reliably for most tasks, while external formatters enforce stricter style rules when needed. For C debugging with Vim-style keys, see [cgdb](/vim-cgdb/).
+Vim's indentation system provides multiple approaches for formatting C/C++ code, from built-in operators to external formatters. The native tools work reliably for most tasks, while external formatters enforce stricter style rules when needed. For C debugging with Vim-style keys, see [cgdb](/vim-cgdb/).
 
 ## The Indentation Operator and Text Objects
 
@@ -35,7 +35,7 @@ gg=G        format entire file
 
 ## Visual Mode for Irregular Regions
 
-When you need to format code that doesn’t align cleanly with blocks, use visual selection:
+When you need to format code that doesn't align cleanly with blocks, use visual selection:
 
 1.  Position cursor at the start
 2.  Enter visual mode: `v` (character), `V` (line-based), or `Ctrl-v` (block)
@@ -46,7 +46,7 @@ This handles edge cases like partial function definitions or complex conditional
 
 ## Configuring C/C++ Indentation
 
-Configure Vim’s indentation behavior for your project’s style. In `~/.vimrc` or `~/.config/nvim/init.vim`:
+Configure Vim's indentation behavior for your project's style. In `~/.vimrc` or `~/.config/nvim/init.vim`:
 
 ```vim
 autocmd FileType c,cpp setlocal cindent
@@ -68,7 +68,7 @@ For stricter control, add `cindent` options like `(0,W2s` to control parameter a
 
 ## Using External Formatters
 
-External formatters enforce project-wide style consistency. Integrate `clang-format` (LLVM’s formatter):
+External formatters enforce project-wide style consistency. Integrate `clang-format` (LLVM's formatter):
 
 ```vim
 autocmd FileType c,cpp setlocal formatprg=clang-format
@@ -111,13 +111,13 @@ vim.opt.tabstop = 4
 vim.opt.expandtab = true
 ```
 
-Neovim’s built-in LSP support integrates formatters directly into the editor. If your language server provides formatting (clangd for C/C++), configure it:
+Neovim's built-in LSP support integrates formatters directly into the editor. If your language server provides formatting (clangd for C/C++), configure it:
 
 ``` lua
 vim.lsp.buf.format({ async = true })
 ```
 
-This replaces manual indentation in many workflows, but the native `=` operator remains essential when LSP isn’t available.
+This replaces manual indentation in many workflows, but the native `=` operator remains essential when LSP isn't available.
 
 ## Debugging Indentation Issues
 

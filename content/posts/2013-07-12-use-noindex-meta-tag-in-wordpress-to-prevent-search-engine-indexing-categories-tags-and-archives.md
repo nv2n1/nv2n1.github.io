@@ -18,7 +18,7 @@ When a search engine like Google encounters `noindex` on a page, it removes that
 
 ## Adding noindex via Theme Functions (Recommended)
 
-The most reliable approach works across all theme types and survives updates. Add this to your theme’s `functions.php` or a custom plugin:
+The most reliable approach works across all theme types and survives updates. Add this to your theme's `functions.php` or a custom plugin:
 
 ``` php
 add_action( 'wp_head', function() {
@@ -28,7 +28,7 @@ add_action( 'wp_head', function() {
 });
 ```
 
-If you’re using a child theme, place this code in `wp-content/themes/your-child-theme/functions.php`. This survives parent theme updates.
+If you're using a child theme, place this code in `wp-content/themes/your-child-theme/functions.php`. This survives parent theme updates.
 
 For block themes that may not have a traditional `header.php`, the hook method above is essential.
 
@@ -76,7 +76,7 @@ Plugin-based approaches are more user-friendly and survive theme updates, though
 
 ## Verifying Implementation
 
-After adding noindex tags, confirm they’re present:
+After adding noindex tags, confirm they're present:
 
 ``` bash
 curl -s https://yoursite.com/category/example/ | grep -i "noindex"
@@ -87,25 +87,25 @@ This should return the meta tag if correctly implemented.
 For larger verification, use Google Search Console:
 
 1.  Go to **Indexing** → **Coverage**
-2.  Filter by “Excluded” pages
-3.  Look for pages with “Blocked by noindex” status
+2.  Filter by "Excluded" pages
+3.  Look for pages with "Blocked by noindex" status
 4.  This typically takes 3-7 days after implementation
 
-You can also verify in your browser’s developer tools. Open a category page, press F12, and search the `<head>` section for `noindex`.
+You can also verify in your browser's developer tools. Open a category page, press F12, and search the `<head>` section for `noindex`.
 
 ## Performance and Link Equity Considerations
 
-Using `noindex,follow` preserves internal link equity: your site’s authority still flows through archive pages to individual posts. This is better than blocking with `robots.txt`, which prevents crawling entirely and can waste crawl budget on pages you don’t want indexed anyway.
+Using `noindex,follow` preserves internal link equity: your site's authority still flows through archive pages to individual posts. This is better than blocking with `robots.txt`, which prevents crawling entirely and can waste crawl budget on pages you don't want indexed anyway.
 
-If an archive page is truly low-value, consider whether you need it at all. WordPress tag archives with a single post or empty pagination aren’t useful for users either. In these cases, disabling tag archives entirely via `register_taxonomy()` arguments may be cleaner.
+If an archive page is truly low-value, consider whether you need it at all. WordPress tag archives with a single post or empty pagination aren't useful for users either. In these cases, disabling tag archives entirely via `register_taxonomy()` arguments may be cleaner.
 
 ## Common Pitfalls
 
 - **Using bitwise OR (`|`) instead of logical OR (`||`)** in conditionals will cause syntax errors. Always use `||`.
-- **Placing code before `wp_head()`** means your tag won’t output. Use the `wp_head` hook to guarantee execution.
+- **Placing code before `wp_head()`** means your tag won't output. Use the `wp_head` hook to guarantee execution.
 - **Forgetting to clear caches**: if you use a page cache or CDN, flush caches after implementing noindex so Google sees the updated headers.
 - **Mixing plugin and code solutions**: avoid adding noindex both via Yoast and functions.php, which can create conflicts.
 
 ## Testing Before Deployment
 
-If you’re uncertain about which archives to block, test on a staging site first. Monitor Google Search Console for a week to see which archive pages currently receive traffic. You may find that some archives (like year-based archives on an active blog) are actually valuable to users and worth indexing.
+If you're uncertain about which archives to block, test on a staging site first. Monitor Google Search Console for a week to see which archive pages currently receive traffic. You may find that some archives (like year-based archives on an active blog) are actually valuable to users and worth indexing.

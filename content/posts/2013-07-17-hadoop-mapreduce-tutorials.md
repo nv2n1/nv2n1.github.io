@@ -10,14 +10,14 @@ canonical: /hadoop-mapreduce-tutorials/
 url: /hadoop-mapreduce-tutorials/
 ---
 
-MapReduce is a foundational distributed computing model, but it’s no longer the default choice for new projects. Hadoop’s MapReduce (via YARN in Hadoop 2.x+) remains production-stable and useful for specific scenarios, while Apache Spark, Flink, and cloud-native services handle most modern workloads more efficiently.
+MapReduce is a foundational distributed computing model, but it's no longer the default choice for new projects. Hadoop's MapReduce (via YARN in Hadoop 2.x+) remains production-stable and useful for specific scenarios, while Apache Spark, Flink, and cloud-native services handle most modern workloads more efficiently.
 
 ## When MapReduce Still Makes Sense
 
-Use MapReduce if you’re:
+Use MapReduce if you're:
 
 - Maintaining existing Hadoop clusters with established MapReduce jobs
-- Running legacy batch ETL pipelines where latency isn’t critical
+- Running legacy batch ETL pipelines where latency isn't critical
 - Operating in strict on-premise environments where you control infrastructure
 - Needing predictable resource isolation and allocation guarantees via YARN
 - Working with teams already experienced with MapReduce internals
@@ -28,7 +28,7 @@ For anything else (new projects, real-time processing, interactive queries, or m
 
 Every MapReduce job follows a two-phase model: **Mapper** processes input in parallel, **Reducer** aggregates results.
 
-Here’s a complete Word Count example:
+Here's a complete Word Count example:
 
 ``` java
 import org.apache.hadoop.io.*;
@@ -154,4 +154,4 @@ Set heap size (`java.opts`) to about 80% of memory allocation to avoid out-of-me
 - <a href="https://www.oreilly.com/library/view/hadoop-the-definitive/9781491901632/" rel="nofollow noopener" target="_blank">Hadoop: The Definitive Guide by Tom White</a>: Still the most comprehensive reference
 - Original MapReduce paper by Dean and Ghemawat: Understanding the conceptual foundation helps with debugging distributed algorithm issues
 
-MapReduce excels at predictable, isolated batch jobs on existing infrastructure. If you’re building something new and need speed, flexibility, or operational automation, start with Spark or a managed service instead.
+MapReduce excels at predictable, isolated batch jobs on existing infrastructure. If you're building something new and need speed, flexibility, or operational automation, start with Spark or a managed service instead.

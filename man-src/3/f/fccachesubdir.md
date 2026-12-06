@@ -4,7 +4,7 @@ name: "fccachesubdir"
 section: "3"
 letter: "f"
 url: "/docs/linux/man/3-fccachesubdir/"
-description: "FcCacheSubdir – Return the i’th subdirectory."
+description: "FcCacheSubdir – Return the i'th subdirectory."
 ---
 
 <p>FcCacheSubdir &#8211; Return the i&#8217;th subdirectory. </p>

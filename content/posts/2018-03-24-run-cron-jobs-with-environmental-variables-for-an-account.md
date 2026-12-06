@@ -10,11 +10,11 @@ canonical: /run-cron-jobs-with-environmental-variables-for-an-account/
 url: /run-cron-jobs-with-environmental-variables-for-an-account/
 ---
 
-Cron is a minimal execution environment. Unlike your interactive shell, cron runs with a stripped-down environment containing only a few variables like `PATH`, [`MAILTO`](/how-to-disable-the-email-notification-by-crond/), and `SHELL`. Any variables you’ve defined in your shell profile won’t be available unless you explicitly source them in your crontab entries. For the schedule syntax itself, see [scheduling cron jobs at custom intervals](/how-to-run-a-cron-job-every-two-weeks-months-days/).
+Cron is a minimal execution environment. Unlike your interactive shell, cron runs with a stripped-down environment containing only a few variables like `PATH`, [`MAILTO`](/how-to-disable-the-email-notification-by-crond/), and `SHELL`. Any variables you've defined in your shell profile won't be available unless you explicitly source them in your crontab entries. For the schedule syntax itself, see [scheduling cron jobs at custom intervals](/how-to-run-a-cron-job-every-two-weeks-months-days/).
 
 ## The Problem
 
-If your cron job depends on environment variables (custom `PATH` entries, API keys, database credentials, or application-specific settings), the job will fail silently or behave unexpectedly. You might see `command not found` errors or applications failing because they can’t locate dependencies.
+If your cron job depends on environment variables (custom `PATH` entries, API keys, database credentials, or application-specific settings), the job will fail silently or behave unexpectedly. You might see `command not found` errors or applications failing because they can't locate dependencies.
 
 ``` bash
 # This won't work if my-command needs variables from your shell profile
@@ -37,7 +37,7 @@ For bash-specific environments, you can source `.bashrc` instead:
 
 ## Better Approaches
 
-Sourcing your entire profile works but isn’t always ideal: it can slow down execution and load unnecessary variables.
+Sourcing your entire profile works but isn't always ideal: it can slow down execution and load unnecessary variables.
 
 **Set variables directly in crontab:**
 
@@ -72,7 +72,7 @@ Save this as `~/bin/cron-wrapper.sh`, make it executable, then reference it in c
 
 **For systemd systems, use systemd timers:**
 
-If your system uses systemd (most modern Linux distributions), consider using systemd timers instead. They inherit the user’s environment more reliably:
+If your system uses systemd (most modern Linux distributions), consider using systemd timers instead. They inherit the user's environment more reliably:
 
 ``` ini
 # ~/.config/systemd/user/my-command.service
@@ -102,7 +102,7 @@ Enable with `systemctl --user enable --now my-command.timer`.
 
 ## Debugging Cron Jobs
 
-When troubleshooting, redirect output to a log file to see what’s happening:
+When troubleshooting, redirect output to a log file to see what's happening:
 
 ``` bash
 0 */8 * * * . $HOME/.profile; ~/bin/my-command >> ~/cron.log 2>&1
@@ -122,15 +122,15 @@ Test your command manually in a minimal environment:
 env -i HOME=$HOME /bin/sh -c 'cd ~ && . .profile && ~/bin/my-command'
 ```
 
-This simulates cron’s limited environment to catch issues before they happen in production.
+This simulates cron's limited environment to catch issues before they happen in production.
 
 ## 2026 Best Practices
 
-This article extends “Running Cron Jobs with Environment Variables” with practical guidance. Modern development practices emphasize security, performance, and maintainability. Follow these guidelines to build robust, production-ready systems.
+This article extends "Running Cron Jobs with Environment Variables" with practical guidance. Modern development practices emphasize security, performance, and maintainability. Follow these guidelines to build robust, production-ready systems.
 
 ## 2026 Comprehensive Guide for Bash
 
-This article extends “Running Cron Jobs with Environment Variables” with advanced techniques and best practices for 2026. Following modern guidelines ensures reliable, maintainable, and secure systems.
+This article extends "Running Cron Jobs with Environment Variables" with advanced techniques and best practices for 2026. Following modern guidelines ensures reliable, maintainable, and secure systems.
 
 ### Advanced Implementation Strategies
 

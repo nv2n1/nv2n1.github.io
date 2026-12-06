@@ -10,7 +10,7 @@ canonical: /reading-excel-xls-xlsx-files-in-r/
 url: /reading-excel-xls-xlsx-files-in-r/
 ---
 
-Excel files remain a common data format you’ll encounter. The `readxl` package handles both .xls and .xlsx formats efficiently without external dependencies, making it the standard choice for Excel import in R.
+Excel files remain a common data format you'll encounter. The `readxl` package handles both .xls and .xlsx formats efficiently without external dependencies, making it the standard choice for Excel import in R.
 
 ## Installation
 
@@ -67,9 +67,9 @@ data <- read_excel(
 )
 ```
 
-Available types: “skip”, “guess”, “logical”, “numeric”, “date”, “text”, “list”.
+Available types: "skip", "guess", "logical", "numeric", "date", "text", "list".
 
-The “skip” type excludes a column from the import entirely, useful for ignoring unwanted columns.
+The "skip" type excludes a column from the import entirely, useful for ignoring unwanted columns.
 
 ## Handling Ranges and Headers
 
@@ -188,7 +188,7 @@ str(sales)
 For large files (100K+ rows), `read_excel()` performs adequately but consider:
 
 - Use `col_types` explicitly to avoid type guessing overhead
-- Use `n_max` to read in chunks if processing the entire file isn’t necessary
+- Use `n_max` to read in chunks if processing the entire file isn't necessary
 - Use `range` to import only needed cell ranges
 - For repeated large imports, consider exporting data to CSV or Parquet for faster loading
 

@@ -64,7 +64,7 @@ description: "dbclient – lightweight SSH client"
 <dl>
 <dl>
 <dt><code>ExitOnForwardFailure</code></dt>
-<dd> Specifies whether dbclient should terminate the connection if it cannot set up all requested local and remote port forwardings. The argument must be “yes” or “no”. The default is “no”.</dd>
+<dd> Specifies whether dbclient should terminate the connection if it cannot set up all requested local and remote port forwardings. The argument must be "yes" or "no". The default is "no".</dd>
 <dt><code>UseSyslog</code></dt>
 <dd> Send dbclient log messages to syslog in addition to stderr.</dd></dl>
 </dl>

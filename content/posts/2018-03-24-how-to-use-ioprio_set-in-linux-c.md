@@ -10,7 +10,7 @@ canonical: /how-to-use-ioprio_set-in-linux-c/
 url: /how-to-use-ioprio_set-in-linux-c/
 ---
 
-Linux doesn’t provide a glibc wrapper for `ioprio_set()`, so you need to call it directly via `syscall()`. Here’s the basic approach:
+Linux doesn't provide a glibc wrapper for `ioprio_set()`, so you need to call it directly via `syscall()`. Here's the basic approach:
 
 ``` c
 #include <unistd.h>
@@ -21,7 +21,7 @@ syscall(SYS_ioprio_set, IOPRIO_WHO_PROCESS, pid, ioprio_value);
 
 ## Required definitions
 
-You’ll need to define the I/O priority classes, target types, and helper macros. Add these to your source file or header:
+You'll need to define the I/O priority classes, target types, and helper macros. Add these to your source file or header:
 
 ``` c
 /* I/O priority classes */
@@ -48,7 +48,7 @@ enum {
 
 ## Complete example
 
-Here’s a working program that sets I/O priority for a process:
+Here's a working program that sets I/O priority for a process:
 
 ``` c
 #include <unistd.h>
@@ -123,7 +123,7 @@ Run to set a process to idle I/O priority:
 
 ## Getting current I/O priority
 
-You can read a process’s current I/O priority using `ioprio_get`:
+You can read a process's current I/O priority using `ioprio_get`:
 
 ``` c
 int current_ioprio = syscall(SYS_ioprio_get, IOPRIO_WHO_PROCESS, target_pid);
@@ -141,7 +141,7 @@ if (current_ioprio < 0) {
 - You typically need CAP_SYS_ADMIN capability to raise I/O priority or use realtime class
 - Non-root users can generally lower their own process priority
 - The `ionice` command-line tool uses these same syscalls under the hood
-- I/O priority is per-process; threads inherit the parent’s priority but can be set individually
+- I/O priority is per-process; threads inherit the parent's priority but can be set individually
 - Not all I/O schedulers support all classes (CFQ does; noop and deadline have limited support)
 
 ## 2026 Comprehensive Guide: Best Practices

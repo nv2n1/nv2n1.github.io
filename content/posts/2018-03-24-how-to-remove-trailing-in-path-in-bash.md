@@ -72,7 +72,7 @@ This works but is slower and less readable than parameter expansion. It requires
 
 ## Best Practices
 
-**Prefer parameter expansion** for simple cases. It’s:
+**Prefer parameter expansion** for simple cases. It's:
 
 - Built into the shell (no external commands)
 - Fast (no subprocess overhead)
@@ -137,7 +137,7 @@ normalize_path "/"                # /
 normalize_path ""                 # .
 ```
 
-The parameter expansion method is the standard approach in modern shell scripting. It’s what you’ll see in production scripts and is recommended by the Bash maintainers.
+The parameter expansion method is the standard approach in modern shell scripting. It's what you'll see in production scripts and is recommended by the Bash maintainers.
 
 ## Practical Tips and Common Gotchas
 

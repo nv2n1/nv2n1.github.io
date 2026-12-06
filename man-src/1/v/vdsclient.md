@@ -4,7 +4,7 @@ name: "vdsclient"
 section: "1"
 letter: "v"
 url: "/docs/linux/man/1-vdsclient/"
-description: "vdsClient – VDSM’s command line interface"
+description: "vdsClient – VDSM's command line interface"
 ---
 
 <p>vdsClient &#8211; VDSM&#8217;s command line interface</p>

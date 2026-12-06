@@ -10,7 +10,7 @@ canonical: /understanding-tpm-2-0-and-platform-configuration-registers-pcrs/
 url: /understanding-tpm-2-0-and-platform-configuration-registers-pcrs/
 ---
 
-The Trusted Platform Module (TPM) 2.0 is a cryptographic coprocessor (either as discrete hardware or firmware), that provides hardware-rooted security. It’s the foundation for features like Windows Hello, BitLocker, and Linux dm-crypt/LUKS integration with hardware key binding. On modern systems, TPM 2.0 is nearly universal: integrated into recent Intel (PTT), AMD (fTPM), and ARM processors, or available as discrete chips on enterprise hardware.
+The Trusted Platform Module (TPM) 2.0 is a cryptographic coprocessor (either as discrete hardware or firmware), that provides hardware-rooted security. It's the foundation for features like Windows Hello, BitLocker, and Linux dm-crypt/LUKS integration with hardware key binding. On modern systems, TPM 2.0 is nearly universal: integrated into recent Intel (PTT), AMD (fTPM), and ARM processors, or available as discrete chips on enterprise hardware.
 
 Unlike TPM 1.2, TPM 2.0 uses stronger cryptography (SHA-256 and later), supports more complex policies, and is genuinely recoverable if locked out: critical for production systems.
 
@@ -80,7 +80,7 @@ cat /sys/kernel/security/ima/ascii_runtime_measurements
 
 ## Sealing Data to PCR Values
 
-You can encrypt a secret (like a LUKS passphrase) so it’s only accessible if specific PCR values match. This is done via **unsealing**:
+You can encrypt a secret (like a LUKS passphrase) so it's only accessible if specific PCR values match. This is done via **unsealing**:
 
 ``` bash
 # Create a parent key and a PCR policy for PCR 0, 4, 7 (SHA-256 bank)
@@ -107,7 +107,7 @@ If PCR values differ, `tpm2_unseal` fails, leaving the secret inaccessible. This
 systemd-cryptenroll /dev/sda1 --tpm2-device=auto --tpm2-pcrs=0,4,7
 ```
 
-**Remote Attestation**: Cloud platforms (AWS, Azure, GCP) and Kubernetes clusters verify TPM attestation before admitting nodes. A node proves (via a signed PCR quote), that it’s running approved firmware and kernel versions.
+**Remote Attestation**: Cloud platforms (AWS, Azure, GCP) and Kubernetes clusters verify TPM attestation before admitting nodes. A node proves (via a signed PCR quote), that it's running approved firmware and kernel versions.
 
 ``` bash
 tpm2_quote -c 0x81000001 -l sha256:0,4,7,10 -m attest.out -s sig.out
@@ -118,7 +118,7 @@ tpm2_quote -c 0x81000001 -l sha256:0,4,7,10 -m attest.out -s sig.out
 ## Common Pitfalls
 
 - **Changing firmware or kernel without re-measuring**: PCRs become stale. Re-sealing is required after OS updates.
-- **Not enabling Secure Boot**: PCR 7 won’t reflect security state changes. Measured boot is weaker without it.
+- **Not enabling Secure Boot**: PCR 7 won't reflect security state changes. Measured boot is weaker without it.
 - **Ignoring IMA/EVM on production systems**: Userspace binaries can be modified post-boot. Enable IMA with `ima=on` kernel parameter for complete coverage.
 - **Losing PCR values across OS upgrades**: Document expected PCR values before upgrading. Use `tpm2_eventlog` to correlate changes.
 

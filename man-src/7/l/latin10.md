@@ -109,7 +109,7 @@ description: "iso_8859-16 – ISO 8859-16 character set encoded in octal, decima
 <td>240</td>
 <td>160</td>
 <td>A0</td>
-<td ALIGN=center> </td>
+<td ALIGN=center> </td>
 <td>NO-BREAK SPACE
 </td>
 </tr>
@@ -277,7 +277,7 @@ description: "iso_8859-16 – ISO 8859-16 character set encoded in octal, decima
 <td>265</td>
 <td>181</td>
 <td>B5</td>
-<td ALIGN=center>”</td>
+<td ALIGN=center>"</td>
 <td>LEFT DOUBLE QUOTATION MARK
 </td>
 </tr>

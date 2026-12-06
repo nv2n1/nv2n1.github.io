@@ -10,7 +10,7 @@ description: "dh_installdeb – install files into the DEBIAN directory"
 
 <p> dh_installdeb &#8211; install files into the DEBIAN directory </p>
 <h2>SYNOPSIS</h2>
-<p> <code>dh_installdeb</code> [<i>debhelper options</i>]</p>
+<p> <code>dh_installdeb</code> [<i>debhelper options</i>]</p>
 <h2>DESCRIPTION</h2>
 <p> <code>dh_installdeb</code> is a debhelper program that is responsible for installing files into the <i></i><i>DEBIAN</i><i></i> directories in package build directories with the correct permissions.</p>
 <h2>FILES</h2>

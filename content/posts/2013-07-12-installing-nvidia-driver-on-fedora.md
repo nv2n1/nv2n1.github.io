@@ -46,7 +46,7 @@ sudo journalctl -f | grep -i nvidia
 
 ### Disable Nouveau Driver
 
-The open-source Nouveau driver conflicts with NVIDIA’s proprietary driver. Blacklist it during boot:
+The open-source Nouveau driver conflicts with NVIDIA's proprietary driver. Blacklist it during boot:
 
 ``` bash
 echo "blacklist nouveau" | sudo tee /etc/modprobe.d/blacklist-nouveau.conf
@@ -62,7 +62,7 @@ This command automatically detects your current kernel and rebuilds `initramfs` 
 
 ### Handle SELinux if Necessary
 
-Modern Fedora with `akmod-nvidia` typically doesn’t require SELinux policy changes. However, if you encounter driver loading errors, check:
+Modern Fedora with `akmod-nvidia` typically doesn't require SELinux policy changes. However, if you encounter driver loading errors, check:
 
 ``` bash
 sudo ausearch -m avc | grep -i nvidia
@@ -109,13 +109,13 @@ cat /etc/modprobe.d/blacklist-nouveau.conf
 sudo lsinitrd /boot/initramfs-$(uname -r).img | grep nouveau
 ```
 
-**Graphics glitches or tearing:** Enable triple buffering and composite extensions in X11 or Wayland settings, or use NVIDIA’s control panel if using GNOME:
+**Graphics glitches or tearing:** Enable triple buffering and composite extensions in X11 or Wayland settings, or use NVIDIA's control panel if using GNOME:
 
 ``` bash
 nvidia-settings
 ```
 
-**Wayland compatibility:** On Wayland, ensure you’re using Fedora 39+. The driver now supports Wayland natively, so you can run:
+**Wayland compatibility:** On Wayland, ensure you're using Fedora 39+. The driver now supports Wayland natively, so you can run:
 
 ``` bash
 echo "options nvidia-drm modeset=1" | sudo tee /etc/modprobe.d/nvidia-drm.conf
@@ -138,7 +138,7 @@ Monitor the rebuild after kernel updates:
 sudo tail -f /var/log/akmods.log
 ```
 
-For CUDA or cuDNN workloads, also install `cuda-repo` from NVIDIA’s package repository to stay aligned with driver versions.
+For CUDA or cuDNN workloads, also install `cuda-repo` from NVIDIA's package repository to stay aligned with driver versions.
 
 ## 2026 Best Practices and Advanced Techniques
 

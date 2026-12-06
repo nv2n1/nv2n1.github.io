@@ -10,7 +10,7 @@ canonical: /how-to-import-a-googlecode-git-project-to-github-project/
 url: /how-to-import-a-googlecode-git-project-to-github-project/
 ---
 
-Google Code was shut down in 2016, but you might still need to migrate legacy projects that were hosted there. If you have a local Git repository from Google Code or an archived mirror, here’s how to push it to GitHub while preserving all history.
+Google Code was shut down in 2016, but you might still need to migrate legacy projects that were hosted there. If you have a local Git repository from Google Code or an archived mirror, here's how to push it to GitHub while preserving all history.
 
 ## Prerequisites
 
@@ -29,11 +29,11 @@ git clone https://code.google.com/p/project-name.git
 cd project-name
 ```
 
-If Google Code is no longer available, you’ll need to work from a local copy or archived mirror you already have.
+If Google Code is no longer available, you'll need to work from a local copy or archived mirror you already have.
 
 ### 2. Create a new repository on GitHub
 
-Go to GitHub and create a new empty repository. Don’t initialize it with a README, .gitignore, or license: you want it completely empty to avoid merge conflicts.
+Go to GitHub and create a new empty repository. Don't initialize it with a README, .gitignore, or license: you want it completely empty to avoid merge conflicts.
 
 ### 3. Update the remote URL
 
@@ -99,7 +99,7 @@ If the repository is very large (over 1 GB), GitHub may reject the push. In that
     git config http.postBuffer 524288000
     ```
 
-2.  Use a shallower clone if you don’t need full history:
+2.  Use a shallower clone if you don't need full history:
 
     ``` bash
     git clone --depth=1000 https://code.google.com/p/project-name.git
@@ -111,7 +111,7 @@ If the repository is very large (over 1 GB), GitHub may reject the push. In that
 
 **Authentication failures**: Use SSH keys instead of HTTPS, or generate a personal access token on GitHub for HTTPS authentication.
 
-**Refusing to merge unrelated histories**: If you’re combining repos, add the `--allow-unrelated-histories` flag to your merge command.
+**Refusing to merge unrelated histories**: If you're combining repos, add the `--allow-unrelated-histories` flag to your merge command.
 
 **Missing commits or branches**: Ensure you used `git push --all` rather than just `git push`, which only pushes the current branch by default.
 

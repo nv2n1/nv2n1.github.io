@@ -4,7 +4,7 @@ name: "wvsummary"
 section: "1"
 letter: "w"
 url: "/docs/linux/man/1-wvsummary/"
-description: "wvSummary – view word document’s summary info"
+description: "wvSummary – view word document's summary info"
 ---
 
 <p>wvSummary &#8211; view word document&#8217;s summary info</p>

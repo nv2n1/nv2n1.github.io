@@ -16,7 +16,7 @@ If modern keyboard ergonomics matter to you, several practical solutions exist. 
 
 ## Evil Mode for Vim-Like Keybindings
 
-If you’re comfortable with Vim, Evil mode brings modal editing and home-row-friendly key mappings into Emacs while keeping Emacs’ power and extensibility. Your hands stay on the home row for cursor movement and editing: no constant Ctrl reaches.
+If you're comfortable with Vim, Evil mode brings modal editing and home-row-friendly key mappings into Emacs while keeping Emacs' power and extensibility. Your hands stay on the home row for cursor movement and editing: no constant Ctrl reaches.
 
 Install Evil with `use-package`:
 
@@ -40,7 +40,7 @@ Add `evil-collection` for comprehensive keybinding coverage across Emacs modes:
   (evil-collection-init))
 ```
 
-Map Ctrl-\[ to Escape so you don’t reach for the Esc key:
+Map Ctrl-\[ to Escape so you don't reach for the Esc key:
 
 ```elisp
 (define-key evil-insert-state-map (kbd "C-[") 'evil-normal-state)
@@ -76,7 +76,7 @@ Persist across sessions by adding to `~/.xinitrc` or `~/.xsessionrc`:
 
 ### Linux (Wayland)
 
-`xmodmap` doesn’t work on Wayland. Configure remapping in your compositor instead.
+`xmodmap` doesn't work on Wayland. Configure remapping in your compositor instead.
 
 For GNOME/Wayland:
 

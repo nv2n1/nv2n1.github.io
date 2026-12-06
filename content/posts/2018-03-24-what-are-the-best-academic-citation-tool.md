@@ -10,11 +10,11 @@ canonical: /what-are-the-best-academic-citation-tool/
 url: /what-are-the-best-academic-citation-tool/
 ---
 
-If you’re managing academic references, you need a tool that integrates seamlessly into your workflow. Here are the most practical open-source and free options available.
+If you're managing academic references, you need a tool that integrates seamlessly into your workflow. Here are the most practical open-source and free options available.
 
 ### Zotero
 
-Zotero is the strongest choice for researchers who want full control over their data. It’s open source, maintained by a nonprofit, and doesn’t require subscription fees.
+Zotero is the strongest choice for researchers who want full control over their data. It's open source, maintained by a nonprofit, and doesn't require subscription fees.
 
 **Core features:**
 
@@ -44,11 +44,11 @@ Mendeley is now a web-first application owned by Elsevier. The free plan offers 
 - Mobile app for accessing your library on the go
 
 **Trade-offs:**
-Mendeley’s free tier is sufficient for most individual researchers, but collaborative features and unlimited storage require a paid subscription. Since Elsevier owns it, your reference data is hosted on their servers.
+Mendeley's free tier is sufficient for most individual researchers, but collaborative features and unlimited storage require a paid subscription. Since Elsevier owns it, your reference data is hosted on their servers.
 
 ### Other Options to Consider
 
-**BibDesk** (macOS focus): A lightweight, open-source bibliography manager that works well if you’re writing LaTeX documents.
+**BibDesk** (macOS focus): A lightweight, open-source bibliography manager that works well if you're writing LaTeX documents.
 
 **JabRef**: Open source and Java-based, excellent for managing BibTeX files directly. Popular in computer science and mathematics communities.
 
@@ -56,7 +56,7 @@ Mendeley’s free tier is sufficient for most individual researchers, but collab
 
 ### Recommendation
 
-For most researchers: **Zotero**. You own your data, it’s free indefinitely, and the plugin ecosystem is mature. The learning curve is minimal.
+For most researchers: **Zotero**. You own your data, it's free indefinitely, and the plugin ecosystem is mature. The learning curve is minimal.
 
 For collaboration in institutional settings: **Mendeley**, especially if your university provides institutional access (many do).
 

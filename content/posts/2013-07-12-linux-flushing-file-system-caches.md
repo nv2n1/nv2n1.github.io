@@ -22,7 +22,7 @@ Before dropping caches, flush any pending writes to storage:
 sync
 ```
 
-This ensures dirty buffers and metadata reach the disk. Omitting this step means those pages won’t be freed by `drop_caches`: they’ll remain in memory until later writes occur.
+This ensures dirty buffers and metadata reach the disk. Omitting this step means those pages won't be freed by `drop_caches`: they'll remain in memory until later writes occur.
 
 ### Step 2: Drop the Caches
 
@@ -46,7 +46,7 @@ echo 1 > /proc/sys/vm/drop_caches
 
 ## Practical Considerations
 
-**Why sync first?** The kernel won’t evict dirty pages. If you skip `sync`, unwritten filesystem buffers remain cached and count against your free memory.
+**Why sync first?** The kernel won't evict dirty pages. If you skip `sync`, unwritten filesystem buffers remain cached and count against your free memory.
 
 **Requires root.** You must have write access to `/proc/sys/vm/drop_caches`. Use `sudo` if necessary:
 

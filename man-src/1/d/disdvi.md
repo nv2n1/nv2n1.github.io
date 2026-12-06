@@ -5,7 +5,7 @@ name: "disdvi"
 section: "1"
 letter: "d"
 url: "/docs/linux/man/1-disdvi/"
-description: "disdvi – `disassemble’ a (p)TeX or XeTeX DVI file"
+description: "disdvi – `disassemble' a (p)TeX or XeTeX DVI file"
 ---
 
 <p> disdvi &#8211; `disassemble&#8217; a (p)TeX or XeTeX DVI file </p>

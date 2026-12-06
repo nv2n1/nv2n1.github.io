@@ -4,7 +4,7 @@ name: "stdexperimentalfilesystempathhas_"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdexperimentalfilesystempathhas_/"
-description: "std::experimental::filesystem::path::has_… – std::experimental::filesystem::path::has_…"
+description: "std::experimental::filesystem::path::has_... – std::experimental::filesystem::path::has_..."
 ---
 
 <p>std::experimental::filesystem::path::has_&#8230; &#8211; std::experimental::filesystem::path::has_&#8230;</p>

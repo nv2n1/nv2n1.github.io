@@ -20,7 +20,7 @@ Install the required packages:
 dnf install nfs-utils
 ```
 
-`nfs-utils` includes both server and client tools. The separate `rpcbind` package is no longer needed on modern systems: it’s handled as a dependency and runs as part of the NFS service.
+`nfs-utils` includes both server and client tools. The separate `rpcbind` package is no longer needed on modern systems: it's handled as a dependency and runs as part of the NFS service.
 
 ### Configure /etc/exports
 

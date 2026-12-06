@@ -508,7 +508,7 @@ description: "gpg – OpenPGP encryption and signing tool"
 </dl>
 <dt><code>&#8211;auto-key-import</code></dt>
 <dd> <code>&#8211;no-auto-key-import</code> This is an offline mechanism to get a missing key for signature verification and for later encryption to this key. If this option is enabled and a signature includes an embedded key, that key is used to verify the signature and on verification success that key is imported. The default is <code>&#8211;no-auto-key-import</code>. </dd>
-<p> On the sender (signing) site the option <code>&#8211;include-key-block</code> needs to be used to put the public part of the signing key as “Key Block subpacket” into the signature. </p>
+<p> On the sender (signing) site the option <code>&#8211;include-key-block</code> needs to be used to put the public part of the signing key as "Key Block subpacket" into the signature. </p>
 <dt><code>&#8211;auto-key-retrieve</code></dt>
 <dd> <code>&#8211;no-auto-key-retrieve</code> These options enable or disable the automatic retrieving of keys from a keyserver when verifying signatures made by keys that are not on the local keyring. The default is <code>&#8211;no-auto-key-retrieve</code>. </dd>
 <p> The order of methods tried to lookup the key is: </p>
@@ -1283,7 +1283,7 @@ Heine
 <dd> The lock file for the public keyring. </dd>
 <dt><code>~/.gnupg/pubring.kbx</code></dt>
 <dd> The public keyring using the new keybox format. This file is shared with <code>gpgsm</code>. You should backup this file. See above for the relation between this file and it predecessor. </dd>
-<p> To convert an existing &#8216;<i>pubring.gpg</i>&#8216; file to the keybox format, you first backup the ownertrust values, then rename &#8216;<i>pubring.gpg</i>&#8216; to &#8216;<i>publickeys.backup</i>&#8216;, so it won’t be recognized by any GnuPG version, run import, and finally restore the ownertrust values: </p>
+<p> To convert an existing &#8216;<i>pubring.gpg</i>&#8216; file to the keybox format, you first backup the ownertrust values, then rename &#8216;<i>pubring.gpg</i>&#8216; to &#8216;<i>publickeys.backup</i>&#8216;, so it won't be recognized by any GnuPG version, run import, and finally restore the ownertrust values: </p>
 <dl>
 <dt>
 </dt><dd>

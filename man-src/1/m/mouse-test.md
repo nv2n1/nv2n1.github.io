@@ -5,7 +5,7 @@ name: "mouse-test"
 section: "1"
 letter: "m"
 url: "/docs/linux/man/1-mouse-test/"
-description: "mouse-test – a tool for determining mouse type and device it’s attached to."
+description: "mouse-test – a tool for determining mouse type and device it's attached to."
 ---
 
 <p> mouse-test &#8211; a tool for determining mouse type and device it&#8217;s attached to.</p>

@@ -10,7 +10,7 @@ canonical: /search-engine-friendly-url-for-mediawiki/
 url: /search-engine-friendly-url-for-mediawiki/
 ---
 
-MediaWiki’s default URL structure (`www.example.com/w/index.php?title=TITLE`) works functionally but creates poor SEO signals and awkward shareable links. Clean URLs like `www.example.com/w/TITLE` improve search visibility, readability, and user experience while making pages easier to reference.
+MediaWiki's default URL structure (`www.example.com/w/index.php?title=TITLE`) works functionally but creates poor SEO signals and awkward shareable links. Clean URLs like `www.example.com/w/TITLE` improve search visibility, readability, and user experience while making pages easier to reference.
 
 ## LocalSettings.php Configuration
 
@@ -79,7 +79,7 @@ RewriteCond %{REQUEST_URI} !^/w/rest\.php
 RewriteRule ^(.*)$ /w/index.php?title=$1 [L,QSA]
 ```
 
-The first two `RewriteCond` lines skip rewriting for actual files and directories: this prevents breaking CSS, images, JavaScript, and other assets. The three specific endpoint conditions protect MediaWiki’s API and resource loader from being rewritten. The `RewriteRule` passes the requested path as a title parameter while preserving any existing query strings with `[QSA]` (Query String Append).
+The first two `RewriteCond` lines skip rewriting for actual files and directories: this prevents breaking CSS, images, JavaScript, and other assets. The three specific endpoint conditions protect MediaWiki's API and resource loader from being rewritten. The `RewriteRule` passes the requested path as a title parameter while preserving any existing query strings with `[QSA]` (Query String Append).
 
 For root-level MediaWiki installations, adjust the paths:
 
@@ -109,7 +109,7 @@ location ~ \.php$ {
 }
 ```
 
-Adjust the PHP-FPM socket path based on your system. Check `/etc/php-fpm.d/www.conf` or your distribution’s PHP-FPM configuration. Common paths include `/var/run/php-fpm.sock` or versioned sockets like `/run/php8.3-fpm.sock`.
+Adjust the PHP-FPM socket path based on your system. Check `/etc/php-fpm.d/www.conf` or your distribution's PHP-FPM configuration. Common paths include `/var/run/php-fpm.sock` or versioned sockets like `/run/php8.3-fpm.sock`.
 
 For root-level MediaWiki on Nginx:
 
@@ -174,7 +174,7 @@ Verify the rewrite rules match your directory structure. If MediaWiki is in a su
 
 ### Broken API or REST Endpoints
 
-If `api.php`, `rest.php`, or `load.php` return 404 errors, verify they’re excluded from rewrite rules as shown above. Test an API call directly:
+If `api.php`, `rest.php`, or `load.php` return 404 errors, verify they're excluded from rewrite rules as shown above. Test an API call directly:
 
 ``` bash
 curl 'https://example.com/w/api.php?action=query&titles=Main_Page&format=json'

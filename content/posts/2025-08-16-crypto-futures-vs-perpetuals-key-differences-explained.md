@@ -61,14 +61,14 @@ The derivatives landscape has consolidated around perpetuals as the dominant ins
 
 - You need price certainty for a specific future date (e.g., hedging until a tax event or known expense)
 - You want to eliminate funding fee exposure entirely
-- You’re executing institutional-scale trades where futures liquidity remains deep (3–6 month contracts)
+- You're executing institutional-scale trades where futures liquidity remains deep (3–6 month contracts)
 
 **Choose perpetuals if:**
 
 - You actively trade or scalp and need flexible position management
-- You’re speculating on shorter timeframes and want to avoid contract rollovers
+- You're speculating on shorter timeframes and want to avoid contract rollovers
 - You benefit from extreme liquidity and tight bid-ask spreads
-- You’re comfortable monitoring funding rates and can adjust positions accordingly
+- You're comfortable monitoring funding rates and can adjust positions accordingly
 
 **Funding rate management**: If using perpetuals for longer-term exposure, track your funding costs monthly. High sustained funding (\>0.1% per 8 hours) signals crowded positioning and may justify closing positions or waiting for mean reversion.
 

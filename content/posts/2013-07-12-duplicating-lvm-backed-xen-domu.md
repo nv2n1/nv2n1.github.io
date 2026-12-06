@@ -36,7 +36,7 @@ Create a snapshot of the logical volume with the same capacity as the original:
 lvcreate -L20G -s -n vm-10.0.0.124 /dev/vg_xen/vm-10.0.0.123
 ```
 
-The `-L20G` allocates 20G of metadata space for tracking changes. Size this based on expected write volume during the snapshot’s lifetime. If the snapshot fills up, it becomes invalid and the VM stops. Monitor snapshot usage:
+The `-L20G` allocates 20G of metadata space for tracking changes. Size this based on expected write volume during the snapshot's lifetime. If the snapshot fills up, it becomes invalid and the VM stops. Monitor snapshot usage:
 
 ``` bash
 lvs -o lv_name,lv_size,data_percent /dev/vg_xen

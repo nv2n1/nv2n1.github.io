@@ -10,7 +10,7 @@ canonical: /how-to-change-my-linux-password/
 url: /how-to-change-my-linux-password/
 ---
 
-The `passwd` command is the standard tool for changing your password on Linux systems. It works across all distributions and doesn’t require administrative privileges for changing your own password. To set passwords non-interactively (for scripts), see [changing a Linux user's password in one command line](/changing-linux-users-password-in-one-command-line/); to generate a strong password first, see [generating a password in the shell](/how-to-generate-a-password-in-shell-on-linux/).
+The `passwd` command is the standard tool for changing your password on Linux systems. It works across all distributions and doesn't require administrative privileges for changing your own password. To set passwords non-interactively (for scripts), see [changing a Linux user's password in one command line](/changing-linux-users-password-in-one-command-line/); to generate a strong password first, see [generating a password in the shell](/how-to-generate-a-password-in-shell-on-linux/).
 
 ### Basic password change
 
@@ -20,17 +20,17 @@ Log in to your Linux system and run:
 passwd
 ```
 
-You’ll be prompted for:
+You'll be prompted for:
 
 1.  Your current password (to verify your identity)
 2.  Your new password
 3.  Confirmation of the new password
 
-The password input won’t display characters as you type: this is normal for security reasons.
+The password input won't display characters as you type: this is normal for security reasons.
 
-### What happens if you don’t know your current password
+### What happens if you don't know your current password
 
-If you’ve forgotten your password, you can’t use `passwd` to change it yourself. Contact your system administrator: they have the ability to reset passwords using `passwd username` with root privileges.
+If you've forgotten your password, you can't use `passwd` to change it yourself. Contact your system administrator: they have the ability to reset passwords using `passwd username` with root privileges.
 
 ### Password requirements
 
@@ -43,9 +43,9 @@ Most systems enforce password complexity rules. If your new password is rejected
 
 Your system administrator controls these policies, typically configured in `/etc/login.defs` or PAM (Pluggable Authentication Modules).
 
-### Changing another user’s password (requires root)
+### Changing another user's password (requires root)
 
-If you have `sudo` access or root privileges, you can reset someone else’s password:
+If you have `sudo` access or root privileges, you can reset someone else's password:
 
 ``` bash
 sudo passwd username
@@ -55,17 +55,17 @@ This skips the old password verification step. Useful for administrators, but ne
 
 ### Password best practices
 
-- Use passphrases (multiple words) rather than complex single words: they’re both stronger and more memorable
+- Use passphrases (multiple words) rather than complex single words: they're both stronger and more memorable
 - Avoid reusing passwords across systems
-- Don’t share your password with colleagues, even temporarily; use `sudo` delegation instead
+- Don't share your password with colleagues, even temporarily; use `sudo` delegation instead
 - Change your password immediately if you suspect compromise
-- Consider using SSH keys instead of password authentication for remote access: they’re more secure and eliminate password entry altogether
+- Consider using SSH keys instead of password authentication for remote access: they're more secure and eliminate password entry altogether
 
 ### Troubleshooting passwd issues
 
-If you get an error like “Authentication token manipulation error,” your password database may be locked or corrupted. Contact your administrator.
+If you get an error like "Authentication token manipulation error," your password database may be locked or corrupted. Contact your administrator.
 
-If you’re changing passwords remotely over SSH and the connection drops mid-operation, your password change may not complete properly. Reconnect and verify the change took effect.
+If you're changing passwords remotely over SSH and the connection drops mid-operation, your password change may not complete properly. Reconnect and verify the change took effect.
 
 ## Related Linux Commands
 

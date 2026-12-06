@@ -5,7 +5,7 @@ name: "docker-service-rollback"
 section: "1"
 letter: "d"
 url: "/docs/linux/man/1-docker-service-rollback/"
-description: "docker-service-rollback – Revert changes to a service’s configuration"
+description: "docker-service-rollback – Revert changes to a service's configuration"
 ---
 
 <p> docker-service-rollback &#8211; Revert changes to a service&#8217;s configuration </p>

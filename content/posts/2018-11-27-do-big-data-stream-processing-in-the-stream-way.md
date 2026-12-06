@@ -22,7 +22,7 @@ Shrink the window to reduce latency, and overhead dominates. You pay a fixed pen
 
 Consider a practical case: a financial firm needs live aggregations over five-minute windows: current totals, anomalies, alerts. A micro-batch system still introduces a latency gap between data arrival and result availability. The workarounds are expensive: caching layers, dual systems, manual reconciliation, complex monitoring to detect staleness.
 
-The core question cuts through everything: if data is generated continuously, why shouldn’t it be processed continuously?
+The core question cuts through everything: if data is generated continuously, why shouldn't it be processed continuously?
 
 ## True Stream Processing Architecture
 
@@ -39,7 +39,7 @@ A Flink job processing Kafka topics can maintain state larger than memory via Ro
 
 ## When Micro-Batching Still Makes Sense
 
-This isn’t an argument that micro-batching has no place. If latency tolerance is measured in minutes, a well-tuned Spark Streaming job (micro-batch mode) may be simpler operationally and cheaper than maintaining a separate stream processor. The decision hinges on matching latency requirements to tool capabilities.
+This isn't an argument that micro-batching has no place. If latency tolerance is measured in minutes, a well-tuned Spark Streaming job (micro-batch mode) may be simpler operationally and cheaper than maintaining a separate stream processor. The decision hinges on matching latency requirements to tool capabilities.
 
 Consider these scenarios:
 
@@ -68,7 +68,7 @@ Ensure your framework and message broker support exactly-once delivery. This pre
 
 ### Monitoring and Alerting
 
-Stream processing introduces failure modes batch systems don’t have. Monitor:
+Stream processing introduces failure modes batch systems don't have. Monitor:
 
 - **Lag**: how far behind real-time your processing is (per topic, per consumer group)
 - **Checkpoint duration**: long checkpoints indicate performance degradation or state size issues
@@ -142,7 +142,7 @@ Runtime.getRuntime().addShutdownHook(new Thread(streams::close));
 
 ## Handling Late Data
 
-Real streams don’t deliver events in perfect order. Events arrive late due to network delays, buffering, or clock skew. Define a grace period: how long after window close to accept late events. Flink and Kafka Streams both support grace periods:
+Real streams don't deliver events in perfect order. Events arrive late due to network delays, buffering, or clock skew. Define a grace period: how long after window close to accept late events. Flink and Kafka Streams both support grace periods:
 
 ``` java
 .window(TumblingEventTimeWindows.of(Time.minutes(5)))
@@ -164,7 +164,7 @@ DataStream<Event> stream = kafkaSource
 
 **Apache Flink**: Most mature for complex stateful streaming, exactly-once semantics, and large-scale deployments. Strong state management, flexible windowing, and extensive ecosystem. Higher operational complexity. Good for organizations that can justify a dedicated streaming platform.
 
-**Kafka Streams**: Simpler operational story if you’re already using Kafka. Lightweight, no separate cluster needed. Runs as a library in your application. Good for straightforward transformations, windowing, and joins. Limited compared to Flink for very complex state management.
+**Kafka Streams**: Simpler operational story if you're already using Kafka. Lightweight, no separate cluster needed. Runs as a library in your application. Good for straightforward transformations, windowing, and joins. Limited compared to Flink for very complex state management.
 
 **Spark Structured Streaming**: Unifies batch and stream via DataFrames. Good if you have existing Spark infrastructure and want a unified engine. Continuous mode provides lower latency than micro-batch but adds complexity.
 
@@ -174,4 +174,4 @@ DataStream<Event> stream = kafkaSource
 
 Stream processing trades operational complexity for latency and result freshness. A micro-batch system may be operationally simpler if your latency requirements allow it. But trying to force sub-second latency out of a batch engine wastes engineering effort and operations budget.
 
-Understand your problem’s actual requirements (latency SLA, throughput, state size, failure tolerance) then choose the system built to solve that problem efficiently. The tool should match the problem, not the reverse.
+Understand your problem's actual requirements (latency SLA, throughput, state size, failure tolerance) then choose the system built to solve that problem efficiently. The tool should match the problem, not the reverse.

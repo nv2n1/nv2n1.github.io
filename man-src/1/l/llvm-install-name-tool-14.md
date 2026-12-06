@@ -13,7 +13,7 @@ description: "llvm-install-name-tool – LLVM tool for manipulating install-name
 <p> <code>llvm-install-name-tool</code> [<i>options</i>] <i>input</i></p>
 <h2>DESCRIPTION</h2>
 <p> <code>llvm-install-name-tool</code> is a tool to manipulate dynamic shared library install names and rpaths listed in a Mach-O binary. </p>
-<p> For most scenarios, it works as a drop-in replacement for Apple’s <code>install_name_tool</code>.</p>
+<p> For most scenarios, it works as a drop-in replacement for Apple's <code>install_name_tool</code>.</p>
 <h2>OPTIONS</h2>
 <p> At least one of the following options are required, and some options can be combined with other options. Options <i>-add_rpath</i>, <i>-delete_rpath</i>, and <i>-rpath</i> can be combined in an invocation only if they do not share the same <i>&lt;rpath&gt;</i> value.</p>
 <dl>
@@ -28,7 +28,7 @@ description: "llvm-install-name-tool – LLVM tool for manipulating install-name
 <dt><code>&#8211;help, -h</code></dt>
 <dd> Print a summary of command line options.</dd>
 <dt><code>-id &lt;name&gt;</code></dt>
-<dd> Change shared library’s identification name under LC_ID_DYLIB to <code>&lt;name&gt;</code> in the specified binary. If specified multiple times, only the last <i>-id</i> option is selected. Option is ignored if the specified Mach-O binary is not a dynamic shared library.</dd>
+<dd> Change shared library's identification name under LC_ID_DYLIB to <code>&lt;name&gt;</code> in the specified binary. If specified multiple times, only the last <i>-id</i> option is selected. Option is ignored if the specified Mach-O binary is not a dynamic shared library.</dd>
 <dt><code>-rpath &lt;old_rpath&gt; &lt;new_rpath&gt;</code></dt>
 <dd> Change an rpath named <code>&lt;old_rpath&gt;</code> to <code>&lt;new_rpath&gt;</code> in the specified binary. Can be specified multiple times to change multiple rpaths. Throws an error if <code>&lt;old_rpath&gt;</code> is not listed in the binary or <code>&lt;new_rpath&gt;</code> is already listed in the binary.</dd>
 <dt><code>&#8211;version, -V</code></dt>

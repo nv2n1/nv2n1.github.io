@@ -10,7 +10,7 @@ canonical: /gnu-c-reference-manual/
 url: /gnu-c-reference-manual/
 ---
 
-The GNU C Reference Manual is the authoritative resource for C as implemented by GCC. It’s a pure reference (not a tutorial) covering every linguistic construct, GCC-specific extensions, and implementation details you’ll encounter when compiling C code.
+The GNU C Reference Manual is the authoritative resource for C as implemented by GCC. It's a pure reference (not a tutorial) covering every linguistic construct, GCC-specific extensions, and implementation details you'll encounter when compiling C code.
 
 ## What the Manual Covers
 
@@ -25,7 +25,7 @@ The GNU C Reference Manual documents:
 - Inline assembly syntax
 - Built-in functions and intrinsics
 
-Note: This is a language reference, not a learning guide. If you’re new to C, start with a tutorial-style resource first, then use this manual for authoritative syntax and semantics lookups.
+Note: This is a language reference, not a learning guide. If you're new to C, start with a tutorial-style resource first, then use this manual for authoritative syntax and semantics lookups.
 
 ## Accessing the Manual
 
@@ -48,11 +48,11 @@ This opens an interactive terminal viewer. Navigation shortcuts:
 - `h` for help
 - `q` to quit
 
-The info format is lightweight and faster than loading HTML if you’re on a remote server or slow connection.
+The info format is lightweight and faster than loading HTML if you're on a remote server or slow connection.
 
 ### Man Pages
 
-Most systems have `man gcc` available, though it’s often abbreviated. For the C standard library functions themselves (not GCC extensions), use:
+Most systems have `man gcc` available, though it's often abbreviated. For the C standard library functions themselves (not GCC extensions), use:
 
 ``` bash
 man 3 malloc
@@ -128,9 +128,9 @@ When debugging compiler behavior or questioning whether code invokes undefined b
     gcc -Wall -Wextra -Wpedantic -fsanitize=undefined your_file.c
     ```
 
-2.  Check the manual’s index for the specific construct or keyword
+2.  Check the manual's index for the specific construct or keyword
 
-3.  Review GCC’s warning messages: they often cite the manual section
+3.  Review GCC's warning messages: they often cite the manual section
 
 4.  For POSIX compliance questions, reference the POSIX specification (many Linux systems include `man 7 posix` as a starting point)
 
@@ -143,4 +143,4 @@ GCC releases new versions regularly, and documentation updates with them. Update
 sudo mandb  # Update man page database
 ```
 
-Check the GCC release notes to see if language implementation details changed in your version. Minor version updates usually don’t affect the reference, but major releases sometimes clarify or change behavior around undefined constructs.
+Check the GCC release notes to see if language implementation details changed in your version. Minor version updates usually don't affect the reference, but major releases sometimes clarify or change behavior around undefined constructs.

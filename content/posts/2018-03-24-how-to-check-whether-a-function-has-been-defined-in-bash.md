@@ -22,11 +22,11 @@ if [[ $(type -t f1) == "function" ]]; then
 fi
 ```
 
-This works because `type -t` returns the type on stdout. If the name doesn’t exist, it outputs nothing and returns a non-zero exit code.
+This works because `type -t` returns the type on stdout. If the name doesn't exist, it outputs nothing and returns a non-zero exit code.
 
 ## Handling Errors with `set -e`
 
-If you’re running with `set -o errexit` (or `set -e`), a command that fails will exit the script. To prevent that when checking a potentially undefined function, suppress the error:
+If you're running with `set -o errexit` (or `set -e`), a command that fails will exit the script. To prevent that when checking a potentially undefined function, suppress the error:
 
 ``` bash
 if [[ $(type -t f1 2>/dev/null) == "function" ]]; then
@@ -34,7 +34,7 @@ if [[ $(type -t f1 2>/dev/null) == "function" ]]; then
 fi
 ```
 
-The `2>/dev/null` redirects stderr to silence the “not found” message.
+The `2>/dev/null` redirects stderr to silence the "not found" message.
 
 ## Alternative: Direct Exit Code Check
 
@@ -94,7 +94,7 @@ This is useful for debugging or seeing the full function definition.
 
 ## Practical Example: Conditional Function Definition
 
-A common pattern is defining a function only if it doesn’t already exist:
+A common pattern is defining a function only if it doesn't already exist:
 
 ``` bash
 if [[ $(type -t my_func 2>/dev/null) != "function" ]]; then
@@ -130,11 +130,11 @@ This pattern is valuable in scripts that depend on function libraries being sour
 
 ## 2026 Best Practices
 
-This article extends “How to Check if a Function Is Defined in Bash” with practical guidance. Modern development practices emphasize security, performance, and maintainability. Follow these guidelines to build robust, production-ready systems.
+This article extends "How to Check if a Function Is Defined in Bash" with practical guidance. Modern development practices emphasize security, performance, and maintainability. Follow these guidelines to build robust, production-ready systems.
 
 ## 2026 Comprehensive Guide for Bash
 
-This article extends “How to Check if a Function Is Defined in Bash” with advanced techniques and best practices for 2026. Following modern guidelines ensures reliable, maintainable, and secure systems.
+This article extends "How to Check if a Function Is Defined in Bash" with advanced techniques and best practices for 2026. Following modern guidelines ensures reliable, maintainable, and secure systems.
 
 ### Advanced Implementation Strategies
 

@@ -4,7 +4,7 @@ name: "struct_usb_gadget_driver"
 section: "9"
 letter: "s"
 url: "/docs/linux/man/9-struct_usb_gadget_driver/"
-description: "struct_usb_gadget_driver – driver for usb ‘slave’ devices"
+description: "struct_usb_gadget_driver – driver for usb 'slave' devices"
 ---
 
 <p>struct_usb_gadget_driver &#8211; driver for usb &#8216;slave&#8217; devices</p>

@@ -10,7 +10,7 @@ canonical: /vim-pasting-text-as-is-in-vim-in-paste-mode/
 url: /vim-pasting-text-as-is-in-vim-in-paste-mode/
 ---
 
-Pasting external code into Vim often triggers unwanted autoindent behavior, adding extra indentation and breaking formatting. Vim’s paste mode disables all automatic indentation while inserting text, letting you paste code exactly as-is.
+Pasting external code into Vim often triggers unwanted autoindent behavior, adding extra indentation and breaking formatting. Vim's paste mode disables all automatic indentation while inserting text, letting you paste code exactly as-is.
 
 ### Quick paste mode toggle
 
@@ -53,7 +53,7 @@ set pastetoggle=<Leader>p
 
 ### Modern alternative: bracketed paste
 
-If you’re using a terminal that supports bracketed paste (most do in 2026), Vim can detect paste events automatically. Add this to `~/.vimrc`:
+If you're using a terminal that supports bracketed paste (most do in 2026), Vim can detect paste events automatically. Add this to `~/.vimrc`:
 
 ```vim
 if &term =~ "xterm" || &term =~ "screen" || &term =~ "tmux"
@@ -82,7 +82,7 @@ Without paste mode, Vim interprets each keystroke as input, triggering indent ru
 
 ### Avoiding paste mode altogether
 
-If you’re working with code regularly, consider these alternatives:
+If you're working with code regularly, consider these alternatives:
 
 - **Use `:read` command** to insert file contents without pasting:
 
@@ -102,7 +102,7 @@ If you’re working with code regularly, consider these alternatives:
   "+p
   ```
 
-- **Configure your shell properly**: if you’re SSHing into a remote server, ensure you’re using a terminal with proper clipboard support (like tmux with `set-clipboard on`).
+- **Configure your shell properly**: if you're SSHing into a remote server, ensure you're using a terminal with proper clipboard support (like tmux with `set-clipboard on`).
 
 Most modern Vim configurations support bracketed paste automatically, so explicit paste mode toggling has become less critical. However, knowing how to control it remains essential for edge cases and when working on older systems.
 

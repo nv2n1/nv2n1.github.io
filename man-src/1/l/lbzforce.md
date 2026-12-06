@@ -5,7 +5,7 @@ name: "lbzforce"
 section: "1"
 letter: "l"
 url: "/docs/linux/man/1-lbzforce/"
-description: "lbzforce – force a ‘.bz2’ extension on all lbzip2 files"
+description: "lbzforce – force a '.bz2' extension on all lbzip2 files"
 ---
 
 <p> lbzforce &#8211; force a &#8216;.bz2&#8217; extension on all lbzip2 files</p>

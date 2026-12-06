@@ -10,7 +10,7 @@ canonical: /how-to-configure-dev-shm-size-of-linux/
 url: /how-to-configure-dev-shm-size-of-linux/
 ---
 
-/dev/shm is a tmpfs mount that allocates storage from your system’s RAM rather than disk. It’s commonly used for inter-process communication (IPC), shared memory segments, and temporary data that needs low-latency access. By default, Linux allocates half your total RAM to /dev/shm, but you’ll often need to adjust this for specific workloads.
+/dev/shm is a tmpfs mount that allocates storage from your system's RAM rather than disk. It's commonly used for inter-process communication (IPC), shared memory segments, and temporary data that needs low-latency access. By default, Linux allocates half your total RAM to /dev/shm, but you'll often need to adjust this for specific workloads.
 
 ## Checking Current Size
 
@@ -20,7 +20,7 @@ Before making changes, verify the current allocation:
 df -h /dev/shm
 ```
 
-You’ll see output like:
+You'll see output like:
 
     Filesystem      Size  Used Avail Use% Mounted on
     tmpfs           8.0G  512M  7.5G   6% /dev/shm
@@ -117,7 +117,7 @@ If your application uses memory-mapped files extensively, increase /dev/shm acco
 
 ## Important Considerations
 
-- **Memory consumption**: Allocating space to /dev/shm reduces available RAM for other processes. Don’t over-allocate.
+- **Memory consumption**: Allocating space to /dev/shm reduces available RAM for other processes. Don't over-allocate.
 - **Kernel panic risk**: On systems with swap disabled, exhausting /dev/shm can cause out-of-memory kills.
 - **No persistence**: Data in /dev/shm is lost on reboot. Never rely on it for persistent storage.
 - **SELinux context**: If using SELinux, verify the mount has correct contexts: `ls -Z /dev/shm`

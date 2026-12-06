@@ -271,7 +271,7 @@ perlpod - the Plain Old Documentation format
 <dt>&quot;F&lt;filename&gt;&quot; --- used for filenames
 </dt><dd> Typically displayed in italics. Example: &quot;<tt>&quot;F&lt;.cshrc&gt;&quot;</tt>&quot;
 </dd><dt>&quot;S&lt;text&gt;&quot; --- text contains non-breaking spaces
-</dt><dd> This means that the words in <i>text</i> should not be broken across lines. Example: <tt>&quot;S&lt;$x ? $y : $z&gt;&quot;</tt>.
+</dt><dd> This means that the words in <i>text</i> should not be broken across lines. Example: <tt>&quot;S&lt;$x ? $y : $z&gt;&quot;</tt>.
 </dd><dt>&quot;X&lt;topic name&gt;&quot; --- an index entry
 </dt><dd> This is ignored by most formatters, but some may use it for building indexes. It always renders as empty-string. Example: <tt>&quot;X&lt;absolutizing relative URLs&gt;&quot;</tt>
 </dd><dt>&quot;Z&lt;&gt;&quot; --- a null (zero-effect) formatting code

@@ -28,12 +28,12 @@ Build with static linking:
 ocamlopt -ccopt -static -o hello hello.ml
 ```
 
-You’ll see a warning:
+You'll see a warning:
 
     /usr/lib/ocaml/libasmrun.a(unix.o): In function `caml_dlopen':
     (.text+0x37f): warning: Using 'dlopen' in statically linked applications requires at runtime the shared libraries from the glibc version used for linking
 
-This warning reveals the core limitation: functions like `dlopen()` still require glibc shared libraries at runtime, even though most of glibc is statically linked. Your binary isn’t truly portable across different glibc versions: it carries a hard dependency on the glibc ABI it was compiled against.
+This warning reveals the core limitation: functions like `dlopen()` still require glibc shared libraries at runtime, even though most of glibc is statically linked. Your binary isn't truly portable across different glibc versions: it carries a hard dependency on the glibc ABI it was compiled against.
 
 Verify static linking:
 
@@ -77,7 +77,7 @@ ldd ./hello
 # Output: not a dynamic executable
 ```
 
-No warnings appear: musl doesn’t require dynamic library resolution at runtime.
+No warnings appear: musl doesn't require dynamic library resolution at runtime.
 
 ## Building Projects with Dependencies
 
@@ -92,7 +92,7 @@ dune build @all
 
 The dune build system respects your active opam switch and applies the correct compiler flags automatically. No manual `-ccopt` flags needed.
 
-For projects with C stubs, ensure your opam dependencies are compatible with musl. Most common libraries (core, lwt, async) work fine, but libraries wrapping system-specific functionality may need adjustment. Check the opam repository or the project’s CI for musl-compatible variants.
+For projects with C stubs, ensure your opam dependencies are compatible with musl. Most common libraries (core, lwt, async) work fine, but libraries wrapping system-specific functionality may need adjustment. Check the opam repository or the project's CI for musl-compatible variants.
 
 If you encounter build failures with specific packages, you can pin a musl-compatible fork:
 
@@ -109,7 +109,7 @@ docker run --rm -v $(pwd):/src -w /src ocaml:4.14-alpine sh -c \
   'opam install . --deps-only && dune build'
 ```
 
-For Debian/glibc to Alpine/musl, use Alpine’s OCaml image. For the reverse, use `debian:bookworm` or `ubuntu:24.04` with OCaml installed via apt or opam.
+For Debian/glibc to Alpine/musl, use Alpine's OCaml image. For the reverse, use `debian:bookworm` or `ubuntu:24.04` with OCaml installed via apt or opam.
 
 You can also build a reusable Dockerfile for CI/CD:
 
@@ -122,7 +122,7 @@ RUN opam install . --deps-only && dune build
 
 ## Binary Size Considerations
 
-Static binaries are significantly larger. A simple “hello world” with musl is typically 5–10MB, while a dynamically linked glibc version is 300KB. The difference matters less for complex applications with many dependencies, but it’s relevant when distributing multiple binaries.
+Static binaries are significantly larger. A simple "hello world" with musl is typically 5–10MB, while a dynamically linked glibc version is 300KB. The difference matters less for complex applications with many dependencies, but it's relevant when distributing multiple binaries.
 
 Strip debug symbols to reduce size:
 
@@ -144,15 +144,15 @@ Be cautious with compression: some container registries and deployment systems m
 
 - You control the deployment environment entirely
 - You need smaller binaries and can guarantee glibc version compatibility
-- You’re optimizing for a specific, homogeneous system
-- You don’t need to distribute binaries publicly
+- You're optimizing for a specific, homogeneous system
+- You don't need to distribute binaries publicly
 
 **Use musl static linking when:**
 
-- You’re distributing pre-built binaries to unknown systems
+- You're distributing pre-built binaries to unknown systems
 - You need to run in containers, VMs, or restricted environments with unpredictable glibc versions
 - You want to avoid `LD_LIBRARY_PATH` complications
-- You’re building for CI/CD pipelines with varied image bases
+- You're building for CI/CD pipelines with varied image bases
 - You need absolute portability across Linux distributions
 
 For container deployments, cloud platforms, and public binary distribution, musl is the pragmatic choice. Modern OCaml toolchains and opam have mature musl support, and the size difference is acceptable for nearly all use cases.

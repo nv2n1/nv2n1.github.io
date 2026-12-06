@@ -10,15 +10,15 @@ canonical: /list-common-software-windows/
 url: /list-common-software-windows/
 ---
 
-If you’re working on Windows but need to interact with Linux systems, you’ll need reliable remote access tools. SSH is the standard: it’s secure, scriptable, and works everywhere. Here’s what actually matters.
+If you're working on Windows but need to interact with Linux systems, you'll need reliable remote access tools. SSH is the standard: it's secure, scriptable, and works everywhere. Here's what actually matters.
 
 ## SSH Clients
 
-**Windows Terminal + OpenSSH** is the baseline for Windows 11. It’s built-in, integrates native SSH without extra installation, and handles key authentication cleanly. Just `ssh user@host` like you would on Linux.
+**Windows Terminal + OpenSSH** is the baseline for Windows 11. It's built-in, integrates native SSH without extra installation, and handles key authentication cleanly. Just `ssh user@host` like you would on Linux.
 
 **PuTTY** still has a place if you need GUI features like saved session management, serial port connections, or X11 forwarding. The portable version works without installation, which matters in restricted environments.
 
-**WSL2 (Windows Subsystem for Linux)** is the practical choice if you spend real time on Linux work. You get native SSH, bash, grep, sed, rsync, and the entire GNU toolkit without emulation overhead. Once set up, it feels like native Linux development. This isn’t aspirational: if you’re regularly scripting or managing servers, WSL2 eliminates endless tool-hunting and Windows path quirks.
+**WSL2 (Windows Subsystem for Linux)** is the practical choice if you spend real time on Linux work. You get native SSH, bash, grep, sed, rsync, and the entire GNU toolkit without emulation overhead. Once set up, it feels like native Linux development. This isn't aspirational: if you're regularly scripting or managing servers, WSL2 eliminates endless tool-hunting and Windows path quirks.
 
 ## File Transfer
 
@@ -36,7 +36,7 @@ Add `--exclude` patterns for large codebases with build artifacts.
 
 ## Remote Desktop Access
 
-**VNC** (TightVNC or RealVNC) is necessary when you need graphical desktop access. It’s slower than SSH but required for GUI applications. Always tunnel it over SSH rather than exposing it directly:
+**VNC** (TightVNC or RealVNC) is necessary when you need graphical desktop access. It's slower than SSH but required for GUI applications. Always tunnel it over SSH rather than exposing it directly:
 
 ``` bash
 ssh -L 5900:localhost:5900 user@host
@@ -50,15 +50,15 @@ Then connect your VNC client to `localhost:5900`.
 
 **Firefox** is solid for development work: open source, respects privacy settings, and has robust DevTools. Consistent behavior across Windows and Linux.
 
-**Chromium** or **Chrome** if you need Chromium-based testing or prefer Chrome’s debugging tools. Chromium is the open-source version without Google telemetry overhead.
+**Chromium** or **Chrome** if you need Chromium-based testing or prefer Chrome's debugging tools. Chromium is the open-source version without Google telemetry overhead.
 
-**Edge** (built into Windows 11) is actually lightweight and Chromium-based. If you’re already in the Windows ecosystem, it’s a reasonable default.
+**Edge** (built into Windows 11) is actually lightweight and Chromium-based. If you're already in the Windows ecosystem, it's a reasonable default.
 
 ## Media Players
 
 **VLC** handles virtually every codec without separate codecs or configuration. It works locally, streams, and does basic format conversion. Open source and genuinely just works: no bundled toolbars or tracking.
 
-**MPV** if you’re technical and want a lightweight, scriptable player driven from the command line. Powerful for automation and batch processing:
+**MPV** if you're technical and want a lightweight, scriptable player driven from the command line. Powerful for automation and batch processing:
 
 ``` bash
 mpv --playlist=list.txt --sub-auto=fuzzy

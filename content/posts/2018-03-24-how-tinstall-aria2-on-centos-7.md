@@ -10,11 +10,11 @@ canonical: /how-tinstall-aria2-on-centos-7/
 url: /how-tinstall-aria2-on-centos-7/
 ---
 
-aria2 is a lightweight, multi-protocol download manager that supports HTTP(S), FTP, BitTorrent, and Metalink protocols. It’s particularly useful for resumable downloads, parallel connections, and command-line automation.
+aria2 is a lightweight, multi-protocol download manager that supports HTTP(S), FTP, BitTorrent, and Metalink protocols. It's particularly useful for resumable downloads, parallel connections, and command-line automation.
 
 ### Prerequisites
 
-You’ll need root or sudo access. This guide covers CentOS 7, CentOS Stream, and Rocky Linux 8+. For older systems still on CentOS 7, package availability may be limited, so building from source is an alternative.
+You'll need root or sudo access. This guide covers CentOS 7, CentOS Stream, and Rocky Linux 8+. For older systems still on CentOS 7, package availability may be limited, so building from source is an alternative.
 
 ### Installation from EPEL
 
@@ -52,7 +52,7 @@ aria2c --version
 
 ### Building from Source
 
-If EPEL packages aren’t available or you need a newer version, build aria2 from source:
+If EPEL packages aren't available or you need a newer version, build aria2 from source:
 
 ``` bash
 sudo dnf groupinstall "Development Tools"

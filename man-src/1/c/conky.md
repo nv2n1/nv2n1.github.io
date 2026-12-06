@@ -5,7 +5,7 @@ name: "conky"
 section: "1"
 letter: "c"
 url: "/docs/linux/man/1-conky/"
-description: "conky – A system monitor for X originally based on the torsmo code, but more kickass. It just keeps on given’er. Yeah."
+description: "conky – A system monitor for X originally based on the torsmo code, but more kickass. It just keeps on given'er. Yeah."
 ---
 
 <p> conky &#8211; A system monitor for X originally based on the torsmo code, but more kickass. It just keeps on given&#8217;er. Yeah.</p>

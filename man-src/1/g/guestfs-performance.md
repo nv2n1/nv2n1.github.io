@@ -39,7 +39,7 @@ description: "guestfs-performance – engineering libguestfs for greatest perfor
 </pre>
 <p> Run the command several times in a row and discard the first few runs, so that you are measuring a typical &#8220;hot cache&#8221; case. </p>
 <p> <i>Explanation</i> </p>
-<p> This command starts up the libguestfs appliance on the named disk image or libvirt guest, performs libguestfs inspection on it (see &#8220;INSPECTION&#8221; in <code>guestfs</code>(3)), mounts the guest’s disks, then discards all these results and shuts down. </p>
+<p> This command starts up the libguestfs appliance on the named disk image or libvirt guest, performs libguestfs inspection on it (see &#8220;INSPECTION&#8221; in <code>guestfs</code>(3)), mounts the guest's disks, then discards all these results and shuts down. </p>
 <p> The first time you run the command, it will create an appliance and cache it (usually under <i>/var/tmp/.guestfs-*</i>). Subsequent runs should reuse the cached appliance. </p>
 <p> <i>Expected results</i> </p>
 <p> You should expect times which are ≤ 5 seconds greater than measured in the first baseline test above. (For example, if the first baseline test ran in 5 seconds, then this test should run in ≤ 10 seconds).</p>
@@ -96,7 +96,7 @@ description: "guestfs-performance – engineering libguestfs for greatest perfor
 <h2>SHORTENING THE TIME TAKEN FOR INSPECTION OF VMs</h2>
 <p> The main advice is obvious: Do not perform inspection (which is expensive) unless you need the results. </p>
 <p> If you previously performed inspection on the guest, then it may be safe to cache and reuse the results from last time. </p>
-<p> Some disks don’t need to be inspected at all: for example, if you are creating a disk image, or if the disk image is not a VM, or if the disk image has a known layout. </p>
+<p> Some disks don't need to be inspected at all: for example, if you are creating a disk image, or if the disk image is not a VM, or if the disk image has a known layout. </p>
 <p> Even when basic inspection (<tt>&quot;guestfs_inspect_os&quot;</tt>) is required, auxiliary inspection operations may be avoided:</p>
 <dl>
 <dt>&bull;</dt>
@@ -182,7 +182,7 @@ test();</p>
 <dt>&bull;</dt>
 <dd> However UML often performs the same under virtualization as it does on baremetal, whereas KVM can run much slower under virtualization (since hardware virt acceleration is not available).</dd>
 <dt>&bull;</dt>
-<dd> Upload and download is as much as 10 times slower on UML than KVM. Libguestfs sends this data over the UML emulated serial port, which is far less efficient than KVM’s virtio-serial.</dd>
+<dd> Upload and download is as much as 10 times slower on UML than KVM. Libguestfs sends this data over the UML emulated serial port, which is far less efficient than KVM's virtio-serial.</dd>
 <dt>&bull;</dt>
 <dd> UML lacks some features (eg. qcow2 support), so it may not be applicable at all.</dd></dl>
 <p> For some actual figures, see: <a rel="nofollow" href="http://rwmj.wordpress.com/2013/08/14/performance-of-user-mode-linux-as-a-libguestfs-backend/#content">http://rwmj.wordpress.com/2013/08/14/performance-of-user-mode-linux-as-a-libguestfs-backend/#content</a></p>
@@ -193,7 +193,7 @@ test();</p>
 <h3>Ensure KVM is available</h3>
 <p> Ensure that KVM is enabled and available to the user that will run libguestfs. It should be safe to set 0666 permissions on <i>/dev/kvm</i> and most distributions now do this.</p>
 <h3>Processors to avoid</h3>
-<p> Avoid processors that don’t have hardware virtualization, and some processors which are simply very slow (AMD Geode being a great example).</p>
+<p> Avoid processors that don't have hardware virtualization, and some processors which are simply very slow (AMD Geode being a great example).</p>
 <h3>Xen dom0</h3>
 <p> In Xen, dom0 is a virtual machine, and so hardware virtualization is not available.</p>
 <h3>Use libguestfs ≥ 1.34 and qemu ≥ 2.7</h3>

@@ -5,7 +5,7 @@ name: "doveadm-dump"
 section: "1"
 letter: "d"
 url: "/docs/linux/man/1-doveadm-dump/"
-description: "doveadm-dump – Dump the content of Dovecot’s binary mailbox index/log"
+description: "doveadm-dump – Dump the content of Dovecot's binary mailbox index/log"
 ---
 
 <p> doveadm-dump &#8211; Dump the content of Dovecot&#8217;s binary mailbox index/log</p>

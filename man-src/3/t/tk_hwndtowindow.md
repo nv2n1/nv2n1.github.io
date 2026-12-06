@@ -4,7 +4,7 @@ name: "tk_hwndtowindow"
 section: "3"
 letter: "t"
 url: "/docs/linux/man/3-tk_hwndtowindow/"
-description: "Tk_HWNDToWindow – Find Tk’s window information for a Windows window"
+description: "Tk_HWNDToWindow – Find Tk's window information for a Windows window"
 ---
 
 <p>Tk_HWNDToWindow &#8211; Find Tk&#8217;s window information for a Windows window </p>

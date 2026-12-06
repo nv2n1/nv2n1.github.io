@@ -73,7 +73,7 @@ Check the README and INSTALL files in the repository for build dependencies (typ
 
 ## Why look at the source?
 
-Reading the procps-ng source is useful if you’re:
+Reading the procps-ng source is useful if you're:
 
 - Debugging unexpected behavior in `free`, `ps`, or related tools
 - Contributing patches or reporting bugs to the maintainers

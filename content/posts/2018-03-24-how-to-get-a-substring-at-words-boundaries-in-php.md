@@ -18,7 +18,7 @@ Given a string like `"ab cc dde ffg ff"`, if you want a substring of maximum 7 c
 
 ## Solution
 
-The approach is straightforward: extract up to your desired length, then backtrack character by character until you hit a word boundary (end of a word). A word boundary occurs when the current character is not a space AND either it’s the string’s last character OR the next character is a space.
+The approach is straightforward: extract up to your desired length, then backtrack character by character until you hit a word boundary (end of a word). A word boundary occurs when the current character is not a space AND either it's the string's last character OR the next character is a space.
 
 ``` php
 function is_word_end($str, $pos) {

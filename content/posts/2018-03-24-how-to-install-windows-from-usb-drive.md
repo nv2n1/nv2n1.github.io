@@ -10,16 +10,16 @@ canonical: /how-to-install-windows-from-usb-drive/
 url: /how-to-install-windows-from-usb-drive/
 ---
 
-If you’ve downloaded a Windows ISO file but lack a DVD drive, creating a bootable USB installation drive is straightforward. This works for Windows 10, 11, and later versions.
+If you've downloaded a Windows ISO file but lack a DVD drive, creating a bootable USB installation drive is straightforward. This works for Windows 10, 11, and later versions.
 
 ## Using the Windows Media Creation Tool
 
-Microsoft’s official approach is the **Windows Media Creation Tool**, which is more current and reliable than older third-party utilities.
+Microsoft's official approach is the **Windows Media Creation Tool**, which is more current and reliable than older third-party utilities.
 
-1.  Download the Media Creation Tool from <a href="https://www.microsoft.com/en-us/windows/get-windows-11" rel="nofollow noopener" target="_blank">Microsoft’s Windows download page</a> (or Windows 10 if needed)
-2.  Run the tool and select “Create installation media for another PC”
+1.  Download the Media Creation Tool from <a href="https://www.microsoft.com/en-us/windows/get-windows-11" rel="nofollow noopener" target="_blank">Microsoft's Windows download page</a> (or Windows 10 if needed)
+2.  Run the tool and select "Create installation media for another PC"
 3.  Choose your language, edition, and architecture (64-bit recommended for modern systems)
-4.  Select “USB flash drive” as your media type
+4.  Select "USB flash drive" as your media type
 5.  Choose your USB device (8GB minimum; 16GB recommended)
 6.  Wait for the tool to write the ISO and create the bootable drive
 
@@ -27,7 +27,7 @@ The tool handles partitioning and bootloader configuration automatically.
 
 ## Using Command-Line Tools (Linux/macOS)
 
-If you’re preparing the USB on a non-Windows system:
+If you're preparing the USB on a non-Windows system:
 
 **With `dd` (caution: destructive):**
 
@@ -105,14 +105,14 @@ Open Disks, select your USB, use the menu to restore the ISO image.
 - Manual `dd` writes create a hybrid MBR/GPT partition suitable for UEFI/BIOS
 
 **Verify Your Download:**
-After writing, don’t immediately delete the ISO. Verify it worked by booting the USB on a test machine before using it in production.
+After writing, don't immediately delete the ISO. Verify it worked by booting the USB on a test machine before using it in production.
 
 ## Troubleshooting
 
-- **“Unable to write” errors**: USB may be write-protected; try a different USB device
-- **Won’t boot**: Ensure USB is first in boot order; try disabling Secure Boot temporarily
-- **Slow writes on Linux**: Close other disk-heavy processes; check USB isn’t failing with `dmesg | tail`
-- **Checksum verification**: Compare your ISO against Microsoft’s published SHA-256 hashes before writing
+- **"Unable to write" errors**: USB may be write-protected; try a different USB device
+- **Won't boot**: Ensure USB is first in boot order; try disabling Secure Boot temporarily
+- **Slow writes on Linux**: Close other disk-heavy processes; check USB isn't failing with `dmesg | tail`
+- **Checksum verification**: Compare your ISO against Microsoft's published SHA-256 hashes before writing
 
 ## 2026 Comprehensive Guide: Best Practices
 

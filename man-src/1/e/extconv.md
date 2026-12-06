@@ -5,7 +5,7 @@ name: "extconv"
 section: "1"
 letter: "e"
 url: "/docs/linux/man/1-extconv/"
-description: "extconv – convert a TeX document in either Big 5+ or GBK encoding into `preprocessed’ form."
+description: "extconv – convert a TeX document in either Big 5+ or GBK encoding into `preprocessed' form."
 ---
 
 <p> extconv &#8211; convert a TeX document in either Big 5+ or GBK encoding into `preprocessed&#8217; form. </p>

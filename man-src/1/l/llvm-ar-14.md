@@ -10,11 +10,11 @@ description: "llvm-ar – LLVM archiver"
 
 <p> llvm-ar &#8211; LLVM archiver </p>
 <h2>SYNOPSIS</h2>
-<p> <code>llvm-ar</code> [-]{dmpqrstx}[abcDilLNoOPsSTuUvV] [relpos] [count] archive [files…]</p>
+<p> <code>llvm-ar</code> [-]{dmpqrstx}[abcDilLNoOPsSTuUvV] [relpos] [count] archive [files...]</p>
 <h2>DESCRIPTION</h2>
 <p> The <code>llvm-ar</code> command is similar to the common Unix utility, <code>ar</code>. It archives several files, such as objects and LLVM bitcode files into a single archive library that can be linked into a program. However, the archive can contain any kind of file. By default, <code>llvm-ar</code> generates a symbol table that makes linking faster because only the symbol table needs to be consulted, not each individual file member of the archive. </p>
 <p> The <code>llvm-ar</code> command can be used to <i>read</i> archive files in SVR4, GNU, BSD and Darwin format, and <i>write</i> in the GNU, BSD, and Darwin style archive files. If an SVR4 format archive is used with the <i>r</i> (replace), <i>d</i> (delete), <i>m</i> (move) or <i>q</i> (quick update) operations, the archive will be reconstructed in the format defined by <i>&#8211;format</i>. </p>
-<p> Here’s where <code>llvm-ar</code> departs from previous <code>ar</code> implementations: </p>
+<p> Here's where <code>llvm-ar</code> departs from previous <code>ar</code> implementations: </p>
 <p> <i>The following option is not supported</i> [f] &#8211; truncate inserted filenames </p>
 <p> <i>The following options are ignored for compatibility</i> –plugin=&lt;string&gt; &#8211; load a plugin which adds support for other file formats </p>
 <p> [l] &#8211; ignored in <code>ar</code> </p>
@@ -22,7 +22,7 @@ description: "llvm-ar – LLVM archiver"
 <p> <i>Deterministic Archives</i> By default, <code>llvm-ar</code> always uses zero for timestamps and UIDs/GIDs to write archives in a deterministic mode. This is equivalent to the <i>D</i> modifier being enabled by default. If you wish to maintain compatibility with other <code>ar</code> implementations, you can pass the <i>U</i> modifier to write actual timestamps and UIDs/GIDs. </p>
 <p> <i>Windows Paths</i> When on Windows <code>llvm-ar</code> treats the names of archived <i>files</i> in the same case sensitive manner as the operating system. When on a non-Windows machine <code>llvm-ar</code> does not consider character case.</p>
 <h2>OPTIONS</h2>
-<p> <code>llvm-ar</code> operations are compatible with other <code>ar</code> implementations. However, there are a few modifiers (<i>L</i>) that are not found in other <code>ar</code> implementations. The options for <code>llvm-ar</code> specify a single basic Operation to perform on the archive, a variety of Modifiers for that Operation, the name of the archive file, and an optional list of file names. If the <i>files</i> option is not specified, it generally means either “none” or “all” members, depending on the operation. The Options, Operations and Modifiers are explained in the sections below. </p>
+<p> <code>llvm-ar</code> operations are compatible with other <code>ar</code> implementations. However, there are a few modifiers (<i>L</i>) that are not found in other <code>ar</code> implementations. The options for <code>llvm-ar</code> specify a single basic Operation to perform on the archive, a variety of Modifiers for that Operation, the name of the archive file, and an optional list of file names. If the <i>files</i> option is not specified, it generally means either "none" or "all" members, depending on the operation. The Options, Operations and Modifiers are explained in the sections below. </p>
 <p> The minimal set of options is at least one operator and the name of the archive.</p>
 <h3>Operations</h3>
 <dl>
@@ -48,7 +48,7 @@ description: "llvm-ar – LLVM archiver"
 <dt><code>V</code></dt>
 <dd> A synonym for the <i>&#8211;version</i> option.</dd>
 <dt><code>x [oP]</code></dt>
-<dd> Extract <code>archive</code> members back to files. The <i>o</i> modifier applies to this operation. This operation retrieves the indicated <i>files</i> from the archive and writes them back to the operating system’s file system. If no <i>files</i> are specified, the entire archive is extracted.</dd></dl>
+<dd> Extract <code>archive</code> members back to files. The <i>o</i> modifier applies to this operation. This operation retrieves the indicated <i>files</i> from the archive and writes them back to the operating system's file system. If no <i>files</i> are specified, the entire archive is extracted.</dd></dl>
 <h3>Modifiers (operation specific)</h3>
 <p> The modifiers below are specific to certain operations. See the Operations section to determine which modifiers are applicable to which operations.</p>
 <dl>
@@ -61,7 +61,7 @@ description: "llvm-ar – LLVM archiver"
 <dt><code>L</code></dt>
 <dd> When quick appending an <code>archive</code>, instead quick append its members. This is a feature for <code>llvm-ar</code> that is not found in gnu-ar.</dd>
 <dt><code>N</code></dt>
-<dd> When extracting or deleting a member that shares its name with another member, the <i>count</i> parameter allows you to supply a positive whole number that selects the instance of the given name, with “1” indicating the first instance. If <i>N</i> is not specified the first member of that name will be selected. If <i>count</i> is not supplied, the operation fails.*count* cannot be</dd>
+<dd> When extracting or deleting a member that shares its name with another member, the <i>count</i> parameter allows you to supply a positive whole number that selects the instance of the given name, with "1" indicating the first instance. If <i>N</i> is not specified the first member of that name will be selected. If <i>count</i> is not supplied, the operation fails.*count* cannot be</dd>
 <dt><code>o</code></dt>
 <dd> When extracting files, use the modification times of any <i>files</i> as they appear in the <code>archive</code>. By default <i>files</i> extracted from the archive use the time of extraction.</dd>
 <dt><code>O</code></dt>
@@ -74,7 +74,7 @@ description: "llvm-ar – LLVM archiver"
 <p> The modifiers below may be applied to any operation.</p>
 <dl>
 <dt><code>c</code></dt>
-<dd> For the <i>r</i> (replace)and <i>q</i> (quick update) operations, <code>llvm-ar</code> will always create the archive if it doesn’t exist. Normally, <code>llvm-ar</code> will print a warning message indicating that the <code>archive</code> is being created. Using this modifier turns off that warning.</dd>
+<dd> For the <i>r</i> (replace)and <i>q</i> (quick update) operations, <code>llvm-ar</code> will always create the archive if it doesn't exist. Normally, <code>llvm-ar</code> will print a warning message indicating that the <code>archive</code> is being created. Using this modifier turns off that warning.</dd>
 <dt><code>D</code></dt>
 <dd> Use zero for timestamps and UIDs/GIDs. This is set by default.</dd>
 <dt><code>P</code></dt>
@@ -118,7 +118,7 @@ description: "llvm-ar – LLVM archiver"
 <dt>&bull;</dt>
 <dd> Existing archives can not be modified.</dd></dl>
 <h3>MRI Script Commands</h3>
-<p> Each command begins with the command’s name and must appear on its own line. Some commands have arguments, which must be separated from the name by whitespace. An MRI script should begin with either a <i>CREATE</i> or <i>CREATETHIN</i> command and will typically end with a <i>SAVE</i> command. Any text after either ‘*’ or ‘;’ is treated as a comment.</p>
+<p> Each command begins with the command's name and must appear on its own line. Some commands have arguments, which must be separated from the name by whitespace. An MRI script should begin with either a <i>CREATE</i> or <i>CREATETHIN</i> command and will typically end with a <i>SAVE</i> command. Any text after either '*' or ';' is treated as a comment.</p>
 <dl>
 <dt><code>CREATE archive</code></dt>
 <dd> Begin creation of a regular archive with the specified name. Subsequent commands act upon this <code>archive</code>.</dd>

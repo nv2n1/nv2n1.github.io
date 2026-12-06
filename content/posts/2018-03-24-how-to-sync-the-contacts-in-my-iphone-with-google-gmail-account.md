@@ -10,7 +10,7 @@ canonical: /how-to-sync-the-contacts-in-my-iphone-with-google-gmail-account/
 url: /how-to-sync-the-contacts-in-my-iphone-with-google-gmail-account/
 ---
 
-The most reliable way to keep your iPhone contacts synchronized with Google is through CardDAV, Google’s contact synchronization protocol. This works on modern iOS versions and automatically syncs changes in both directions.
+The most reliable way to keep your iPhone contacts synchronized with Google is through CardDAV, Google's contact synchronization protocol. This works on modern iOS versions and automatically syncs changes in both directions.
 
 ### Using Native iOS CardDAV Setup
 
@@ -22,7 +22,7 @@ Navigate to **Settings** \> **Mail** \> **Accounts** \> **Add Account**:
     - **Server**: `contacts.google.com`
     - **Username**: Your full Gmail address (e.g., `user@gmail.com`)
     - **Password**: Your Gmail password or app-specific password (required if 2-factor authentication is enabled)
-    - **Description**: A label like “Google Contacts” or “Personal Contacts”
+    - **Description**: A label like "Google Contacts" or "Personal Contacts"
 4.  Tap **Next**
 5.  Ensure the **Contacts** toggle is enabled
 6.  Tap **Save**
@@ -31,7 +31,7 @@ iOS will verify the account and begin syncing immediately. Any changes you make 
 
 ### Important Notes on Authentication
 
-If you’ve enabled two-factor authentication on your Google Account (which you should have), you cannot use your regular Gmail password. Instead:
+If you've enabled two-factor authentication on your Google Account (which you should have), you cannot use your regular Gmail password. Instead:
 
 1.  Go to <a href="https://myaccount.google.com" rel="nofollow noopener" target="_blank">myaccount.google.com</a>
 2.  Navigate to **Security** in the left sidebar
@@ -43,11 +43,11 @@ If you’ve enabled two-factor authentication on your Google Account (which you 
 
 **Contacts not syncing**: Verify that Contacts toggling is enabled by returning to **Settings** \> **Mail** \> **Accounts**, selecting your Google account, and confirming the Contacts switch is on.
 
-**SSL/TLS errors**: Ensure you’re using `contacts.google.com` as the server address, not `google.com`. The correct endpoint requires a valid SSL certificate.
+**SSL/TLS errors**: Ensure you're using `contacts.google.com` as the server address, not `google.com`. The correct endpoint requires a valid SSL certificate.
 
 **Duplicate contacts**: If you see duplicates after setup, open the Contacts app and use the **Merge Contacts** feature. Select duplicate entries, tap **Edit**, and choose **Merge Contact**.
 
-**Slow sync**: CardDAV syncing typically completes within a few minutes. If it’s taking longer, check your network connection and try manually refreshing by toggling Airplane Mode on and off.
+**Slow sync**: CardDAV syncing typically completes within a few minutes. If it's taking longer, check your network connection and try manually refreshing by toggling Airplane Mode on and off.
 
 ### Alternative: Using Google Contacts Web Interface
 

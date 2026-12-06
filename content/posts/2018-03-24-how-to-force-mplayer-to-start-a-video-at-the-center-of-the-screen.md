@@ -10,7 +10,7 @@ canonical: /how-to-force-mplayer-to-start-a-video-at-the-center-of-the-screen/
 url: /how-to-force-mplayer-to-start-a-video-at-the-center-of-the-screen/
 ---
 
-MPlayer is largely obsolete, but if you’re maintaining legacy systems, you’ll need to know how to position windows. For new work, use **mpv** (MPlayer’s maintained fork) instead.
+MPlayer is largely obsolete, but if you're maintaining legacy systems, you'll need to know how to position windows. For new work, use **mpv** (MPlayer's maintained fork) instead.
 
 ## Centering with MPlayer
 
@@ -44,7 +44,7 @@ Examples:
 
 ## Using mpv (recommended)
 
-If you’re choosing a player, use **mpv**:
+If you're choosing a player, use **mpv**:
 
 ``` bash
 mpv --geometry=50%:50% video.mp4
@@ -56,7 +56,7 @@ Or with pixel coordinates:
 mpv --geometry=1920x1080+100+100 video.mp4
 ```
 
-mpv’s geometry syntax is X×Y±X±Y (width×height+X+Y offset).
+mpv's geometry syntax is X×Y±X±Y (width×height+X+Y offset).
 
 For window positioning without explicit dimensions:
 
@@ -95,7 +95,7 @@ Your window manager may enforce tiling rules. Check preferences or use floating 
 
 **On Wayland:**
 
-Geometry hints don’t work reliably: Wayland doesn’t expose the coordinate system to applications. Use your compositor’s window management instead, or switch to X11.
+Geometry hints don't work reliably: Wayland doesn't expose the coordinate system to applications. Use your compositor's window management instead, or switch to X11.
 
 ## Config file locations
 

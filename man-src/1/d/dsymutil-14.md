@@ -18,11 +18,11 @@ description: "dsymutil – manipulate archived DWARF debug symbol files"
 <h2>OPTIONS</h2>
 <dl>
 <dt><code>&#8211;accelerator=&lt;accelerator type&gt;</code></dt>
-<dd> Specify the desired type of accelerator table. Valid options are ‘Apple’, ‘Dwarf’ and ‘Default’.</dd>
+<dd> Specify the desired type of accelerator table. Valid options are 'Apple', 'Dwarf' and 'Default'.</dd>
 <dt><code>&#8211;arch &lt;arch&gt;</code></dt>
-<dd> Link DWARF debug information only for specified CPU architecture types. Architectures may be specified by name. When using this option, an error will be returned if any architectures can not be properly linked. This option can be specified multiple times, once for each desired architecture. All CPU architectures will be linked by default and any architectures that can’t be properly linked will cause <code>dsymutil</code> to return an error.</dd>
+<dd> Link DWARF debug information only for specified CPU architecture types. Architectures may be specified by name. When using this option, an error will be returned if any architectures can not be properly linked. This option can be specified multiple times, once for each desired architecture. All CPU architectures will be linked by default and any architectures that can't be properly linked will cause <code>dsymutil</code> to return an error.</dd>
 <dt><code>&#8211;dump-debug-map</code></dt>
-<dd> Dump the <i>executable</i>’s debug-map (the list of the object files containing the debug information) in YAML format and exit. No DWARF link will take place.</dd>
+<dd> Dump the <i>executable</i>'s debug-map (the list of the object files containing the debug information) in YAML format and exit. No DWARF link will take place.</dd>
 <dt><code>&#8211;flat, -f</code></dt>
 <dd> Produce a flat dSYM file. A <code>.dwarf</code> extension will be appended to the executable name unless the output file is specified using the <code>-o</code> option.</dd>
 <dt><code>&#8211;gen-reproducer</code></dt>
@@ -38,7 +38,7 @@ description: "dsymutil – manipulate archived DWARF debug symbol files"
 <dt><code>&#8211;no-output</code></dt>
 <dd> Do the link in memory, but do not emit the result file.</dd>
 <dt><code>&#8211;no-swiftmodule-timestamp</code></dt>
-<dd> Don’t check the timestamp for swiftmodule files.</dd>
+<dd> Don't check the timestamp for swiftmodule files.</dd>
 <dt><code>&#8211;num-threads &lt;threads&gt;, -j &lt;threads&gt;</code></dt>
 <dd> Specifies the maximum number (<code>n</code>) of simultaneous threads to use when linking multiple architectures.</dd>
 <dt><code>&#8211;object-prefix-map &lt;prefix=remapped&gt;</code></dt>
@@ -62,9 +62,9 @@ description: "dsymutil – manipulate archived DWARF debug symbol files"
 <dt><code>-S</code></dt>
 <dd> Output textual assembly instead of a binary dSYM companion file.</dd>
 <dt><code>&#8211;toolchain &lt;toolchain&gt;</code></dt>
-<dd> Embed the toolchain in the dSYM bundle’s property list.</dd>
+<dd> Embed the toolchain in the dSYM bundle's property list.</dd>
 <dt><code>-u, &#8211;update</code></dt>
-<dd> Update an existing dSYM file to contain the latest accelerator tables and other DWARF optimizations. This option will rebuild the ‘.apple_names’ and ‘.apple_types’ hashed accelerator tables.</dd>
+<dd> Update an existing dSYM file to contain the latest accelerator tables and other DWARF optimizations. This option will rebuild the '.apple_names' and '.apple_types' hashed accelerator tables.</dd>
 <dt><code>&#8211;use-reproducer &lt;path&gt;</code></dt>
 <dd> Use the object files from the given reproducer path.</dd>
 <dt><code>&#8211;verbose</code></dt>

@@ -10,7 +10,7 @@ canonical: /how-to-use-different-keys-for-different-git-servers/
 url: /how-to-use-different-keys-for-different-git-servers/
 ---
 
-When you work with multiple git servers or need different credentials for different hosts, SSH’s config file lets you specify which key to use for each server. This is cleaner than managing aliases or environment variables.
+When you work with multiple git servers or need different credentials for different hosts, SSH's config file lets you specify which key to use for each server. This is cleaner than managing aliases or environment variables.
 
 ## Setting Up ~/.ssh/config
 
@@ -116,14 +116,14 @@ Then reference in config:
 
 - SSH checks `~/.ssh/config` before attempting authentication, so the right key is always selected automatically
 - The `Host` value in the config file must match the hostname in your git remote URL exactly (unless you use `HostName` to redirect)
-- If a server rejects your key, verify the public key is added to that server’s authorized_keys and that file permissions are correct (700 for the directory, 600 for the file)
+- If a server rejects your key, verify the public key is added to that server's authorized_keys and that file permissions are correct (700 for the directory, 600 for the file)
 - You can test multiple identities with `IdentityFile` entries: SSH tries them in order until one works
 
 ## Git Workflow Tips
 
 Effective Git usage goes beyond knowing individual commands. Consider adopting a branching strategy that suits your team size. Feature branching works well for small teams, while GitFlow or trunk-based development scales better for larger organizations.
 
-Always write descriptive commit messages. A good commit message explains what changed and why, not just what. Use the imperative mood: “Add feature” not “Added feature”.
+Always write descriptive commit messages. A good commit message explains what changed and why, not just what. Use the imperative mood: "Add feature" not "Added feature".
 
 ## Useful Git Shortcuts
 

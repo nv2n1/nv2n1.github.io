@@ -22,7 +22,7 @@ echo "HELLO WORLD" | tr '[:upper:]' '[:lower:]'
 
 Output: `hello world`
 
-`tr` works character-by-character and is efficient for single-pass conversions. It’s ideal when you need maximum portability to older systems, but it doesn’t handle Unicode properly by default: it only processes ASCII ranges.
+`tr` works character-by-character and is efficient for single-pass conversions. It's ideal when you need maximum portability to older systems, but it doesn't handle Unicode properly by default: it only processes ASCII ranges.
 
 ## Using awk for inline processing
 
@@ -60,7 +60,7 @@ For in-place modification:
 sed -i 's/.*/\L&/' input.txt
 ```
 
-Note that `\L` is a GNU sed extension and won’t work on BSD sed. For portability, use `tr`:
+Note that `\L` is a GNU sed extension and won't work on BSD sed. For portability, use `tr`:
 
 ``` bash
 tr '[:upper:]' '[:lower:]' < input.txt > output.txt
@@ -68,7 +68,7 @@ tr '[:upper:]' '[:lower:]' < input.txt > output.txt
 
 ## Bash built-in parameter expansion (fastest for variables)
 
-If you’re working with shell variables, use Bash’s built-in expansion:
+If you're working with shell variables, use Bash's built-in expansion:
 
 ``` bash
 str="HELLO WORLD"
@@ -77,7 +77,7 @@ echo "${str,,}"
 
 Output: `hello world`
 
-This doesn’t spawn a subprocess, making it significantly faster than external commands. It’s available in Bash 4.0+. For uppercase conversion, use `${str^^}`.
+This doesn't spawn a subprocess, making it significantly faster than external commands. It's available in Bash 4.0+. For uppercase conversion, use `${str^^}`.
 
 ## Unicode-aware conversion with Python
 

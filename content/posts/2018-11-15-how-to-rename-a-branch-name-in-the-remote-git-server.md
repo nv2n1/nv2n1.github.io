@@ -10,7 +10,7 @@ canonical: /how-to-rename-a-branch-name-in-the-remote-git-server/
 url: /how-to-rename-a-branch-name-in-the-remote-git-server/
 ---
 
-Renaming a Git branch involves three steps: rename locally, push the new branch, and delete the old remote branch. How you do this depends on whether you’re working from the command line or your Git hosting platform’s UI. For creating a new remote branch instead, see [creating a git branch on the remote server](/how-to-create-a-git-branch-on-remote-git-server/).
+Renaming a Git branch involves three steps: rename locally, push the new branch, and delete the old remote branch. How you do this depends on whether you're working from the command line or your Git hosting platform's UI. For creating a new remote branch instead, see [creating a git branch on the remote server](/how-to-create-a-git-branch-on-remote-git-server/).
 
 ## Rename the branch locally
 
@@ -20,7 +20,7 @@ The simplest command renames a branch in your local repository:
 git branch -m old-name new-name
 ```
 
-If you’re currently on the branch you want to rename, you can omit the old name:
+If you're currently on the branch you want to rename, you can omit the old name:
 
 ``` bash
 git branch -m new-name
@@ -52,7 +52,7 @@ git push origin -u new-name
 git push origin --delete old-name
 ```
 
-The delete happens last since the new branch is already pushed. This sequence works whether you’re on the branch being renamed or elsewhere.
+The delete happens last since the new branch is already pushed. This sequence works whether you're on the branch being renamed or elsewhere.
 
 ## Using the web UI
 
@@ -64,13 +64,13 @@ Most Git hosting platforms provide a direct rename option in their UI, which is 
 
 **Gitea:** Branches → click the three-dot menu → Rename → enter the new name.
 
-**Gitea (older versions):** If the menu option isn’t available, use the command-line approach instead.
+**Gitea (older versions):** If the menu option isn't available, use the command-line approach instead.
 
 The UI approach handles all Git operations automatically and updates related CI/CD pipeline references, which is especially useful for protected branches.
 
 ## Renaming the default branch
 
-If the branch is your repository’s default branch (typically `main` or `master`), change the default branch setting first. Most platforms prevent deletion of the default branch to avoid breaking clones and CI/CD workflows.
+If the branch is your repository's default branch (typically `main` or `master`), change the default branch setting first. Most platforms prevent deletion of the default branch to avoid breaking clones and CI/CD workflows.
 
 **GitHub:** Settings → Default branch → select a different branch, then proceed with the rename steps.
 
@@ -109,7 +109,7 @@ git branch -u origin/new-name new-name
 
 If your repository has branch protection rules that prevent force pushes or require pull request reviews, branch renames may be restricted at the repository level. Check your repository settings to see if branch rename operations are allowed for your role.
 
-If you can’t rename via the command line due to protection rules, use the web UI: most platforms allow administrators and maintainers to rename protected branches through the settings panel.
+If you can't rename via the command line due to protection rules, use the web UI: most platforms allow administrators and maintainers to rename protected branches through the settings panel.
 
 ## Renaming across multiple remotes
 

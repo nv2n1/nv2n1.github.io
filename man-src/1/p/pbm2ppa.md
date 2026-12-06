@@ -5,7 +5,7 @@ name: "pbm2ppa"
 section: "1"
 letter: "p"
 url: "/docs/linux/man/1-pbm2ppa/"
-description: "pbm2ppa – convert portable bitmap (PBM) to HP’s Printing Performance Architecture (PPA) file format"
+description: "pbm2ppa – convert portable bitmap (PBM) to HP's Printing Performance Architecture (PPA) file format"
 ---
 
 <p> pbm2ppa &#8211; convert portable bitmap (PBM) to HP&#8217;s Printing Performance Architecture (PPA) file format</p>

@@ -45,7 +45,7 @@ The `-v` flag displays non-printing characters using caret notation (`^X`) and `
 
 ### Option 2: Use a Wrapper Script with MIME Headers
 
-For more control, bypass `mailx`‘s auto-detection entirely by specifying headers explicitly:
+For more control, bypass `mailx`'s auto-detection entirely by specifying headers explicitly:
 
 ``` bash
 {
@@ -63,7 +63,7 @@ This approach uses `sendmail` directly (available on virtually all Linux systems
 
 ### Option 3: Clean the File First
 
-If your log file is generated, ensure it doesn’t contain problematic characters at the source:
+If your log file is generated, ensure it doesn't contain problematic characters at the source:
 
 ``` bash
 # Remove null bytes
@@ -87,11 +87,11 @@ cat log.txt | msmtp -S outlook=off -C /dev/null \
   to@example.com
 ```
 
-Check your system’s mail setup and use the appropriate tool.
+Check your system's mail setup and use the appropriate tool.
 
 ## Verification
 
-Test your fix by examining the raw headers. Most mail clients have a “view raw message” or “show original” option. You should see:
+Test your fix by examining the raw headers. Most mail clients have a "view raw message" or "show original" option. You should see:
 
     Content-Type: text/plain; charset=utf-8
     Content-Transfer-Encoding: 8bit
@@ -103,7 +103,7 @@ Not:
 
 ## Why This Matters
 
-Using `text/plain` with inline encoding improves readability, reduces file size (no base64 bloat), and ensures the log appears in the message body where users expect it, especially important when logs are critical diagnostic information that shouldn’t require downloading an attachment.
+Using `text/plain` with inline encoding improves readability, reduces file size (no base64 bloat), and ensures the log appears in the message body where users expect it, especially important when logs are critical diagnostic information that shouldn't require downloading an attachment.
 
 ## 2026 Comprehensive Guide: Best Practices
 

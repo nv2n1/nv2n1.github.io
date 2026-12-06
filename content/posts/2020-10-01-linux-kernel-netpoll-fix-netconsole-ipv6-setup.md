@@ -14,7 +14,7 @@ The `netconsole` kernel module allows logging kernel messages over the network t
 
 ## The Bug
 
-When configuring netconsole with an IPv6 target address, the netpoll subsystem didn’t properly validate or handle IPv6-specific parameters. This could result in:
+When configuring netconsole with an IPv6 target address, the netpoll subsystem didn't properly validate or handle IPv6-specific parameters. This could result in:
 
 - Kernel warnings about invalid network configurations
 - Netconsole failing to initialize with IPv6 targets
@@ -104,7 +104,7 @@ sudo tail -f /var/log/messages | grep netconsole
 
 ## Netconsole for Kernel Debugging
 
-Netconsole is especially valuable for debugging kernel panics and oops messages that don’t reach disk. Configure it early in boot:
+Netconsole is especially valuable for debugging kernel panics and oops messages that don't reach disk. Configure it early in boot:
 
 ```wp-block-code
 # Add to kernel boot parameters in /etc/default/grub
@@ -142,7 +142,7 @@ uname -r
 grep -r "netpoll_parse_ip\|netconsole_ipv6" /usr/src/linux/
 ```
 
-Most modern distributions include this fix in their kernel updates. If you’re running an older kernel and experiencing netconsole IPv6 issues, upgrading to the latest stable kernel for your distribution should resolve them.
+Most modern distributions include this fix in their kernel updates. If you're running an older kernel and experiencing netconsole IPv6 issues, upgrading to the latest stable kernel for your distribution should resolve them.
 
 ## Netconsole Security Considerations
 
@@ -152,7 +152,7 @@ Netconsole sends kernel messages in **plaintext** over UDP. There is no encrypti
 - Messages can be spoofed or intercepted
 - Never use netconsole across untrusted networks without additional encryption (e.g., a VPN or SSH tunnel)
 
-For secure remote logging, consider using `journalctl --remote` or `rsyslog` with TLS instead of netconsole. Netconsole is best suited for local network debugging scenarios where encryption isn’t required.
+For secure remote logging, consider using `journalctl --remote` or `rsyslog` with TLS instead of netconsole. Netconsole is best suited for local network debugging scenarios where encryption isn't required.
 
 ## Monitoring Netconsole Traffic
 

@@ -10,16 +10,16 @@ canonical: /hp-compaq-bios-crisis-recovery-from-a-failed-bios-flashing/
 url: /hp-compaq-bios-crisis-recovery-from-a-failed-bios-flashing/
 ---
 
-A failed BIOS flash can leave your HP Compaq laptop completely unresponsive: white screen, no boot, just LED blinking. Before declaring it dead, try HP’s built-in crisis recovery mechanism. This procedure has recovered many laptops that appeared permanently bricked.
+A failed BIOS flash can leave your HP Compaq laptop completely unresponsive: white screen, no boot, just LED blinking. Before declaring it dead, try HP's built-in crisis recovery mechanism. This procedure has recovered many laptops that appeared permanently bricked.
 
-The process works even when CMOS corruption prevents normal startup. You’ll need a USB flash drive and a second computer with internet access to download the BIOS image.
+The process works even when CMOS corruption prevents normal startup. You'll need a USB flash drive and a second computer with internet access to download the BIOS image.
 
-## What You’ll Need
+## What You'll Need
 
 - USB flash drive (2GB minimum, FAT16 or FAT32 formatted depending on model)
 - Another computer with internet access
 - Your exact laptop model number (check original documentation or existing BIOS screens if accessible)
-- Correct BIOS image from HP’s website
+- Correct BIOS image from HP's website
 
 ## Prepare the USB Drive
 
@@ -46,7 +46,7 @@ Use File Explorer: right-click the drive → Format → File system: FAT → All
 
 ## Download and Extract the BIOS Image
 
-Visit HP’s support website and search for your exact laptop model. Download the BIOS update file (.exe).
+Visit HP's support website and search for your exact laptop model. Download the BIOS update file (.exe).
 
 Extract the BIOS executable without running the installer. Use 7-Zip, WinRAR, or on Linux:
 
@@ -56,11 +56,11 @@ Extract the BIOS executable without running the installer. Use 7-Zip, WinRAR, or
 
 Locate the `.FD` or `.bin` files inside. These are the actual BIOS images. The filename pattern indicates variants, for example, `306DF15.FD` and `306EF15.FD` represent different CQ35 versions.
 
-If you’re unsure which file matches your model, consult HP’s README within the package or check archived BIOS setup screens documentation. The wrong file can prevent recovery.
+If you're unsure which file matches your model, consult HP's README within the package or check archived BIOS setup screens documentation. The wrong file can prevent recovery.
 
 ## Prepare the USB Drive with BIOS File
 
-Copy the appropriate `.FD` file to the USB drive’s root directory and rename it to match your model code with a `.bin` extension:
+Copy the appropriate `.FD` file to the USB drive's root directory and rename it to match your model code with a `.bin` extension:
 
     306DF15.FD  →  306D.bin
     306EF15.FD  →  306E.bin
@@ -127,7 +127,7 @@ Some HP models use Windows Preinstallation Environment recovery. Check the READM
 
 **Wrong BIOS image:**
 
-- Verify your exact model number from HP’s support page
+- Verify your exact model number from HP's support page
 - Check the BIOS package README for model-to-filename mappings
 - If multiple `.FD` files exist, you may need to try each sequentially
 
@@ -149,9 +149,9 @@ Crisis recovery exists because failed flashes happen. Prevent them:
 
 - Use a stable power source (avoid UPS without pure sine wave)
 - Disable sleep, hibernation, and power-saving features before flashing
-- Ensure the laptop is plugged in and doesn’t timeout
+- Ensure the laptop is plugged in and doesn't timeout
 - Document your current BIOS version before any update
 - Flash BIOS only when battery is fully charged
 - Close unnecessary applications and disable antivirus temporarily
 
-If recovery doesn’t restore the system after multiple attempts with different images and USB drives, contact HP service or a professional technician: the motherboard may have a deeper issue.
+If recovery doesn't restore the system after multiple attempts with different images and USB drives, contact HP service or a professional technician: the motherboard may have a deeper issue.

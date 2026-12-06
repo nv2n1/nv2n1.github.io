@@ -10,9 +10,9 @@ canonical: /setting-up-standalone-local-hadoop/
 url: /setting-up-standalone-local-hadoop/
 ---
 
-Hadoop’s default configuration runs in standalone (local) mode as a single JVM process: no HDFS daemons, no YARN, no distributed overhead. This mode is useful for development, testing MapReduce jobs, and debugging before moving to a clustered deployment. Related Hadoop posts on this site: [configuration pitfalls and tuning lessons](/pitfalls-and-lessons-on-configuing-and-tuning-hadoop/), [default ports](/hadoop-default-ports/), the [Sort benchmark](/simple-sort-benchmark-on-hadoop/), [TeraSort benchmark](/hadoop-terasort-benchmark/), and [setting up a Hadoop 2.x cluster](/hadoop-installation-tutorial-hadoop-2-x/).
+Hadoop's default configuration runs in standalone (local) mode as a single JVM process: no HDFS daemons, no YARN, no distributed overhead. This mode is useful for development, testing MapReduce jobs, and debugging before moving to a clustered deployment. Related Hadoop posts on this site: [configuration pitfalls and tuning lessons](/pitfalls-and-lessons-on-configuing-and-tuning-hadoop/), [default ports](/hadoop-default-ports/), the [Sort benchmark](/simple-sort-benchmark-on-hadoop/), [TeraSort benchmark](/hadoop-terasort-benchmark/), and [setting up a Hadoop 2.x cluster](/hadoop-installation-tutorial-hadoop-2-x/).
 
-For new deployments, evaluate whether you need Hadoop at all. Consider cloud-native alternatives like AWS EMR, Google Dataproc, or Azure HDInsight, which handle infrastructure and scaling. If you’re running Hadoop 3.x+, the improvements in YARN resource management and HDFS reliability make it worth reviewing the latest documentation alongside this guide.
+For new deployments, evaluate whether you need Hadoop at all. Consider cloud-native alternatives like AWS EMR, Google Dataproc, or Azure HDInsight, which handle infrastructure and scaling. If you're running Hadoop 3.x+, the improvements in YARN resource management and HDFS reliability make it worth reviewing the latest documentation alongside this guide.
 
 ## Prerequisites and Installation
 
@@ -111,7 +111,7 @@ cat output-wc/part-r-00000 | head -20
 
 ## Input and Output Handling
 
-In standalone mode, the `file://` URI scheme works for local filesystem paths. Paths are resolved relative to the local machine’s filesystem, not HDFS:
+In standalone mode, the `file://` URI scheme works for local filesystem paths. Paths are resolved relative to the local machine's filesystem, not HDFS:
 
 ``` bash
 # Both work identically in standalone mode:
@@ -128,9 +128,9 @@ Standalone mode has several constraints:
 - Single JVM means no true parallelism across machines or even cores (some parallelism within a single JVM for certain tasks)
 - No HDFS replication or fault tolerance
 - Debugging distributed issues is impossible without moving to a multi-node setup
-- Job performance doesn’t reflect cluster behavior
+- Job performance doesn't reflect cluster behavior
 
-Once you’ve validated your MapReduce logic in standalone mode, move to a fully-distributed Hadoop cluster for production workloads. Start with a 3-node test cluster using the same Hadoop version before scaling to larger deployments.
+Once you've validated your MapReduce logic in standalone mode, move to a fully-distributed Hadoop cluster for production workloads. Start with a 3-node test cluster using the same Hadoop version before scaling to larger deployments.
 
 ## 2026 Comprehensive Guide: Best Practices
 

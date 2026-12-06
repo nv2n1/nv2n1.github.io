@@ -5,7 +5,7 @@ name: "finch"
 section: "1"
 letter: "f"
 url: "/docs/linux/man/1-finch/"
-description: "Finch – A Pimpin’ Penguin console frontend to libpurple. Instant Messaging client."
+description: "Finch – A Pimpin' Penguin console frontend to libpurple. Instant Messaging client."
 ---
 
 <p> Finch &#8211; A Pimpin&#8217; Penguin console frontend to libpurple. Instant Messaging client.</p>

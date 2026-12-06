@@ -10,11 +10,11 @@ canonical: /installing-ms-office-2007-on-linux-using-wine/
 url: /installing-ms-office-2007-on-linux-using-wine/
 ---
 
-If you need to work with Office files (.doc, .docx, .xls, .ppt) on Linux, Wine can run Microsoft Office 2007, though this approach has largely been superseded by cloud-based alternatives and native Linux tools. That said, for specific compatibility requirements, here’s how to set it up.
+If you need to work with Office files (.doc, .docx, .xls, .ppt) on Linux, Wine can run Microsoft Office 2007, though this approach has largely been superseded by cloud-based alternatives and native Linux tools. That said, for specific compatibility requirements, here's how to set it up.
 
 ## Install Wine
 
-First, install Wine. Most distributions now package Wine for both 32-bit and 64-bit architectures. For Office 2007 specifically, you’ll need the 32-bit runtime:
+First, install Wine. Most distributions now package Wine for both 32-bit and 64-bit architectures. For Office 2007 specifically, you'll need the 32-bit runtime:
 
 **On Fedora/RHEL:**
 
@@ -42,7 +42,7 @@ Office 2007 runs better in a 32-bit Wine environment. Create a dedicated prefix:
 WINEARCH=win32 WINEPREFIX=~/.wine-office2007 winecfg
 ```
 
-This creates a new Wine prefix at `~/.wine-office2007` with 32-bit architecture. In the configuration dialog that opens, set the Windows version to “Windows XP Service Pack 3” or “Windows 7” depending on what works best for your Office build.
+This creates a new Wine prefix at `~/.wine-office2007` with 32-bit architecture. In the configuration dialog that opens, set the Windows version to "Windows XP Service Pack 3" or "Windows 7" depending on what works best for your Office build.
 
 ## Install Office 2007
 
@@ -76,7 +76,7 @@ PowerPoint requires a DLL override to function properly. Configure it first:
 WINEPREFIX=~/.wine-office2007 winecfg
 ```
 
-Go to the **Libraries** tab, enter `riched20` in the text field under “New override for library”, click **Add**, then select the `riched20` entry and set it to **native**. Click **Apply** and **OK**.
+Go to the **Libraries** tab, enter `riched20` in the text field under "New override for library", click **Add**, then select the `riched20` entry and set it to **native**. Click **Apply** and **OK**.
 
 Then run PowerPoint:
 
@@ -136,7 +136,7 @@ These avoid the complexity and potential stability issues of running legacy Wind
 
 ## Troubleshooting
 
-**Office won’t start:** Verify your Wine installation is 32-bit compatible. Some systems have library conflicts. Try creating a fresh prefix with a different path.
+**Office won't start:** Verify your Wine installation is 32-bit compatible. Some systems have library conflicts. Try creating a fresh prefix with a different path.
 
 **Fonts look wrong:** Install Windows core fonts:
 
@@ -146,7 +146,7 @@ WINEPREFIX=~/.wine-office2007 winetricks corefonts
 
 **Excel crashes on launch:** Ensure the riched20 override is set to native, not builtin.
 
-**Performance is sluggish:** Disable visual themes and animation in Wine’s graphics settings via `winecfg`.
+**Performance is sluggish:** Disable visual themes and animation in Wine's graphics settings via `winecfg`.
 
 ## 2026 Best Practices and Advanced Techniques
 

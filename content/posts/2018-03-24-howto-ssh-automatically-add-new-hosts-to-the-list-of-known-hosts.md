@@ -14,7 +14,7 @@ When managing many systems, manually confirming host keys for each new connectio
 
 ## The Risk Trade-off
 
-Before implementing this, understand what you’re doing: disabling strict host key checking opens you to man-in-the-middle attacks. Only use this in trusted networks where you control the network infrastructure. For production access to critical systems, keep `StrictHostKeyChecking` enabled.
+Before implementing this, understand what you're doing: disabling strict host key checking opens you to man-in-the-middle attacks. Only use this in trusted networks where you control the network infrastructure. For production access to critical systems, keep `StrictHostKeyChecking` enabled.
 
 ## Method 1: Per-Command Option
 
@@ -30,7 +30,7 @@ The `UserKnownHostsFile=/dev/null` variant discards the key entirely (useful for
 ssh -o StrictHostKeyChecking=accept-new username@host
 ```
 
-The `accept-new` option (available in OpenSSH 7.6+) automatically adds the host key only if it’s new, but still rejects keys that changed: a safer middle ground than disabling checks entirely.
+The `accept-new` option (available in OpenSSH 7.6+) automatically adds the host key only if it's new, but still rejects keys that changed: a safer middle ground than disabling checks entirely.
 
 ## Method 2: SSH Config File
 

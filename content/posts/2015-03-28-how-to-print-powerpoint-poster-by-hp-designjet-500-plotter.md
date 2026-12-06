@@ -22,7 +22,7 @@ The DesignJet 500 accepts roll media up to 36″ wide. For a 24″ × 36″ post
 - **Print time**: 15–25 minutes at high quality
 - **Media types supported**: Bond, coated, matte, glossy, fabric, vinyl
 
-The roll width is your hard constraint: you can’t print wider than what’s loaded, and you must account for this in your document setup.
+The roll width is your hard constraint: you can't print wider than what's loaded, and you must account for this in your document setup.
 
 ## Preparing Your Document
 
@@ -30,7 +30,7 @@ Before touching printer settings, ensure your PowerPoint slide is sized correctl
 
 1.  Go to **Design** → **Slide Size** (or **Page Setup** in older versions)
 2.  Set custom dimensions to 24″ × 36″
-3.  Review the slide in **Normal** or **Outline** view to verify text and images aren’t clustered at the edges
+3.  Review the slide in **Normal** or **Outline** view to verify text and images aren't clustered at the edges
 4.  Leave at least 0.25″ margins on all sides to account for plotter edge handling
 
 ## Configuring the Plotter
@@ -45,7 +45,7 @@ Before touching printer settings, ensure your PowerPoint slide is sized correctl
 
 In the printer properties dialog:
 
-- **Paper size**: Select “36 × 48 Roll” or the equivalent option for your roll width
+- **Paper size**: Select "36 × 48 Roll" or the equivalent option for your roll width
 - **Orientation**: Choose **Portrait**
 - **Rotation**: Enable **Rotate 90 degrees**
 
@@ -71,20 +71,20 @@ Choose settings based on your use case:
 
 Before printing, confirm the physical roll loaded in the DesignJet matches your settings:
 
-1.  Check the plotter’s **control panel** or **embedded web interface** (usually accessible at `http://<plotter-ip>`)
+1.  Check the plotter's **control panel** or **embedded web interface** (usually accessible at `http://<plotter-ip>`)
 2.  Verify the roll width is set to 36″
 3.  Confirm the media type matches your printer properties selection
 4.  Check for any **jam indicators** or **media errors**
 
 ### Step 5: Print
 
-Click **OK** and monitor the plotter’s progress. Large-format prints typically take 15–25 minutes depending on image complexity and quality settings.
+Click **OK** and monitor the plotter's progress. Large-format prints typically take 15–25 minutes depending on image complexity and quality settings.
 
 ## Troubleshooting
 
 **Poster prints rotated incorrectly**
 
-- Re-enable “Rotate 90 degrees” in orientation settings
+- Re-enable "Rotate 90 degrees" in orientation settings
 - If the option is disabled, try selecting a different paper size, then revert to 36 × 48 Roll
 
 **Poster gets cut off or scales unexpectedly**
@@ -97,14 +97,14 @@ Click **OK** and monitor the plotter’s progress. Large-format prints typically
 
 - Increase print quality from Normal to Best
 - Verify media type in printer properties matches the loaded roll
-- Run the plotter’s **color calibration** routine via its control panel or web interface
+- Run the plotter's **color calibration** routine via its control panel or web interface
 - Clean the print head: access maintenance via the control panel (typically under **Tools** → **Maintenance**)
 
 **Plotter fails to feed media or produces jams**
 
 - Ensure the roll is properly seated in both spindle holders
 - Adjust the media guides to align with the 36″ roll width: guides too tight or loose will cause misfeeds
-- Check the plotter’s error log via its web interface for specific fault codes
+- Check the plotter's error log via its web interface for specific fault codes
 - Manually advance a small amount of media to clear potential jams before restarting
 
 **Print quality degrades over time**

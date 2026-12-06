@@ -10,12 +10,12 @@ description: "llvm-strip – object stripping tool"
 
 <p> llvm-strip &#8211; object stripping tool </p>
 <h2>SYNOPSIS</h2>
-<p> <code>llvm-strip</code> [<i>options</i>] <i>inputs…</i></p>
+<p> <code>llvm-strip</code> [<i>options</i>] <i>inputs...</i></p>
 <h2>DESCRIPTION</h2>
 <p> <code>llvm-strip</code> is a tool to strip sections and symbols from object files. If no other stripping or remove options are specified, <i>&#8211;strip-all</i> will be enabled. </p>
-<p> By default, the input files are modified in-place. If “-” is specified for the input file, the input is read from the program’s standard input stream. </p>
+<p> By default, the input files are modified in-place. If "-" is specified for the input file, the input is read from the program's standard input stream. </p>
 <p> If the input is an archive, any requested operations will be applied to each archive member individually. </p>
-<p> The tool is still in active development, but in most scenarios it works as a drop-in replacement for GNU’s <code>strip</code>.</p>
+<p> The tool is still in active development, but in most scenarios it works as a drop-in replacement for GNU's <code>strip</code>.</p>
 <h2>GENERIC AND CROSS-PLATFORM OPTIONS</h2>
 <p> The following options are either agnostic of the file format, or apply to multiple file formats.</p>
 <dl>
@@ -36,7 +36,7 @@ description: "llvm-strip – object stripping tool"
 <dt><code>&#8211;remove-section &lt;section&gt;, -R</code></dt>
 <dd> Remove the specified section from the output. Can be specified multiple times to remove multiple sections simultaneously.</dd>
 <dt><code>&#8211;strip-all-gnu</code></dt>
-<dd> Remove all symbols, debug sections and relocations from the output. This option is equivalent to GNU <code>strip</code>’s <code>&#8211;strip-all</code> switch.</dd>
+<dd> Remove all symbols, debug sections and relocations from the output. This option is equivalent to GNU <code>strip</code>'s <code>&#8211;strip-all</code> switch.</dd>
 <dt><code>&#8211;strip-all, -s</code></dt>
 <dd> For ELF objects, remove from the output all symbols and non-alloc sections not within segments, except for .gnu.warning, .ARM.attribute sections and the section name table. </dd>
 <p> For COFF objects, remove all symbols, debug sections, and relocations from the output.</p>
@@ -125,7 +125,7 @@ description: "llvm-strip – object stripping tool"
 </tr>
 </table>
 <p></center> </p>
-<p> Additionally, starting a wildcard with ‘!’ will prevent a match, even if another flag matches. For example <code>-w -N &#8216;*&#8217; -N &#8216;!x&#8217;</code> will strip all symbols except for <code>x</code>. </p>
+<p> Additionally, starting a wildcard with '!' will prevent a match, even if another flag matches. For example <code>-w -N &#8216;*&#8217; -N &#8216;!x&#8217;</code> will strip all symbols except for <code>x</code>. </p>
 <p> The order of wildcards does not matter. For example, <code>-w -N &#8216;*&#8217; -N &#8216;!x&#8217;</code> is the same as <code>-w -N &#8216;!x&#8217; -N &#8216;*&#8217;</code>.</p>
 <dt><code>@&lt;FILE&gt;</code></dt>
 <dd> Read command-line options and commands from response file <i>&lt;FILE&gt;</i>.</dd></dl>
@@ -140,7 +140,7 @@ description: "llvm-strip – object stripping tool"
 <dt><code>&#8211;allow-broken-links</code></dt>
 <dd> Allow <code>llvm-strip</code> to remove sections even if it would leave invalid section references. Any invalid sh_link fields will be set to zero.</dd>
 <dt><code>&#8211;discard-locals, -X</code></dt>
-<dd> Remove local symbols starting with “.L” from the output.</dd>
+<dd> Remove local symbols starting with ".L" from the output.</dd>
 <dt><code>&#8211;keep-file-symbols</code></dt>
 <dd> Keep symbols of type <i>STT_FILE</i>, even if they would otherwise be stripped.</dd>
 <dt><code>&#8211;keep-section &lt;section&gt;</code></dt>

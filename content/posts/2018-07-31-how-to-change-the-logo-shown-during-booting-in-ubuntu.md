@@ -30,7 +30,7 @@ Common Ubuntu themes include `plymouth-theme-ubuntu-logo`, `plymouth-theme-ubunt
 
 ## Install additional themes
 
-If the default themes don’t suit you, install alternatives:
+If the default themes don't suit you, install alternatives:
 
 ``` bash
 sudo apt install plymouth-theme-ubuntu-text
@@ -110,7 +110,7 @@ ls -l /etc/alternatives/default.plymouth
 
 ## Troubleshooting
 
-**Theme doesn’t appear on boot:**
+**Theme doesn't appear on boot:**
 
 Verify the theme package is installed:
 
@@ -118,7 +118,7 @@ Verify the theme package is installed:
 apt list --installed | grep plymouth-theme-NAME
 ```
 
-If it’s not there, reinstall it and regenerate the initramfs again. Double-check that `update-initramfs -u` completed without errors.
+If it's not there, reinstall it and regenerate the initramfs again. Double-check that `update-initramfs -u` completed without errors.
 
 **Black screen during boot:**
 
@@ -128,9 +128,9 @@ The splash screen may fail to initialize, though this rarely affects functionali
 dmesg | grep -i plymouth
 ```
 
-Some custom themes have broken dependencies. Try an official Ubuntu theme instead. If you’re on a fresh system, this usually resolves itself on the next boot cycle.
+Some custom themes have broken dependencies. Try an official Ubuntu theme instead. If you're on a fresh system, this usually resolves itself on the next boot cycle.
 
-**Changes don’t take effect:**
+**Changes don't take effect:**
 
 Confirm you ran `update-initramfs -u` after selecting the new theme. Verify the symlink points to the correct theme:
 
@@ -169,4 +169,4 @@ sudo update-alternatives --set default.plymouth /usr/share/plymouth/themes/my-cu
 sudo update-initramfs -u
 ```
 
-Custom theming requires familiarity with Plymouth’s structure and is only necessary if standard themes don’t meet your needs. Study an existing theme before building from scratch.
+Custom theming requires familiarity with Plymouth's structure and is only necessary if standard themes don't meet your needs. Study an existing theme before building from scratch.

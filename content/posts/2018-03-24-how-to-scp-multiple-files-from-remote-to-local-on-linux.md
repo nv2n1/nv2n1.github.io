@@ -10,7 +10,7 @@ canonical: /how-to-scp-multiple-files-from-remote-to-local-on-linux/
 url: /how-to-scp-multiple-files-from-remote-to-local-on-linux/
 ---
 
-The scp command handles multiple files efficiently, whether you’re pushing to a remote server or pulling from one. Here are the practical approaches for copying multiple files from remote to local.
+The scp command handles multiple files efficiently, whether you're pushing to a remote server or pulling from one. Here are the practical approaches for copying multiple files from remote to local.
 
 ### Brace Expansion
 

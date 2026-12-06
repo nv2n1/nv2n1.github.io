@@ -116,7 +116,7 @@ cat /etc/iproute2/rt_tables
 
 ## Adding runtime-only routes
 
-For temporary routes that don’t survive reboot, use `ip route`:
+For temporary routes that don't survive reboot, use `ip route`:
 
 ``` bash
 sudo ip route add 10.1.1.0/24 via 192.168.1.1
@@ -127,7 +127,7 @@ These disappear after reboot unless persisted through the appropriate configurat
 
 ## Key differences from iptables
 
-Unlike firewall rules (iptables/nftables), routing table entries aren’t typically stored in a single dedicated dump file like `/etc/sysconfig/iptables`. Instead, they’re defined as part of network interface configuration, allowing routes to be associated with specific connections and applied conditionally based on network state.
+Unlike firewall rules (iptables/nftables), routing table entries aren't typically stored in a single dedicated dump file like `/etc/sysconfig/iptables`. Instead, they're defined as part of network interface configuration, allowing routes to be associated with specific connections and applied conditionally based on network state.
 
 ## Related Linux Commands
 

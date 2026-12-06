@@ -4,7 +4,7 @@ name: "nanl"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-nanl/"
-description: "nan, nanf, nanl – return ‘Not a Number’"
+description: "nan, nanf, nanl – return 'Not a Number'"
 ---
 
 <p>nan, nanf, nanl &#8211; return &#8216;Not a Number&#8217; </p>

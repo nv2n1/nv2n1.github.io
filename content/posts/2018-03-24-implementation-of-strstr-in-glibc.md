@@ -42,7 +42,7 @@ If the needle is only one character, `strchr()` has already solved the problem. 
 
 ## The Two-Way Algorithm
 
-For longer needles, glibc switches to the Two-Way algorithm, which has O(n + m) time complexity and O(1) space complexity. The algorithm doesn’t require preprocessing like KMP or Boyer-Moore, making it ideal for general-purpose string searching.
+For longer needles, glibc switches to the Two-Way algorithm, which has O(n + m) time complexity and O(1) space complexity. The algorithm doesn't require preprocessing like KMP or Boyer-Moore, making it ideal for general-purpose string searching.
 
 The implementation splits into two variants based on needle length:
 
@@ -53,13 +53,13 @@ Both are implemented in `string/str-two-way.h` and use the same underlying Two-W
 
 ## When to Care About This
 
-Understanding glibc’s approach matters when:
+Understanding glibc's approach matters when:
 
 - **Profiling shows `strstr()` is slow**: The Two-Way algorithm is good but not optimal for all patterns. Algorithms like Boyer-Moore-Horspool can be faster on specific workloads (long needles with low match probability).
 - **You need predictable performance**: Two-Way has consistent O(n + m) behavior, unlike naive algorithms that degrade to O(n\*m) on worst-case patterns.
-- **Porting string search to embedded systems**: glibc’s approach is memory-efficient and doesn’t require preprocessing tables.
+- **Porting string search to embedded systems**: glibc's approach is memory-efficient and doesn't require preprocessing tables.
 
-For most Linux sysadmin and application tasks, glibc’s `strstr()` is sufficient and well-tuned. Only optimize if profiling identifies it as a bottleneck.
+For most Linux sysadmin and application tasks, glibc's `strstr()` is sufficient and well-tuned. Only optimize if profiling identifies it as a bottleneck.
 
 ## 2026 Best Practices and Advanced Techniques
 

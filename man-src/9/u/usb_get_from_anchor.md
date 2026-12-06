@@ -4,7 +4,7 @@ name: "usb_get_from_anchor"
 section: "9"
 letter: "u"
 url: "/docs/linux/man/9-usb_get_from_anchor/"
-description: "usb_get_from_anchor – get an anchor’s oldest urb"
+description: "usb_get_from_anchor – get an anchor's oldest urb"
 ---
 
 <p>usb_get_from_anchor &#8211; get an anchor&#8217;s oldest urb</p>

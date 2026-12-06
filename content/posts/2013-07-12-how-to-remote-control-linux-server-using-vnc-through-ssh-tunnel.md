@@ -62,7 +62,7 @@ brew install tigervnc-viewer
 
 ### Step 1: Create SSH Tunnel with Port Forwarding
 
-The SSH tunnel forwards a local port to the remote VNC server. Here’s the command:
+The SSH tunnel forwards a local port to the remote VNC server. Here's the command:
 
 ``` bash
 ssh -L 5901:localhost:5901 username@remote-server.com
@@ -94,7 +94,7 @@ SSH to the remote server separately (or in another terminal if not using `-N`):
 ssh username@remote-server.com
 ```
 
-Set a VNC password if you haven’t already:
+Set a VNC password if you haven't already:
 
 ``` bash
 vncpasswd
@@ -194,7 +194,7 @@ sudo systemctl start vncserver@1
 - **SSH keys:** Use SSH key authentication instead of passwords for better security
 - **Firewall:** Never expose VNC ports directly; always use SSH tunneling
 - **VNC password:** Set a strong password with `vncpasswd`
-- **Display permissions:** VNC displays inherit user permissions; don’t run as root unless necessary
+- **Display permissions:** VNC displays inherit user permissions; don't run as root unless necessary
 
 ## Troubleshooting
 

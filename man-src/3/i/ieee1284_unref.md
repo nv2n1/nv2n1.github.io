@@ -5,7 +5,7 @@ name: "ieee1284_unref"
 section: "3"
 letter: "i"
 url: "/docs/linux/man/3-ieee1284_unref/"
-description: "ieee1284_ref, ieee1284_unref – modify a port’s reference count"
+description: "ieee1284_ref, ieee1284_unref – modify a port's reference count"
 ---
 
 <p> ieee1284_ref, ieee1284_unref &#8211; modify a port&#8217;s reference count </p>

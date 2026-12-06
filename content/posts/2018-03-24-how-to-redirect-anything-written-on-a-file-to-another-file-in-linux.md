@@ -20,7 +20,7 @@ The `tee` command duplicates standard input to both stdout and one or more files
 echo "hello" | tee a.txt b.txt c.txt
 ```
 
-This writes “hello” to all three files. If files exist and you want to append instead of overwrite:
+This writes "hello" to all three files. If files exist and you want to append instead of overwrite:
 
 ``` bash
 echo "hello" | tee -a a.txt b.txt c.txt
@@ -99,7 +99,7 @@ rm fifo_a fifo_b
 - **tail -f**: Best for log aggregation
 - **strace**: Only when you need system-level interception
 
-Choose based on whether you’re redirecting command output, monitoring file changes, or aggregating logs. For most cases, `tee` with multiple file arguments or piping through `tee -a` provides the simplest solution.
+Choose based on whether you're redirecting command output, monitoring file changes, or aggregating logs. For most cases, `tee` with multiple file arguments or piping through `tee -a` provides the simplest solution.
 
 ## 2026 Best Practices and Advanced Techniques
 

@@ -4,7 +4,7 @@ name: "zzip_get_default_io"
 section: "3"
 letter: "z"
 url: "/docs/linux/man/3-zzip_get_default_io/"
-description: "zzip_init_io, zzip_get_default_io – …"
+description: "zzip_init_io, zzip_get_default_io – ..."
 ---
 
 <p>zzip_init_io, zzip_get_default_io &#8211; &#8230;</p>

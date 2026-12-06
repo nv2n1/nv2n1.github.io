@@ -44,7 +44,7 @@ description: "guestfs-building – How to build libguestfs from source"
 <dl>
 <dt><i>appliance/packagelist.in</i></dt>
 <dd> Install as many package names found in this file as possible. (It is not strictly required to install all of them). </dd>
-<p> <i>Note</i>: If you build libguestfs followed by installing appliance packages, the build will not pick them up automatically, even if you do <tt>&quot;make clean&quot;</tt>. You have to do this command to clean the old supermin appliance and force a new one to be prepared: </p>
+<p> <i>Note</i>: If you build libguestfs followed by installing appliance packages, the build will not pick them up automatically, even if you do <tt>&quot;make clean&quot;</tt>. You have to do this command to clean the old supermin appliance and force a new one to be prepared: </p>
 <pre>
  make -C appliance clean-supermin-appliance
 </pre>
@@ -114,7 +114,7 @@ description: "guestfs-building – How to build libguestfs from source"
 <dt>xmllint</dt>
 <dd> Optional. Used only for tests.</dd>
 <dt>libconfig</dt>
-<dd> Optional. Used to parse libguestfs’s own config files, eg. <i>/etc/libguestfs-tools.conf</i>.</dd>
+<dd> Optional. Used to parse libguestfs's own config files, eg. <i>/etc/libguestfs-tools.conf</i>.</dd>
 <dt>libselinux</dt>
 <dd> Optional. Used by the libvirt backend to securely confine the appliance (sVirt).</dd>
 <dt>Berkeley DB utils (db_dump, db_load, etc)</dt>
@@ -159,7 +159,7 @@ description: "guestfs-building – How to build libguestfs from source"
 <dt>Gtk ≥ 2.24, or 3</dt>
 <dd> Optional. </dd>
 <p> Used by the virt-p2v graphical user interface. </p>
-<p> Either Gtk 2 or Gtk 3 can be used. If you want to select a specific version of Gtk, use <tt>&quot;./configure --with-gtk=2&quot;</tt> or <tt>&quot;./configure --with-gtk=3&quot;</tt>.</p>
+<p> Either Gtk 2 or Gtk 3 can be used. If you want to select a specific version of Gtk, use <tt>&quot;./configure --with-gtk=2&quot;</tt> or <tt>&quot;./configure --with-gtk=3&quot;</tt>.</p>
 <dt>D-Bus</dt>
 <dd> Optional. </dd>
 <p> If the D-Bus low level C API is available, virt-p2v can send a D-Bus message to logind to inhibit power saving (sleep, suspend, etc) during P2V conversions. </p>
@@ -317,7 +317,7 @@ description: "guestfs-building – How to build libguestfs from source"
  # Skip this test, it is broken.
  export SKIP_TEST_BTRFS_FSCK=1
 </pre>
-<p> Note that <i>localenv</i> is included by the top Makefile (so it’s a Makefile fragment). But if it is also sourced by your <i>localconfigure</i> script then it is used as a shell script.</p>
+<p> Note that <i>localenv</i> is included by the top Makefile (so it's a Makefile fragment). But if it is also sourced by your <i>localconfigure</i> script then it is used as a shell script.</p>
 <h2>SELECTED ./configure SETTINGS</h2>
 <p> There are many <tt>&quot;./configure&quot;</tt> options. Use: </p>
 <pre>
@@ -354,7 +354,7 @@ description: "guestfs-building – How to build libguestfs from source"
 <dt><code>&#8211;disable-gnulib-tests</code></dt>
 <dd> On some platforms the GNUlib test suite can be flaky. This disables it, since errors in the GNUlib test suite are often not important.</dd>
 <dt><code>&#8211;disable-static</code></dt>
-<dd> Don’t build a static linked version of the libguestfs library.</dd>
+<dd> Don't build a static linked version of the libguestfs library.</dd>
 <dt><code>&#8211;enable-install-daemon</code></dt>
 <dd> Normally <code>guestfsd</code>(8) is not installed by <tt>&quot;make install&quot;</tt>, since that wouldn&#8217;t be useful (instead it is &#8220;installed&#8221; inside the supermin appliance). However if packagers are building &#8220;libguestfs live&#8221; then they should use this option.</dd>
 <dt><code>&#8211;enable-werror</code></dt>

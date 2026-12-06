@@ -10,7 +10,7 @@ canonical: /how-to-make-the-rpcbind-service-auto-start-in-systemd-on-linux/
 url: /how-to-make-the-rpcbind-service-auto-start-in-systemd-on-linux/
 ---
 
-The standard `systemctl enable` command should work for rpcbind.service, but if you’re seeing it fail to start after reboot, there are several approaches to troubleshoot and fix the issue.
+The standard `systemctl enable` command should work for rpcbind.service, but if you're seeing it fail to start after reboot, there are several approaches to troubleshoot and fix the issue.
 
 ## Check the Current State
 
@@ -21,7 +21,7 @@ systemctl status rpcbind.service
 systemctl is-enabled rpcbind.service
 ```
 
-If `is-enabled` returns `disabled`, the service wasn’t properly enabled. Check for any error messages in the status output.
+If `is-enabled` returns `disabled`, the service wasn't properly enabled. Check for any error messages in the status output.
 
 ## Enable the Service
 
@@ -40,7 +40,7 @@ systemctl status rpcbind.service
 
 ## Force Dependencies with add-wants
 
-If `systemctl enable` doesn’t work or the service has dependency issues, you can explicitly add it as a “wanted” dependency to multi-user.target:
+If `systemctl enable` doesn't work or the service has dependency issues, you can explicitly add it as a "wanted" dependency to multi-user.target:
 
 ``` bash
 systemctl add-wants multi-user.target rpcbind.service

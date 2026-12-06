@@ -12,7 +12,7 @@ url: /how-to-escape-the-xml-cdata-section-ending-sequence/
 
 In XML, CDATA (Character Data) sections let you include text without worrying about XML special characters. Everything inside `<![CDATA[` and `]]>` is treated as literal text: no parsing, no entity references. This is useful for embedding code snippets, scripts, or any content with lots of `<`, `>`, or `&` characters.
 
-The catch: you can’t include the sequence `]]>` inside a CDATA section because that’s what closes it. If your data contains `]]>`, the parser will terminate the CDATA early, breaking your XML.
+The catch: you can't include the sequence `]]>` inside a CDATA section because that's what closes it. If your data contains `]]>`, the parser will terminate the CDATA early, breaking your XML.
 
 ## Splitting CDATA Sections
 
@@ -32,7 +32,7 @@ The parser sees this as two consecutive CDATA sections with a single `>` between
 
 ## Practical Example
 
-If you’re storing JavaScript or code that contains `]]>`:
+If you're storing JavaScript or code that contains `]]>`:
 
 ``` xml
 <script>
@@ -118,7 +118,7 @@ xmllint --format --noout your_file.xml
 
 ## Context: Why This Matters Less Now
 
-XML remains entrenched in enterprise environments (SOAP APIs, SVG, Office Open XML), but for new projects, JSON dominates. If you’re designing a new API or configuration format, JSON’s simplicity avoids these escaping headaches entirely.
+XML remains entrenched in enterprise environments (SOAP APIs, SVG, Office Open XML), but for new projects, JSON dominates. If you're designing a new API or configuration format, JSON's simplicity avoids these escaping headaches entirely.
 
 That said, when you do encounter XML, using a parser library is non-negotiable. Hand-rolled XML parsing and generation is a security risk and rarely necessary with modern tools.
 

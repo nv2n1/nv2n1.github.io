@@ -20,7 +20,7 @@ Online extension requires the `resize_inode` option enabled on your ext4 filesys
 tune2fs -l /dev/vg/lv_home | grep resize_inode
 ```
 
-If the output shows `Filesystem features: ... resize_inode`, you’re good. If not, you’ll need to unmount the filesystem and enable it:
+If the output shows `Filesystem features: ... resize_inode`, you're good. If not, you'll need to unmount the filesystem and enable it:
 
 ``` bash
 tune2fs -O resize_inode /dev/vg/lv_home
@@ -30,7 +30,7 @@ Replace `/dev/vg/lv_home` with your actual logical volume path. Always back up c
 
 ## Example Scenario
 
-We’ll extend a volume group named `vg` with logical volume `lv_home` (mounted at `/home`) using a new 1TB drive `/dev/sdb`.
+We'll extend a volume group named `vg` with logical volume `lv_home` (mounted at `/home`) using a new 1TB drive `/dev/sdb`.
 
 ## Step 1: Partition the New Drive
 
@@ -134,22 +134,22 @@ Always run `e2fsck` before shrinking. Data loss is possible if the filesystem co
 
 ## Common Issues
 
-**“Physical volume /dev/sdb1 not found”**
+**"Physical volume /dev/sdb1 not found"**
 
 Verify the partition exists with `fdisk -l /dev/sdb` and ensure you ran `pvcreate /dev/sdb1`.
 
-**“Resize failed: Filesystem has unsupported features”**
+**"Resize failed: Filesystem has unsupported features"**
 
-Check features with `tune2fs -l /dev/vg/lv_home`. Some older kernels don’t support online resizing of certain ext4 features. Update your kernel or unmount and resize offline with `resize2fs`.
+Check features with `tune2fs -l /dev/vg/lv_home`. Some older kernels don't support online resizing of certain ext4 features. Update your kernel or unmount and resize offline with `resize2fs`.
 
-**“No space left on device” during resize2fs**
+**"No space left on device" during resize2fs**
 
 The volume group lacks free space. Verify with `vgdisplay` that the physical volume was added and the free space is available.
 
-**Logical volume won’t extend**
+**Logical volume won't extend**
 
 Confirm the physical volume is initialized with `pvdisplay /dev/sdb1`. If missing, run `pvcreate /dev/sdb1` again.
 
 ## When to Consider Alternatives
 
-For new systems, `btrfs` or `XFS` with LVM offer more flexible online management and better tooling. `ext4` remains battle-tested and widely deployed, making this workflow reliable for production systems. If you’re managing many volumes, `thin provisioning` with LVM can reduce manual resizing overhead.
+For new systems, `btrfs` or `XFS` with LVM offer more flexible online management and better tooling. `ext4` remains battle-tested and widely deployed, making this workflow reliable for production systems. If you're managing many volumes, `thin provisioning` with LVM can reduce manual resizing overhead.

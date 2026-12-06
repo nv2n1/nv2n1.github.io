@@ -10,7 +10,7 @@ canonical: /locking-iphone-screen-rotation/
 url: /locking-iphone-screen-rotation/
 ---
 
-iPhone’s automatic screen rotation is useful most of the time, but it gets annoying when you’re reading in bed, watching video in a fixed orientation, or using apps that work better in portrait mode. iOS gives you straightforward ways to lock rotation when you need it.
+iPhone's automatic screen rotation is useful most of the time, but it gets annoying when you're reading in bed, watching video in a fixed orientation, or using apps that work better in portrait mode. iOS gives you straightforward ways to lock rotation when you need it.
 
 ## Quick Lock Through Control Center
 
@@ -26,32 +26,32 @@ The lock applies device-wide, not per-app. Some apps like video players and game
 
 ## For Older iOS Versions
 
-If you’re still on iOS 11-15, the process is identical: swipe for Control Center and tap the orientation lock icon. Versions before iOS 11 accessed it differently through the app switcher, but these are out of support and should be upgraded.
+If you're still on iOS 11-15, the process is identical: swipe for Control Center and tap the orientation lock icon. Versions before iOS 11 accessed it differently through the app switcher, but these are out of support and should be upgraded.
 
 ## App-Specific Orientation Control
 
-If you want finer control than a global lock, some apps let you configure orientation preferences in their own settings. Check the app’s settings menu: this is more reliable than relying on accessibility features for app-specific behavior.
+If you want finer control than a global lock, some apps let you configure orientation preferences in their own settings. Check the app's settings menu: this is more reliable than relying on accessibility features for app-specific behavior.
 
 Go to **Settings \> Accessibility \> Display & Text Size** if you want to adjust motion-related settings that might affect how apps handle rotation, though this is more about reducing animation than orientation control itself.
 
 ## Troubleshooting
 
-**Control Center won’t respond to the lock tap:**
+**Control Center won't respond to the lock tap:**
 
-- Verify Control Center is enabled: Settings \> Control Center \> make sure “Portrait Orientation Lock” is listed and available
+- Verify Control Center is enabled: Settings \> Control Center \> make sure "Portrait Orientation Lock" is listed and available
 - Close Control Center and try again
 - Restart the device if the icon remains unresponsive
 
 **The orientation still changes despite enabling the lock:**
 
-- Some full-screen apps genuinely override this setting: it’s by design. Games and video players are common examples
+- Some full-screen apps genuinely override this setting: it's by design. Games and video players are common examples
 - Check if you enabled the lock correctly; the icon should remain highlighted in Control Center
-- Verify you’re tapping the Portrait Orientation Lock icon, not another Control Center button
+- Verify you're tapping the Portrait Orientation Lock icon, not another Control Center button
 
-**Status bar indicator isn’t visible:**
+**Status bar indicator isn't visible:**
 
 - Older iOS versions showed a small lock icon in the status bar when active. Newer versions rely on the Control Center icon staying highlighted instead
-- The lock is still working even if you don’t see a status bar indicator
+- The lock is still working even if you don't see a status bar indicator
 
 ## When to Use Orientation Lock
 
@@ -62,7 +62,7 @@ Go to **Settings \> Accessibility \> Display & Text Size** if you want to adjust
 - Apps with poor landscape UI
 - Preventing accidental rotation during specific tasks
 
-If you find yourself toggling it frequently, consider whether an app’s own settings offer per-app orientation control instead: many modern apps include this directly rather than relying on the system-wide lock.
+If you find yourself toggling it frequently, consider whether an app's own settings offer per-app orientation control instead: many modern apps include this directly rather than relying on the system-wide lock.
 
 ## 2026 Comprehensive Guide: Best Practices
 

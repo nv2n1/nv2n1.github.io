@@ -70,7 +70,7 @@ opam upgrade                 # Upgrade all installed packages
 
 ## OCaml Version Switching
 
-OPAM tracks OCaml compiler versions as “switches.” This allows you to maintain multiple isolated OCaml environments:
+OPAM tracks OCaml compiler versions as "switches." This allows you to maintain multiple isolated OCaml environments:
 
 ``` bash
 opam switch list             # Show available OCaml versions
@@ -79,7 +79,7 @@ opam switch 5.1.1            # Activate a switch
 eval $(opam env)             # Load the switch environment
 ```
 
-Each switch is independent: packages installed in one switch don’t affect others. This is useful for testing across compiler versions or maintaining legacy projects.
+Each switch is independent: packages installed in one switch don't affect others. This is useful for testing across compiler versions or maintaining legacy projects.
 
 ## Dune: The Build System
 
@@ -93,7 +93,7 @@ Dune handles compilation, linking, and testing. Create a `dune-project` file in 
 
 ## Opam Monorepos and Workspaces
 
-For projects with multiple interdependent packages, use OPAM’s monorepo workflow:
+For projects with multiple interdependent packages, use OPAM's monorepo workflow:
 
 ``` bash
 opam pin add PACKAGE /path/to/local/package
@@ -127,7 +127,7 @@ opam init --reinit
 opam switch create 5.1.1  # Choose your desired compiler version
 ```
 
-Check OPAM’s status with:
+Check OPAM's status with:
 
 ``` bash
 opam switch show            # Current active switch

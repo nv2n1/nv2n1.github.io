@@ -10,7 +10,7 @@ canonical: /how-to-change-number-of-replications-of-certain-files-in-hdfs/
 url: /how-to-change-number-of-replications-of-certain-files-in-hdfs/
 ---
 
-HDFS uses the `dfs.replication` property in `hdfs-site.xml` to set a global default replication factor for all blocks. However, you can override this on a per-file or per-directory basis using the `hdfs dfs -setrep` command: useful for frequently accessed “hot” files that need higher availability. To audit the cluster for under-replicated files, see [finding all files with replication factor 1](/how-to-find-out-all-files-with-replication-factor-1-in-hdfs/).
+HDFS uses the `dfs.replication` property in `hdfs-site.xml` to set a global default replication factor for all blocks. However, you can override this on a per-file or per-directory basis using the `hdfs dfs -setrep` command: useful for frequently accessed "hot" files that need higher availability. To audit the cluster for under-replicated files, see [finding all files with replication factor 1](/how-to-find-out-all-files-with-replication-factor-1-in-hdfs/).
 
 ## Basic syntax
 
@@ -40,7 +40,7 @@ The `-R` flag enables recursive mode. All files under `/path/to/dir/` and its su
 
 ## Important considerations
 
-**Wait time with -w flag**: The `-w` flag can take a considerable amount of time if you’re replicating large files or many files at once. The NameNode needs to send block replication commands to DataNodes, and those nodes need to copy the blocks across the network. Monitor your NameNode logs if operations hang unexpectedly.
+**Wait time with -w flag**: The `-w` flag can take a considerable amount of time if you're replicating large files or many files at once. The NameNode needs to send block replication commands to DataNodes, and those nodes need to copy the blocks across the network. Monitor your NameNode logs if operations hang unexpectedly.
 
 **Reducing replication**: You can also lower the replication factor with `setrep`. When you reduce replicas, HDFS will delete excess copies, freeing up cluster storage. For example:
 
@@ -48,7 +48,7 @@ The `-R` flag enables recursive mode. All files under `/path/to/dir/` and its su
 hdfs dfs -setrep -w 2 /path/to/file
 ```
 
-**No impact on existing blocks**: The replication factor change only affects new blocks or when blocks are re-replicated. Existing block placements won’t immediately change: they’ll be adjusted when blocks are read, written, or undergo normal rebalancing.
+**No impact on existing blocks**: The replication factor change only affects new blocks or when blocks are re-replicated. Existing block placements won't immediately change: they'll be adjusted when blocks are read, written, or undergo normal rebalancing.
 
 **Checking current replication**: View the current replication factor of a file with:
 
@@ -58,7 +58,7 @@ hdfs dfs -stat %r /path/to/file
 
 ## Practical example
 
-Suppose you have a frequently queried Hive table that’s accessed by 50+ analytic jobs daily. Increase its replication to improve read throughput:
+Suppose you have a frequently queried Hive table that's accessed by 50+ analytic jobs daily. Increase its replication to improve read throughput:
 
 ``` bash
 hdfs dfs -setrep -w 5 /warehouse/tablespace/external/hive/analytics_db.db/popular_table/
@@ -75,15 +75,15 @@ hdfs fsck /warehouse/tablespace/external/hive/analytics_db.db/popular_table/ | g
 - `0` on success
 - `-1` on error (e.g., file not found, invalid replication factor, insufficient DataNodes)
 
-If you try to set a replication factor higher than the number of DataNodes in your cluster, HDFS will replicate to all available nodes, and you’ll see warnings in the logs indicating under-replication.
+If you try to set a replication factor higher than the number of DataNodes in your cluster, HDFS will replicate to all available nodes, and you'll see warnings in the logs indicating under-replication.
 
 ## 2026 Best Practices
 
-This article extends “Adjusting HDFS Replication Factor Per File” with practical guidance. Modern development practices emphasize security, performance, and maintainability. Follow these guidelines to build robust, production-ready systems.
+This article extends "Adjusting HDFS Replication Factor Per File" with practical guidance. Modern development practices emphasize security, performance, and maintainability. Follow these guidelines to build robust, production-ready systems.
 
 ## 2026 Comprehensive Guide for Hadoop
 
-This article extends “Adjusting HDFS Replication Factor Per File” with advanced techniques and best practices for 2026. Following modern guidelines ensures reliable, maintainable, and secure systems.
+This article extends "Adjusting HDFS Replication Factor Per File" with advanced techniques and best practices for 2026. Following modern guidelines ensures reliable, maintainable, and secure systems.
 
 ### Advanced Implementation Strategies
 

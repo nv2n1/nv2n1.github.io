@@ -33,7 +33,7 @@ This declaration allows you to type most characters directly in your source file
 
 ## When to Use Character Entities
 
-Character entities serve specific purposes. Don’t use them reflexively; use them when the situation demands it.
+Character entities serve specific purposes. Don't use them reflexively; use them when the situation demands it.
 
 **Always use entities for reserved HTML characters:**
 
@@ -50,7 +50,7 @@ These prevent accidental syntax conflicts. For example, `<script>` inside text c
 ``` html
 &nbsp;      <!-- non-breaking space -->
 &shy;       <!-- soft hyphen -->
-&hellip;    <!-- ellipsis: … -->
+&hellip;    <!-- ellipsis: ... -->
 &ldquo;     <!-- left double quote: " -->
 &rdquo;     <!-- right double quote: " -->
 &mdash;     <!-- em dash: — -->
@@ -112,11 +112,11 @@ printf '\U0001f600'               # Emoji in bash
 
 **Always escape reserved HTML characters.** Use `&lt;`, `&gt;`, `&amp;` consistently, even in attribute values. Never assume context makes it safe.
 
-**Be consistent within your codebase.** If you’re using UTF-8 for most characters, don’t suddenly switch to entities for readability. The inconsistency creates maintenance burden.
+**Be consistent within your codebase.** If you're using UTF-8 for most characters, don't suddenly switch to entities for readability. The inconsistency creates maintenance burden.
 
 **Avoid unnecessary entity encoding of ASCII.** Typing `a` is better than `&#97;`. Reserve entities for special characters only.
 
-**Test across platforms if you’re hand-editing.** While UTF-8 is universal, ensure your file is actually saved as UTF-8. Some Windows editors default to other encodings; explicitly set UTF-8 in your editor preferences.
+**Test across platforms if you're hand-editing.** While UTF-8 is universal, ensure your file is actually saved as UTF-8. Some Windows editors default to other encodings; explicitly set UTF-8 in your editor preferences.
 
 **Validate your HTML.** Use the <a href="https://validator.w3.org/" rel="nofollow noopener" target="_blank">W3C Markup Validator</a> to catch encoding declaration mismatches before deployment.
 

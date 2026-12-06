@@ -10,7 +10,7 @@ canonical: /how-to-statically-link-c-and-c-programs/
 url: /how-to-statically-link-c-and-c-programs/
 ---
 
-Static linking embeds all library code directly into your executable, eliminating runtime dependencies on shared libraries. This approach trades disk space for portability and eliminates “library not found” errors at runtime.
+Static linking embeds all library code directly into your executable, eliminating runtime dependencies on shared libraries. This approach trades disk space for portability and eliminates "library not found" errors at runtime.
 
 ## Basic Static Compilation
 
@@ -32,7 +32,7 @@ This tells the compiler and linker to include all required libraries (libc, libs
 ldd ./myprogram
 ```
 
-A statically linked binary will return “not a dynamic executable” or similar message, confirming no dynamic dependencies.
+A statically linked binary will return "not a dynamic executable" or similar message, confirming no dynamic dependencies.
 
 ## Partial Static Linking
 
@@ -70,7 +70,7 @@ Use `file` to confirm the link type:
 file myprogram
 ```
 
-Output will show “statically linked” for fully static binaries.
+Output will show "statically linked" for fully static binaries.
 
 Use `nm` to inspect symbol tables:
 
@@ -114,7 +114,7 @@ make
 
 ## Considerations and Limitations
 
-**Security updates**: Static binaries don’t benefit from system-wide security patches to libc. You must rebuild and redeploy to get security fixes.
+**Security updates**: Static binaries don't benefit from system-wide security patches to libc. You must rebuild and redeploy to get security fixes.
 
 **License compliance**: Statically linking GPL libraries into proprietary code creates obligations. Review your library licenses carefully.
 

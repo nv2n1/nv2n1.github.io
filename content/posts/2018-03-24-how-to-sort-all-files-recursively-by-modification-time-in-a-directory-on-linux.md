@@ -33,9 +33,9 @@ Example output:
     ./cache/temp.txt
     ./data/old_backup.tar.gz
 
-## Using find with -stat (if printf isn’t available)
+## Using find with -stat (if printf isn't available)
 
-On some BSD systems or when `-printf` isn’t supported:
+On some BSD systems or when `-printf` isn't supported:
 
 ``` bash
 find . -type f -exec stat --printf="%Y %n\n" {} \; | sort -rn | sed 's/^[^ ]* //'
@@ -102,7 +102,7 @@ find . -type f -printf '%TY-%Tm-%Td %TH:%TM:%TS %p\n' | sort -r
 
 ## Performance notes
 
-- `-printf` is faster than `-exec stat` because it doesn’t fork a process per file
+- `-printf` is faster than `-exec stat` because it doesn't fork a process per file
 - For very large directory trees, pipe to `head -n X` immediately after `find` to avoid sorting thousands of files unnecessarily
 - On NFS mounts or slow storage, `find` itself may be the bottleneck; consider using `locate` with a recent database if available
 

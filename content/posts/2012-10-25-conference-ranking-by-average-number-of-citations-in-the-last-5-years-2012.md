@@ -373,4 +373,4 @@ I marked the conferences that I am familiar with: SOSP, NSDI, OSDI, EuroSys, VEE
 
 I also attached a PDF file that contains all the 300 conferences that I examine. [Download the PDF](/files/2012/conf-rank-average-citation-2012.pdf).
 
-Claim: This “ranking” is for my personal entertainment only and the ranking/numbers here are from the Internet and are not guaranteed to be accurate or correct. Hence, no one should consider this as a serious ranking of the conferences.
+Claim: This "ranking" is for my personal entertainment only and the ranking/numbers here are from the Internet and are not guaranteed to be accurate or correct. Hence, no one should consider this as a serious ranking of the conferences.

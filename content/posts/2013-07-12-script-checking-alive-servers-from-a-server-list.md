@@ -31,7 +31,7 @@ This approach is cleaner than parsing `ping` output, which varies across differe
 
 ## Sequential Server Check Script
 
-Here’s a production-ready script that processes a host list sequentially:
+Here's a production-ready script that processes a host list sequentially:
 
 ``` bash
 #!/bin/bash
@@ -143,11 +143,11 @@ rm -rf "$TEMP_DIR"
 
 This version runs up to 10 pings concurrently, dramatically reducing total runtime. The temporary file preserves results across concurrent execution.
 
-Adjust `MAX_JOBS` based on your system’s resources. Values between 10–50 work well for most deployments; higher concurrency can exhaust file descriptors or overwhelm slower network links.
+Adjust `MAX_JOBS` based on your system's resources. Values between 10–50 work well for most deployments; higher concurrency can exhaust file descriptors or overwhelm slower network links.
 
 ## TCP Port Checks as an Alternative
 
-Some networks block ICMP traffic, making hosts appear unreachable even when they’re running. Test TCP connectivity to a specific port instead:
+Some networks block ICMP traffic, making hosts appear unreachable even when they're running. Test TCP connectivity to a specific port instead:
 
 ``` bash
 check_tcp() {
@@ -219,7 +219,7 @@ Or save to a file for later analysis:
 
 ## DNS Resolution and Error Handling
 
-The script relies on your system’s DNS resolver via `/etc/resolv.conf`. In air-gapped environments or when custom DNS is required, validate DNS resolution first:
+The script relies on your system's DNS resolver via `/etc/resolv.conf`. In air-gapped environments or when custom DNS is required, validate DNS resolution first:
 
 ``` bash
 resolve_host() {

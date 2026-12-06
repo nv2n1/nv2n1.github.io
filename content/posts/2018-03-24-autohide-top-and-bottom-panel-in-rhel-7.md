@@ -10,13 +10,13 @@ canonical: /autohide-top-and-bottom-panel-in-rhel-7/
 url: /autohide-top-and-bottom-panel-in-rhel-7/
 ---
 
-GNOME 3 and GNOME Classic don’t provide built-in autohide functionality for the top panel or taskbar. Unlike some lightweight desktop environments, this feature isn’t available through the standard settings or extensions in recent GNOME versions.
+GNOME 3 and GNOME Classic don't provide built-in autohide functionality for the top panel or taskbar. Unlike some lightweight desktop environments, this feature isn't available through the standard settings or extensions in recent GNOME versions.
 
 If you need panels that automatically hide when applications are running, you have several options:
 
 ### GNOME Extensions (limited approach)
 
-While GNOME itself lacks native autohide for panels, you can explore extensions on <a href="https://extensions.gnome.org" rel="nofollow noopener" target="_blank">extensions.gnome.org</a>. Search for “autohide” or “panel” to see if community-maintained extensions are available for your GNOME version. Keep in mind that extensions can be fragile across updates and may break after GNOME releases.
+While GNOME itself lacks native autohide for panels, you can explore extensions on <a href="https://extensions.gnome.org" rel="nofollow noopener" target="_blank">extensions.gnome.org</a>. Search for "autohide" or "panel" to see if community-maintained extensions are available for your GNOME version. Keep in mind that extensions can be fragile across updates and may break after GNOME releases.
 
 To install an extension:
 
@@ -29,7 +29,7 @@ sudo dnf install gnome-shell-extension-manager
 sudo dnf install chrome-gnome-shell
 ```
 
-After installation, you’ll need to restart GNOME Shell:
+After installation, you'll need to restart GNOME Shell:
 
 ``` bash
 # Alt+F2, type 'r', then Enter
@@ -51,7 +51,7 @@ startx /usr/bin/mate-session
 To enable autohide in MATE:
 
 1.  Right-click on a panel → Panel Settings
-2.  Check “Autohide”
+2.  Check "Autohide"
 3.  Adjust hide delay if needed
 
 ### Other lightweight alternatives
@@ -72,7 +72,7 @@ sudo dnf install @kde-desktop-environment
 
 ### If you must stay on GNOME
 
-If you’re locked into GNOME for other reasons, consider:
+If you're locked into GNOME for other reasons, consider:
 
 - **Using fullscreen applications**: GNOME hides the top panel in fullscreen mode
 - **Disabling the top panel entirely** via `gsettings` (loses clock and system menu):

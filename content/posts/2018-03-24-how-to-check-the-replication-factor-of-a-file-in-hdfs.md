@@ -62,7 +62,7 @@ If you need to inspect replication details from the NameNode perspective, use th
 hdfs fsck /usr/GroupStorage/data1/out.txt
 ```
 
-This provides detailed information about block distribution and replication status across the cluster, including which DataNodes hold each block replica. It’s useful for troubleshooting under-replicated or over-replicated files.
+This provides detailed information about block distribution and replication status across the cluster, including which DataNodes hold each block replica. It's useful for troubleshooting under-replicated or over-replicated files.
 
 ## Common Format Specifiers for -stat
 

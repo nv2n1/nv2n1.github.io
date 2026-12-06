@@ -12,7 +12,7 @@ url: /configuring-fonts-for-thunderbird-snap-to-display-fonts-nicely/
 
 Snaps bundle applications with their dependencies to work across distributions, but this isolation creates compatibility gaps. One common problem with Thunderbird snap is missing or incorrectly rendered fonts: a direct result of how fontconfig is handled inside the snap sandbox.
 
-## Why Thunderbird snap doesn’t use system fonts
+## Why Thunderbird snap doesn't use system fonts
 
 Thunderbird snap includes its own `fonts.conf` located at `~/.var/app/com.thunderbird.Thunderbird/config/fontconfig/fonts.conf` (note: snap paths changed in recent versions; some systems still use `~/snap/thunderbird/current/.config/fontconfig/fonts.conf`).
 
@@ -30,11 +30,11 @@ The default configuration looks like this:
 </fontconfig>
 ```
 
-The problem: system-wide fontconfig paths (`/etc/fonts/conf.d` and `/etc/fonts/fonts.conf`) are excluded from the snap’s fontconfig scope. This means custom fonts installed system-wide and font rendering rules you’ve configured globally won’t apply to Thunderbird.
+The problem: system-wide fontconfig paths (`/etc/fonts/conf.d` and `/etc/fonts/fonts.conf`) are excluded from the snap's fontconfig scope. This means custom fonts installed system-wide and font rendering rules you've configured globally won't apply to Thunderbird.
 
 ## Fix: Include system fontconfig paths
 
-Edit your Thunderbird snap’s `fonts.conf` file to include system paths. First, locate the file:
+Edit your Thunderbird snap's `fonts.conf` file to include system paths. First, locate the file:
 
 ``` bash
 # For newer snaps
@@ -67,13 +67,13 @@ Your modified file should look like:
 </fontconfig>
 ```
 
-The `ignore_missing="yes"` attribute ensures fontconfig won’t fail if paths don’t exist: useful for portability across systems with different font configurations.
+The `ignore_missing="yes"` attribute ensures fontconfig won't fail if paths don't exist: useful for portability across systems with different font configurations.
 
 After saving, close Thunderbird completely and reopen it. The system font configuration should now apply.
 
 ## Verification and troubleshooting
 
-To verify fonts are being loaded correctly, check fontconfig’s effective configuration:
+To verify fonts are being loaded correctly, check fontconfig's effective configuration:
 
 ``` bash
 fc-list : family
@@ -87,7 +87,7 @@ fc-cache -fv
 
 to rebuild the font cache. Then restart Thunderbird.
 
-If specific fonts still render incorrectly, check your system’s font substitution rules:
+If specific fonts still render incorrectly, check your system's font substitution rules:
 
 ``` bash
 fc-match "Your Font Name"
@@ -116,7 +116,7 @@ cat > ~/.var/app/com.thunderbird.Thunderbird/config/fontconfig/conf.d/99-system-
 EOF
 ```
 
-This approach survives snap updates since it’s in a separate file rather than the main `fonts.conf`.
+This approach survives snap updates since it's in a separate file rather than the main `fonts.conf`.
 
 ## Additional Tips and Best Practices
 

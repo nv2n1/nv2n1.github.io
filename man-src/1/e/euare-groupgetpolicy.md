@@ -5,7 +5,7 @@ name: "euare-groupgetpolicy"
 section: "1"
 letter: "e"
 url: "/docs/linux/man/1-euare-groupgetpolicy/"
-description: "euare-groupgetpolicy – Display a group’s policy"
+description: "euare-groupgetpolicy – Display a group's policy"
 ---
 
 <p> euare-groupgetpolicy &#8211; Display a group&#8217;s policy</p>

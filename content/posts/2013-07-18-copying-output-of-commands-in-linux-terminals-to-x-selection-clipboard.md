@@ -10,7 +10,7 @@ canonical: /copying-output-of-commands-in-linux-terminals-to-x-selection-clipboa
 url: /copying-output-of-commands-in-linux-terminals-to-x-selection-clipboard/
 ---
 
-xclip is a utility that bridges the command line and X11 selections, letting you pipe command output directly to your clipboard. It’s indispensable for workflows where you’re generating content in the terminal and pasting it elsewhere, whether that’s a browser, text editor, or another application.
+xclip is a utility that bridges the command line and X11 selections, letting you pipe command output directly to your clipboard. It's indispensable for workflows where you're generating content in the terminal and pasting it elsewhere, whether that's a browser, text editor, or another application.
 
 ## Installation
 
@@ -90,7 +90,7 @@ git log --oneline -10 | xclip -selection clipboard
 
 ## Pasting Clipboard Content to a File
 
-To write what’s currently in your clipboard to a file:
+To write what's currently in your clipboard to a file:
 
 ``` bash
 xclip -selection clipboard -o > output.txt
@@ -104,7 +104,7 @@ xclip -selection clipboard -o >> output.txt
 
 ## Practical Workflows
 
-Copy a command’s output and immediately use it in your editor:
+Copy a command's output and immediately use it in your editor:
 
 ``` bash
 ps aux | grep nginx | xclip -selection clipboard
@@ -136,7 +136,7 @@ Extract JSON output from a command and copy it for parsing elsewhere:
 curl -s https://api.example.com/data | jq '.' | xclip -selection clipboard
 ```
 
-## Checking What’s in Your Clipboard
+## Checking What's in Your Clipboard
 
 View the current contents without saving to a file:
 
@@ -175,7 +175,7 @@ alias cbcopy='xclip -selection clipboard -i && echo "Copied to clipboard"'
 
 ## Wayland Systems
 
-If you’re on a newer system using Wayland instead of X11, xclip won’t work. Use `wl-copy` and `wl-paste` from the wl-clipboard package instead:
+If you're on a newer system using Wayland instead of X11, xclip won't work. Use `wl-copy` and `wl-paste` from the wl-clipboard package instead:
 
 ``` bash
 # Install on Debian/Ubuntu
@@ -226,13 +226,13 @@ paste_from_clipboard | less
 
 ## Troubleshooting
 
-If xclip produces no output or doesn’t seem to work, verify your X11 session is running:
+If xclip produces no output or doesn't seem to work, verify your X11 session is running:
 
 ``` bash
 echo $DISPLAY
 ```
 
-If this returns nothing, X11 isn’t available. For remote SSH sessions, you need X11 forwarding enabled:
+If this returns nothing, X11 isn't available. For remote SSH sessions, you need X11 forwarding enabled:
 
 ``` bash
 ssh -X user@host
@@ -240,10 +240,10 @@ ssh -X user@host
 
 For very large outputs that might exceed clipboard limits, consider splitting the data or using temporary files instead. Most systems have practical limits around 50MB, though this varies by desktop environment.
 
-If you’re piping binary data or non-UTF8 content, xclip may fail silently. Check what you’re working with:
+If you're piping binary data or non-UTF8 content, xclip may fail silently. Check what you're working with:
 
 ``` bash
 echo "test" | file -
 ```
 
-On systems without an active X11 or Wayland session (like headless servers accessed via SSH without X forwarding), clipboard utilities won’t function. In these cases, rely on file redirection or temporary files for data transfer instead.
+On systems without an active X11 or Wayland session (like headless servers accessed via SSH without X forwarding), clipboard utilities won't function. In these cases, rely on file redirection or temporary files for data transfer instead.

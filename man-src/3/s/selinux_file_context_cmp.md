@@ -4,7 +4,7 @@ name: "selinux_file_context_cmp"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-selinux_file_context_cmp/"
-description: "selinux_file_context_cmp – Compare two SELinux security contexts excluding the ‘user’ component"
+description: "selinux_file_context_cmp – Compare two SELinux security contexts excluding the 'user' component"
 ---
 
 <p>selinux_file_context_cmp &#8211; Compare two SELinux security contexts excluding the &#8216;user&#8217; component</p>

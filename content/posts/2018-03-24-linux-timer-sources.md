@@ -10,7 +10,7 @@ canonical: /linux-timer-sources/
 url: /linux-timer-sources/
 ---
 
-Linux systems can have multiple timer sources available, and the kernel selects one as the active clocksource. Understanding what’s available and how to view or change the current source is essential for performance tuning and troubleshooting timing-related issues.
+Linux systems can have multiple timer sources available, and the kernel selects one as the active clocksource. Understanding what's available and how to view or change the current source is essential for performance tuning and troubleshooting timing-related issues.
 
 ## View the Current Timer Source
 
@@ -30,7 +30,7 @@ See all available clocksources on your system:
 cat /sys/devices/system/clocksource/clocksource0/available_clocksources
 ```
 
-This returns a space-separated list. On modern systems you’ll typically see multiple options. For example:
+This returns a space-separated list. On modern systems you'll typically see multiple options. For example:
 
     tsc kvm-clock acpi_pm
 

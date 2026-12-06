@@ -10,11 +10,11 @@ canonical: /common-ssd-read-write-throughput/
 url: /common-ssd-read-write-throughput/
 ---
 
-SSD performance varies significantly based on drive model, interface (NVMe vs SATA), and workload characteristics. Understanding how to benchmark your drives is more useful than memorizing typical specs: here’s how to measure actual throughput on your hardware. To get the most out of those `dd` runs, tune the block size first: see [Optimizing dd performance on Linux](/how-to-make-dd-faster-on-linux/). To find out which processes generate the I/O, see [Measuring Task I/O with eBPF](/io-microscopy-tasks-disk-io-information-high-accuracy/).
+SSD performance varies significantly based on drive model, interface (NVMe vs SATA), and workload characteristics. Understanding how to benchmark your drives is more useful than memorizing typical specs: here's how to measure actual throughput on your hardware. To get the most out of those `dd` runs, tune the block size first: see [Optimizing dd performance on Linux](/how-to-make-dd-faster-on-linux/). To find out which processes generate the I/O, see [Measuring Task I/O with eBPF](/io-microscopy-tasks-disk-io-information-high-accuracy/).
 
 ## Basic Throughput Testing with dd
 
-The `dd` utility is the simplest way to measure sequential I/O performance. Here’s a reliable method for write throughput:
+The `dd` utility is the simplest way to measure sequential I/O performance. Here's a reliable method for write throughput:
 
 ``` bash
 sync
@@ -138,7 +138,7 @@ This comprehensive guide provides extended knowledge for Measuring SSD Performan
 
 ## 2026 Comprehensive Guide for Bash
 
-This article extends “Measuring SSD Performance: Practical Benchmarking Techniques” with advanced techniques and best practices for 2026. Following modern guidelines ensures reliable, maintainable, and secure systems.
+This article extends "Measuring SSD Performance: Practical Benchmarking Techniques" with advanced techniques and best practices for 2026. Following modern guidelines ensures reliable, maintainable, and secure systems.
 
 ### Advanced Implementation Strategies
 

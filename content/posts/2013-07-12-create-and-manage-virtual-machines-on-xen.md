@@ -10,11 +10,11 @@ canonical: /create-and-manage-virtual-machines-on-xen/
 url: /create-and-manage-virtual-machines-on-xen/
 ---
 
-Xen remains a robust hypervisor for production environments: AWS EC2, Citrix Hypervisor, and many hosting providers still rely on it. However, KVM has become the default for most Linux distributions due to simpler management and better integration with standard tooling. For new deployments on standard Linux, evaluate KVM with libvirt or container solutions like Docker and Kubernetes. That said, if you’re working with existing Xen infrastructure or need its advanced features, here’s how to create and manage virtual machines.
+Xen remains a robust hypervisor for production environments: AWS EC2, Citrix Hypervisor, and many hosting providers still rely on it. However, KVM has become the default for most Linux distributions due to simpler management and better integration with standard tooling. For new deployments on standard Linux, evaluate KVM with libvirt or container solutions like Docker and Kubernetes. That said, if you're working with existing Xen infrastructure or need its advanced features, here's how to create and manage virtual machines.
 
 ## File-Backed Virtual Block Devices
 
-File-backed VBDs are practical for testing and small deployments. They’re easy to duplicate: just copy the file and update the configuration. For production, consider LVM-backed or real block devices for better performance. That path is covered in [setting up LVM-backed Xen DomU](/setting-up-lvm-backed-xen-domu/), and the cloning workflows in [duplicating LVM-backed DomU with snapshots](/duplicating-lvm-backed-xen-domu/) and [duplicating VBD-based DomU by file copy](/how-to-duplicate-xen-domu-virtual-machines/).
+File-backed VBDs are practical for testing and small deployments. They're easy to duplicate: just copy the file and update the configuration. For production, consider LVM-backed or real block devices for better performance. That path is covered in [setting up LVM-backed Xen DomU](/setting-up-lvm-backed-xen-domu/), and the cloning workflows in [duplicating LVM-backed DomU with snapshots](/duplicating-lvm-backed-xen-domu/) and [duplicating VBD-based DomU by file copy](/how-to-duplicate-xen-domu-virtual-machines/).
 
 Create a 20GB sparse file-backed VBD:
 
@@ -87,7 +87,7 @@ After installation, create a run profile `vm1.cfg`:
     on_reboot = 'restart'
     on_crash = 'restart'
 
-PyGrub reads the guest’s bootloader configuration, allowing the DomU to manage its own kernel updates without Dom0 intervention.
+PyGrub reads the guest's bootloader configuration, allowing the DomU to manage its own kernel updates without Dom0 intervention.
 
 Start the VM:
 
@@ -199,7 +199,7 @@ The Xen toolstack will create them during startup.
 For new deployments, consider:
 
 - **KVM with libvirt**: Standard on most Linux distributions, better tooling ecosystem
-- **Containers**: Docker/Podman for applications that don’t need full VMs
+- **Containers**: Docker/Podman for applications that don't need full VMs
 - **Cloud-native solutions**: Kubernetes for orchestration if managing multiple machines
 
-If you’re maintaining existing Xen infrastructure, `xl` provides all necessary management. Avoid `xm`: it’s unmaintained and missing features in current Xen versions.
+If you're maintaining existing Xen infrastructure, `xl` provides all necessary management. Avoid `xm`: it's unmaintained and missing features in current Xen versions.

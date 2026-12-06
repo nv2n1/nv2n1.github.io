@@ -5,7 +5,7 @@ name: "doveconf"
 section: "1"
 letter: "d"
 url: "/docs/linux/man/1-doveconf/"
-description: "doveconf – Dovecot’s configuration dumping utility"
+description: "doveconf – Dovecot's configuration dumping utility"
 ---
 
 <p> doveconf &#8211; Dovecot&#8217;s configuration dumping utility</p>

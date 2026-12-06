@@ -52,7 +52,7 @@ sudo dnf install img2pdf
 
 ## Using ImageMagick
 
-ImageMagick’s `convert` command works but re-compresses images, reducing quality:
+ImageMagick's `convert` command works but re-compresses images, reducing quality:
 
 ``` bash
 convert *.jpg output.pdf
@@ -75,7 +75,7 @@ convert *.jpg output.pdf && gs -sDEVICE=pdfwrite -dCompatibilityLevel=1.4 \
 
 ## Using PDFtk (for manipulation after creation)
 
-If you need to merge PDFs that you’ve already created, or reorder pages:
+If you need to merge PDFs that you've already created, or reorder pages:
 
 ``` bash
 pdftk page1.pdf page2.pdf output merged.pdf

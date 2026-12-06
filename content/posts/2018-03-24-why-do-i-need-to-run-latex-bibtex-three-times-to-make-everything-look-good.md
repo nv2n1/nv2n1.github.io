@@ -19,11 +19,11 @@ pdflatex main.tex
 pdflatex main.tex
 ```
 
-This seems redundant, but there’s a solid reason for it.
+This seems redundant, but there's a solid reason for it.
 
 ## How the Three-Pass Workflow Works
 
-**First LaTeX pass:** LaTeX processes your document and writes all `\cite{}` commands to the `.aux` file. At this point, it doesn’t know what labels those citations should have: it just records that citations exist.
+**First LaTeX pass:** LaTeX processes your document and writes all `\cite{}` commands to the `.aux` file. At this point, it doesn't know what labels those citations should have: it just records that citations exist.
 
 **BibTeX pass:** BibTeX reads the `.aux` file to see which bibliography entries are cited. It pulls those entries from your `.bib` file, sorts them (alphabetically, by appearance, or by a custom order depending on your style), and writes formatted entries to the `.bbl` file.
 
@@ -33,11 +33,11 @@ This seems redundant, but there’s a solid reason for it.
 
 ## Why This Design?
 
-This multi-pass requirement comes from constraints that mattered in 1980s computing: limited memory and slow file I/O. You can’t reliably read and write the same file in a single pass, especially when dealing with forward references and the complexity of collecting, sorting, and formatting bibliography data.
+This multi-pass requirement comes from constraints that mattered in 1980s computing: limited memory and slow file I/O. You can't reliably read and write the same file in a single pass, especially when dealing with forward references and the complexity of collecting, sorting, and formatting bibliography data.
 
 ## Modern Alternatives
 
-If you’re tired of running LaTeX three times, consider switching to **biblatex** with **Biber**:
+If you're tired of running LaTeX three times, consider switching to **biblatex** with **Biber**:
 
 ``` bash
 pdflatex main.tex
@@ -58,15 +58,15 @@ latexmk -pdf main.tex
 
 ## Stabilization During Development
 
-During document preparation, you’ll recompile many times anyway. Your citations and cross-references stabilize naturally as you edit. The three-pass requirement only matters if you’re creating a final PDF from scratch, and even then, `latexmk` removes the burden of thinking about it.
+During document preparation, you'll recompile many times anyway. Your citations and cross-references stabilize naturally as you edit. The three-pass requirement only matters if you're creating a final PDF from scratch, and even then, `latexmk` removes the burden of thinking about it.
 
 ## When You Might Still See Instability
 
-Sometimes you’ll see warnings about undefined references or changed citations after multiple passes. This typically happens when:
+Sometimes you'll see warnings about undefined references or changed citations after multiple passes. This typically happens when:
 
 - You add new citations without running BibTeX
 - Your `.bib` file has malformed entries
-- You’re using complex cross-referencing packages like `hyperref` or `cleveref`
+- You're using complex cross-referencing packages like `hyperref` or `cleveref`
 
 In these cases, a full clean rebuild helps:
 
@@ -75,7 +75,7 @@ latexmk -pdf -C main.tex  # Clean previous artifacts
 latexmk -pdf main.tex     # Rebuild completely
 ```
 
-If you’re using an editor like VS Code with LaTeX Workshop or TeXShop on macOS, these tools often call `latexmk` under the hood, so you never see the individual passes. Just save your file and the tool handles the rest.
+If you're using an editor like VS Code with LaTeX Workshop or TeXShop on macOS, these tools often call `latexmk` under the hood, so you never see the individual passes. Just save your file and the tool handles the rest.
 
 ## 2026 Comprehensive Guide: Best Practices
 

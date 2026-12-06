@@ -4,7 +4,7 @@ name: "ibv_query_device-2"
 section: "3"
 letter: "i"
 url: "/docs/linux/man/3-ibv_query_device-2/"
-description: "ibv_query_device – query an RDMA device’s attributes"
+description: "ibv_query_device – query an RDMA device's attributes"
 ---
 
 <p>ibv_query_device &#8211; query an RDMA device&#8217;s attributes </p>

@@ -20,7 +20,7 @@ The unistd library functions (system call interface) are exempt from this restri
 
 ## Installation
 
-Installation closely mirrors versions 0.11 and 0.12. You’ll need:
+Installation closely mirrors versions 0.11 and 0.12. You'll need:
 
 - A disk imaging tool (e.g., `rawrite.exe`)
 - A partition editor (`fdisk` or equivalent)
@@ -41,7 +41,7 @@ Installation closely mirrors versions 0.11 and 0.12. You’ll need:
 
 ### Installation Steps
 
-**1) Back up everything.** Linux 0.95 remains beta software. While it works reliably on the author’s hardware, behavior on other systems is untested.
+**1) Back up everything.** Linux 0.95 remains beta software. While it works reliably on the author's hardware, behavior on other systems is untested.
 
 **2) Test the boot disk.** Boot with the root filesystem image. Linux 0.95 now includes init/login, starting four login sessions on virtual consoles. Log in as root (no password). Switch consoles with `Alt+F1` through `Alt+F4`. Note: floppy boot is slow due to optimization for sequential access rather than demand-loading.
 
@@ -59,7 +59,7 @@ Examples:
 - `/dev/hda` = entire first disk (previously `/dev/hd0`)
 - `/dev/hdb3` = partition 3 on second disk (previously `/dev/hd8`)
 
-**3) Allocate a primary partition.** DOS fdisk often creates only two partitions (one primary, one extended). Use alternative partitioning tools if necessary. Linux fdisk currently displays partition info only; it doesn’t modify the disk.
+**3) Allocate a primary partition.** DOS fdisk often creates only two partitions (one primary, one extended). Use alternative partitioning tools if necessary. Linux fdisk currently displays partition info only; it doesn't modify the disk.
 
 **Warning:** Extended partition support in 0.95 is untested. Avoid using extended partitions unless you can verify correct setup: incorrect handling could overwrite other partitions.
 

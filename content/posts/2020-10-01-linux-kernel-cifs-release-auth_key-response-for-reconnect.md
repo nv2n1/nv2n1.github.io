@@ -14,7 +14,7 @@ This Linux kernel change addresses a memory leak in the CIFS client code where `
 
 ## The Problem
 
-When a CIFS mount encounters a connection error and triggers a reconnection attempt, there’s a race condition that can leave allocated memory unreleased:
+When a CIFS mount encounters a connection error and triggers a reconnection attempt, there's a race condition that can leave allocated memory unreleased:
 
 1.  `cifs_mount` initiates connection setup
 2.  `cifs_get_tcp_session` starts the read thread (`cifs_demultiplex_thread`)

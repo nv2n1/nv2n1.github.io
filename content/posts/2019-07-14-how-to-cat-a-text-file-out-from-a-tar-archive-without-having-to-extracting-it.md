@@ -10,7 +10,7 @@ canonical: /how-to-cat-a-text-file-out-from-a-tar-archive-without-having-to-extr
 url: /how-to-cat-a-text-file-out-from-a-tar-archive-without-having-to-extracting-it/
 ---
 
-You don’t need to fully extract a `.tar` archive just to read one file inside it. The `tar` command can stream individual files directly to stdout, which saves time and disk space, especially useful for large archives.
+You don't need to fully extract a `.tar` archive just to read one file inside it. The `tar` command can stream individual files directly to stdout, which saves time and disk space, especially useful for large archives.
 
 ## Basic syntax
 
@@ -46,7 +46,7 @@ The `-z`, `-j`, `-J` and other compression flags are often optional (`tar` can a
 
 ## Finding files in the archive first
 
-If you’re unsure of the exact path, list the archive contents:
+If you're unsure of the exact path, list the archive contents:
 
 ``` bash
 tar -tzf archive.tar.gz | head -20
@@ -126,13 +126,13 @@ Streaming saves both time and disk I/O, especially with large archives:
 - No temporary disk space needed for extraction
 - Useful in CI/CD pipelines where you need to inspect archive contents without bloating the runner
 
-However, sequential access has limits. You can’t randomly seek within a gzip stream efficiently: tar must read from the start. For large archives where you need multiple files, full extraction to disk may actually be faster overall since you’ll avoid reading through archive headers repeatedly.
+However, sequential access has limits. You can't randomly seek within a gzip stream efficiently: tar must read from the start. For large archives where you need multiple files, full extraction to disk may actually be faster overall since you'll avoid reading through archive headers repeatedly.
 
 ## Limitations and edge cases
 
-**Sequential access only**: Compressed streams require reading from the beginning. Seeking isn’t possible, so extracting many files from one archive means multiple passes through the file.
+**Sequential access only**: Compressed streams require reading from the beginning. Seeking isn't possible, so extracting many files from one archive means multiple passes through the file.
 
-**Compression format support**: Some older `tar` versions don’t support all compression formats with streaming. Test in your environment. Most modern systems (RHEL 8+, Ubuntu 20.04+, Debian 10+) handle gzip, bzip2, xz, and zstd without issues.
+**Compression format support**: Some older `tar` versions don't support all compression formats with streaming. Test in your environment. Most modern systems (RHEL 8+, Ubuntu 20.04+, Debian 10+) handle gzip, bzip2, xz, and zstd without issues.
 
 **Network tarballs**: If you try to stream from a remote tarball via HTTP URL passed directly to `tar`, the server must support range requests or `tar` must read sequentially from the start, making it slower than downloading the full archive first. In most cases, download first, then use streaming extraction on the local copy.
 

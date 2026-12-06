@@ -11,9 +11,9 @@ canonical: /mfc%e7%a8%8b%e5%ba%8f%e4%bd%bf%e7%94%a8%e7%b3%bb%e7%bb%9f%e9%a3%8e%e
 url: /mfc%e7%a8%8b%e5%ba%8f%e4%bd%bf%e7%94%a8%e7%b3%bb%e7%bb%9f%e9%a3%8e%e6%a0%bc%e7%95%8c%e9%9d%a2/
 ---
 
-MFC applications built with older Visual C++ versions often render with the classic Windows 95 appearance, ignoring modern system visual styles. This happens because the application isn’t explicitly linked to Common Controls v6.0, which provides visual styles support. On modern Windows systems (Windows Vista and later), this looks particularly jarring compared to contemporary applications.
+MFC applications built with older Visual C++ versions often render with the classic Windows 95 appearance, ignoring modern system visual styles. This happens because the application isn't explicitly linked to Common Controls v6.0, which provides visual styles support. On modern Windows systems (Windows Vista and later), this looks particularly jarring compared to contemporary applications.
 
-The solution involves embedding a manifest file that declares the application’s dependency on Common Controls v6.0. The approach varies depending on your Visual C++ version and project configuration.
+The solution involves embedding a manifest file that declares the application's dependency on Common Controls v6.0. The approach varies depending on your Visual C++ version and project configuration.
 
 ## Visual C++ 6.0 and Older Versions
 
@@ -70,7 +70,7 @@ If your project uses Unicode character encoding, visual styles are typically ena
 
 ### ANSI/Multibyte Projects
 
-Open `stdafx.h` and locate the manifest pragma comments near the end of the file. They’re typically wrapped in `#ifdef _UNICODE`. Remove the preprocessor guards so the pragmas run unconditionally:
+Open `stdafx.h` and locate the manifest pragma comments near the end of the file. They're typically wrapped in `#ifdef _UNICODE`. Remove the preprocessor guards so the pragmas run unconditionally:
 
 ``` cpp
 #if defined _M_IX86
@@ -94,14 +94,14 @@ If controls still appear flat and classic, check the following:
 
 - **Manifest XML syntax**: Validate the XML is well-formed with no byte-order mark (BOM) on UTF-8 files. Use an XML validator if unsure.
 - **Resource path**: Verify the `.rc` entry points to the correct manifest file path relative to the `.rc` file location.
-- **Clean rebuild**: Do a full rebuild, not an incremental compile. Delete the `Debug/` and `Release/` folders to ensure old binaries aren’t cached.
+- **Clean rebuild**: Do a full rebuild, not an incremental compile. Delete the `Debug/` and `Release/` folders to ensure old binaries aren't cached.
 - **System theme**: Confirm the system has an active visual style theme (not disabled in accessibility settings).
-- **Linker output**: In Visual Studio, examine the linker output during build to confirm manifest dependencies are being embedded. Search for the string “manifestdependency” in the build log.
-- **Bitness mismatch**: Ensure you’re rebuilding for the correct platform (x86, x64, or ARM64). The manifest architecture declaration must match the compiled executable.
+- **Linker output**: In Visual Studio, examine the linker output during build to confirm manifest dependencies are being embedded. Search for the string "manifestdependency" in the build log.
+- **Bitness mismatch**: Ensure you're rebuilding for the correct platform (x86, x64, or ARM64). The manifest architecture declaration must match the compiled executable.
 
 ### External Manifest as Fallback
 
-For VC6 projects that won’t link the manifest as a resource, place an external manifest file alongside the executable with the same filename plus `.manifest` extension (e.g., `myapp.exe.manifest` in the same directory as `myapp.exe`). Windows will load it automatically, though embedding is more reliable and portable.
+For VC6 projects that won't link the manifest as a resource, place an external manifest file alongside the executable with the same filename plus `.manifest` extension (e.g., `myapp.exe.manifest` in the same directory as `myapp.exe`). Windows will load it automatically, though embedding is more reliable and portable.
 
 ## Modern Alternatives
 

@@ -12,13 +12,13 @@ url: /understanding-bitcoin-transaction-structure-legacy-and-witness-versions/
 
 Every Bitcoin transaction consists of two main components:
 
-**Inputs (UTXOs)**: Unspent Transaction Outputs from previous transactions that you’re now spending. These are references to outputs you received earlier. Think of them as specific bills from your wallet you’re handing over.
+**Inputs (UTXOs)**: Unspent Transaction Outputs from previous transactions that you're now spending. These are references to outputs you received earlier. Think of them as specific bills from your wallet you're handing over.
 
-**Outputs**: The destinations and amounts for the Bitcoin. This includes the recipient’s address and the amount sent. Any unspent amount (change) is typically sent back to you in a new output.
+**Outputs**: The destinations and amounts for the Bitcoin. This includes the recipient's address and the amount sent. Any unspent amount (change) is typically sent back to you in a new output.
 
 Each transaction input includes:
 
-- A reference to the previous transaction and which output you’re spending
+- A reference to the previous transaction and which output you're spending
 - A script that proves you have the right to spend that output
 - A sequence number (used for timelocks and replace-by-fee signaling)
 
@@ -79,7 +79,7 @@ Today, Taproot dominates new address generation:
 
 ## Examining Transaction Details
 
-Use `bitcoin-cli getrawtransaction <txid> true` to inspect transaction structure in JSON format. The `vin` (inputs) array shows previous outputs being spent. The `vout` (outputs) array lists destinations. For SegWit transactions, look for the `witness` field in each input: legacy transactions won’t have this.
+Use `bitcoin-cli getrawtransaction <txid> true` to inspect transaction structure in JSON format. The `vin` (inputs) array shows previous outputs being spent. The `vout` (outputs) array lists destinations. For SegWit transactions, look for the `witness` field in each input: legacy transactions won't have this.
 
 Example Taproot transaction from 2026:
 

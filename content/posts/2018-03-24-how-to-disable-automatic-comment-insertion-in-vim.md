@@ -10,7 +10,7 @@ canonical: /how-to-disable-automatic-comment-insertion-in-vim/
 url: /how-to-disable-automatic-comment-insertion-in-vim/
 ---
 
-When you’re editing code in Vim and press Enter after a comment line, Vim automatically continues the comment on the next line. This is useful sometimes, but often gets in the way. Here’s how to disable it.
+When you're editing code in Vim and press Enter after a comment line, Vim automatically continues the comment on the next line. This is useful sometimes, but often gets in the way. Here's how to disable it.
 
 ### The Basic Approach
 
@@ -53,9 +53,9 @@ set formatoptions-=o
 The `formatoptions` setting controls auto-formatting:
 
 - `r` auto-inserts comment leader after pressing Enter in Insert mode
-- `o` auto-inserts comment leader after pressing ‘o’ or ‘O’
+- `o` auto-inserts comment leader after pressing 'o' or 'O'
 
-You can check what’s currently set with `:set formatoptions?`.
+You can check what's currently set with `:set formatoptions?`.
 
 ### Per-Filetype Configuration
 
@@ -85,7 +85,7 @@ Or toggle it back on:
 
 ### Verify Your Settings
 
-Check what you’ve actually configured:
+Check what you've actually configured:
 
 ```vim
 :set comments?

@@ -10,7 +10,7 @@ canonical: /configuring-mouse-cursor-style-for-gtk-applications-in-kde-desktop/
 url: /configuring-mouse-cursor-style-for-gtk-applications-in-kde-desktop/
 ---
 
-When using KDE Plasma with GTK applications, you’ll notice the mouse cursor switches to a default style when moving from the desktop to applications like Firefox or GIMP. This happens because GTK and Qt use separate cursor theme configurations by default.
+When using KDE Plasma with GTK applications, you'll notice the mouse cursor switches to a default style when moving from the desktop to applications like Firefox or GIMP. This happens because GTK and Qt use separate cursor theme configurations by default.
 
 ## Quick Fix
 
@@ -102,9 +102,9 @@ This is the recommended approach for most users, as it handles all GTK versions 
 
 ## Troubleshooting
 
-**Cursor still doesn’t match:** Verify the theme name exists in `/usr/share/icons/` and check that no other configuration files are overriding your settings.
+**Cursor still doesn't match:** Verify the theme name exists in `/usr/share/icons/` and check that no other configuration files are overriding your settings.
 
-**GTK application crashes:** Ensure you’re using the correct settings file format for your GTK version. GTK 2 applications use `~/.gtkrc-2.0`, while GTK 3+ use the `settings.ini` approach.
+**GTK application crashes:** Ensure you're using the correct settings file format for your GTK version. GTK 2 applications use `~/.gtkrc-2.0`, while GTK 3+ use the `settings.ini` approach.
 
 **Only some applications affected:** Some GTK applications (particularly older ones) may ignore cursor theme settings and use hardcoded defaults. This is an application-level limitation.
 

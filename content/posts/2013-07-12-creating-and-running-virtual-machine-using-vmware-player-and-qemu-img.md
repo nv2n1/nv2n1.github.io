@@ -14,7 +14,7 @@ Free virtualization on Linux has multiple solid options. While VMware Player is 
 
 ## Creating Virtual Disk Images
 
-The first step is creating a virtual disk. QEMU’s `qemu-img` tool handles this across multiple formats:
+The first step is creating a virtual disk. QEMU's `qemu-img` tool handles this across multiple formats:
 
 ``` bash
 qemu-img create -f qcow2 ubuntu-22.04.qcow2 20G
@@ -109,7 +109,7 @@ vncviewer localhost:5900
 
 ## For Windows Guests
 
-If you’re running Windows (a rare scenario nowadays, but still happens), allocate more resources:
+If you're running Windows (a rare scenario nowadays, but still happens), allocate more resources:
 
 ``` bash
 qemu-img create -f qcow2 windows-vm.qcow2 50G
@@ -130,7 +130,7 @@ qemu-system-x86_64 \
 
 ## Managing Snapshots
 
-QEMU’s snapshot feature is invaluable for testing:
+QEMU's snapshot feature is invaluable for testing:
 
 ``` bash
 qemu-img snapshot -c backup1 ubuntu-22-04.qcow2

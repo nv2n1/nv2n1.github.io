@@ -10,7 +10,7 @@ canonical: /how-to-get-the-size-of-python-file-without-using-the-os-namespace/
 url: /how-to-get-the-size-of-python-file-without-using-the-os-namespace/
 ---
 
-There are several ways to get a file’s size without importing the `os` module. Each approach has different use cases depending on your needs.
+There are several ways to get a file's size without importing the `os` module. Each approach has different use cases depending on your needs.
 
 ## Using pathlib.Path
 
@@ -24,7 +24,7 @@ size = file_path.stat().st_size
 print(f"File size: {size} bytes")
 ```
 
-This is the preferred method in modern Python (3.4+). The `stat()` method returns a `os.stat_result` object, and `st_size` gives you the file size in bytes. It’s clean, cross-platform, and handles paths elegantly.
+This is the preferred method in modern Python (3.4+). The `stat()` method returns a `os.stat_result` object, and `st_size` gives you the file size in bytes. It's clean, cross-platform, and handles paths elegantly.
 
 ## Using open() with seek()
 
@@ -121,14 +121,14 @@ Compare this to the older `os` approach which would require separate `os.path.ex
 
 ## Performance Considerations
 
-For checking a single file’s size, performance differences are negligible. However, `pathlib` is generally preferred because:
+For checking a single file's size, performance differences are negligible. However, `pathlib` is generally preferred because:
 
 - More readable and maintainable code
 - Better suited for modern Python (3.6+)
 - Handles path separators cross-platform automatically
 - Allows method chaining for cleaner code
 
-Use `open()` with `seek()` only when you’re already working with an open file handle and need to determine its size without additional system calls.
+Use `open()` with `seek()` only when you're already working with an open file handle and need to determine its size without additional system calls.
 
 ## 2026 Best Practices and Advanced Techniques
 

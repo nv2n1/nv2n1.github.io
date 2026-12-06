@@ -15,7 +15,7 @@ After a libvirt upgrade, VMs fail to start with the error:
     error: Failed to start domain kvm1
     error: Network not found: no network with matching name 'default'
 
-This happens when the default NAT network (`virbr0`) isn’t automatically created during the upgrade.
+This happens when the default NAT network (`virbr0`) isn't automatically created during the upgrade.
 
 ## Quick fix: Restore the default network
 
@@ -50,13 +50,13 @@ Create the network:
 sudo virsh net-create default.xml
 ```
 
-Verify it’s active:
+Verify it's active:
 
 ``` bash
 sudo virsh net-list
 ```
 
-## If you don’t have a reference config
+## If you don't have a reference config
 
 You can generate a minimal default network without a template. Use the standard libvirt defaults (192.168.122.0/24 with NAT):
 
@@ -84,7 +84,7 @@ If you encounter:
     error: Failed to create network from default.xml
     error: internal error: Failed to initialize a valid firewall backend
 
-This occurs when libvirt can’t find a firewall backend. Install the required dependencies:
+This occurs when libvirt can't find a firewall backend. Install the required dependencies:
 
 ``` bash
 sudo apt-get update
@@ -109,7 +109,7 @@ sudo virsh net-start default
 sudo virsh net-autostart default
 ```
 
-Verify it’s persistent:
+Verify it's persistent:
 
 ``` bash
 sudo virsh net-list --all

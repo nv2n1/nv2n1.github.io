@@ -4,7 +4,7 @@ name: "xmscrollbargetvalues"
 section: "3"
 letter: "x"
 url: "/docs/linux/man/3-xmscrollbargetvalues/"
-description: "XmScrollBarGetValues — A ScrollBar function that returns the ScrollBar’s increment values"
+description: "XmScrollBarGetValues — A ScrollBar function that returns the ScrollBar's increment values"
 ---
 
 <p><code>XmScrollBarGetValues</code> &#8212; A ScrollBar function that returns the ScrollBar&#8217;s increment values</p>

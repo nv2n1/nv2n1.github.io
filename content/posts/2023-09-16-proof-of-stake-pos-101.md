@@ -10,13 +10,13 @@ canonical: /proof-of-stake-pos-101/
 url: /proof-of-stake-pos-101/
 ---
 
-Proof of Stake is a consensus mechanism that secures blockchain networks by having validators lock up cryptocurrency as collateral. Instead of the energy-intensive mining required by [Proof of Work](/proof-of-work-pow-101/), PoS creates economic incentives: validators earn rewards for honest participation, and lose staked funds if they misbehave or go offline. This “slashing” mechanism makes attacking the network prohibitively expensive.
+Proof of Stake is a consensus mechanism that secures blockchain networks by having validators lock up cryptocurrency as collateral. Instead of the energy-intensive mining required by [Proof of Work](/proof-of-work-pow-101/), PoS creates economic incentives: validators earn rewards for honest participation, and lose staked funds if they misbehave or go offline. This "slashing" mechanism makes attacking the network prohibitively expensive.
 
 ## How It Works
 
 **Staking and Validators**
 
-To validate transactions, you must lock up a minimum amount of the network’s native token. Ethereum requires 32 ETH per validator. This stake ensures validators have genuine financial risk: they can’t act maliciously without losing money.
+To validate transactions, you must lock up a minimum amount of the network's native token. Ethereum requires 32 ETH per validator. This stake ensures validators have genuine financial risk: they can't act maliciously without losing money.
 
 **Selection and Block Proposal**
 
@@ -31,7 +31,7 @@ Validators face penalties for:
 - Going offline for extended periods
 - Violating protocol rules
 
-The severity varies by offense. On Ethereum, a lone slashing violation costs 1/32 of the validator's effective balance (about 3%), and the penalty grows toward the entire balance when many validators are slashed at the same time. This economic model replaces PoW’s hardware arms race with a capital requirements model.
+The severity varies by offense. On Ethereum, a lone slashing violation costs 1/32 of the validator's effective balance (about 3%), and the penalty grows toward the entire balance when many validators are slashed at the same time. This economic model replaces PoW's hardware arms race with a capital requirements model.
 
 ## Advantages
 
@@ -39,7 +39,7 @@ The severity varies by offense. On Ethereum, a lone slashing violation costs 1/3
 
 **Accessibility**: Liquid staking protocols (Lido, Rocket Pool) let you stake fractional amounts without running infrastructure. Staking pools distribute risk across hundreds or thousands of participants.
 
-**Economic Security**: The network’s security is directly tied to the asset’s value. An attacker must control a majority stake, which would crash the token’s price, destroying their own collateral. This makes [51% attacks](/51-attack-101/) economically irrational.
+**Economic Security**: The network's security is directly tied to the asset's value. An attacker must control a majority stake, which would crash the token's price, destroying their own collateral. This makes [51% attacks](/51-attack-101/) economically irrational.
 
 ## Disadvantages and Real Challenges
 
@@ -47,9 +47,9 @@ The severity varies by offense. On Ethereum, a lone slashing violation costs 1/3
 
 **Implementation Complexity**: PoS protocols are significantly more complex than PoW. Edge cases in validator selection, slashing logic, and fork choice rules have caused real financial losses. Inexperienced solo stakers occasionally trigger involuntary slashing.
 
-**Centralization of Infrastructure**: A handful of providers (Coinbase, Kraken, Lido) now control 30%+ of total staked ETH. This creates operational risk: a single provider’s outage affects network finality. It also enables potential regulatory capture since large providers are identifiable and regulated.
+**Centralization of Infrastructure**: A handful of providers (Coinbase, Kraken, Lido) now control 30%+ of total staked ETH. This creates operational risk: a single provider's outage affects network finality. It also enables potential regulatory capture since large providers are identifiable and regulated.
 
-**“Nothing at Stake” Risk**: On some designs, validators could costlessly attest to competing chains during forks. Modern systems solve this with strict slashing conditions, but the problem requires careful protocol design.
+**"Nothing at Stake" Risk**: On some designs, validators could costlessly attest to competing chains during forks. Modern systems solve this with strict slashing conditions, but the problem requires careful protocol design.
 
 ## Evolution in 2026
 
@@ -67,13 +67,13 @@ Bitcoin spot ETFs and Ethereum staking derivatives (stETH, rETH) attracted large
 
 **Solo Staking Still Viable**
 
-Despite institutional growth, solo staking remains practical with tools like Ethereum’s Staking Deposit CLI and execution clients such as Nethermind or Geth, paired with a consensus client. Running your own validator node costs ~\$800-1200 annually in hardware and electricity, with rewards around 2.6% APY as of 2026.
+Despite institutional growth, solo staking remains practical with tools like Ethereum's Staking Deposit CLI and execution clients such as Nethermind or Geth, paired with a consensus client. Running your own validator node costs ~\$800-1200 annually in hardware and electricity, with rewards around 2.6% APY as of 2026.
 
 ## Practical Considerations
 
 Before staking, understand:
 
-- **Lock-up periods**: Unstaking takes weeks. You won’t access your principal quickly.
+- **Lock-up periods**: Unstaking takes weeks. You won't access your principal quickly.
 - **Tax implications**: Staking rewards are typically taxable income in most jurisdictions.
 - **Hardware requirements**: A home validator needs 16GB RAM, SSD storage, and stable internet. Bandwidth matters: connectivity failures trigger penalties.
 - **MEV risks**: Validators can extract value from transaction ordering. Centralized protocols that hide this create hidden liability.

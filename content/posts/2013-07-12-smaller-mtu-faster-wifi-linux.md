@@ -10,18 +10,18 @@ canonical: /smaller-mtu-faster-wifi-linux/
 url: /smaller-mtu-faster-wifi-linux/
 ---
 
-If your Linux machine is getting noticeably slower WiFi speeds than other devices on the same network, MTU (Maximum Transmission Unit) misconfiguration can be a culprit. While MTU tuning won’t be the answer in every case, it’s worth investigating if you’re seeing symptoms like high latency, dropped packets, or intermittent connection issues.
+If your Linux machine is getting noticeably slower WiFi speeds than other devices on the same network, MTU (Maximum Transmission Unit) misconfiguration can be a culprit. While MTU tuning won't be the answer in every case, it's worth investigating if you're seeing symptoms like high latency, dropped packets, or intermittent connection issues.
 
 ## Understanding MTU
 
 MTU is the largest packet size that can be transmitted over your network interface in a single frame. The standard Ethernet MTU is 1500 bytes, but WiFi networks sometimes need smaller values depending on:
 
 - Your wireless driver implementation
-- The access point’s configuration
+- The access point's configuration
 - The WiFi standard (802.11a/b/g/n/ac/ax)
 - Interference or marginal signal conditions
 
-When packets exceed the MTU, they must be fragmented, which adds overhead and latency. If fragmentation is happening excessively or your hardware doesn’t handle it well, you’ll see poor performance.
+When packets exceed the MTU, they must be fragmented, which adds overhead and latency. If fragmentation is happening excessively or your hardware doesn't handle it well, you'll see poor performance.
 
 ## Checking Current MTU
 
@@ -150,16 +150,16 @@ Apply the changes:
 sudo netplan apply
 ```
 
-## Why This Works (and When It Doesn’t)
+## Why This Works (and When It Doesn't)
 
 MTU problems typically arise when:
 
 - Your WiFi driver fragments packets inefficiently
 - Your access point uses non-standard MTU settings
-- There’s encapsulation overhead (VPN, tunneling, VLAN tagging)
+- There's encapsulation overhead (VPN, tunneling, VLAN tagging)
 - Signal quality is marginal, making small packets more reliable
 
-However, MTU tuning alone won’t fix:
+However, MTU tuning alone won't fix:
 
 - Poor signal strength (move closer to the AP)
 - Interference from other devices (change channels)
@@ -174,7 +174,7 @@ If changing MTU causes connectivity issues, revert immediately:
 sudo ip link set dev wlan0 mtu 1500
 ```
 
-If you can’t connect after making persistent changes, boot into recovery mode or connect via Ethernet to undo the configuration.
+If you can't connect after making persistent changes, boot into recovery mode or connect via Ethernet to undo the configuration.
 
 Always test gradually. Start at 1400, then try 1350 or 1300 if needed. Values below 1280 may cause issues with some services.
 
@@ -186,6 +186,6 @@ To see if fragmentation is occurring, check interface statistics:
 ip -s link show wlan0
 ```
 
-Look for `RX` and `TX` error counts. High fragmentation isn’t directly visible, but persistent connection drops or latency spikes suggest it’s happening.
+Look for `RX` and `TX` error counts. High fragmentation isn't directly visible, but persistent connection drops or latency spikes suggest it's happening.
 
 MTU tuning is a low-risk troubleshooting step when experiencing WiFi slowness. It rarely solves the root problem alone, but combined with checking signal strength, updating drivers, and ensuring your access point is properly configured, it can make a real difference.

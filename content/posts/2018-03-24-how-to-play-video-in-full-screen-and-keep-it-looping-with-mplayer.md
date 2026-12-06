@@ -10,7 +10,7 @@ canonical: /how-to-play-video-in-full-screen-and-keep-it-looping-with-mplayer/
 url: /how-to-play-video-in-full-screen-and-keep-it-looping-with-mplayer/
 ---
 
-mpv is a powerful media player for Linux that supports looping videos with minimal configuration. Here’s how to loop videos in fullscreen mode using mpv.
+mpv is a powerful media player for Linux that supports looping videos with minimal configuration. Here's how to loop videos in fullscreen mode using mpv.
 
 ## Loop a Single Video
 
@@ -51,7 +51,7 @@ During playback, set A-B loop points to repeat a section:
 
 ## Configuration File
 
-Set default looping behavior in mpv’s config file:
+Set default looping behavior in mpv's config file:
 
 ```wp-block-code
 # ~/.config/mpv/mpv.conf

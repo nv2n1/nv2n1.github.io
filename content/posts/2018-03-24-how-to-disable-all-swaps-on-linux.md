@@ -18,7 +18,7 @@ swapoff -a
 
 The `-a` flag targets all currently enabled swap devices and files. This forces the kernel and applications to rely entirely on physical RAM.
 
-### When You’d Do This
+### When You'd Do This
 
 Disabling swap is useful for:
 
@@ -31,9 +31,9 @@ Disabling swap is useful for:
 
 Before you disable swap, understand the risks:
 
-- **No fallback for memory pressure**: If your workload exceeds available RAM, the kernel will invoke the OOM killer and terminate processes. There’s no graceful degradation.
+- **No fallback for memory pressure**: If your workload exceeds available RAM, the kernel will invoke the OOM killer and terminate processes. There's no graceful degradation.
 - **System instability**: Even desktop or server workloads can trigger OOM killing of critical services (sshd, systemd, etc.), making your system unreachable.
-- **Not reversible without restart**: While you can re-enable swap with `swapon -a`, applications already killed by OOM won’t recover.
+- **Not reversible without restart**: While you can re-enable swap with `swapon -a`, applications already killed by OOM won't recover.
 
 ### Checking Current Swap Status
 

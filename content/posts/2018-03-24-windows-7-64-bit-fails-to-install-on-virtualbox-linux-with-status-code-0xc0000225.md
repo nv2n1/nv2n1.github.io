@@ -10,7 +10,7 @@ canonical: /windows-7-64-bit-fails-to-install-on-virtualbox-linux-with-status-co
 url: /windows-7-64-bit-fails-to-install-on-virtualbox-linux-with-status-code-0xc0000225/
 ---
 
-The error “Windows failed to start” with status code `0xc0000225` during Windows 7 64-bit installation on VirtualBox typically indicates a hardware abstraction layer (HAL) compatibility issue. This happens because the VM’s default configuration doesn’t properly expose interrupt controller details to the guest OS.
+The error "Windows failed to start" with status code `0xc0000225` during Windows 7 64-bit installation on VirtualBox typically indicates a hardware abstraction layer (HAL) compatibility issue. This happens because the VM's default configuration doesn't properly expose interrupt controller details to the guest OS.
 
 ## Solution: Enable IO APIC
 
@@ -50,7 +50,7 @@ For a stable Windows 7 64-bit VM on modern Linux systems, apply these settings i
 
 Windows 7 reached end-of-life in 2020 and receives no security updates. Running it in a VM is acceptable for legacy application testing or isolated environments, but avoid bridging it to production networks.
 
-If you’re setting up multiple Windows 7 VMs, consider creating a clean base image after successful installation and enabling snapshots before major changes. This speeds up testing workflows and allows rollback if issues occur.
+If you're setting up multiple Windows 7 VMs, consider creating a clean base image after successful installation and enabling snapshots before major changes. This speeds up testing workflows and allows rollback if issues occur.
 
 Test the installation in safe mode first by pressing F8 during boot: if IO APIC was the issue, safe mode should start without errors. If the VM still fails to boot normally after safe mode works, check for missing SATA/chipset drivers in Device Manager.
 

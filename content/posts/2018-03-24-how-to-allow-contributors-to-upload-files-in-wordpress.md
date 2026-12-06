@@ -10,13 +10,13 @@ canonical: /how-to-allow-contributors-to-upload-files-in-wordpress/
 url: /how-to-allow-contributors-to-upload-files-in-wordpress/
 ---
 
-By default, WordPress contributors can submit and edit their own posts, but they can’t upload media files. If you want contributors to attach images or documents to their submissions, you’ll need to grant them the upload capability. For moving an attachment to the right post afterwards, see [changing an attachment's parent post](/how-to-change-an-attachments-parent-post-in-wordpress/).
+By default, WordPress contributors can submit and edit their own posts, but they can't upload media files. If you want contributors to attach images or documents to their submissions, you'll need to grant them the upload capability. For moving an attachment to the right post afterwards, see [changing an attachment's parent post](/how-to-change-an-attachments-parent-post-in-wordpress/).
 
 ## Method 1: Using User Role Editor Plugin
 
 The User Role Editor plugin is the most straightforward approach for non-developers:
 
-1.  **Install the plugin**: Go to Plugins → Add New, search for “User Role Editor,” and click Install Now
+1.  **Install the plugin**: Go to Plugins → Add New, search for "User Role Editor," and click Install Now
 2.  **Activate it**: Click Activate after installation
 3.  **Edit contributor role**: Navigate to Users → User Role Editor
 4.  **Find the contributor role** in the dropdown menu
@@ -25,11 +25,11 @@ The User Role Editor plugin is the most straightforward approach for non-develop
     - Check `edit_files` to allow editing uploaded files
 6.  **Save changes**
 
-This approach is safest if you’re not comfortable editing code. The plugin handles capability management without touching WordPress core files.
+This approach is safest if you're not comfortable editing code. The plugin handles capability management without touching WordPress core files.
 
 ## Method 2: Code-Based Solution
 
-If you prefer to avoid plugins, add this to your theme’s `functions.php` or a custom must-use plugin:
+If you prefer to avoid plugins, add this to your theme's `functions.php` or a custom must-use plugin:
 
 ``` php
 function grant_contributor_upload() {

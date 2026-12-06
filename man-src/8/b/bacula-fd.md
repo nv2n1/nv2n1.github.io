@@ -4,7 +4,7 @@ name: "bacula-fd"
 section: "8"
 letter: "b"
 url: "/docs/linux/man/8-bacula-fd/"
-description: "bacula-fd – Bacula’s File Daemon"
+description: "bacula-fd – Bacula's File Daemon"
 ---
 
 <p><code>bacula-fd</code> &#8211; Bacula&#8217;s File Daemon</p>

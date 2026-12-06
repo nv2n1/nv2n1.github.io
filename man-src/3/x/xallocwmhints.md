@@ -4,7 +4,7 @@ name: "xallocwmhints"
 section: "3"
 letter: "x"
 url: "/docs/linux/man/3-xallocwmhints/"
-description: "XAllocWMHints, XSetWMHints, XGetWMHints, XWMHints – allocate window manager hints structure and set or read a window’s WM_HINTS property"
+description: "XAllocWMHints, XSetWMHints, XGetWMHints, XWMHints – allocate window manager hints structure and set or read a window's WM_HINTS property"
 ---
 
 <p>XAllocWMHints, XSetWMHints, XGetWMHints, XWMHints &#8211; allocate window manager hints structure and set or read a window&#8217;s WM_HINTS property </p>

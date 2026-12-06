@@ -5,7 +5,7 @@ name: "docker-latest-export"
 section: "1"
 letter: "d"
 url: "/docs/linux/man/1-docker-latest-export/"
-description: "docker-export – Export the contents of a container’s filesystem as a tar archive"
+description: "docker-export – Export the contents of a container's filesystem as a tar archive"
 ---
 
 <p> docker-export &#8211; Export the contents of a container&#8217;s filesystem as a tar archive </p>

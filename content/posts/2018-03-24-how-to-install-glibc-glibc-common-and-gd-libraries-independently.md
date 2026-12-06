@@ -18,7 +18,7 @@ If you already have PHP and nginx running on Rocky Linux 9 and need to add or up
 - **glibc-common**: Common files and utilities for glibc
 - **php-gd**: PHP extension for image manipulation using the GD graphics library
 
-These are typically already installed as dependencies of PHP and nginx, but you may need to update them or explicitly install them if they’re missing.
+These are typically already installed as dependencies of PHP and nginx, but you may need to update them or explicitly install them if they're missing.
 
 ### Installation via dnf
 
@@ -28,9 +28,9 @@ On Rocky Linux 9, use `dnf` (the successor to yum) to install these packages:
 sudo dnf install glibc glibc-common php-gd
 ```
 
-This is safe to run even if the packages are already installed: dnf will simply update them to the latest available version or confirm they’re current.
+This is safe to run even if the packages are already installed: dnf will simply update them to the latest available version or confirm they're current.
 
-### Checking what’s already installed
+### Checking what's already installed
 
 Before installing, verify the current state:
 
@@ -39,7 +39,7 @@ rpm -qa | grep glibc
 rpm -qa | grep php-gd
 ```
 
-If glibc and glibc-common are already present (they almost always are), you’ll see them listed. If php-gd is missing, installing it will add the GD library functionality to PHP.
+If glibc and glibc-common are already present (they almost always are), you'll see them listed. If php-gd is missing, installing it will add the GD library functionality to PHP.
 
 ### Verifying the GD library
 
@@ -62,7 +62,7 @@ Access it through your web server and search for the GD section to see enabled f
 
 ### Why this is safe
 
-These packages are fundamental system libraries with no conflicting versions. dnf’s dependency resolver ensures compatibility:
+These packages are fundamental system libraries with no conflicting versions. dnf's dependency resolver ensures compatibility:
 
 - glibc updates are backward compatible within major versions
 - PHP and nginx will continue running during the installation
@@ -70,24 +70,24 @@ These packages are fundamental system libraries with no conflicting versions. dn
 
 ### If you compiled PHP from source
 
-If you built PHP manually rather than using distribution packages, you’ll need to ensure it was compiled with GD support:
+If you built PHP manually rather than using distribution packages, you'll need to ensure it was compiled with GD support:
 
 ``` bash
 php -v
 php-config --configure-options | grep -i gd
 ```
 
-If GD support is missing from your compilation, you’ll need to recompile PHP with the `--with-gd` flag. In that case, the system glibc and php-gd package won’t help: you need to rebuild PHP itself.
+If GD support is missing from your compilation, you'll need to recompile PHP with the `--with-gd` flag. In that case, the system glibc and php-gd package won't help: you need to rebuild PHP itself.
 
 ### Post-installation checks
 
-After installation, reload PHP-FPM if you’re using it:
+After installation, reload PHP-FPM if you're using it:
 
 ``` bash
 sudo systemctl reload php-fpm
 ```
 
-Nginx doesn’t need reloading for library updates. Verify everything is working:
+Nginx doesn't need reloading for library updates. Verify everything is working:
 
 ``` bash
 curl http://localhost/phpinfo.php | grep -i "gd support"
@@ -95,7 +95,7 @@ curl http://localhost/phpinfo.php | grep -i "gd support"
 
 ### Troubleshooting
 
-If you encounter conflicts or broken dependencies during installation, dnf will report them clearly. Rarely, you might see package conflicts from third-party repositories: ensure you’re not mixing repositories designed for different OS versions.
+If you encounter conflicts or broken dependencies during installation, dnf will report them clearly. Rarely, you might see package conflicts from third-party repositories: ensure you're not mixing repositories designed for different OS versions.
 
 To see what would be installed without actually installing:
 

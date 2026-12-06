@@ -10,30 +10,30 @@ canonical: /how-to-enable-gnome-classic-mode-in-fedora/
 url: /how-to-enable-gnome-classic-mode-in-fedora/
 ---
 
-GNOME Classic is a session mode that provides a traditional desktop experience with an application menu, places menu, and window switcher. It’s useful if you prefer a layout closer to GNOME 2 or want a traditional taskbar-based interface instead of GNOME Shell’s Activities overview.
+GNOME Classic is a session mode that provides a traditional desktop experience with an application menu, places menu, and window switcher. It's useful if you prefer a layout closer to GNOME 2 or want a traditional taskbar-based interface instead of GNOME Shell's Activities overview.
 
 ## Installation
 
-The `gnome-classic-session` package isn’t installed by default. Install it with DNF:
+The `gnome-classic-session` package isn't installed by default. Install it with DNF:
 
 ``` bash
 sudo dnf install gnome-classic-session
 ```
 
-This is a lightweight package that won’t significantly impact your system. After installation, the Classic session option becomes available at the login screen.
+This is a lightweight package that won't significantly impact your system. After installation, the Classic session option becomes available at the login screen.
 
 ## Switching to Classic Mode
 
 At the GDM login screen:
 
 1.  Click your username
-2.  Look for a gear icon or “Session” button (typically in the bottom-right corner)
-3.  Select “GNOME Classic” from the available sessions
+2.  Look for a gear icon or "Session" button (typically in the bottom-right corner)
+3.  Select "GNOME Classic" from the available sessions
 4.  Enter your password and log in
 
 GNOME remembers your session choice and will default to Classic mode on future logins unless you change it.
 
-To test Classic mode without logging out, open the system menu (top-right), select your user account, click “Log Out”, and choose GNOME Classic at the login screen.
+To test Classic mode without logging out, open the system menu (top-right), select your user account, click "Log Out", and choose GNOME Classic at the login screen.
 
 ## What You Get
 
@@ -46,11 +46,11 @@ GNOME Classic includes:
 - System tray with network, volume, and status indicators visible by default
 - Full extension support via <a href="https://extensions.gnome.org" rel="nofollow noopener" target="_blank">GNOME Extensions</a>
 
-The interface is more discoverable than GNOME Shell’s Activities overview, making it suitable for users transitioning from older desktop environments.
+The interface is more discoverable than GNOME Shell's Activities overview, making it suitable for users transitioning from older desktop environments.
 
 ## Verifying Your Session
 
-Confirm you’re running Classic mode from the command line:
+Confirm you're running Classic mode from the command line:
 
 ``` bash
 echo $XDG_CURRENT_DESKTOP
@@ -68,7 +68,7 @@ loginctl show-session --property=Type
 
 ## Troubleshooting
 
-**Session option doesn’t appear at login:**
+**Session option doesn't appear at login:**
 
 Verify the package installed correctly:
 
@@ -88,7 +88,7 @@ Ensure GNOME Shell is also installed:
 sudo dnf install gnome-shell
 ```
 
-**Session crashes or won’t start:**
+**Session crashes or won't start:**
 
 Check for GNOME-related errors in the journal:
 
@@ -97,7 +97,7 @@ journalctl -xe | grep -i gnome
 journalctl --user -xe
 ```
 
-If you’re on Wayland and experiencing issues, switch to X11 before logging in. Some extensions may not work properly on Wayland. You can check your current session type with:
+If you're on Wayland and experiencing issues, switch to X11 before logging in. Some extensions may not work properly on Wayland. You can check your current session type with:
 
 ``` bash
 echo $XDG_SESSION_TYPE
@@ -115,14 +115,14 @@ Then re-enable them one at a time through the GNOME Extensions app to identify t
 
 **Reverting to standard GNOME:**
 
-Simply select “GNOME” (not “GNOME Classic”) from the session menu at login.
+Simply select "GNOME" (not "GNOME Classic") from the session menu at login.
 
 ## Customization
 
 Once in Classic mode, you can further customize the desktop:
 
 - Right-click the top or bottom panels to add/remove buttons, applets, or indicators
-- Access panel preferences by right-clicking and selecting “Properties”
+- Access panel preferences by right-clicking and selecting "Properties"
 - Adjust keyboard shortcuts: Settings → Keyboard → Shortcuts
 - Configure application favorites by dragging them to the taskbar
 - Customize keyboard layouts: Settings → Keyboard → Input Sources

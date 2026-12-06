@@ -45,13 +45,13 @@ mpv --vf=stereo3d=sbsr:arcd your-3d-movie.mkv
 
 ## Detecting Input Format
 
-If you’re unsure whether your file is side-by-side, top-bottom, or another format, use ffprobe to inspect it:
+If you're unsure whether your file is side-by-side, top-bottom, or another format, use ffprobe to inspect it:
 
 ``` bash
 ffprobe -v error -select_streams v:0 -show_entries stream=width,height your-3d-movie.mkv
 ```
 
-A 3840×2160 file that’s actually 1920×2160 content is likely top-bottom stereo. A 3840×1080 file is likely side-by-side.
+A 3840×2160 file that's actually 1920×2160 content is likely top-bottom stereo. A 3840×1080 file is likely side-by-side.
 
 ## For Top-Bottom 3D Format
 
@@ -67,7 +67,7 @@ If your GPU and display support quad-buffered stereo (rare on consumer hardware)
 mpv --vo=opengl-hq --stereo=quad-buffered your-3d-movie.mkv
 ```
 
-This requires an NVIDIA Quadro or AMD FireGL card with a compatible 3D-enabled display. Most setups won’t support this.
+This requires an NVIDIA Quadro or AMD FireGL card with a compatible 3D-enabled display. Most setups won't support this.
 
 ## Performance Considerations
 
@@ -86,7 +86,7 @@ The `arce` (edge) variant is faster than dubois at the cost of color separation 
 - View from a normal distance (not too close) for better depth perception
 - Take breaks: anaglyph viewing causes more eye strain than native 3D
 
-MPlayer’s deprecated `gl_stereo` output is not recommended for new workflows. Use mpv or FFmpeg’s stereo3d filter for modern Linux distributions and better maintained codebases.
+MPlayer's deprecated `gl_stereo` output is not recommended for new workflows. Use mpv or FFmpeg's stereo3d filter for modern Linux distributions and better maintained codebases.
 
 ## Quick Reference
 

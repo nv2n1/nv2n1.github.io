@@ -5,7 +5,7 @@ name: "bs11nread"
 section: "1"
 letter: "b"
 url: "/docs/linux/man/1-bs11nread/"
-description: "bs11nread – Barry Project’s program to read database serialization files."
+description: "bs11nread – Barry Project's program to read database serialization files."
 ---
 
 <p> <code>bs11nread</code> &#8211; Barry Project&#8217;s program to read database serialization files. </p>

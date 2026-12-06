@@ -5,7 +5,7 @@ name: "keyctl"
 section: "2"
 letter: "k"
 url: "/docs/linux/man/2-keyctl/"
-description: "keyctl – manipulate the kernel’s key management facility"
+description: "keyctl – manipulate the kernel's key management facility"
 ---
 
 <p> keyctl &#8211; manipulate the kernel&#8217;s key management facility </p>

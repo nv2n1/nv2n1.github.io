@@ -23,7 +23,7 @@ description: "guestfs-security – security of libguestfs"
 <pre><code>
 untrusted filesystem-- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- --appliance kernel-- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- --qemu process running as non - root-- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- --sVirt[if using libvirt + SELinux]-- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- --host kernel
 </code></pre>
-<p> We run a Linux kernel inside a qemu virtual machine, usually running as a non-root user. The attacker would need to write a filesystem which first exploited the kernel, and then exploited either qemu virtualization (eg. a faulty qemu driver) or the libguestfs protocol, and finally to be as serious as the host kernel exploit it would need to escalate its privileges to root. Additionally if you use the libvirt back end and SELinux, sVirt is used to confine the qemu process. This multi-step escalation, performed by a static piece of data, is thought to be extremely hard to do, although we never say ‘never’ about security issues. </p>
+<p> We run a Linux kernel inside a qemu virtual machine, usually running as a non-root user. The attacker would need to write a filesystem which first exploited the kernel, and then exploited either qemu virtualization (eg. a faulty qemu driver) or the libguestfs protocol, and finally to be as serious as the host kernel exploit it would need to escalate its privileges to root. Additionally if you use the libvirt back end and SELinux, sVirt is used to confine the qemu process. This multi-step escalation, performed by a static piece of data, is thought to be extremely hard to do, although we never say 'never' about security issues. </p>
 <p> Callers can also reduce the attack surface by forcing the filesystem type when mounting (use &#8220;guestfs_mount_vfs&#8221; in <code>guestfs</code>(3)).</p>
 <h3>General security considerations</h3>
 <p> Be careful with any files or data that you download from a guest (by &#8220;download&#8221; we mean not just the &#8220;guestfs_download&#8221; in <code>guestfs</code>(3) command but any command that reads files, filenames, directories or anything else from a disk image). An attacker could manipulate the data to fool your program into doing the wrong thing. Consider cases such as:</p>
@@ -61,12 +61,12 @@ untrusted filesystem-- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- --appl
 <dd> You have enabled the network or have opened the disk in write mode.</dd>
 <dt>2.</dt>
 <dd> You are also running untrusted code from the guest (see &#8220;RUNNING COMMANDS&#8221; in <code>guestfs</code>(3)).</dd></dl>
-<p> The way to avoid this is to specify the expected disk format when adding disks (the optional <tt>&quot;format&quot;</tt> option to &#8220;guestfs_add_drive_opts&#8221; in <code>guestfs</code>(3)). You should always do this if the disk is raw format, and it’s a good idea for other cases too. (See also &#8220;DISK IMAGE FORMATS&#8221; in <code>guestfs</code>(3)). </p>
+<p> The way to avoid this is to specify the expected disk format when adding disks (the optional <tt>&quot;format&quot;</tt> option to &#8220;guestfs_add_drive_opts&#8221; in <code>guestfs</code>(3)). You should always do this if the disk is raw format, and it's a good idea for other cases too. (See also &#8220;DISK IMAGE FORMATS&#8221; in <code>guestfs</code>(3)). </p>
 <p> For disks added from libvirt using calls like &#8220;guestfs_add_domain&#8221; in <code>guestfs</code>(3), the format is fetched from libvirt and passed through. </p>
 <p> For libguestfs tools, use the <i>&#8211;format</i> command line parameter as appropriate.</p>
 <h3>CVE-2011-4127</h3>
 <p> <a rel="nofollow" href="https://bugzilla.redhat.com/752375">https://bugzilla.redhat.com/752375</a> </p>
-<p> This is a bug in the kernel which allowed guests to overwrite parts of the host’s drives which they should not normally have access to. </p>
+<p> This is a bug in the kernel which allowed guests to overwrite parts of the host's drives which they should not normally have access to. </p>
 <p> It is sufficient to update libguestfs to any version ≥ 1.16 which contains a change that mitigates the problem.</p>
 <h3>CVE-2012-2690</h3>
 <p> <a rel="nofollow" href="https://bugzilla.redhat.com/831117">https://bugzilla.redhat.com/831117</a> </p>
@@ -79,12 +79,12 @@ untrusted filesystem-- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- --appl
 <h3>CVE-2013-4419</h3>
 <p> <a rel="nofollow" href="https://bugzilla.redhat.com/1016960">https://bugzilla.redhat.com/1016960</a> </p>
 <p> When using the <code><a href="/docs/linux/man/1-guestfish/">guestfish</a></code>(1) <i>&#8211;remote</i> or guestfish <i>&#8211;listen</i> options, guestfish would create a socket in a known location (<i>/tmp/.guestfish-$UID/socket-$PID</i>). </p>
-<p> The location has to be a known one in order for both ends to communicate. However no checking was done that the containing directory (<i>/tmp/.guestfish-$UID</i>) is owned by the user. Thus another user could create this directory and potentially hijack sockets owned by another user’s guestfish client or server. </p>
+<p> The location has to be a known one in order for both ends to communicate. However no checking was done that the containing directory (<i>/tmp/.guestfish-$UID</i>) is owned by the user. Thus another user could create this directory and potentially hijack sockets owned by another user's guestfish client or server. </p>
 <p> It is sufficient to update libguestfs to a version that is not vulnerable: libguestfs ≥ 1.20.12, ≥ 1.22.7 or ≥ 1.24.</p>
 <h3>Denial of service when inspecting disk images with corrupt btrfs volumes</h3>
 <p> It was possible to crash libguestfs (and programs that use libguestfs as a library) by presenting a disk image containing a corrupt btrfs volume. </p>
 <p> This was caused by a NULL pointer dereference causing a denial of service, and is not thought to be exploitable any further. </p>
-<p> See commit d70ceb4cbea165c960710576efac5a5716055486 for the fix. This fix is included in libguestfs stable branches ≥ 1.26.0, ≥ 1.24.6 and ≥ 1.22.8, and also in RHEL ≥ 7.0. Earlier versions of libguestfs are not vulnerable.</p>
+<p> See commit d70ceb4cbea165c960710576efac5a5716055486 for the fix. This fix is included in libguestfs stable branches ≥ 1.26.0, ≥ 1.24.6 and ≥ 1.22.8, and also in RHEL ≥ 7.0. Earlier versions of libguestfs are not vulnerable.</p>
 <h3>CVE-2014-0191</h3>
 <p> Libguestfs previously used unsafe libxml2 APIs for parsing libvirt XML. These APIs defaulted to allowing network connections to be made when certain XML documents were presented. Using a malformed XML document it was also possible to exhaust all CPU, memory or file descriptors on the machine. </p>
 <p> Since the libvirt XML comes from a trusted source (the libvirt daemon) it is not thought that this could have been exploitable. </p>
@@ -122,8 +122,8 @@ untrusted filesystem-- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- --appl
 <h3>CVE-2018-11806</h3>
 <p> Vulnerabilities affecting qemu user networking (SLIRP) allow a malicious filesystem image to take control of qemu and from there attack the host. </p>
 <p> This affects libguestfs when the backend is set to <tt>&quot;direct&quot;</tt> <i>and</i> networking is enabled. </p>
-<p> The direct backend is the default upstream, but not in some downstream Linux distributions including Fedora, Red Hat Enterprise Linux and CentOS. It might also have been selected if you set the <tt>&quot;LIBGUESTFS_BACKEND=direct&quot;</tt> environment variable or called <tt>&quot;guestfs_set_backend (g, &quot;direct&quot;)&quot;</tt>. </p>
-<p> Networking is enabled automatically by some tools (eg. <code><a href="/docs/linux/man/1-virt-builder/">virt-builder</a></code>(1)), or is enabled if your code called <tt>&quot;guestfs_set_network (g, 1)&quot;</tt> (which is not the default). </p>
+<p> The direct backend is the default upstream, but not in some downstream Linux distributions including Fedora, Red Hat Enterprise Linux and CentOS. It might also have been selected if you set the <tt>&quot;LIBGUESTFS_BACKEND=direct&quot;</tt> environment variable or called <tt>&quot;guestfs_set_backend (g, &quot;direct&quot;)&quot;</tt>. </p>
+<p> Networking is enabled automatically by some tools (eg. <code><a href="/docs/linux/man/1-virt-builder/">virt-builder</a></code>(1)), or is enabled if your code called <tt>&quot;guestfs_set_network (g, 1)&quot;</tt> (which is not the default). </p>
 <p> The libvirt backend is not affected. </p>
 <p> The solution is to update qemu to a version containing the fix (see <a rel="nofollow" href="https://lists.gnu.org/archive/html/qemu-devel/2018-06/msg01012.html">https://lists.gnu.org/archive/html/qemu-devel/2018-06/msg01012.html</a>).</p>
 <h2>SEE ALSO</h2>

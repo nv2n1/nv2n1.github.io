@@ -10,7 +10,7 @@ canonical: /a-tutorial-on-ns-2/
 url: /a-tutorial-on-ns-2/
 ---
 
-ns-2 reached end-of-life in 2011 and is no longer maintained. If you’re looking to simulate network behavior, you should use **ns-3** instead, which is actively developed and provides significantly better accuracy and modern tooling.
+ns-2 reached end-of-life in 2011 and is no longer maintained. If you're looking to simulate network behavior, you should use **ns-3** instead, which is actively developed and provides significantly better accuracy and modern tooling.
 
 ## Why ns-3 Over ns-2
 
@@ -24,11 +24,11 @@ ns-2 was influential in academic networking research, but its architecture has f
 
 ## Getting Started with ns-3
 
-If you’re coming from ns-2 or starting fresh with network simulation, ns-3 is the right choice. The official documentation at <a href="https://www.nsnam.org/" rel="nofollow noopener" target="_blank">https://www.nsnam.org/</a> is comprehensive and regularly updated.
+If you're coming from ns-2 or starting fresh with network simulation, ns-3 is the right choice. The official documentation at <a href="https://www.nsnam.org/" rel="nofollow noopener" target="_blank">https://www.nsnam.org/</a> is comprehensive and regularly updated.
 
 ### Basic ns-3 Example
 
-Here’s a minimal topology to get you started:
+Here's a minimal topology to get you started:
 
 ``` cpp
 #include "ns3/core-module.h"
@@ -87,12 +87,12 @@ int main(int argc, char *argv[])
 
 ## If You Must Work with ns-2
 
-If you’re maintaining legacy code or working with specific ns-2-based research, understand that:
+If you're maintaining legacy code or working with specific ns-2-based research, understand that:
 
-- Bug fixes won’t be released
-- Documentation is static and won’t reflect modern networking standards
+- Bug fixes won't be released
+- Documentation is static and won't reflect modern networking standards
 - Integration with new tools is limited
-- Security vulnerabilities won’t be patched
+- Security vulnerabilities won't be patched
 - The Tcl scripting dependency makes it difficult to maintain on newer systems
 
 Consider a migration path to ns-3 instead of investing further in ns-2-based simulations.
@@ -104,4 +104,4 @@ Consider a migration path to ns-3 instead of investing further in ns-2-based sim
 - **Python API**: ns-3 has solid Python bindings if you prefer scripting over C++
 - **Alternatives**: If ns-3 feels heavyweight, consider **Mininet** for network emulation (which runs real kernel networking code) or **OMNeT++** for event-driven simulation
 
-For new projects, ns-3 is the standard choice in both academia and industry. The learning curve is worth the investment given the tool’s maturity and active ecosystem.
+For new projects, ns-3 is the standard choice in both academia and industry. The learning curve is worth the investment given the tool's maturity and active ecosystem.

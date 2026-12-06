@@ -4,7 +4,7 @@ name: "xmdropsitemanager"
 section: "3"
 letter: "x"
 url: "/docs/linux/man/3-xmdropsitemanager/"
-description: "XmDropSiteManager – Motif-compatible support widget for drag’n’drop"
+description: "XmDropSiteManager – Motif-compatible support widget for drag'n'drop"
 ---
 
 <p>XmDropSiteManager &#8211; Motif-compatible support widget for drag&#8217;n&#8217;drop</p>

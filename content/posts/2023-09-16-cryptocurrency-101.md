@@ -16,15 +16,15 @@ A cryptocurrency is a digital currency secured by cryptography and typically bui
 
 **Store of Value & Currency**
 
-Bitcoin (BTC) remains the dominant example, designed as a hedge against inflation with a hard cap of 21 million coins. It functions as “digital gold”: useful for long-term holding rather than frequent transactions. Other coins like Monero prioritize privacy if regulatory constraints aren’t a concern.
+Bitcoin (BTC) remains the dominant example, designed as a hedge against inflation with a hard cap of 21 million coins. It functions as "digital gold": useful for long-term holding rather than frequent transactions. Other coins like Monero prioritize privacy if regulatory constraints aren't a concern.
 
 **Smart Contract Platforms**
 
-Ethereum (ETH) dominates this space, offering a mature ecosystem for building decentralized applications (dApps). Solana (SOL) prioritizes speed and cost efficiency, processing thousands of transactions per second with sub-cent fees. Newer entrants like Arbitrum and Optimism use Layer 2 scaling to reduce Ethereum’s gas costs while maintaining settlement security.
+Ethereum (ETH) dominates this space, offering a mature ecosystem for building decentralized applications (dApps). Solana (SOL) prioritizes speed and cost efficiency, processing thousands of transactions per second with sub-cent fees. Newer entrants like Arbitrum and Optimism use Layer 2 scaling to reduce Ethereum's gas costs while maintaining settlement security.
 
 **Stablecoins**
 
-USDC, USDT, and DAI are pegged to the US dollar or other assets, removing volatility from on-chain transactions. By 2026, stablecoins process trillions annually and are essential infrastructure for traders, cross-border payments, and yield protocols. They’re increasingly subject to regulatory oversight under frameworks like MiCA.
+USDC, USDT, and DAI are pegged to the US dollar or other assets, removing volatility from on-chain transactions. By 2026, stablecoins process trillions annually and are essential infrastructure for traders, cross-border payments, and yield protocols. They're increasingly subject to regulatory oversight under frameworks like MiCA.
 
 **Utility and Governance Tokens**
 
@@ -42,7 +42,7 @@ Users control two keys: a public key (your wallet address, safe to share) and a 
 
 **Consensus Mechanisms**
 
-Proof of Work (PoW) (Bitcoin’s approach) requires computational work to validate blocks. It’s secure but energy-intensive.
+Proof of Work (PoW) (Bitcoin's approach) requires computational work to validate blocks. It's secure but energy-intensive.
 
 Proof of Stake (PoS) (used by Ethereum since 2022) requires validators to lock up cryptocurrency as collateral. Misbehavior results in financial penalties (slashing). Much more energy-efficient than PoW.
 
@@ -82,7 +82,7 @@ Cryptocurrency is non-custodial by design. If you lose your private key or send 
 
 **Regulatory Risk**
 
-Regulations continue evolving. A jurisdiction’s tax treatment, custody rules, or restrictions on certain token types can change rapidly.
+Regulations continue evolving. A jurisdiction's tax treatment, custody rules, or restrictions on certain token types can change rapidly.
 
 **Smart Contract Risk**
 
@@ -94,7 +94,7 @@ Many projects are outright frauds. Evaluate teams, verify code audits, and be sk
 
 ## Practical Considerations for 2026
 
-If you’re exploring crypto for actual use cases rather than speculation:
+If you're exploring crypto for actual use cases rather than speculation:
 
 - Start with small amounts on established networks (Bitcoin, Ethereum)
 - Use reputable custodians (Kraken, Coinbase) or hardware wallets for longer-term holding
@@ -102,4 +102,4 @@ If you’re exploring crypto for actual use cases rather than speculation:
 - Understand tax reporting in your jurisdiction: most countries now require it
 - Avoid leverage trading and complex derivatives until you understand liquidation mechanics
 
-Cryptocurrency has matured from speculation into legitimate financial infrastructure. It’s no longer purely an alternative to traditional finance; it’s increasingly embedded within it.
+Cryptocurrency has matured from speculation into legitimate financial infrastructure. It's no longer purely an alternative to traditional finance; it's increasingly embedded within it.

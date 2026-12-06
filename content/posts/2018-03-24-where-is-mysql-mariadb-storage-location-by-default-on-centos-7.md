@@ -18,7 +18,7 @@ This applies to CentOS 7, Rocky Linux 9, Fedora, and most RHEL-based systems.
 
 ## Finding the Data Directory Programmatically
 
-If you’ve customized your installation or need to verify the exact location, there are several reliable methods.
+If you've customized your installation or need to verify the exact location, there are several reliable methods.
 
 ### Query MariaDB/MySQL Configuration
 
@@ -57,7 +57,7 @@ socket=/var/run/mysqld/mysqld.sock
 
 ### Inspect Open Files via /proc
 
-If the database is running but you can’t query it, you can examine the mysqld process’s open file descriptors:
+If the database is running but you can't query it, you can examine the mysqld process's open file descriptors:
 
 ``` bash
 ps aux | grep mysqld
@@ -82,7 +82,7 @@ The symlinks reveal the actual storage location.
 
 ## Custom Data Directories
 
-If you’ve moved the data directory to a different location (common for performance tuning or when `/var` space is limited), verify the change was properly applied:
+If you've moved the data directory to a different location (common for performance tuning or when `/var` space is limited), verify the change was properly applied:
 
 ``` bash
 systemctl status mariadb

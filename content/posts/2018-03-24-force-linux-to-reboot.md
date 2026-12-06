@@ -27,7 +27,7 @@ echo "kernel.sysrq = 1" | sudo tee /etc/sysctl.d/99-sysrq.conf
 sudo sysctl -p /etc/sysctl.d/99-sysrq.conf
 ```
 
-Some hardened systems intentionally disable SysRq for security. If `sysrq` is set to `0`, you won’t be able to use this method without rebooting first.
+Some hardened systems intentionally disable SysRq for security. If `sysrq` is set to `0`, you won't be able to use this method without rebooting first.
 
 ### Force reboot immediately
 
@@ -49,7 +49,7 @@ echo o > /proc/sysrq-trigger
 
 ### Remote reboot over SSH
 
-If you can SSH to the server but can’t execute commands normally, you can send the SysRq commands in a single SSH session:
+If you can SSH to the server but can't execute commands normally, you can send the SysRq commands in a single SSH session:
 
 ``` bash
 ssh root@server_home 'echo 1 > /proc/sys/kernel/sysrq; echo b > /proc/sysrq-trigger'

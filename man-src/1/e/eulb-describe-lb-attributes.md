@@ -5,7 +5,7 @@ name: "eulb-describe-lb-attributes"
 section: "1"
 letter: "e"
 url: "/docs/linux/man/1-eulb-describe-lb-attributes/"
-description: "eulb-describe-lb-attributes – Show a load balancer’s attributes"
+description: "eulb-describe-lb-attributes – Show a load balancer's attributes"
 ---
 
 <p> eulb-describe-lb-attributes &#8211; Show a load balancer&#8217;s attributes</p>

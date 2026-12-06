@@ -4,7 +4,7 @@ name: "dhcping"
 section: "8"
 letter: "d"
 url: "/docs/linux/man/8-dhcping/"
-description: "dhcping – send a DHCP request to DHCP server to see if it’s up and running"
+description: "dhcping – send a DHCP request to DHCP server to see if it's up and running"
 ---
 
 <p><code>dhcping</code> &#8211; send a DHCP request to DHCP server to see if it&#8217;s up and running</p>

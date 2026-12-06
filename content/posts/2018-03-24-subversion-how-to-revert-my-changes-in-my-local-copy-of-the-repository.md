@@ -10,7 +10,7 @@ canonical: /subversion-how-to-revert-my-changes-in-my-local-copy-of-the-reposito
 url: /subversion-how-to-revert-my-changes-in-my-local-copy-of-the-repository/
 ---
 
-If you’ve made changes to your working copy but haven’t committed them yet, you can discard them using `svn revert`. This is useful when you want to abandon edits and go back to the last committed version.
+If you've made changes to your working copy but haven't committed them yet, you can discard them using `svn revert`. This is useful when you want to abandon edits and go back to the last committed version.
 
 ### Basic Revert
 
@@ -46,7 +46,7 @@ svn revert src/
 
 ### Handling Unversioned Files
 
-`svn revert` only affects files that are tracked by Subversion. If you have unversioned files (new files you created but haven’t added with `svn add`), they won’t be removed by `svn revert`. To clean those up, you’ll need to delete them manually or use a separate command.
+`svn revert` only affects files that are tracked by Subversion. If you have unversioned files (new files you created but haven't added with `svn add`), they won't be removed by `svn revert`. To clean those up, you'll need to delete them manually or use a separate command.
 
 List unversioned files:
 
@@ -62,7 +62,7 @@ rm path/to/unversioned/file
 
 ### Reverting Added Files
 
-If you’ve added files to version control with `svn add` but haven’t committed, `svn revert` will unstage them:
+If you've added files to version control with `svn add` but haven't committed, `svn revert` will unstage them:
 
 ``` bash
 svn revert new_file.txt
@@ -82,10 +82,10 @@ This reverts only files in the current directory, not subdirectories.
 
 ### Important Considerations
 
-- **Destructive operation**: `svn revert` permanently discards your changes. There’s no undo once executed.
-- **Backup first**: If there’s any chance you might need those changes later, copy your modified files to a backup location before reverting.
-- **Staged vs. unstaged**: Unlike Git, Subversion doesn’t have a staging area, so `svn revert` works on your working copy directly.
-- **Checking changes before reverting**: Always review what you’re about to discard using `svn diff`:
+- **Destructive operation**: `svn revert` permanently discards your changes. There's no undo once executed.
+- **Backup first**: If there's any chance you might need those changes later, copy your modified files to a backup location before reverting.
+- **Staged vs. unstaged**: Unlike Git, Subversion doesn't have a staging area, so `svn revert` works on your working copy directly.
+- **Checking changes before reverting**: Always review what you're about to discard using `svn diff`:
 
 ``` bash
 svn diff > my_changes.patch

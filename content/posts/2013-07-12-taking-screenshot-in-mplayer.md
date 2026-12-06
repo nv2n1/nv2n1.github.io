@@ -66,7 +66,7 @@ For extracting all frames:
 mpv --no-audio video.mp4 --fps=30
 ```
 
-This extracts every frame at the video’s native framerate.
+This extracts every frame at the video's native framerate.
 
 ## Configure Output Format
 

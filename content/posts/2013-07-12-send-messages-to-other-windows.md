@@ -22,7 +22,7 @@ if (wnd == NULL) {
 
 The first parameter is the window class name (NULL to skip). The second is the window title. Always use wide-character versions (`FindWindowW()`, `GetWindowTextW()`) for Unicode compatibility: ANSI variants like `FindWindowA()` fail with non-ASCII characters and are legacy cruft at this point.
 
-Window titles vary by system locale and application language. On Chinese systems, Calculator appears as “计算器” rather than “Calculator”. For robust automation across locales, query the window class name instead:
+Window titles vary by system locale and application language. On Chinese systems, Calculator appears as "计算器" rather than "Calculator". For robust automation across locales, query the window class name instead:
 
 ``` c
 wchar_t className[256];
@@ -118,7 +118,7 @@ For non-blocking sends, use `PostMessage()`:
 PostMessage(wnd, WM_CLOSE, 0, 0);
 ```
 
-`PostMessage()` queues the message and returns immediately. The target window processes it on its own message loop. There’s no return value indicating success, so you lose feedback about whether the message was actually delivered.
+`PostMessage()` queues the message and returns immediately. The target window processes it on its own message loop. There's no return value indicating success, so you lose feedback about whether the message was actually delivered.
 
 ### Protected Message Send with Timeout
 
@@ -165,7 +165,7 @@ SendMessage(listboxHandle, LB_SETCURSEL, 3, 0);
 int selectedIdx = SendMessage(comboHandle, CB_GETCURSEL, 0, 0);
 ```
 
-Always verify the target window type before sending control-specific messages. Sending `BM_CLICK` to an edit control produces undefined behavior. Query the window class name to confirm what you’re dealing with.
+Always verify the target window type before sending control-specific messages. Sending `BM_CLICK` to an edit control produces undefined behavior. Query the window class name to confirm what you're dealing with.
 
 ## User Interface Privilege Isolation (UIPI)
 

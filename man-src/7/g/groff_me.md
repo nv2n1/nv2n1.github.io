@@ -4,7 +4,7 @@ name: "groff_me"
 section: "7"
 letter: "g"
 url: "/docs/linux/man/7-groff_me/"
-description: "groff_me – “me” macro package for formatting documents with GNU roff"
+description: "groff_me – "me" macro package for formatting documents with GNU roff"
 ---
 
 <p>groff_me &#8211; &#8220;me&#8221; macro package for formatting documents with GNU roff</p>

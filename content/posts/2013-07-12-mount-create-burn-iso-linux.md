@@ -28,7 +28,7 @@ To unmount:
 sudo umount /mnt/mount-point
 ```
 
-For temporary mounts that don’t require persistence across reboots, consider using `udisksctl` instead:
+For temporary mounts that don't require persistence across reboots, consider using `udisksctl` instead:
 
 ``` bash
 udisksctl loop-setup -f /path/to/image.iso
@@ -39,7 +39,7 @@ This manages loop devices automatically and cleans up when done.
 
 ## Create an ISO image
 
-`xorriso` is the modern replacement for `genisoimage` and `mkisofs`. It’s better maintained and handles edge cases more reliably:
+`xorriso` is the modern replacement for `genisoimage` and `mkisofs`. It's better maintained and handles edge cases more reliably:
 
 ``` bash
 xorriso -as mkisofs -R -J -joliet-long -iso-level 4 -o image.iso /path/to/directory/

@@ -15,11 +15,11 @@ When upgrading libvirt from an older version (like 1.2.2) to 2.5.0 or later, you
     ERROR    Failed to connect socket to '/var/run/libvirt/virtlogd-sock': No such file or directory
     Domain installation does not appear to have been successful.
 
-This happens because libvirt 2.5.0 introduced the `virtlogd` daemon for centralized VM logging, but it doesn’t start automatically after a fresh installation or upgrade.
+This happens because libvirt 2.5.0 introduced the `virtlogd` daemon for centralized VM logging, but it doesn't start automatically after a fresh installation or upgrade.
 
 ## Root Cause
 
-The `virtlogd` service manages logging for all libvirt domains. When you restart `libvirtd` after upgrading, the main daemon starts but `virtlogd` doesn’t launch automatically, leaving the socket missing.
+The `virtlogd` service manages logging for all libvirt domains. When you restart `libvirtd` after upgrading, the main daemon starts but `virtlogd` doesn't launch automatically, leaving the socket missing.
 
 ## Solution
 
@@ -35,7 +35,7 @@ For persistent startup, run it as a daemon:
 virtlogd -d
 ```
 
-However, relying on manual startup isn’t ideal. Use your system’s service manager instead.
+However, relying on manual startup isn't ideal. Use your system's service manager instead.
 
 ## Permanent Fix with systemd
 
@@ -56,7 +56,7 @@ sudo systemctl status libvirtd
 
 ## For Older Init Systems
 
-If you’re using sysvinit (less common in 2026, but still relevant for older deployments), create an init script or add `virtlogd` to your startup sequence before `libvirtd`:
+If you're using sysvinit (less common in 2026, but still relevant for older deployments), create an init script or add `virtlogd` to your startup sequence before `libvirtd`:
 
 ``` bash
 /usr/sbin/virtlogd -d
@@ -93,7 +93,7 @@ journalctl -xe -u libvirtd
 ps aux | grep virtlogd
 ```
 
-If the socket still doesn’t exist, `virtlogd` may be failing to start. Check its logs:
+If the socket still doesn't exist, `virtlogd` may be failing to start. Check its logs:
 
 ``` bash
 journalctl -xe -u virtlogd

@@ -18,9 +18,9 @@ The kernel records I/O wait delays through a two-step process: marking when I/O 
 
 When a task needs to wait for synchronous I/O, the kernel calls `io_schedule_timeout()` in `kernel/sched/core.c`. This function:
 
-1.  Sets the task’s `in_iowait` flag to 1
+1.  Sets the task's `in_iowait` flag to 1
 2.  Calls `delayacct_blkio_start()` to record the current time via `ktime_get_ns()`
-3.  Increments the runqueue’s `nr_iowait` counter
+3.  Increments the runqueue's `nr_iowait` counter
 4.  Yields to the scheduler
 5.  Upon I/O completion, calls `delayacct_blkio_end()` to calculate the elapsed time
 6.  Decrements `nr_iowait` and restores the task state
@@ -49,7 +49,7 @@ long __sched io_schedule_timeout(long timeout)
 }
 ```
 
-The delay calculation (the time from `delayacct_blkio_start()` to `delayacct_blkio_end()`) is stored in the task’s `delays->blkio_delay` field. The kernel maintains this in nanosecond precision internally.
+The delay calculation (the time from `delayacct_blkio_start()` to `delayacct_blkio_end()`) is stored in the task's `delays->blkio_delay` field. The kernel maintains this in nanosecond precision internally.
 
 ## Accumulating Delays into blkio_delay_total
 
@@ -77,7 +77,7 @@ The kernel tracks several types of delays using the same instrumentation pattern
 - **swapin_delay_total**: time waiting for swapped-in pages (measured in page fault handler)
 - **freepages_delay_total**: time waiting for memory reclamation during page allocation
 
-Each follows the same pattern: mark start time when entering the wait path, calculate delta when resuming, and accumulate into the task’s delay counters.
+Each follows the same pattern: mark start time when entering the wait path, calculate delta when resuming, and accumulate into the task's delay counters.
 
 ## Querying Task Stats from Userspace
 
@@ -112,7 +112,7 @@ You can also access this programmatically via the netlink taskstats interface. F
 
 The kernel measures delays using `ktime_get_ns()`, providing nanosecond precision at the API level. However, several factors affect measurement accuracy and usefulness:
 
-**Timer Source Granularity**: Resolution depends on the system’s timer source. Modern systems use TSC (Time Stamp Counter) with NTP correction or HPET (High Precision Event Timer). Virtualized systems may have coarser granularity, potentially missing sub-millisecond delays. Check your system with:
+**Timer Source Granularity**: Resolution depends on the system's timer source. Modern systems use TSC (Time Stamp Counter) with NTP correction or HPET (High Precision Event Timer). Virtualized systems may have coarser granularity, potentially missing sub-millisecond delays. Check your system with:
 
 ``` bash
 cat /sys/devices/system/clocksource/clocksource0/current_clocksource
@@ -157,4 +157,4 @@ Sample output:
     CPU: 2500ms  IO: 800ms  SWAPIN: 0ms  RECLAIM: 50ms
     Total elapsed: 3500ms (I/O accounts for ~23% of total time)
 
-This tells you whether optimizing I/O access patterns or increasing I/O concurrency would help. If I/O delay is high but CPU delay is low, you’re I/O-bound. If both are high, you likely have contention on a shared resource. High freepages_delay indicates memory pressure; high swapin_delay suggests insufficient physical memory or misaligned NUMA topology.
+This tells you whether optimizing I/O access patterns or increasing I/O concurrency would help. If I/O delay is high but CPU delay is low, you're I/O-bound. If both are high, you likely have contention on a shared resource. High freepages_delay indicates memory pressure; high swapin_delay suggests insufficient physical memory or misaligned NUMA topology.

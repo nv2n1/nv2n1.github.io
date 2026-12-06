@@ -64,7 +64,7 @@ OpenCC provides multiple conversion configurations beyond simple SC↔TC convers
 - `zhs2zht_hk.ini`: Simplified to Traditional (Hong Kong standard)
 - `zht2zhs_s.ini`: Traditional to Simplified (mainland standard)
 
-Choose the appropriate profile based on your target region’s conventions.
+Choose the appropriate profile based on your target region's conventions.
 
 ## Converting Multiple Files
 
@@ -169,7 +169,7 @@ This distributes work across CPU cores for faster processing.
 
 ## Limitations
 
-OpenCC handles standard character conversion well but may not catch context-specific terminology differences or proper nouns that require manual review. Regional variations (mainland vs. Taiwan vs. Hong Kong) have subtle differences that a simple conversion can’t always address correctly.
+OpenCC handles standard character conversion well but may not catch context-specific terminology differences or proper nouns that require manual review. Regional variations (mainland vs. Taiwan vs. Hong Kong) have subtle differences that a simple conversion can't always address correctly.
 
 OpenCC is maintained actively and remains the standard choice for Chinese character conversion on Linux. The source code is available at <a href="https://github.com/BYVoid/OpenCC" rel="nofollow noopener" target="_blank">github.com/BYVoid/OpenCC</a>.
 

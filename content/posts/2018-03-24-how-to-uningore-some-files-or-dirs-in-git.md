@@ -20,7 +20,7 @@ Sometimes you have a global gitignore rule (like ignoring all `*.log` files), bu
 !important.log
 ```
 
-Pattern matching is evaluated top-to-bottom, and the last matching pattern wins. Your negation rule must come *after* the pattern it negates, otherwise it won’t work.
+Pattern matching is evaluated top-to-bottom, and the last matching pattern wins. Your negation rule must come *after* the pattern it negates, otherwise it won't work.
 
 ## Negating directories
 
@@ -34,7 +34,7 @@ node_modules/
 !vendor/node_modules/
 ```
 
-If you’ve ignored a parent directory, you need to un-ignore it first before un-ignoring children:
+If you've ignored a parent directory, you need to un-ignore it first before un-ignoring children:
 
 ```gitignore
 # Ignore build/ entirely
@@ -63,7 +63,7 @@ Use `!` with glob patterns:
 
 ## When files are already tracked
 
-If a file was committed before being added to `.gitignore`, the ignore pattern won’t remove it from version control: it’ll still appear in `git status` as modified. Remove it from Git’s index without deleting the local file:
+If a file was committed before being added to `.gitignore`, the ignore pattern won't remove it from version control: it'll still appear in `git status` as modified. Remove it from Git's index without deleting the local file:
 
 ``` bash
 git rm --cached <file>
@@ -85,7 +85,7 @@ Check what Git would ignore without modifying anything:
 git check-ignore -v <file-or-pattern>
 ```
 
-The `-v` flag shows which `.gitignore` rule matched. This is invaluable for debugging why a negation isn’t working.
+The `-v` flag shows which `.gitignore` rule matched. This is invaluable for debugging why a negation isn't working.
 
 ``` bash
 # Check multiple files
@@ -94,16 +94,16 @@ git check-ignore -v *.log
 
 ## Negation edge cases
 
-**Double negation doesn’t work:** You can’t un-un-ignore something. `!important.log` negates the `*.log` rule, but you can’t add another `!` to cancel that out.
+**Double negation doesn't work:** You can't un-un-ignore something. `!important.log` negates the `*.log` rule, but you can't add another `!` to cancel that out.
 
-**Negation in subdirectories:** If you’re using a `.gitignore` in a subdirectory, negation patterns only apply within that directory’s scope.
+**Negation in subdirectories:** If you're using a `.gitignore` in a subdirectory, negation patterns only apply within that directory's scope.
 
     project/
     ├── .gitignore          # Rules apply to entire repo
     └── src/
         └── .gitignore      # Rules apply only to src/ and below
 
-**Performance with many negations:** If you’re un-ignoring dozens of files, consider the inverse approach: whitelist what you *want* to track instead of blacklisting what you don’t.
+**Performance with many negations:** If you're un-ignoring dozens of files, consider the inverse approach: whitelist what you *want* to track instead of blacklisting what you don't.
 
 ```gitignore
 # Instead of ignoring 50 file types and un-ignoring 10

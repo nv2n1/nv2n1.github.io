@@ -10,9 +10,9 @@ canonical: /how-to-change-the-dpi-of-tiff-images-exported-by-powerpoint/
 url: /how-to-change-the-dpi-of-tiff-images-exported-by-powerpoint/
 ---
 
-PowerPoint’s export function defaults to 96 DPI, which is suitable for screen display but inadequate for printing posters, documents, or any material requiring high resolution. While PowerPoint includes DPI settings, they’re often unreliable or have limited effect on TIFF output. Here are the practical methods to generate proper high-DPI TIFF files from PowerPoint slides.
+PowerPoint's export function defaults to 96 DPI, which is suitable for screen display but inadequate for printing posters, documents, or any material requiring high resolution. While PowerPoint includes DPI settings, they're often unreliable or have limited effect on TIFF output. Here are the practical methods to generate proper high-DPI TIFF files from PowerPoint slides.
 
-## PowerPoint’s Built-in Export Settings
+## PowerPoint's Built-in Export Settings
 
 PowerPoint does offer a DPI control in the export dialog, but it frequently fails to apply correctly to TIFF output. To access it:
 
@@ -70,7 +70,7 @@ Replace `300x300` with your desired DPI. The `tiff32nc` device produces 32-bit u
 
 ## LibreOffice Impress Alternative
 
-If you’re open to using LibreOffice instead of Microsoft Office, Impress provides more reliable export control:
+If you're open to using LibreOffice instead of Microsoft Office, Impress provides more reliable export control:
 
 1.  **File \> Export as PDF** (with print optimization enabled)
 2.  Convert using the PDF-to-TIFF methods above
@@ -100,7 +100,7 @@ done
 
 ## Verification
 
-Verify your TIFF file’s DPI using `identify` from ImageMagick:
+Verify your TIFF file's DPI using `identify` from ImageMagick:
 
 ``` bash
 identify -verbose output.tiff | grep Resolution
@@ -117,6 +117,6 @@ tiffinfo output.tiff | grep Resolution
 - **DPI vs. pixel dimensions**: Higher DPI requires more disk space. A 10″×8″ poster at 300 DPI produces approximately 3000×2400 pixels.
 - **Compression**: Use `lzw` compression for lossless results without significant file bloat.
 - **Color accuracy**: PDF export with print optimization helps preserve colors more accurately than direct PowerPoint export.
-- **Font handling**: Converting through PDF ensures fonts are properly embedded and won’t reflow unpredictably.
+- **Font handling**: Converting through PDF ensures fonts are properly embedded and won't reflow unpredictably.
 
-For print-ready output, the PDF-to-TIFF conversion pipeline is more reliable than relying on PowerPoint’s inconsistent native export settings.
+For print-ready output, the PDF-to-TIFF conversion pipeline is more reliable than relying on PowerPoint's inconsistent native export settings.

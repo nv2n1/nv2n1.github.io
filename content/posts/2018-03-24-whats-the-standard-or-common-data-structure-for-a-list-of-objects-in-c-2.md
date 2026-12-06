@@ -66,7 +66,7 @@ The function preserves existing data up to the minimum of old and new sizes. Ext
 
 ## Practical Example
 
-Here’s a complete pattern for summing two arrays:
+Here's a complete pattern for summing two arrays:
 
 ``` c
 #include <stdlib.h>
@@ -102,7 +102,7 @@ int main(void) {
 }
 ```
 
-## When Arrays Aren’t Enough
+## When Arrays Aren't Enough
 
 Arrays work well for fixed or predictably sized collections, but consider alternatives for more complex scenarios:
 

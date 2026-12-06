@@ -26,13 +26,13 @@ For a file in a subdirectory:
 readlink -f ./documents/file.txt
 ```
 
-One caveat: `readlink -f` will fail if the target doesn’t exist. If you need to resolve a path that may not exist yet, use `-m` instead:
+One caveat: `readlink -f` will fail if the target doesn't exist. If you need to resolve a path that may not exist yet, use `-m` instead:
 
 ``` bash
 readlink -m ./path/that/doesnt/exist/yet
 ```
 
-The difference matters in scripts. Use `-f` when verifying actual files and directories; use `-m` for paths you’re about to create.
+The difference matters in scripts. Use `-f` when verifying actual files and directories; use `-m` for paths you're about to create.
 
 ### Using realpath
 
@@ -49,7 +49,7 @@ Like `readlink -f`, it requires the path to exist. For non-existent paths, add `
 realpath --relative-to=/some/base ./relative/path
 ```
 
-You can also use the `--quiet` flag to suppress errors if a path doesn’t exist:
+You can also use the `--quiet` flag to suppress errors if a path doesn't exist:
 
 ``` bash
 realpath --quiet ./maybe/missing/file.txt
@@ -63,7 +63,7 @@ In shell scripts, you can combine `cd` with `pwd`:
 cd ./documents && pwd
 ```
 
-This works reliably but changes your current directory, so it’s less clean in scripts. Better to use a subshell:
+This works reliably but changes your current directory, so it's less clean in scripts. Better to use a subshell:
 
 ``` bash
 (cd ./documents && pwd)
@@ -111,7 +111,7 @@ done
 - **realpath**: Clearer semantics, better error handling, available in GNU coreutils
 - **pwd with subshell**: Useful when you need current working directory context
 
-For new scripts, prefer `realpath` if it’s available on your target systems (it ships with most modern Linux distributions). For maximum portability, use `readlink -f`, but test with `-m` if dealing with non-existent paths.
+For new scripts, prefer `realpath` if it's available on your target systems (it ships with most modern Linux distributions). For maximum portability, use `readlink -f`, but test with `-m` if dealing with non-existent paths.
 
 ## Troubleshooting Common Issues
 

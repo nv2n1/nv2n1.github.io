@@ -5,7 +5,7 @@ name: "fmaps"
 section: "1"
 letter: "f"
 url: "/docs/linux/man/1-fmaps/"
-description: "fmaps – print the process or a corefile’s address maps"
+description: "fmaps – print the process or a corefile's address maps"
 ---
 
 <p> fmaps &#8211; print the process or a corefile&#8217;s address maps </p>

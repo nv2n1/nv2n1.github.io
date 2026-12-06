@@ -10,7 +10,7 @@ canonical: /howto-for-new-git-user/
 url: /howto-for-new-git-user/
 ---
 
-Every user working with Git needs an SSH key pair for authentication (details in [Passwordless SSH Authentication](/enabling-password-less-ssh-login/)). Generate one if you don’t have it:
+Every user working with Git needs an SSH key pair for authentication (details in [Passwordless SSH Authentication](/enabling-password-less-ssh-login/)). Generate one if you don't have it:
 
 ``` bash
 ssh-keygen -t ed25519 -C "your-email@example.com"
@@ -39,7 +39,7 @@ Now `git clone git@example.org:repo1.git` will automatically use port 22111.
 
 ## Initial Repository Setup
 
-If you’re creating a new repository from scratch on your local machine before pushing to the server, start here. If you’re working with an existing repository, skip to the next section.
+If you're creating a new repository from scratch on your local machine before pushing to the server, start here. If you're working with an existing repository, skip to the next section.
 
 Initialize a local repository:
 
@@ -65,7 +65,7 @@ git branch -M main
 git push -u origin main
 ```
 
-The `-u` flag sets up tracking, so future pushes to this branch won’t require specifying the remote and branch.
+The `-u` flag sets up tracking, so future pushes to this branch won't require specifying the remote and branch.
 
 ## Cloning and Working with Existing Repositories
 
@@ -94,7 +94,7 @@ This fetches and merges updates from the remote repository. Use `git pull --reba
 git add file1.txt directory/file2.txt
 ```
 
-You can also use `git add .` to stage all modified files, but it’s safer to be explicit about what you’re committing.
+You can also use `git add .` to stage all modified files, but it's safer to be explicit about what you're committing.
 
 **Commit with a descriptive message:**
 
@@ -128,7 +128,7 @@ Check the status of your working directory:
 git status
 ```
 
-Always run this before committing to ensure you’re staging what you intend.
+Always run this before committing to ensure you're staging what you intend.
 
 See what changed in a specific commit:
 
@@ -148,7 +148,7 @@ Undo unstaged changes in a file:
 git checkout -- filename.txt
 ```
 
-View which branch you’re on and create new ones:
+View which branch you're on and create new ones:
 
 ``` bash
 git branch
@@ -171,7 +171,7 @@ ssh-add ~/.ssh/id_ed25519
 ssh-add -l
 ```
 
-**Connection timeout:** Check that the port is correct in `~/.ssh/config` and that the server’s firewall allows connections.
+**Connection timeout:** Check that the port is correct in `~/.ssh/config` and that the server's firewall allows connections.
 
 **Changes rejected on push:** You may have diverged from the remote. Run `git pull` first, resolve any conflicts, then push again.
 

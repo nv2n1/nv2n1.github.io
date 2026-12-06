@@ -10,7 +10,7 @@ canonical: /why-i-got-message-invalid-syntax-continuing-when-i-execute-sysctl/
 url: /why-i-got-message-invalid-syntax-continuing-when-i-execute-sysctl/
 ---
 
-The “invalid syntax, continuing…” warning from `sysctl` typically means your `/etc/sysctl.conf` file has a malformed line that the parser can’t understand. Here’s how to diagnose and fix it.
+The "invalid syntax, continuing..." warning from `sysctl` typically means your `/etc/sysctl.conf` file has a malformed line that the parser can't understand. Here's how to diagnose and fix it.
 
 ## Identifying the Problem
 
@@ -31,12 +31,12 @@ The most frequent culprit is a line that got split across multiple lines during 
     pages
     kernel.shmall = 4294967296
 
-Here, the comment on line 43 is incomplete: it mentions “in” but doesn’t finish the thought. The word “pages” ends up on its own line (44), which is invalid syntax. This should be:
+Here, the comment on line 43 is incomplete: it mentions "in" but doesn't finish the thought. The word "pages" ends up on its own line (44), which is invalid syntax. This should be:
 
     # Controls the maximum number of shared memory segments, in pages
     kernel.shmall = 4294967296
 
-Or if “pages” is meant as a comment continuation:
+Or if "pages" is meant as a comment continuation:
 
     # Controls the maximum number of shared memory segments, in
     # pages
@@ -57,7 +57,7 @@ cat -A /etc/sysctl.conf | grep -n "line_number"
 ```
 
 **Missing or mismatched quotes:**
-Some parameters might accidentally have quotes where they shouldn’t:
+Some parameters might accidentally have quotes where they shouldn't:
 
 ``` bash
 net.ipv4.ip_forward = "0"  # Wrong
@@ -124,7 +124,7 @@ The safest approach is to:
 
 ## Real-World Example
 
-If you’re hardening your system, a clean configuration block looks like this:
+If you're hardening your system, a clean configuration block looks like this:
 
     # IP forwarding
     net.ipv4.ip_forward = 0

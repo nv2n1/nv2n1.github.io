@@ -5,7 +5,7 @@ name: "dspam_merge"
 section: "1"
 letter: "d"
 url: "/docs/linux/man/1-dspam_merge/"
-description: "dspam_merge – merge several users’ metadata into a composite"
+description: "dspam_merge – merge several users' metadata into a composite"
 ---
 
 <p> dspam_merge &#8211; merge several users&#8217; metadata into a composite</p>

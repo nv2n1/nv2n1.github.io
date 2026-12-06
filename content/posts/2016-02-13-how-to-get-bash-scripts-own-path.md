@@ -10,7 +10,7 @@ canonical: /how-to-get-bash-scripts-own-path/
 url: /how-to-get-bash-scripts-own-path/
 ---
 
-When a Bash script needs to reference its own location (for sourcing additional files, logging, or managing relative paths) `$0` seems like the obvious choice. But it’s a trap: `$0` behaves differently depending on whether your script is executed directly or sourced. The sourced case is covered in [getting a sourced bash script's own path](/how-to-get-the-scripts-own-path-in-sourced-bash-script/).
+When a Bash script needs to reference its own location (for sourcing additional files, logging, or managing relative paths) `$0` seems like the obvious choice. But it's a trap: `$0` behaves differently depending on whether your script is executed directly or sourced. The sourced case is covered in [getting a sourced bash script's own path](/how-to-get-the-scripts-own-path-in-sourced-bash-script/).
 
 ## The Problem with \$0
 
@@ -20,7 +20,7 @@ When you execute a script directly:
 ./script.sh
 ```
 
-`$0` contains the script’s path. But when you source it:
+`$0` contains the script's path. But when you source it:
 
 ``` bash
 source script.sh
@@ -28,11 +28,11 @@ source script.sh
 . script.sh
 ```
 
-`$0` no longer contains the sourced script’s path: it contains the path of the *calling* shell or parent script instead. This breaks any logic that relies on knowing the script’s actual location.
+`$0` no longer contains the sourced script's path: it contains the path of the *calling* shell or parent script instead. This breaks any logic that relies on knowing the script's actual location.
 
 ## The Solution: \${BASH_SOURCE\[0\]}
 
-Use `${BASH_SOURCE[0]}` instead. It reliably returns the path of the current script regardless of whether it’s sourced or executed directly.
+Use `${BASH_SOURCE[0]}` instead. It reliably returns the path of the current script regardless of whether it's sourced or executed directly.
 
 ``` bash
 #!/bin/bash
@@ -86,7 +86,7 @@ Running `./a.sh` produces:
     b.sh path: ./b.sh
     Config location: ./config
 
-Sourcing it with `. a.sh` produces the same output. With `$0`, you’d get different results depending on how the script was invoked.
+Sourcing it with `. a.sh` produces the same output. With `$0`, you'd get different results depending on how the script was invoked.
 
 ## Getting the Absolute Path
 
@@ -105,10 +105,10 @@ SCRIPT_PATH="$(readlink -f "${BASH_SOURCE[0]}")"
 ## When to Use Each Variable
 
 - **`${BASH_SOURCE[0]}`**: You want the path of the currently executing script file
-- **`$0`**: You’re documenting program invocation, or you need the command the user actually typed
+- **`$0`**: You're documenting program invocation, or you need the command the user actually typed
 - **`${BASH_SOURCE[@]}`**: Debugging: prints the entire call stack of sourced files
 
-The bottom line: for any script logic that depends on the script’s own location, reach for `${BASH_SOURCE[0]}` and avoid the pitfalls of `$0`.
+The bottom line: for any script logic that depends on the script's own location, reach for `${BASH_SOURCE[0]}` and avoid the pitfalls of `$0`.
 
 ## Practical Tips and Common Gotchas
 

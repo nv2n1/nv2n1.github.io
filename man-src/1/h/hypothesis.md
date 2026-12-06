@@ -1385,7 +1385,7 @@ Draw 2 (Second number): 0
 &gt;&gt;&gt; fake_factory('name', locale='en_GB').example()
 'Antione Gerlach'
 &gt;&gt;&gt; fake_factory('name', locales=['en_GB', 'cs_CZ']).example()
-'MiloÅ¡ Å Å¥astnÃ½'
+'MiloÅ¡ Å Å¥astnÃ½'
 &gt;&gt;&gt; fake_factory('name', locales=['en_GB', 'cs_CZ']).example()
 'Harm Sanford'
 </pre> 

@@ -10,7 +10,7 @@ canonical: /how-to-encrypt-a-file-using-openssl-on-linux-non-interactively/
 url: /how-to-encrypt-a-file-using-openssl-on-linux-non-interactively/
 ---
 
-OpenSSL’s `enc` command supports passing passphrases programmatically rather than prompting interactively. This is essential for automation: cron jobs, CI/CD pipelines, backup scripts, and batch processing.
+OpenSSL's `enc` command supports passing passphrases programmatically rather than prompting interactively. This is essential for automation: cron jobs, CI/CD pipelines, backup scripts, and batch processing.
 
 ## Basic encryption with environment variables
 
@@ -93,7 +93,7 @@ GPG is preferable for long-term data retention and compliance-sensitive environm
 
 ## Practical backup script example
 
-Here’s a complete automation example that encrypts and removes the original:
+Here's a complete automation example that encrypts and removes the original:
 
 ``` bash
 #!/bin/bash
@@ -143,7 +143,7 @@ openssl enc -aes-256-cbc -in file.tgz -out file.tgz.enc -pass env:PASS
 unset PASS
 ```
 
-For critical applications where shell history retention is a concern, use a temporary file that’s securely wiped:
+For critical applications where shell history retention is a concern, use a temporary file that's securely wiped:
 
 ``` bash
 PASS_TEMP=$(mktemp)
@@ -157,7 +157,7 @@ The `shred` command overwrites the file multiple times before deletion, preventi
 
 ## Verifying encrypted files
 
-Ensure encryption succeeded and files aren’t corrupted by decrypting and checking integrity in one operation:
+Ensure encryption succeeded and files aren't corrupted by decrypting and checking integrity in one operation:
 
 ``` bash
 openssl enc -aes-256-cbc -d -in file.tgz.enc -pass env:PASS | tar tzf - > /dev/null && echo "OK"

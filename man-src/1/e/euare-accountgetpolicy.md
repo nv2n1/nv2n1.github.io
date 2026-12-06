@@ -5,7 +5,7 @@ name: "euare-accountgetpolicy"
 section: "1"
 letter: "e"
 url: "/docs/linux/man/1-euare-accountgetpolicy/"
-description: "euare-accountgetpolicy – [Eucalyptus cloud admin only] Display an account’s policy"
+description: "euare-accountgetpolicy – [Eucalyptus cloud admin only] Display an account's policy"
 ---
 
 <p> euare-accountgetpolicy &#8211; [Eucalyptus cloud admin only] Display an account&#8217;s policy</p>

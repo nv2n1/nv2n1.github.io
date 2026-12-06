@@ -10,7 +10,7 @@ canonical: /how-to-install-python-environment-in-my-own-account-on-dreamhost/
 url: /how-to-install-python-environment-in-my-own-account-on-dreamhost/
 ---
 
-Running your own Python installation on Dreamhost (or similar shared hosting) gives you control over the version, packages, and dependencies without relying on system-wide Python. This is especially useful when you need specific Python versions or packages the hosting provider doesn’t support.
+Running your own Python installation on Dreamhost (or similar shared hosting) gives you control over the version, packages, and dependencies without relying on system-wide Python. This is especially useful when you need specific Python versions or packages the hosting provider doesn't support.
 
 ## Why Use a Custom Python Installation
 
@@ -112,9 +112,9 @@ Or activate a virtual environment:
 
 ## Troubleshooting Common Issues
 
-**ModuleNotFoundError: No module named ‘pip’**
+**ModuleNotFoundError: No module named 'pip'**
 
-If pip wasn’t installed, rebuild with:
+If pip wasn't installed, rebuild with:
 
 ``` bash
 ./configure --prefix=$HOME/python --enable-optimizations --with-ensurepip=install
@@ -124,7 +124,7 @@ make install
 
 **Permission Denied During Compilation**
 
-This shouldn’t happen in your home directory. Ensure you own the directory:
+This shouldn't happen in your home directory. Ensure you own the directory:
 
 ``` bash
 ls -ld ~/python

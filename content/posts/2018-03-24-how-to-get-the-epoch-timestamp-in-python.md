@@ -10,7 +10,7 @@ canonical: /how-to-get-the-epoch-timestamp-in-python/
 url: /how-to-get-the-epoch-timestamp-in-python/
 ---
 
-Python offers several ways to get the current epoch timestamp, each suited to different use cases. The choice depends on your precision requirements and whether you’re working with timezone-aware operations. To turn timestamps back into dates, see [converting epoch timestamps to human-readable dates in Python](/how-to-convert-epoch-timestamp-to-human-readable-date-format-in-python/).
+Python offers several ways to get the current epoch timestamp, each suited to different use cases. The choice depends on your precision requirements and whether you're working with timezone-aware operations. To turn timestamps back into dates, see [converting epoch timestamps to human-readable dates in Python](/how-to-convert-epoch-timestamp-to-human-readable-date-format-in-python/).
 
 ## Using time.time()
 
@@ -41,7 +41,7 @@ from datetime import datetime, timezone
 epoch_seconds = int(datetime.now(timezone.utc).timestamp())
 ```
 
-This is more explicit about handling UTC and integrates better with code that manipulates dates and times. The `timezone.utc` ensures you’re always working in UTC regardless of your system’s local timezone.
+This is more explicit about handling UTC and integrates better with code that manipulates dates and times. The `timezone.utc` ensures you're always working in UTC regardless of your system's local timezone.
 
 ## High-Precision Timestamps with Nanoseconds
 
@@ -105,7 +105,7 @@ readable = datetime.fromtimestamp(timestamp, tz=timezone.utc)
 print(readable)  # Output: 2026-01-01 12:30:45.123456+00:00
 ```
 
-For most applications, `time.time()` remains the default choice. Use `datetime` methods when you need timezone awareness or plan to perform date arithmetic. Reserve `time.time_ns()` for scenarios where microsecond precision is insufficient: typically observability infrastructure, performance testing, or systems programming where you’re measuring very short durations.
+For most applications, `time.time()` remains the default choice. Use `datetime` methods when you need timezone awareness or plan to perform date arithmetic. Reserve `time.time_ns()` for scenarios where microsecond precision is insufficient: typically observability infrastructure, performance testing, or systems programming where you're measuring very short durations.
 
 ## Common Pitfalls and Best Practices
 

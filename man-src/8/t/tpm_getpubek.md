@@ -4,7 +4,7 @@ name: "tpm_getpubek"
 section: "8"
 letter: "t"
 url: "/docs/linux/man/8-tpm_getpubek/"
-description: "tpm_getpubek – display the public portion of the TPM’s Endorsement Key"
+description: "tpm_getpubek – display the public portion of the TPM's Endorsement Key"
 ---
 
 <p>TPM Management &#8211; tpm_getpubek<br/>

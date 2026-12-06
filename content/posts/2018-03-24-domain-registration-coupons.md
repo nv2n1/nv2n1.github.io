@@ -30,9 +30,9 @@ The deep discounts (under \$5) almost always come with catch: auto-renewal at fu
 
 **Bundled hosting deals**: If you need both domain and hosting, some providers offer one free domain with a hosting plan. Verify the renewal cost separately: many lock you into their hosting to keep the domain cheap.
 
-**Bulk registration**: If registering multiple domains, some registrars (like Namecheap) offer modest discounts at 5+ domains. Also check their WHOIS privacy pricing: it’s often included free for bulk registrations.
+**Bulk registration**: If registering multiple domains, some registrars (like Namecheap) offer modest discounts at 5+ domains. Also check their WHOIS privacy pricing: it's often included free for bulk registrations.
 
-**Alternative registrars**: Porkbun and Dynadot typically undercut major competitors on renewal pricing and include free WHOIS privacy. They’re less aggressive with marketing emails than GoDaddy.
+**Alternative registrars**: Porkbun and Dynadot typically undercut major competitors on renewal pricing and include free WHOIS privacy. They're less aggressive with marketing emails than GoDaddy.
 
 ## Red Flags
 
@@ -47,7 +47,7 @@ Rather than coupon hunting, optimize your registrar choice:
 
 1.  **Use Dynadot or Porkbun** for straightforward pricing and no surprise renewals
 2.  **Buy domains for 3–5 years upfront** if the registrar offers a discount for multi-year terms
-3.  **Monitor ICANN domain price floors**: you can’t go below the registry fee, which varies by TLD
+3.  **Monitor ICANN domain price floors**: you can't go below the registry fee, which varies by TLD
 4.  **Consolidate at one registrar** to simplify bulk management and potentially qualify for volume discounts
 5.  **Set up domain monitoring** with `whois` queries or registrar tools to track expiration dates
 
@@ -68,7 +68,7 @@ for domain in example.com test.net sample.org; do
 done
 ```
 
-If you’re managing infrastructure with Terraform or similar, pin domains in code with their registrar and consider APIs like Dynadot’s or Namecheap’s for automation.
+If you're managing infrastructure with Terraform or similar, pin domains in code with their registrar and consider APIs like Dynadot's or Namecheap's for automation.
 
 The reality: a \$2–3 domain in year one will cost \$10–12 at renewal. Plan for that cost in your budget rather than expecting permanent discounts.
 

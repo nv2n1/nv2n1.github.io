@@ -26,7 +26,7 @@ Both functions are implemented via VDSO (Virtual Dynamic Shared Object) on moder
 - `clock_gettime(CLOCK_PROCESS_CPUTIME_ID)`: ~170 nanoseconds
 - `clock_gettime(CLOCK_THREAD_CPUTIME_ID)`: ~154 nanoseconds
 
-For elapsed time measurement, always use `CLOCK_MONOTONIC`. It’s unaffected by system clock adjustments via `adjtime()`, NTP, or `timedatectl set-time`. Using `CLOCK_REALTIME` can produce negative deltas or backward time jumps if the system time is adjusted during measurement.
+For elapsed time measurement, always use `CLOCK_MONOTONIC`. It's unaffected by system clock adjustments via `adjtime()`, NTP, or `timedatectl set-time`. Using `CLOCK_REALTIME` can produce negative deltas or backward time jumps if the system time is adjusted during measurement.
 
 For CPU time spent in a single-threaded process, use `CLOCK_PROCESS_CPUTIME_ID`. For multi-threaded code, measure individual thread time with `CLOCK_THREAD_CPUTIME_ID`.
 
@@ -52,7 +52,7 @@ int main() {
 }
 ```
 
-The `_COARSE` variants (`CLOCK_MONOTONIC_COARSE`, `CLOCK_REALTIME_COARSE`) trade nanosecond precision for lower overhead. They update at the kernel’s jiffy interval (typically 4ms on modern systems). Use them when you’re measuring operations in the millisecond range and the function call overhead matters.
+The `_COARSE` variants (`CLOCK_MONOTONIC_COARSE`, `CLOCK_REALTIME_COARSE`) trade nanosecond precision for lower overhead. They update at the kernel's jiffy interval (typically 4ms on modern systems). Use them when you're measuring operations in the millisecond range and the function call overhead matters.
 
 ### Example: Measuring with Lower Overhead
 
@@ -143,13 +143,13 @@ unsigned long long end = rdtscp();
 unsigned long long cycles = end - start;
 ```
 
-Check CPU support for `rdtscp` via CPUID leaf 0x80000001, EDX bit 27. Most modern x86-64 processors support it, but some embedded or older systems don’t.
+Check CPU support for `rdtscp` via CPUID leaf 0x80000001, EDX bit 27. Most modern x86-64 processors support it, but some embedded or older systems don't.
 
 ### Multi-Core and Frequency Scaling Issues
 
 TSC values are not guaranteed synchronized across CPU cores. When a thread migrates between cores, TSC values may jump unpredictably or even go backward.
 
-Modern CPUs include “invariant TSC” (independent of frequency scaling), but older systems are affected by frequency changes from Intel Turbo Boost or AMD Turbo Core. Check for invariant TSC support via CPUID leaf 0x80000007, EDX bit 8.
+Modern CPUs include "invariant TSC" (independent of frequency scaling), but older systems are affected by frequency changes from Intel Turbo Boost or AMD Turbo Core. Check for invariant TSC support via CPUID leaf 0x80000007, EDX bit 8.
 
 For multi-core benchmarks, pin threads to specific cores using `sched_setaffinity()`:
 
@@ -196,12 +196,12 @@ TSC is x86/x86-64 specific. ARM, RISC-V, and other architectures lack equivalent
 
 ## Practical Recommendations
 
-**For most applications:** Use `clock_gettime(CLOCK_MONOTONIC, ...)` for elapsed time and `clock_gettime(CLOCK_PROCESS_CPUTIME_ID, ...)` for CPU time. It’s portable, sufficiently accurate, requires no special privileges, and avoids the pitfalls of TSC.
+**For most applications:** Use `clock_gettime(CLOCK_MONOTONIC, ...)` for elapsed time and `clock_gettime(CLOCK_PROCESS_CPUTIME_ID, ...)` for CPU time. It's portable, sufficiently accurate, requires no special privileges, and avoids the pitfalls of TSC.
 
-**For high-frequency measurements at microsecond precision or tighter:** Use `clock_gettime(CLOCK_MONOTONIC_COARSE, ...)` to reduce overhead. Benchmark first to confirm `CLOCK_MONOTONIC` isn’t already fast enough for your use case.
+**For high-frequency measurements at microsecond precision or tighter:** Use `clock_gettime(CLOCK_MONOTONIC_COARSE, ...)` to reduce overhead. Benchmark first to confirm `CLOCK_MONOTONIC` isn't already fast enough for your use case.
 
 **For cycle-accurate profiling on x86:** Use `rdtscp` with proper serialization only when you understand the caveats. Always verify results with `clock_gettime()` sanity checks. Never rely on raw TSC across different cores without compensating for drift or pinning threads.
 
 **For production performance testing:** Use Linux `perf` tools instead of manual timing. Commands like `perf stat` and `perf record` handle CPU scaling, multi-core effects, and provide statistical confidence that manual timing cannot match.
 
-**General rule:** Don’t measure time in nanoseconds unless you genuinely need that precision. Most performance bottlenecks reveal themselves at microsecond granularity with `clock_gettime(CLOCK_MONOTONIC)`. Measuring at finer granularity often introduces more noise than signal.
+**General rule:** Don't measure time in nanoseconds unless you genuinely need that precision. Most performance bottlenecks reveal themselves at microsecond granularity with `clock_gettime(CLOCK_MONOTONIC)`. Measuring at finer granularity often introduces more noise than signal.

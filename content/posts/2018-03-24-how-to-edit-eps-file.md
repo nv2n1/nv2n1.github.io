@@ -14,7 +14,7 @@ EPS (Encapsulated PostScript) files are vector graphics commonly used in academi
 
 ## Using Inkscape
 
-Inkscape is the most straightforward tool for editing EPS files on Linux. It’s a full-featured vector graphics editor that handles EPS import and export well.
+Inkscape is the most straightforward tool for editing EPS files on Linux. It's a full-featured vector graphics editor that handles EPS import and export well.
 
 **Installation:**
 
@@ -35,7 +35,7 @@ sudo pacman -S inkscape
 2.  Go to **File → Open** and select your EPS file
 3.  The file will be imported as a vector graphic
 4.  Edit paths, text, colors, and shapes as needed
-5.  Export back to EPS via **File → Save As** (choose “Encapsulated PostScript (\*.eps)”)
+5.  Export back to EPS via **File → Save As** (choose "Encapsulated PostScript (\*.eps)")
 
 Keep in mind that complex EPS files with embedded fonts or raster images may not import perfectly. Inkscape handles pure vector content best.
 
@@ -48,11 +48,11 @@ For simpler edits or if you prefer a lighter interface, LibreOffice Draw can ope
 sudo apt install libreoffice-draw
 ```
 
-Open the file directly in Draw. This works well for adding annotations or making minor adjustments, though it’s less powerful than Inkscape for complex vector work.
+Open the file directly in Draw. This works well for adding annotations or making minor adjustments, though it's less powerful than Inkscape for complex vector work.
 
 ## Command-Line Alternatives
 
-If you’re working in scripts or prefer CLI tools:
+If you're working in scripts or prefer CLI tools:
 
 **Ghostscript** can convert and manipulate PostScript files:
 
@@ -70,7 +70,7 @@ gs -sDEVICE=pdfwrite -sOutputFile=output.pdf -q figure.eps
 convert figure.eps figure.png
 ```
 
-Avoid using ImageMagick for EPS-to-EPS conversions since you’ll lose vector quality.
+Avoid using ImageMagick for EPS-to-EPS conversions since you'll lose vector quality.
 
 ## Direct PostScript Editing
 
@@ -80,21 +80,21 @@ For fine-grained control, you can edit EPS as plain text. EPS is a PostScript su
 nano figure.eps
 ```
 
-This only makes sense if you’re comfortable with PostScript syntax and need to adjust low-level parameters like line widths, colors, or transformations. Most users should stick with graphical tools.
+This only makes sense if you're comfortable with PostScript syntax and need to adjust low-level parameters like line widths, colors, or transformations. Most users should stick with graphical tools.
 
 ## Best Practices
 
 - **Always keep backups** of original EPS files before editing
 - **Test exports** thoroughly, especially if the EPS contains embedded fonts or will be printed
 - **For papers**, validate that your edited EPS renders correctly in your PDF compiler (pdflatex, xelatex, etc.)
-- **If the EPS came from matplotlib or R**, consider regenerating it from the source code instead of editing the file directly: it’s often faster and more reproducible
+- **If the EPS came from matplotlib or R**, consider regenerating it from the source code instead of editing the file directly: it's often faster and more reproducible
 
 ## Troubleshooting Import Issues
 
 If Inkscape fails to import your EPS:
 
-- The file may be corrupted; try opening it with `gv` first to verify it’s valid
-- Some EPS files use PostScript features Inkscape doesn’t support (certain font encodings, advanced clipping)
+- The file may be corrupted; try opening it with `gv` first to verify it's valid
+- Some EPS files use PostScript features Inkscape doesn't support (certain font encodings, advanced clipping)
 - Convert to PDF first as an intermediate step: `gs -sDEVICE=pdfwrite -sOutputFile=temp.pdf figure.eps`, then open the PDF in Inkscape
 
 For academic work, regenerating figures from source code (Python/matplotlib, R, gnuplot) remains the most maintainable approach long-term.

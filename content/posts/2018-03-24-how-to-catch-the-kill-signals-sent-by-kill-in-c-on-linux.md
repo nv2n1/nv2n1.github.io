@@ -26,7 +26,7 @@ Send specific signals with `kill -SIGNAL pid` or `pkill -SIGNAL progname`.
 
 ## Basic Signal Handler with sigaction()
 
-Use `sigaction()` instead of the older `signal()` function: it’s more reliable and portable for long-running processes.
+Use `sigaction()` instead of the older `signal()` function: it's more reliable and portable for long-running processes.
 
 ``` c
 #include <stdio.h>

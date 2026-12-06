@@ -10,7 +10,7 @@ canonical: /how-to-merge-sam-files-on-linux/
 url: /how-to-merge-sam-files-on-linux/
 ---
 
-Merging SAM files is a common task in bioinformatics workflows, and while `samtools merge` works directly with BAM files, you need a different approach for SAM files. The most efficient method leverages the SAM format structure: headers start with `@`, and alignment records don’t.
+Merging SAM files is a common task in bioinformatics workflows, and while `samtools merge` works directly with BAM files, you need a different approach for SAM files. The most efficient method leverages the SAM format structure: headers start with `@`, and alignment records don't.
 
 ## Why not convert to BAM first?
 

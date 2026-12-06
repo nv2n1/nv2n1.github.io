@@ -29,7 +29,7 @@ This works because Go allows you to cast a string to a `[]rune` slice. The conve
 **Use `[]rune` conversion when you need to:**
 
 - Access characters by index: `runes[2]` returns the third character
-- Modify individual characters: runes are mutable, strings aren’t
+- Modify individual characters: runes are mutable, strings aren't
 - Reverse a string: create a rune slice, reverse it, convert back
 - Count actual characters (not bytes)
 
@@ -118,7 +118,7 @@ fmt.Println(len(runes)) // Output: 0
 
 **Invalid UTF-8 sequences:**
 
-Go’s standard library treats invalid UTF-8 as the Unicode replacement character U+FFFD during conversion:
+Go's standard library treats invalid UTF-8 as the Unicode replacement character U+FFFD during conversion:
 
 ``` go
 b := []byte{0xFF, 0xFE}
@@ -129,7 +129,7 @@ fmt.Printf("%U\n", runes[0]) // Output: U+FFFD (replacement character)
 
 **Combining characters:**
 
-Note that some characters are composed of multiple code points. The combining acute accent in “é” may be a single rune (U+00E9) or two runes (U+0065 + U+0301). Rune conversion handles individual code points, not user-perceived characters:
+Note that some characters are composed of multiple code points. The combining acute accent in "é" may be a single rune (U+00E9) or two runes (U+0065 + U+0301). Rune conversion handles individual code points, not user-perceived characters:
 
 ``` go
 s1 := "é"     // Precomposed (single rune)

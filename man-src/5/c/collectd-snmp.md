@@ -4,7 +4,7 @@ name: "collectd-snmp"
 section: "5"
 letter: "c"
 url: "/docs/linux/man/5-collectd-snmp/"
-description: "collectd-snmp – Documentation of collectd’s \"snmp plugin\""
+description: "collectd-snmp – Documentation of collectd's \"snmp plugin\""
 ---
 
 <p>collectd-snmp &#8211; Documentation of collectd&#8217;s &quot;snmp plugin&quot;</p>

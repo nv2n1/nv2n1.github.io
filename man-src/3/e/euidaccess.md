@@ -5,7 +5,7 @@ name: "euidaccess"
 section: "3"
 letter: "e"
 url: "/docs/linux/man/3-euidaccess/"
-description: "euidaccess, eaccess – check effective user’s permissions for a file"
+description: "euidaccess, eaccess – check effective user's permissions for a file"
 ---
 
 <p> euidaccess, eaccess &#8211; check effective user&#8217;s permissions for a file </p>

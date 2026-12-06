@@ -16,7 +16,7 @@ Open a terminal and connect to the server:
 ssh USER@HOST
 ```
 
-Replace `USER` with your username and `HOST` with the server’s hostname or IP address.
+Replace `USER` with your username and `HOST` with the server's hostname or IP address.
 
 On first connection, SSH will display the host key fingerprint:
 
@@ -28,7 +28,7 @@ Type `yes` and press Enter. SSH will then prompt for your password:
 
     USER@HOST's password:
 
-Enter your current password. Characters won’t display as you type: this is normal for security.
+Enter your current password. Characters won't display as you type: this is normal for security.
 
 ## Change Your Password with passwd
 
@@ -42,7 +42,7 @@ The system will prompt for your current password:
 
     (current) UNIX password:
 
-Enter it (characters won’t display), then you’ll see:
+Enter it (characters won't display), then you'll see:
 
     New password:
 
@@ -50,7 +50,7 @@ Type your new password, then confirm it:
 
     Retype new password:
 
-If successful, you’ll see:
+If successful, you'll see:
 
     passwd: all authentication tokens updated successfully.
 
@@ -60,7 +60,7 @@ Most modern systems enforce password complexity. Aim for at least 12 characters 
 
     BAD PASSWORD: The password fails the dictionary check - too simplistic/systematic
 
-Test your new password immediately by opening a new SSH session in another terminal before closing your original connection. This catches typos early: you can’t see what you’re typing, so mistakes are easy.
+Test your new password immediately by opening a new SSH session in another terminal before closing your original connection. This catches typos early: you can't see what you're typing, so mistakes are easy.
 
 ## Check Password Expiration
 
@@ -72,7 +72,7 @@ chage -l
 
 This shows when your password will expire, when it was last changed, and the minimum days before it can be changed again.
 
-If you’re an administrator, check another user’s expiration:
+If you're an administrator, check another user's expiration:
 
 ``` bash
 sudo chage -l USERNAME
@@ -104,7 +104,7 @@ Copy your public key to the server:
 ssh-copy-id -i ~/.ssh/id_ed25519.pub USER@HOST
 ```
 
-You’ll now connect without password prompts. Once you’ve verified key access works, disable password authentication on servers you manage by editing `/etc/ssh/sshd_config`:
+You'll now connect without password prompts. Once you've verified key access works, disable password authentication on servers you manage by editing `/etc/ssh/sshd_config`:
 
     PasswordAuthentication no
 
@@ -118,7 +118,7 @@ sudo systemctl reload ssh
 
 **Password rejected as too similar to old one**
 
-PAM’s `pwhistory` module prevents reusing recent passwords. Choose a sufficiently different password.
+PAM's `pwhistory` module prevents reusing recent passwords. Choose a sufficiently different password.
 
 **Password change fails silently**
 
@@ -132,15 +132,15 @@ Issues often relate to home directory permissions or authentication backend prob
 
 **Authentication token manipulation error**
 
-Your password has expired and you’re locked out. Contact your system administrator: they may need to temporarily reset your account or enable emergency access.
+Your password has expired and you're locked out. Contact your system administrator: they may need to temporarily reset your account or enable emergency access.
 
-**Reset another user’s password (admin only)**
+**Reset another user's password (admin only)**
 
 ``` bash
 sudo passwd USERNAME
 ```
 
-You won’t need the old password. Force them to change it on next login:
+You won't need the old password. Force them to change it on next login:
 
 ``` bash
 sudo chage -d 0 USERNAME

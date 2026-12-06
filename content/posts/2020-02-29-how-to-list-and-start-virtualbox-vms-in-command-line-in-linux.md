@@ -24,7 +24,7 @@ Output example:
     "debian-test" {b2c3d4e5-f6a7-8901-bcde-f12345678901}
     "centos-prod" {d6c938d8-0bec-57f0-9fd3-8e395ba3d218}
 
-Each VM appears with its name and UUID. The UUID uniquely identifies the VM in VirtualBox’s database.
+Each VM appears with its name and UUID. The UUID uniquely identifies the VM in VirtualBox's database.
 
 ## List running VMs only
 
@@ -34,7 +34,7 @@ See only active virtual machines:
 vboxmanage list runningvms
 ```
 
-This is useful when you have many VMs and need to check what’s currently executing.
+This is useful when you have many VMs and need to check what's currently executing.
 
 ## Start a VM
 

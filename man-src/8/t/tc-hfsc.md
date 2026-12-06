@@ -4,7 +4,7 @@ name: "tc-hfsc"
 section: "8"
 letter: "t"
 url: "/docs/linux/man/8-tc-hfsc/"
-description: "HFSC – Hierarchical Fair Service Curve’s control under linux"
+description: "HFSC – Hierarchical Fair Service Curve's control under linux"
 ---
 
 <p>HFSC &#8211; Hierarchical Fair Service Curve&#8217;s control under linux</p>

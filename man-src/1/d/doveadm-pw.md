@@ -5,7 +5,7 @@ name: "doveadm-pw"
 section: "1"
 letter: "d"
 url: "/docs/linux/man/1-doveadm-pw/"
-description: "doveadm-pw – Dovecot’s password hash generator"
+description: "doveadm-pw – Dovecot's password hash generator"
 ---
 
 <p> doveadm-pw &#8211; Dovecot&#8217;s password hash generator</p>

@@ -14,7 +14,7 @@ The simplest way to detect whether your Linux system booted in UEFI or BIOS (Leg
 
 ## Check for EFI Directory
 
-The `/sys/firmware/efi/` directory only exists when the system has booted in UEFI mode. If it’s absent, the system is running in BIOS/Legacy mode.
+The `/sys/firmware/efi/` directory only exists when the system has booted in UEFI mode. If it's absent, the system is running in BIOS/Legacy mode.
 
 ``` bash
 [ -d /sys/firmware/efi/ ] && echo "UEFI" || echo "BIOS"
@@ -30,7 +30,7 @@ If you have `efibootmgr` installed (available in the efibootmgr package on most 
 efibootmgr
 ```
 
-On a BIOS system, this command will fail with an error like “EFI variables are not supported on this system.” On UEFI systems, it displays the boot entries.
+On a BIOS system, this command will fail with an error like "EFI variables are not supported on this system." On UEFI systems, it displays the boot entries.
 
 You can use this for detection:
 
@@ -50,7 +50,7 @@ You can also inspect the disk partition table to identify the boot mode:
 sudo parted -l | grep -i "Partition Table"
 ```
 
-UEFI systems typically use GPT (GUID Partition Table), while BIOS systems use MBR (Master Boot Record). However, this isn’t foolproof: modern BIOS systems can boot from GPT, and UEFI systems can technically use MBR.
+UEFI systems typically use GPT (GUID Partition Table), while BIOS systems use MBR (Master Boot Record). However, this isn't foolproof: modern BIOS systems can boot from GPT, and UEFI systems can technically use MBR.
 
 ## Check `/proc/cmdline`
 

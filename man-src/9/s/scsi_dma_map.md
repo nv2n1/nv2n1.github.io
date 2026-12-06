@@ -4,7 +4,7 @@ name: "scsi_dma_map"
 section: "9"
 letter: "s"
 url: "/docs/linux/man/9-scsi_dma_map/"
-description: "scsi_dma_map – perform DMA mapping against command’s sg lists"
+description: "scsi_dma_map – perform DMA mapping against command's sg lists"
 ---
 
 <p>scsi_dma_map &#8211; perform DMA mapping against command&#8217;s sg lists</p>

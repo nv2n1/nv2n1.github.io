@@ -10,15 +10,15 @@ canonical: /how-to-turn-my-iphone-to-a-mouse/
 url: /how-to-turn-my-iphone-to-a-mouse/
 ---
 
-Your iPhone’s touchscreen can serve as a remote input device for your Linux desktop or laptop. Here are the most practical approaches.
+Your iPhone's touchscreen can serve as a remote input device for your Linux desktop or laptop. Here are the most practical approaches.
 
 ### WiFi Mouse Method
 
-The WiFi Mouse application lets you control your Linux system’s cursor and clicks from your iPhone over a local network.
+The WiFi Mouse application lets you control your Linux system's cursor and clicks from your iPhone over a local network.
 
 **Setup:**
 
-1.  **Install the iPhone app**: Download WiFi Mouse from the App Store (search for “WiFi Mouse”).
+1.  **Install the iPhone app**: Download WiFi Mouse from the App Store (search for "WiFi Mouse").
 
 2.  **Install the Linux server**: Visit the WiFi Mouse website and download the appropriate package for your distribution.
 
@@ -54,7 +54,7 @@ sudo firewall-cmd --add-port=1978/tcp --permanent
 sudo firewall-cmd --reload
 ```
 
-6.  **Connect**: Launch the WiFi Mouse app on your iPhone, enter your Linux machine’s IP address, and connect.
+6.  **Connect**: Launch the WiFi Mouse app on your iPhone, enter your Linux machine's IP address, and connect.
 
 ### Alternative: Custom Solutions with Python
 
@@ -66,7 +66,7 @@ sudo apt install python3-dev python3-pip
 pip3 install evdev
 ```
 
-Create a basic network server that listens for touch input and translates it to mouse movements. This approach requires more setup but integrates directly with your system’s input handling.
+Create a basic network server that listens for touch input and translates it to mouse movements. This approach requires more setup but integrates directly with your system's input handling.
 
 ### Considerations
 
@@ -83,7 +83,7 @@ Create a basic network server that listens for touch input and translates it to 
 
 **App crashes on connect**: Restart both the app and the server. Ensure your iPhone iOS version and the WiFi Mouse app are up to date.
 
-This approach works well for presentations, media playback control, or situations where a traditional mouse isn’t convenient. For regular day-to-day desktop work, it’s typically better suited as an occasional tool rather than a primary input method.
+This approach works well for presentations, media playback control, or situations where a traditional mouse isn't convenient. For regular day-to-day desktop work, it's typically better suited as an occasional tool rather than a primary input method.
 
 ## 2026 Best Practices and Advanced Techniques
 

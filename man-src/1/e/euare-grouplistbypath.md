@@ -5,7 +5,7 @@ name: "euare-grouplistbypath"
 section: "1"
 letter: "e"
 url: "/docs/linux/man/1-euare-grouplistbypath/"
-description: "euare-grouplistbypath – List your account’s groups"
+description: "euare-grouplistbypath – List your account's groups"
 ---
 
 <p> euare-grouplistbypath &#8211; List your account&#8217;s groups</p>

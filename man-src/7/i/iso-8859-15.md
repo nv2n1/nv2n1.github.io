@@ -109,7 +109,7 @@ description: "iso_8859-15 – ISO 8859-15 character set encoded in octal, decima
 <td>240</td>
 <td>160</td>
 <td>A0</td>
-<td ALIGN=center> </td>
+<td ALIGN=center> </td>
 <td>NO-BREAK SPACE
 </td>
 </tr>

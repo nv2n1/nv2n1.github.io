@@ -4,7 +4,7 @@ name: "groupmems"
 section: "8"
 letter: "g"
 url: "/docs/linux/man/8-groupmems/"
-description: "groupmems – administer members of a user’s primary group"
+description: "groupmems – administer members of a user's primary group"
 ---
 
 <p>groupmems &#8211; administer members of a user&#8217;s primary group</p>

@@ -4,7 +4,7 @@ name: "report_centosbugtracker-conf"
 section: "5"
 letter: "r"
 url: "/docs/linux/man/5-report_centosbugtracker-conf/"
-description: "report_CentOSBugTracker.conf – libreport’s configuration file for ‘report_CentOSBugTracker’ events."
+description: "report_CentOSBugTracker.conf – libreport's configuration file for 'report_CentOSBugTracker' events."
 ---
 
 <p>report_CentOSBugTracker.conf &#8211; libreport&#8217;s configuration file for &#8216;report_CentOSBugTracker&#8217; events.</p>

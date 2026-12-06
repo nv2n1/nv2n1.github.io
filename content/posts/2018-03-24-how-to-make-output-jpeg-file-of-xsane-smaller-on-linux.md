@@ -27,7 +27,7 @@ A quality setting of 75-85 produces files suitable for most document scanning wi
 
 ## Post-Process with ImageMagick
 
-If you’ve already saved high-quality JPEGs, use `convert` from ImageMagick to reduce file size:
+If you've already saved high-quality JPEGs, use `convert` from ImageMagick to reduce file size:
 
 ``` bash
 convert input.jpg -quality 75 -strip output.jpg
@@ -41,7 +41,7 @@ for file in *.jpg; do
 done
 ```
 
-## Use ImageMagick’s Compression Options
+## Use ImageMagick's Compression Options
 
 For more aggressive compression while maintaining acceptable quality:
 
@@ -101,8 +101,8 @@ identify -verbose compressed.jpg | grep -E "Geometry|Quality"
 
 Before scanning, optimize at the source:
 
-- **Resolution**: For document scanning, 150-200 DPI is sufficient; don’t use 600 DPI unless absolutely necessary
-- **Color mode**: Scan in grayscale if color isn’t needed
+- **Resolution**: For document scanning, 150-200 DPI is sufficient; don't use 600 DPI unless absolutely necessary
+- **Color mode**: Scan in grayscale if color isn't needed
 - **Brightness/Contrast**: Properly adjust to reduce file size while maintaining readability
 
 ## Recommended Workflow

@@ -10,7 +10,7 @@ canonical: /how-to-install-the-caption-latex-package-on-fedora/
 url: /how-to-install-the-caption-latex-package-on-fedora/
 ---
 
-The `caption` LaTeX package provides customizable captions for floats (figures, tables, and other environments). It offers much more control than LaTeX’s default caption formatting.
+The `caption` LaTeX package provides customizable captions for floats (figures, tables, and other environments). It offers much more control than LaTeX's default caption formatting.
 
 ## Install on Fedora
 
@@ -147,8 +147,8 @@ Combine with the `subcaption` package for subfigures:
 The caption package works well with:
 
 - **hyperref**: Captions are properly linked in PDF bookmarks
-- **babel**: Automatic translation of “Figure” and “Table” labels
-- **memoir**: Caption package can override memoir’s caption settings
+- **babel**: Automatic translation of "Figure" and "Table" labels
+- **memoir**: Caption package can override memoir's caption settings
 - **float**: Enhanced float placement alongside caption customization
 
 Load `hyperref` last in your preamble to ensure proper link generation:
@@ -202,7 +202,7 @@ The caption package improves the entries in lists of figures and tables:
 
 ## Manually Installing LaTeX Packages
 
-If a LaTeX package isn’t available through dnf, install it manually:
+If a LaTeX package isn't available through dnf, install it manually:
 
 ```wp-block-code
 # Create local texmf tree
@@ -219,9 +219,9 @@ LaTeX automatically searches `~/texmf/` for packages, so manually installed pack
 
 ## Troubleshooting Caption Issues
 
-**“Package caption Error: Continued float outside float.”:**
+**"Package caption Error: Continued float outside float.":**
 
-This error occurs when using `\ContinuedFloat` outside a figure or table environment. Ensure it’s inside the correct float:
+This error occurs when using `\ContinuedFloat` outside a figure or table environment. Ensure it's inside the correct float:
 
 ```wp-block-code
 \begin{figure}
@@ -242,4 +242,4 @@ Reset the counter or check for conflicts with other packages that modify counter
 
 **Caption not appearing in list of figures:**
 
-Make sure you’ve run LaTeX twice: the first run collects caption data, the second generates the list. Also verify that `\caption` is inside the float environment, not outside it.
+Make sure you've run LaTeX twice: the first run collects caption data, the second generates the list. Also verify that `\caption` is inside the float environment, not outside it.

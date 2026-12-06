@@ -16,7 +16,7 @@ description: "yarnpkg – Fast, reliable and secure npm alternative"
 <p> Reliable: Using a detailed, but concise, lockfile format, and a deterministic algorithm for installs, Yarnpkg is able to guarantee that an install that worked on one system will work exactly the same way on any other system. </p>
 <p> Secure: Yarnpkg uses checksums to verify the integrity of every installed package before its code is executed.</p>
 <h2>EXAMPLES</h2>
-<p> Here are some of the most common commands you’ll need. </p>
+<p> Here are some of the most common commands you'll need. </p>
 <p> Starting a new project </p>
 <dl>
 <dt>

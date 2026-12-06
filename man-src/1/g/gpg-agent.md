@@ -124,7 +124,7 @@ export GPG_TTY
 <dt><code>&#8211;debug-wait </code><i>n</i></dt>
 <dd> When running in server mode, wait <i>n</i> seconds before entering the actual processing loop and print the pid. This gives time to attach a debugger. </dd>
 <dt><code>&#8211;debug-quick-random</code></dt>
-<dd> This option inhibits the use of the very secure random quality level (Libgcrypt’s <code>GCRY_VERY_STRONG_RANDOM</code>) and degrades all request down to standard random quality. It is only used for testing and should not be used for any production quality keys. This option is only effective when given on the command line. </dd>
+<dd> This option inhibits the use of the very secure random quality level (Libgcrypt's <code>GCRY_VERY_STRONG_RANDOM</code>) and degrades all request down to standard random quality. It is only used for testing and should not be used for any production quality keys. This option is only effective when given on the command line. </dd>
 <p> On GNU/Linux, another way to quickly generate insecure keys is to use <code>rngd</code> to fill the kernel&#8217;s entropy pool with lower quality random data. <code>rngd</code> is typically provided by the <code>rng-tools</code> package. It can be run as follows: &#8216;sudo rngd -f -r /dev/urandom&#8217;. </p>
 <dt><code>&#8211;debug-pinentry</code></dt>
 <dd> This option enables extra debug information pertaining to the Pinentry. As of now it is only useful when used along with <code>&#8211;debug 1024</code>. </dd>

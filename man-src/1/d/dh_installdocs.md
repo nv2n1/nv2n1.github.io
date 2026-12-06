@@ -10,7 +10,7 @@ description: "dh_installdocs – install documentation into package build direct
 
 <p> dh_installdocs &#8211; install documentation into package build directories </p>
 <h2>SYNOPSIS</h2>
-<p> <code>dh_installdocs</code> [<i>debhelper options</i>] [<code>-A</code>] [<code>-X</code><i>item</i>] [<i>file</i> &#8230;]</p>
+<p> <code>dh_installdocs</code> [<i>debhelper options</i>] [<code>-A</code>] [<code>-X</code><i>item</i>] [<i>file</i> &#8230;]</p>
 <h2>DESCRIPTION</h2>
 <p> <code>dh_installdocs</code> is a debhelper program that is responsible for installing documentation into <i>usr/share/doc/package</i> in package build directories. </p>
 <p> In compat 10 and earlier, <i><a href="/docs/linux/man/1-dh_install/">dh_install</a></i>(1) may be a better tool for handling the upstream documentation, when upstream&#8217;s own build system installs all the desired documentation correctly. In this case, <code>dh_installdocs</code> is still useful for installing packaging related documentation (e.g. the <i>debian/copyright</i> file). </p>

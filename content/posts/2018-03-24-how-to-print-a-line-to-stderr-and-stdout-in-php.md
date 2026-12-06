@@ -14,7 +14,7 @@ In PHP, STDOUT and STDERR are standard output streams that handle different type
 
 ## Using `fwrite()` with Stream Handles
 
-The most straightforward approach uses `fwrite()` with PHP’s predefined stream constants:
+The most straightforward approach uses `fwrite()` with PHP's predefined stream constants:
 
 ``` php
 // Write to STDOUT
@@ -44,7 +44,7 @@ Note that `error_log()` writes to the configured error log file (typically speci
 
 ## Practical Example: Logging Script Output
 
-Here’s a realistic script that separates normal output from errors:
+Here's a realistic script that separates normal output from errors:
 
 ``` php
 <?php

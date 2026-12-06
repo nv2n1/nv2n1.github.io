@@ -10,7 +10,7 @@ canonical: /how-to-convert-a-docx-doc-ms-word-file-to-pdf-in-command-line-on-lin
 url: /how-to-convert-a-docx-doc-ms-word-file-to-pdf-in-command-line-on-linux/
 ---
 
-Several tools can convert `.doc` and `.docx` files to PDF from the command line. Here’s what works in practice.
+Several tools can convert `.doc` and `.docx` files to PDF from the command line. Here's what works in practice.
 
 ### LibreOffice (most common approach)
 
@@ -20,7 +20,7 @@ The standard command is:
 libreoffice --headless --convert-to pdf --outdir /path/to/output/ /path/to/file.docx
 ```
 
-This works well on systems with X11 available. However, on truly headless servers, `--headless` doesn’t fully suppress X11 requirements: LibreOffice will still fail without a display server, even though it won’t render anything visually.
+This works well on systems with X11 available. However, on truly headless servers, `--headless` doesn't fully suppress X11 requirements: LibreOffice will still fail without a display server, even though it won't render anything visually.
 
 For headless environments, use `xvfb-run` to provide a virtual X server:
 
@@ -48,7 +48,7 @@ For simpler documents, Pandoc offers a lighter-weight option:
 pandoc input.docx -o output.pdf
 ```
 
-Pandoc requires a LaTeX installation for PDF output (`texlive-latex-base` on Debian/Ubuntu). It’s faster than LibreOffice for basic conversions but may drop some formatting.
+Pandoc requires a LaTeX installation for PDF output (`texlive-latex-base` on Debian/Ubuntu). It's faster than LibreOffice for basic conversions but may drop some formatting.
 
 ``` bash
 apt-get install pandoc texlive-latex-base texlive-latex-extra

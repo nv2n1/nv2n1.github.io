@@ -20,7 +20,7 @@ The `dpkg` command directly queries the package database on your system.
 dpkg -l | grep ghostscript
 ```
 
-This lists all installed packages and filters for `ghostscript`. If the package is installed, the output will show a line starting with `ii` (indicating “installed”). If nothing returns, the package isn’t installed.
+This lists all installed packages and filters for `ghostscript`. If the package is installed, the output will show a line starting with `ii` (indicating "installed"). If nothing returns, the package isn't installed.
 
 For a cleaner check, use the `-l` flag with a pattern:
 
@@ -42,7 +42,7 @@ The clearest method for checking a single package:
 dpkg -s ghostscript
 ```
 
-This returns detailed package information if it’s installed. If the package isn’t installed, you’ll get an error: `dpkg-query: package 'ghostscript' is not installed`. This is the preferred approach when you only need to check one package.
+This returns detailed package information if it's installed. If the package isn't installed, you'll get an error: `dpkg-query: package 'ghostscript' is not installed`. This is the preferred approach when you only need to check one package.
 
 ## Using apt
 
@@ -52,7 +52,7 @@ Modern APT also provides a direct way:
 apt show ghostscript
 ```
 
-This displays package details whether or not it’s installed. Look for the `Status:` field to confirm installation status.
+This displays package details whether or not it's installed. Look for the `Status:` field to confirm installation status.
 
 ## Checking Multiple Packages
 

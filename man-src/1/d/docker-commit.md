@@ -5,7 +5,7 @@ name: "docker-commit"
 section: "1"
 letter: "d"
 url: "/docs/linux/man/1-docker-commit/"
-description: "docker-commit – Create a new image from a container’s changes"
+description: "docker-commit – Create a new image from a container's changes"
 ---
 
 <p> docker-commit &#8211; Create a new image from a container&#8217;s changes </p>

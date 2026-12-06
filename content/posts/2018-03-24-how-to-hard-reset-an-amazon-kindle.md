@@ -10,13 +10,13 @@ canonical: /how-to-hard-reset-an-amazon-kindle/
 url: /how-to-hard-reset-an-amazon-kindle/
 ---
 
-A hard reset (also called a force restart) clears the device’s RAM and stops any stuck processes without erasing your content or Amazon account data. It’s the first troubleshooting step for freezing, unresponsive screens, or software glitches.
+A hard reset (also called a force restart) clears the device's RAM and stops any stuck processes without erasing your content or Amazon account data. It's the first troubleshooting step for freezing, unresponsive screens, or software glitches.
 
 ### Basic Hard Reset Steps
 
 1.  Locate the power button on your device (usually on the bottom edge or side, depending on model)
 2.  Press and hold the power button for 20–30 seconds without releasing
-3.  Keep holding even if you see a “Power off” prompt: don’t tap it
+3.  Keep holding even if you see a "Power off" prompt: don't tap it
 4.  Release the button once the screen goes completely black
 5.  Wait 5–10 seconds, then press the power button briefly to turn it back on
 6.  The device will show a progress bar and boot normally
@@ -25,11 +25,11 @@ The timing matters: holding for at least 20 seconds forces a hard shutdown. If y
 
 ### Soft Reset vs. Hard Reset
 
-A **soft reset** (normal power off) is safer but slower. Hold the power button until “Power off” appears, then tap it to confirm. This gracefully closes apps and processes.
+A **soft reset** (normal power off) is safer but slower. Hold the power button until "Power off" appears, then tap it to confirm. This gracefully closes apps and processes.
 
 A **hard reset** forces an immediate shutdown. Use this only when the device is frozen or unresponsive.
 
-### What a Hard Reset Does and Doesn’t Do
+### What a Hard Reset Does and Doesn't Do
 
 **A hard reset will:**
 
@@ -45,14 +45,14 @@ A **hard reset** forces an immediate shutdown. Use this only when the device is 
 - Delete saved bookmarks or highlights
 - Reset device settings or preferences
 
-If you need a complete factory reset (erasing everything), go to **Settings → Device Options → Reset** instead. That’s a different process and should only be used if you’re selling the device or need a complete clean slate.
+If you need a complete factory reset (erasing everything), go to **Settings → Device Options → Reset** instead. That's a different process and should only be used if you're selling the device or need a complete clean slate.
 
 ### Troubleshooting Stuck Hard Resets
 
-If the device appears frozen during restart and won’t progress past the boot screen:
+If the device appears frozen during restart and won't progress past the boot screen:
 
-- Wait at least 2–3 minutes before assuming it’s stuck
-- Check the battery isn’t critically low (plug in for 15 minutes if possible)
+- Wait at least 2–3 minutes before assuming it's stuck
+- Check the battery isn't critically low (plug in for 15 minutes if possible)
 - Try a second hard reset: power button for 30 seconds again
 
 If it remains unresponsive after multiple attempts, the device may have a deeper hardware issue and should be contacted to Amazon Support for repair or replacement.

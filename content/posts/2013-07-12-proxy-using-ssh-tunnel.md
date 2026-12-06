@@ -14,7 +14,7 @@ A SOCKS5 proxy tunneled through SSH provides encrypted communication between you
 
 ## Basic Setup
 
-The simplest approach uses SSH’s dynamic port forwarding with the `-D` flag:
+The simplest approach uses SSH's dynamic port forwarding with the `-D` flag:
 
 ``` bash
 ssh -D 8080 username@sshd_server
@@ -40,13 +40,13 @@ ssh -D 192.168.1.10:8080 username@sshd_server
 
 ## How It Works
 
-SSH’s [dynamic port forwarding](/port-forwarding-using-ssh-tunnel/) allocates a local socket that listens on the specified port. When a connection arrives, SSH forwards it through the encrypted tunnel. The SOCKS protocol running over the tunnel determines the destination from the client application’s request, then establishes a connection from the remote server to that destination.
+SSH's [dynamic port forwarding](/port-forwarding-using-ssh-tunnel/) allocates a local socket that listens on the specified port. When a connection arrives, SSH forwards it through the encrypted tunnel. The SOCKS protocol running over the tunnel determines the destination from the client application's request, then establishes a connection from the remote server to that destination.
 
 ## Practical Command Combinations
 
 Combine `-D` with other SSH flags for different scenarios:
 
-- `-N`: Don’t execute a remote command (useful for port forwarding only)
+- `-N`: Don't execute a remote command (useful for port forwarding only)
 - `-f`: Background the SSH process after connection
 - `-C`: Enable gzip compression
 - `-T`: Disable pseudo-TTY allocation
@@ -154,7 +154,7 @@ ssh -N socks-proxy
 - Use SSH key authentication instead of passwords
 - Consider adding `-o StrictHostKeyChecking=accept-new` with care
 - Monitor connection logs with `journalctl -f` if using systemd
-- The proxy only encrypts traffic between client and SSH server; destination servers see the remote server’s IP
+- The proxy only encrypts traffic between client and SSH server; destination servers see the remote server's IP
 
 ## Troubleshooting
 

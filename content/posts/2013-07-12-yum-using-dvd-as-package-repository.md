@@ -46,7 +46,7 @@ gpgkey=file:///media/dvd/RPM-GPG-KEY-redhat-release
 EOF
 ```
 
-The GPG key filename varies by distribution. Check what’s available on the DVD:
+The GPG key filename varies by distribution. Check what's available on the DVD:
 
 ``` bash
 ls /media/dvd/ | grep -i gpg
@@ -107,7 +107,7 @@ sudo dnf install kernel-devel
 sudo dnf search vim
 ```
 
-If you get “no packages to install,” the package may not be on the DVD media. Check what’s actually available:
+If you get "no packages to install," the package may not be on the DVD media. Check what's actually available:
 
 ``` bash
 ls /media/dvd/Packages/ | grep kernel-devel
@@ -193,7 +193,7 @@ sudo umount /media/dvd
 sudo eject /dev/sr0
 ```
 
-If `umount` fails because files are still in use, identify what’s holding the mount open:
+If `umount` fails because files are still in use, identify what's holding the mount open:
 
 ``` bash
 sudo lsof | grep /media/dvd

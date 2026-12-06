@@ -19,7 +19,7 @@ description: "cgconfigparser – setup control group file system"
 <dt><code>-L, &#8211;load-directory=DIR</code></dt>
 <dd>Finds all files in given directory and parses them in alphabetical order like they were specified by <code>-l</code> option. This option can be used multiple times and can be mixed with <code>-l</code> option. </dd>
 <dt><code>-a &lt;agid&gt;:&lt;auid&gt;</code></dt>
-<dd>defines the default owner of the rest of the defined control group’s files. These users are allowed to set subsystem parameters and create subgroups. The default value is the same as has the parent cgroup. </dd>
+<dd>defines the default owner of the rest of the defined control group's files. These users are allowed to set subsystem parameters and create subgroups. The default value is the same as has the parent cgroup. </dd>
 <dt><code>-d, &#8211;dperm=mode</code></dt>
 <dd>sets the default permissions of a control groups directory. The permissions needs to be specified as octal numbers e.g. <code>-d 775</code>. </dd>
 <dt><code>-f, &#8211;fperm=mode</code></dt>

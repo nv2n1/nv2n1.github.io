@@ -4,7 +4,7 @@ name: "urxvt-mlperl"
 section: "3"
 letter: "u"
 url: "/docs/linux/man/3-urxvt-mlperl/"
-description: "urxvtperl – rxvt-unicode’s embedded perl interpreter"
+description: "urxvtperl – rxvt-unicode's embedded perl interpreter"
 ---
 
 <p>urxvtperl &#8211; rxvt-unicode&#8217;s embedded perl interpreter</p>

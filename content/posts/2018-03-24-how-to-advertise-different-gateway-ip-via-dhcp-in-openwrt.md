@@ -10,13 +10,13 @@ canonical: /how-to-advertise-different-gateway-ip-via-dhcp-in-openwrt/
 url: /how-to-advertise-different-gateway-ip-via-dhcp-in-openwrt/
 ---
 
-When clients connect to your OpenWRT router via DHCP, they typically receive the router itself as the default gateway. Sometimes you need to advertise a different gateway, whether you’re running a proxy, load balancer, or multi-gateway setup on your network. This is done via DHCP option 3 (the router option in the DHCP specification).
+When clients connect to your OpenWRT router via DHCP, they typically receive the router itself as the default gateway. Sometimes you need to advertise a different gateway, whether you're running a proxy, load balancer, or multi-gateway setup on your network. This is done via DHCP option 3 (the router option in the DHCP specification).
 
 ## Understanding DHCP Option 3
 
 DHCP option 3 tells clients which IP address to use as their default gateway. By default, OpenWRT advertises its own LAN IP. You can override this to point clients to a different gateway on the network.
 
-The format is simple: `3,<gateway-ip>`. For example, to advertise `192.168.1.2` as the gateway, you’d use:
+The format is simple: `3,<gateway-ip>`. For example, to advertise `192.168.1.2` as the gateway, you'd use:
 
     3,192.168.1.2
 
@@ -65,7 +65,7 @@ uci commit dhcp
 /etc/init.d/dnsmasq restart
 ```
 
-This example sets gateway to `192.168.1.2` and DNS servers to Google’s public DNS.
+This example sets gateway to `192.168.1.2` and DNS servers to Google's public DNS.
 
 ## Verifying the Configuration
 
@@ -87,13 +87,13 @@ ipconfig /renew
 ipconfig /all
 ```
 
-Look for “Default Gateway” in the output.
+Look for "Default Gateway" in the output.
 
 ## Important Considerations
 
 - The custom gateway IP must exist and be reachable on your network, otherwise clients will lose connectivity.
 - This option only affects new DHCP leases. Existing clients may need to renew their lease (`dhclient -r && dhclient` on Linux, or release/renew on Windows).
-- If you’re advertising a different gateway, ensure routing is properly configured on that device to forward traffic appropriately.
+- If you're advertising a different gateway, ensure routing is properly configured on that device to forward traffic appropriately.
 - For WAN-facing traffic, verify your routing table and firewall rules accept the traffic from clients.
 
 ## Reverting to Default

@@ -4,7 +4,7 @@ name: "ldb-h"
 section: "3"
 letter: "l"
 url: "/docs/linux/man/3-ldb-h/"
-description: "include/ldb.h – Samba’s ldb database."
+description: "include/ldb.h – Samba's ldb database."
 ---
 
 <p>include/ldb.h &#8211; Samba&#8217;s ldb database.</p>

@@ -65,7 +65,7 @@ lynx -dump -nolist input.html > output.txt
 Key flags:
 
 - `-dump`: Output formatted text and exit
-- `-nolist`: Don’t number links
+- `-nolist`: Don't number links
 - `-display-charset=utf-8`: Handle Unicode properly
 - `-assume_charset=utf-8`: Assume input is UTF-8
 
@@ -125,7 +125,7 @@ For quick one-off conversions or integrating into scripts, strip HTML tags with 
 sed 's/<[^>]*>//g' input.html > output.txt
 ```
 
-This removes all HTML tags but doesn’t handle entities (`&nbsp;`, `&lt;`, etc.). For better handling:
+This removes all HTML tags but doesn't handle entities (`&nbsp;`, `&lt;`, etc.). For better handling:
 
 ``` bash
 sed 's/<[^>]*>//g; s/&nbsp;/ /g; s/&lt;/</g; s/&gt;/>/g; s/&amp;/\&/g' input.html
@@ -138,15 +138,15 @@ sed 's/<[^>]*>//g; s/&nbsp;/ /g; s/&lt;/</g; s/&gt;/>/g; s/&amp;/\&/g' input.htm
 - **pandoc**: Best for complex documents or when you need output flexibility
 - **sed/awk**: For scripting or when you just need tags stripped quickly
 
-For most cases, `html2text` is the right choice. It’s fast, handles most HTML correctly, and doesn’t require interpreting JavaScript or rendering complex layouts.
+For most cases, `html2text` is the right choice. It's fast, handles most HTML correctly, and doesn't require interpreting JavaScript or rendering complex layouts.
 
 ## 2026 Best Practices
 
-This article extends “Converting HTML to Plain Text on Linux” with practical guidance. Modern development practices emphasize security, performance, and maintainability. Follow these guidelines to build robust, production-ready systems.
+This article extends "Converting HTML to Plain Text on Linux" with practical guidance. Modern development practices emphasize security, performance, and maintainability. Follow these guidelines to build robust, production-ready systems.
 
 ## 2026 Comprehensive Guide for Linux
 
-This article extends “Converting HTML to Plain Text on Linux” with advanced techniques and best practices for 2026. Following modern guidelines ensures reliable, maintainable, and secure systems.
+This article extends "Converting HTML to Plain Text on Linux" with advanced techniques and best practices for 2026. Following modern guidelines ensures reliable, maintainable, and secure systems.
 
 ### Advanced Implementation Strategies
 

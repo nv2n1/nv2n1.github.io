@@ -10,7 +10,7 @@ canonical: /gnome-style-shiki-colorsgnome-colors/
 url: /gnome-style-shiki-colorsgnome-colors/
 ---
 
-This guide documents theme configuration for GNOME 2 and early KDE environments. If you’re running GNOME 40+, KDE Plasma 5, or later, refer to your desktop’s modern theming systems instead: most of these packages and configuration methods no longer apply.
+This guide documents theme configuration for GNOME 2 and early KDE environments. If you're running GNOME 40+, KDE Plasma 5, or later, refer to your desktop's modern theming systems instead: most of these packages and configuration methods no longer apply.
 
 ## Historical Context
 
@@ -64,11 +64,11 @@ The Shiki/GNOME Colors combination addressed a real gap in GNOME 2: achieving vi
 
 ## Modern Alternatives
 
-For current systems, check your desktop environment’s documentation:
+For current systems, check your desktop environment's documentation:
 
-- **GNOME 40+**: Use the Settings app’s Appearance panel or install themes via GNOME Extensions
+- **GNOME 40+**: Use the Settings app's Appearance panel or install themes via GNOME Extensions
 - **KDE Plasma 5/6**: Use System Settings → Appearance → Global Style
-- **Other DEs**: Consult the Arch Wiki or your distribution’s theming guides
+- **Other DEs**: Consult the Arch Wiki or your distribution's theming guides
 
 ## Quick Reference
 

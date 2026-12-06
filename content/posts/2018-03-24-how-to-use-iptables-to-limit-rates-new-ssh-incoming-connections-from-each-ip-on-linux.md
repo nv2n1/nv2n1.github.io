@@ -14,7 +14,7 @@ Rate-limiting SSH brute-force attempts is essential for any server exposed to th
 
 ## Using iptables
 
-The `recent` module tracks connection attempts by source IP and allows you to set thresholds. Here’s a practical ruleset:
+The `recent` module tracks connection attempts by source IP and allows you to set thresholds. Here's a practical ruleset:
 
 ``` bash
 for tables in iptables ip6tables ; do
@@ -32,7 +32,7 @@ done
 
 **How it works:**
 
-1.  The first rule allows traffic for established connections, so legitimate users won’t be affected mid-session.
+1.  The first rule allows traffic for established connections, so legitimate users won't be affected mid-session.
 2.  The second rule drops packets from IPs that have hit the threshold (6 connections within 60 seconds). The `--rsource` flag tracks by source IP only (ignoring destination ports).
 3.  The third rule records each new SSH connection attempt and allows it through: this is how the `recent` module counts attempts.
 4.  The final rules reject everything else.
@@ -60,7 +60,7 @@ $tables -A INPUT -p tcp --dport 22 -m recent --update --seconds 120 --hitcount 1
 
 ## Using firewalld
 
-If you’re running firewalld, add equivalent rules via direct rules:
+If you're running firewalld, add equivalent rules via direct rules:
 
 ``` bash
 firewall-cmd --permanent --direct --add-rule ipv4 filter INPUT_direct 0 -p tcp --dport 22 -m state --state NEW -m recent --set
@@ -92,4 +92,4 @@ iptables -A INPUT -p tcp --dport 22 -s 203.0.113.50 -j ACCEPT
 
 **Combine with other defenses:** Rate-limiting works best alongside SSH key authentication (disable password auth), non-standard ports, and tools like `fail2ban` or `sshguard` for adaptive blocking.
 
-**Persistence:** These rules won’t survive reboot. Use `iptables-save` / `iptables-restore` or a persistence tool like `iptables-persistent` (Debian/Ubuntu) to make changes permanent.
+**Persistence:** These rules won't survive reboot. Use `iptables-save` / `iptables-restore` or a persistence tool like `iptables-persistent` (Debian/Ubuntu) to make changes permanent.

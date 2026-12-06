@@ -14,17 +14,17 @@ Every process running on a Unix-like system has a parent process. The parent pro
 
 ## Built-in variable
 
-The simplest approach uses Bash’s `$PPID` variable:
+The simplest approach uses Bash's `$PPID` variable:
 
 ``` bash
 echo $PPID
 ```
 
-This prints the PPID of the current shell. It’s a read-only variable set when Bash starts, so it always refers to the immediate parent of your shell session.
+This prints the PPID of the current shell. It's a read-only variable set when Bash starts, so it always refers to the immediate parent of your shell session.
 
 ## Practical examples
 
-**Finding your shell’s parent:**
+**Finding your shell's parent:**
 
 ``` bash
 $ echo $PPID
@@ -47,11 +47,11 @@ echo "My PID: $$"
 echo "Parent PID: $PPID"
 ```
 
-The `$$` variable gives your script’s own PID. This becomes useful when the script spawns child processes and needs to manage them or signal the parent.
+The `$$` variable gives your script's own PID. This becomes useful when the script spawns child processes and needs to manage them or signal the parent.
 
 ## Getting PPID of any running process
 
-To find the parent of a process that’s not your current shell, use `ps`:
+To find the parent of a process that's not your current shell, use `ps`:
 
 ``` bash
 ps -o ppid= -p <PID>
@@ -88,7 +88,7 @@ The `-p` flag includes process IDs. Output looks like:
 
 ## In scripts: waiting for parent death
 
-Monitor a process’s parent:
+Monitor a process's parent:
 
 ``` bash
 #!/bin/bash
@@ -111,7 +111,7 @@ When using process substitution, `$PPID` references the outer shell:
 bash -c 'echo "Subshell PPID: $PPID"'
 ```
 
-With `<()` or `>()` process substitution in Bash, the spawned process’s parent is typically the shell that initiated the substitution, not a subshell.
+With `<()` or `>()` process substitution in Bash, the spawned process's parent is typically the shell that initiated the substitution, not a subshell.
 
 For clarity in complex scripts, always capture identifiers immediately:
 
@@ -130,7 +130,7 @@ echo "Original parent was $PARENT_PID"
 
 ## 2026 Best Practices and Advanced Techniques
 
-For How to Get a Process’s Parent ID in Bash, understanding both the fundamentals and modern practices ensures you can work efficiently and avoid common pitfalls. This guide extends the core article with practical advice for 2026 workflows.
+For How to Get a Process's Parent ID in Bash, understanding both the fundamentals and modern practices ensures you can work efficiently and avoid common pitfalls. This guide extends the core article with practical advice for 2026 workflows.
 
 ## Troubleshooting and Debugging
 

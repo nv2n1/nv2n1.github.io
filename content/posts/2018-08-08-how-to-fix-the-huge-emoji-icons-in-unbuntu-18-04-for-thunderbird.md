@@ -10,7 +10,7 @@ canonical: /how-to-fix-the-huge-emoji-icons-in-unbuntu-18-04-for-thunderbird/
 url: /how-to-fix-the-huge-emoji-icons-in-unbuntu-18-04-for-thunderbird/
 ---
 
-Emoji rendering at incorrect sizes in Thunderbird usually comes down to font configuration. Unlike browsers that inherit system emoji rendering, Thunderbird manages its own font stack, which can drift out of sync with your system fonts or get corrupted in Thunderbird’s cache.
+Emoji rendering at incorrect sizes in Thunderbird usually comes down to font configuration. Unlike browsers that inherit system emoji rendering, Thunderbird manages its own font stack, which can drift out of sync with your system fonts or get corrupted in Thunderbird's cache.
 
 ## Install a Color Emoji Font
 
@@ -43,7 +43,7 @@ After installation, force a rebuild of the system font cache:
 fc-cache -fv
 ```
 
-The `-f` flag forces a complete rebuild (useful when changes don’t immediately take effect), and `-v` gives you verbose output. Verify the emoji font is now indexed:
+The `-f` flag forces a complete rebuild (useful when changes don't immediately take effect), and `-v` gives you verbose output. Verify the emoji font is now indexed:
 
 ``` bash
 fc-list | grep -i "noto color emoji"
@@ -53,7 +53,7 @@ You should see output confirming the font path and variants.
 
 ## Restart Thunderbird Completely
 
-Don’t just close the window: fully terminate the process and clear font-related memory:
+Don't just close the window: fully terminate the process and clear font-related memory:
 
 ``` bash
 killall thunderbird
@@ -68,7 +68,7 @@ killall -9 thunderbird; sleep 2; thunderbird &
 
 ## Flatpak-Specific Steps
 
-If you’re running Thunderbird as a Flatpak, it runs in a sandbox and can’t access system fonts by default. Grant read-only access to both user and system font directories:
+If you're running Thunderbird as a Flatpak, it runs in a sandbox and can't access system fonts by default. Grant read-only access to both user and system font directories:
 
 ``` bash
 flatpak override --user --filesystem=~/.local/share/fonts:ro com.thunderbird.Thunderbird
@@ -82,15 +82,15 @@ The `:ro` flag ensures fonts are mounted read-only, which is sufficient and safe
 Modern Ubuntu (22.04+) and Fedora default to Wayland instead of X11. Emoji rendering behavior differs between them:
 
 - **X11**: System-level font rendering can sometimes conflict with application-level emoji display
-- **Wayland**: Applications handle emoji rendering directly, so system font issues are less likely but require proper font availability within the app’s environment
+- **Wayland**: Applications handle emoji rendering directly, so system font issues are less likely but require proper font availability within the app's environment
 
-Check which display server you’re using:
+Check which display server you're using:
 
 ``` bash
 echo $XDG_SESSION_TYPE
 ```
 
-If you’re on Wayland and emoji size issues persist after the above steps, the problem likely lives in Thunderbird’s preferences rather than system fonts.
+If you're on Wayland and emoji size issues persist after the above steps, the problem likely lives in Thunderbird's preferences rather than system fonts.
 
 ## Adjust Thunderbird Font Settings
 
@@ -113,7 +113,7 @@ Open `prefs.js` in that directory and verify or add these settings:
 
 Adjust point sizes to your preference. The `x-unicode` entries specifically control emoji and symbol rendering.
 
-## Clear Thunderbird’s Cached Fonts
+## Clear Thunderbird's Cached Fonts
 
 Thunderbird caches font metrics, and corruption can cause rendering issues. Close Thunderbird and remove the glyph cache:
 
@@ -126,7 +126,7 @@ thunderbird &
 
 This forces Thunderbird to recalculate font metrics on the next launch. Wait 10–15 seconds after starting; the first startup will be slower.
 
-## Verify You’re Running Recent Thunderbird
+## Verify You're Running Recent Thunderbird
 
 Older Thunderbird versions (before 115) had known emoji rendering issues. Check your current version:
 
@@ -134,7 +134,7 @@ Older Thunderbird versions (before 115) had known emoji rendering issues. Check 
 thunderbird --version
 ```
 
-If you’re on an older version, update:
+If you're on an older version, update:
 
 ``` bash
 sudo apt upgrade thunderbird

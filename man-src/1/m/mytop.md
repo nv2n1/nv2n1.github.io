@@ -5,7 +5,7 @@ name: "mytop"
 section: "1"
 letter: "m"
 url: "/docs/linux/man/1-mytop/"
-description: "mytop – display MySQL server performance info like `top’"
+description: "mytop – display MySQL server performance info like `top'"
 ---
 
 <p> mytop &#8211; display MySQL server performance info like `top&#8217; </p>

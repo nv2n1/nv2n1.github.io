@@ -28,7 +28,7 @@ For a root filesystem on an LVM volume:
 
     MOUNTPOINT="/" PKNAME="sda5"
 
-In both cases, PKNAME gives you the immediate parent device. For raw partitions, that’s the disk. For LVM, that’s the physical volume (PV) partition.
+In both cases, PKNAME gives you the immediate parent device. For raw partitions, that's the disk. For LVM, that's the physical volume (PV) partition.
 
 ## Getting just the disk device
 
@@ -71,7 +71,7 @@ The LV is backed by `/dev/sda5`, a partition on `/dev/sda`. The `lsblk` command 
 
 ## Alternative approach with stat and df
 
-If lsblk isn’t available, you can use `df` combined with `stat`:
+If lsblk isn't available, you can use `df` combined with `stat`:
 
 ``` bash
 # Get the device backing root
@@ -93,7 +93,7 @@ However, this requires additional tools (dmsetup) for LVM and is less portable. 
 
 ## Verification
 
-After finding the disk, verify it’s correct:
+After finding the disk, verify it's correct:
 
 ``` bash
 disk="sda"

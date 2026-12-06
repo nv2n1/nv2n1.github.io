@@ -33,7 +33,7 @@ Supported schemes:
 - `socks` or `socks5`: SOCKS v5 proxy
 - `socks4`: SOCKS v4 proxy
 
-If you don’t specify a scheme, Chrome assumes HTTP.
+If you don't specify a scheme, Chrome assumes HTTP.
 
 ## Common examples
 
@@ -125,9 +125,9 @@ This approach survives Chrome updates and restarts, unlike command-line flags wh
 
 ## Troubleshooting
 
-- Chrome won’t start with proxy flags? Try `chromium` instead of `google-chrome`: some distributions use the open-source Chromium package
+- Chrome won't start with proxy flags? Try `chromium` instead of `google-chrome`: some distributions use the open-source Chromium package
 - Test connectivity to your proxy: `nc -zv proxy.example.com 3128`
-- Check Chrome’s net log for proxy issues: `--net-log-level=1 --log-net-log=/tmp/net.log`
+- Check Chrome's net log for proxy issues: `--net-log-level=1 --log-net-log=/tmp/net.log`
 - If using SOCKS, verify the SOCKS server listens on the specified port: `ss -tlnp | grep SOCKS_PORT`
 
 Command-line proxy configuration is ephemeral and applies only to that browser instance. For persistent settings across all Chrome launches, use the GUI settings or implement policy files as shown above.
@@ -150,7 +150,7 @@ Practice in a test environment before making changes on production systems. Keep
 
 ## 2026 Comprehensive Guide: Best Practices
 
-This extended guide covers Configuring Chrome’s Proxy Settings from the Linux Command Line with advanced techniques and troubleshooting tips for 2026. Following modern best practices ensures reliable, maintainable, and secure systems.
+This extended guide covers Configuring Chrome's Proxy Settings from the Linux Command Line with advanced techniques and troubleshooting tips for 2026. Following modern best practices ensures reliable, maintainable, and secure systems.
 
 ## Advanced Implementation Strategies
 
@@ -188,4 +188,4 @@ Modern operations emphasize automation, observability, and version control. Use 
 
 ## Quick Reference Summary
 
-This comprehensive guide provides extended knowledge for Configuring Chrome’s Proxy Settings from the Linux Command Line. For specialized requirements, refer to official documentation. Practice in test environments before production deployment. Keep backups of critical configurations and data.
+This comprehensive guide provides extended knowledge for Configuring Chrome's Proxy Settings from the Linux Command Line. For specialized requirements, refer to official documentation. Practice in test environments before production deployment. Keep backups of critical configurations and data.

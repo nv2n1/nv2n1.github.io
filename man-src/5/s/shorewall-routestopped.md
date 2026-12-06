@@ -4,7 +4,7 @@ name: "shorewall-routestopped"
 section: "5"
 letter: "s"
 url: "/docs/linux/man/5-shorewall-routestopped/"
-description: "routestopped – The Shorewall file that governs what traffic flows through the firewall while it is in the ‘stopped’ state."
+description: "routestopped – The Shorewall file that governs what traffic flows through the firewall while it is in the 'stopped' state."
 ---
 
 <p>routestopped &#8211; The Shorewall file that governs what traffic flows through the firewall while it is in the &#8216;stopped&#8217; state.</p>

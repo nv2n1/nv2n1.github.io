@@ -10,7 +10,7 @@ description: "dh_lintian – install lintian override files into package build d
 
 <p> dh_lintian &#8211; install lintian override files into package build directories </p>
 <h2>SYNOPSIS</h2>
-<p> <code>dh_lintian</code> [<i>debhelper options</i>]</p>
+<p> <code>dh_lintian</code> [<i>debhelper options</i>]</p>
 <h2>DESCRIPTION</h2>
 <p> <code>dh_lintian</code> is a debhelper program that is responsible for installing override files used by lintian into package build directories.</p>
 <h2>FILES</h2>

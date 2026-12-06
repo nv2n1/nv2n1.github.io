@@ -20,7 +20,7 @@ You need EPEL (Extra Packages for Enterprise Linux) enabled. On CentOS 7, 8, or 
 sudo dnf install epel-release
 ```
 
-Or if you’re on an older CentOS/RHEL system without `dnf`:
+Or if you're on an older CentOS/RHEL system without `dnf`:
 
 ``` bash
 sudo yum install epel-release
@@ -88,7 +88,7 @@ alien -d package.rpm
 
 ## Important Considerations
 
-**Dependencies**: `alien` converts the package structure but doesn’t resolve all dependencies. If the converted package depends on libraries not available in your RPM repositories, you’ll need to install those separately.
+**Dependencies**: `alien` converts the package structure but doesn't resolve all dependencies. If the converted package depends on libraries not available in your RPM repositories, you'll need to install those separately.
 
 **Testing**: Always test converted packages in a non-production environment first. The conversion process can sometimes introduce issues, particularly with:
 
@@ -119,7 +119,7 @@ If `alien` is not found after installation, verify EPEL is properly enabled:
 dnf repolist | grep epel
 ```
 
-If EPEL doesn’t appear in the list, re-run the EPEL installation and clear your package cache:
+If EPEL doesn't appear in the list, re-run the EPEL installation and clear your package cache:
 
 ``` bash
 sudo dnf clean all

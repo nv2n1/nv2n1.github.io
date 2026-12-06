@@ -10,7 +10,7 @@ canonical: /how-to-get-the-full-path-and-directory-of-a-python-script-itself/
 url: /how-to-get-the-full-path-and-directory-of-a-python-script-itself/
 ---
 
-When you need to load configuration files, data files, or assets relative to your script’s location, the current working directory won’t work: it depends entirely on where you called the script from, not where the script actually lives.
+When you need to load configuration files, data files, or assets relative to your script's location, the current working directory won't work: it depends entirely on where you called the script from, not where the script actually lives.
 
 Use `pathlib.Path`:
 
@@ -58,13 +58,13 @@ logo = assets_dir / "logo.png"
 assets_dir.mkdir(parents=True, exist_ok=True)
 ```
 
-## When `__file__` Doesn’t Work
+## When `__file__` Doesn't Work
 
-In some situations, `__file__` isn’t available:
+In some situations, `__file__` isn't available:
 
-- **Interactive Python shells**: `__file__` doesn’t exist in REPL or Jupyter
+- **Interactive Python shells**: `__file__` doesn't exist in REPL or Jupyter
 - **Frozen executables**: PyInstaller, cx_Freeze, and similar tools may not set `__file__`
-- **Entry points**: Some package installations don’t preserve `__file__` reliably
+- **Entry points**: Some package installations don't preserve `__file__` reliably
 
 For these cases, use alternatives:
 
@@ -97,7 +97,7 @@ else:
 
 ## With Modern Project Structures
 
-If you’re using a package with `pyproject.toml` and installing via `pip install -e .` (editable mode), you have better options. Use `importlib.resources` for bundled data files:
+If you're using a package with `pyproject.toml` and installing via `pip install -e .` (editable mode), you have better options. Use `importlib.resources` for bundled data files:
 
 ``` python
 from importlib.resources import files
@@ -110,9 +110,9 @@ with files('my_package').joinpath('data.json').open() as f:
     data = json.load(f)
 ```
 
-This approach works correctly whether your package is installed normally, in editable mode, or packaged as a wheel. It’s the recommended pattern for distributable Python packages.
+This approach works correctly whether your package is installed normally, in editable mode, or packaged as a wheel. It's the recommended pattern for distributable Python packages.
 
-For simple scripts that aren’t part of a package, the `pathlib` approach works fine. For anything being distributed or installed, prefer `importlib.resources`.
+For simple scripts that aren't part of a package, the `pathlib` approach works fine. For anything being distributed or installed, prefer `importlib.resources`.
 
 ## Common Pitfalls and Best Practices
 

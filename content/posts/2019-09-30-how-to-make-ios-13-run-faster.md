@@ -10,11 +10,11 @@ canonical: /how-to-make-ios-13-run-faster/
 url: /how-to-make-ios-13-run-faster/
 ---
 
-If your iPhone feels sluggish after a major iOS update, you’re running into resource contention. Newer iOS versions add features that demand CPU, GPU, and memory cycles. You can’t strip down iOS itself, but you can selectively disable features that drain resources without matching your actual workflow.
+If your iPhone feels sluggish after a major iOS update, you're running into resource contention. Newer iOS versions add features that demand CPU, GPU, and memory cycles. You can't strip down iOS itself, but you can selectively disable features that drain resources without matching your actual workflow.
 
 ## Disable Haptic Feedback
 
-Haptic feedback (the vibrations on every touch and gesture) processes continuously and consumes CPU cycles plus battery power. For most users, it’s redundant confirmation that adds latency without real value.
+Haptic feedback (the vibrations on every touch and gesture) processes continuously and consumes CPU cycles plus battery power. For most users, it's redundant confirmation that adds latency without real value.
 
 **Steps:**
 
@@ -22,11 +22,11 @@ Haptic feedback (the vibrations on every touch and gesture) processes continuous
 2.  Toggle off System Haptics
 3.  Optional: Also disable Keyboard Clicks and Lock Sound
 
-Effect is immediate. You’ll notice crisper keyboard response and faster app interactions.
+Effect is immediate. You'll notice crisper keyboard response and faster app interactions.
 
 ## Turn Off Background App Refresh Selectively
 
-Background App Refresh lets apps pull data when you’re not using them. This directly competes with your foreground app for CPU and memory. Unless you actively need notifications from specific apps, disabling this reclaims meaningful resources.
+Background App Refresh lets apps pull data when you're not using them. This directly competes with your foreground app for CPU and memory. Unless you actively need notifications from specific apps, disabling this reclaims meaningful resources.
 
 **Steps:**
 
@@ -48,13 +48,13 @@ This removes animated transitions, scaled transitions, and message effects. Noti
 
 ## Audit Location Services Permissions
 
-Background location queries hit GPS and cellular radios constantly, draining both battery and CPU. Most apps requesting “Always” location access don’t actually need it.
+Background location queries hit GPS and cellular radios constantly, draining both battery and CPU. Most apps requesting "Always" location access don't actually need it.
 
 **Steps:**
 
 1.  Settings → Privacy & Security → Location Services
-2.  Review each app and set to “While Using” instead of “Always”
-3.  Disable location entirely for apps that don’t require it
+2.  Review each app and set to "While Using" instead of "Always"
+3.  Disable location entirely for apps that don't require it
 
 Social media, shopping, and fitness apps are frequent offenders. Audit quarterly as apps update their permission requests.
 
@@ -65,24 +65,24 @@ Continuous iCloud syncing generates persistent network and CPU overhead. You can
 **Steps:**
 
 1.  Settings → \[Your Name\] → iCloud
-2.  Toggle off sync for services you don’t use (Photos, Notes, Reminders, Stocks, etc.)
+2.  Toggle off sync for services you don't use (Photos, Notes, Reminders, Stocks, etc.)
 
 Keep iCloud Keychain and Find My enabled if you use them. Disabling photo library sync typically yields the biggest performance gain.
 
 ## Turn Off Motion & Fitness Tracking
 
-Continuous motion tracking consumes CPU and battery. This doesn’t break fitness apps: they just won’t run background motion processing.
+Continuous motion tracking consumes CPU and battery. This doesn't break fitness apps: they just won't run background motion processing.
 
 **Steps:**
 
 1.  Settings → Privacy → Motion & Fitness
-2.  Disable tracking for apps that don’t require it
+2.  Disable tracking for apps that don't require it
 
-Apps like Apple Health and Strava will still function; they just won’t constantly monitor your movement.
+Apps like Apple Health and Strava will still function; they just won't constantly monitor your movement.
 
 ## Force Restart to Clear Accumulated Processes
 
-iOS occasionally develops minor resource leaks or spawns background processes that don’t clean up properly. A force restart clears RAM and resets the process table without data loss.
+iOS occasionally develops minor resource leaks or spawns background processes that don't clean up properly. A force restart clears RAM and resets the process table without data loss.
 
 **iPhone X and later:**
 
@@ -101,7 +101,7 @@ Safe to do regularly if performance degrades. Do this monthly as preventive main
 
 ## Free Up Storage Space
 
-iOS performance tanks when storage is nearly full: the system can’t write temporary files efficiently. Maintain at least 15% free space.
+iOS performance tanks when storage is nearly full: the system can't write temporary files efficiently. Maintain at least 15% free space.
 
 **Steps:**
 

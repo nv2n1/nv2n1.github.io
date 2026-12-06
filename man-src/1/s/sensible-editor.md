@@ -17,9 +17,9 @@ description: "sensible-editor – sensible editing"
 <dt>step]</dt>
 <dd> if <code>VISUAL</code> environment variable exists, execute <code>VISUAL [OPTIONS]</code></dd>
 <dt>step]</dt>
-<dd> if <code>EDITOR</code> environment variable exists, execute <code>EDITOR [OPTIONS]</code></dd>
+<dd> if <code>EDITOR</code> environment variable exists, execute <code>EDITOR [OPTIONS]</code></dd>
 <dt>step]</dt>
-<dd> source the contents of file <i>~/.selected_editor</i> and, if <code>SELECTED_EDITOR</code> environment variable exists execute <code>SELECTED_EDITOR [OPTIONS]</code></dd>
+<dd> source the contents of file <i>~/.selected_editor</i> and, if <code>SELECTED_EDITOR</code> environment variable exists execute <code>SELECTED_EDITOR [OPTIONS]</code></dd>
 <dt>step]</dt>
 <dd> run <code>editor [OPTIONS]</code> command</dd>
 <dt>step]</dt>

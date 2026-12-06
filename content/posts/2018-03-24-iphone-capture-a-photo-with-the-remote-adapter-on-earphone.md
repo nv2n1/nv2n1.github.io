@@ -25,7 +25,7 @@ The volume buttons on most Apple-compatible earphone remotes function as:
 
 **Hand stability**: Pressing a remote button eliminates the need to tap the screen or physical button, reducing micro-movements that cause blur, particularly in low light or when using zoom.
 
-**Self-portraits**: Hold the phone at arm’s length or mount it on a stand while triggering from the earphone remote for better framing control.
+**Self-portraits**: Hold the phone at arm's length or mount it on a stand while triggering from the earphone remote for better framing control.
 
 **Video recording**: The same button starts and stops video recording, useful when you need hands-free operation.
 
@@ -40,13 +40,13 @@ This feature works with:
 - Third-party Lightning or USB-C connected earphones with remote controls
 - Bluetooth earphones with volume button mapping to camera controls
 
-**Note**: AirPods and AirPods Max don’t include traditional remotes; however, on AirPods Pro 2, you can use the stem touch controls in some cases depending on iOS version and settings.
+**Note**: AirPods and AirPods Max don't include traditional remotes; however, on AirPods Pro 2, you can use the stem touch controls in some cases depending on iOS version and settings.
 
 ## Practical Tips
 
 **Stabilization**: Use this with optical or digital image stabilization enabled (Settings \> Camera) for best results. Combine with good lighting to avoid motion blur.
 
-**Timing**: There’s a slight delay between button press and capture. Account for this when taking time-sensitive shots.
+**Timing**: There's a slight delay between button press and capture. Account for this when taking time-sensitive shots.
 
 **Testing different earphones**: Not all third-party earphones register the volume button as a camera trigger. Test before relying on it for important shots.
 
@@ -62,7 +62,7 @@ Practice in a test environment before making changes on production systems. Keep
 
 ## 2026 Best Practices and Advanced Techniques
 
-For Capturing Photos with iPhone’s Remote Adapter, understanding both the fundamentals and modern practices ensures you can work efficiently and avoid common pitfalls. This guide extends the core article with practical advice for 2026 workflows.
+For Capturing Photos with iPhone's Remote Adapter, understanding both the fundamentals and modern practices ensures you can work efficiently and avoid common pitfalls. This guide extends the core article with practical advice for 2026 workflows.
 
 ## Troubleshooting and Debugging
 

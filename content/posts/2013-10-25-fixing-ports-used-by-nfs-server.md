@@ -57,7 +57,7 @@ On newer Debian-based distributions, use `/etc/nfs.conf` instead. Add a `[nfsd]`
     [lockd]
     port = 32803
 
-The `port-min` and `port-max` parameters for statd constrain the UDP port to a single value when you can’t specify it directly.
+The `port-min` and `port-max` parameters for statd constrain the UDP port to a single value when you can't specify it directly.
 
 ### Applying Configuration Changes
 
@@ -119,10 +119,10 @@ Expected output should show:
 If any services still show random ports in the 32000+ range, troubleshoot:
 
 - Check `/etc/sysconfig/nfs` for syntax errors (no spaces around `=`)
-- Verify `/etc/nfs.conf` doesn’t override your settings with conflicting values
+- Verify `/etc/nfs.conf` doesn't override your settings with conflicting values
 - Check `systemctl status nfs-server` for errors during startup
 - Review `journalctl -u nfs-server -n 30` for binding failures
-- Confirm SELinux isn’t blocking ports with `ausearch -m avc -ts recent | grep nfsd`
+- Confirm SELinux isn't blocking ports with `ausearch -m avc -ts recent | grep nfsd`
 
 ## Firewall Configuration with firewalld
 
@@ -258,7 +258,7 @@ Use TCP over UDP for better performance and reliability across higher-latency ne
 
 ## Troubleshooting Port Binding Failures
 
-**Service won’t start or bind to configured ports:**
+**Service won't start or bind to configured ports:**
 
 Check for conflicting processes:
 
@@ -280,7 +280,7 @@ ausearch -m avc -ts recent | grep -E "nfsd|mountd|statd|lockd"
 semanage port -l | grep nfs
 ```
 
-If NFS services still can’t bind, verify kernel NFS modules are loaded:
+If NFS services still can't bind, verify kernel NFS modules are loaded:
 
 ``` bash
 lsmod | grep -E "nfsd|lockd|sunrpc"

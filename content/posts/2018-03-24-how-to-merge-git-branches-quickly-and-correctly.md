@@ -23,7 +23,7 @@ git merge dev-harry
 
 This checks out the target branch (`rc`) and merges the source branch (`dev-harry`) into it.
 
-Before merging, verify you’re on the correct branch and your working directory is clean:
+Before merging, verify you're on the correct branch and your working directory is clean:
 
 ``` bash
 git status
@@ -32,7 +32,7 @@ git branch
 
 ## Fast-Forward vs. Non-Fast-Forward Merges
 
-By default, Git performs a **fast-forward merge** if the target branch hasn’t diverged from the source. This moves the branch pointer forward without creating a merge commit. Your history remains linear.
+By default, Git performs a **fast-forward merge** if the target branch hasn't diverged from the source. This moves the branch pointer forward without creating a merge commit. Your history remains linear.
 
 However, this can obscure which commits came from which branch. If you want an explicit merge commit regardless of whether fast-forward is possible, use `--no-ff`:
 
@@ -88,7 +88,7 @@ Useful for enforcing a linear history on certain branches.
 git log --oneline rc..dev-harry
 ```
 
-This shows what commits you’re about to merge in.
+This shows what commits you're about to merge in.
 
 ## Merging Remote Branches
 
@@ -99,7 +99,7 @@ git checkout rc
 git merge origin/dev-harry
 ```
 
-Git will automatically fetch if needed, but it’s good practice to run `git fetch` first to ensure you have the latest remote state.
+Git will automatically fetch if needed, but it's good practice to run `git fetch` first to ensure you have the latest remote state.
 
 ## Best Practices
 

@@ -25,7 +25,7 @@ Access the Firefox configuration editor:
     - `network.http.proxy.pipelining`: set to `true`
     - `network.http.pipelining.maxrequests`: set to `25` (adjust based on your network conditions; higher values like 50 can help with high-latency connections but may impact stability)
 
-Note that some servers don’t handle pipelining well. If you experience connection issues, revert these changes.
+Note that some servers don't handle pipelining well. If you experience connection issues, revert these changes.
 
 ## Initial Paint Delay
 
@@ -60,7 +60,7 @@ chmod 700 /dev/shm/ffcache
 
 ## DNS and IPv6
 
-Slow DNS resolution can bottleneck browsing. If you don’t use IPv6, disabling it in Firefox can improve DNS performance:
+Slow DNS resolution can bottleneck browsing. If you don't use IPv6, disabling it in Firefox can improve DNS performance:
 
 In `about:config`:
 
@@ -93,7 +93,7 @@ sudo sysctl -p /etc/sysctl.d/99-disable-ipv6.conf
 
 **Reduce extensions and themes**: Each extension consumes memory and CPU. Disable unused ones via `about:addons`.
 
-**Hardware acceleration**: Ensure it’s enabled for GPU rendering in **Settings** → **General** → **Performance**. Modern systems benefit significantly from this.
+**Hardware acceleration**: Ensure it's enabled for GPU rendering in **Settings** → **General** → **Performance**. Modern systems benefit significantly from this.
 
 **Content sandbox security level**: In `about:config`, `security.sandbox.content.level` can be reduced for performance at the cost of security (not recommended for most users).
 

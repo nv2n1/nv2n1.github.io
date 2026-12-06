@@ -10,7 +10,7 @@ canonical: /xen-solutions/
 url: /xen-solutions/
 ---
 
-Xen remains a critical hypervisor in production environments (AWS EC2, Citrix Hypervisor, and other cloud platforms rely on it), but most Linux distributions now default to KVM for general-purpose virtualization. If you’re working with Xen specifically, this guide covers Dom0 and DomU setup on modern distributions.
+Xen remains a critical hypervisor in production environments (AWS EC2, Citrix Hypervisor, and other cloud platforms rely on it), but most Linux distributions now default to KVM for general-purpose virtualization. If you're working with Xen specifically, this guide covers Dom0 and DomU setup on modern distributions.
 
 ## When to Use Xen
 
@@ -58,7 +58,7 @@ This outputs hypervisor version, available cores, and memory: confirm your syste
 
 ### Configuring Dom0 CPU and Memory
 
-Xen boots with default allocations. Adjust Dom0’s resources to prevent it from consuming all system memory and CPU:
+Xen boots with default allocations. Adjust Dom0's resources to prevent it from consuming all system memory and CPU:
 
 Edit `/etc/xen/xen` (or your bootloader config):
 
@@ -201,7 +201,7 @@ Verify DomU boot:
 sudo xl console vm1
 ```
 
-If a DomU won’t start, check syntax in its cfg file:
+If a DomU won't start, check syntax in its cfg file:
 
 ``` bash
 sudo xl create -f /etc/xen/vm1.cfg

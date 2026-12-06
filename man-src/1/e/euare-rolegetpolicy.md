@@ -5,7 +5,7 @@ name: "euare-rolegetpolicy"
 section: "1"
 letter: "e"
 url: "/docs/linux/man/1-euare-rolegetpolicy/"
-description: "euare-rolegetpolicy – Display a role’s policy"
+description: "euare-rolegetpolicy – Display a role's policy"
 ---
 
 <p> euare-rolegetpolicy &#8211; Display a role&#8217;s policy</p>

@@ -10,11 +10,11 @@ canonical: /how-to-skip-mapper-function-in-hadoop/
 url: /how-to-skip-mapper-function-in-hadoop/
 ---
 
-The core problem here is legitimate: if you’re running multiple jobs on the same dataset where the mapper phase produces identical intermediate results, recomputing those results is wasteful. However, skipping the mapper phase entirely breaks MapReduce’s processing model. There are better approaches.
+The core problem here is legitimate: if you're running multiple jobs on the same dataset where the mapper phase produces identical intermediate results, recomputing those results is wasteful. However, skipping the mapper phase entirely breaks MapReduce's processing model. There are better approaches.
 
-## Why You Can’t Just Skip the Mapper
+## Why You Can't Just Skip the Mapper
 
-MapReduce assumes data flows through map → shuffle/sort → reduce. The framework handles partitioning, sorting by key, and grouping values by key during the shuffle phase. You can’t skip the mapper and feed arbitrary data directly to reducers without losing these guarantees. Reducers expect properly grouped key-value pairs.
+MapReduce assumes data flows through map → shuffle/sort → reduce. The framework handles partitioning, sorting by key, and grouping values by key during the shuffle phase. You can't skip the mapper and feed arbitrary data directly to reducers without losing these guarantees. Reducers expect properly grouped key-value pairs.
 
 ## Better Approach: Cache Intermediate Results Between Jobs
 
@@ -91,7 +91,7 @@ Spark keeps the mapped data in memory across jobs, eliminating recomputation ent
 
 ## Using YARN for Custom Processing
 
-If you’re using Hadoop 2+, consider writing a YARN application that handles multiple processing stages more flexibly:
+If you're using Hadoop 2+, consider writing a YARN application that handles multiple processing stages more flexibly:
 
 ``` java
 public class CustomYarnApp {
@@ -109,16 +109,16 @@ public class CustomYarnApp {
 }
 ```
 
-This gives you fine-grained control over the pipeline without MapReduce’s constraints.
+This gives you fine-grained control over the pipeline without MapReduce's constraints.
 
 ## Recommendations
 
 - **Small datasets**: Use Spark with in-memory caching. Simple, effective, fast.
 - **HDFS-dependent workflows**: Cache mapper output to HDFS between jobs (first approach). Acceptable overhead for reusability.
 - **Complex multi-stage pipelines**: Build a YARN application or use a higher-level framework like Spark, Flink, or Airflow.
-- **Avoid**: Custom code that violates MapReduce semantics. You’ll create maintenance headaches.
+- **Avoid**: Custom code that violates MapReduce semantics. You'll create maintenance headaches.
 
-The original MapReduce model wasn’t designed for iterative or repeated processing on the same data. Modern tools handle this pattern much better.
+The original MapReduce model wasn't designed for iterative or repeated processing on the same data. Modern tools handle this pattern much better.
 
 ## 2026 Comprehensive Guide: Best Practices
 

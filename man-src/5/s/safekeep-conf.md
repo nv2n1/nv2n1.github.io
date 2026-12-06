@@ -4,7 +4,7 @@ name: "safekeep-conf"
 section: "5"
 letter: "s"
 url: "/docs/linux/man/5-safekeep-conf/"
-description: "safekeep.conf – Configuration file for ‘"
+description: "safekeep.conf – Configuration file for '"
 ---
 
 <p>safekeep.conf &#8211; Configuration file for &#8216;</p>

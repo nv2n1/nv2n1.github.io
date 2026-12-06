@@ -5,7 +5,7 @@ name: "cefconv"
 section: "1"
 letter: "c"
 url: "/docs/linux/man/1-cefconv/"
-description: "cefconv – convert a TeX document containing CEF macros into `preprocessed’ form."
+description: "cefconv – convert a TeX document containing CEF macros into `preprocessed' form."
 ---
 
 <p> cefconv &#8211; convert a TeX document containing CEF macros into `preprocessed&#8217; form. </p>

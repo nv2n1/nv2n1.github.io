@@ -10,7 +10,7 @@ canonical: /how-to-show-the-list-view-in-ios-7s-calendar/
 url: /how-to-show-the-list-view-in-ios-7s-calendar/
 ---
 
-iOS 7 redesigned the Calendar app with a new interface, and finding the list view (a chronological list of all events) isn’t immediately obvious. Here’s how to access it and make the most of the Calendar app.
+iOS 7 redesigned the Calendar app with a new interface, and finding the list view (a chronological list of all events) isn't immediately obvious. Here's how to access it and make the most of the Calendar app.
 
 ## Access List View in iOS 7
 
@@ -47,7 +47,7 @@ Search works across all calendars and looks at event titles, locations, notes, a
 
 - Tap the **+** button in the top right corner
 - In day view, tap and hold on an empty time slot to create an event at that time
-- Siri: “Create a meeting with John tomorrow at 3pm”
+- Siri: "Create a meeting with John tomorrow at 3pm"
 
 **Move events by dragging:**
 
@@ -73,7 +73,7 @@ If you have several calendars (work, personal, shared, subscribed):
 3.  Each calendar can have a different color for easy identification
 4.  Tap the **i** button next to a calendar to change its color or sharing settings
 
-Hidden calendars don’t appear in any view: list, day, or month. This is useful for temporarily hiding a busy shared calendar when you need to focus on your own schedule.
+Hidden calendars don't appear in any view: list, day, or month. This is useful for temporarily hiding a busy shared calendar when you need to focus on your own schedule.
 
 ## Calendar Sync and Accounts
 

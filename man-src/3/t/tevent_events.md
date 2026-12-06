@@ -175,7 +175,7 @@ int main (void)
 }</pre>
 <h3>File descriptor event</h3>
 <p>Support of events on file descriptors is mainly useful for socket communication but it certainly works flawlessly with standard streams (stdin, stdout, stderr) as well. Working asynchronously with file descriptors enables switching within processing I/O operations. This ability may rise with a greater number of I/O operations and such overlapping leads to enhancement of the throughput. </p>
-<p> There are several other functions included in tevent API related to handling file descriptors (there are too many functions defined within tevent therefore just some of them are fully described within this thesis. The declaration of the rest can be easily found on the library’s website or directly from the source code): </p>
+<p> There are several other functions included in tevent API related to handling file descriptors (there are too many functions defined within tevent therefore just some of them are fully described within this thesis. The declaration of the rest can be easily found on the library's website or directly from the source code): </p>
 <dl>
 <dt>&bull;</dt>
 <dd><code>tevent_fd_set_close_fn()</code> &#8211; can add another function to be called at the moment when a structure tevent fd is freed.</dd>
@@ -184,7 +184,7 @@ int main (void)
 <dt>&bull;</dt>
 <dd><code>tevent_fd_get_flags()</code> &#8211; returns flags which are set on the file descriptor connected with this tevent fd structure.</dd>
 <dt>&bull;</dt>
-<dd><code>tevent_fd_set_flags()</code> &#8211; sets specified flags on the event’s file descriptor.</dd></dl>
+<dd><code>tevent_fd_set_flags()</code> &#8211; sets specified flags on the event's file descriptor.</dd></dl>
 <pre>static void close_fd(struct tevent_context *ev, struct tevent_fd *fd_event,
  int fd, void *private_data)
 {

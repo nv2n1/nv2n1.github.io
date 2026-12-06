@@ -4,7 +4,7 @@ name: "wimax_msg_len"
 section: "9"
 letter: "w"
 url: "/docs/linux/man/9-wimax_msg_len/"
-description: "wimax_msg_len – Return a message’s payload length"
+description: "wimax_msg_len – Return a message's payload length"
 ---
 
 <p>wimax_msg_len &#8211; Return a message&#8217;s payload length</p>

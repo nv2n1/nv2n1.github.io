@@ -10,7 +10,7 @@ canonical: /how-to-make-dnf-and-yum-save-downloaded-rpm-packages/
 url: /how-to-make-dnf-and-yum-save-downloaded-rpm-packages/
 ---
 
-DNF and YUM automatically download RPM packages and their dependencies during installation. If you need to build offline installation media, create local mirrors, or avoid repeated downloads across multiple systems, you’ll want to preserve those packages instead of letting them disappear from cache after installation.
+DNF and YUM automatically download RPM packages and their dependencies during installation. If you need to build offline installation media, create local mirrors, or avoid repeated downloads across multiple systems, you'll want to preserve those packages instead of letting them disappear from cache after installation.
 
 This is especially useful for:
 
@@ -33,7 +33,7 @@ For multiple packages:
 dnf install --downloadonly --downloaddir=/var/cache/rpms/ package1 package2 package3
 ```
 
-DNF will resolve all dependencies, download them, and exit without installing anything. The `--downloaddir` option specifies where to store the RPMs. Without this flag, packages are downloaded to DNF’s default cache directory (`/var/cache/dnf/`), which may be cleaned automatically.
+DNF will resolve all dependencies, download them, and exit without installing anything. The `--downloaddir` option specifies where to store the RPMs. Without this flag, packages are downloaded to DNF's default cache directory (`/var/cache/dnf/`), which may be cleaned automatically.
 
 ### Installing Downloaded Packages
 
@@ -97,7 +97,7 @@ This is valuable for staging critical updates, testing on a separate system, or 
 
 ## Practical Workflow Example
 
-Here’s a typical scenario: preparing packages for a fleet of machines without internet access.
+Here's a typical scenario: preparing packages for a fleet of machines without internet access.
 
 1.  Download packages and dependencies:
 

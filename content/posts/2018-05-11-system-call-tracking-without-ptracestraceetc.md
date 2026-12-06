@@ -16,7 +16,7 @@ Modern Linux offers significantly faster alternatives through eBPF (Extended Ber
 
 ## bpftrace: Kernel-Space Syscall Tracing
 
-`bpftrace` is a high-level tracing language built on eBPF. It’s the fastest way to get syscall visibility on production systems, with overhead typically under 1-2% compared to `strace`‘s 2-10x slowdown.
+`bpftrace` is a high-level tracing language built on eBPF. It's the fastest way to get syscall visibility on production systems, with overhead typically under 1-2% compared to `strace`'s 2-10x slowdown.
 
 Basic example: trace all `open()` and `openat()` calls with process name:
 
@@ -73,7 +73,7 @@ sudo auditctl -a always,exit -F arch=b64 -S openat,open -F auid>=1000 -k file_ac
 sudo ausearch -k file_access
 ```
 
-This is lightweight and logs to syslog or `/var/log/audit/audit.log`, making it suitable for compliance requirements. However, it’s less detailed than eBPF and has higher overhead for high-volume syscall tracking.
+This is lightweight and logs to syslog or `/var/log/audit/audit.log`, making it suitable for compliance requirements. However, it's less detailed than eBPF and has higher overhead for high-volume syscall tracking.
 
 ## Production Use Cases
 

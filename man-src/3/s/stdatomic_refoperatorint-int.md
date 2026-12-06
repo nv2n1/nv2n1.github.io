@@ -21,7 +21,7 @@ value_type operator&#8211;(int) const noexcept; <code>(4)</code> <i>(since C++20
 4) Performs atomic post-decrement. Equivalent to return fetch_sub(1);
 .
     For signed Integral types,
-    arithmetic is defined to use two’s complement representation.There are no undefined results.
+    arithmetic is defined to use two's complement representation.There are no undefined results.
     For T *types,
     the result may be an undefined address, but the operations otherwise have no undefined behavior.The program is ill - formed if T is not an object type.
 </code></pre>

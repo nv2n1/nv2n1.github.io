@@ -10,7 +10,7 @@ canonical: /how-to-debug-media-print-view-of-web-page-in-firefox/
 url: /how-to-debug-media-print-view-of-web-page-in-firefox/
 ---
 
-Webpages often render differently when printed than on screen. Firefox’s developer tools make it straightforward to preview and debug print stylesheets without wasting paper.
+Webpages often render differently when printed than on screen. Firefox's developer tools make it straightforward to preview and debug print stylesheets without wasting paper.
 
 ## Using the CSS Media Type Emulator
 
@@ -18,8 +18,8 @@ The fastest way to test print styles in Firefox:
 
 1.  Open DevTools with **F12**
 2.  Click the **Inspector** tab (usually open by default)
-3.  Look for the “Emulate CSS media type” dropdown in the toolbar (top-right of the DevTools pane)
-4.  Select **“print”** from the dropdown
+3.  Look for the "Emulate CSS media type" dropdown in the toolbar (top-right of the DevTools pane)
+4.  Select **"print"** from the dropdown
 
 The page will immediately re-render using your `@media print` styles. You can now inspect elements, adjust CSS in real-time, and see exactly what your printed output will look like.
 
@@ -28,7 +28,7 @@ The page will immediately re-render using your `@media print` styles. You can no
 For more comprehensive testing, use Responsive Design Mode (**Ctrl+Shift+M** on Linux/Windows, **Cmd+Shift+M** on macOS):
 
 1.  Open Responsive Design Mode
-2.  In the toolbar, find the **“Device Pixel Ratio”** section or settings menu
+2.  In the toolbar, find the **"Device Pixel Ratio"** section or settings menu
 3.  Many print preview tools are integrated here: you can simulate different viewport sizes while keeping print styles active
 4.  This is useful for testing how print stylesheets behave at different breakpoints
 
@@ -69,7 +69,7 @@ For more comprehensive testing, use Responsive Design Mode (**Ctrl+Shift+M** on 
 
 ## Using Browser DevTools Inspector with Print Media
 
-Once you’ve switched to print media emulation:
+Once you've switched to print media emulation:
 
 - Right-click any element and select **Inspect** to see which styles apply
 - The Rules panel shows you exactly which `@media print` rules are active

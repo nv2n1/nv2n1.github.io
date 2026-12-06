@@ -10,9 +10,9 @@ canonical: /maximum-number-of-mmaped-ranges-and-how-to-set-it-on-linux/
 url: /maximum-number-of-mmaped-ranges-and-how-to-set-it-on-linux/
 ---
 
-When a process mmaps and mprotects many memory ranges, you’ll eventually hit the kernel limit and start seeing `ENOMEM` errors from mprotect() calls. This happens because Linux maintains internal kernel structures for each mapped range, and there’s a hard ceiling on how many the kernel will track per process.
+When a process mmaps and mprotects many memory ranges, you'll eventually hit the kernel limit and start seeing `ENOMEM` errors from mprotect() calls. This happens because Linux maintains internal kernel structures for each mapped range, and there's a hard ceiling on how many the kernel will track per process.
 
-The culprit is the `vm.max_map_count` sysctl parameter. When you exceed this limit, the kernel can’t allocate new VMA (virtual memory area) structures, even though you have plenty of physical memory available. This is why you’re seeing “Internal kernel structures could not be allocated”: it’s not about RAM, it’s about the VMA limit.
+The culprit is the `vm.max_map_count` sysctl parameter. When you exceed this limit, the kernel can't allocate new VMA (virtual memory area) structures, even though you have plenty of physical memory available. This is why you're seeing "Internal kernel structures could not be allocated": it's not about RAM, it's about the VMA limit.
 
 ## Checking your current limit
 
@@ -30,7 +30,7 @@ Each call to `mmap()` creates a new VMA structure in the kernel. If your code us
 - Memory mapping libraries (CUDA, TensorFlow, etc.) that aggressively mmap files
 - Containers with low limits inherited from the host
 
-…then you’ll burn through available VMAs quickly.
+...then you'll burn through available VMAs quickly.
 
 ## Increasing the limit temporarily
 
@@ -62,15 +62,15 @@ echo "vm.max_map_count=655300" | sudo tee -a /etc/sysctl.conf
 sudo sysctl -p
 ```
 
-The `/etc/sysctl.d/` approach is cleaner because it keeps custom settings separate from the default config and won’t conflict during package updates.
+The `/etc/sysctl.d/` approach is cleaner because it keeps custom settings separate from the default config and won't conflict during package updates.
 
 ## How high should you go?
 
-There’s no hard upper limit: you can set it to 2147483647 (max int) if needed. However, consider:
+There's no hard upper limit: you can set it to 2147483647 (max int) if needed. However, consider:
 
 - **Memory overhead**: Each VMA costs roughly 288 bytes of kernel memory. 655,300 VMAs ≈ 190 MB.
-- **Practical limit**: Most workloads never need more than 655,300. If you’re approaching millions, redesign your allocation strategy.
-- **Docker/container limits**: If running in containers, the host’s sysctl applies by default. Containers can override with `--sysctl vm.max_map_count=N`.
+- **Practical limit**: Most workloads never need more than 655,300. If you're approaching millions, redesign your allocation strategy.
+- **Docker/container limits**: If running in containers, the host's sysctl applies by default. Containers can override with `--sysctl vm.max_map_count=N`.
 
 ## Better solutions than just raising the limit
 
@@ -82,7 +82,7 @@ Before maxing out `vm.max_map_count`, consider:
 
 **Review libraries**: GPU frameworks and data processing libraries often have tuning parameters. TensorFlow, PyTorch, and CUDA have settings to control memory fragmentation.
 
-**Reduce mprotect() calls**: If you’re protecting ranges individually, batch them or use a single large mprotect() if the access pattern allows it.
+**Reduce mprotect() calls**: If you're protecting ranges individually, batch them or use a single large mprotect() if the access pattern allows it.
 
 ## Checking limits per-process
 

@@ -20,11 +20,11 @@ The `--stdin` flag tells `passwd` to read the new password from standard input:
 echo "newpassword" | passwd --stdin username
 ```
 
-This works on most modern distributions (RHEL/CentOS, Fedora, Debian/Ubuntu, AlmaLinux, Rocky Linux). However, some systems disable `--stdin` via PAM configuration for security reasons. If you get “passwd: unrecognized option ‘--stdin’”, use an alternative method.
+This works on most modern distributions (RHEL/CentOS, Fedora, Debian/Ubuntu, AlmaLinux, Rocky Linux). However, some systems disable `--stdin` via PAM configuration for security reasons. If you get "passwd: unrecognized option '--stdin'", use an alternative method.
 
 ## Piping Multiple Inputs
 
-If `--stdin` isn’t available, pipe the password twice with newlines:
+If `--stdin` isn't available, pipe the password twice with newlines:
 
 ``` bash
 echo -e "newpassword\nnewpassword" | passwd username
@@ -103,7 +103,7 @@ Add the user to supplementary groups during creation:
 ssh remotehost 'useradd -m -s /bin/bash -G sudo,docker newuser && echo "pass123" | passwd --stdin newuser'
 ```
 
-Set the user’s home directory with specific permissions:
+Set the user's home directory with specific permissions:
 
 ``` bash
 ssh remotehost 'useradd -m -d /home/newuser -s /bin/bash newuser && echo "pass123" | passwd --stdin newuser && chmod 750 /home/newuser'
@@ -124,7 +124,7 @@ Non-interactive password methods should only be used when:
 - Operating in isolated environments or CI/CD systems with restricted access
 - Passwords are temporary and users change them on first login
 - You control all systems in the pipeline
-- Interactive prompts aren’t feasible
+- Interactive prompts aren't feasible
 
 ## Secure Alternatives
 

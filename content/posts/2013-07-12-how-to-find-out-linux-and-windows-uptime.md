@@ -105,7 +105,7 @@ The older `net statistics server` command still works on many systems:
 net statistics server
 ```
 
-Look for the “Statistics since” line which shows the boot timestamp. This command is less reliable on modern Windows versions.
+Look for the "Statistics since" line which shows the boot timestamp. This command is less reliable on modern Windows versions.
 
 ### Via GUI
 

@@ -10,7 +10,7 @@ canonical: /how-to-make-ctags-recognize-specific-files-with-certain-extensions-a
 url: /how-to-make-ctags-recognize-specific-files-with-certain-extensions-as-c-source-files/
 ---
 
-When working with codebases that use non-standard file extensions for C source files, ctags won’t recognize them by default. You can configure it to treat files with custom extensions like `.c0` or `.puc` as C source code. The Vim TagList side of this setup: [making taglist recognize custom extensions](/how-to-make-taglist-recognize-specific-files-with-certain-extensions-as-c-source-files/); for Emacs TAGS generation, see [generating a tags file recursively](/generating-tags-file-for-emacs-recursively/).
+When working with codebases that use non-standard file extensions for C source files, ctags won't recognize them by default. You can configure it to treat files with custom extensions like `.c0` or `.puc` as C source code. The Vim TagList side of this setup: [making taglist recognize custom extensions](/how-to-make-taglist-recognize-specific-files-with-certain-extensions-as-c-source-files/); for Emacs TAGS generation, see [generating a tags file recursively](/generating-tags-file-for-emacs-recursively/).
 
 ## Using the langmap option
 
@@ -18,7 +18,7 @@ The simplest approach is to add language mappings to your ctags configuration. E
 
     --langmap=c:+.c0,c:+.puc
 
-This tells ctags to treat `.c0` and `.puc` files as C language files. The `+` prefix means “add to the existing mappings for this language” rather than replacing them.
+This tells ctags to treat `.c0` and `.puc` files as C language files. The `+` prefix means "add to the existing mappings for this language" rather than replacing them.
 
 ## Configuration file locations
 
@@ -88,12 +88,12 @@ Or for custom header files:
 
 ## Troubleshooting
 
-If ctags still doesn’t recognize your files:
+If ctags still doesn't recognize your files:
 
 - Check for conflicting language mappings: `ctags --list-maps | grep -E "c0|puc"`
 - Ensure the file has read permissions
-- Verify you’re not using `--langmap=c:.c0` (without the `+`) which would override defaults
-- Run `ctags --version` to confirm you’re using ctags (not exuberant-ctags or a very old version)
+- Verify you're not using `--langmap=c:.c0` (without the `+`) which would override defaults
+- Run `ctags --version` to confirm you're using ctags (not exuberant-ctags or a very old version)
 
 Once configured correctly, your editor integration with ctags (vim, neovim, Emacs, etc.) will immediately recognize tags from files with these custom extensions.
 

@@ -14,7 +14,7 @@ GNOME Keyring stores passwords, SSH keys, and certificates. If you need to updat
 
 ### Using Seahorse (GUI Method)
 
-Seahorse is GNOME’s visual keyring manager. Open it with:
+Seahorse is GNOME's visual keyring manager. Open it with:
 
 ``` bash
 seahorse
@@ -60,9 +60,9 @@ If your keyring password gets out of sync with your system login password, GNOME
 3.  GNOME will prompt you to update your keyring password to match
 4.  Answer **Yes** to keep them synchronized
 
-### If You’ve Forgotten the Keyring Password
+### If You've Forgotten the Keyring Password
 
-If you forget the keyring password entirely, you’ll need to reset it:
+If you forget the keyring password entirely, you'll need to reset it:
 
 ``` bash
 rm ~/.local/share/keyrings/login.keyring
@@ -78,7 +78,7 @@ rm ~/.local/share/keyrings/login.keyring-*
 
 ### Troubleshooting
 
-**Keyring won’t unlock after password change**: Log out completely and log back in. The keyring should automatically unlock with your new login password if they’re synchronized.
+**Keyring won't unlock after password change**: Log out completely and log back in. The keyring should automatically unlock with your new login password if they're synchronized.
 
 **Seahorse not installed**: Install it with:
 

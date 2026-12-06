@@ -4,7 +4,7 @@ name: "xtables-multi"
 section: "8"
 letter: "x"
 url: "/docs/linux/man/8-xtables-multi/"
-description: "xtables-multi – xtables multi-link binary for netfilter’s iptables and ip6tables"
+description: "xtables-multi – xtables multi-link binary for netfilter's iptables and ip6tables"
 ---
 
 <p>xtables-multi &#8211; xtables multi-link binary for netfilter&#8217;s iptables and ip6tables</p>

@@ -159,9 +159,9 @@ Container MAC address&nbsp;<wbr>(e.g. 92:d0:c6:0a:29:33) </p>
 <p> <code>&#8211;name</code>=&quot;&quot;<br/>
 Assign a name to the container </p>
 <p> The operator can identify a container in three ways:<br/>
-&nbsp;<wbr>UUID long identifier&nbsp;<wbr>(“f78375b1c487e03c9438c729345e54db9d20cfa2ac1fc3494b6eb60872e74778”)<br/>
-&nbsp;<wbr>UUID short identifier&nbsp;<wbr>(“f78375b1c487”)<br/>
-&nbsp;<wbr>Name&nbsp;<wbr>(“jonah”) </p>
+&nbsp;<wbr>UUID long identifier&nbsp;<wbr>("f78375b1c487e03c9438c729345e54db9d20cfa2ac1fc3494b6eb60872e74778")<br/>
+&nbsp;<wbr>UUID short identifier&nbsp;<wbr>("f78375b1c487")<br/>
+&nbsp;<wbr>Name&nbsp;<wbr>("jonah") </p>
 <p> The UUID identifiers come from the Docker daemon, and if a name is not assigned to the container with <code>&#8211;name</code> then the daemon will also generate a random string name. The name is useful when defining links (see <code>&#8211;link</code>) (or any other place you need to identify a container). This works for both background and foreground Docker containers. </p>
 <p> <code>&#8211;net</code>=&quot;<i>bridge</i>&quot;<br/>
 Set the Network mode for the container<br/>
@@ -198,7 +198,7 @@ Set the UTS mode for the container<br/>
 &nbsp;<wbr>&nbsp;<wbr>Note: the host mode gives the container access to changing the host&#8217;s hostname and is therefore considered insecure. </p>
 <p> <code>&#8211;privileged</code>=<i>true</i>|<i>false</i><br/>
 Give extended privileges to this container. The default is&nbsp;<wbr><i>false</i>. </p>
-<p> By default, Docker containers are “unprivileged” (=false) and cannot, for example, run a Docker daemon inside the Docker container. This is because by default a container is not allowed to access any devices. A “privileged” container is given access to all devices. </p>
+<p> By default, Docker containers are "unprivileged" (=false) and cannot, for example, run a Docker daemon inside the Docker container. This is because by default a container is not allowed to access any devices. A "privileged" container is given access to all devices. </p>
 <p> When the operator executes <code>docker run &#8211;privileged</code>, Docker will enable access to all devices on the host as well as set some configuration in AppArmor to allow the container nearly all the same access to the host as processes running outside of a container on the host. </p>
 <p> <code>&#8211;read-only</code>=<i>true</i>|<i>false</i><br/>
 Mount the container&#8217;s root filesystem as read only. </p>

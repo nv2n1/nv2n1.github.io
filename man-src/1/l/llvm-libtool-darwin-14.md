@@ -13,7 +13,7 @@ description: "llvm-libtool-darwin – LLVM tool for creating libraries for Darwi
 <p> <code>llvm-libtool-darwin</code> [<i>options</i>] <i>&lt;input files&gt;</i></p>
 <h2>DESCRIPTION</h2>
 <p> <code>llvm-libtool-darwin</code> is a tool for creating static and dynamic libraries for Darwin. </p>
-<p> For most scenarios, it works as a drop-in replacement for cctools’ <code>libtool</code>.</p>
+<p> For most scenarios, it works as a drop-in replacement for cctools' <code>libtool</code>.</p>
 <h2>OPTIONS</h2>
 <p> <code>llvm-libtool-darwin</code> supports the following options:</p>
 <dl>
@@ -30,7 +30,7 @@ description: "llvm-libtool-darwin – LLVM tool for creating libraries for Darwi
 <dt><code>-help-list</code></dt>
 <dd> Show help and usage for this command without grouping the options into categories.</dd>
 <dt><code>-l &lt;x&gt;</code></dt>
-<dd> Searches for the library libx.a in the library search path. If the string <i>&lt;x&gt;</i> ends with ‘.o’, then the library ‘x’ is searched for without prepending ‘lib’ or appending ‘.a’. If the library is found, it is added to the list of input files. Otherwise, an error is raised.</dd>
+<dd> Searches for the library libx.a in the library search path. If the string <i>&lt;x&gt;</i> ends with '.o', then the library 'x' is searched for without prepending 'lib' or appending '.a'. If the library is found, it is added to the list of input files. Otherwise, an error is raised.</dd>
 <dt><code>-L &lt;dir&gt;</code></dt>
 <dd> Adds <i>&lt;dir&gt;</i> to the list of directories in which to search for libraries. The directories are searched in the order in which they are specified with <i>-L</i> and before the default search path. The default search path includes directories <i>/lib</i>, <i>/usr/lib</i> and <i>/usr/local/lib</i>.</dd>
 <dt><code>-no_warning_for_no_symbols</code></dt>

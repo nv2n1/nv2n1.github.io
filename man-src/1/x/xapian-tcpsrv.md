@@ -5,7 +5,7 @@ name: "xapian-tcpsrv"
 section: "1"
 letter: "x"
 url: "/docs/linux/man/1-xapian-tcpsrv/"
-description: "xapian-tcpsrv – TCP daemon for use with Xapian’s remote backend"
+description: "xapian-tcpsrv – TCP daemon for use with Xapian's remote backend"
 ---
 
 <p> xapian-tcpsrv &#8211; TCP daemon for use with Xapian&#8217;s remote backend</p>

@@ -4,7 +4,7 @@ name: "genrunlevel"
 section: "8"
 letter: "g"
 url: "/docs/linux/man/8-genrunlevel/"
-description: "genrunlevel – create initng’s runlevels"
+description: "genrunlevel – create initng's runlevels"
 ---
 
 <p>genrunlevel &#8211; create initng&#8217;s runlevels</p>

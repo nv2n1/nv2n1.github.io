@@ -10,7 +10,7 @@ canonical: /how-to-install-latest-version-of-calibre/
 url: /how-to-install-latest-version-of-calibre/
 ---
 
-Distribution repositories often lag behind Calibre’s latest releases. If your package manager shows an older version and you need current features or bug fixes, installing directly from the official installer is straightforward.
+Distribution repositories often lag behind Calibre's latest releases. If your package manager shows an older version and you need current features or bug fixes, installing directly from the official installer is straightforward.
 
 ## Official installer method
 
@@ -36,7 +36,7 @@ After installation completes, confirm it works:
 calibre --version
 ```
 
-The binary installs to `/opt/calibre/bin/` by default. If that directory isn’t in your `PATH`, add it to your shell configuration (`.bashrc`, `.zshrc`, etc.):
+The binary installs to `/opt/calibre/bin/` by default. If that directory isn't in your `PATH`, add it to your shell configuration (`.bashrc`, `.zshrc`, etc.):
 
 ``` bash
 export PATH="/opt/calibre/bin:$PATH"
@@ -44,7 +44,7 @@ export PATH="/opt/calibre/bin:$PATH"
 
 ## Using package managers (when available)
 
-If your distribution’s repository has a reasonably recent version, the package manager approach is simpler for updates:
+If your distribution's repository has a reasonably recent version, the package manager approach is simpler for updates:
 
 **Ubuntu/Debian:**
 
@@ -64,11 +64,11 @@ sudo dnf install calibre
 sudo pacman -S calibre
 ```
 
-Check your distro’s current version before deciding. For Ubuntu, the `calibre` PPA sometimes provides newer builds than the base repository.
+Check your distro's current version before deciding. For Ubuntu, the `calibre` PPA sometimes provides newer builds than the base repository.
 
 ## Updating from the official installer
 
-Once installed via the official script, update using Calibre’s built-in mechanism:
+Once installed via the official script, update using Calibre's built-in mechanism:
 
 ``` bash
 sudo calibre-update
@@ -96,7 +96,7 @@ sudo apt install build-essential python3-dev
 sudo dnf install gcc gcc-c++ python3-devel
 ```
 
-**Permission issues:** The installer requires sudo to write to `/opt/calibre/`. Don’t run it without elevation.
+**Permission issues:** The installer requires sudo to write to `/opt/calibre/`. Don't run it without elevation.
 
 **Slow builds:** Compiling Calibre can take 10-15 minutes on older hardware. This is normal and only happens on first installation.
 

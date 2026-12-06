@@ -91,7 +91,7 @@ This shows version and repository information, though `rpm -q` remains the faste
 
 ### Querying Inside Containers
 
-If you’re using Toolbox or Distrobox to isolate development environments, the same commands work identically inside the container:
+If you're using Toolbox or Distrobox to isolate development environments, the same commands work identically inside the container:
 
 ``` bash
 toolbox run rpm -ql golang-bin

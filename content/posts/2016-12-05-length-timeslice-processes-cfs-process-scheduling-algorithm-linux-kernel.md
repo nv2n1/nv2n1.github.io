@@ -157,7 +157,7 @@ TRACEPOINT_PROBE(sched, sched_switch) {
 }
 ```
 
-Compile with `llvm-clang` and libbpf, or use bcc’s Python bindings for rapid development.
+Compile with `llvm-clang` and libbpf, or use bcc's Python bindings for rapid development.
 
 ## Understanding CFS Scheduler Parameters
 
@@ -175,7 +175,7 @@ cat /proc/sys/kernel/sched_latency_ns
 cat /proc/sys/kernel/sched_wakeup_granularity_ns
 ```
 
-On a system with 4 runnable processes and default settings, each expects roughly 1.5ms of CPU per scheduling cycle. On a 2GHz CPU, that’s 3 million instruction cycles per timeslice: significant for latency-critical workloads.
+On a system with 4 runnable processes and default settings, each expects roughly 1.5ms of CPU per scheduling cycle. On a 2GHz CPU, that's 3 million instruction cycles per timeslice: significant for latency-critical workloads.
 
 Adjust for latency-sensitive workloads (requires testing):
 
@@ -285,6 +285,6 @@ watch -n 0.1 'cat /proc/sched_debug | grep -A 2 "cpu#"'
 
 **High variance in timeslice measurements**: This is often normal. Real systems have timer interrupts, NUMA effects, and wake-up jitter. Collect longer traces (30+ seconds) to see overall trends.
 
-**Process getting less CPU than expected**: Check task priority with `ps -o pri,ni <PID>` and verify it’s not blocked on I/O with `cat /proc/<PID>/stat | awk '{print $3}'` (look for ‘S’ = interruptible sleep).
+**Process getting less CPU than expected**: Check task priority with `ps -o pri,ni <PID>` and verify it's not blocked on I/O with `cat /proc/<PID>/stat | awk '{print $3}'` (look for 'S' = interruptible sleep).
 
 **Tracing overhead is too high**: Switch from perf to eBPF, or use ftrace with filters (`set_ftrace_filter`) to limit traced events. In extreme cases, measure on an isolated test system rather than production.

@@ -5,7 +5,7 @@ name: "euscale-delete-notification-configuration"
 section: "1"
 letter: "e"
 url: "/docs/linux/man/1-euscale-delete-notification-configuration/"
-description: "euscale-delete-notification-configuration – Delete an auto-scaling group’s notification configuration"
+description: "euscale-delete-notification-configuration – Delete an auto-scaling group's notification configuration"
 ---
 
 <p> euscale-delete-notification-configuration &#8211; Delete an auto-scaling group&#8217;s notification configuration</p>

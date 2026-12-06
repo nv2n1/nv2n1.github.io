@@ -36,7 +36,7 @@ For a more structured view of the physical-to-logical mapping, use `pvs` with se
 pvs --segments -o+lv_name,seg_start_pe,segtype
 ```
 
-This shows each physical volume’s segments, which logical volume owns each segment, and the segment type (linear, striped, etc.). This is useful when you need to understand RAID-like configurations or striped volumes.
+This shows each physical volume's segments, which logical volume owns each segment, and the segment type (linear, striped, etc.). This is useful when you need to understand RAID-like configurations or striped volumes.
 
 ## Finding affected volumes when a disk fails
 
@@ -52,7 +52,7 @@ Or use `pvdisplay` to see all logical volumes on a physical volume:
 pvdisplay /dev/sda1
 ```
 
-The output lists “Logical volumes” at the bottom, showing which LVs use that physical disk.
+The output lists "Logical volumes" at the bottom, showing which LVs use that physical disk.
 
 ## Checking for single-disk dependencies
 
@@ -81,11 +81,11 @@ Check if volumes use striping or mirroring to understand failure impact:
 lvs -o lv_name,segtype,lv_layout /dev/vg0
 ```
 
-Striped volumes lose data if any disk fails. Mirrored volumes (`segtype` showing “mirror”) survive single-disk loss. Linear volumes fail if their designated disk fails.
+Striped volumes lose data if any disk fails. Mirrored volumes (`segtype` showing "mirror") survive single-disk loss. Linear volumes fail if their designated disk fails.
 
 ## Real-world example
 
-Here’s a complete workflow to assess your VG’s fault tolerance:
+Here's a complete workflow to assess your VG's fault tolerance:
 
 ``` bash
 # Show physical volumes in the VG

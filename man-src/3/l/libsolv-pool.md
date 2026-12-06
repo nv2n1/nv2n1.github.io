@@ -5,7 +5,7 @@ name: "libsolv-pool"
 section: "3"
 letter: "l"
 url: "/docs/linux/man/3-libsolv-pool/"
-description: "libsolv-pool – Libsolv’s pool object"
+description: "libsolv-pool – Libsolv's pool object"
 ---
 
 <p> libsolv-pool &#8211; Libsolv&#8217;s pool object </p>

@@ -5,7 +5,7 @@ name: "doveadm-flags"
 section: "1"
 letter: "d"
 url: "/docs/linux/man/1-doveadm-flags/"
-description: "doveadm-flags – add, remove or replace messages’ flags"
+description: "doveadm-flags – add, remove or replace messages' flags"
 ---
 
 <p> doveadm-flags &#8211; add, remove or replace messages&#8217; flags</p>

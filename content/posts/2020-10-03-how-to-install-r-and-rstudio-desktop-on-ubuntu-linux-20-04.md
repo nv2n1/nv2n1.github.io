@@ -17,7 +17,7 @@ sudo apt update
 sudo apt install r-base
 ```
 
-This installs the base R distribution from Ubuntu’s default repositories. For more details on R installation, see the dedicated R installation guide.
+This installs the base R distribution from Ubuntu's default repositories. For more details on R installation, see the dedicated R installation guide.
 
 ## Install RStudio Desktop
 
@@ -43,9 +43,9 @@ sudo apt install ./rstudio-2025.02.0-daily+496-amd64.deb
 
 apt will resolve dependencies automatically. The installation will complete with output confirming the package setup and triggering desktop file updates.
 
-### Alternative: Using RStudio’s package repository
+### Alternative: Using RStudio's package repository
 
-For easier updates, add RStudio’s repository to your system:
+For easier updates, add RStudio's repository to your system:
 
 ``` bash
 sudo apt-key adv --keyserver keyserver.ubuntu.com --recv-keys E298A3A825C0D65DFD57CBB651716619E7F57070

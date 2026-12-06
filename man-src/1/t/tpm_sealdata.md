@@ -5,7 +5,7 @@ name: "tpm_sealdata"
 section: "1"
 letter: "t"
 url: "/docs/linux/man/1-tpm_sealdata/"
-description: "tpm_sealdata – seal input data to the system’s TPM"
+description: "tpm_sealdata – seal input data to the system's TPM"
 ---
 
 <p>TPM Management &#8211; tpm_sealdata<br/>

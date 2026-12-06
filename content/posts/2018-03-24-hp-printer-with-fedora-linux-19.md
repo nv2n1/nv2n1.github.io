@@ -10,7 +10,7 @@ canonical: /hp-printer-with-fedora-linux-19/
 url: /hp-printer-with-fedora-linux-19/
 ---
 
-HP printers work well on Fedora when you install the right packages and drivers. Here’s what you need to do to get a USB or network-connected HP printer working reliably.
+HP printers work well on Fedora when you install the right packages and drivers. Here's what you need to do to get a USB or network-connected HP printer working reliably.
 
 ### Install HPLIP and Related Packages
 
@@ -32,7 +32,7 @@ hp-plugin
 
 This downloads and installs proprietary firmware or plugins your specific printer model needs. Some HP printers require these plugins to function at all.
 
-If the plugin installer fails to download from the default location (a common issue with newer HPLIP versions), you can manually download the HPLIP installer from <a href="https://developers.hp.com/hp-linux-imaging-and-printing/gethplip" rel="nofollow noopener" target="_blank">HP’s developer site</a> and run it:
+If the plugin installer fails to download from the default location (a common issue with newer HPLIP versions), you can manually download the HPLIP installer from <a href="https://developers.hp.com/hp-linux-imaging-and-printing/gethplip" rel="nofollow noopener" target="_blank">HP's developer site</a> and run it:
 
 ``` bash
 chmod +x hplip-3.x.x.run
@@ -45,23 +45,23 @@ Replace `3.x.x` with your downloaded version number. This gives you more control
 
 Use the HP Device Manager GUI to add your printer:
 
-1.  Open Activities and search for “HP Device Manager” or run `hp-toolbox` from the terminal
-2.  Click “Setup Device” or use the add button
-3.  Select your printer from the detected list, or manually enter its IP address if it’s not found
+1.  Open Activities and search for "HP Device Manager" or run `hp-toolbox` from the terminal
+2.  Click "Setup Device" or use the add button
+3.  Select your printer from the detected list, or manually enter its IP address if it's not found
 
-For network printers, you can skip USB detection entirely and just provide the printer’s IP address directly. This is faster and more reliable than letting the tool scan for devices.
+For network printers, you can skip USB detection entirely and just provide the printer's IP address directly. This is faster and more reliable than letting the tool scan for devices.
 
 ### Handling Common Issues
 
 **Printer not detected:** Make sure the printer is powered on and connected. For USB printers, check the connection with `lsusb`. For network printers, verify connectivity with `ping <printer-ip>`.
 
-**“Rendering Completed” but no output:** This typically means the print queue is stuck with a broken job. Remove the printer completely and add it again through HP Device Manager. The old printer entry will still exist: delete it separately.
+**"Rendering Completed" but no output:** This typically means the print queue is stuck with a broken job. Remove the printer completely and add it again through HP Device Manager. The old printer entry will still exist: delete it separately.
 
 **Plugin download fails:** If `hp-plugin` times out or fails, download the full HPLIP installer manually and run it with sudo. This is more reliable than the automated plugin downloader.
 
-### Restart CUPS if Changes Don’t Take Effect
+### Restart CUPS if Changes Don't Take Effect
 
-If you’ve added drivers or plugins and the printer still isn’t working, restart the CUPS daemon:
+If you've added drivers or plugins and the printer still isn't working, restart the CUPS daemon:
 
 ``` bash
 sudo systemctl restart cups

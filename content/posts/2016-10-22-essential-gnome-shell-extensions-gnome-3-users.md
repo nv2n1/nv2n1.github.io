@@ -10,11 +10,11 @@ canonical: /essential-gnome-shell-extensions-gnome-3-users/
 url: /essential-gnome-shell-extensions-gnome-3-users/
 ---
 
-GNOME Shell’s clean, minimal design works well for many users, but the extension ecosystem lets you adapt it to your actual workflow. Here are extensions worth considering for modern GNOME (45+).
+GNOME Shell's clean, minimal design works well for many users, but the extension ecosystem lets you adapt it to your actual workflow. Here are extensions worth considering for modern GNOME (45+).
 
 ## AlternateTab
 
-Changes Alt-Tab behavior from application-grouped switching to per-window switching: more like traditional window managers. If GNOME’s default grouping feels disruptive, this restores predictable window cycling.
+Changes Alt-Tab behavior from application-grouped switching to per-window switching: more like traditional window managers. If GNOME's default grouping feels disruptive, this restores predictable window cycling.
 
 Installation via package manager:
 
@@ -29,7 +29,7 @@ Alternatively, grab it from <a href="https://extensions.gnome.org" rel="nofollow
 
 Converts the Activities overview dash into a persistent side dock: useful if you frequently launch applications and want faster access than clicking Activities repeatedly. Works especially well on ultrawide displays where you have horizontal space to spare.
 
-The dock auto-hides by default but supports various positioning options (left, right, bottom, top). Configure visibility behavior, icon sizing, and app preview behavior through the extension preferences. You can also set it to show only when the Activities overview is visible, or always show when you’re on a specific workspace.
+The dock auto-hides by default but supports various positioning options (left, right, bottom, top). Configure visibility behavior, icon sizing, and app preview behavior through the extension preferences. You can also set it to show only when the Activities overview is visible, or always show when you're on a specific workspace.
 
 Install via your package manager or directly from extensions.gnome.org for the latest version compatible with your GNOME release.
 
@@ -58,7 +58,7 @@ Alt+F2, then type 'r' and press Enter
 
 GNOME removed clipboard history years ago, so extensions fill the gap. Clipboard Indicator maintains a searchable clipboard history accessible from the top panel. Configure retention limits (number of entries and time-based expiration) through preferences.
 
-Useful if you’re frequently copying multiple items in sequence: search history instead of cycling through repeated pastes. This is particularly handy during code reviews or documentation work where you’re juggling multiple snippets.
+Useful if you're frequently copying multiple items in sequence: search history instead of cycling through repeated pastes. This is particularly handy during code reviews or documentation work where you're juggling multiple snippets.
 
 ## Caffeine
 
@@ -71,7 +71,7 @@ sudo dnf install gnome-shell-extension-caffeine  # Fedora
 
 ## Extension Management
 
-Most extensions are installable via your distribution’s package manager or directly from extensions.gnome.org. Manage extensions graphically through Settings \> Extensions or via command line:
+Most extensions are installable via your distribution's package manager or directly from extensions.gnome.org. Manage extensions graphically through Settings \> Extensions or via command line:
 
 ``` bash
 # List enabled extensions
@@ -106,7 +106,7 @@ Always verify GNOME version compatibility before installing: not all extensions 
 
 Review what permissions each extension requests. Disable unused extensions to minimize performance impact and reduce system noise. Extensions run in the same process as GNOME Shell, so a misbehaving extension can degrade the entire desktop environment.
 
-Test extensions one at a time if you’re troubleshooting stability issues. If GNOME Shell becomes unresponsive or crashes, disable all extensions:
+Test extensions one at a time if you're troubleshooting stability issues. If GNOME Shell becomes unresponsive or crashes, disable all extensions:
 
 ``` bash
 gsettings set org.gnome.shell enabled-extensions "[]"

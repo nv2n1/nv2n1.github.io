@@ -181,11 +181,11 @@ Run it with:
 
 ## Troubleshooting
 
-**ns-2 compilation failures:** Modern gcc versions may reject ns-2’s code. Options include using `--std=gnu++98` flags or running ns-2 in a container based on Fedora 15 or CentOS 6.
+**ns-2 compilation failures:** Modern gcc versions may reject ns-2's code. Options include using `--std=gnu++98` flags or running ns-2 in a container based on Fedora 15 or CentOS 6.
 
-**Missing modules in ns-3:** If examples don’t build, ensure all optional dependencies are installed. Check the configure output for warnings about missing features.
+**Missing modules in ns-3:** If examples don't build, ensure all optional dependencies are installed. Check the configure output for warnings about missing features.
 
-**Python bindings not found:** Ensure you’re running scripts with `./waf shell` to set up the correct library paths.
+**Python bindings not found:** Ensure you're running scripts with `./waf shell` to set up the correct library paths.
 
 **Performance:** For large simulations, build with optimization flags and allocate sufficient RAM. Monitor with `htop` or `vmstat`.
 

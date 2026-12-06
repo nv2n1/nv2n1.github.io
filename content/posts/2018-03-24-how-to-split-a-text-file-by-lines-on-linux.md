@@ -10,7 +10,7 @@ canonical: /how-to-split-a-text-file-by-lines-on-linux/
 url: /how-to-split-a-text-file-by-lines-on-linux/
 ---
 
-The `split` command is the standard tool for breaking large text files into smaller chunks on Linux. Here’s the basic syntax:
+The `split` command is the standard tool for breaking large text files into smaller chunks on Linux. Here's the basic syntax:
 
 ``` bash
 split -l 1024 content.txt splitted-content.txt-
@@ -48,7 +48,7 @@ This is particularly useful when processing files programmatically, since numeri
 
 ## Splitting by file size instead of lines
 
-When line count is irrelevant or you’re working with mixed content, use `-b` to split by byte size:
+When line count is irrelevant or you're working with mixed content, use `-b` to split by byte size:
 
 ``` bash
 split -b 10M content.txt splitted-content.txt-
@@ -137,7 +137,7 @@ chown user:group splitted-content.txt-*
 
 ## Common gotchas
 
-**Uneven final chunk:** If file size isn’t evenly divisible, the last chunk contains fewer lines than specified. This is expected behavior and not an error.
+**Uneven final chunk:** If file size isn't evenly divisible, the last chunk contains fewer lines than specified. This is expected behavior and not an error.
 
 **Memory with very long lines:** The `split` command processes line-by-line rather than in fixed buffers. Files with extremely long lines (\>1GB per line) may cause memory issues, though this is rare in practice.
 

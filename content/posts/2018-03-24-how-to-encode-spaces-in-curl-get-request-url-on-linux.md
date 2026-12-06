@@ -91,7 +91,7 @@ These manual approaches are useful in scripts, but `--data-urlencode` remains th
 
 ## Real-World Example
 
-Suppose you’re querying an API that requires multiple parameters with spaces:
+Suppose you're querying an API that requires multiple parameters with spaces:
 
 ``` bash
 curl -G "https://api.example.com/search" \

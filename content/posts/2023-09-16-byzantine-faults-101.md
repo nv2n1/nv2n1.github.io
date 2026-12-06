@@ -16,7 +16,7 @@ The term originates from the Byzantine Generals Problem, a thought experiment wh
 
 ## Why Byzantine Fault Tolerance Matters
 
-In any distributed system where you can’t trust all nodes (whether it’s a blockchain network, a multi-datacenter database cluster, or a peer-to-peer application) Byzantine fault tolerance (BFT) becomes essential. Unlike crash faults where a node simply stops responding, Byzantine faults are insidious: a compromised node actively works against the system while remaining online.
+In any distributed system where you can't trust all nodes (whether it's a blockchain network, a multi-datacenter database cluster, or a peer-to-peer application) Byzantine fault tolerance (BFT) becomes essential. Unlike crash faults where a node simply stops responding, Byzantine faults are insidious: a compromised node actively works against the system while remaining online.
 
 This is especially critical for:
 
@@ -45,11 +45,11 @@ For how PoW, PoS, and their variants compare, see [Understanding Blockchain Cons
 
 PBFT has O(n²) message complexity, making it expensive for large networks. Modern variants improve this:
 
-- **CometBFT** (formerly Tendermint, used by Cosmos) implements BFT consensus with a rotating validator set and instant finality. No forks are possible: once a block reaches consensus, it’s irreversible.
+- **CometBFT** (formerly Tendermint, used by Cosmos) implements BFT consensus with a rotating validator set and instant finality. No forks are possible: once a block reaches consensus, it's irreversible.
 - **PBFT variants** like Istanbul BFT reduce communication overhead while maintaining Byzantine tolerance.
 - **[Delegated Proof of Stake (DPoS)](/proof-of-stake-pos-101/)** systems like EOS use BFT-like mechanisms but add staking penalties and reputation to discourage Byzantine behavior economically.
 
-**[Proof of Work (PoW)](/proof-of-work-pow-101/)** systems like Bitcoin use probabilistic consensus instead: Byzantine nodes are throttled by the cost of computational work, so corrupting the network becomes economically irrational. This doesn’t guarantee instant finality but makes reverting transactions exponentially more expensive over time.
+**[Proof of Work (PoW)](/proof-of-work-pow-101/)** systems like Bitcoin use probabilistic consensus instead: Byzantine nodes are throttled by the cost of computational work, so corrupting the network becomes economically irrational. This doesn't guarantee instant finality but makes reverting transactions exponentially more expensive over time.
 
 ## Practical Implementation Considerations
 
@@ -58,7 +58,7 @@ When designing Byzantine-tolerant systems, account for:
 - **Network partitions**: BFT systems must handle split-brain scenarios. Most BFT systems halt consensus during a network partition to avoid confirming conflicting transactions on both sides.
 - **Synchrony assumptions**: Fully synchronous systems assume known network latency bounds (unrealistic). Most production systems assume partial synchrony: message delays are bounded, but the bound is unknown in advance.
 - **Leader election**: If your primary fails or acts Byzantine, replacing it requires coordination. This is expensive and can stall the network.
-- **Validator rotation**: Fixed validators create centralization risk. Systems like Ethereum use validator slashing: penalizing Byzantine behavior by destroying the faulty node’s stake.
+- **Validator rotation**: Fixed validators create centralization risk. Systems like Ethereum use validator slashing: penalizing Byzantine behavior by destroying the faulty node's stake.
 
 ## Real-World Trade-offs
 
@@ -76,4 +76,4 @@ Systems can detect Byzantine nodes through:
 
 In Tendermint and Ethereum, Byzantine behavior is recorded on-chain, enabling automatic penalties. In PBFT, view changes and evidence of misbehavior prevent the faulty node from further damage.
 
-The key insight: Byzantine fault tolerance isn’t about making systems immune to faults: it’s about ensuring faults don’t compromise agreement among honest nodes.
+The key insight: Byzantine fault tolerance isn't about making systems immune to faults: it's about ensuring faults don't compromise agreement among honest nodes.

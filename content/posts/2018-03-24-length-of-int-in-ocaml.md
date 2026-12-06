@@ -10,13 +10,13 @@ canonical: /length-of-int-in-ocaml/
 url: /length-of-int-in-ocaml/
 ---
 
-OCaml’s `int` type size depends on your platform’s architecture. On 64-bit systems, `int` is 63 bits; on 32-bit systems, it’s 31 bits. This catches many people off guard when they test bitwise operations.
+OCaml's `int` type size depends on your platform's architecture. On 64-bit systems, `int` is 63 bits; on 32-bit systems, it's 31 bits. This catches many people off guard when they test bitwise operations.
 
-Here’s why: OCaml uses one bit as a tag to distinguish integers from pointers at runtime (the least significant bit). So on a 64-bit architecture, you get 63 bits for the actual value, not the full 64.
+Here's why: OCaml uses one bit as a tag to distinguish integers from pointers at runtime (the least significant bit). So on a 64-bit architecture, you get 63 bits for the actual value, not the full 64.
 
 ## Checking Your System
 
-You can verify your platform’s int size:
+You can verify your platform's int size:
 
 ``` ocaml
 let int_bits = Sys.int_size;;
@@ -33,13 +33,13 @@ When you run this on a 64-bit machine:
 - : int = 8589934592
 ```
 
-You’re shifting 1 left by 33 bits, which produces a 34-bit number. This is larger than 2^31, confirming you have more than 31 bits available. The result fits comfortably in a 63-bit signed integer.
+You're shifting 1 left by 33 bits, which produces a 34-bit number. This is larger than 2^31, confirming you have more than 31 bits available. The result fits comfortably in a 63-bit signed integer.
 
-If you try this on a 32-bit system, you’d get integer overflow instead.
+If you try this on a 32-bit system, you'd get integer overflow instead.
 
 ## Counting Set Bits
 
-Here’s a common approach to count the number of 1-bits in an integer:
+Here's a common approach to count the number of 1-bits in an integer:
 
 ``` ocaml
 let rec count1s x =
@@ -76,7 +76,7 @@ val max_int : int = 4611686018427387903
 - : int = -4611686018427387904
 ```
 
-If you need arbitrary-precision arithmetic without overflow, use the `Zarith` library or OCaml’s `Bigint` module.
+If you need arbitrary-precision arithmetic without overflow, use the `Zarith` library or OCaml's `Bigint` module.
 
 ## Platform-Specific Code
 
@@ -93,7 +93,7 @@ else
 
 Or check at compile time with `Sys.word_size`, which tells you the word size in bits (typically 32 or 64).
 
-Remember: OCaml’s tagged integer representation is a core part of its garbage collector design. It allows fast discrimination between heap-allocated values and immediate integers, which is why the tagging bit exists.
+Remember: OCaml's tagged integer representation is a core part of its garbage collector design. It allows fast discrimination between heap-allocated values and immediate integers, which is why the tagging bit exists.
 
 ## Practical Tips and Common Gotchas
 

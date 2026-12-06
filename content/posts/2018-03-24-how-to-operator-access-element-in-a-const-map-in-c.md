@@ -40,9 +40,9 @@ produces a compiler error:
     'std::map<...>::mapped_type& std::map<...>::operator[](...)' 
     discards qualifiers [-fpermissive]
 
-## Why `operator[]` Doesn’t Work
+## Why `operator[]` Doesn't Work
 
-The `operator[]` member function is not const-qualified. Its behavior is to insert a new element with a default value if the key doesn’t exist. Since this would modify the map, the standard library doesn’t allow it on const references.
+The `operator[]` member function is not const-qualified. Its behavior is to insert a new element with a default value if the key doesn't exist. Since this would modify the map, the standard library doesn't allow it on const references.
 
 ## Solution: Use `at()`
 
@@ -55,7 +55,7 @@ std::int64_t count(const std::map<std::string, std::int64_t>& map)
 }
 ```
 
-The `at()` function performs a lookup without modifying the map. If the key doesn’t exist, it throws `std::out_of_range`.
+The `at()` function performs a lookup without modifying the map. If the key doesn't exist, it throws `std::out_of_range`.
 
 ## Handling Missing Keys
 
@@ -97,7 +97,7 @@ This applies to all standard associative containers that have `operator[]`:
 - **`std::unordered_map`**: Same issue; use `at()` on const references
 - **`std::array`** and **`std::vector`**: Their `operator[]` is const-qualified, so no issue there (though no bounds checking)
 
-For vectors and arrays on const references, `operator[]` works fine because it doesn’t modify the container. If you want bounds checking on const vector access, use `at()` there too.
+For vectors and arrays on const references, `operator[]` works fine because it doesn't modify the container. If you want bounds checking on const vector access, use `at()` there too.
 
 ## Quick Reference
 

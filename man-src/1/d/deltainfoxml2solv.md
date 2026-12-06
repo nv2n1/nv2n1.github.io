@@ -5,7 +5,7 @@ name: "deltainfoxml2solv"
 section: "1"
 letter: "d"
 url: "/docs/linux/man/1-deltainfoxml2solv/"
-description: "deltainfoxml2solv – convert rpm-md’s deltainfo format into a solv file"
+description: "deltainfoxml2solv – convert rpm-md's deltainfo format into a solv file"
 ---
 
 <p> deltainfoxml2solv &#8211; convert rpm-md&#8217;s deltainfo format into a solv file </p>

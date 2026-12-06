@@ -19,6 +19,6 @@ description: "deb-md5sums – package MD5 file digests"
 <pre> 53c0d4afe4bc4eccb5cb234d2e06ef4d usr/bin/dpkg
  f8da2bc74cdcad8b81c48a4f0d7bb0a8 usr/bin/dpkg-deb
  70b913132de56e95e75de504979309b4 usr/bin/dpkg-divert
- […]</pre>
+ [...]</pre>
 <h2>See Also</h2>
 <p><code><a href="/docs/linux/man/1-md5sum/">md5sum</a></code>(1), <code><a href="/docs/linux/man/1-dpkg-deb/">dpkg-deb</a></code>(1), <code><a href="/docs/linux/man/1-dpkg/">dpkg</a></code>(1). </p>

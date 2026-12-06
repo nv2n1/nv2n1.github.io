@@ -83,7 +83,7 @@ nl -bp'error' text-file
 cat -n text-file
 ```
 
-This numbers all lines without blank-line distinction. It’s simpler but less flexible than `nl`. Good for quick one-offs.
+This numbers all lines without blank-line distinction. It's simpler but less flexible than `nl`. Good for quick one-offs.
 
 **grep -n to number while filtering:**
 
@@ -176,6 +176,6 @@ diff <(nl file1.txt) <(nl file2.txt)
 
 - Use `nl` when you need control over blank lines, formatting, and numbering patterns
 - Use `cat -n` for quick numbering of entire files
-- Use `grep -n` when you’re already filtering output
+- Use `grep -n` when you're already filtering output
 - Use `less -N` when viewing files interactively
 - Use `awk` when you need complex custom formatting or conditional numbering

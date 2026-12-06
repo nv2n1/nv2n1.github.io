@@ -11,7 +11,7 @@ url: /how-to-install-vbetool-on-centos-6-6/
 ---
 
 \[md\]
-vbetool is a utility for executing real-mode x86 BIOS calls, commonly used for power management and display mode switching on legacy systems. Rocky Linux 9 doesn’t include it in standard repositories, so you’ll need to build it from source.
+vbetool is a utility for executing real-mode x86 BIOS calls, commonly used for power management and display mode switching on legacy systems. Rocky Linux 9 doesn't include it in standard repositories, so you'll need to build it from source.
 
 \## What vbetool Does
 
@@ -22,7 +22,7 @@ vbetool communicates with the video BIOS through the Video BIOS Extensions (VBE)
 – \*\*Save/restore video state\*\*: Preserve and restore the VGA register state across operations
 – \*\*Post video cards\*\*: Re-initialize a video BIOS after certain hardware changes
 
-This makes it particularly useful for headless servers that need occasional display management, or legacy systems where the kernel video drivers don’t fully support power management.
+This makes it particularly useful for headless servers that need occasional display management, or legacy systems where the kernel video drivers don't fully support power management.
 
 \## Prerequisites
 
@@ -39,7 +39,7 @@ On some systems, you may also need:
 sudo dnf install kernel-devel
 ```
 
-If you’re on Rocky Linux 8 or CentOS Stream, the same packages apply: just replace `dnf` with `yum` if needed.
+If you're on Rocky Linux 8 or CentOS Stream, the same packages apply: just replace `dnf` with `yum` if needed.
 
 \## Download and Prepare the Source
 
@@ -52,7 +52,7 @@ tar xzf vbetool-1.2.3.tar.gz
 cd vbetool-1.2.3
 ```
 
-Check the Codon website for the current version number, as the above may be outdated. As of 2026, 1.2.3 remains the latest release, but it’s worth verifying.
+Check the Codon website for the current version number, as the above may be outdated. As of 2026, 1.2.3 remains the latest release, but it's worth verifying.
 
 \## Fix Library Path Issues
 
@@ -68,7 +68,7 @@ On 32-bit systems (rare in 2026), use `/usr/lib/` instead:
 sudo ln -s /usr/lib/libpci.a /usr/local/lib/libpci.a
 ```
 
-If the static library doesn’t exist, you may need to install the static package:
+If the static library doesn't exist, you may need to install the static package:
 
 ```wp-block-code
 sudo dnf install pciutils-static

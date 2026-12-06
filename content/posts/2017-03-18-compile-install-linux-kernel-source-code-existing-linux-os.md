@@ -18,7 +18,7 @@ tar xf linux-6.12.tar.gz
 cd linux-6.12/
 ```
 
-If `wget` isn’t available, use `curl`:
+If `wget` isn't available, use `curl`:
 
 ``` bash
 curl -O https://www.kernel.org/pub/linux/kernel/v6.x/linux-6.12.tar.gz
@@ -26,14 +26,14 @@ curl -O https://www.kernel.org/pub/linux/kernel/v6.x/linux-6.12.tar.gz
 
 ### Verify the tarball
 
-Always verify the kernel’s integrity using checksums and signatures published on kernel.org. This is essential for production systems:
+Always verify the kernel's integrity using checksums and signatures published on kernel.org. This is essential for production systems:
 
 ``` bash
 wget https://www.kernel.org/pub/linux/kernel/v6.x/linux-6.12.tar.gz.asc
 gpg --verify linux-6.12.tar.gz.asc linux-6.12.tar.gz
 ```
 
-You should see output like `gpg: Good signature from "Linux Kernel Release Signing Key"`. If GPG isn’t configured with kernel.org’s public key, import it first:
+You should see output like `gpg: Good signature from "Linux Kernel Release Signing Key"`. If GPG isn't configured with kernel.org's public key, import it first:
 
 ``` bash
 gpg --keyserver keyserver.ubuntu.com --recv-keys 647F28654894E3BD457199BE38DBBDC86092693E
@@ -75,7 +75,7 @@ sudo apt-get install linux-headers-$(uname -r)
 
 ## Prepare a kernel configuration
 
-Compiling a kernel from scratch requires extensive knowledge of hardware and subsystems. Instead, reuse your existing kernel’s configuration as a starting point:
+Compiling a kernel from scratch requires extensive knowledge of hardware and subsystems. Instead, reuse your existing kernel's configuration as a starting point:
 
 ``` bash
 ls /boot/config-*
@@ -88,7 +88,7 @@ Update the configuration for your target kernel version:
 make oldconfig
 ```
 
-This processes your old config against new kernel options, prompting you only for settings that didn’t exist in your previous version. For non-interactive use (accepts defaults for new options):
+This processes your old config against new kernel options, prompting you only for settings that didn't exist in your previous version. For non-interactive use (accepts defaults for new options):
 
 ``` bash
 make olddefconfig
@@ -228,7 +228,7 @@ lsmod | head -10
 
 ### Build fails with missing headers
 
-Ensure build tools are installed. RHEL systems may need `kernel-devel` for in-tree module builds. If you skipped distro-provided kernel headers, some drivers won’t compile. Reinstall dependencies if needed.
+Ensure build tools are installed. RHEL systems may need `kernel-devel` for in-tree module builds. If you skipped distro-provided kernel headers, some drivers won't compile. Reinstall dependencies if needed.
 
 ### Compilation fails partway through
 
@@ -259,7 +259,7 @@ make -j $(nproc)
 
 Then rebuild. For custom kernels, module signing often causes friction: disabling it is usually the practical choice unless you have specific security requirements (like Secure Boot).
 
-### GRUB doesn’t find the new kernel
+### GRUB doesn't find the new kernel
 
 Manually regenerate the bootloader configuration:
 
@@ -275,7 +275,7 @@ sudo update-grub
 
 Use `make -j $(nproc)` to parallelize across all cores. A typical kernel takes 10–30 minutes on modern hardware depending on configuration. To speed things up further, disable unnecessary drivers in `nconfig`:
 
-- Disable unused hardware support (SCSI, storage controllers you don’t use)
+- Disable unused hardware support (SCSI, storage controllers you don't use)
 - Remove unneeded filesystems
 - Disable network protocols not in use
 
@@ -283,7 +283,7 @@ Each of these can shave several minutes off the build.
 
 ### Reverting to the old kernel
 
-If the new kernel doesn’t work, reboot and select your previous kernel from GRUB. Once you’ve confirmed the old kernel works, remove the broken one:
+If the new kernel doesn't work, reboot and select your previous kernel from GRUB. Once you've confirmed the old kernel works, remove the broken one:
 
 ``` bash
 sudo rm /boot/vmlinuz-6.12.0 /boot/initramfs-6.12.0.img /boot/System.map-6.12.0

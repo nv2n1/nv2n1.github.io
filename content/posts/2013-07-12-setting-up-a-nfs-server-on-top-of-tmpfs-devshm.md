@@ -12,7 +12,7 @@ url: /setting-up-a-nfs-server-on-top-of-tmpfs-devshm/
 
 tmpfs delivers exceptional I/O performance since it lives entirely in RAM. Exporting it via NFS can be useful for temporary caches, build artifacts, or high-speed data sharing between systems on a trusted network.
 
-The catch: NFS needs additional configuration to export pseudo-filesystems like `/dev/shm`. Without the right settings, you’ll hit access denied errors or fsid warnings.
+The catch: NFS needs additional configuration to export pseudo-filesystems like `/dev/shm`. Without the right settings, you'll hit access denied errors or fsid warnings.
 
 ## Prerequisites
 
@@ -143,7 +143,7 @@ sudo firewall-cmd --reload
 
 ## Troubleshooting
 
-If the mount fails with “access denied”:
+If the mount fails with "access denied":
 
 - Verify the client IP matches the subnet in `/etc/exports`
 - Re-run `sudo exportfs -a` on the server

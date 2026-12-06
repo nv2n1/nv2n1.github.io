@@ -10,7 +10,7 @@ canonical: /setting-up-xen-dom0-on-fedora-xen-3-4-1-with-linux-kernel-2-6-29-on-
 url: /setting-up-xen-dom0-on-fedora-xen-3-4-1-with-linux-kernel-2-6-29-on-fedora-12/
 ---
 
-Xen remains a production hypervisor for enterprise deployments (AWS EC2, Citrix Hypervisor), though KVM has become the default for most Linux distributions. If you’re deploying Xen in 2026, you’ll likely be working with recent stable releases rather than the legacy versions covered in older guides.
+Xen remains a production hypervisor for enterprise deployments (AWS EC2, Citrix Hypervisor), though KVM has become the default for most Linux distributions. If you're deploying Xen in 2026, you'll likely be working with recent stable releases rather than the legacy versions covered in older guides.
 
 This guide covers building a modern Xen Dom0 environment on current Fedora. Xen and kernel versions move faster than they did a decade ago, so check the <a href="https://xenproject.org/" rel="nofollow noopener" target="_blank">official Xen release page</a> for the latest stable build matching your hardware support requirements.
 
@@ -56,7 +56,7 @@ The installation script places binaries in `/usr/lib/xen/`, Dom0 kernel in `/boo
 
 ## Kernel Configuration
 
-Xen requires a Dom0 kernel built with specific options. Use your distribution’s kernel source or compile from upstream. If building custom, ensure these options in your kernel `.config`:
+Xen requires a Dom0 kernel built with specific options. Use your distribution's kernel source or compile from upstream. If building custom, ensure these options in your kernel `.config`:
 
     CONFIG_XEN=y
     CONFIG_XEN_DOM0=y
@@ -79,7 +79,7 @@ make -j$(nproc)
 sudo make modules_install install
 ```
 
-If using Fedora’s standard kernel, check whether Xen support is already compiled in:
+If using Fedora's standard kernel, check whether Xen support is already compiled in:
 
 ``` bash
 grep -i xen /boot/config-$(uname -r)
@@ -113,7 +113,7 @@ Reboot into Xen:
 sudo reboot
 ```
 
-Verify you’re running Xen:
+Verify you're running Xen:
 
 ``` bash
 xl info

@@ -22,7 +22,7 @@ The fastest path for most domains:
 4.  Enable Cloudflare and click **Change settings**
 5.  DreamHost automatically updates nameservers
 
-You’ll receive a confirmation email from Cloudflare once provisioned. Log into your Cloudflare account to configure caching rules, security settings, and additional features.
+You'll receive a confirmation email from Cloudflare once provisioned. Log into your Cloudflare account to configure caching rules, security settings, and additional features.
 
 ## Understanding DNS Propagation
 
@@ -33,22 +33,22 @@ dig example.com NS +short
 nslookup -type=NS example.com
 ```
 
-Both commands should return Cloudflare’s nameservers after setup completes.
+Both commands should return Cloudflare's nameservers after setup completes.
 
 ## The Apex Domain Problem: CNAME vs. Nameserver Setup
 
-DreamHost’s default integration uses CNAME records, which creates a significant limitation. RFC standards prohibit CNAME records at the DNS apex (root domain):
+DreamHost's default integration uses CNAME records, which creates a significant limitation. RFC standards prohibit CNAME records at the DNS apex (root domain):
 
     www.example.com CNAME example.com.cloudflare.net  ✓ Valid
     example.com CNAME example.com.cloudflare.net       ✗ Invalid per RFC 1035
 
-If you only need `www.example.com` proxied through Cloudflare, DreamHost’s default setup works fine. However, if you need the bare apex domain (`example.com`) cached and secured by Cloudflare, you must use full nameserver delegation instead of CNAME.
+If you only need `www.example.com` proxied through Cloudflare, DreamHost's default setup works fine. However, if you need the bare apex domain (`example.com`) cached and secured by Cloudflare, you must use full nameserver delegation instead of CNAME.
 
 ## Full Cloudflare Setup for Apex Domain Support
 
 To proxy both `example.com` and `www.example.com`:
 
-1.  In your domain registrar (or DreamHost if they’re your registrar), change your nameservers to Cloudflare’s:
+1.  In your domain registrar (or DreamHost if they're your registrar), change your nameservers to Cloudflare's:
 
     - `ben.ns.cloudflare.com`
     - `lara.ns.cloudflare.com`
@@ -63,7 +63,7 @@ To proxy both `example.com` and `www.example.com`:
 3.  Find your DreamHost IP address by:
 
     - Checking the DreamHost control panel under **Domains → Manage Domains → Edit**
-    - Looking for “Web Server IP”
+    - Looking for "Web Server IP"
     - Or running: `dig example.com A +short` before changing nameservers
 
 4.  Wait 24-48 hours for nameserver propagation
@@ -79,18 +79,18 @@ To proxy both `example.com` and `www.example.com`:
 
 ## Performance and Security Configuration
 
-Once active, configure Cloudflare’s features:
+Once active, configure Cloudflare's features:
 
 **Caching:**
 
 - Enable **Auto Minify** for CSS, JavaScript, and HTML
 - Enable **Brotli compression** for text-based assets
-- Set **Cache Level** to “Cache Everything” for static sites, or “Standard” for dynamic content
+- Set **Cache Level** to "Cache Everything" for static sites, or "Standard" for dynamic content
 - Configure **Browser Cache TTL** based on your update frequency
 
 **Security:**
 
-- Set **Security Level** to “Medium” or “High”
+- Set **Security Level** to "Medium" or "High"
 - Enable **WAF (Web Application Firewall)** rules
 - Configure **Rate Limiting** to prevent brute-force attacks
 - Review **Security Events** in the dashboard regularly
@@ -122,9 +122,9 @@ Find your `zone_id` in the Cloudflare dashboard under **Account Home → API Tok
 
 ## Monitoring and Troubleshooting
 
-Check Cloudflare’s **Analytics** dashboard for cache hit rates, DDoS events, and performance metrics. A healthy setup shows cache hit ratios above 70% for static-heavy sites.
+Check Cloudflare's **Analytics** dashboard for cache hit rates, DDoS events, and performance metrics. A healthy setup shows cache hit ratios above 70% for static-heavy sites.
 
-If traffic isn’t being routed correctly after setup, verify:
+If traffic isn't being routed correctly after setup, verify:
 
 - Nameservers are fully propagated: `dig example.com NS +short`
 - DreamHost IP is correct in Cloudflare DNS records

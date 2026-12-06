@@ -39,7 +39,7 @@ This shows the repository source, which is useful when managing multiple repos o
 
 ## Finding packages not yet installed
 
-To search for a command before installation, or if it’s not currently in your `$PATH`:
+To search for a command before installation, or if it's not currently in your `$PATH`:
 
 ``` bash
 $ dnf provides '*/ping'
@@ -104,7 +104,7 @@ Install the specific variant you need. `vim-minimal` is lighter weight, while th
 | List files in available package    | `dnf repoquery -l packagename` |
 | Show package details               | `dnf info packagename`         |
 
-Choose `rpm -qf` for speed with installed packages, and `dnf provides` when you need more information or are searching available packages. Both tools integrate seamlessly with modern Fedora’s package management workflow.
+Choose `rpm -qf` for speed with installed packages, and `dnf provides` when you need more information or are searching available packages. Both tools integrate seamlessly with modern Fedora's package management workflow.
 
 ## 2026 Best Practices and Advanced Techniques
 

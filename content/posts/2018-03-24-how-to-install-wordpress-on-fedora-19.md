@@ -127,7 +127,7 @@ sudo httpd -t
 sudo systemctl restart httpd
 ```
 
-If you’re using SELinux (enabled by default on Fedora), set the proper contexts:
+If you're using SELinux (enabled by default on Fedora), set the proper contexts:
 
 ``` bash
 sudo semanage fcontext -a -t httpd_sys_rw_content_t "/var/www/html(/.*)?"
@@ -140,7 +140,7 @@ Open your browser and navigate to `http://your-domain.com` (or `http://localhost
 
 ## Additional Security Considerations
 
-- Use HTTPS with Let’s Encrypt: `sudo dnf install certbot python3-certbot-apache` then `sudo certbot --apache -d your-domain.com`
+- Use HTTPS with Let's Encrypt: `sudo dnf install certbot python3-certbot-apache` then `sudo certbot --apache -d your-domain.com`
 - Set `WP_AUTO_UPDATE_CORE` to `true` in `wp-config.php` for security patches
 - Keep plugins and themes updated through the WordPress admin dashboard
 - Consider using a Web Application Firewall (WAF) like ModSecurity for production systems

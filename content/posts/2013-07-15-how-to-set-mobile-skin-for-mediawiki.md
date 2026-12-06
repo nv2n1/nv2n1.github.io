@@ -139,7 +139,7 @@ chmod 755 $MEDIAWIKI_ROOT/cache/mobile
 chmod 755 $MEDIAWIKI_ROOT/cache/desktop
 ```
 
-Replace `www-data` with your web server’s user (apache, nginx, \_www, or other depending on your distribution).
+Replace `www-data` with your web server's user (apache, nginx, \_www, or other depending on your distribution).
 
 ## Test Your Configuration
 
@@ -172,4 +172,4 @@ Monitor `debug.log` to verify skin selection logic is executing correctly, then 
 
 For wikis with high traffic, consider using a reverse proxy (nginx, Varnish, or Cloudflare) to cache responses based on device detection headers. This offloads device detection from PHP and improves cache hit rates. Set appropriate cache keys that include device type in the cache key calculation.
 
-If you’re using Redis or Memcached, store device detection results briefly to reduce repeated user-agent parsing overhead.
+If you're using Redis or Memcached, store device detection results briefly to reduce repeated user-agent parsing overhead.

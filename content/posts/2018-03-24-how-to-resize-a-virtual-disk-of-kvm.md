@@ -10,7 +10,7 @@ canonical: /how-to-resize-a-virtual-disk-of-kvm/
 url: /how-to-resize-a-virtual-disk-of-kvm/
 ---
 
-Expanding a VM’s storage is a routine operation in KVM environments. The process has two distinct phases: expanding the raw disk capacity and then growing the partitions and filesystems to use that space. On LVM-backed guests, the second phase pairs with [extending a mounted ext4 filesystem on LVM](/extending-a-mounted-ext4-file-system-on-lvm-in-linux/).
+Expanding a VM's storage is a routine operation in KVM environments. The process has two distinct phases: expanding the raw disk capacity and then growing the partitions and filesystems to use that space. On LVM-backed guests, the second phase pairs with [extending a mounted ext4 filesystem on LVM](/extending-a-mounted-ext4-file-system-on-lvm-in-linux/).
 
 ## Resizing the Disk Image
 
@@ -42,7 +42,7 @@ qemu-img info disk.qcow2
 
 ## Growing Partitions and Filesystems
 
-After resizing the image, shut down the guest and boot it back up. The new space won’t be available until the guest’s partition table and filesystem are expanded.
+After resizing the image, shut down the guest and boot it back up. The new space won't be available until the guest's partition table and filesystem are expanded.
 
 ### Using virt-resize (Recommended)
 
@@ -90,7 +90,7 @@ sudo parted /dev/sda
 sudo xfs_growfs /
 ```
 
-XFS can grow while mounted, so you don’t need to unmount.
+XFS can grow while mounted, so you don't need to unmount.
 
 **For LVM:**
 
@@ -114,7 +114,7 @@ sudo resize2fs /dev/vg0/lv_root
 sudo lvresize -L +10G /dev/vg0/vm-disk
 ```
 
-Then grow the guest’s filesystem as shown above.
+Then grow the guest's filesystem as shown above.
 
 **Ceph RBD images:** Expand the RBD volume:
 

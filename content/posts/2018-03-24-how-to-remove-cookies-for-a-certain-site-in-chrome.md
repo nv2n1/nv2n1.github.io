@@ -10,7 +10,7 @@ canonical: /how-to-remove-cookies-for-a-certain-site-in-chrome/
 url: /how-to-remove-cookies-for-a-certain-site-in-chrome/
 ---
 
-You can delete cookies from individual sites without clearing your entire browser cache. Here’s how:
+You can delete cookies from individual sites without clearing your entire browser cache. Here's how:
 
 ### Via Settings UI
 
@@ -22,7 +22,7 @@ You can delete cookies from individual sites without clearing your entire browse
 
 ### Via DevTools (faster for active debugging)
 
-If you’re testing a site you’re currently viewing:
+If you're testing a site you're currently viewing:
 
 1.  Press **F12** to open DevTools
 2.  Go to the **Application** tab (or **Storage** in Firefox)
@@ -34,7 +34,7 @@ DevTools also lets you inspect cookie values, expiration dates, and security fla
 
 ### Clear cookies programmatically
 
-If you’re automating testing or need to clear cookies via command line, use the Chrome debugging protocol:
+If you're automating testing or need to clear cookies via command line, use the Chrome debugging protocol:
 
 ``` bash
 google-chrome --user-data-dir=/tmp/chrome-test https://example.com

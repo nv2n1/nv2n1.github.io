@@ -5,7 +5,7 @@ name: "xapian-progsrv"
 section: "1"
 letter: "x"
 url: "/docs/linux/man/1-xapian-progsrv/"
-description: "xapian-progsrv – Piped server for use with Xapian’s remote backend"
+description: "xapian-progsrv – Piped server for use with Xapian's remote backend"
 ---
 
 <p> xapian-progsrv &#8211; Piped server for use with Xapian&#8217;s remote backend</p>

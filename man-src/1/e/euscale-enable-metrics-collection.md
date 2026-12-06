@@ -5,7 +5,7 @@ name: "euscale-enable-metrics-collection"
 section: "1"
 letter: "e"
 url: "/docs/linux/man/1-euscale-enable-metrics-collection/"
-description: "euscale-enable-metrics-collection – Enable monitoring of an auto-scaling group’s group metrics"
+description: "euscale-enable-metrics-collection – Enable monitoring of an auto-scaling group's group metrics"
 ---
 
 <p> euscale-enable-metrics-collection &#8211; Enable monitoring of an auto-scaling group&#8217;s group metrics</p>

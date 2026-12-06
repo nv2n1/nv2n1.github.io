@@ -5,7 +5,7 @@ name: "euare-usergetattributes"
 section: "1"
 letter: "e"
 url: "/docs/linux/man/1-euare-usergetattributes/"
-description: "euare-usergetattributes – Display a user’s ARN and GUID"
+description: "euare-usergetattributes – Display a user's ARN and GUID"
 ---
 
 <p> euare-usergetattributes &#8211; Display a user&#8217;s ARN and GUID</p>

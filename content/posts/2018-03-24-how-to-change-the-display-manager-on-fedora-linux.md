@@ -10,7 +10,7 @@ canonical: /how-to-change-the-display-manager-on-fedora-linux/
 url: /how-to-change-the-display-manager-on-fedora-linux/
 ---
 
-The default display manager on Fedora is GNOME Display Manager (GDM). If you want to switch to another display manager like KDE Plasma (SDDM), LightDM, or another option, you need a reliable method that won’t break your system.
+The default display manager on Fedora is GNOME Display Manager (GDM). If you want to switch to another display manager like KDE Plasma (SDDM), LightDM, or another option, you need a reliable method that won't break your system.
 
 ## Using system-switch-displaymanager
 
@@ -36,13 +36,13 @@ sudo system-switch-displaymanager
 
 This will present an interactive menu showing available display managers. Select your choice and confirm. The tool updates the necessary systemd symlinks automatically.
 
-After switching, log out completely (or restart for safety) to load the new display manager. You don’t need to restart the X server: just exit your current session.
+After switching, log out completely (or restart for safety) to load the new display manager. You don't need to restart the X server: just exit your current session.
 
 ## Manual method: Using systemd
 
-If `system-switch-displaymanager` isn’t available or you prefer manual control, you can manage the display manager through systemd directly.
+If `system-switch-displaymanager` isn't available or you prefer manual control, you can manage the display manager through systemd directly.
 
-First, check what’s currently active:
+First, check what's currently active:
 
 ``` bash
 sudo systemctl status display-manager.service
@@ -55,7 +55,7 @@ ls /etc/systemd/system/display-manager.service*
 systemctl list-unit-files | grep -E '(gdm|sddm|lightdm|lxdm)'
 ```
 
-To switch manually, create a symlink pointing to your chosen display manager’s service:
+To switch manually, create a symlink pointing to your chosen display manager's service:
 
 ``` bash
 sudo systemctl disable gdm.service
@@ -99,7 +99,7 @@ To verify which display manager service file is active:
 ls -l /etc/systemd/system/display-manager.service
 ```
 
-This shows the symlink target and confirms what’s configured.
+This shows the symlink target and confirms what's configured.
 
 ## Related Linux Commands
 

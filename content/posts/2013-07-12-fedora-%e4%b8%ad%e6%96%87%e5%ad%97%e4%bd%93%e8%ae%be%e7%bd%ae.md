@@ -150,11 +150,11 @@ Firefox 会使用系统字体配置。如果中文显示异常，检查 `about:c
 
 ## 2026 Best Practices
 
-This article extends “Fedora 中文字体配置指南” with practical guidance. Modern development practices emphasize security, performance, and maintainability. Follow these guidelines to build robust, production-ready systems.
+This article extends "Fedora 中文字体配置指南" with practical guidance. Modern development practices emphasize security, performance, and maintainability. Follow these guidelines to build robust, production-ready systems.
 
 ## 2026 Comprehensive Guide for General
 
-This article extends “Fedora 中文字体配置指南” with advanced techniques and best practices for 2026. Following modern guidelines ensures reliable, maintainable, and secure systems.
+This article extends "Fedora 中文字体配置指南" with advanced techniques and best practices for 2026. Following modern guidelines ensures reliable, maintainable, and secure systems.
 
 ### Advanced Implementation Strategies
 

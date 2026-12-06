@@ -5,7 +5,7 @@ name: "genxs"
 section: "1"
 letter: "g"
 url: "/docs/linux/man/1-genxs/"
-description: "genxs – Mono’s Xml Serializer Generator"
+description: "genxs – Mono's Xml Serializer Generator"
 ---
 
 <p> genxs &#8211; Mono&#8217;s Xml Serializer Generator</p>

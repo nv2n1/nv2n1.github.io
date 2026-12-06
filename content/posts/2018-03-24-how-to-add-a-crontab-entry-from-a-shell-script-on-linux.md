@@ -10,7 +10,7 @@ canonical: /how-to-add-a-crontab-entry-from-a-shell-script-on-linux/
 url: /how-to-add-a-crontab-entry-from-a-shell-script-on-linux/
 ---
 
-The standard `crontab -e` command opens an interactive editor, which doesn’t work in automated scripts. To add crontab entries non-interactively, you need to pipe a list of cron jobs directly to `crontab -`. For schedule syntax and custom intervals, see [How to Schedule Cron Jobs at Custom Intervals](/how-to-run-a-cron-job-every-two-weeks-months-days/).
+The standard `crontab -e` command opens an interactive editor, which doesn't work in automated scripts. To add crontab entries non-interactively, you need to pipe a list of cron jobs directly to `crontab -`. For schedule syntax and custom intervals, see [How to Schedule Cron Jobs at Custom Intervals](/how-to-run-a-cron-job-every-two-weeks-months-days/).
 
 ## Basic approach
 
@@ -29,7 +29,7 @@ Breaking this down:
 
 ## Important caveat: race conditions
 
-This approach has a critical limitation: it’s not atomic. If another process modifies the crontab between the `crontab -l` and `crontab -` operations, those changes are lost. In production environments with multiple admins or automation tools, this can cause silent data loss.
+This approach has a critical limitation: it's not atomic. If another process modifies the crontab between the `crontab -l` and `crontab -` operations, those changes are lost. In production environments with multiple admins or automation tools, this can cause silent data loss.
 
 To minimize risk:
 
@@ -60,7 +60,7 @@ crontab -l 2>/dev/null | grep -v "backup.sh" | crontab -
 
 ## Working with system crontabs
 
-For system-wide cron jobs (in `/etc/cron.d/`), you don’t need to modify user crontabs. Instead, create or modify files directly:
+For system-wide cron jobs (in `/etc/cron.d/`), you don't need to modify user crontabs. Instead, create or modify files directly:
 
 ``` bash
 cat > /etc/cron.d/myapp << 'EOF'
@@ -69,7 +69,7 @@ cat > /etc/cron.d/myapp << 'EOF'
 EOF
 ```
 
-This approach is atomic and doesn’t require parsing existing entries.
+This approach is atomic and doesn't require parsing existing entries.
 
 ## Checking for errors
 
@@ -94,7 +94,7 @@ fi
 - The `crontab` command behavior may differ slightly across Linux distributions
 - SELinux or AppArmor policies may restrict crontab access
 
-For production automation, prefer system crontabs in `/etc/cron.d/` where possible: they’re more predictable and don’t involve user account complications.
+For production automation, prefer system crontabs in `/etc/cron.d/` where possible: they're more predictable and don't involve user account complications.
 
 ## Additional Tips and Best Practices
 

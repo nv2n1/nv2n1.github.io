@@ -5,7 +5,7 @@ name: "fsync"
 section: "2"
 letter: "f"
 url: "/docs/linux/man/2-fsync/"
-description: "fsync, fdatasync – synchronize a file’s in-core state with storage device"
+description: "fsync, fdatasync – synchronize a file's in-core state with storage device"
 ---
 
 <p> fsync, fdatasync &#8211; synchronize a file&#8217;s in-core state with storage device </p>

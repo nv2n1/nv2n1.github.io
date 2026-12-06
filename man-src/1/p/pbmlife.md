@@ -5,7 +5,7 @@ name: "pbmlife"
 section: "1"
 letter: "p"
 url: "/docs/linux/man/1-pbmlife/"
-description: "pbmlife – apply Conway’s rules of Life to a portable bitmap"
+description: "pbmlife – apply Conway's rules of Life to a portable bitmap"
 ---
 
 <p> pbmlife &#8211; apply Conway&#8217;s rules of Life to a portable bitmap </p>

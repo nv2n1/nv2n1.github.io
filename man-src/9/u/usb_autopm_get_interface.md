@@ -4,7 +4,7 @@ name: "usb_autopm_get_interface"
 section: "9"
 letter: "u"
 url: "/docs/linux/man/9-usb_autopm_get_interface/"
-description: "usb_autopm_get_interface – increment a USB interface’s PM-usage counter"
+description: "usb_autopm_get_interface – increment a USB interface's PM-usage counter"
 ---
 
 <p>usb_autopm_get_interface &#8211; increment a USB interface&#8217;s PM-usage counter</p>

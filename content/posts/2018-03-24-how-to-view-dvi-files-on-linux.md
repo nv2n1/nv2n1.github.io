@@ -10,7 +10,7 @@ canonical: /how-to-view-dvi-files-on-linux/
 url: /how-to-view-dvi-files-on-linux/
 ---
 
-DVI (Device Independent) files are the output format from TeX and LaTeX compilers. While modern workflows typically generate PDF directly with `pdflatex`, you’ll still encounter DVI files in legacy documents, archived projects, and specific publishing pipelines that require intermediate processing.
+DVI (Device Independent) files are the output format from TeX and LaTeX compilers. While modern workflows typically generate PDF directly with `pdflatex`, you'll still encounter DVI files in legacy documents, archived projects, and specific publishing pipelines that require intermediate processing.
 
 ## Viewing DVI Files
 
@@ -50,7 +50,7 @@ xdvi -expert document.dvi       # Hide toolbar for cleaner interface
 
 ### Evince
 
-GNOME’s Evince supports DVI if you install the backend:
+GNOME's Evince supports DVI if you install the backend:
 
 ``` bash
 # Debian/Ubuntu
@@ -66,11 +66,11 @@ Open documents directly:
 evince document.dvi
 ```
 
-Evince is useful if you’re already in a GNOME environment and need to view multiple document formats, but it lacks specialized DVI features and can be slower on large files.
+Evince is useful if you're already in a GNOME environment and need to view multiple document formats, but it lacks specialized DVI features and can be slower on large files.
 
 ### Okular
 
-KDE’s Okular handles DVI with annotation support:
+KDE's Okular handles DVI with annotation support:
 
 ``` bash
 # Debian/Ubuntu

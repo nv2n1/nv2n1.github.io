@@ -42,7 +42,7 @@ Alternatively, if you prefer using `cut`:
 git rev-parse HEAD | cut -c 1-8
 ```
 
-The `--short` flag is generally preferred because it automatically handles collision avoidance: if your repo grows large enough that 7 characters aren’t unique, Git will use more.
+The `--short` flag is generally preferred because it automatically handles collision avoidance: if your repo grows large enough that 7 characters aren't unique, Git will use more.
 
 ## Getting hashes from other refs
 
@@ -115,7 +115,7 @@ Note that `git rev-parse` returns the commit hash, not the working directory sta
 
 Effective Git usage goes beyond knowing individual commands. Consider adopting a branching strategy that suits your team size. Feature branching works well for small teams, while GitFlow or trunk-based development scales better for larger organizations.
 
-Always write descriptive commit messages. A good commit message explains what changed and why, not just what. Use the imperative mood: “Add feature” not “Added feature”.
+Always write descriptive commit messages. A good commit message explains what changed and why, not just what. Use the imperative mood: "Add feature" not "Added feature".
 
 ## Useful Git Shortcuts
 

@@ -42,9 +42,9 @@ rpmdeplint COMMAND[--repo NAME, PATH][RPMPATH]
 <dt>&bull;</dt>
 <dd> there is an explicit RPM <code>Conflicts</code> between the two packages; or</dd>
 <dt>&bull;</dt>
-<dd> the file’s checksum, permissions, owner, and group are identical in both packages (RPM allows both packages to own the file in this case); or</dd>
+<dd> the file's checksum, permissions, owner, and group are identical in both packages (RPM allows both packages to own the file in this case); or</dd>
 <dt>&bull;</dt>
-<dd> the file’s color is different between the two packages (RPM will silently resolve the conflict in favour of the 64-bit file).</dd>
+<dd> the file's color is different between the two packages (RPM will silently resolve the conflict in favour of the 64-bit file).</dd>
 <dt><code>check-upgrade</code></dt>
 <dd> Checks that there are no existing packages in the repositories which would upgrade or obsolete the given packages. </dd>
 <p> If this check fails, it means that the package under test will never be installed (since the package manager will always pick the newer or obsoleting package from the repositories instead) which is not desirable, assuming the package is intended as an update.</p>

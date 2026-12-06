@@ -10,7 +10,7 @@ canonical: /how-to-rurn-off-wifi-and-bluetooth-easily-in-ios-11/
 url: /how-to-rurn-off-wifi-and-bluetooth-easily-in-ios-11/
 ---
 
-The Control Center in iOS provides the quickest way to toggle wireless connections. Here’s what you need to know across iOS versions.
+The Control Center in iOS provides the quickest way to toggle wireless connections. Here's what you need to know across iOS versions.
 
 ### Accessing Control Center
 
@@ -20,7 +20,7 @@ On modern iPhones with Face ID (iPhone X and later), swipe down from the top-rig
 
 In the WiFi section of Control Center:
 
-- Tap the WiFi icon to disconnect from your current network (it doesn’t disable WiFi entirely: it just disconnects)
+- Tap the WiFi icon to disconnect from your current network (it doesn't disable WiFi entirely: it just disconnects)
 - To fully disable WiFi, go to Settings \> WiFi and toggle it off
 - The Bluetooth icon works similarly: tapping it in Control Center disconnects from paired devices without fully disabling Bluetooth
 
@@ -32,12 +32,12 @@ For complete disabling without using Settings:
 
 ### Important Behavior Notes
 
-There’s a critical distinction between disconnecting and disabling:
+There's a critical distinction between disconnecting and disabling:
 
 - **Disconnecting** (tapping the icon once) keeps the radio on and searching
 - **Disabling** (toggling in Settings or long-pressing in Control Center) turns off the radio entirely
 
-If you disable WiFi and Bluetooth through Control Center, they’ll automatically re-enable at the next restart unless you manually disable them again in Settings before shutdown.
+If you disable WiFi and Bluetooth through Control Center, they'll automatically re-enable at the next restart unless you manually disable them again in Settings before shutdown.
 
 ### Using Settings for Permanent Disabling
 
@@ -48,7 +48,7 @@ For persistent disabling across restarts:
 3.  Toggle the switch to Off
 4.  The radio remains disabled until manually re-enabled
 
-This is useful if you’re troubleshooting connectivity issues or need to conserve battery for extended periods.
+This is useful if you're troubleshooting connectivity issues or need to conserve battery for extended periods.
 
 ### Battery Impact
 

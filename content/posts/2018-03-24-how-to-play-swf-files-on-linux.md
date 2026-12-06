@@ -10,11 +10,11 @@ canonical: /how-to-play-swf-files-on-linux/
 url: /how-to-play-swf-files-on-linux/
 ---
 
-Flash support ended in December 2020, and Adobe no longer distributes Flash Player. Most browsers dropped Flash entirely. If you’re stuck with legacy .swf files, here’s what actually works.
+Flash support ended in December 2020, and Adobe no longer distributes Flash Player. Most browsers dropped Flash entirely. If you're stuck with legacy .swf files, here's what actually works.
 
 ## Ruffle: Your Best Option
 
-Ruffle is the go-to solution. It’s an open-source Flash emulator written in Rust that handles most SWF files without needing Adobe’s player.
+Ruffle is the go-to solution. It's an open-source Flash emulator written in Rust that handles most SWF files without needing Adobe's player.
 
 Install it:
 
@@ -35,18 +35,18 @@ Play a file:
 ruffle your_file.swf
 ```
 
-That’s it. Ruffle works for standalone SWF files and can handle content embedded in HTML through its browser extensions (available for Firefox and Chrome).
+That's it. Ruffle works for standalone SWF files and can handle content embedded in HTML through its browser extensions (available for Firefox and Chrome).
 
-## When Ruffle Isn’t Enough
+## When Ruffle Isn't Enough
 
-Ruffle’s compatibility is solid, but some edge cases fail:
+Ruffle's compatibility is solid, but some edge cases fail:
 
 - ActionScript 3.0 has gaps (AS2 works much better)
 - Heavy 3D rendering fails
 - Some older interactive applications have bugs
-- DRM-protected content won’t play anywhere
+- DRM-protected content won't play anywhere
 
-If your file doesn’t work in Ruffle, try these alternatives.
+If your file doesn't work in Ruffle, try these alternatives.
 
 ## Gnash: Lighter but Limited
 
@@ -61,7 +61,7 @@ It handles simple SWF files but struggles with complex content. Only use this if
 
 ## Wine with Flash Player Projector
 
-This is a last resort. The Flash Player Projector (the standalone executable) can run under Wine, but it’s increasingly unreliable:
+This is a last resort. The Flash Player Projector (the standalone executable) can run under Wine, but it's increasingly unreliable:
 
 ``` bash
 sudo apt install wine wine32
@@ -70,7 +70,7 @@ sudo apt install wine wine32
 wine FlashPlayerProjector.exe your_file.swf
 ```
 
-This works for some edge cases but introduces Wine’s own compatibility headaches. Skip this unless nothing else works.
+This works for some edge cases but introduces Wine's own compatibility headaches. Skip this unless nothing else works.
 
 ## Extracting Content from SWF Files
 
@@ -86,7 +86,7 @@ For audio:
 ffmpeg -i input.swf output.mp3
 ```
 
-Interactive Flash applications can’t be converted to static formats, but simple video/audio content can be extracted for long-term archival.
+Interactive Flash applications can't be converted to static formats, but simple video/audio content can be extracted for long-term archival.
 
 ## Using Ruffle in Browsers
 
@@ -107,9 +107,9 @@ Ruffle automatically handles embedded SWF files.
 
 ## When All Else Fails
 
-If a file won’t play anywhere, document what you’re dealing with. Some SWF files are genuinely incompatible with anything available now. Consider whether you need the Flash version or if the content exists elsewhere: many Flash games and applications have been ported to other formats or archived by preservation communities.
+If a file won't play anywhere, document what you're dealing with. Some SWF files are genuinely incompatible with anything available now. Consider whether you need the Flash version or if the content exists elsewhere: many Flash games and applications have been ported to other formats or archived by preservation communities.
 
-Start with Ruffle. It’s maintained, doesn’t require emulation overhead, and handles the vast majority of real-world SWF files. Only dig into alternatives if you hit a specific failure.
+Start with Ruffle. It's maintained, doesn't require emulation overhead, and handles the vast majority of real-world SWF files. Only dig into alternatives if you hit a specific failure.
 
 ## 2026 Best Practices and Advanced Techniques
 

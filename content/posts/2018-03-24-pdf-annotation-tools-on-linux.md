@@ -14,7 +14,7 @@ Several native options now exist for annotating PDFs directly on Linux, though e
 
 ### Native Linux Tools
 
-**Okular** is the most straightforward choice for basic annotations. It’s lightweight, fast, and saves markups directly into the PDF:
+**Okular** is the most straightforward choice for basic annotations. It's lightweight, fast, and saves markups directly into the PDF:
 
 ``` bash
 sudo apt install okular
@@ -23,7 +23,7 @@ okular document.pdf
 
 Okular supports highlighting, underlining, strikethrough, freehand drawing, and text notes. The annotations are embedded in the PDF itself and readable in other PDF viewers.
 
-**Evince** (GNOME Documents) also handles basic annotations but with fewer tools than Okular. It’s useful if you prefer a minimal interface.
+**Evince** (GNOME Documents) also handles basic annotations but with fewer tools than Okular. It's useful if you prefer a minimal interface.
 
 **LibreOffice Draw** provides more advanced annotation features:
 
@@ -31,7 +31,7 @@ Okular supports highlighting, underlining, strikethrough, freehand drawing, and 
 libreoffice --draw document.pdf
 ```
 
-This works well for complex markup, though the workflow is slightly different since you’re technically editing the PDF as a document rather than pure annotation mode.
+This works well for complex markup, though the workflow is slightly different since you're technically editing the PDF as a document rather than pure annotation mode.
 
 **Master PDF Editor** is a proprietary tool with a free version that offers professional-grade annotation capabilities:
 
@@ -83,7 +83,7 @@ The Wine approach works but adds significant overhead and potential compatibilit
 
 ### Batch Annotation
 
-For scripting or batch operations, consider `pdftk` or `exiftool` for metadata, though they don’t support visual annotations:
+For scripting or batch operations, consider `pdftk` or `exiftool` for metadata, though they don't support visual annotations:
 
 ``` bash
 # Using Master PDF Editor command-line (limited support)
@@ -95,7 +95,7 @@ python3 -m pip install pypdf
 
 ### Recommendation
 
-Start with **Okular** for basic workflows: it’s lightweight and handles everyday annotations without friction. Switch to **Master PDF Editor** if you need professional-grade features like stamps or advanced comments. Reserve Wine solutions for legacy workflows that specifically require Foxit Reader.
+Start with **Okular** for basic workflows: it's lightweight and handles everyday annotations without friction. Switch to **Master PDF Editor** if you need professional-grade features like stamps or advanced comments. Reserve Wine solutions for legacy workflows that specifically require Foxit Reader.
 
 ## 2026 Best Practices and Advanced Techniques
 

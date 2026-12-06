@@ -10,7 +10,7 @@ canonical: /how-to-send-a-post-request-in-go/
 url: /how-to-send-a-post-request-in-go/
 ---
 
-Go’s `net/http` package provides straightforward methods for sending POST requests. The two main approaches are `Post()` for raw body content and `PostForm()` for URL-encoded form data.
+Go's `net/http` package provides straightforward methods for sending POST requests. The two main approaches are `Post()` for raw body content and `PostForm()` for URL-encoded form data.
 
 ## Using PostForm for Form Data
 

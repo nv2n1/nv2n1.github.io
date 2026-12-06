@@ -44,7 +44,7 @@ When this option is enabled, root on the client machine can perform operations a
 
 Requires Kerberos infrastructure setup but is worth it for sensitive environments.
 
-**Selective permission elevation**: Instead of allowing root squashing to be disabled, grant specific file permissions to the client’s user. Use POSIX ACLs or setfacl to allow necessary operations:
+**Selective permission elevation**: Instead of allowing root squashing to be disabled, grant specific file permissions to the client's user. Use POSIX ACLs or setfacl to allow necessary operations:
 
 ``` bash
 setfacl -m u:username:rwx /shared/path

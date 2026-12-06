@@ -5,7 +5,7 @@ name: "yum-groups-manager"
 section: "1"
 letter: "y"
 url: "/docs/linux/man/1-yum-groups-manager/"
-description: "yum-groups-manager – create and edit yum’s group metadata"
+description: "yum-groups-manager – create and edit yum's group metadata"
 ---
 
 <p> yum-groups-manager &#8211; create and edit yum&#8217;s group metadata</p>

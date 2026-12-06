@@ -5,7 +5,7 @@ name: "fbgs"
 section: "1"
 letter: "f"
 url: "/docs/linux/man/1-fbgs/"
-description: "fbgs – Poor man’s PostScript/pdf viewer for the linux framebuffer console. # #"
+description: "fbgs – Poor man's PostScript/pdf viewer for the linux framebuffer console. # #"
 ---
 
 <p>#</p>

@@ -24,7 +24,7 @@ On Windows, the easiest way to navigate there is to press `Win + R`, type `%appd
 
 ## Understanding iTunes Backup Files
 
-iTunes stores backups as a collection of files with hashed names. You won’t see recognizable filenames like “Photos” or “Messages”: instead you’ll find files named with 40-character SHA-1 hashes (e.g., `3d0d7e5af71c5ce4a404a6b0b05fb7a69e6cb292`).
+iTunes stores backups as a collection of files with hashed names. You won't see recognizable filenames like "Photos" or "Messages": instead you'll find files named with 40-character SHA-1 hashes (e.g., `3d0d7e5af71c5ce4a404a6b0b05fb7a69e6cb292`).
 
 Each backup folder also contains a `Manifest.db` file (SQLite database) and an `Info.plist` file. The manifest file maps the hashed filenames to their actual locations within the backup structure.
 
@@ -57,15 +57,15 @@ Third-party tools handle the complexity:
 
 ### Encrypted Backups
 
-If you enabled encryption in iTunes (Settings \> Summary \> Back Up to This Computer \> Encrypt iPhone Backup), the files are protected. Most tools can decrypt and extract from encrypted backups if you provide the password, but command-line sqlite3 queries won’t work directly.
+If you enabled encryption in iTunes (Settings \> Summary \> Back Up to This Computer \> Encrypt iPhone Backup), the files are protected. Most tools can decrypt and extract from encrypted backups if you provide the password, but command-line sqlite3 queries won't work directly.
 
 For encrypted backups, use a dedicated extraction tool that supports decryption: most modern tools do, but verify before purchasing.
 
 ## Important Limitations
 
-iTunes (and its successor, Finder on macOS) backups don’t capture everything. App data within each app is backed up, but some data like cached content, settings within apps, or app-specific databases may not be fully recoverable. The backup structure varies by iOS version, so extraction tools need to be compatible with your backup’s iOS version.
+iTunes (and its successor, Finder on macOS) backups don't capture everything. App data within each app is backed up, but some data like cached content, settings within apps, or app-specific databases may not be fully recoverable. The backup structure varies by iOS version, so extraction tools need to be compatible with your backup's iOS version.
 
-iCloud backups have different storage locations and are more difficult to access locally, so if you’re trying to recover data from an iCloud backup, you’ll need to restore to a device or use specialized cloud recovery services.
+iCloud backups have different storage locations and are more difficult to access locally, so if you're trying to recover data from an iCloud backup, you'll need to restore to a device or use specialized cloud recovery services.
 
 ## Additional Tips and Best Practices
 

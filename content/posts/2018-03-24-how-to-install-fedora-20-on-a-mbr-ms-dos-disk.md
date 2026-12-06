@@ -10,7 +10,7 @@ canonical: /how-to-install-fedora-20-on-a-mbr-ms-dos-disk/
 url: /how-to-install-fedora-20-on-a-mbr-ms-dos-disk/
 ---
 
-If you’re working with legacy BIOS systems and MBR partition tables, Fedora’s installer can sometimes misdetect your firmware mode and attempt UEFI/GPT setup on hardware that only supports legacy BIOS. This guide covers the proper approach for Fedora 39+ on MBR systems.
+If you're working with legacy BIOS systems and MBR partition tables, Fedora's installer can sometimes misdetect your firmware mode and attempt UEFI/GPT setup on hardware that only supports legacy BIOS. This guide covers the proper approach for Fedora 39+ on MBR systems.
 
 ## Prerequisites
 
@@ -23,7 +23,7 @@ Before starting, verify your system configuration:
 
 ## Configuring the Installer for MBR
 
-When the Fedora installer boots, you’ll reach the boot menu. Press Tab (or the appropriate key for your system) to edit the kernel command line and add the `noefi` parameter:
+When the Fedora installer boots, you'll reach the boot menu. Press Tab (or the appropriate key for your system) to edit the kernel command line and add the `noefi` parameter:
 
     inst.noefi
 
@@ -37,7 +37,7 @@ The `inst.gpt=0` parameter explicitly directs the installer to use MBR partition
 
 If the installer still auto-detects incorrectly, use manual partitioning:
 
-1.  At the storage configuration screen, select “Custom” or “Advanced Partitioning”
+1.  At the storage configuration screen, select "Custom" or "Advanced Partitioning"
 2.  Delete any auto-created GPT partition table
 3.  Create a new MBR/MS-DOS partition table
 4.  Create your partitions:
@@ -85,9 +85,9 @@ The firmware itself may be forcing UEFI. Reboot into firmware settings and expli
 
 Some systems require saving settings and cold-booting (power off completely, then power on) for changes to take effect.
 
-**System won’t boot after installation**
+**System won't boot after installation**
 
-GRUB may not have been installed to the MBR. Boot from the Fedora installation media, select “Troubleshooting,” then “Rescue a Fedora system.” Once in the rescue environment:
+GRUB may not have been installed to the MBR. Boot from the Fedora installation media, select "Troubleshooting," then "Rescue a Fedora system." Once in the rescue environment:
 
 ``` bash
 sudo grub2-install /dev/sda

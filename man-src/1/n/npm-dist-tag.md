@@ -22,7 +22,7 @@ npm dist - tag add&lt;pkg&gt; @&lt;version&gt;[&lt;tag&gt;] npm dist - tag rm&lt
 <dl>
 <dl>
 <dt>&bull;</dt>
-<dd> add: Tags the specified version of the package with the specified tag, or the <code>&#8211;tag</code> config if not specified. If you have two-factor authentication on auth-and-writes then you’ll need to include a one-time password on the command line with <code>&#8211;otp &lt;one-time password&gt;</code>.</dd>
+<dd> add: Tags the specified version of the package with the specified tag, or the <code>&#8211;tag</code> config if not specified. If you have two-factor authentication on auth-and-writes then you'll need to include a one-time password on the command line with <code>&#8211;otp &lt;one-time password&gt;</code>.</dd>
 <dt>&bull;</dt>
 <dd> rm: Clear a tag that is no longer in use from the package.</dd>
 <dt>&bull;</dt>

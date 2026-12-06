@@ -10,13 +10,13 @@ canonical: /enabling-password-less-ssh-login/
 url: /enabling-password-less-ssh-login/
 ---
 
-If you don’t already have a key pair, use Ed25519: it’s faster and more secure than RSA:
+If you don't already have a key pair, use Ed25519: it's faster and more secure than RSA:
 
 ``` bash
 ssh-keygen -t ed25519 -C "your_email@example.com"
 ```
 
-For older systems that don’t support Ed25519, RSA with 4096 bits still works:
+For older systems that don't support Ed25519, RSA with 4096 bits still works:
 
 ``` bash
 ssh-keygen -t rsa -b 4096
@@ -24,14 +24,14 @@ ssh-keygen -t rsa -b 4096
 
 Keys are stored in `~/.ssh/` by default: `id_ed25519` (private) and `id_ed25519.pub` (public) for Ed25519, or `id_rsa` and `id_rsa.pub` for RSA.
 
-If you’re accessing a server from multiple machines, use `ssh-agent` to avoid typing your passphrase repeatedly:
+If you're accessing a server from multiple machines, use `ssh-agent` to avoid typing your passphrase repeatedly:
 
 ``` bash
 eval "$(ssh-agent -s)"
 ssh-add ~/.ssh/id_ed25519
 ```
 
-For persistent agent setup across sessions, add the `ssh-agent` initialization to your shell’s rc file (`.bashrc`, `.zshrc`, etc.).
+For persistent agent setup across sessions, add the `ssh-agent` initialization to your shell's rc file (`.bashrc`, `.zshrc`, etc.).
 
 ## Copy Public Key to Remote Machine
 
@@ -45,7 +45,7 @@ The `-i` flag explicitly selects which key to copy. If you have only one key and
 
 ### Manual Method
 
-When `ssh-copy-id` isn’t available, do it manually:
+When `ssh-copy-id` isn't available, do it manually:
 
 ``` bash
 scp ~/.ssh/id_ed25519.pub username@remotemachine:/tmp/
@@ -87,11 +87,11 @@ chmod 600 ~/.ssh/id_ed25519
 chmod 644 ~/.ssh/id_ed25519.pub
 ```
 
-The `authorized_keys` file mode **must** be 600. SSH will refuse to read it if it’s world-readable, resulting in “Permission denied (publickey)” with no clear explanation.
+The `authorized_keys` file mode **must** be 600. SSH will refuse to read it if it's world-readable, resulting in "Permission denied (publickey)" with no clear explanation.
 
 ## Debugging SSH Key Authentication
 
-Enable verbose mode to see what’s happening:
+Enable verbose mode to see what's happening:
 
 ``` bash
 ssh -v username@remotemachine
@@ -135,7 +135,7 @@ Or if it failed:
 
 **Connection refused:**
 
-- SSH daemon isn’t running: `sudo systemctl status sshd`
+- SSH daemon isn't running: `sudo systemctl status sshd`
 - Firewall blocking port 22: `sudo iptables -L -n | grep 22` or check your firewall rules
 - Non-standard port: use `ssh -p portnumber username@remotemachine`
 
@@ -168,7 +168,7 @@ Now just type `ssh myserver` without specifying the user or key path. The `Host 
 
 ## SSH Certificates for Multi-Server Environments
 
-For managing access across dozens or hundreds of servers, SSH certificates replace the need to copy public keys to every machine’s `authorized_keys`:
+For managing access across dozens or hundreds of servers, SSH certificates replace the need to copy public keys to every machine's `authorized_keys`:
 
 Generate a certificate from your public key:
 
@@ -186,7 +186,7 @@ Host *
 EOF
 ```
 
-On servers, configure SSH to trust the CA’s public key in `/etc/ssh/trusted-user-ca-keys.pem`:
+On servers, configure SSH to trust the CA's public key in `/etc/ssh/trusted-user-ca-keys.pem`:
 
 ``` bash
 echo "ssh-ed25519 AAAAC3Nza..." | sudo tee /etc/ssh/trusted-user-ca-keys.pem
@@ -202,7 +202,7 @@ Now all users with certificates signed by your CA can log in without individual 
 
 ## Password-Based Automation with sshpass
 
-For scripts and one-off automation where key-based auth isn’t practical, `sshpass` types passwords in for you:
+For scripts and one-off automation where key-based auth isn't practical, `sshpass` types passwords in for you:
 
 ``` bash
 # Debian/Ubuntu
@@ -224,6 +224,6 @@ Or read from a file:
 sshpass -f /path/to/password_file ssh username@remotemachine
 ```
 
-**Security note:** Passwords on the command line appear in `ps aux` output and shell history. For anything production-facing or long-term, key-based auth is strongly preferred. `sshpass` is acceptable for quick testing and non-critical automation, but don’t use it for production SSH access to important systems.
+**Security note:** Passwords on the command line appear in `ps aux` output and shell history. For anything production-facing or long-term, key-based auth is strongly preferred. `sshpass` is acceptable for quick testing and non-critical automation, but don't use it for production SSH access to important systems.
 
 For running commands on remote servers non-interactively (scripts, cron jobs, automation), see [SSH Key-Based Authentication for Passwordless Remote Command Execution](/how-can-i-login-without-password-and-run-command-in-server-at-a-local-machine-remotely/).

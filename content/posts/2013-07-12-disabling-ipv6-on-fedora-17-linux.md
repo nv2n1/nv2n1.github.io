@@ -10,7 +10,7 @@ canonical: /disabling-ipv6-on-fedora-17-linux/
 url: /disabling-ipv6-on-fedora-17-linux/
 ---
 
-IPv6 is enabled by default on most Linux distributions. While IPv6 adoption has grown, there are legitimate reasons to disable it: some legacy applications don’t handle dual-stack networks well, it can complicate firewall rules, or you might be operating in an environment that doesn’t support it. Disabling IPv6 requires kernel-level configuration through sysctl.
+IPv6 is enabled by default on most Linux distributions. While IPv6 adoption has grown, there are legitimate reasons to disable it: some legacy applications don't handle dual-stack networks well, it can complicate firewall rules, or you might be operating in an environment that doesn't support it. Disabling IPv6 requires kernel-level configuration through sysctl.
 
 ## Using sysctl to Disable IPv6
 
@@ -42,7 +42,7 @@ Check that the kernel parameter is set:
 cat /proc/sys/net/ipv6/conf/all/disable_ipv6
 ```
 
-Output of `1` means IPv6 is disabled. `0` means it’s enabled.
+Output of `1` means IPv6 is disabled. `0` means it's enabled.
 
 Verify that IPv6 addresses no longer appear on your interfaces using `ip`:
 
@@ -93,7 +93,7 @@ On UEFI systems, the path may be `/boot/efi/EFI/grub/grub.cfg`.
 
 ## NetworkManager and systemd-networkd
 
-If you’re using NetworkManager, you can also disable IPv6 per-connection in the configuration:
+If you're using NetworkManager, you can also disable IPv6 per-connection in the configuration:
 
 ``` bash
 sudo nmcli connection modify <connection-name> ipv6.method ignore

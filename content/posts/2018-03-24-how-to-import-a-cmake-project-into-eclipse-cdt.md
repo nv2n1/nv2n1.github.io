@@ -19,7 +19,7 @@ Eclipse CDT 2023 and later include robust native CMake support. This is the simp
 **Setting up a new CMake project in CDT:**
 
 1.  File → New → C/C++ Project
-2.  Select “C++ Managed Build”
+2.  Select "C++ Managed Build"
 3.  In the wizard, choose CMake as your build system
 4.  Point the source directory to your CMake project root
 5.  CDT will automatically configure indexing and build paths
@@ -58,7 +58,7 @@ You can skip the cmake invocation and import directly:
 
 Navigate to **Project → Properties → C/C++ Build** and verify these settings:
 
-- **Builder:** Set to “External builder” or “CDT Internal Builder”
+- **Builder:** Set to "External builder" or "CDT Internal Builder"
 - **Build directory:** `${ProjDirPath}/build` (your actual build folder path)
 - **Build command:** Use one of:
   - `make` (if you generated with Makefiles)
@@ -69,7 +69,7 @@ For consistency across IDEs and machines, prefer `cmake --build .` over specific
 
 ## Generator Selection
 
-The legacy “Eclipse CDT4: Unix Makefiles” generator still works but is outdated. For modern projects:
+The legacy "Eclipse CDT4: Unix Makefiles" generator still works but is outdated. For modern projects:
 
 **Using Ninja (faster, more reliable):**
 
@@ -80,7 +80,7 @@ cmake -G Ninja ..
 ninja
 ```
 
-Then configure Eclipse’s build command to `ninja` instead of `make`.
+Then configure Eclipse's build command to `ninja` instead of `make`.
 
 **Using the default generator:**
 
@@ -123,7 +123,7 @@ Configure Eclipse to use:
 - Build command: `cmake --build --preset default`
 - Configure command: `cmake --preset default`
 
-This ensures consistent builds whether you’re using Eclipse, command line, or CI/CD.
+This ensures consistent builds whether you're using Eclipse, command line, or CI/CD.
 
 ## Resolving Indexer and Include Path Issues
 
@@ -134,7 +134,7 @@ The CDT indexer needs the build directory to exist before it can parse generated
 1.  Run a build from Eclipse (Project → Build Project or Ctrl+B)
 2.  Refresh the project (F5 or right-click → Refresh)
 3.  If still unresolved, go to Project → Properties → C/C++ General → Paths and Symbols
-4.  Ensure “CDT GCC Built-in Compiler Settings” or equivalent is enabled
+4.  Ensure "CDT GCC Built-in Compiler Settings" or equivalent is enabled
 
 **For generated code not being indexed:**
 

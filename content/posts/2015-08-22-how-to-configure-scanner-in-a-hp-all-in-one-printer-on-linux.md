@@ -10,7 +10,7 @@ canonical: /how-to-configure-scanner-in-a-hp-all-in-one-printer-on-linux/
 url: /how-to-configure-scanner-in-a-hp-all-in-one-printer-on-linux/
 ---
 
-Configuring an HP all-in-one printer’s scanner on Linux requires HPLIP (HP Linux Imaging and Printing) for device support and SANE (Scanner Access Now Easy) for scanning functionality. The main gotcha is that a working printer doesn’t guarantee a working scanner: they use different subsystems and need separate configuration.
+Configuring an HP all-in-one printer's scanner on Linux requires HPLIP (HP Linux Imaging and Printing) for device support and SANE (Scanner Access Now Easy) for scanning functionality. The main gotcha is that a working printer doesn't guarantee a working scanner: they use different subsystems and need separate configuration.
 
 ## Installing Required Packages
 
@@ -59,13 +59,13 @@ You should see output like:
     Device: hp:libusb:001:005
       Canon LiDE 110 flatbed scanner
 
-If nothing appears, your scanner isn’t detected. Check user permissions:
+If nothing appears, your scanner isn't detected. Check user permissions:
 
 ``` bash
 sudo usermod -aG scanner,lp $USER
 ```
 
-Log out completely and back in: group membership changes require a fresh login session. Simply opening a new terminal won’t work.
+Log out completely and back in: group membership changes require a fresh login session. Simply opening a new terminal won't work.
 
 ## Checking for Proprietary Plugins
 
@@ -83,7 +83,7 @@ sudo systemctl restart saned
 
 ## Troubleshooting Device Detection
 
-If your scanner still isn’t detected, verify the device is connected:
+If your scanner still isn't detected, verify the device is connected:
 
 ``` bash
 lsusb | grep -i hp
@@ -204,6 +204,6 @@ This is always a permissions issue. Verify group membership with `groups $USER` 
 
 **Networked scanner times out:**
 
-Ensure the scanner is on the same network and reachable. Check if your router’s firewall is blocking port 9100 or the SANE discovery port (6566 UDP).
+Ensure the scanner is on the same network and reachable. Check if your router's firewall is blocking port 9100 or the SANE discovery port (6566 UDP).
 
 Once `scanimage -l` shows your device and test scans complete successfully, your HP scanner is ready for regular use.

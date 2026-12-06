@@ -16,19 +16,19 @@ A cryptographic token is a digital asset issued on top of an existing blockchain
 
 **Utility Tokens**
 
-These grant access to a service or network. Filecoin (FIL) tokens pay for decentralized storage; Uniswap (UNI) tokens are used for protocol governance. The utility doesn’t need to be technical: some tokens simply represent access to a marketplace or computational resource.
+These grant access to a service or network. Filecoin (FIL) tokens pay for decentralized storage; Uniswap (UNI) tokens are used for protocol governance. The utility doesn't need to be technical: some tokens simply represent access to a marketplace or computational resource.
 
 **Security Tokens**
 
-These represent ownership stakes in real-world assets. A security token might represent shares in a company, ownership of real estate, or a claim on cash flows. The key distinction: security tokens fall under securities regulation in most jurisdictions: MiFID II in the EU (MiCA explicitly excludes financial instruments) and SEC oversight in the US. If a token offers profit-sharing expectations or passive returns, it’s likely classified as a security.
+These represent ownership stakes in real-world assets. A security token might represent shares in a company, ownership of real estate, or a claim on cash flows. The key distinction: security tokens fall under securities regulation in most jurisdictions: MiFID II in the EU (MiCA explicitly excludes financial instruments) and SEC oversight in the US. If a token offers profit-sharing expectations or passive returns, it's likely classified as a security.
 
 **Governance Tokens**
 
-These grant voting rights on protocol decisions. UNI token holders vote on Uniswap governance proposals; AAVE holders shape the Aave protocol’s future. Governance tokens often have no other utility: their value derives entirely from voting power and speculation.
+These grant voting rights on protocol decisions. UNI token holders vote on Uniswap governance proposals; AAVE holders shape the Aave protocol's future. Governance tokens often have no other utility: their value derives entirely from voting power and speculation.
 
 **Stablecoins**
 
-These maintain a fixed price, typically \$1 USD. USDC (Circle), USDT (Tether), and Dai use different mechanisms: USDC is backed by cash and short-term US Treasury reserves held with regulated custodians; USDT relies on Tether’s reserves; Dai uses overcollateralization. Stablecoins are essential infrastructure for on-chain commerce, lending, and arbitrage.
+These maintain a fixed price, typically \$1 USD. USDC (Circle), USDT (Tether), and Dai use different mechanisms: USDC is backed by cash and short-term US Treasury reserves held with regulated custodians; USDT relies on Tether's reserves; Dai uses overcollateralization. Stablecoins are essential infrastructure for on-chain commerce, lending, and arbitrage.
 
 ## The 2026 Token Landscape
 

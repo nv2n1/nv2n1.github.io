@@ -10,7 +10,7 @@ canonical: /how-to-automatically-fill-a-batch-of-data-to-the-pdf-form/
 url: /how-to-automatically-fill-a-batch-of-data-to-the-pdf-form/
 ---
 
-When you need to populate PDF forms with large datasets, manual entry becomes impractical. Scripting this process saves time and eliminates human error. Here’s how to automate PDF form filling using Python.
+When you need to populate PDF forms with large datasets, manual entry becomes impractical. Scripting this process saves time and eliminates human error. Here's how to automate PDF form filling using Python.
 
 ## Understanding PDF Form Filling
 
@@ -19,18 +19,18 @@ PDF forms contain field names that can be programmatically populated. The proces
 1.  Identifying field names in your PDF form
 2.  Preparing your data source
 3.  Generating filled PDFs for each record
-4.  Optionally flattening forms so fields can’t be edited
+4.  Optionally flattening forms so fields can't be edited
 
 ## Method 1: Using pdfrw and reportlab
 
-The modern approach uses `pdfrw`, which is actively maintained and works with current Python versions. It’s more reliable than legacy tools.
+The modern approach uses `pdfrw`, which is actively maintained and works with current Python versions. It's more reliable than legacy tools.
 
 First, install the required packages:
 
 ``` bash
 pip install pdfrw reportlab
 ```bash
-Here’s a practical example:
+Here's a practical example:
 
 ``` python
 #!/usr/bin/env python3

@@ -868,7 +868,7 @@ mount --make-unbindable /foo</pre>
 <p> <code>nfs_export=</code>{<code>on</code>|<code>off</code>}</p>
 <dl>
 <dd>When the underlying filesystems supports NFS export and the &quot;nfs_export&quot; feature is enabled, an overlay filesystem may be exported to NFS. </dd>
-<p> With the “nfs_export” feature, on copy_up of any lower object, an index entry is created under the index directory. The index entry name is the hexadecimal representation of the copy up origin file handle. For a non-directory object, the index entry is a hard link to the upper inode. For a directory object, the index entry has an extended attribute &quot;{<code>trusted</code>|<code>user</code>}.overlay.upper&quot; with an encoded file handle of the upper directory inode. </p>
+<p> With the "nfs_export" feature, on copy_up of any lower object, an index entry is created under the index directory. The index entry name is the hexadecimal representation of the copy up origin file handle. For a non-directory object, the index entry is a hard link to the upper inode. For a directory object, the index entry has an extended attribute &quot;{<code>trusted</code>|<code>user</code>}.overlay.upper&quot; with an encoded file handle of the upper directory inode. </p>
 <p> When encoding a file handle from an overlay filesystem object, the following rules apply</p>
 <dl>
 <dd>
@@ -922,7 +922,7 @@ mount --make-unbindable /foo</pre>
 <dl>
 <dd>Volatile mounts are not guaranteed to survive a crash. It is strongly recommended that volatile mounts are only used if data written to the overlay can be recreated without significant effort. </dd>
 <p> The advantage of mounting with the &quot;volatile&quot; option is that all forms of sync calls to the upper filesystem are omitted. </p>
-<p> In order to avoid a giving a false sense of safety, the syncfs (and fsync) semantics of volatile mounts are slightly different than that of the rest of VFS. If any writeback error occurs on the upperdir’s filesystem after a volatile mount takes place, all sync functions will return an error. Once this condition is reached, the filesystem will not recover, and every subsequent sync call will return an error, even if the upperdir has not experience a new error since the last sync call. </p>
+<p> In order to avoid a giving a false sense of safety, the syncfs (and fsync) semantics of volatile mounts are slightly different than that of the rest of VFS. If any writeback error occurs on the upperdir's filesystem after a volatile mount takes place, all sync functions will return an error. Once this condition is reached, the filesystem will not recover, and every subsequent sync call will return an error, even if the upperdir has not experience a new error since the last sync call. </p>
 <p> When overlay is mounted with &quot;volatile&quot; option, the directory &quot;$workdir/work/incompat/volatile&quot; is created. During next mount, overlay checks for this directory and refuses to mount if present. This is a strong indicator that user should throw away upper and work directories and create fresh one. In very limited cases where the user knows that the system has not crashed and contents of upperdir are intact, The &quot;volatile&quot; directory can be removed.</dl>
 <h3>Mount options for reiserfs</h3>
 <p>Reiserfs is a journaling filesystem. </p>

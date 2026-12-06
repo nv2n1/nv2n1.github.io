@@ -10,13 +10,13 @@ canonical: /how-to-use-ibus-for-inputting-chinese-in-cinnamon-on-fedora/
 url: /how-to-use-ibus-for-inputting-chinese-in-cinnamon-on-fedora/
 ---
 
-By default, ibus isn’t automatically started on Fedora with Cinnamon. You might try launching the daemon manually:
+By default, ibus isn't automatically started on Fedora with Cinnamon. You might try launching the daemon manually:
 
 ``` bash
 ibus-daemon
 ```
 
-This starts the ibus service and adds an icon to your system tray, but you’ll find that Chinese input doesn’t work even when enabled through the tray icon. The missing piece is integration with Cinnamon’s input method framework.
+This starts the ibus service and adds an icon to your system tray, but you'll find that Chinese input doesn't work even when enabled through the tray icon. The missing piece is integration with Cinnamon's input method framework.
 
 ## Install the required integration package
 
@@ -26,7 +26,7 @@ You need the `imsettings-cinnamon` package to bridge ibus and Cinnamon:
 sudo dnf install imsettings-cinnamon
 ```
 
-Use `dnf` instead of the older `yum` command: it’s the current package manager on Fedora.
+Use `dnf` instead of the older `yum` command: it's the current package manager on Fedora.
 
 ## Configure ibus as your input method
 
@@ -36,7 +36,7 @@ After installation, open the input method chooser:
 im-chooser
 ```
 
-This launches a GUI dialog where you can select “Use IBus” as your input method framework. Cinnamon will now properly integrate with ibus, allowing you to switch between input methods and actually type in Chinese.
+This launches a GUI dialog where you can select "Use IBus" as your input method framework. Cinnamon will now properly integrate with ibus, allowing you to switch between input methods and actually type in Chinese.
 
 ## Verify your setup
 
@@ -82,11 +82,11 @@ The Preferences window lets you configure which input methods appear in your tra
 
 ## Troubleshooting
 
-If ibus input still doesn’t work after configuration:
+If ibus input still doesn't work after configuration:
 
 - Verify `im-chooser` is set to IBus, not another framework like fcitx
 - Check that your Cinnamon session has access to ibus through `ibus version`
-- Make sure you’re using an application that respects the input method (some Electron apps or older GTK2 applications may have issues)
+- Make sure you're using an application that respects the input method (some Electron apps or older GTK2 applications may have issues)
 - Check the ibus log for errors: `journalctl --user -u ibus.service`
 
 If you see permission errors, ensure your user is in the right groups or restart the ibus service with your user context.

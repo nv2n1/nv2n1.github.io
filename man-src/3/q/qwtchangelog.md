@@ -4,7 +4,7 @@ name: "qwtchangelog"
 section: "3"
 letter: "q"
 url: "/docs/linux/man/3-qwtchangelog/"
-description: "qwtchangelog – What’s new in Qwt 6.1"
+description: "qwtchangelog – What's new in Qwt 6.1"
 ---
 
 <p>qwtchangelog &#8211; What&#8217;s new in Qwt 6.1</p>

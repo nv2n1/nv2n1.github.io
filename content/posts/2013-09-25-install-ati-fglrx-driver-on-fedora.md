@@ -10,7 +10,7 @@ canonical: /install-ati-fglrx-driver-on-fedora/
 url: /install-ati-fglrx-driver-on-fedora/
 ---
 
-The proprietary fglrx driver reached end-of-life in 2015 and is incompatible with current Fedora releases. For modern AMD GPUs, use AMDGPU: AMD’s actively maintained open-source driver that supports Wayland, current kernel versions, and both desktop and compute workloads.
+The proprietary fglrx driver reached end-of-life in 2015 and is incompatible with current Fedora releases. For modern AMD GPUs, use AMDGPU: AMD's actively maintained open-source driver that supports Wayland, current kernel versions, and both desktop and compute workloads.
 
 ## GPU Compatibility
 
@@ -24,7 +24,7 @@ The proprietary fglrx driver reached end-of-life in 2015 and is incompatible wit
 
 ### Enable RPM Fusion Repositories
 
-AMDGPU packages are available in RPM Fusion’s free and nonfree repositories:
+AMDGPU packages are available in RPM Fusion's free and nonfree repositories:
 
 ``` bash
 sudo dnf install https://mirrors.rpmfusion.org/free/fedora/rpmfusion-free-release-$(rpm -E %fedora).noarch.rpm
@@ -155,7 +155,7 @@ journalctl -xe | grep -i amdgpu
 journalctl -b -p err
 ```
 
-If Xorg isn’t installed or you’re on Wayland, check the Wayland compositor logs (GNOME and KDE log to journalctl).
+If Xorg isn't installed or you're on Wayland, check the Wayland compositor logs (GNOME and KDE log to journalctl).
 
 ### DKMS Kernel Module Build Failure
 
@@ -200,7 +200,7 @@ GNOME compositing is enabled by default. For KDE Plasma, ensure compositing is e
 
 1.  Open System Settings
 2.  Go to Workspace Behavior → Screen Locking
-3.  Ensure “Block compositing when windows are maximized” is disabled
+3.  Ensure "Block compositing when windows are maximized" is disabled
 
 ### Vulkan Not Detected
 
@@ -231,7 +231,7 @@ The GPU automatically throttles when approaching ~85°C. Ensure:
 - Case has adequate ventilation
 - Dust filters are clean
 - GPU fans spin freely
-- Thermal paste on the GPU heatsink isn’t degraded
+- Thermal paste on the GPU heatsink isn't degraded
 
 If temperatures exceed 95°C consistently, check for dust buildup or insufficient airflow.
 
@@ -267,7 +267,7 @@ lspci | grep -i radeon
 lsmod | grep radeon
 ```
 
-No additional installation is needed. The module loads automatically at boot. Basic 3D acceleration works out-of-the-box, though performance and feature support are limited. For better performance and modern features, install AMDGPU instead: it’s backward compatible with GCN-era cards.
+No additional installation is needed. The module loads automatically at boot. Basic 3D acceleration works out-of-the-box, though performance and feature support are limited. For better performance and modern features, install AMDGPU instead: it's backward compatible with GCN-era cards.
 
 ## Why Not fglrx?
 

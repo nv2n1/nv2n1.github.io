@@ -72,7 +72,7 @@ description: "perlrequick – Perl regular expressions quick start"
     ;<br/>
 #matches</p>
 <p> In the last regex, the forward slash <tt>'/'</tt> is also backslashed, because it is used to delimit the regex. </p>
-<p> Most of the metacharacters aren&#8217;t always special, and other characters (such as the ones delimitting the pattern) become special under various circumstances. This can be confusing and lead to unexpected results. <tt>&quot;use re 'strict'&quot;</tt> can notify you of potential pitfalls. </p>
+<p> Most of the metacharacters aren&#8217;t always special, and other characters (such as the ones delimitting the pattern) become special under various circumstances. This can be confusing and lead to unexpected results. <tt>&quot;use re 'strict'&quot;</tt> can notify you of potential pitfalls. </p>
 <p> Non-printable ASCII characters are represented by <code>escape sequences</code>. Common examples are <tt>&quot;	&quot;</tt> for a tab, <tt>&quot;
 &quot;</tt> for a newline, and <tt>&quot;
 &quot;</tt> for a carriage return. Arbitrary bytes are represented by octal escape sequences, e.g., <tt>&quot;&quot;</tt>, or hexadecimal escape sequences, e.g., <tt>&quot;&quot;</tt>: </p>
@@ -180,7 +180,7 @@ here &#8216;^&#8217; is ordinary</p>
 #matches any two chars, followed by &#8216;rt&#8217; / end\./ ;<br/>
 #matches &#8216;end.&#8217; / end[.] / ;<br/>
 #same thing, matches &#8216;end.&#8217;</p>
-<p> The <code>word anchor</code>  <tt>&quot;&quot;</tt> matches a boundary between a word character and a non-word character <tt>&quot;\w\W&quot;</tt> or <tt>&quot;\W\w&quot;</tt>: </p>
+<p> The <code>word anchor</code>  <tt>&quot;&quot;</tt> matches a boundary between a word character and a non-word character <tt>&quot;\w\W&quot;</tt> or <tt>&quot;\W\w&quot;</tt>: </p>
 <p>$x = &#8220;Housecat catenates house and cat&#8221;;<br/>
 $x = ~ /cat / ;<br/>
 #matches cat in &#8216;catenates&#8217; $x = ~ / cat / ;<br/>
@@ -299,7 +299,7 @@ throw out 3 digit dates</p>
 #$word[1] = &#8216;dog&#8217;<br/>
 #$word[2] = &#8216;house&#8217;</p>
 <h3>Search and replace</h3>
-<p> Search and replace is performed using <tt>&quot;s/regex/replacement/modifiers&quot;</tt>. The <tt>&quot;replacement&quot;</tt> is a Perl double-quoted string that replaces in the string whatever is matched with the <tt>&quot;regex&quot;</tt>. The operator <tt>&quot;=~&quot;</tt> is also used here to associate a string with <tt>&quot;s///&quot;</tt>. If matching against <tt>$_</tt>, the <tt>&quot;$_ =~&quot;</tt> can be dropped. If there is a match, <tt>&quot;s///&quot;</tt> returns the number of substitutions made; otherwise it returns false. Here are a few examples: </p>
+<p> Search and replace is performed using <tt>&quot;s/regex/replacement/modifiers&quot;</tt>. The <tt>&quot;replacement&quot;</tt> is a Perl double-quoted string that replaces in the string whatever is matched with the <tt>&quot;regex&quot;</tt>. The operator <tt>&quot;=~&quot;</tt> is also used here to associate a string with <tt>&quot;s///&quot;</tt>. If matching against <tt>$_</tt>, the <tt>&quot;$_ =~&quot;</tt> can be dropped. If there is a match, <tt>&quot;s///&quot;</tt> returns the number of substitutions made; otherwise it returns false. Here are a few examples: </p>
 <p>$x = &#8220;Time to feed the cat!&#8221;;<br/>
 $x = ~s / cat / hacker / ;<br/>
 #$x contains &#8220;Time to feed the hacker!&#8221; $y = &#8220;&#8216;quoted words'&#8221;;<br/>

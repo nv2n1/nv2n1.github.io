@@ -11,7 +11,7 @@ description: "pod2text – Convert POD data to formatted ASCII text"
 <p> pod2text &#8211; Convert POD data to formatted ASCII text </p>
 <h2>SYNOPSIS</h2>
 <p> pod2text [<code>-aclostu</code>] [<code>&#8211;code</code>] [<code>&#8211;errors</code>=<i>style</i>] [<code>-i</code> <i>indent</i>]<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;[<code>-q</code> <i>quotes</i>]&nbsp;[<code>&#8211;nourls</code>]&nbsp;[<code>&#8211;stderr</code>]&nbsp;[<code>-w</code> <i>width</i>]<br/>
+&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;[<code>-q</code> <i>quotes</i>]&nbsp;[<code>&#8211;nourls</code>]&nbsp;[<code>&#8211;stderr</code>]&nbsp;[<code>-w</code> <i>width</i>]<br/>
 &nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;[<i>input</i>&nbsp;[<i>output</i>&nbsp;&#8230;]] </p>
 <p> pod2text <code>-h</code></p>
 <h2>DESCRIPTION</h2>

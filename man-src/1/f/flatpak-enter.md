@@ -5,7 +5,7 @@ name: "flatpak-enter"
 section: "1"
 letter: "f"
 url: "/docs/linux/man/1-flatpak-enter/"
-description: "flatpak-enter – Enter an application or runtime’s sandbox"
+description: "flatpak-enter – Enter an application or runtime's sandbox"
 ---
 
 <p> flatpak-enter &#8211; Enter an application or runtime&#8217;s sandbox </p>

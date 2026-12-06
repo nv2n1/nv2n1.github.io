@@ -57,7 +57,7 @@ Common standard errors:
 
 ### Checking Exit Codes in Bash
 
-Capture the last command’s exit code with `$?`:
+Capture the last command's exit code with `$?`:
 
 ``` bash
 some_command
@@ -245,7 +245,7 @@ Note: `GetLastError()` is thread-local and gets cleared by many operations, so c
 
 When writing portable applications:
 
-1.  **Don’t assume error codes match**: EACCES (13 on Unix) is `ERROR_ACCESS_DENIED` (5 on Windows)
+1.  **Don't assume error codes match**: EACCES (13 on Unix) is `ERROR_ACCESS_DENIED` (5 on Windows)
 2.  **Test on both platforms**: error handling logic may differ significantly
 3.  **Use wrapper libraries**: Boost.System (C++), `errno` module (Python), or custom abstraction layers normalize error codes
 4.  **Document platform-specific behavior**: if your code handles errors differently on each platform, make it explicit

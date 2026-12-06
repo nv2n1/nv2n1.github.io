@@ -107,7 +107,7 @@ DISPLAY=:0 cinnamon &
 
 ## Systemd target vs runlevel
 
-Modern Linux (including recent Mint releases) uses `systemd` targets instead of runlevels. Console mode corresponds to `multi-user.target` rather than the older “runlevel 3” concept. You can also switch targets on the fly:
+Modern Linux (including recent Mint releases) uses `systemd` targets instead of runlevels. Console mode corresponds to `multi-user.target` rather than the older "runlevel 3" concept. You can also switch targets on the fly:
 
 ``` bash
 sudo systemctl isolate multi-user.target    # Switch to console
@@ -121,7 +121,7 @@ sudo systemctl set-default multi-user.target
 sudo systemctl set-default graphical.target  # To revert
 ```
 
-Method 1 (GRUB parameter) is usually preferred because it’s reversible and doesn’t require reinstalling packages.
+Method 1 (GRUB parameter) is usually preferred because it's reversible and doesn't require reinstalling packages.
 
 ## Troubleshooting Common Issues
 

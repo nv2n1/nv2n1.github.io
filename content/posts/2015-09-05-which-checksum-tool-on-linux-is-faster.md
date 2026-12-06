@@ -10,7 +10,7 @@ canonical: /which-checksum-tool-on-linux-is-faster/
 url: /which-checksum-tool-on-linux-is-faster/
 ---
 
-When verifying file integrity on Linux, you’ll typically reach for one of several checksum utilities. A natural question: which one is fastest? The answer depends heavily on whether I/O or CPU is your bottleneck; see [Measuring SSD performance](/common-ssd-read-write-throughput/) to find out which side you are on.
+When verifying file integrity on Linux, you'll typically reach for one of several checksum utilities. A natural question: which one is fastest? The answer depends heavily on whether I/O or CPU is your bottleneck; see [Measuring SSD performance](/common-ssd-read-write-throughput/) to find out which side you are on.
 
 ## Disk I/O Dominates on Most Systems
 
@@ -96,9 +96,9 @@ In CPU-limited scenarios (3GB of RAM disk data):
 
 ## Algorithm Security Properties
 
-When choosing a checksum tool, speed shouldn’t be your primary concern. Security properties matter more:
+When choosing a checksum tool, speed shouldn't be your primary concern. Security properties matter more:
 
-- **MD5**: Cryptographically broken. Vulnerable to collision attacks. Don’t use for integrity verification of untrusted sources.
+- **MD5**: Cryptographically broken. Vulnerable to collision attacks. Don't use for integrity verification of untrusted sources.
 - **SHA-1**: Theoretically broken. Still useful for non-adversarial integrity checks, but avoid for security-sensitive work.
 - **SHA-256**: Industry standard. No known practical attacks. Good choice for most scenarios.
 - **BLAKE2b/BLAKE3**: Modern, fast, and cryptographically secure. Excellent for new projects and high-performance requirements.
@@ -157,15 +157,15 @@ $ sha256sum -c SHA256SUMS --ignore-missing
 
 ## When Speed Actually Matters
 
-If you’re computing checksums on multi-terabyte datasets frequently:
+If you're computing checksums on multi-terabyte datasets frequently:
 
 **Upgrade your storage first.** Move from spinning disk to NVMe. This provides 5-10x performance gains and typically costs less than the salary time spent optimizing code.
 
 **Use parallel processing.** Leverage multiple CPU cores for independent files. The `parallel` command or GNU `xargs -P` scales naturally.
 
-**Choose BLAKE2b or BLAKE3.** These provide 2-3x better throughput than SHA-256 on modern CPUs without sacrificing cryptographic security. BLAKE3 is particularly attractive for new projects: it’s even faster than BLAKE2b and supports parallel hashing of large files.
+**Choose BLAKE2b or BLAKE3.** These provide 2-3x better throughput than SHA-256 on modern CPUs without sacrificing cryptographic security. BLAKE3 is particularly attractive for new projects: it's even faster than BLAKE2b and supports parallel hashing of large files.
 
-For very large single files on modern NVMe, consider BLAKE3’s native parallel mode:
+For very large single files on modern NVMe, consider BLAKE3's native parallel mode:
 
 ``` bash
 $ b3sum largefile.bin  # Uses all CPU cores automatically

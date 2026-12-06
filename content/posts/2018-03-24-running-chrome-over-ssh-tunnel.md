@@ -10,11 +10,11 @@ canonical: /running-chrome-over-ssh-tunnel/
 url: /running-chrome-over-ssh-tunnel/
 ---
 
-X11 forwarding lets you run Chrome on a remote host and display it on your local machine. It’s quick to set up for occasional use, but for regular work or modern Linux systems, you’ll want to know when to use alternatives.
+X11 forwarding lets you run Chrome on a remote host and display it on your local machine. It's quick to set up for occasional use, but for regular work or modern Linux systems, you'll want to know when to use alternatives.
 
 ## Basic X11 Forwarding
 
-The simplest approach uses SSH’s X11 forwarding:
+The simplest approach uses SSH's X11 forwarding:
 
 ``` bash
 ssh -X username@remote_host
@@ -78,11 +78,11 @@ chromium-browser --headless --disable-gpu --screenshot https://example.com
 
 ## Better Alternatives for Most Use Cases
 
-X11 forwarding works but isn’t always the right tool. Consider these first:
+X11 forwarding works but isn't always the right tool. Consider these first:
 
 ### SSH Port Forwarding (Best for Web Services)
 
-If you’re accessing internal web services, port forwarding is far more efficient:
+If you're accessing internal web services, port forwarding is far more efficient:
 
 ``` bash
 ssh -L 8080:internal-service:80 username@remote_host
@@ -106,13 +106,13 @@ For long sessions where you need a persistent desktop, VNC or RDP handles networ
 
 ## Wayland Incompatibility
 
-Modern Linux distributions increasingly use Wayland instead of X11, which doesn’t support X11 forwarding. Check your session type:
+Modern Linux distributions increasingly use Wayland instead of X11, which doesn't support X11 forwarding. Check your session type:
 
 ``` bash
 echo $XDG_SESSION_TYPE
 ```
 
-If you see “wayland”, you have options:
+If you see "wayland", you have options:
 
 - Switch to an X11 session at login
 - Use VNC or RDP instead
@@ -120,7 +120,7 @@ If you see “wayland”, you have options:
 
 ## Troubleshooting X11 Forwarding
 
-**“Cannot connect to display” error**: Verify X11 forwarding is enabled on the remote server. Check `/etc/ssh/sshd_config`:
+**"Cannot connect to display" error**: Verify X11 forwarding is enabled on the remote server. Check `/etc/ssh/sshd_config`:
 
     X11Forwarding yes
 

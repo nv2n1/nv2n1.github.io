@@ -10,7 +10,7 @@ canonical: /set-up-ssh-server-on-windows-xp/
 url: /set-up-ssh-server-on-windows-xp/
 ---
 
-Running an SSH server on Windows enables remote administration, port forwarding, and integration with Unix-like workflows. Modern Windows provides native OpenSSH support that’s far superior to legacy third-party solutions.
+Running an SSH server on Windows enables remote administration, port forwarding, and integration with Unix-like workflows. Modern Windows provides native OpenSSH support that's far superior to legacy third-party solutions.
 
 ## Installation
 
@@ -19,8 +19,8 @@ Windows 10 (build 1809+), Windows 11, and Windows Server 2019+ include OpenSSH a
 **Via Settings:**
 
 1.  Open Settings → System → Optional features
-2.  Click “Add an optional feature”
-3.  Search for “OpenSSH Server”
+2.  Click "Add an optional feature"
+3.  Search for "OpenSSH Server"
 4.  Click Install
 
 **Via PowerShell (as Administrator):**
@@ -38,7 +38,7 @@ Set-Service -Name sshd -StartupType Automatic
 Start-Service -Name sshd
 ```
 
-Verify it’s running:
+Verify it's running:
 
 ``` powershell
 Get-Service sshd
@@ -105,7 +105,7 @@ netstat -ano | findstr :22
 
 ## Key-Based Authentication
 
-**On your client machine, generate an Ed25519 key pair (if you don’t have one):**
+**On your client machine, generate an Ed25519 key pair (if you don't have one):**
 
 ``` bash
 ssh-keygen -t ed25519 -C "your-email@example.com"

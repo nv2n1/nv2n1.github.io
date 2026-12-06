@@ -99,7 +99,7 @@ Or check both persistent and transient settings:
 hostnamectl
 ```
 
-Check that your system’s DNS resolves correctly:
+Check that your system's DNS resolves correctly:
 
 ``` bash
 getent hosts $(hostname)
@@ -107,9 +107,9 @@ getent hosts $(hostname)
 
 ## Troubleshooting
 
-**Changes didn’t persist after reboot?**
+**Changes didn't persist after reboot?**
 
-- Ensure you’re using `hostnamectl` or properly edited both `/etc/hostname` and `/etc/hosts`
+- Ensure you're using `hostnamectl` or properly edited both `/etc/hostname` and `/etc/hosts`
 - Check that the file was saved correctly (no extra spaces or lines)
 
 **Network services still showing old hostname?**

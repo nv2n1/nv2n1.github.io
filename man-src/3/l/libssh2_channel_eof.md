@@ -5,7 +5,7 @@ name: "libssh2_channel_eof"
 section: "3"
 letter: "l"
 url: "/docs/linux/man/3-libssh2_channel_eof/"
-description: "libssh2_channel_eof – check a channel’s EOF status"
+description: "libssh2_channel_eof – check a channel's EOF status"
 ---
 
 <p> libssh2_channel_eof &#8211; check a channel&#8217;s EOF status</p>

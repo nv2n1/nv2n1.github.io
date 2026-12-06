@@ -43,7 +43,7 @@ Breaking this down:
 
 - `dbus-launch`: Starts a new D-Bus session. Firefox needs this for proper communication with system services. The `export $(...)` syntax captures and exports the D-Bus environment variables.
 - `NSS_USE_SHARED_DB=1`: Allows the Network Security Services library to use shared databases instead of per-process copies, reducing lock contention.
-- `-no-remote`: Prevents Firefox from attempting to communicate with an existing Firefox instance, avoiding “Firefox is already running but not responding” errors.
+- `-no-remote`: Prevents Firefox from attempting to communicate with an existing Firefox instance, avoiding "Firefox is already running but not responding" errors.
 
 ## Performance and Connection Optimization
 
@@ -68,7 +68,7 @@ Then simply `ssh remotehost` for subsequent connections that reuse the tunnel.
 
 ## Troubleshooting
 
-**Firefox won’t start or crashes immediately:**
+**Firefox won't start or crashes immediately:**
 Verify X11 forwarding is working with a simpler test:
 
 ``` bash
@@ -81,7 +81,7 @@ If that fails, check your X server is accessible. On the remote host, verify `$D
 echo $DISPLAY
 ```
 
-You should see something like `localhost:10.0`. If it’s unset, X11 forwarding failed.
+You should see something like `localhost:10.0`. If it's unset, X11 forwarding failed.
 
 **Permission denied errors:**
 X11 socket permissions can cause issues. Run:
@@ -107,7 +107,7 @@ firefox -no-remote -profile /tmp/firefox-profile-$USER &
 
 ## Wayland Considerations
 
-If your local system uses Wayland instead of X11, X11 forwarding won’t work directly. Some options:
+If your local system uses Wayland instead of X11, X11 forwarding won't work directly. Some options:
 
 - Use Xwayland compatibility layer (available on most Wayland desktops)
 - Forward to a nested Xvfb/Xephyr server and use VNC
@@ -117,7 +117,7 @@ If your local system uses Wayland instead of X11, X11 forwarding won’t work di
 
 - Limit X11 forwarding to trusted networks. Untrusted X11 access can expose keystrokes and window contents.
 - Use `-X` (trusted) only with hosts you control; prefer `-x` (untrusted) for shared or public systems.
-- Close X11 forwarding sessions when finished. Don’t leave persistent tunnels open unnecessarily.
+- Close X11 forwarding sessions when finished. Don't leave persistent tunnels open unnecessarily.
 
 ## 2026 Comprehensive Guide: Best Practices
 

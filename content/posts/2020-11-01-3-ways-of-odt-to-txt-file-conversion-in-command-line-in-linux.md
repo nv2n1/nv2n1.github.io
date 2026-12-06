@@ -10,11 +10,11 @@ canonical: /3-ways-of-odt-to-txt-file-conversion-in-command-line-in-linux/
 url: /3-ways-of-odt-to-txt-file-conversion-in-command-line-in-linux/
 ---
 
-ODT files often contain formatting that you don’t need. Whether you’re archiving content, preparing text for further processing, or just need readability without markup, converting to plain text is straightforward. Here are the practical approaches and their tradeoffs.
+ODT files often contain formatting that you don't need. Whether you're archiving content, preparing text for further processing, or just need readability without markup, converting to plain text is straightforward. Here are the practical approaches and their tradeoffs.
 
 ## LibreOffice Conversion
 
-LibreOffice’s `--convert-to` flag handles ODT natively:
+LibreOffice's `--convert-to` flag handles ODT natively:
 
 ``` bash
 libreoffice --headless --convert-to txt input.odt
@@ -161,10 +161,10 @@ done
 
 ## Choosing the Right Tool
 
-- **LibreOffice**: When you need exact spacing preservation and don’t need any formatting hints. Reliable but loses all markup information.
+- **LibreOffice**: When you need exact spacing preservation and don't need any formatting hints. Reliable but loses all markup information.
 - **Pandoc plain**: When formatting hints are useful but you want minimal markup. Better for documents with emphasized text.
 - **Pandoc Markdown**: When you might convert back to formatted output or need structure preserved. Markdown is readable and editable.
 
-For complex documents with extensive code, combine approaches: extract code blocks from LibreOffice’s output to fix formatting issues, then manually integrate into Pandoc’s Markdown version for the best result.
+For complex documents with extensive code, combine approaches: extract code blocks from LibreOffice's output to fix formatting issues, then manually integrate into Pandoc's Markdown version for the best result.
 
-Both tools handle large ODT files efficiently. Choose based on your workflow: if you’re archiving, Markdown preserves more information. If you’re extracting text for processing, plain text from LibreOffice avoids formatting noise.
+Both tools handle large ODT files efficiently. Choose based on your workflow: if you're archiving, Markdown preserves more information. If you're extracting text for processing, plain text from LibreOffice avoids formatting noise.

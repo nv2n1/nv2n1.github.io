@@ -5,7 +5,7 @@ name: "euare-instanceprofilegetattributes"
 section: "1"
 letter: "e"
 url: "/docs/linux/man/1-euare-instanceprofilegetattributes/"
-description: "euare-instanceprofilegetattributes – Display an instance profile’s ARN and GUID"
+description: "euare-instanceprofilegetattributes – Display an instance profile's ARN and GUID"
 ---
 
 <p> euare-instanceprofilegetattributes &#8211; Display an instance profile&#8217;s ARN and GUID</p>

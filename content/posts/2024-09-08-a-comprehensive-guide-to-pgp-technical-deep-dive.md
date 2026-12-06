@@ -14,19 +14,19 @@ PGP combines symmetric and asymmetric encryption to achieve both speed and secur
 
 **Symmetric Encryption**: The message itself is encrypted using a random session key with an algorithm like AES-256. This is computationally fast for large files.
 
-**Asymmetric Encryption**: The session key is then encrypted with the recipient’s public key using [RSA](/how-to-generate-a-pair-of-rsa-private-and-public-key-in-linux/) or [ECC](/generating-ecdsa-keys-using-openssl-in-linux/). Only the holder of the corresponding private key can decrypt it.
+**Asymmetric Encryption**: The session key is then encrypted with the recipient's public key using [RSA](/how-to-generate-a-pair-of-rsa-private-and-public-key-in-linux/) or [ECC](/generating-ecdsa-keys-using-openssl-in-linux/). Only the holder of the corresponding private key can decrypt it.
 
 **Digital Signatures**: You sign a message with your private key, producing a signature that others verify using your public key. This proves authenticity and non-repudiation: the signer cannot later deny signing the message.
 
 ## The Web of Trust vs. Public Key Infrastructure
 
-PGP’s “Web of Trust” model decentralizes identity verification. Instead of relying on a certificate authority (CA) to vouch for you, users directly sign each other’s keys at key signing parties or online. When you trust someone’s key and they’ve signed others’ keys, you transitively trust those keys too.
+PGP's "Web of Trust" model decentralizes identity verification. Instead of relying on a certificate authority (CA) to vouch for you, users directly sign each other's keys at key signing parties or online. When you trust someone's key and they've signed others' keys, you transitively trust those keys too.
 
 This differs from X.509 PKI (used in HTTPS), where a centralized CA issues and revokes certificates. The Web of Trust requires more effort to bootstrap but offers resilience against CA compromise. In practice, most PGP users now verify fingerprints out of band or use a verified key directory such as keys.openpgp.org rather than building deep webs.
 
 ## Modern GnuPG Workflow
 
-GnuPG (GPG) is the FOSS implementation of PGP and remains the standard tool. Here’s a practical setup:
+GnuPG (GPG) is the FOSS implementation of PGP and remains the standard tool. Here's a practical setup:
 
 **Generate a key pair**:
 
@@ -63,7 +63,7 @@ This creates `document.txt.gpg`.
 gpg --decrypt document.txt.gpg
 ```
 
-GPG automatically verifies the signature and displays the signer’s information.
+GPG automatically verifies the signature and displays the signer's information.
 
 **Sign code commits** (essential for developers):
 
@@ -139,6 +139,6 @@ minisign -Sm document.txt
 minisign -Vm document.txt -P pubkey
 ```
 
-**TweetNaCl.js and libsodium**: Cryptographic libraries for developers who want fine-grained control without PGP’s legacy overhead.
+**TweetNaCl.js and libsodium**: Cryptographic libraries for developers who want fine-grained control without PGP's legacy overhead.
 
-Age and Minisign are simpler and less error-prone for file encryption, but they lack PGP’s Web of Trust and are not suitable for email. Choose based on your threat model: if you need decentralized identity verification and asynchronous communication, PGP is still the right answer.
+Age and Minisign are simpler and less error-prone for file encryption, but they lack PGP's Web of Trust and are not suitable for email. Choose based on your threat model: if you need decentralized identity verification and asynchronous communication, PGP is still the right answer.

@@ -10,11 +10,11 @@ canonical: /how-to-make-chrome-on-iphone-ios-accept-self-assigned-ssl-keys-fir-w
 url: /how-to-make-chrome-on-iphone-ios-accept-self-assigned-ssl-keys-fir-websites/
 ---
 
-Chrome on iOS has a fundamental limitation: it cannot accept self-signed SSL certificates or custom Certificate Authorities (CAs) because iOS restricts all browsers to use the system’s certificate validation. Unlike desktop Chrome, you cannot bypass this through browser settings.
+Chrome on iOS has a fundamental limitation: it cannot accept self-signed SSL certificates or custom Certificate Authorities (CAs) because iOS restricts all browsers to use the system's certificate validation. Unlike desktop Chrome, you cannot bypass this through browser settings.
 
 ## Why This Limitation Exists
 
-iOS enforces strict security policies where all apps (including Chrome, Safari, and Firefox) must use Apple’s certificate validation framework. This means the browser can only trust certificates signed by CAs already installed in the iOS system keychain. Self-signed certificates and internal CAs will always be rejected at the system level, regardless of the app you’re using.
+iOS enforces strict security policies where all apps (including Chrome, Safari, and Firefox) must use Apple's certificate validation framework. This means the browser can only trust certificates signed by CAs already installed in the iOS system keychain. Self-signed certificates and internal CAs will always be rejected at the system level, regardless of the app you're using.
 
 ## Practical Solutions
 
@@ -29,7 +29,7 @@ The only native iOS browser that allows manual certificate trust is Safari. You 
 5.  Install the certificate
 6.  Enable trust in **Settings \> General \> About \> Certificate Trust Settings**
 
-Safari will then accept sites using that certificate. However, Chrome still won’t accept it due to iOS restrictions.
+Safari will then accept sites using that certificate. However, Chrome still won't accept it due to iOS restrictions.
 
 **Proxy Through a Local HTTPS Bridge**
 
@@ -43,31 +43,31 @@ This is cumbersome for development but technically viable.
 
 **Use a Development Server with a Proper Certificate**
 
-For testing purposes, obtain a free certificate from **Let’s Encrypt** that’s valid for your domain. This works on all browsers:
+For testing purposes, obtain a free certificate from **Let's Encrypt** that's valid for your domain. This works on all browsers:
 
 ``` bash
 certbot certonly --standalone -d yourdomain.local
 ```
 
-Point your test domain to your server’s IP using `/etc/hosts` on your development machine or a local DNS server.
+Point your test domain to your server's IP using `/etc/hosts` on your development machine or a local DNS server.
 
 **Switch to Desktop Development**
 
 For serious development against self-signed certificates, use desktop Chrome where you can explicitly allow certificate errors. Test on desktop first, then deploy to production with proper certificates.
 
-## Why Self-Signed Certificates Shouldn’t Be Used in Production
+## Why Self-Signed Certificates Shouldn't Be Used in Production
 
-Self-signed certificates provide no protection against MITM attacks and don’t scale for real users. They’re only appropriate for:
+Self-signed certificates provide no protection against MITM attacks and don't scale for real users. They're only appropriate for:
 
 - Local development on your own machine
 - Internal testing environments isolated from untrusted networks
 - Learning SSL/TLS concepts
 
-For any application accessible over networks you don’t fully control, use Let’s Encrypt (free) or a commercial CA.
+For any application accessible over networks you don't fully control, use Let's Encrypt (free) or a commercial CA.
 
 ## Bottom Line
 
-There is no way to make Chrome on iOS accept self-signed certificates. Your options are to use Safari with manual CA installation, use a development machine for testing, or switch to production-grade certificates. If you’re testing against a real server with self-signed certs, handle certificate validation in your application code rather than trying to work around browser restrictions.
+There is no way to make Chrome on iOS accept self-signed certificates. Your options are to use Safari with manual CA installation, use a development machine for testing, or switch to production-grade certificates. If you're testing against a real server with self-signed certs, handle certificate validation in your application code rather than trying to work around browser restrictions.
 
 ## 2026 Comprehensive Guide: Best Practices
 

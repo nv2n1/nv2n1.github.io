@@ -5,7 +5,7 @@ name: "kbookmarkmerger"
 section: "1"
 letter: "k"
 url: "/docs/linux/man/1-kbookmarkmerger/"
-description: "kbookmarkmerger – A program for merging a given set of bookmarks into the user’s list of bookmarks."
+description: "kbookmarkmerger – A program for merging a given set of bookmarks into the user's list of bookmarks."
 ---
 
 <p> kbookmarkmerger &#8211; A program for merging a given set of bookmarks into the user&#8217;s list of bookmarks. </p>

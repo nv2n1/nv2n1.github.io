@@ -20,7 +20,7 @@ The `iptables-persistent` package automatically saves and restores your firewall
 sudo apt install iptables-persistent
 ```
 
-During installation, you’ll be prompted to save current IPv4 and IPv6 rules. Answer “Yes” to both if you have existing rules you want to preserve.
+During installation, you'll be prompted to save current IPv4 and IPv6 rules. Answer "Yes" to both if you have existing rules you want to preserve.
 
 ## Creating and Testing Rules
 
@@ -46,7 +46,7 @@ sudo iptables -L -n -v
 
 ## Saving Rules Permanently
 
-Once you’ve tested and confirmed your rules work correctly, save them:
+Once you've tested and confirmed your rules work correctly, save them:
 
 ``` bash
 sudo iptables-save | sudo tee /etc/iptables/rules.v4
@@ -121,7 +121,7 @@ sudo systemctl restart iptables-persistent
 
 ## Troubleshooting
 
-If rules don’t persist after reboot, check that the service is enabled:
+If rules don't persist after reboot, check that the service is enabled:
 
 ``` bash
 sudo systemctl enable iptables-persistent

@@ -14,7 +14,7 @@ Moving a domain requires more than DNS changes. If you have existing traffic, ba
 
 ## Why 301 Redirects Matter
 
-A 301 (“Moved Permanently”) response tells browsers and search engines that your content has permanently moved. Users hitting the old URL get silently redirected to the new one. Search engines transfer accumulated ranking signals to the new domain rather than treating it as a duplicate or broken link.
+A 301 ("Moved Permanently") response tells browsers and search engines that your content has permanently moved. Users hitting the old URL get silently redirected to the new one. Search engines transfer accumulated ranking signals to the new domain rather than treating it as a duplicate or broken link.
 
 Other redirect codes work differently: 302 (temporary), 303 (see other), and 307 (temporary redirect) tell search engines the move might be temporary, which can harm rankings. Use 301 for permanent migrations.
 
@@ -22,7 +22,7 @@ Other redirect codes work differently: 302 (temporary), 303 (see other), and 307
 
 The .htaccess method works on Apache servers with mod_rewrite enabled. Most shared hosting providers have this set up by default.
 
-Create or edit `.htaccess` in your old domain’s root directory:
+Create or edit `.htaccess` in your old domain's root directory:
 
 ``` apache
 <IfModule mod_rewrite.c>
@@ -59,7 +59,7 @@ The `[OR]` operator allows matching multiple conditions.
 
 ### Excluding Specific Paths During Gradual Migration
 
-If you’re migrating gradually and need to keep certain paths on the old domain temporarily:
+If you're migrating gradually and need to keep certain paths on the old domain temporarily:
 
 ``` apache
 <IfModule mod_rewrite.c>
@@ -75,7 +75,7 @@ This keeps `/staging/` and `/api/` on the old domain while redirecting everythin
 
 ## Nginx Configuration
 
-On Nginx servers, .htaccess doesn’t work. Add a server block for the old domain:
+On Nginx servers, .htaccess doesn't work. Add a server block for the old domain:
 
 ``` nginx
 server {
@@ -98,12 +98,12 @@ nginx -t
 
 ## WordPress Domain Migration
 
-.htaccess and Nginx redirects handle the HTTP layer, but WordPress stores the domain in the database. You must update these entries or you’ll encounter redirect loops and mixed content issues.
+.htaccess and Nginx redirects handle the HTTP layer, but WordPress stores the domain in the database. You must update these entries or you'll encounter redirect loops and mixed content issues.
 
 WordPress stores domain references in two key options:
 
 - `siteurl`: the WordPress installation URL
-- `home`: the site’s front page URL
+- `home`: the site's front page URL
 
 Back up your database first:
 
@@ -159,10 +159,10 @@ curl -I --resolve old-domain.com:443:YOUR_IP https://old-domain.com/some-page
 
 ## Post-Migration Checklist
 
-Keep the old domain’s DNS and hosting active for at least 3–6 months after migration. Search engines need time to crawl and re-index your content. Killing the old domain too quickly results in lost traffic and ranking penalties.
+Keep the old domain's DNS and hosting active for at least 3–6 months after migration. Search engines need time to crawl and re-index your content. Killing the old domain too quickly results in lost traffic and ranking penalties.
 
 - **Monitor Google Search Console and Bing Webmaster Tools** for redirect errors and crawl issues. Add the new domain as a property and verify ownership.
-- **Set up 404 monitoring** to identify links that didn’t redirect properly (broken internal links, third-party references)
+- **Set up 404 monitoring** to identify links that didn't redirect properly (broken internal links, third-party references)
 - **Check your analytics** for traffic anomalies during the transition period. Compare traffic week-over-week to detect drops.
 - **Verify SSL certificates** are valid on both domains during the overlap period. Expired certificates break redirects.
 - **Update DNS records** for other services (email, subdomains, API endpoints) pointing to the old domain
@@ -196,4 +196,4 @@ Traffic should decline steadily over weeks as search engines and users update th
 
 ## Control Panel Alternatives
 
-Most modern hosting panels (cPanel, Plesk, DirectAdmin) provide UI-based redirects that handle the HTTP redirect configuration. These are convenient but less transparent than .htaccess or server configuration files. If you use a control panel, verify the actual redirect rules it creates via SSH to ensure they’re correct.
+Most modern hosting panels (cPanel, Plesk, DirectAdmin) provide UI-based redirects that handle the HTTP redirect configuration. These are convenient but less transparent than .htaccess or server configuration files. If you use a control panel, verify the actual redirect rules it creates via SSH to ensure they're correct.

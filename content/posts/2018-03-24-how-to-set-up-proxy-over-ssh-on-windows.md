@@ -14,12 +14,12 @@ SSH tunneling is one of the most reliable ways to create a secure proxy on Windo
 
 ## Prerequisites
 
-You’ll need:
+You'll need:
 
 - An SSH server with valid credentials
 - An SSH client (Windows 10/11 includes OpenSSH, or use PuTTY, Git Bash, or WSL)
-- The remote server’s hostname/IP and SSH port
-- A local port that isn’t already in use
+- The remote server's hostname/IP and SSH port
+- A local port that isn't already in use
 
 ## Using OpenSSH (Built-in on Windows 10+)
 
@@ -60,8 +60,8 @@ This gives you full Linux SSH capabilities with better process management.
 For Firefox:
 
 1.  Open Preferences → Network Settings
-2.  Scroll to “Proxy”
-3.  Select “Manual proxy configuration”
+2.  Scroll to "Proxy"
+3.  Select "Manual proxy configuration"
 4.  Enter `127.0.0.1` for SOCKS Host and `1080` for Port
 5.  Select SOCKS v5
 
@@ -73,7 +73,7 @@ chrome --proxy-server="socks5://127.0.0.1:1080"
 
 ### System-wide Proxy (Windows Settings)
 
-Windows doesn’t natively support SOCKS proxies at the system level. Use third-party tools like:
+Windows doesn't natively support SOCKS proxies at the system level. Use third-party tools like:
 
 - **Proxifier**: GUI application that routes any Windows traffic through a SOCKS proxy
 - **ProxyCap**: Similar functionality with detailed filtering rules
@@ -106,10 +106,10 @@ Save as `ssh-tunnel.bat` and run it. For production use, consider using a servic
 If you prefer a graphical interface:
 
 1.  Open PuTTY
-2.  Enter your remote host under “Session”
+2.  Enter your remote host under "Session"
 3.  Navigate to Connection → SSH → Tunnels
-4.  Select “Dynamic” and enter local port `1080`
-5.  Click “Add”
+4.  Select "Dynamic" and enter local port `1080`
+5.  Click "Add"
 6.  Open the connection
 7.  Configure your browser to use `127.0.0.1:1080` as SOCKS5 proxy
 
@@ -118,12 +118,12 @@ If you prefer a graphical interface:
 - **Compression**: Add `-C` flag to reduce bandwidth: `ssh -D 1080 -C username@remote-host.com`
 - **Keep-alive**: Add `-o ServerAliveInterval=60` to prevent timeout during idle periods
 - **Only use SOCKS5**: SOCKS4 lacks authentication; always use SOCKS5
-- **Verify host keys**: Always verify the remote server’s SSH fingerprint before first connection
+- **Verify host keys**: Always verify the remote server's SSH fingerprint before first connection
 - **Firewall rules**: Ensure your firewall allows outbound SSH (port 22 or custom) to the remote server
 
 ## Troubleshooting
 
-**Connection refused on localhost:1080**: Ensure the SSH tunnel is running and the port isn’t blocked by Windows Firewall.
+**Connection refused on localhost:1080**: Ensure the SSH tunnel is running and the port isn't blocked by Windows Firewall.
 
 **SSH_AUTH_FAIL**: Verify your username and password/key are correct. Test with `ssh -v username@remote-host.com` for verbose output.
 

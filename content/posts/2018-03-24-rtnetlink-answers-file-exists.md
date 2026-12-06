@@ -10,22 +10,22 @@ canonical: /rtnetlink-answers-file-exists/
 url: /rtnetlink-answers-file-exists/
 ---
 
-The “rtnetlink answers: File exists” error typically occurs when restarting network interfaces on Linux, particularly after switching from DHCP to static IP configuration. This happens because the kernel’s routing table has stale entries that conflict with the new configuration you’re trying to apply.
+The "rtnetlink answers: File exists" error typically occurs when restarting network interfaces on Linux, particularly after switching from DHCP to static IP configuration. This happens because the kernel's routing table has stale entries that conflict with the new configuration you're trying to apply.
 
 ## Why This Error Occurs
 
-When you change network settings and restart the networking service, the system attempts to add new IP addresses and routes. If old entries still exist in the kernel’s network namespace, the `rtnetlink` (routing netlink) subsystem rejects the duplicate configuration with a “File exists” error. This is the kernel’s way of preventing duplicate routes or addresses.
+When you change network settings and restart the networking service, the system attempts to add new IP addresses and routes. If old entries still exist in the kernel's network namespace, the `rtnetlink` (routing netlink) subsystem rejects the duplicate configuration with a "File exists" error. This is the kernel's way of preventing duplicate routes or addresses.
 
 ## Solution: Flush and Restart
 
-The cleanest fix is to flush the interface’s configuration before restarting networking:
+The cleanest fix is to flush the interface's configuration before restarting networking:
 
 ``` bash
 sudo ip addr flush dev eth0
 sudo systemctl restart networking
 ```
 
-If you’re on an older system still using init.d scripts:
+If you're on an older system still using init.d scripts:
 
 ``` bash
 sudo ip addr flush dev eth0
@@ -61,7 +61,7 @@ sudo netplan apply
 
 ## Debugging Network State
 
-If the error persists, inspect what’s currently configured:
+If the error persists, inspect what's currently configured:
 
 ``` bash
 ip addr show dev eth0
@@ -88,7 +88,7 @@ systemctl status NetworkManager
 systemctl status dhcpcd
 ```
 
-If either is running and you’re managing networking manually, consider disabling or masking them to avoid conflicts.
+If either is running and you're managing networking manually, consider disabling or masking them to avoid conflicts.
 
 ## Network Diagnostic Commands
 
@@ -109,7 +109,7 @@ Practice in a test environment before making changes on production systems. Keep
 
 ## 2026 Best Practices and Advanced Techniques
 
-For Fixing “rtnetlink answers: File exists” on Network Restart, understanding both the fundamentals and modern practices ensures you can work efficiently and avoid common pitfalls. This guide extends the core article with practical advice for 2026 workflows.
+For Fixing "rtnetlink answers: File exists" on Network Restart, understanding both the fundamentals and modern practices ensures you can work efficiently and avoid common pitfalls. This guide extends the core article with practical advice for 2026 workflows.
 
 ## Troubleshooting and Debugging
 

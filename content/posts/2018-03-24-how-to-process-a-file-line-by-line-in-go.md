@@ -154,13 +154,13 @@ for job := range jobs {
 ## Performance Considerations
 
 - `Scanner` is convenient but slightly slower than `Reader` for very tight loops
-- Avoid repeated string allocations; use `scanner.Bytes()` instead of `scanner.Text()` if you don’t need strings
+- Avoid repeated string allocations; use `scanner.Bytes()` instead of `scanner.Text()` if you don't need strings
 - Pre-allocate buffers when possible
 - For CSV/structured data, consider the `encoding/csv` package instead
 
 ## Error Handling
 
-Always check `scanner.Err()` after the loop, not just at each iteration. The scanner won’t report errors until after the loop ends:
+Always check `scanner.Err()` after the loop, not just at each iteration. The scanner won't report errors until after the loop ends:
 
 ``` go
 for scanner.Scan() {

@@ -5,7 +5,7 @@ name: "mono"
 section: "1"
 letter: "m"
 url: "/docs/linux/man/1-mono/"
-description: "mono – Mono’s ECMA-CLI native code generator (Just-in-Time and Ahead-of-Time)"
+description: "mono – Mono's ECMA-CLI native code generator (Just-in-Time and Ahead-of-Time)"
 ---
 
 <p> mono &#8211; Mono&#8217;s ECMA-CLI native code generator (Just-in-Time and Ahead-of-Time) </p>

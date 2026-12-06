@@ -10,7 +10,7 @@ canonical: /mmap-a-large-range-of-memory-which-is-larger-than-the-total-size-of-
 url: /mmap-a-large-range-of-memory-which-is-larger-than-the-total-size-of-physical-memory-and-swap/
 ---
 
-When you mmap() a range larger than your system’s total physical memory plus swap, the kernel normally reserves swap space to back the mapping. If that reservation would exceed available swap, mmap() fails with ENOMEM. The MAP_NORESERVE flag lets you bypass this reservation requirement.
+When you mmap() a range larger than your system's total physical memory plus swap, the kernel normally reserves swap space to back the mapping. If that reservation would exceed available swap, mmap() fails with ENOMEM. The MAP_NORESERVE flag lets you bypass this reservation requirement.
 
 ## Understanding the Default Behavior
 
@@ -24,7 +24,7 @@ The kernel enforces this through the overcommit accounting system, configurable 
 
 ## Using MAP_NORESERVE
 
-Adding MAP_NORESERVE tells the kernel to skip swap reservation for that specific mapping. This is useful for sparse allocations where you expect only a fraction of pages to be accessed, or for temporary buffers where you’re willing to risk SIGKILL if memory becomes critically constrained.
+Adding MAP_NORESERVE tells the kernel to skip swap reservation for that specific mapping. This is useful for sparse allocations where you expect only a fraction of pages to be accessed, or for temporary buffers where you're willing to risk SIGKILL if memory becomes critically constrained.
 
 ``` c
 #include <sys/mman.h>
@@ -72,11 +72,11 @@ gcc -o mmap_noreserve mmap_noreserve.c
 
 ## Important Considerations
 
-**Risk of OOM Kill**: Without swap reservation, if you actually populate the pages and memory becomes exhausted, the kernel’s OOM killer will terminate your process or others. MAP_NORESERVE doesn’t prevent OOM: it just defers the problem until pages are accessed.
+**Risk of OOM Kill**: Without swap reservation, if you actually populate the pages and memory becomes exhausted, the kernel's OOM killer will terminate your process or others. MAP_NORESERVE doesn't prevent OOM: it just defers the problem until pages are accessed.
 
 **Sparse Access Patterns**: This flag is most practical when you genuinely use only a small fraction of the mapped range. A 10TB mapping where you access 100MB of scattered pages makes sense. A 10TB mapping where you access most pages defeats the purpose.
 
-**File-Backed Mappings**: MAP_NORESERVE works with both anonymous and file-backed mappings. For files, the kernel still doesn’t reserve swap, but the file’s on-disk data is already allocated:
+**File-Backed Mappings**: MAP_NORESERVE works with both anonymous and file-backed mappings. For files, the kernel still doesn't reserve swap, but the file's on-disk data is already allocated:
 
 ``` c
 int fd = open("largefile.dat", O_RDWR);
@@ -84,7 +84,7 @@ void *addr = mmap(NULL, file_size, PROT_READ | PROT_WRITE,
                    MAP_SHARED | MAP_NORESERVE, fd, 0);
 ```
 
-**Checking System Limits**: Use `cat /proc/meminfo` to see MemAvailable and SwapFree. Check `/proc/sys/vm/max_map_count` (default 65536) if you’re creating many mappings: hitting this limit will fail mmap() regardless of memory availability.
+**Checking System Limits**: Use `cat /proc/meminfo` to see MemAvailable and SwapFree. Check `/proc/sys/vm/max_map_count` (default 65536) if you're creating many mappings: hitting this limit will fail mmap() regardless of memory availability.
 
 ## Alternative: Overcommit Settings
 
@@ -102,7 +102,7 @@ With `overcommit_memory=1`, mmap() succeeds freely without reservations, but you
 
 ## Practical Example: Sparse Ring Buffer
 
-A common use case is a ring buffer where you map far more space than you’ll use:
+A common use case is a ring buffer where you map far more space than you'll use:
 
 ``` c
 size_t buffer_size = 256UL << 20;  // 256MB actual use
@@ -118,4 +118,4 @@ This pattern is safe: only the accessed portion consumes memory.
 
 ## Summary
 
-MAP_NORESERVE is a tool for specific scenarios where you know your access pattern is sparse and you accept the OOM risk. It’s not a solution for genuinely needing terabytes of memory: it’s a way to reserve virtual address space cheaply. Use it deliberately, document why, and monitor your system for memory pressure.
+MAP_NORESERVE is a tool for specific scenarios where you know your access pattern is sparse and you accept the OOM risk. It's not a solution for genuinely needing terabytes of memory: it's a way to reserve virtual address space cheaply. Use it deliberately, document why, and monitor your system for memory pressure.

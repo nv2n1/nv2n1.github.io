@@ -4,7 +4,7 @@ name: "bls"
 section: "8"
 letter: "b"
 url: "/docs/linux/man/8-bls/"
-description: "bls – Bacula’s ‘Tape LS’"
+description: "bls – Bacula's 'Tape LS'"
 ---
 
 <p>&nbsp;<wbr>bls &#8211; Bacula&#8217;s&nbsp;<wbr>&#8216;Tape LS&#8217;</p>

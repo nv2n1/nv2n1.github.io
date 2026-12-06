@@ -4,7 +4,7 @@ name: "tk_setclass"
 section: "3"
 letter: "t"
 url: "/docs/linux/man/3-tk_setclass/"
-description: "Tk_SetClass, Tk_Class – set or retrieve a window’s class"
+description: "Tk_SetClass, Tk_Class – set or retrieve a window's class"
 ---
 
 <p>Tk_SetClass, Tk_Class &#8211; set or retrieve a window&#8217;s class </p>

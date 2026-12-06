@@ -10,7 +10,7 @@ canonical: /how-to-force-ibus-to-restart-in-gnome-3/
 url: /how-to-force-ibus-to-restart-in-gnome-3/
 ---
 
-IBus daemon restarts aren’t always straightforward in GNOME, especially since menu options have been removed. You’ll need to kill the daemon and start a fresh one.
+IBus daemon restarts aren't always straightforward in GNOME, especially since menu options have been removed. You'll need to kill the daemon and start a fresh one.
 
 ## Quick restart
 
@@ -22,7 +22,7 @@ pkill -o ibus-daemon
 
 The `-o` flag terminates only the oldest process, which is typically the main daemon (not child processes).
 
-IBus usually auto-restarts after being killed. If it doesn’t, you can start it manually:
+IBus usually auto-restarts after being killed. If it doesn't, you can start it manually:
 
 ``` bash
 ibus-daemon --replace
@@ -77,7 +77,7 @@ systemctl --user stop ibus
 systemctl --user start ibus
 ```
 
-Check if it’s enabled to auto-start:
+Check if it's enabled to auto-start:
 
 ``` bash
 systemctl --user is-enabled ibus
@@ -99,7 +99,7 @@ systemctl --user is-active ibus.service
 
 ## Clearing stale configuration and cache
 
-If IBus won’t restart or behaves unexpectedly, clear cached data:
+If IBus won't restart or behaves unexpectedly, clear cached data:
 
 ``` bash
 rm -f ~/.config/ibus/bus/*
@@ -123,18 +123,18 @@ ibus-daemon --replace
 
 ## GNOME 45+ integration issues
 
-Starting with GNOME 45, input methods are tightly integrated into Settings. If IBus restarts but your input method doesn’t appear or behave correctly:
+Starting with GNOME 45, input methods are tightly integrated into Settings. If IBus restarts but your input method doesn't appear or behave correctly:
 
 1.  Open Settings \> Keyboard \> Input Sources
 2.  Verify your input method is listed and selected
 3.  Toggle it off and on if needed
-4.  Log out and back in if changes don’t take effect
+4.  Log out and back in if changes don't take effect
 
 If a specific input method is stuck, remove it from the list and re-add it.
 
 ## Debugging persistent restart failures
 
-If IBus still won’t restart after the above steps:
+If IBus still won't restart after the above steps:
 
 1.  Check for D-Bus issues:
 
@@ -150,13 +150,13 @@ journalctl --user -u ibus -n 50
 
 3.  Try a full session logout/login rather than just restarting the daemon
 
-4.  On Wayland sessions (GNOME’s default on newer systems), some IBus features may be limited. Check which session you’re running:
+4.  On Wayland sessions (GNOME's default on newer systems), some IBus features may be limited. Check which session you're running:
 
 ``` bash
 echo $XDG_SESSION_TYPE
 ```
 
-If you’re on Wayland and experiencing input method issues, verify your input method supports Wayland or consider switching to X11.
+If you're on Wayland and experiencing input method issues, verify your input method supports Wayland or consider switching to X11.
 
 ## 2026 Best Practices and Advanced Techniques
 

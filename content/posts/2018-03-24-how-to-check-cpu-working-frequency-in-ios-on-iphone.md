@@ -14,7 +14,7 @@ iOS deliberately restricts direct access to CPU clock speeds through its public 
 
 ## Xcode Instruments for Developers
 
-If you’re developing for iOS, connect your iPhone to a Mac with Xcode and use Instruments to monitor actual performance metrics:
+If you're developing for iOS, connect your iPhone to a Mac with Xcode and use Instruments to monitor actual performance metrics:
 
 1.  Open Xcode → Window → Organizer → Select your device
 2.  Launch Instruments from Xcode (Cmd+I) or open it directly from Applications/Utilities
@@ -42,7 +42,7 @@ ioreg -l | grep -i "frequency"
 ioreg -l | grep -i "perf"
 ```
 
-The output varies by chip (A15, A16, A17 Pro, A18, etc.), but you’ll see frequency scaling states and thermal information. Keep in mind that jailbreaking voids warranty and creates security risks.
+The output varies by chip (A15, A16, A17 Pro, A18, etc.), but you'll see frequency scaling states and thermal information. Keep in mind that jailbreaking voids warranty and creates security risks.
 
 ## Understanding Modern CPU Scaling on iOS
 
@@ -60,7 +60,7 @@ sysctl hw.thermal.level
 
 Values typically range from 0 (normal) to 3-4 (throttled). When thermal.level increases, the OS reduces frequency across cores and may also limit display refresh rate and background processing.
 
-**Dynamic Workload Scheduling**: The kernel continuously evaluates whether to use P-cores or E-cores for each thread. You won’t get a single “CPU frequency” number: it’s granular per-core and per-thread, changing hundreds of times per second.
+**Dynamic Workload Scheduling**: The kernel continuously evaluates whether to use P-cores or E-cores for each thread. You won't get a single "CPU frequency" number: it's granular per-core and per-thread, changing hundreds of times per second.
 
 ## Practical Monitoring Without Jailbreak
 
@@ -70,4 +70,4 @@ For non-developers, iOS provides indirect metrics through Settings:
 - **Activity Monitor** (on macOS, monitoring iOS processes via Xcode): Shows CPU thread count and heat generation
 - **App-specific metrics**: Many apps now report their own performance through frameworks like MetricKit
 
-If you need ongoing monitoring for development or diagnostics, use Instruments regularly. For production device management, rely on Xcode’s connected device console and crash logs, which include thermal state information.
+If you need ongoing monitoring for development or diagnostics, use Instruments regularly. For production device management, rely on Xcode's connected device console and crash logs, which include thermal state information.

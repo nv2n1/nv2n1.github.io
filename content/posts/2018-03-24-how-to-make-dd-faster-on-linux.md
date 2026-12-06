@@ -92,7 +92,7 @@ On typical modern hardware:
 - `bs=1M`: 100-400 MB/s
 - `bs=4M` with `oflag=direct`: 200-800 MB/s (varies by device)
 
-The gain depends entirely on your storage device’s characteristics. SSDs benefit more from larger block sizes than mechanical drives, but even mechanical drives see substantial improvements.
+The gain depends entirely on your storage device's characteristics. SSDs benefit more from larger block sizes than mechanical drives, but even mechanical drives see substantial improvements.
 
 Start with `bs=1M` and adjust upward if you see room for improvement. Always test with small counts before running full backups.
 

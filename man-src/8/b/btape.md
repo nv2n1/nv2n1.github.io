@@ -4,7 +4,7 @@ name: "btape"
 section: "8"
 letter: "b"
 url: "/docs/linux/man/8-btape/"
-description: "btape – Bacula’s Tape interface test program"
+description: "btape – Bacula's Tape interface test program"
 ---
 
 <p>&nbsp;<wbr>btape &#8211; Bacula&#8217;s Tape interface test program</p>

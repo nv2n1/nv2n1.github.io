@@ -14,7 +14,7 @@ Bash has no native floating point support. The `(( ))` and `$(( ))` arithmetic e
 
 ## bc: Arbitrary Precision Calculator
 
-`bc` is the standard choice for floating point math in shell scripts. It’s POSIX-compliant, available on every Unix-like system, and handles arbitrary precision: critical for financial calculations where rounding errors accumulate.
+`bc` is the standard choice for floating point math in shell scripts. It's POSIX-compliant, available on every Unix-like system, and handles arbitrary precision: critical for financial calculations where rounding errors accumulate.
 
 ### Basic Syntax
 
@@ -160,7 +160,7 @@ echo "1.5 3.7" | awk '{print $1 + $2}'  # 5.2
 echo "5.1 3.2" | awk '{print $1 * $2}'  # 16.32
 ```
 
-Use `awk` for file processing or when you’re already parsing structured data. It’s overkill for standalone arithmetic.
+Use `awk` for file processing or when you're already parsing structured data. It's overkill for standalone arithmetic.
 
 ### dc: Reverse Polish Notation Calculator
 
@@ -178,7 +178,7 @@ If your script already uses Python, invoke it for math:
 python3 -c "print(1.2 + 8.2)"           # 10.0
 ```
 
-Don’t import Python just for arithmetic: `bc` is lighter and faster.
+Don't import Python just for arithmetic: `bc` is lighter and faster.
 
 ## When to Use What
 
@@ -187,4 +187,4 @@ Don’t import Python just for arithmetic: `bc` is lighter and faster.
 - **dc**: Avoid unless you need reverse Polish notation for specific automation.
 - **python3**: Only if the script already depends on Python.
 
-For production scripts handling financial data, timeouts, or distributed systems, `bc` remains the standard. It’s predictable, well-understood, and available everywhere.
+For production scripts handling financial data, timeouts, or distributed systems, `bc` remains the standard. It's predictable, well-understood, and available everywhere.

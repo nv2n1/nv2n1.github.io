@@ -43,7 +43,7 @@ If you need author-year citations or more control over formatting, `natbib` prov
 \usepackage[sort&compress]{natbib}
 ```
 
-The `sort&compress` option enables both sorting and compression. This is useful when you’re already using `natbib` for mixed citation styles:
+The `sort&compress` option enables both sorting and compression. This is useful when you're already using `natbib` for mixed citation styles:
 
 ``` latex
 \citet{paper1,paper2,paper3}      % Author (Year) format
@@ -79,7 +79,7 @@ Advantages of biblatex:
 
 ## Key Configuration Considerations
 
-**Numeric styles only**: Citation compression works reliably only with numeric citation styles (`numeric`, `numeric-comp`, `numeric-verb`). Alphabetic and author-year styles don’t benefit from range compression since the citation labels aren’t inherently sequential.
+**Numeric styles only**: Citation compression works reliably only with numeric citation styles (`numeric`, `numeric-comp`, `numeric-verb`). Alphabetic and author-year styles don't benefit from range compression since the citation labels aren't inherently sequential.
 
 **Minimum range length**: Most packages only compress ranges of three or more consecutive citations. For example, \[5\], \[6\], \[7\] becomes \[5–7\], but \[5\], \[6\], \[8\] might render as \[5–6\], \[8\] depending on configuration.
 
@@ -89,7 +89,7 @@ Advantages of biblatex:
 - `biblatex` uses Biber (more robust for complex bibliographies)
 - Biber handles UTF-8 better and offers more advanced sorting options
 
-**Package conflicts**: Don’t load `cite` and `natbib` together: they conflict. Choose one approach and stick with it.
+**Package conflicts**: Don't load `cite` and `natbib` together: they conflict. Choose one approach and stick with it.
 
 ## Complete Working Example
 
@@ -134,10 +134,10 @@ The `numeric-comp` style specifically compresses three or more citations. Some u
 
 ## Troubleshooting
 
-If citations aren’t compressing:
+If citations aren't compressing:
 
 - Verify your package options are correct
-- Ensure you’re using a numeric citation style
+- Ensure you're using a numeric citation style
 - Rebuild the bibliography cache: delete `.aux`, `.bbl`, and `.bcf` files, then recompile
 - Check that your bibliography entries exist in your `.bib` file
 

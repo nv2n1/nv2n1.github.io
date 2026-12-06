@@ -39,7 +39,7 @@ description: "deb-changes – Debian changes file format"
 <dd>Should be in the format &#8220;Joe Bloggs &lt;jbloggs [at] example.org&gt;&#8221;, and is typically the person who prepared the package changes for this release.</dd>
 <dt><code>Description:</code> (recommended)</dt>
 <dd>
-</dd><dt> <i>binary-package-name</i> <code>&#8211;</code> <i>binary-package-summary</i></dt>
+</dd><dt> <i>binary-package-name</i> <code>&#8211;</code> <i>binary-package-summary</i></dt>
 <dd>This multiline field contains a list of binary package names followed by a space, a dash (&#8216;<code>&#8211;</code>&#8216;) and their possibly truncated short descriptions. If the upload is source-only, then the field is omitted (since dpkg 1.19.3).</dd>
 <dt><code>Closes:</code> <i>bug-number-list</i></dt>
 <dd>A space-separated list of bug report numbers for bug reports that have been resolved with this upload. The distribution archive software might use this field to automatically close the referred bug numbers in the distribution bug tracking system.</dd>
@@ -49,11 +49,11 @@ description: "deb-changes – Debian changes file format"
 <dd>This field specifies a whitespace separated list of build profiles that this upload was built with.</dd>
 <dt><code>Changes:</code> (required)</dt>
 <dd>
-</dd><dt> <i>changelog-entries</i></dt>
+</dd><dt> <i>changelog-entries</i></dt>
 <dd>This multiline field contains the concatenated text of all changelog entries that are part of the upload. To make this a valid multiline field empty lines are replaced with a single full stop (&#8216;.&#8217;) and all lines are indented by one space character. The exact content depends on the changelog format.</dd>
 <dt><code>Files:</code> (required)</dt>
 <dd>
-</dd><dt> <i>md5sum</i> <i>size</i> <i>section</i> <i>priority</i> <i>filename</i></dt>
+</dd><dt> <i>md5sum</i> <i>size</i> <i>section</i> <i>priority</i> <i>filename</i></dt>
 <dd>This multiline field contains a list of files with an md5sum, size, section and priority for each one. </dd>
 <p> The first line of the field value (the part on the same line as the field name followed by a colon) is always empty. The content of the field is expressed as continuation lines, one line per file. Each line consists of space-separated entries describing the file: the md5sum, the file size, the file section, the file priority, and the file name. </p>
 <p> This field lists all files that make up the upload. The list of files in this field must match the list of files in the other related <code>Checksums</code> fields.</p>
@@ -61,7 +61,7 @@ description: "deb-changes – Debian changes file format"
 <dd>
 </dd><dt><code>Checksums-Sha256:</code> (required)</dt>
 <dd>
-</dd><dt> <i>checksum</i> <i>size</i> <i>filename</i></dt>
+</dd><dt> <i>checksum</i> <i>size</i> <i>filename</i></dt>
 <dd>These multiline fields contain a list of files with a checksum and size for each one. These fields have the same syntax and differ only in the checksum algorithm used: SHA-1 for <code>Checksums-Sha1</code> and SHA-256 for <code>Checksums-Sha256</code>. </dd>
 <p> The first line of the field value (the part on the same line as the field name followed by a colon) is always empty. The content of the field is expressed as continuation lines, one line per file. Each line consists of space-separated entries describing the file: the checksum, the file size, and the file name. </p>
 <p> These fields list all files that make up the upload. The list of files in these fields must match the list of files in the <code>Files</code> field and the other related <code>Checksums</code> fields.</dl>

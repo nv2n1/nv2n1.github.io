@@ -10,11 +10,11 @@ canonical: /how-to-convert-a-piece-of-html-code-to-plain-text-in-php/
 url: /how-to-convert-a-piece-of-html-code-to-plain-text-in-php/
 ---
 
-HTML to plain text conversion is a common task in PHP applications, whether you’re sanitizing user input, preparing content for email, generating text previews, or creating searchable indexes. Here are the practical approaches.
+HTML to plain text conversion is a common task in PHP applications, whether you're sanitizing user input, preparing content for email, generating text previews, or creating searchable indexes. Here are the practical approaches.
 
 ## Using strip_tags()
 
-The simplest method is PHP’s built-in `strip_tags()` function:
+The simplest method is PHP's built-in `strip_tags()` function:
 
 ``` php
 $html = '<p>Hello <strong>world</strong>!</p>';
@@ -34,7 +34,7 @@ This works for simple cases, but has limitations. It removes HTML tags without h
 
 ## Using DOM Methods
 
-For more control, use PHP’s DOM extension to parse and traverse HTML properly:
+For more control, use PHP's DOM extension to parse and traverse HTML properly:
 
 ``` php
 $html = '<div><p>First paragraph</p><p>Second paragraph</p></div>';
@@ -82,7 +82,7 @@ $text = preg_replace('/<[^>]*>/', '', $html);
 echo $text; // Output: Helloworld
 ```
 
-This doesn’t handle entities or whitespace preservation.
+This doesn't handle entities or whitespace preservation.
 
 ## Using Third-Party Libraries
 

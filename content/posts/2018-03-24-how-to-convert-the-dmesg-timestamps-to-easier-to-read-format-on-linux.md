@@ -10,7 +10,7 @@ canonical: /how-to-convert-the-dmesg-timestamps-to-easier-to-read-format-on-linu
 url: /how-to-convert-the-dmesg-timestamps-to-easier-to-read-format-on-linux/
 ---
 
-The kernel log buffer (`dmesg`) outputs timestamps in seconds since boot by default, making it difficult to correlate events with wall-clock time or other system logs. Here’s how to convert them to human-readable format. For converting epoch values in general, see [converting epoch timestamps to human-readable dates](/how-to-convert-epoch-timestamp-to-human-readable-date-format-in-bash/).
+The kernel log buffer (`dmesg`) outputs timestamps in seconds since boot by default, making it difficult to correlate events with wall-clock time or other system logs. Here's how to convert them to human-readable format. For converting epoch values in general, see [converting epoch timestamps to human-readable dates](/how-to-convert-epoch-timestamp-to-human-readable-date-format-in-bash/).
 
 ## Using journalctl Instead of dmesg
 
@@ -20,13 +20,13 @@ The modern approach is to use `journalctl`, which handles timestamp formatting a
 journalctl -b
 ```
 
-This shows the current boot’s logs with proper timestamps. For kernel messages specifically:
+This shows the current boot's logs with proper timestamps. For kernel messages specifically:
 
 ``` bash
 journalctl -b -k
 ```
 
-The `-b` flag means “this boot” and `-k` filters to kernel messages only. By default, `journalctl` displays timestamps in a readable format. You can adjust the time format:
+The `-b` flag means "this boot" and `-k` filters to kernel messages only. By default, `journalctl` displays timestamps in a readable format. You can adjust the time format:
 
 ``` bash
 journalctl -b -k --no-pager
@@ -43,7 +43,7 @@ Format options include:
 
 ## Working with Raw dmesg Output
 
-If you’re stuck with `dmesg` or need to process raw kernel logs, you can convert the boot-time-relative timestamps to wall-clock time:
+If you're stuck with `dmesg` or need to process raw kernel logs, you can convert the boot-time-relative timestamps to wall-clock time:
 
 ``` bash
 dmesg | sed 's/^\[[ 0-9.]*\]//' | while IFS= read -r line; do
@@ -51,7 +51,7 @@ dmesg | sed 's/^\[[ 0-9.]*\]//' | while IFS= read -r line; do
 done
 ```
 
-This is crude and inaccurate: don’t rely on it for critical debugging.
+This is crude and inaccurate: don't rely on it for critical debugging.
 
 A better approach uses the boot time:
 
@@ -59,7 +59,7 @@ A better approach uses the boot time:
 dmesg -T
 ```
 
-The `-T` flag (available in util-linux 2.23+) converts timestamps to human-readable format automatically. This is often the quickest solution if you’re already looking at `dmesg` output.
+The `-T` flag (available in util-linux 2.23+) converts timestamps to human-readable format automatically. This is often the quickest solution if you're already looking at `dmesg` output.
 
 ## Combining dmesg with System Time
 
@@ -84,7 +84,7 @@ dmesg | awk -v boot="$boot_time" '{
 }'
 ```
 
-This reads the boot timestamp from `/proc/uptime`, calculates wall-clock time for each kernel log entry, and reformats the output. It’s more accurate than naive approaches but slower for large logs.
+This reads the boot timestamp from `/proc/uptime`, calculates wall-clock time for each kernel log entry, and reformats the output. It's more accurate than naive approaches but slower for large logs.
 
 ## Syncing Kernel Logs with Application Logs
 

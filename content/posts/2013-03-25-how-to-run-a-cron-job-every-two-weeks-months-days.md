@@ -20,7 +20,7 @@ Crontab controls what runs and when. Each crontab entry has this format:
     |  |  |  |  |
     *  *  *  *  *  command to be executed
 
-To edit your user’s crontab:
+To edit your user's crontab:
 
 ``` bash
 crontab -e
@@ -44,7 +44,7 @@ For jobs every two days at 1:00 AM:
 
     0 1 */2 * * /path/to/command
 
-**Important caveat**: This isn’t always “exactly” every N time units. `*/2` on day-of-month means “every other day that exists in the month,” and `*/2` on month means “every other month in the year.” If you need precise intervals (e.g., exactly 48 hours), use Method 2 or 3.
+**Important caveat**: This isn't always "exactly" every N time units. `*/2` on day-of-month means "every other day that exists in the month," and `*/2` on month means "every other month in the year." If you need precise intervals (e.g., exactly 48 hours), use Method 2 or 3.
 
 ## Method 2: Conditional Test in the Command
 
@@ -89,8 +89,8 @@ else
 fi
 ```
 
-First run: marker doesn’t exist, so it’s created and the script exits.
-Second run: marker exists, so it’s removed and the command runs.
+First run: marker doesn't exist, so it's created and the script exits.
+Second run: marker exists, so it's removed and the command runs.
 Third run: repeats cycle.
 
 If this script runs weekly via cron, the job executes every two weeks.

@@ -4,7 +4,7 @@ name: "xgetwmcolormapwindows"
 section: "3"
 letter: "x"
 url: "/docs/linux/man/3-xgetwmcolormapwindows/"
-description: "XSetWMColormapWindows, XGetWMColormapWindows – set or read a window’s WM_COLORMAP_WINDOWS property"
+description: "XSetWMColormapWindows, XGetWMColormapWindows – set or read a window's WM_COLORMAP_WINDOWS property"
 ---
 
 <p>XSetWMColormapWindows, XGetWMColormapWindows &#8211; set or read a window&#8217;s WM_COLORMAP_WINDOWS property </p>

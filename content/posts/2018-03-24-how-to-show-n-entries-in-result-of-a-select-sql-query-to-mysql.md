@@ -40,7 +40,7 @@ Both syntaxes are equivalent: `LIMIT offset, count` is just older notation. The 
 
 ### Practical Example: Pagination
 
-If you’re building a paginated API returning 50 results per page:
+If you're building a paginated API returning 50 results per page:
 
 ``` sql
 -- Page 1 (rows 1-50)
@@ -75,7 +75,7 @@ ORDER BY id
 LIMIT 50;
 ```
 
-This approach uses the last row’s ID instead of an offset, which is much faster on large tables.
+This approach uses the last row's ID instead of an offset, which is much faster on large tables.
 
 ### Database-Specific Alternatives
 

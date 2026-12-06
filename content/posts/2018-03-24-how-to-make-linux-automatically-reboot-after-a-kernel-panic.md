@@ -98,7 +98,7 @@ Automatic reboots leave no indication without monitoring. Track them using:
 
 ### Check Kernel Log for Panic
 
-After an auto-reboot, examine the previous boot’s kernel messages:
+After an auto-reboot, examine the previous boot's kernel messages:
 
 ``` bash
 sudo journalctl -b -1 -p err

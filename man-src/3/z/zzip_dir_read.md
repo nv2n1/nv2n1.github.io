@@ -4,7 +4,7 @@ name: "zzip_dir_read"
 section: "3"
 letter: "z"
 url: "/docs/linux/man/3-zzip_dir_read/"
-description: "zzip_dir_open, zzip_dir_open_ext_io, zzip_dir_read – …"
+description: "zzip_dir_open, zzip_dir_open_ext_io, zzip_dir_read – ..."
 ---
 
 <p>zzip_dir_open, zzip_dir_open_ext_io, zzip_dir_read &#8211; &#8230;</p>

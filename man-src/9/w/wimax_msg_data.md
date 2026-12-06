@@ -4,7 +4,7 @@ name: "wimax_msg_data"
 section: "9"
 letter: "w"
 url: "/docs/linux/man/9-wimax_msg_data/"
-description: "wimax_msg_data – Return a pointer to a message’s payload"
+description: "wimax_msg_data – Return a pointer to a message's payload"
 ---
 
 <p>wimax_msg_data &#8211; Return a pointer to a message&#8217;s payload</p>

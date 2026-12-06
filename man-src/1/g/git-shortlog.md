@@ -5,7 +5,7 @@ name: "git-shortlog"
 section: "1"
 letter: "g"
 url: "/docs/linux/man/1-git-shortlog/"
-description: "git-shortlog – Summarize ‘git log’ output"
+description: "git-shortlog – Summarize 'git log' output"
 ---
 
 <p> git-shortlog &#8211; Summarize &#8216;git log&#8217; output </p>

@@ -4,7 +4,7 @@ name: "bregex"
 section: "8"
 letter: "b"
 url: "/docs/linux/man/8-bregex/"
-description: "bregex – Bacula’s ‘regex’ engine"
+description: "bregex – Bacula's 'regex' engine"
 ---
 
 <p>&nbsp;<wbr>bregex &#8211; Bacula&#8217;s&nbsp;<wbr>&#8216;regex&#8217;&nbsp;<wbr>engine</p>

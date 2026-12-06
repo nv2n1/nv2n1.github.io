@@ -4,7 +4,7 @@ name: "scsi_dma_unmap"
 section: "9"
 letter: "s"
 url: "/docs/linux/man/9-scsi_dma_unmap/"
-description: "scsi_dma_unmap – unmap command’s sg lists mapped by scsi_dma_map"
+description: "scsi_dma_unmap – unmap command's sg lists mapped by scsi_dma_map"
 ---
 
 <p>scsi_dma_unmap &#8211; unmap command&#8217;s sg lists mapped by scsi_dma_map</p>

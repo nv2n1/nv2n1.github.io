@@ -19,9 +19,9 @@ description: "mongoc_read_concern_t – Read Concern abstraction"
 <h2>Read Concern Levels</h2>
 <dl COMPACT>
 <dt><code>MONGOC_READ_CONCERN_LEVEL_LOCAL (&quot;local&quot;)</code></dt>
-<dd>Default. The query will return the node’s most recent copy of data. Provides no guarantee that the data has been written to a majority of the nodes.</dd></dl>
+<dd>Default. The query will return the node's most recent copy of data. Provides no guarantee that the data has been written to a majority of the nodes.</dd></dl>
 <dl COMPACT>
 <dt><code>MONGOC_READ_CONCERN_LEVEL_MAJORITY (&quot;majority&quot;)</code></dt>
-<dd>The query will return the node’s most recent copy of the data confirmed as having been written to a majority of the nodes.</dd></dl>
+<dd>The query will return the node's most recent copy of the data confirmed as having been written to a majority of the nodes.</dd></dl>
 <h2>Colophon</h2>
 <p>This page is part of MongoDB C Driver. Please report any bugs at <a rel="nofollow" href="https://jira.mongodb.org/browse/CDRIVER.">https://jira.mongodb.org/browse/CDRIVER.</a></p>

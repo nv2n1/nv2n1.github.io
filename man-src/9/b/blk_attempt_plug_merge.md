@@ -4,7 +4,7 @@ name: "blk_attempt_plug_merge"
 section: "9"
 letter: "b"
 url: "/docs/linux/man/9-blk_attempt_plug_merge/"
-description: "blk_attempt_plug_merge – try to merge with current‘s plugged list"
+description: "blk_attempt_plug_merge – try to merge with current's plugged list"
 ---
 
 <p>blk_attempt_plug_merge &#8211; try to merge with <code>current</code>&#8216;s plugged list</p>

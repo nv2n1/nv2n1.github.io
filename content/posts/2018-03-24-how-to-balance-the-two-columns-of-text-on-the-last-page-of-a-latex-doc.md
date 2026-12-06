@@ -28,7 +28,7 @@ Then insert this command where you want columns balanced: typically before the l
 \balance
 ```
 
-This forces LaTeX to redistribute content evenly across columns from that point onward. It’s useful if you want balancing only on specific pages rather than throughout the entire document.
+This forces LaTeX to redistribute content evenly across columns from that point onward. It's useful if you want balancing only on specific pages rather than throughout the entire document.
 
 Example:
 
@@ -58,7 +58,7 @@ Add to your preamble:
 \usepackage{flushend}
 ```
 
-That’s all: it handles balancing automatically. This works well for most documents and requires no manual intervention.
+That's all: it handles balancing automatically. This works well for most documents and requires no manual intervention.
 
 Example:
 
@@ -78,7 +78,7 @@ Use `balance` if you:
 - Want fine-grained control over which pages get balanced
 - Have multiple sections and only want balancing at specific points
 - Need to balance columns mid-document
-- Are using the `multicol` environment (which `flushend` doesn’t affect)
+- Are using the `multicol` environment (which `flushend` doesn't affect)
 
 Use `flushend` if you:
 
@@ -88,7 +88,7 @@ Use `flushend` if you:
 
 ## Important considerations
 
-Both packages work best with the `twocolumn` document class option or the `multicol` environment. If using `multicol`, note that `flushend` won’t affect it: `multicol` has its own column spacing parameters like `\columnsep` and `\columnseprule`.
+Both packages work best with the `twocolumn` document class option or the `multicol` environment. If using `multicol`, note that `flushend` won't affect it: `multicol` has its own column spacing parameters like `\columnsep` and `\columnseprule`.
 
 Test your output carefully. Column balancing can interact unexpectedly with floats (figures, tables) or custom spacing. If balancing creates awkward gaps or forces content in undesirable ways:
 
@@ -97,11 +97,11 @@ Test your output carefully. Column balancing can interact unexpectedly with floa
 - Adjust `\raggedbottom` if columns have excessive vertical spacing
 - Increase `\tolerance` and `\emergencystretch` to improve line breaking before resorting to manual fixes
 
-For complex documents with many floats, try `flushend` first: it’s often more robust. If that doesn’t work well, switch to `balance` with manual placement for finer control.
+For complex documents with many floats, try `flushend` first: it's often more robust. If that doesn't work well, switch to `balance` with manual placement for finer control.
 
 ## Combining with other packages
 
-If you’re also using `geometry` or adjusting page margins, ensure column-related settings don’t conflict:
+If you're also using `geometry` or adjusting page margins, ensure column-related settings don't conflict:
 
 ``` latex
 \usepackage[margin=1in]{geometry}

@@ -10,15 +10,15 @@ canonical: /how-to-rotate-a-mov-video-from-iphone-by-90-degree-on-linux/
 url: /how-to-rotate-a-mov-video-from-iphone-by-90-degree-on-linux/
 ---
 
-iPhone videos often have rotation metadata embedded in the file rather than actual video frame rotation. This causes playback issues on Linux systems that don’t properly read the metadata. You’ll need to either apply the rotation during playback or permanently rotate the video frames.
+iPhone videos often have rotation metadata embedded in the file rather than actual video frame rotation. This causes playback issues on Linux systems that don't properly read the metadata. You'll need to either apply the rotation during playback or permanently rotate the video frames.
 
 ## Understanding iPhone Video Rotation
 
-iPhones store rotation information in the video container’s metadata using the `rotate` tag. Linux players sometimes ignore this metadata, making videos appear sideways. You have two options: rotate on playback or re-encode with rotation applied to the frames themselves.
+iPhones store rotation information in the video container's metadata using the `rotate` tag. Linux players sometimes ignore this metadata, making videos appear sideways. You have two options: rotate on playback or re-encode with rotation applied to the frames themselves.
 
 ## Option 1: Rotate During Playback
 
-Most modern Linux video players can handle rotation metadata correctly, but if yours doesn’t, you can use FFmpeg with a filter.
+Most modern Linux video players can handle rotation metadata correctly, but if yours doesn't, you can use FFmpeg with a filter.
 
 Play with ffplay (part of FFmpeg):
 
@@ -38,7 +38,7 @@ For mpv (recommended for its reliability):
 mpv --vf=rotate=90 video.mov
 ```
 
-Note: The rotation value depends on your video’s orientation. Use 90 for 90° clockwise, 180 for upside-down, 270 for 90° counter-clockwise.
+Note: The rotation value depends on your video's orientation. Use 90 for 90° clockwise, 180 for upside-down, 270 for 90° counter-clockwise.
 
 ## Option 2: Permanently Rotate and Save
 
@@ -100,7 +100,7 @@ Verify the current rotation metadata with:
 ffprobe -v error -select_streams v:0 -show_entries stream=rotation -of default=noprint_wrappers=1:nokey=1:nokey=1 video.mov
 ```
 
-If it returns nothing or 0, the metadata isn’t set. If it returns 90, 180, or 270, the metadata exists.
+If it returns nothing or 0, the metadata isn't set. If it returns 90, 180, or 270, the metadata exists.
 
 ## Performance Considerations
 

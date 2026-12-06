@@ -10,7 +10,7 @@ canonical: /how-to-force-chrome-on-iphone-refresh-pages-and-invalidate-the-cache
 url: /how-to-force-chrome-on-iphone-refresh-pages-and-invalidate-the-caches/
 ---
 
-Chrome on iOS implements aggressive caching to improve browsing performance, but this can prevent you from seeing the latest versions of pages, stylesheets, and scripts. Unlike Safari’s convenient long-press refresh button, Chrome’s cache management is less intuitive.
+Chrome on iOS implements aggressive caching to improve browsing performance, but this can prevent you from seeing the latest versions of pages, stylesheets, and scripts. Unlike Safari's convenient long-press refresh button, Chrome's cache management is less intuitive.
 
 ## The Nuclear Option: Clear All Cache
 
@@ -21,15 +21,15 @@ The most straightforward approach is clearing all cached data:
 3.  Navigate to **Settings**
 4.  Select **Privacy and security**
 5.  Tap **Clear browsing data**
-6.  Choose your time range (or select “All time”)
-7.  Ensure “Cached images and files” is checked
+6.  Choose your time range (or select "All time")
+7.  Ensure "Cached images and files" is checked
 8.  Tap **Clear browsing data** to confirm
 
-This works but is overly broad: you’ll lose cached data for all sites, which defeats the purpose of caching for legitimate use.
+This works but is overly broad: you'll lose cached data for all sites, which defeats the purpose of caching for legitimate use.
 
 ## Developer-Friendly Workarounds
 
-If you’re testing a website you’re developing, these approaches are more practical:
+If you're testing a website you're developing, these approaches are more practical:
 
 ### Use Cache-Control Headers
 
@@ -72,17 +72,17 @@ Increment the version or timestamp whenever you deploy changes. Chrome treats `?
 
 ### Use Incognito/Private Mode
 
-Open Chrome’s Incognito tab (three-dot menu → **New Incognito tab**). Chrome doesn’t cache data in private browsing mode, so you’ll always see fresh content. This is the fastest workaround if you’re doing quick testing.
+Open Chrome's Incognito tab (three-dot menu → **New Incognito tab**). Chrome doesn't cache data in private browsing mode, so you'll always see fresh content. This is the fastest workaround if you're doing quick testing.
 
 ### Hard Refresh via Address Bar
 
-While iOS Chrome lacks Safari’s long-press refresh trick, you can try:
+While iOS Chrome lacks Safari's long-press refresh trick, you can try:
 
 - Pull down to refresh from the top of the page
 - Close and reopen the tab
 - Close Chrome entirely and reopen it
 
-These aren’t guaranteed to invalidate cache but sometimes help.
+These aren't guaranteed to invalidate cache but sometimes help.
 
 ## Best Practice for Production
 

@@ -5,7 +5,7 @@ name: "ltdbtool"
 section: "1"
 letter: "l"
 url: "/docs/linux/man/1-ltdbtool/"
-description: "ltdbtool – manipulate CTDB’s local TDB files"
+description: "ltdbtool – manipulate CTDB's local TDB files"
 ---
 
 <p> ltdbtool &#8211; manipulate CTDB&#8217;s local TDB files </p>

@@ -4,7 +4,7 @@ name: "zzip_fstat"
 section: "3"
 letter: "z"
 url: "/docs/linux/man/3-zzip_fstat/"
-description: "zzip_dir_stat, zzip_file_stat, zzip_fstat – …"
+description: "zzip_dir_stat, zzip_file_stat, zzip_fstat – ..."
 ---
 
 <p>zzip_dir_stat, zzip_file_stat, zzip_fstat &#8211; &#8230;</p>

@@ -197,7 +197,7 @@ For shared hosting or multi-site setups, enable .htaccess for specific directori
 </Directory>
 ```
 
-This granular approach lets you control which sites can use .htaccess and which directives they’re allowed to override, balancing flexibility with security.
+This granular approach lets you control which sites can use .htaccess and which directives they're allowed to override, balancing flexibility with security.
 
 ## Checking Effective Configuration
 

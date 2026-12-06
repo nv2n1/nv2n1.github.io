@@ -10,14 +10,14 @@ canonical: /how-to-redirect-stdout-of-sudo-command-on-linux-and-write-to-file-as
 url: /how-to-redirect-stdout-of-sudo-command-on-linux-and-write-to-file-as-root/
 ---
 
-When you try to redirect output from a sudo command to a file using `>`, you’ll hit a permission error:
+When you try to redirect output from a sudo command to a file using `>`, you'll hit a permission error:
 
 ``` bash
 $ sudo echo "echo hello" > /usr/local/bin/hello
 bash: /usr/local/bin/hello: Permission denied
 ```
 
-This happens because the shell processes the redirection operator `>` *before* sudo runs. The redirection happens in your unprivileged shell context, not as root. You’re asking your user account to write to `/usr/local/bin/hello`, which fails.
+This happens because the shell processes the redirection operator `>` *before* sudo runs. The redirection happens in your unprivileged shell context, not as root. You're asking your user account to write to `/usr/local/bin/hello`, which fails.
 
 ## Solution 1: Use sudo bash -c to wrap the entire command
 
@@ -49,9 +49,9 @@ The `tee` command reads from stdin and writes to files. Running it with sudo giv
 
 This approach is useful when:
 
-- You’re piping complex command chains through sudo
+- You're piping complex command chains through sudo
 - You want to append to a file with `sudo tee -a`
-- You’re writing in scripts where `bash -c` might be awkward
+- You're writing in scripts where `bash -c` might be awkward
 
 Example appending to a log file:
 
@@ -72,7 +72,7 @@ This works well when generating larger files or scripts where inline redirection
 
 ## Avoid this common mistake
 
-Don’t chain multiple sudos like this:
+Don't chain multiple sudos like this:
 
 ``` bash
 # Wrong
@@ -85,7 +85,7 @@ The pipe `|` happens outside sudo, so the second sudo sees stdin already created
 
 - **`sudo bash -c`** for simple one-liners where you need to redirect output or run multiple commands
 - **`sudo tee`** when piping command output or appending to files
-- **Temp file method** for complex scripts or when you’re already managing file creation carefully
+- **Temp file method** for complex scripts or when you're already managing file creation carefully
 
 ## 2026 Best Practices and Advanced Techniques
 

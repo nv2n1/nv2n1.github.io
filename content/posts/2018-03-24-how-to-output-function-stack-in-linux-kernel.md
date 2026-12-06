@@ -10,11 +10,11 @@ canonical: /how-to-output-function-stack-in-linux-kernel/
 url: /how-to-output-function-stack-in-linux-kernel/
 ---
 
-Getting kernel function call stacks is essential for debugging driver issues, understanding kernel behavior, and performance profiling. The approach depends on what you’re trying to trace: live kernel execution, crash analysis, or post-mortem inspection.
+Getting kernel function call stacks is essential for debugging driver issues, understanding kernel behavior, and performance profiling. The approach depends on what you're trying to trace: live kernel execution, crash analysis, or post-mortem inspection.
 
 ## Using ftrace
 
-The kernel’s built-in ftrace framework is the first tool to reach for. It’s zero-overhead when disabled and has minimal overhead when active.
+The kernel's built-in ftrace framework is the first tool to reach for. It's zero-overhead when disabled and has minimal overhead when active.
 
 Enable function tracing:
 
@@ -130,7 +130,7 @@ Always trace with debuginfo packages installed for readable symbol names:
 sudo dnf install kernel-debuginfo
 ```
 
-Running extensive ftrace in production degrades performance. Use eBPF-based sampling for production diagnostics instead, which has sub-1% overhead compared to ftrace’s 5-10% potential impact.
+Running extensive ftrace in production degrades performance. Use eBPF-based sampling for production diagnostics instead, which has sub-1% overhead compared to ftrace's 5-10% potential impact.
 
 For container environments, ensure `CONFIG_HAVE_SYSCALL_TRACEPOINTS=y` is enabled in your kernel build if you need syscall-level stacks.
 

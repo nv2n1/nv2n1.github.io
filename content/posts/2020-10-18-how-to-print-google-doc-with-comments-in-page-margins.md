@@ -10,7 +10,7 @@ canonical: /how-to-print-google-doc-with-comments-in-page-margins/
 url: /how-to-print-google-doc-with-comments-in-page-margins/
 ---
 
-Google Docs comments are invaluable for collaborative work, but the web interface doesn’t provide a native way to print them in document margins. The most reliable approach is to export the document and use LibreOffice or Microsoft Word to handle the layout.
+Google Docs comments are invaluable for collaborative work, but the web interface doesn't provide a native way to print them in document margins. The most reliable approach is to export the document and use LibreOffice or Microsoft Word to handle the layout.
 
 ## Download the Document from Google Docs
 
@@ -18,7 +18,7 @@ Open your Google Doc and go to **File \> Download**. You have several format opt
 
 - **OpenDocument Format (.odt)**: Best for LibreOffice compatibility and preserves most formatting
 - **Microsoft Word (.docx)**: If you prefer Word or need better Office compatibility
-- **PDF**: Not useful for this purpose since PDFs won’t preserve editable comments
+- **PDF**: Not useful for this purpose since PDFs won't preserve editable comments
 
 For this workflow, use ODT or DOCX depending on your preferred software below.
 
@@ -29,7 +29,7 @@ LibreOffice Writer handles comment printing reliably:
 1.  Open the downloaded ODT file in LibreOffice Writer
 2.  Go to **File \> Print**
 3.  In the Print dialog, click the **Options** tab
-4.  Under “Comments,” select **Comments in margins** from the dropdown (other options include “Don’t print” or “Comment pages”)
+4.  Under "Comments," select **Comments in margins** from the dropdown (other options include "Don't print" or "Comment pages")
 5.  Adjust other print settings as needed and print
 
 The comments will appear in the right margin of each printed page with reference marks in the document text.
@@ -40,7 +40,7 @@ If you downloaded a DOCX file or prefer Word:
 
 1.  Open the document in Word
 2.  Go to **File \> Print**
-3.  Click **Print All Pages** dropdown and select **Print Markup** (or open **Print Layout** view first if markup isn’t showing)
+3.  Click **Print All Pages** dropdown and select **Print Markup** (or open **Print Layout** view first if markup isn't showing)
 4.  Comments will display in the right margin when you print
 5.  Proceed with printing normally
 
@@ -56,13 +56,13 @@ This approach works well for archival or sharing purposes, though the PDF commen
 
 ## Why Export Instead of Direct Print?
 
-Google Docs doesn’t natively support printing comments to margins. Exporting forces the document through a more full-featured office suite that implements this feature properly. The export process also provides an opportunity to review the document in a different context before finalizing print settings.
+Google Docs doesn't natively support printing comments to margins. Exporting forces the document through a more full-featured office suite that implements this feature properly. The export process also provides an opportunity to review the document in a different context before finalizing print settings.
 
 ## Tips for Large Documents with Many Comments
 
 - Print a test page first to verify comment formatting looks correct
 - For documents with extensive comments, consider printing comment pages separately (some office suites support this)
-- Check that comment text isn’t cut off in the margins: adjust margins in the office application if needed
+- Check that comment text isn't cut off in the margins: adjust margins in the office application if needed
 - If comments are long, consider reviewing them on-screen instead, since printed margins have limited space
 
 ## 2026 Best Practices and Advanced Techniques

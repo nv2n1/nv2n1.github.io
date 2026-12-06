@@ -21,7 +21,7 @@ The most common workaround uses Safari or Firefox to trigger iOS media controls:
 3.  Press the home button or swipe to exit the app
 4.  Open Control Center and tap play in the media widget
 
-This works because the browser reports the content as audio, letting iOS handle background playback. **However, this is unreliable.** YouTube actively blocks these workarounds with app updates, and it may stop working after iOS or YouTube updates. This violates YouTube’s Terms of Service, though individual users rarely face consequences.
+This works because the browser reports the content as audio, letting iOS handle background playback. **However, this is unreliable.** YouTube actively blocks these workarounds with app updates, and it may stop working after iOS or YouTube updates. This violates YouTube's Terms of Service, though individual users rarely face consequences.
 
 Firefox Focus works similarly and sometimes performs better than Safari, but with the same limitations.
 
@@ -44,9 +44,9 @@ For one-off needs or archived content, extract audio on your computer using `yt-
 yt-dlp -x --audio-format mp3 https://www.youtube.com/watch?v=VIDEO_ID
 ```
 
-This creates an MP3 you can sync to Apple Music, Files, or any iOS music app. Works offline and sidesteps YouTube’s restrictions entirely. The downside: you need a computer and the process takes extra steps.
+This creates an MP3 you can sync to Apple Music, Files, or any iOS music app. Works offline and sidesteps YouTube's restrictions entirely. The downside: you need a computer and the process takes extra steps.
 
-You can also use `ffmpeg` if yt-dlp isn’t available:
+You can also use `ffmpeg` if yt-dlp isn't available:
 
 ``` bash
 youtube-dl -f bestaudio --audio-quality 192K --audio-format mp3 https://www.youtube.com/watch?v=VIDEO_ID
@@ -55,7 +55,7 @@ ffmpeg -i video.m4a -q:a 0 -map a output.mp3
 
 ## Podcast Apps as a Workaround
 
-If you subscribe to YouTube channels that publish content elsewhere, some distribute RSS feeds. Apps like AntennaPod or Podcast Addict let you subscribe directly, bypassing YouTube’s app entirely. This only works for creators offering feeds: most don’t.
+If you subscribe to YouTube channels that publish content elsewhere, some distribute RSS feeds. Apps like AntennaPod or Podcast Addict let you subscribe directly, bypassing YouTube's app entirely. This only works for creators offering feeds: most don't.
 
 ## Control Center Playback Controls
 
@@ -63,11 +63,11 @@ Once playback starts in the background, swipe down from the top-right corner (or
 
 ## Important Limitations
 
-YouTube’s Terms of Service prohibit unofficial background playback. While enforcement against individual users is rare, understand that:
+YouTube's Terms of Service prohibit unofficial background playback. While enforcement against individual users is rare, understand that:
 
 - YouTube pushes updates specifically to block these workarounds
 - Methods can stop working without warning
-- This isn’t supported by Apple or Google
+- This isn't supported by Apple or Google
 - VPN or proxy use may trigger additional restrictions
 
 The browser method is free but fragile. The audio conversion method is reliable but requires extra steps. YouTube Premium is the only guaranteed, officially supported option. Choose based on your usage frequency and how much you value your time versus the monthly cost.

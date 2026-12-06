@@ -10,11 +10,11 @@ canonical: /how-to-find-and-change-a-users-uid-on-linux/
 url: /how-to-find-and-change-a-users-uid-on-linux/
 ---
 
-A user’s UID (User ID) is a unique numerical identifier in Linux. You’ll need to check or modify UIDs when migrating systems, fixing permission issues, or managing user accounts across multiple machines. For renaming an account instead of renumbering it, see [changing a user's username on Linux](/how-to-change-a-users-username-on-linux/).
+A user's UID (User ID) is a unique numerical identifier in Linux. You'll need to check or modify UIDs when migrating systems, fixing permission issues, or managing user accounts across multiple machines. For renaming an account instead of renumbering it, see [changing a user's username on Linux](/how-to-change-a-users-username-on-linux/).
 
-## Finding a user’s UID
+## Finding a user's UID
 
-To check a user’s UID, use the `id` command:
+To check a user's UID, use the `id` command:
 
 ``` bash
 id -u username
@@ -40,9 +40,9 @@ The output format is `username:x:uid:gid:...`, so the third field is the UID:
 
     alice:x:1000:1000:Alice User:/home/alice:/bin/bash
 
-## Changing a user’s UID
+## Changing a user's UID
 
-Use `usermod` to change a user’s UID:
+Use `usermod` to change a user's UID:
 
 ``` bash
 sudo usermod -u 2000 username
@@ -58,9 +58,9 @@ Replace `2000` with your desired UID and `username` with the actual username.
 sudo killall -u username
 ```
 
-Or log them out if they’re connected via SSH or another session.
+Or log them out if they're connected via SSH or another session.
 
-**Update file ownership.** Changing a UID doesn’t automatically update ownership of existing files. Find and update all files owned by the old UID:
+**Update file ownership.** Changing a UID doesn't automatically update ownership of existing files. Find and update all files owned by the old UID:
 
 ``` bash
 find / -uid 1000 -exec chown 2000 {} \;
@@ -80,7 +80,7 @@ sudo find /home -user username -exec chown 2000 {} +
 grep -r "1000" /etc/ /opt/ /home/
 ```
 
-**Avoid conflicts.** Ensure the new UID isn’t already in use:
+**Avoid conflicts.** Ensure the new UID isn't already in use:
 
 ``` bash
 getent passwd 2000
@@ -125,7 +125,7 @@ Linux reserves UIDs below 1000 for system accounts (root is 0, then daemons like
 
 ## 2026 Best Practices and Advanced Techniques
 
-For How to Find and Change a User’s UID on Linux, understanding both the fundamentals and modern practices ensures you can work efficiently and avoid common pitfalls. This guide extends the core article with practical advice for 2026 workflows.
+For How to Find and Change a User's UID on Linux, understanding both the fundamentals and modern practices ensures you can work efficiently and avoid common pitfalls. This guide extends the core article with practical advice for 2026 workflows.
 
 ## Troubleshooting and Debugging
 

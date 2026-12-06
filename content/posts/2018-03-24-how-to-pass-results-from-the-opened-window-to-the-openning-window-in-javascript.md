@@ -60,13 +60,13 @@ function sendSelection(value) {
 
 ## Important Security Considerations
 
-Direct `opener` access only works when both windows are from the same origin (protocol, domain, and port must match). Cross-origin windows are blocked by the browser’s Same-Origin Policy.
+Direct `opener` access only works when both windows are from the same origin (protocol, domain, and port must match). Cross-origin windows are blocked by the browser's Same-Origin Policy.
 
-For same-origin windows, you have full access to the opener’s variables and functions, but this also means:
+For same-origin windows, you have full access to the opener's variables and functions, but this also means:
 
 - The child window can modify any data in the parent
 - The parent remains responsible for validating any data the child sends
-- If the parent window closes, the child’s `opener` reference becomes `null`
+- If the parent window closes, the child's `opener` reference becomes `null`
 
 Always check if `opener` exists before using it:
 
@@ -97,7 +97,7 @@ window.addEventListener('message', (event) => {
 opener.postMessage({ selection: 'value' }, window.location.origin);
 ```
 
-`postMessage()` is more secure because it doesn’t grant full access to the other window’s scope and works across origins (with proper origin validation).
+`postMessage()` is more secure because it doesn't grant full access to the other window's scope and works across origins (with proper origin validation).
 
 ## Checking Window Status
 

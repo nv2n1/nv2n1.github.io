@@ -53,8 +53,8 @@ description: "llvm-bcanalyzer – LLVM bitcode analyzer"
 <p> <code>Number Of Dependent Libs</code> The total number of dependent libraries found in the bitcode file. </p>
 <p> <code>Total Instruction Size</code> The total size of the instructions in all functions in the bitcode file. </p>
 <p> <code>Average Instruction Size</code> The average number of bytes per instruction across all functions in the bitcode file. This value is computed by dividing Total Instruction Size by Number Of Instructions. </p>
-<p> <code>Maximum Type Slot Number</code> The maximum value used for a type’s slot number. Larger slot number values take more bytes to encode. </p>
-<p> <code>Maximum Value Slot Number</code> The maximum value used for a value’s slot number. Larger slot number values take more bytes to encode. </p>
+<p> <code>Maximum Type Slot Number</code> The maximum value used for a type's slot number. Larger slot number values take more bytes to encode. </p>
+<p> <code>Maximum Value Slot Number</code> The maximum value used for a value's slot number. Larger slot number values take more bytes to encode. </p>
 <p> <code>Bytes Per Value</code> The average size of a Value definition (of any type). This is computed by dividing File Size by the total number of values of any type. </p>
 <p> <code>Bytes Per Global</code> The average size of a global definition (constants and global variables). </p>
 <p> <code>Bytes Per Function</code> The average number of bytes per function definition. This is computed by dividing Function Bytes by Number Of Functions. </p>
@@ -66,7 +66,7 @@ description: "llvm-bcanalyzer – LLVM bitcode analyzer"
 <h2>DETAILED OUTPUT DEFINITIONS</h2>
 <p> The following definitions occur only if the -nodetails option was not given. The detailed output provides additional information on a per-function basis. </p>
 <p> <code>Type</code> The type signature of the function. </p>
-<p> <code>Byte Size</code> The total number of bytes in the function’s block. </p>
+<p> <code>Byte Size</code> The total number of bytes in the function's block. </p>
 <p> <code>Basic Blocks</code> The number of basic blocks defined by the function. </p>
 <p> <code>Instructions</code> The number of instructions defined by the function. </p>
 <p> <code>Long Instructions</code> The number of instructions using the long instruction format in the function. </p>

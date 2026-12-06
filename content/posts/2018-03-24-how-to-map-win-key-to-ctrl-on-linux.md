@@ -17,7 +17,7 @@ The Windows (Super) key can be remapped to function as an additional Ctrl key, u
 GNOME 3.38 and later have built-in remapping through Settings:
 
 1.  Open Settings → Keyboard → Special Character Key Handling
-2.  Under “Alt/Win Key Behavior”, select “Ctrl (L)” for the left Super key or “Ctrl (R)” for the right Super key
+2.  Under "Alt/Win Key Behavior", select "Ctrl (L)" for the left Super key or "Ctrl (R)" for the right Super key
 3.  Changes apply immediately
 
 This is the simplest approach on modern GNOME and works identically on Wayland and X11.
@@ -32,7 +32,7 @@ First, identify your Super key codes:
 xmodmap -pke | grep Super
 ```
 
-You’ll likely see output like:
+You'll likely see output like:
 
     keycode 133 = Super_L ...
     keycode 134 = Super_R ...
@@ -52,7 +52,7 @@ if [ -f ~/.Xmodmap ]; then
 fi
 ```
 
-Or if you’re using a display manager (gdm, sddm, lightdm), add it to `~/.xprofile` instead. Test the mapping immediately with:
+Or if you're using a display manager (gdm, sddm, lightdm), add it to `~/.xprofile` instead. Test the mapping immediately with:
 
 ``` bash
 xmodmap ~/.Xmodmap
@@ -60,7 +60,7 @@ xmodmap ~/.Xmodmap
 
 ## Wayland with evremap
 
-xmodmap doesn’t work on Wayland. Use **evremap**, a modern remapper that works across Wayland and X11:
+xmodmap doesn't work on Wayland. Use **evremap**, a modern remapper that works across Wayland and X11:
 
 Install on Arch:
 
@@ -98,7 +98,7 @@ Check status:
 systemctl --user status evremap.service
 ```
 
-If evremap isn’t in your repos, build from source:
+If evremap isn't in your repos, build from source:
 
 ``` bash
 cargo install evremap
@@ -107,7 +107,7 @@ sudo setcap cap_sys_admin=ep ~/.cargo/bin/evremap
 
 ## KDE Plasma
 
-In System Settings → Keyboard → Advanced → Key Bindings, search for “Super” or “Meta” key bindings and modify as needed.
+In System Settings → Keyboard → Advanced → Key Bindings, search for "Super" or "Meta" key bindings and modify as needed.
 
 Alternatively, edit `~/.config/kwinrc`:
 
@@ -127,7 +127,7 @@ echo "keycode 125 = Control" | sudo tee /tmp/winkey.map
 sudo loadkeys /tmp/winkey.map
 ```
 
-For persistence across reboots, edit your distribution’s keyboard configuration. On Debian/Ubuntu, add the mapping to `/etc/console-setup/boottime.kmap.gz`:
+For persistence across reboots, edit your distribution's keyboard configuration. On Debian/Ubuntu, add the mapping to `/etc/console-setup/boottime.kmap.gz`:
 
 ``` bash
 sudo bash -c 'echo "keycode 125 = Control" >> /etc/console-setup/boottime.kmap'
@@ -175,7 +175,7 @@ Ensure you have `cap_sys_admin` capability:
 sudo setcap cap_sys_admin=ep $(which evremap)
 ```
 
-**xmodmap changes don’t persist:**
+**xmodmap changes don't persist:**
 Verify your startup file is being sourced. Check `~/.bashrc` vs `~/.bash_profile`: graphical sessions use the latter. Alternatively, place a desktop file in `~/.config/autostart/`:
 
 ``` ini
@@ -187,4 +187,4 @@ Name=xmodmap
 ```
 
 **Mapping works in one app but not another:**
-Some applications intercept Super before the window manager sees it. Check the application’s preferences for keybinding configuration or file a bug report.
+Some applications intercept Super before the window manager sees it. Check the application's preferences for keybinding configuration or file a bug report.

@@ -47,7 +47,7 @@ fmt -g 80 longfile.txt
 fmt -u -w 80 longfile.txt
 ```
 
-Unlike `fold`, `fmt` joins short lines together into paragraphs and breaks long lines at word boundaries. It’s the better choice for prose and documentation.
+Unlike `fold`, `fmt` joins short lines together into paragraphs and breaks long lines at word boundaries. It's the better choice for prose and documentation.
 
 ## Using less: Interactive Viewing
 

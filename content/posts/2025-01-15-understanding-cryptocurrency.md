@@ -38,7 +38,7 @@ Early cryptocurrency adoption was primarily speculative. By 2026, the market has
 
 ## The Regulatory Framework
 
-Regulatory clarity has fundamentally changed crypto’s institutional status. Europe’s MiCA regulation, combined with frameworks from Singapore, Dubai, and other financial hubs, established baseline standards for exchanges, custody providers, and asset issuers.
+Regulatory clarity has fundamentally changed crypto's institutional status. Europe's MiCA regulation, combined with frameworks from Singapore, Dubai, and other financial hubs, established baseline standards for exchanges, custody providers, and asset issuers.
 
 **Key Requirements**:
 

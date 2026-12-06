@@ -10,7 +10,7 @@ canonical: /add-more-loop-device-on-linux/
 url: /add-more-loop-device-on-linux/
 ---
 
-The default number of loop devices on most Linux systems is 8, which is often insufficient for scenarios like running multiple virtual machines with loop device-backed storage, containerized environments, or disk image management. If you need more than the default allocation, you’ll need to increase `max_loop`.
+The default number of loop devices on most Linux systems is 8, which is often insufficient for scenarios like running multiple virtual machines with loop device-backed storage, containerized environments, or disk image management. If you need more than the default allocation, you'll need to increase `max_loop`.
 
 First, check your current loop device count:
 
@@ -99,9 +99,9 @@ ls /dev/loop* | wc -l
 
 ## Practical Considerations
 
-**Device naming:** Modern systems use dynamic loop device allocation. You don’t need to manually create `/dev/loop*` devices: `losetup` will assign the next available device automatically.
+**Device naming:** Modern systems use dynamic loop device allocation. You don't need to manually create `/dev/loop*` devices: `losetup` will assign the next available device automatically.
 
-**Per-container limits:** If running containers, individual container runtimes (Docker, Podman, etc.) may have their own loop device limits. Check the runtime configuration if you’re hitting limits despite system-wide increases.
+**Per-container limits:** If running containers, individual container runtimes (Docker, Podman, etc.) may have their own loop device limits. Check the runtime configuration if you're hitting limits despite system-wide increases.
 
 **Monitoring usage:** Track active loop devices with:
 

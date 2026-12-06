@@ -5,7 +5,7 @@ name: "distro-info"
 section: "1"
 letter: "d"
 url: "/docs/linux/man/1-distro-info/"
-description: "distro-info – provides information about the distributions’ releases"
+description: "distro-info – provides information about the distributions' releases"
 ---
 
 <p> distro-info &#8211; provides information about the distributions&#8217; releases </p>

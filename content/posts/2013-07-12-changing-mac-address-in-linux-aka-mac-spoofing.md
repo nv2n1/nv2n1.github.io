@@ -16,7 +16,7 @@ You might need to change your MAC address to:
 
 - Bypass network access controls tied to MAC filtering
 - Avoid device tracking across networks
-- Test network behavior with multiple “devices”
+- Test network behavior with multiple "devices"
 - Access networks with device-based licensing restrictions
 
 ## Using ip Command (Modern Approach)
@@ -119,7 +119,7 @@ iw dev wlan0 link
 
 ## Checking Valid MAC Addresses
 
-Real MAC addresses follow patterns: the first octet’s least significant bit indicates unicast (even) vs. multicast (odd), and the second-least significant bit indicates universally administered (0) vs. locally administered (1).
+Real MAC addresses follow patterns: the first octet's least significant bit indicates unicast (even) vs. multicast (odd), and the second-least significant bit indicates universally administered (0) vs. locally administered (1).
 
 For testing, use locally administered unicast addresses (second hex digit is even and has bit 1 set):
 

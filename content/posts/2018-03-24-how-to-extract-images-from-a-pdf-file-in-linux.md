@@ -37,13 +37,13 @@ This pulls images only from pages 5 through 10, useful for large PDFs where you 
 
 ### ImageMagick
 
-ImageMagick’s `convert` command can extract images, though it rasterizes the entire page first:
+ImageMagick's `convert` command can extract images, though it rasterizes the entire page first:
 
 ``` bash
 convert -density 300 document.pdf[0] output.png
 ```
 
-The `[0]` syntax specifies page 1 (0-indexed). This approach works well for extracting rendered pages but isn’t ideal for vector graphics embedded in PDFs since they’ll be rasterized.
+The `[0]` syntax specifies page 1 (0-indexed). This approach works well for extracting rendered pages but isn't ideal for vector graphics embedded in PDFs since they'll be rasterized.
 
 Extract all pages as separate images:
 
@@ -131,7 +131,7 @@ Arch:
 sudo pacman -S poppler imagemagick ghostscript pdftk
 ```
 
-Start with pdfimages for most workflows: it’s lightweight, fast, and extracts embedded images without rasterization. Switch to ImageMagick or Ghostscript when you need page rendering or more granular control over output format and quality.
+Start with pdfimages for most workflows: it's lightweight, fast, and extracts embedded images without rasterization. Switch to ImageMagick or Ghostscript when you need page rendering or more granular control over output format and quality.
 
 ### GUI Option: LibreOffice Draw
 

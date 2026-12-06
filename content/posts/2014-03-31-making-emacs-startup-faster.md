@@ -10,7 +10,7 @@ canonical: /making-emacs-startup-faster/
 url: /making-emacs-startup-faster/
 ---
 
-Emacs startup is slow. If you’re using it for quick edits alongside other tools, waiting 2-3 seconds every time becomes friction. Heavy mode configurations, lazy loading chains, and initialization hooks add up fast.
+Emacs startup is slow. If you're using it for quick edits alongside other tools, waiting 2-3 seconds every time becomes friction. Heavy mode configurations, lazy loading chains, and initialization hooks add up fast.
 
 The server/client architecture solves this: start an Emacs server once, then spawn lightweight clients that connect almost instantly. Your first edit waits for server startup. Every edit after that is \<100ms.
 
@@ -18,7 +18,7 @@ The server/client architecture solves this: start an Emacs server once, then spa
 
 Emacs can run as a persistent daemon listening for client connections on a Unix socket (or TCP socket for remote access). The first client connection initializes the server: slow, but happens only once. Subsequent clients attach to the running server and inherit its state: loaded packages, buffers, customizations, everything.
 
-The `emacsclient` command includes a `-a` flag designed exactly for this. When you run `emacsclient -a "" file.txt`, it says: “Connect to the running server. If none exists, start `emacs --daemon` first, then connect.” This automation means you don’t manage the server lifecycle manually.
+The `emacsclient` command includes a `-a` flag designed exactly for this. When you run `emacsclient -a "" file.txt`, it says: "Connect to the running server. If none exists, start `emacs --daemon` first, then connect." This automation means you don't manage the server lifecycle manually.
 
 ## Setting Up the Client Wrapper
 
@@ -79,7 +79,7 @@ This prevents loading the package system, menu bar, tool bar, and scroll bars be
 
 ### Lazy Load Heavy Packages
 
-Don’t require packages at startup. Use `with-eval-after-load` to load them only when needed:
+Don't require packages at startup. Use `with-eval-after-load` to load them only when needed:
 
 ```elisp
 (with-eval-after-load 'python
@@ -154,7 +154,7 @@ Now `e myfile.py` opens a file and `ek` cleanly exits the server.
 
 The server/client approach works seamlessly over SSH. When you SSH into a remote machine and run `em remotefile.txt`, it:
 
-1.  Connects to that machine’s Emacs server (or starts one)
+1.  Connects to that machine's Emacs server (or starts one)
 2.  Opens the file in a frame on your remote terminal
 3.  Edits happen on the remote machine with all its packages and customizations
 
@@ -171,12 +171,12 @@ e config.json        # <100ms
 ek                   # Clean shutdown
 ```
 
-For frequent small edits, this is transformative. Emacs goes from “heavy IDE with startup tax” to “snappy terminal editor that retains full power when you need it.”
+For frequent small edits, this is transformative. Emacs goes from "heavy IDE with startup tax" to "snappy terminal editor that retains full power when you need it."
 
 ## Troubleshooting
 
-**“emacsclient: can’t find socket”**: The server crashed or wasn’t started. Run `emacs --daemon` manually, or kill any stray `emacs` processes and try again.
+**"emacsclient: can't find socket"**: The server crashed or wasn't started. Run `emacs --daemon` manually, or kill any stray `emacs` processes and try again.
 
-**“Address already in use”**: The socket file exists but the server isn’t running. Remove `~/.emacs.d/server/server` and retry.
+**"Address already in use"**: The socket file exists but the server isn't running. Remove `~/.emacs.d/server/server` and retry.
 
-**“Can’t connect from remote SSH”**: By default, the socket is local-only. For remote connections, use `emacsclient -s /path/to/socket` or configure TCP access in your Emacs server (more complex; usually unnecessary).
+**"Can't connect from remote SSH"**: By default, the socket is local-only. For remote connections, use `emacsclient -s /path/to/socket` or configure TCP access in your Emacs server (more complex; usually unnecessary).

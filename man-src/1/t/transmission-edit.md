@@ -5,7 +5,7 @@ name: "transmission-edit"
 section: "1"
 letter: "t"
 url: "/docs/linux/man/1-transmission-edit/"
-description: "transmission-edit – command-line utility to modify .torrent files’ announce URLs"
+description: "transmission-edit – command-line utility to modify .torrent files' announce URLs"
 ---
 
 <p> <code>transmission-edit</code> &#8211; command-line utility to modify .torrent files&#8217; announce URLs</p>

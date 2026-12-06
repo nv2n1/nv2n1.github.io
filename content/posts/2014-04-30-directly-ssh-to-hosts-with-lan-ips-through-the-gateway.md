@@ -10,18 +10,18 @@ canonical: /directly-ssh-to-hosts-with-lan-ips-through-the-gateway/
 url: /directly-ssh-to-hosts-with-lan-ips-through-the-gateway/
 ---
 
-You’ve got internal hosts on RFC 1918 addresses (10.0.3.0/24, 172.16.0.0/12, etc.) behind a gateway, and you need SSH access to them from your workstation. Traditional solutions involve iptables port forwarding, non-standard ports, and a maintenance nightmare. ProxyCommand offers a cleaner approach: direct SSH connections to internal IPs that actually work.
+You've got internal hosts on RFC 1918 addresses (10.0.3.0/24, 172.16.0.0/12, etc.) behind a gateway, and you need SSH access to them from your workstation. Traditional solutions involve iptables port forwarding, non-standard ports, and a maintenance nightmare. ProxyCommand offers a cleaner approach: direct SSH connections to internal IPs that actually work.
 
 ## How ProxyCommand Works
 
-SSH’s `ProxyCommand` directive executes a command to establish your connection. Instead of connecting directly to an unreachable internal IP:
+SSH's `ProxyCommand` directive executes a command to establish your connection. Instead of connecting directly to an unreachable internal IP:
 
 1.  SSH connects to your gateway normally
 2.  The gateway pipes the connection through `nc` (netcat) or `socat`
-3.  Those tools bridge your SSH client to the internal host’s SSH daemon
-4.  From your perspective, you’ve SSH’d directly to the internal IP
+3.  Those tools bridge your SSH client to the internal host's SSH daemon
+4.  From your perspective, you've SSH'd directly to the internal IP
 
-It’s transparent. No persistent tunnels. No weird port mappings to remember.
+It's transparent. No persistent tunnels. No weird port mappings to remember.
 
 ## Prerequisites
 
@@ -42,7 +42,7 @@ Secure it:
 chmod 600 ~/.ssh/config
 ```
 
-That’s it. Now connect:
+That's it. Now connect:
 
 ``` bash
 ssh user@10.0.3.100
@@ -55,7 +55,7 @@ Your SSH client expands this to:
 ssh -q gateway.example.org nc 10.0.3.100 22
 ```
 
-The gateway executes `nc 10.0.3.100 22`, which opens a TCP tunnel. Your local SSH client communicates through it as if you’re connected directly.
+The gateway executes `nc 10.0.3.100 22`, which opens a TCP tunnel. Your local SSH client communicates through it as if you're connected directly.
 
 ## Expanding Across Multiple Networks
 
@@ -141,7 +141,7 @@ ssh gateway.example.org which nc
 ssh -v -q gateway.example.org nc 10.0.3.100 22
 ```
 
-This should hang while connecting to the internal host’s SSH daemon (press Ctrl+C). If it fails immediately, the internal host is unreachable from the gateway.
+This should hang while connecting to the internal host's SSH daemon (press Ctrl+C). If it fails immediately, the internal host is unreachable from the gateway.
 
 **Test from gateway to internal host:**
 
@@ -164,7 +164,7 @@ Look for lines starting with `Executing proxy command` to confirm ProxyCommand i
 - **Keys only:** ProxyCommand must use key-based authentication. Password prompts in the proxy chain hang your session and expose you to man-in-the-middle attacks.
 - **Gateway access control:** Restrict SSH access to the gateway (IP whitelisting, firewall rules).
 - **Network isolation:** This assumes your internal network is properly isolated from untrusted networks.
-- **Audit logging:** Enable logging on the gateway to track who’s accessing internal hosts.
+- **Audit logging:** Enable logging on the gateway to track who's accessing internal hosts.
 - **Command restrictions:** For tighter security, configure sshd on the gateway with `Match` blocks to limit what commands can be proxied.
 
 ## When to Use Alternatives
@@ -183,4 +183,4 @@ A bastion host with restricted commands and audit logging beats simple ProxyComm
 
 ## Summary
 
-ProxyCommand lets you treat internal hosts as if they’re directly reachable, without port forwarding chaos or firewall rules. Set it once in `~/.ssh/config`, authenticate with keys, and you’re done. For modern OpenSSH, `ProxyJump` is the simpler option. Both scale well and integrate seamlessly with your existing SSH setup.
+ProxyCommand lets you treat internal hosts as if they're directly reachable, without port forwarding chaos or firewall rules. Set it once in `~/.ssh/config`, authenticate with keys, and you're done. For modern OpenSSH, `ProxyJump` is the simpler option. Both scale well and integrate seamlessly with your existing SSH setup.

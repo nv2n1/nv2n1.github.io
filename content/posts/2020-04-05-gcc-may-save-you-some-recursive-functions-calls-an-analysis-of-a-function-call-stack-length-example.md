@@ -10,15 +10,15 @@ canonical: /gcc-may-save-you-some-recursive-functions-calls-an-analysis-of-a-fun
 url: /gcc-may-save-you-some-recursive-functions-calls-an-analysis-of-a-function-call-stack-length-example/
 ---
 
-GCC applies sophisticated optimizations to recursive functions, and recursive inlining is one of the most dramatic. When the compiler can’t use simple tail-call optimization (because a function has side effects like `printf` that reference stack parameters), it often unrolls multiple recursion iterations into a single function body. Understanding this behavior matters for performance tuning, debugging, and predicting stack usage.
+GCC applies sophisticated optimizations to recursive functions, and recursive inlining is one of the most dramatic. When the compiler can't use simple tail-call optimization (because a function has side effects like `printf` that reference stack parameters), it often unrolls multiple recursion iterations into a single function body. Understanding this behavior matters for performance tuning, debugging, and predicting stack usage.
 
 ## The Problem: Why Tail-Call Optimization Fails
 
-Tail-call optimization normally converts a recursive call into a jump, reusing the same stack frame. But when a recursive function takes the address of its parameters (like `printf("stack: %p\n", (void*)&recursion_times)`), each call needs its own stack location. The compiler can’t reuse frames, so recursion inlining becomes the fallback optimization strategy.
+Tail-call optimization normally converts a recursive call into a jump, reusing the same stack frame. But when a recursive function takes the address of its parameters (like `printf("stack: %p\n", (void*)&recursion_times)`), each call needs its own stack location. The compiler can't reuse frames, so recursion inlining becomes the fallback optimization strategy.
 
 ## Test Case: Observing Stack Behavior Across Optimization Levels
 
-Here’s a simple program that shows stack allocation patterns:
+Here's a simple program that shows stack allocation patterns:
 
 ``` c
 #include <stdio.h>
@@ -227,7 +227,7 @@ void RecursiveFunction(int recursion_times)
 
 This prevents GCC from unrolling the function regardless of optimization level. You retain predictable, debuggable behavior at the cost of losing the performance benefit.
 
-Combine with `__attribute__((noreturn))` if the function doesn’t return normally:
+Combine with `__attribute__((noreturn))` if the function doesn't return normally:
 
 ``` c
 __attribute__((noinline, noreturn))
@@ -238,11 +238,11 @@ This prevents inlining while also helping the compiler eliminate dead code after
 
 ## When to Leave Inlining Enabled
 
-Keep recursive inlining enabled (don’t use `noinline`) when:
+Keep recursive inlining enabled (don't use `noinline`) when:
 
 - Recursion depth is shallow but frequent (parsing, tree traversal with small heights)
 - Performance is critical and code size is not constrained
 - The function has no complex interactions with profilers or debuggers
-- You’ve tested and verified the stack usage is within limits
+- You've tested and verified the stack usage is within limits
 
 Use `-O2` instead of `-O3` during development if you need cleaner stack traces for debugging without completely disabling inlining.

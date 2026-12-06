@@ -10,15 +10,15 @@ canonical: /how-to-improve-mplayer-video-quality/
 url: /how-to-improve-mplayer-video-quality/
 ---
 
-MPlayer is effectively unmaintained. If you’re starting fresh, use **mpv**: the actively maintained fork with better codec support, hardware acceleration, and improved filter performance. That said, if you’re working with existing MPlayer setups, you can still improve playback quality through filters.
+MPlayer is effectively unmaintained. If you're starting fresh, use **mpv**: the actively maintained fork with better codec support, hardware acceleration, and improved filter performance. That said, if you're working with existing MPlayer setups, you can still improve playback quality through filters.
 
 ## When to Use Filters vs. When to Switch
 
 Before spending time tuning MPlayer, consider:
 
 - **New system or playback setup?** Use mpv instead. The quality and performance gains are substantial.
-- **Legacy MPlayer environment?** Filters can help, but you’ll hit CPU and codec limitations.
-- **Old or low-bitrate video?** Denoise filters help, but they’re taxing: test first.
+- **Legacy MPlayer environment?** Filters can help, but you'll hit CPU and codec limitations.
+- **Old or low-bitrate video?** Denoise filters help, but they're taxing: test first.
 
 ## Video Filters in MPlayer
 
@@ -26,7 +26,7 @@ Configure filters in `~/.mplayer/config`:
 
     vf=hqdn3d
 
-The `hqdn3d` filter applies high-quality denoise to reduce noise and compression artifacts. It’s CPU-intensive: test on your hardware first. Monitor CPU load with `top` or `htop` during playback.
+The `hqdn3d` filter applies high-quality denoise to reduce noise and compression artifacts. It's CPU-intensive: test on your hardware first. Monitor CPU load with `top` or `htop` during playback.
 
 ### Common Filters
 
@@ -51,7 +51,7 @@ Chain filters in order of application:
 
     vf=hqdn3d=luma_strength=4:chroma_strength=3,scale=w=-1:h=720:interp=spline36
 
-Denoise first (reduces noise before upscaling), then scale. Each filter’s output feeds into the next.
+Denoise first (reduces noise before upscaling), then scale. Each filter's output feeds into the next.
 
 ### Command-Line Testing
 
@@ -75,7 +75,7 @@ Denoise and scaling are resource-intensive. If playback stutters:
 
 ## Using Filters in MPV
 
-If you’ve switched to mpv, the syntax is nearly identical. Add to `~/.config/mpv/mpv.conf`:
+If you've switched to mpv, the syntax is nearly identical. Add to `~/.config/mpv/mpv.conf`:
 
     vf=hqdn3d=luma_strength=4:chroma_strength=3,scale=w=-1:h=720:interp=spline36
 
@@ -103,7 +103,7 @@ MPV offers better performance, more interpolation methods (including `ewa_lanczo
 mpv --vf="scale=w=3840:h=2160:interp=ewa_lanczossharp" --glsl-shaders="~~/shaders/Anime4K_Upscale_CNN_L_x2_Denoised.glsl" video.mkv
 ```
 
-If you’re doing significant video processing or quality enhancement, FFmpeg’s filters (`ffmpeg -vf`) offer more control and better performance than real-time playback filters, since you can encode the result once rather than processing on every playback.
+If you're doing significant video processing or quality enhancement, FFmpeg's filters (`ffmpeg -vf`) offer more control and better performance than real-time playback filters, since you can encode the result once rather than processing on every playback.
 
 ## 2026 Best Practices and Advanced Techniques
 

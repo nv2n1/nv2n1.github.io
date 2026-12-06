@@ -10,7 +10,7 @@ canonical: /hadoop-default-ports/
 url: /hadoop-default-ports/
 ---
 
-Hadoop daemons communicate over specific TCP ports that you’ll need to know for cluster setup, firewall configuration, and application development. These ports are configurable but come with sensible defaults in Hadoop 3.x. For firewall-related configuration pitfalls, see [Hadoop configuration pitfalls and lessons](/pitfalls-and-lessons-on-configuing-and-tuning-hadoop/).
+Hadoop daemons communicate over specific TCP ports that you'll need to know for cluster setup, firewall configuration, and application development. These ports are configurable but come with sensible defaults in Hadoop 3.x. For firewall-related configuration pitfalls, see [Hadoop configuration pitfalls and lessons](/pitfalls-and-lessons-on-configuing-and-tuning-hadoop/).
 
 ## HDFS Ports
 

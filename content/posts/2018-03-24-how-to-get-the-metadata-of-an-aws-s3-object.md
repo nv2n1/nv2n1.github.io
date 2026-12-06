@@ -14,7 +14,7 @@ You can retrieve detailed metadata about an S3 object using the `aws s3api head-
 
 ### Basic Usage
 
-The simplest form queries an object’s metadata:
+The simplest form queries an object's metadata:
 
 ``` bash
 aws s3api head-object --bucket test-hkust --key dir2/fileupload/fb0c6353-a90c-4522-9355-7cd16cf756ff.file.txt
@@ -73,7 +73,7 @@ aws s3api head-object --bucket test-hkust --key myfile.txt --query Metadata --ou
 
 ### Working with Custom Metadata
 
-If you’ve added custom metadata when uploading:
+If you've added custom metadata when uploading:
 
 ``` bash
 aws s3api head-object \
@@ -124,7 +124,7 @@ Your AWS credentials need the `s3:GetObject` and `s3:ListBucket` permissions to 
 
 ### Performance Notes
 
-`head-object` is lightweight and doesn’t download the file, making it efficient for checking metadata on large objects. It’s faster than downloading an object just to inspect its properties.
+`head-object` is lightweight and doesn't download the file, making it efficient for checking metadata on large objects. It's faster than downloading an object just to inspect its properties.
 
 ## 2026 Best Practices and Advanced Techniques
 

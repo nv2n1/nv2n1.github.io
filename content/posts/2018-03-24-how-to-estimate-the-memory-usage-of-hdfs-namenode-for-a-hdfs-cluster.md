@@ -14,13 +14,13 @@ The HDFS NameNode holds the entire filesystem namespace and block map in memory.
 
 ## Core Memory Components
 
-The NameNode’s memory consumption breaks down into several key areas:
+The NameNode's memory consumption breaks down into several key areas:
 
-**Namespace Objects**: The NameNode maintains an in-memory representation of the filesystem tree. Each inode (file or directory) consumes approximately 150-200 bytes, depending on your Hadoop version and configuration. If you have 1 million inodes, you’re looking at roughly 150-200 MB just for namespace metadata.
+**Namespace Objects**: The NameNode maintains an in-memory representation of the filesystem tree. Each inode (file or directory) consumes approximately 150-200 bytes, depending on your Hadoop version and configuration. If you have 1 million inodes, you're looking at roughly 150-200 MB just for namespace metadata.
 
 **Block Map**: Every block replica is tracked in memory. Each block entry consumes roughly 100 bytes. With default replication factor of 3, a 100 million block cluster requires significant memory allocation. Calculate this as: (number_of_blocks × replication_factor × 100 bytes).
 
-**Edit Logs**: The NameNode keeps recent transactions in memory before they’re flushed to disk. This typically adds 10-15% overhead to the base memory requirement.
+**Edit Logs**: The NameNode keeps recent transactions in memory before they're flushed to disk. This typically adds 10-15% overhead to the base memory requirement.
 
 ## Practical Estimation Formula
 
@@ -104,13 +104,13 @@ Watch for these warning signs:
 - Full garbage collection pauses lasting \>10 seconds
 - NameNode becoming unresponsive during GC
 
-Plan expansion when inodes + blocks approach 70% of available heap. Add rack awareness and topology awareness to distribute load if possible, though this doesn’t reduce NameNode memory.
+Plan expansion when inodes + blocks approach 70% of available heap. Add rack awareness and topology awareness to distribute load if possible, though this doesn't reduce NameNode memory.
 
 ## Federation and HA Considerations
 
 For very large clusters, enable NameNode Federation to split the namespace across multiple NameNodes. Each NameNode manages separate directory namespaces, allowing linear memory scaling.
 
-Implement High Availability (HA) with a Secondary NameNode that mirrors the primary’s heap requirements for failover. The standby NameNode should have identical heap allocation as the primary.
+Implement High Availability (HA) with a Secondary NameNode that mirrors the primary's heap requirements for failover. The standby NameNode should have identical heap allocation as the primary.
 
 ## Final Notes
 

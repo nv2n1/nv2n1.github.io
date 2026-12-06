@@ -66,7 +66,7 @@ for (const auto& entry : fs::recursive_directory_iterator(path)) {
 
 ### Using POSIX `opendir()` and `readdir()`
 
-If you’re stuck with older C++ standards or legacy systems, the POSIX approach still works:
+If you're stuck with older C++ standards or legacy systems, the POSIX approach still works:
 
 ``` cpp
 #include <cstdio>
@@ -165,6 +165,6 @@ For `<filesystem>` on older GCC versions, link with `-lstdc++fs`:
 g++ -std=c++17 -o listdir main.cpp -lstdc++fs
 ```
 
-Modern GCC and Clang don’t require this flag.
+Modern GCC and Clang don't require this flag.
 
-Use `<filesystem>` for new projects: it’s safer, more readable, and handles edge cases properly. Reserve POSIX APIs for legacy codebases or embedded systems with limited C++ standard library support.
+Use `<filesystem>` for new projects: it's safer, more readable, and handles edge cases properly. Reserve POSIX APIs for legacy codebases or embedded systems with limited C++ standard library support.

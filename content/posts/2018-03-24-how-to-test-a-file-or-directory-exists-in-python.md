@@ -42,7 +42,7 @@ This is the preferred method in Python 3.4+ because `pathlib` handles cross-plat
 
 ### Using os.path (legacy but still common)
 
-The older `os.path` module still works and you’ll see it in existing codebases:
+The older `os.path` module still works and you'll see it in existing codebases:
 
 ``` python
 import os
@@ -123,7 +123,7 @@ print(path.readlink())    # Shows the target path
 
 ### Which should I use?
 
-Use `pathlib` for new code: it’s more readable, handles platform differences automatically, and integrates better with modern Python. Use `os.path` only when maintaining legacy code or when you specifically need its behavior.
+Use `pathlib` for new code: it's more readable, handles platform differences automatically, and integrates better with modern Python. Use `os.path` only when maintaining legacy code or when you specifically need its behavior.
 
 ## 2026 Best Practices and Advanced Techniques
 

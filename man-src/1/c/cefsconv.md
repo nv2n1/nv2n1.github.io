@@ -5,7 +5,7 @@ name: "cefsconv"
 section: "1"
 letter: "c"
 url: "/docs/linux/man/1-cefsconv/"
-description: "cefsconv – convert a TeX document in SJIS encoding containing CEF macros into `preprocessed’ form."
+description: "cefsconv – convert a TeX document in SJIS encoding containing CEF macros into `preprocessed' form."
 ---
 
 <p> cefsconv &#8211; convert a TeX document in SJIS encoding containing CEF macros into `preprocessed&#8217; form. </p>

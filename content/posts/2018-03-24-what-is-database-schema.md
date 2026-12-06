@@ -37,7 +37,7 @@ While not always part of the schema definition itself, indexes are typically des
 
 ## Schema Example
 
-Here’s a practical example for a simple e-commerce database:
+Here's a practical example for a simple e-commerce database:
 
 ``` sql
 CREATE TABLE users (
@@ -69,7 +69,7 @@ This schema defines three tables with clear relationships: users can have many o
 
 ## Schema vs. Instance
 
-It’s important to distinguish between:
+It's important to distinguish between:
 
 - **Schema**: The structure and rules (static, defined once)
 - **Instance**: The actual data stored at a given time (dynamic, changes constantly)
@@ -85,7 +85,7 @@ Organize data to minimize redundancy and improve consistency. Most production sy
 Consider whether your schema will support growth. Avoid wide tables with hundreds of columns; use separate tables and joins instead.
 
 **Access Patterns**
-Design with your queries in mind. Knowing whether you’ll frequently fetch users with all their orders helps determine optimal table structure and indexing.
+Design with your queries in mind. Knowing whether you'll frequently fetch users with all their orders helps determine optimal table structure and indexing.
 
 **Version Control**
 Treat schema migrations like code. Use tools like Flyway, Liquibase, or framework-specific migration tools (Django migrations, Alembic for SQLAlchemy) to track and apply schema changes safely.

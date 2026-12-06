@@ -14,7 +14,7 @@ Facebook operates two distinct caching systems, each designed for different acce
 
 **Memcache** serves as a lookaside cache where the intelligence resides primarily on the client side. This architecture means applications are responsible for cache invalidation, consistency checks, and determining what data to cache. Memcache is stateless and horizontally scalable, making it suitable for ephemeral data and objects where eventual consistency is acceptable.
 
-**TAO** (The Association and Origin) functions as a caching graph database with active query capabilities. Unlike Memcache’s passive role, TAO executes its own queries against MySQL and maintains semantic understanding of data relationships. This is particularly valuable for social graph queries where relationships between entities need to be traversed efficiently.
+**TAO** (The Association and Origin) functions as a caching graph database with active query capabilities. Unlike Memcache's passive role, TAO executes its own queries against MySQL and maintains semantic understanding of data relationships. This is particularly valuable for social graph queries where relationships between entities need to be traversed efficiently.
 
 ## Key Architectural Differences
 
@@ -25,10 +25,10 @@ The fundamental difference between these systems reflects their design philosoph
 
 ## Why Dual Systems?
 
-Facebook’s choice to maintain both systems rather than converge on one reflects practical constraints:
+Facebook's choice to maintain both systems rather than converge on one reflects practical constraints:
 
-1.  **Memcache’s simplicity** makes it lightweight for objects with straightforward cache invalidation patterns
-2.  **TAO’s intelligence** eliminates thundering herd problems during cache misses by letting the server handle query logic
+1.  **Memcache's simplicity** makes it lightweight for objects with straightforward cache invalidation patterns
+2.  **TAO's intelligence** eliminates thundering herd problems during cache misses by letting the server handle query logic
 3.  **Operational considerations**: Memcache has lighter CPU and memory overhead; TAO can reduce database load for complex queries
 
 ## Operational Implications
@@ -39,7 +39,7 @@ For most deployments, understanding these architectural tradeoffs matters more t
 - Use intelligent caching layers for highly connected data or when query-time logic is complex
 - Monitor cache hit rates; sustained low hit rates indicate either inadequate TTLs or misaligned data access patterns
 
-The original papers from NSDI’13 and USENIX ATC’13 remain highly relevant for understanding distributed caching at scale, though modern systems like Redis, Dragonfly, and dedicated graph databases have evolved considerably since Facebook published these designs.
+The original papers from NSDI'13 and USENIX ATC'13 remain highly relevant for understanding distributed caching at scale, though modern systems like Redis, Dragonfly, and dedicated graph databases have evolved considerably since Facebook published these designs.
 
 ## Quick Reference
 

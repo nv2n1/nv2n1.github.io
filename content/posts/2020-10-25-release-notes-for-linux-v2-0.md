@@ -44,7 +44,7 @@ If you see this error:
 
     fcntl_setlk() called by process 123 with broken flock() emulation
 
-Upgrade to at least libc-5.2.18. The 2.0.x kernel adds proper BSD-style `flock()` support, which older libc versions don’t recognize. You can suppress the warning by commenting out the `printk` call in `linux/fs/locks.c` if upgrading isn’t feasible.
+Upgrade to at least libc-5.2.18. The 2.0.x kernel adds proper BSD-style `flock()` support, which older libc versions don't recognize. You can suppress the warning by commenting out the `printk` call in `linux/fs/locks.c` if upgrading isn't feasible.
 
 ## Process Utilities (Procps)
 
@@ -57,7 +57,7 @@ Almost all 2.0.x drivers can be built as modules. Kerneld is now integrated into
 Important limitations:
 
 - You cannot compile both a.out and ELF support as modules. Choose one to compile into the kernel.
-- All filesystems and device drivers needed at boot time must be compiled into the kernel, not as modules. Don’t forget ext2 and IDE/SCSI support.
+- All filesystems and device drivers needed at boot time must be compiled into the kernel, not as modules. Don't forget ext2 and IDE/SCSI support.
 
 If modules fail to load with symbol mismatch errors, upgrade your module utilities.
 
@@ -67,7 +67,7 @@ Use pppd from ppp-2.2.0f or later. Earlier versions are incompatible with 2.0.x.
 
 ## Named Pipes and Init System
 
-Linux’s named pipe implementation changed to follow proper Unix semantics rather than SunOS behavior. This breaks SysVinit 2.59 and earlier, causing repeated “INIT: error reading initrequest” messages during shutdown.
+Linux's named pipe implementation changed to follow proper Unix semantics rather than SunOS behavior. This breaks SysVinit 2.59 and earlier, causing repeated "INIT: error reading initrequest" messages during shutdown.
 
 Upgrade to sysvinit-2.64 or later to fix this. The same issue affects other daemons that use named pipes opened in read-only mode. If you encounter problems with applications like Hylafax, change their configuration to open named pipes in read-write mode:
 
@@ -87,7 +87,7 @@ Upgrade to sendmail 8.7.5 or later.
 
 ## Serial Line Configuration (Uugetty)
 
-Older uugetty versions don’t support bidirectional serial lines. Upgrade to getty_ps-2.0.7i or later.
+Older uugetty versions don't support bidirectional serial lines. Upgrade to getty_ps-2.0.7i or later.
 
 ## Keyboard Support
 
@@ -153,13 +153,13 @@ NCR 53c810 drivers are included in the kernel source but require Perl to compile
 
 ## Perl Compatibility
 
-Perl’s `connect()` call times out with 2.0.x kernels due to changes in optional `bind()` behavior. Remove the `bind()` call from your scripts.
+Perl's `connect()` call times out with 2.0.x kernels due to changes in optional `bind()` behavior. Remove the `bind()` call from your scripts.
 
 Older Perl versions also have issues with `readdir()` due to libc changes. Upgrade to a current Perl version.
 
 ## Compiler and Build Tools
 
-If you encounter “Internal compiler error: program cc1 got fatal signal 11” errors, check the Sig11 FAQ (<a href="http://www.bitwizard.nl/sig11/" rel="nofollow noopener" target="_blank">http://www.bitwizard.nl/sig11/</a>). These are usually hardware problems, not kernel bugs. If using Pentium-optimized GCC patches, downgrade to standard GCC.
+If you encounter "Internal compiler error: program cc1 got fatal signal 11" errors, check the Sig11 FAQ (<a href="http://www.bitwizard.nl/sig11/" rel="nofollow noopener" target="_blank">http://www.bitwizard.nl/sig11/</a>). These are usually hardware problems, not kernel bugs. If using Pentium-optimized GCC patches, downgrade to standard GCC.
 
 Random OOPses without clear causes may relate to APM support on some motherboards. Try disabling APM or recompiling the kernel with APM enabled.
 

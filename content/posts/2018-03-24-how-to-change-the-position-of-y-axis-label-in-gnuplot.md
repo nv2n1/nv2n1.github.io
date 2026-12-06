@@ -58,7 +58,7 @@ set ylabel "Y axis" offset 2,0,1
 
 ## Working Example
 
-Here’s a complete script demonstrating label positioning:
+Here's a complete script demonstrating label positioning:
 
 ```gnuplot
 set terminal png size 800,600
@@ -79,7 +79,7 @@ set terminal postscript enhanced font "Helvetica,12"
 set ylabel "Label" offset 2,0
 ```
 
-Smaller fonts require larger offset values to achieve the same spacing. If you’re switching terminals (png, pdf, postscript), test the offset again since character dimensions vary.
+Smaller fonts require larger offset values to achieve the same spacing. If you're switching terminals (png, pdf, postscript), test the offset again since character dimensions vary.
 
 ## Alternative: Using `set tics` and `set margin`
 

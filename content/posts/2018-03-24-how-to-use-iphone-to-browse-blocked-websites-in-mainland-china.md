@@ -20,10 +20,10 @@ The most reliable method is using a VPN app. Several options are available:
 
 Paid VPN services tend to be more stable and reliable than free alternatives:
 
-- ExpressVPN, NordVPN, and Surfshark maintain servers specifically optimized for bypassing China’s restrictions
+- ExpressVPN, NordVPN, and Surfshark maintain servers specifically optimized for bypassing China's restrictions
 - These services offer dedicated iOS apps with obfuscation features to mask VPN traffic
 - Subscription costs range from \$3-12/month depending on the provider
-- Most require setup before traveling to China, as app store access may be restricted once you’re in the country
+- Most require setup before traveling to China, as app store access may be restricted once you're in the country
 
 **Free VPN Alternatives**
 
@@ -43,7 +43,7 @@ If using OpenVPN as your solution:
 2.  Obtain OpenVPN configuration files (.ovpn) from a trusted source
 3.  Import the configuration into the app by:
     - Using email or cloud storage to transfer the .ovpn file to your iPhone
-    - Opening the file and selecting “Open in OpenVPN Connect”
+    - Opening the file and selecting "Open in OpenVPN Connect"
 4.  Add credentials if required and establish the connection
 5.  Verify your IP address has changed using a lookup tool
 

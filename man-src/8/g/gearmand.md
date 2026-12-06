@@ -129,7 +129,7 @@ description: "gearmand – Gearmand Documentation, http://gearman.info/"
 <pre>POST /reverse HTTP/1.1
 Content-Length: 12
 Hello world!</pre>
-<p>Is translated into a job submission request for the function “reverse” and workload “Hello world!”. This will respond with: </p>
+<p>Is translated into a job submission request for the function "reverse" and workload "Hello world!". This will respond with: </p>
 <pre>HTTP/1.0 200 OK
 X-Gearman-Job-Handle: H:lap:4
 Content-Length: 12

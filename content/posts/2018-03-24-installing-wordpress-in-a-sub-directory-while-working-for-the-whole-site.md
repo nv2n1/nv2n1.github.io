@@ -10,7 +10,7 @@ canonical: /installing-wordpress-in-a-sub-directory-while-working-for-the-whole-
 url: /installing-wordpress-in-a-sub-directory-while-working-for-the-whole-site/
 ---
 
-Installing WordPress in a subdirectory keeps your site root cleaner and makes it easier to manage core files separately from content. Here’s how to configure WordPress so the admin and core files live in `/wordpress` while the site appears at your domain root.
+Installing WordPress in a subdirectory keeps your site root cleaner and makes it easier to manage core files separately from content. Here's how to configure WordPress so the admin and core files live in `/wordpress` while the site appears at your domain root.
 
 ## Creating the Subdirectory Structure
 
@@ -34,7 +34,7 @@ Before moving files, update WordPress configuration in the admin panel:
 4.  Set **Site Address (URL)** to `https://example.com`
 5.  Click **Save Changes**
 
-You may see a 404 error after saving: this is expected. Don’t attempt to access the site yet.
+You may see a 404 error after saving: this is expected. Don't attempt to access the site yet.
 
 ## Moving Core Files
 
@@ -73,7 +73,7 @@ cp /var/www/html/wordpress/index.php /var/www/html/index.php
 cp /var/www/html/wordpress/.htaccess /var/www/html/.htaccess
 ```
 
-If you’re using Nginx instead of Apache, you don’t have `.htaccess`: configure rewrites in your server block instead.
+If you're using Nginx instead of Apache, you don't have `.htaccess`: configure rewrites in your server block instead.
 
 ## Modifying Root index.php
 
@@ -109,7 +109,7 @@ RewriteRule . /index.php [L]
 # END WordPress
 ```
 
-After moving files, log in at `https://example.com/wordpress/wp-admin/` and go to **Settings → Permalinks**. WordPress will attempt to update the `.htaccess` file automatically. If you see “Update .htaccess” message, copy the displayed rules manually into your root `.htaccess`.
+After moving files, log in at `https://example.com/wordpress/wp-admin/` and go to **Settings → Permalinks**. WordPress will attempt to update the `.htaccess` file automatically. If you see "Update .htaccess" message, copy the displayed rules manually into your root `.htaccess`.
 
 ## Nginx Configuration
 
@@ -149,7 +149,7 @@ a2enmod rewrite
 systemctl reload apache2
 ```
 
-**Admin pages not found:** Check that `wp-config.php` is in `/wordpress/` and references are correct. Verify the `WP_HOME` and `WP_SITEURL` constants aren’t set in `wp-config.php` (they should be set via the admin panel).
+**Admin pages not found:** Check that `wp-config.php` is in `/wordpress/` and references are correct. Verify the `WP_HOME` and `WP_SITEURL` constants aren't set in `wp-config.php` (they should be set via the admin panel).
 
 **Uploads broken:** If `wp-content` moved to the subdirectory, ensure `WP_CONTENT_URL` constant is properly defined and the uploads directory is writable.
 

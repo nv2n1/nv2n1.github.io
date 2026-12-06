@@ -4,7 +4,7 @@ name: "mongoc_stream_writev"
 section: "3"
 letter: "m"
 url: "/docs/linux/man/3-mongoc_stream_writev/"
-description: "mongoc_stream_writev() – The mongoc_stream_writev() function shall perform a write to a mongoc_stream_t. It’s modeled on the API and semantics of writev(), though the parameters map only loosely."
+description: "mongoc_stream_writev() – The mongoc_stream_writev() function shall perform a write to a mongoc_stream_t. It's modeled on the API and semantics of writev(), though the parameters map only loosely."
 ---
 
 <p>mongoc_stream_writev() &#8211; The mongoc_stream_writev() function shall perform a write to a mongoc_stream_t. It&#8217;s modeled on the API and semantics of writev(), though the parameters map only loosely.</p>

@@ -5,7 +5,7 @@ name: "markdown_py"
 section: "1"
 letter: "m"
 url: "/docs/linux/man/1-markdown_py/"
-description: "markdown_py – a Python implementation of John Gruber’s Markdown."
+description: "markdown_py – a Python implementation of John Gruber's Markdown."
 ---
 
 <p> markdown_py &#8211; a Python implementation of John Gruber&#8217;s Markdown.</p>

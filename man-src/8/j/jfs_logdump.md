@@ -4,7 +4,7 @@ name: "jfs_logdump"
 section: "8"
 letter: "j"
 url: "/docs/linux/man/8-jfs_logdump/"
-description: "jfs_logdump – dump a JFS formatted device’s journal log"
+description: "jfs_logdump – dump a JFS formatted device's journal log"
 ---
 
 <p><code>jfs_logdump</code> &#8211; dump a JFS formatted device&#8217;s journal log</p>

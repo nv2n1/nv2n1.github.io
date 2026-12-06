@@ -57,7 +57,7 @@ mate-tweak
 
 ### GNOME Screenshot
 
-GNOME’s built-in screenshot tool handles standard use cases efficiently:
+GNOME's built-in screenshot tool handles standard use cases efficiently:
 
 ``` bash
 # Full screen screenshot
@@ -96,7 +96,7 @@ flameshot region
 flameshot gui --delay 2000
 ```
 
-Configure Flameshot to launch with a keyboard shortcut by adding to your desktop environment’s keyboard settings, or via command line on GNOME:
+Configure Flameshot to launch with a keyboard shortcut by adding to your desktop environment's keyboard settings, or via command line on GNOME:
 
 ``` bash
 gsettings set org.gnome.settings-daemon.plugins.media-keys custom-keybindings "['/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/flameshot/']"

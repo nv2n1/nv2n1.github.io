@@ -39,7 +39,7 @@ The `-Dsbt.log.noformat=true` flag strips ANSI color codes: useful in CI/CD wher
 
 ## Interactive shell
 
-If you’re already in the sbt shell, adjust log level without restarting:
+If you're already in the sbt shell, adjust log level without restarting:
 
 ``` bash
 sbt
@@ -160,7 +160,7 @@ If a build hangs or behaves unexpectedly, combine flags to diagnose the issue:
 sbt --debug -Dsbt.log.noformat=true "compile"
 ```
 
-This often reveals the root cause, especially with classpath issues or Ivy resolution deadlocks. Add `--trace` if `--debug` doesn’t provide enough detail.
+This often reveals the root cause, especially with classpath issues or Ivy resolution deadlocks. Add `--trace` if `--debug` doesn't provide enough detail.
 
 ## Environment variables
 

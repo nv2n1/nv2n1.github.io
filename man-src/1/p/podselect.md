@@ -10,14 +10,14 @@ description: "podselect – print selected sections of pod documentation on stan
 
 <p> podselect &#8211; print selected sections of pod documentation on standard output </p>
 <h2>SYNOPSIS</h2>
-<p> <code>podselect</code> [<code>-help</code>] [<code>-man</code>] [<code>-section</code> <i>section-spec</i>] [<i>file</i> &#8230;]</p>
+<p> <code>podselect</code> [<code>-help</code>] [<code>-man</code>] [<code>-section</code> <i>section-spec</i>] [<i>file</i> &#8230;]</p>
 <h2>OPTIONS AND ARGUMENTS</h2>
 <dl>
 <dt><code>-help</code></dt>
 <dd> Print a brief help message and exit.</dd>
 <dt><code>-man</code></dt>
 <dd> Print the manual page and exit.</dd>
-<dt><code>-section</code> <i>section-spec</i></dt>
+<dt><code>-section</code> <i>section-spec</i></dt>
 <dd> Specify a section to include in the output. See &#8220;SECTION SPECIFICATIONS&#8221; in Pod::Parser for the format to use for <i>section-spec</i>. This option may be given multiple times on the command line.</dd>
 <dt><i>file</i></dt>
 <dd> The pathname of a file from which to select sections of pod documentation (defaults to standard input).</dd></dl>

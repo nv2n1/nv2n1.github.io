@@ -4,7 +4,7 @@ name: "xmscrollbarsetvalues"
 section: "3"
 letter: "x"
 url: "/docs/linux/man/3-xmscrollbarsetvalues/"
-description: "XmScrollBarSetValues — A ScrollBar function that changes ScrollBar’s increment values and the slider’s size and position"
+description: "XmScrollBarSetValues — A ScrollBar function that changes ScrollBar's increment values and the slider's size and position"
 ---
 
 <p><code>XmScrollBarSetValues</code> &#8212; A ScrollBar function that changes ScrollBar&#8217;s increment values and the slider&#8217;s size and position</p>

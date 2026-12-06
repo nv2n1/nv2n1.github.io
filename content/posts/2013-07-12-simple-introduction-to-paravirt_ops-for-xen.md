@@ -16,9 +16,9 @@ paravirt_ops is an abstraction layer in the Linux kernel that allows the same bi
 
 Traditional virtualization requires the hypervisor to trap and emulate privileged CPU instructions. This is expensive. Paravirtualization offers a better approach: the guest OS cooperates with the hypervisor through well-defined hypercalls instead of instruction emulation.
 
-However, supporting both bare metal and multiple hypervisors in a single kernel creates a challenge. You can’t simply call different hypercalls at compile time: you need runtime selection.
+However, supporting both bare metal and multiple hypervisors in a single kernel creates a challenge. You can't simply call different hypercalls at compile time: you need runtime selection.
 
-paravirt_ops addresses this by providing a set of function pointers for privileged operations. At boot, the kernel detects which environment it’s running in (bare metal, Xen, KVM, Hyper-V, etc.) and fills in the appropriate implementations.
+paravirt_ops addresses this by providing a set of function pointers for privileged operations. At boot, the kernel detects which environment it's running in (bare metal, Xen, KVM, Hyper-V, etc.) and fills in the appropriate implementations.
 
 ## How paravirt_ops Works: A Concrete Example
 
@@ -92,15 +92,15 @@ This is done through specially-marked code sections that the bootloader inspects
 While Xen remains critical in certain environments (AWS EC2, Citrix), the Linux ecosystem has largely shifted:
 
 - **KVM**: Now the default hypervisor for most Linux distributions. Includes paravirt_ops support via PV spinlocks and clock sources.
-- **Hyper-V**: Microsoft’s hypervisor includes paravirt_ops implementations.
+- **Hyper-V**: Microsoft's hypervisor includes paravirt_ops implementations.
 - **QEMU/KVM**: Supports enlightenments (paravirtualized features) for better performance.
 - **Cloud platforms**: AWS uses Xen but provides Nitro instances (custom hypervisor). Azure, GCP, and others prefer KVM-based solutions.
 
 ## Practical Implications
 
-If you’re building kernels for production:
+If you're building kernels for production:
 
-- For cloud instances, check your provider’s documentation. AWS Xen instances benefit from Xen paravirt_ops. Nitro instances need different tuning.
+- For cloud instances, check your provider's documentation. AWS Xen instances benefit from Xen paravirt_ops. Nitro instances need different tuning.
 - For on-premises virtualization, KVM is standard on RHEL/CentOS/Ubuntu.
 - For containers (Docker, Kubernetes), paravirt_ops is irrelevant: containers share the host kernel.
 
@@ -114,7 +114,7 @@ dmesg | grep -i "paravirt"
 cat /sys/devices/virtual/dmi/id/sys_vendor
 ```
 
-On Xen, you’ll see `xen` in cpuinfo flags. On KVM, `kvm` appears. For details on running kernel code:
+On Xen, you'll see `xen` in cpuinfo flags. On KVM, `kvm` appears. For details on running kernel code:
 
 ``` bash
 sudo cat /sys/hypervisor/type

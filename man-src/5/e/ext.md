@@ -4,7 +4,7 @@ name: "ext"
 section: "5"
 letter: "e"
 url: "/docs/linux/man/5-ext/"
-description: "ext – format of .ext files produced by Magic’s hierarchical extractor"
+description: "ext – format of .ext files produced by Magic's hierarchical extractor"
 ---
 
 <p>ext &#8211; format of .ext files produced by Magic&#8217;s hierarchical extractor</p>

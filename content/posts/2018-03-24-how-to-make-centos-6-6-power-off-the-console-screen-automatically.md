@@ -62,7 +62,7 @@ sudo grub2-mkconfig -o /boot/efi/EFI/rocky/grub.cfg
 
 ## Why nomodeset Matters
 
-`nomodeset` disables **Kernel Mode Setting (KMS)**, which moved graphics initialization from the X server to the kernel. When KMS is disabled, the kernel can’t properly manage display power states, so DPMS commands don’t reach the hardware.
+`nomodeset` disables **Kernel Mode Setting (KMS)**, which moved graphics initialization from the X server to the kernel. When KMS is disabled, the kernel can't properly manage display power states, so DPMS commands don't reach the hardware.
 
 Removing this parameter allows the kernel to take direct control of video mode switching and power management, which is the standard on modern systems.
 
@@ -112,12 +112,12 @@ This helps confirm whether KMS is active.
 
 ## Troubleshooting
 
-If power-off still doesn’t work after removing `nomodeset`:
+If power-off still doesn't work after removing `nomodeset`:
 
 - Check BIOS settings for display power management options
 - Verify your GPU driver is loaded: `lsmod | grep -E "nouveau|amdgpu|i915"`
 - Try adding `pcie_port_pm=off` to GRUB if using PCIe devices
-- Some VM environments don’t support DPMS: check if you’re in a virtual machine
+- Some VM environments don't support DPMS: check if you're in a virtual machine
 
 ## References
 

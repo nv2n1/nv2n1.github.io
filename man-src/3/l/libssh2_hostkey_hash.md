@@ -5,7 +5,7 @@ name: "libssh2_hostkey_hash"
 section: "3"
 letter: "l"
 url: "/docs/linux/man/3-libssh2_hostkey_hash/"
-description: "libssh2_hostkey_hash – return a hash of the remote host’s key"
+description: "libssh2_hostkey_hash – return a hash of the remote host's key"
 ---
 
 <p> libssh2_hostkey_hash &#8211; return a hash of the remote host&#8217;s key</p>

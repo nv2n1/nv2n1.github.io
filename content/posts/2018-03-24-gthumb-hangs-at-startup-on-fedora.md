@@ -21,7 +21,7 @@ The most straightforward solution is to unmount the problematic device before la
 1.  Open Nautilus (Files)
 2.  Press `F9` to toggle the sidebar if needed
 3.  Locate the USB device in the sidebar
-4.  Right-click and select “Unmount” or click the eject icon
+4.  Right-click and select "Unmount" or click the eject icon
 
 **Using the command line:**
 
@@ -33,7 +33,7 @@ gthumb should start normally once the device is unmounted.
 
 ## Why gthumb hangs on startup
 
-gthumb’s thumbnail generation and file discovery routines query all mounted volumes at initialization. A hang typically occurs when a USB device has:
+gthumb's thumbnail generation and file discovery routines query all mounted volumes at initialization. A hang typically occurs when a USB device has:
 
 - Corrupted filesystem metadata
 - Permission restrictions requiring root access
@@ -77,7 +77,7 @@ If you primarily use gthumb for local directories, disable automatic removable m
 
 1.  Open gthumb
 2.  Go to **Edit → Preferences → General**
-3.  Uncheck “Automatically import photos” or similar media detection options
+3.  Uncheck "Automatically import photos" or similar media detection options
 
 This reduces startup overhead significantly.
 
@@ -92,7 +92,7 @@ If gthumb continues causing issues, consider:
 
 ## Troubleshooting stuck mounts
 
-If a device won’t unmount normally:
+If a device won't unmount normally:
 
 **Find which processes are using the mount:**
 
@@ -112,7 +112,7 @@ The `-l` flag performs a lazy unmount, severing the connection without waiting f
 
 **Check device health:**
 
-If the device still doesn’t respond, run a filesystem check on another system:
+If the device still doesn't respond, run a filesystem check on another system:
 
 ``` bash
 sudo fsck -n /dev/sdX1

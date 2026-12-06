@@ -5,7 +5,7 @@ name: "condor_fetchlog"
 section: "1"
 letter: "c"
 url: "/docs/linux/man/1-condor_fetchlog/"
-description: "condor_fetchlog Retrieve a daemon’s log file that is located on another computer"
+description: "condor_fetchlog Retrieve a daemon's log file that is located on another computer"
 ---
 
 <p> <i>condor_fetchlog</i> Retrieve a daemon&#8217;s log file that is located on another computer </p>

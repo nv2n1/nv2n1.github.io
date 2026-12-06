@@ -4,7 +4,7 @@ name: "collectd-lua"
 section: "5"
 letter: "c"
 url: "/docs/linux/man/5-collectd-lua/"
-description: "collectd-lua – Documentation of collectd’s \"Lua plugin\""
+description: "collectd-lua – Documentation of collectd's \"Lua plugin\""
 ---
 
 <p>collectd-lua &#8211; Documentation of collectd&#8217;s &quot;Lua plugin&quot;</p>

@@ -10,7 +10,7 @@ canonical: /how-to-read-email-in-maildir-on-linux/
 url: /how-to-read-email-in-maildir-on-linux/
 ---
 
-Maildir is a common email storage format on Linux servers and is widely supported by mail clients and delivery agents. Here’s how to access and read your mail stored in Maildir format.
+Maildir is a common email storage format on Linux servers and is widely supported by mail clients and delivery agents. Here's how to access and read your mail stored in Maildir format.
 
 ## Using Mutt
 
@@ -30,7 +30,7 @@ Mutt will display your inbox (typically the `cur/`, `new/`, and `tmp/` subdirect
 
 ## Using NeoMutt
 
-NeoMutt is a modern fork of Mutt with additional features. It’s often available in package managers and works identically:
+NeoMutt is a modern fork of Mutt with additional features. It's often available in package managers and works identically:
 
 ``` bash
 neomutt -f /path/to/maildir/

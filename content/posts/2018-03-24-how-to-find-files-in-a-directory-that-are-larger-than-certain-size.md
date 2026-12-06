@@ -10,7 +10,7 @@ canonical: /how-to-find-files-in-a-directory-that-are-larger-than-certain-size/
 url: /how-to-find-files-in-a-directory-that-are-larger-than-certain-size/
 ---
 
-Finding large files is something you end up doing a lot: disk fills up, you need to track down what’s eating space, or you’re auditing a directory before archiving. The `find` command handles this cleanly.
+Finding large files is something you end up doing a lot: disk fills up, you need to track down what's eating space, or you're auditing a directory before archiving. The `find` command handles this cleanly.
 
 ## Basic usage
 
@@ -20,7 +20,7 @@ Find all files larger than 500MB under the current directory:
 find . -type f -size +500M
 ```
 
-The `-type f` limits results to files only (skips directories). Without it, `find` might match directories that contain a lot of data but aren’t themselves large.
+The `-type f` limits results to files only (skips directories). Without it, `find` might match directories that contain a lot of data but aren't themselves large.
 
 ## Show file sizes
 
@@ -38,7 +38,7 @@ find . -type f -size +500M -exec ls -lh {} \;
 
 ## Sort results by size
 
-If you’re hunting for the biggest offenders, sort by size descending:
+If you're hunting for the biggest offenders, sort by size descending:
 
 ``` bash
 find . -type f -size +100M -exec ls -lh {} \; | sort -rh
@@ -48,7 +48,7 @@ The `-h` flag in `sort` handles human-readable sizes (MB, GB) correctly. Without
 
 ## Get a directory-level overview first
 
-If you’re not sure what threshold to use, `du` gives you a directory-level breakdown:
+If you're not sure what threshold to use, `du` gives you a directory-level breakdown:
 
 ``` bash
 du -sh */ | sort -rh | head -20
@@ -142,7 +142,7 @@ The `-p` flag prompts before deletion. For non-interactive deletion, be careful 
 find . -type f -size +500M -delete
 ```
 
-The built-in `-delete` action is faster than piping to `xargs rm`, but use it only when you’re certain about the results.
+The built-in `-delete` action is faster than piping to `xargs rm`, but use it only when you're certain about the results.
 
 ## Practical example: clean up old logs
 

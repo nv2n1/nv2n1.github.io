@@ -10,7 +10,7 @@ canonical: /a-introduction-to-xen-source-code-structure-and-disk-in-xen/
 url: /a-introduction-to-xen-source-code-structure-and-disk-in-xen/
 ---
 
-Xen remains a production hypervisor used by Citrix Hypervisor, XCP-ng, and other clouds (and historically by AWS EC2, which has moved to its KVM-based Nitro system), though most general-purpose Linux distributions have shifted toward KVM as their default. If you’re working with Xen in production or developing drivers, understanding its source code layout is essential.
+Xen remains a production hypervisor used by Citrix Hypervisor, XCP-ng, and other clouds (and historically by AWS EC2, which has moved to its KVM-based Nitro system), though most general-purpose Linux distributions have shifted toward KVM as their default. If you're working with Xen in production or developing drivers, understanding its source code layout is essential.
 
 ## Top-Level Directory Structure
 
@@ -46,7 +46,7 @@ Inside the hypervisor source directory:
 
 ## Backend and Frontend Driver Architecture
 
-The split-driver model is Xen’s mechanism for safe device virtualization. Frontend and backend drivers communicate through shared memory, eliminating the need for hypervisor involvement in data-path operations.
+The split-driver model is Xen's mechanism for safe device virtualization. Frontend and backend drivers communicate through shared memory, eliminating the need for hypervisor involvement in data-path operations.
 
 **Backend drivers** run in dom0 (Domain 0, the management domain) and provide access to real hardware:
 
@@ -74,7 +74,7 @@ When modifying Xen:
 
 - Edit hypervisor code in `xen/arch` or `xen/common`
 - Build with `./configure && make world`
-- For backend drivers, kernel modules go in dom0’s Linux kernel tree
+- For backend drivers, kernel modules go in dom0's Linux kernel tree
 - For frontend drivers, integrate into guest kernel or implement in userspace via `libxenlight`
 - Test using `xl create` to start domains and monitor with `xl list` and `/proc/xen` interfaces
 

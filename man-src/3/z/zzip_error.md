@@ -4,7 +4,7 @@ name: "zzip_error"
 section: "3"
 letter: "z"
 url: "/docs/linux/man/3-zzip_error/"
-description: "zzip_error, zzip_seterror – …"
+description: "zzip_error, zzip_seterror – ..."
 ---
 
 <p>zzip_error, zzip_seterror &#8211; &#8230;</p>

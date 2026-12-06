@@ -4,7 +4,7 @@ name: "pci_hp_change_slot_info"
 section: "9"
 letter: "p"
 url: "/docs/linux/man/9-pci_hp_change_slot_info/"
-description: "pci_hp_change_slot_info – changes the slot’s information structure in the core"
+description: "pci_hp_change_slot_info – changes the slot's information structure in the core"
 ---
 
 <p>pci_hp_change_slot_info &#8211; changes the slot&#8217;s information structure in the core</p>

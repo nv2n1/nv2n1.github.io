@@ -20,7 +20,7 @@ Ensure you have multilib support enabled. Modern distributions typically include
 dnf repolist | grep -i multilib
 ```
 
-If multilib repositories aren’t listed, enable them:
+If multilib repositories aren't listed, enable them:
 
 ``` bash
 sudo dnf install glibc-2.*.i686
@@ -36,13 +36,13 @@ sudo dnf install firefox.i686
 
 Note: Use `dnf` instead of the older `yum` on modern Fedora systems.
 
-Firefox will run immediately, but you’ll likely encounter missing dependencies for GTK themes, notification modules, and input methods.
+Firefox will run immediately, but you'll likely encounter missing dependencies for GTK themes, notification modules, and input methods.
 
 ## Fixing Common Runtime Issues
 
 ### GTK and Notification Warnings
 
-When launching 32-bit Firefox, you’ll typically see warnings like:
+When launching 32-bit Firefox, you'll typically see warnings like:
 
     (firefox:4860): Gtk-WARNING **: Unable to locate theme engine in module_path: "clearlooks"
     Gtk-Message: Failed to load module "pk-gtk-module": libpk-gtk-module.so: cannot open shared object file
@@ -119,11 +119,11 @@ ps aux | grep firefox
 The process should show 32-bit architecture. Alternatively, check in Firefox:
 
 - Open `about:buildconfig`
-- Look for “Target”: it should show `i686` or `i386`
+- Look for "Target": it should show `i686` or `i386`
 
 ## Notes on Legacy Plugin Support
 
-Adobe Flash is deprecated and removed from all Firefox versions since 2021. If you specifically need Flash support for legacy testing, you’ll need to use an older Firefox ESR version (which Firefox no longer officially supports). This is not recommended for production or regular use.
+Adobe Flash is deprecated and removed from all Firefox versions since 2021. If you specifically need Flash support for legacy testing, you'll need to use an older Firefox ESR version (which Firefox no longer officially supports). This is not recommended for production or regular use.
 
 For most modern use cases, 32-bit Firefox handles web standards perfectly well. The main limitations are plugin-based (which are obsolete) rather than architectural.
 

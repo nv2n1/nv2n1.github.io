@@ -155,7 +155,7 @@ scp "$log_file" "$bak_remote/bak-latest.log"
 
 ## Key Changes and Considerations
 
-**Xen toolstack**: Replace deprecated `xm` commands with `xl`. The `xm` toolstack hasn’t been maintained since Xen 4.2; `xl` is the current standard.
+**Xen toolstack**: Replace deprecated `xm` commands with `xl`. The `xm` toolstack hasn't been maintained since Xen 4.2; `xl` is the current standard.
 
 **Error handling**: Add explicit checks after shutdown and restart operations. Force destroy if graceful shutdown fails to prevent stale locks.
 
@@ -170,7 +170,7 @@ ssh-copy-id -i ~/.ssh/xen_backup.pub xenbak@backup_host1
 # Configure SSH to use specific key for backup operations
 ```
 
-**Remote verification**: Periodically test restore procedures. A backup is only valid if you’ve verified recovery.
+**Remote verification**: Periodically test restore procedures. A backup is only valid if you've verified recovery.
 
 **Snapshots and LVM**: For Xen on LVM, consider LVM snapshots to reduce VM downtime:
 

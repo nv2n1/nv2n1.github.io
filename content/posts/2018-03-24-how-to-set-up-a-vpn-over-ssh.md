@@ -10,7 +10,7 @@ canonical: /how-to-set-up-a-vpn-over-ssh/
 url: /how-to-set-up-a-vpn-over-ssh/
 ---
 
-SSH tunneling and port forwarding work well for specific traffic, but they don’t give you a full VPN-like experience where all system traffic routes through the remote server. If you need transparent, system-wide traffic redirection over SSH, you have several solid options depending on your platform.
+SSH tunneling and port forwarding work well for specific traffic, but they don't give you a full VPN-like experience where all system traffic routes through the remote server. If you need transparent, system-wide traffic redirection over SSH, you have several solid options depending on your platform.
 
 ## sshuttle on Linux and macOS
 
@@ -50,7 +50,7 @@ Route all traffic through your SSH server:
 sshuttle -r username@remotehost 0/0
 ```
 
-The `0/0` means “all IPv4 traffic.” To include IPv6:
+The `0/0` means "all IPv4 traffic." To include IPv6:
 
 ``` bash
 sshuttle -r username@remotehost 0/0 ::/0
@@ -60,7 +60,7 @@ sshuttle will prompt for your SSH password (or use your SSH key automatically if
 
 ### Selective routing
 
-Often you don’t want everything tunneled: just specific subnets. To route only traffic destined for `10.0.0.0/8`:
+Often you don't want everything tunneled: just specific subnets. To route only traffic destined for `10.0.0.0/8`:
 
 ``` bash
 sshuttle -r username@remotehost 10.0.0.0/8
@@ -150,7 +150,7 @@ sshuttle -r username@remotehost 0/0 --no-latency-control
 
 ## Performance and latency considerations
 
-sshuttle uses Python to manage routing and can add 5–20ms latency compared to native VPN software, depending on your network and the remote server’s capacity. For bandwidth-intensive work or real-time gaming, consider dedicated VPN solutions. For general browsing, accessing remote internal networks, and moderate file transfers, sshuttle performs well.
+sshuttle uses Python to manage routing and can add 5–20ms latency compared to native VPN software, depending on your network and the remote server's capacity. For bandwidth-intensive work or real-time gaming, consider dedicated VPN solutions. For general browsing, accessing remote internal networks, and moderate file transfers, sshuttle performs well.
 
 Monitor your tunnel with:
 
@@ -160,11 +160,11 @@ watch -n 1 'netstat -an | grep ESTABLISHED | wc -l'
 
 ## Windows alternatives
 
-Windows doesn’t have a native sshuttle equivalent, but several approaches work:
+Windows doesn't have a native sshuttle equivalent, but several approaches work:
 
 **OpenSSH with manual routing:**
 
-Windows 10+ includes OpenSSH. You can create SSH tunnels and configure Windows routing with `netsh` commands, but this requires careful setup and isn’t as seamless as sshuttle.
+Windows 10+ includes OpenSSH. You can create SSH tunnels and configure Windows routing with `netsh` commands, but this requires careful setup and isn't as seamless as sshuttle.
 
 ``` bash
 ssh -D 1080 username@remotehost
@@ -174,7 +174,7 @@ Then configure SOCKS5 proxy in applications or use tools like Proxifier.
 
 **sshuttle in WSL2:**
 
-Running sshuttle in Windows Subsystem for Linux 2 can work, but routing Windows traffic through the WSL2 tunnel requires additional configuration and isn’t straightforward.
+Running sshuttle in Windows Subsystem for Linux 2 can work, but routing Windows traffic through the WSL2 tunnel requires additional configuration and isn't straightforward.
 
 **WireGuard over SSH:**
 
@@ -186,7 +186,7 @@ Third-party clients like Bitvise include SOCKS proxy support, which you can comb
 
 ## How sshuttle differs from traditional VPN
 
-- **No remote privileges needed:** sshuttle doesn’t require the remote server to run VPN software or have special access
+- **No remote privileges needed:** sshuttle doesn't require the remote server to run VPN software or have special access
 - **Transparent filtering:** Traffic is redirected at the kernel level using `iptables` (Linux) or `pfctl` (macOS)
 - **Python-based overhead:** Not as performant as compiled VPN solutions, but sufficient for most workloads
 - **SSH authentication:** You authenticate via SSH keys or passwords, not separate VPN credentials
@@ -213,7 +213,7 @@ ssh-copy-id -i ~/.ssh/sshuttle_key username@remotehost
 
 **Traffic visibility:**
 
-sshuttle’s traffic is encrypted end-to-end by SSH itself. However, the remote server sees all your traffic: only use servers you trust. If you’re relying on anonymity, verify the server operator’s privacy policy.
+sshuttle's traffic is encrypted end-to-end by SSH itself. However, the remote server sees all your traffic: only use servers you trust. If you're relying on anonymity, verify the server operator's privacy policy.
 
 **Verify DNS leaks:**
 

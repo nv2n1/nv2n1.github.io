@@ -5,7 +5,7 @@ name: "ibv_query_port"
 section: "3"
 letter: "i"
 url: "/docs/linux/man/3-ibv_query_port/"
-description: "ibv_query_port – query an RDMA port’s attributes"
+description: "ibv_query_port – query an RDMA port's attributes"
 ---
 
 <p> ibv_query_port &#8211; query an RDMA port&#8217;s attributes </p>

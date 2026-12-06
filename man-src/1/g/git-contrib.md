@@ -5,7 +5,7 @@ name: "git-contrib"
 section: "1"
 letter: "g"
 url: "/docs/linux/man/1-git-contrib/"
-description: "git-contrib – Show user’s contributions"
+description: "git-contrib – Show user's contributions"
 ---
 
 <p> <code>git-contrib</code> &#8211; Show user&#8217;s contributions</p>

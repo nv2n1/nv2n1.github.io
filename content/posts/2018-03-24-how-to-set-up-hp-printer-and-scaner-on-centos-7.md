@@ -20,7 +20,7 @@ Start by installing the core HPLIP packages:
 sudo dnf install hplip hplip-gui hpijs
 ```
 
-On older CentOS 7 systems, use `yum` instead of `dnf`. HPLIP may prompt you to install additional dependencies: allow these installations to proceed. Some printer models require proprietary plugins that won’t function without the complete package set.
+On older CentOS 7 systems, use `yum` instead of `dnf`. HPLIP may prompt you to install additional dependencies: allow these installations to proceed. Some printer models require proprietary plugins that won't function without the complete package set.
 
 ### Install printer plugins
 
@@ -81,7 +81,7 @@ sudo hp-probe -bnet
 sudo dnf update hplip
 ```
 
-**Scanner permissions denied:** Ensure you’ve added your user to the appropriate groups (see above).
+**Scanner permissions denied:** Ensure you've added your user to the appropriate groups (see above).
 
 **Check HPLIP status:** View detailed device and driver information:
 

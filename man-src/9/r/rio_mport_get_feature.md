@@ -4,7 +4,7 @@ name: "rio_mport_get_feature"
 section: "9"
 letter: "r"
 url: "/docs/linux/man/9-rio_mport_get_feature/"
-description: "rio_mport_get_feature – query for devices’ extended features"
+description: "rio_mport_get_feature – query for devices' extended features"
 ---
 
 <p>rio_mport_get_feature &#8211; query for devices&#8217; extended features</p>

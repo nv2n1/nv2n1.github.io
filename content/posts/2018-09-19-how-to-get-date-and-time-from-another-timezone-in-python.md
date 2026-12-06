@@ -10,7 +10,7 @@ canonical: /how-to-get-date-and-time-from-another-timezone-in-python/
 url: /how-to-get-date-and-time-from-another-timezone-in-python/
 ---
 
-Python’s standard library includes `zoneinfo`, which handles timezones correctly without external dependencies. Use it for all new code.
+Python's standard library includes `zoneinfo`, which handles timezones correctly without external dependencies. Use it for all new code.
 
 ``` python
 from datetime import datetime
@@ -25,7 +25,7 @@ This automatically manages Daylight Saving Time transitions. The IANA timezone d
 
 ## Creating Timezone-Aware Datetimes
 
-You’ll often need to create a datetime in a specific timezone rather than convert from UTC:
+You'll often need to create a datetime in a specific timezone rather than convert from UTC:
 
 ``` python
 from datetime import datetime
@@ -72,7 +72,7 @@ All conversions reference the same instant in time: only the local representatio
 
 ## Handling DST Transitions
 
-The `zoneinfo` library handles DST automatically, but you need to be aware of ambiguous times during transitions. When clocks “fall back,” a time exists twice:
+The `zoneinfo` library handles DST automatically, but you need to be aware of ambiguous times during transitions. When clocks "fall back," a time exists twice:
 
 ``` python
 from datetime import datetime
@@ -112,7 +112,7 @@ print(is_ambiguous(ambig_time))  # True
 
 ## Database Best Practices
 
-Store all timestamps in UTC in your database. Convert to the user’s local timezone only when displaying:
+Store all timestamps in UTC in your database. Convert to the user's local timezone only when displaying:
 
 ``` python
 from datetime import datetime
@@ -162,7 +162,7 @@ print(utc_now)
 
 ## Python 3.8 and Earlier: Using pytz
 
-If you’re stuck on Python 3.8, use the `pytz` library:
+If you're stuck on Python 3.8, use the `pytz` library:
 
 ``` python
 from datetime import datetime
@@ -188,7 +188,7 @@ wrong = datetime(2026, 6, 15, 14, 30, tzinfo=eastern)
 correct = eastern.localize(datetime(2026, 6, 15, 14, 30))
 ```
 
-**Upgrade to Python 3.9+ if possible**: `zoneinfo` is simpler and doesn’t require workarounds.
+**Upgrade to Python 3.9+ if possible**: `zoneinfo` is simpler and doesn't require workarounds.
 
 ## Avoiding Common Pitfalls
 

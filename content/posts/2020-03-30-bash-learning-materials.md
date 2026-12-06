@@ -10,7 +10,7 @@ canonical: /bash-learning-materials/
 url: /bash-learning-materials/
 ---
 
-Start with the official Bash manual: it’s comprehensive and essential before writing production scripts. Access it locally with:
+Start with the official Bash manual: it's comprehensive and essential before writing production scripts. Access it locally with:
 
 ``` bash
 man bash
@@ -61,7 +61,7 @@ The <a href="https://google.github.io/styleguide/shellguide.html" rel="nofollow 
 - Apply `set -euo pipefail` at script start
 - Comment non-obvious logic
 
-Adapt these to your team’s needs rather than following dogmatically: the core rules (quoting, `set -euo pipefail`, using `local`) matter everywhere.
+Adapt these to your team's needs rather than following dogmatically: the core rules (quoting, `set -euo pipefail`, using `local`) matter everywhere.
 
 ## ShellCheck: Your Static Analyzer
 
@@ -118,7 +118,7 @@ else
 fi
 ```
 
-## Common Pitfalls You’ll Encounter
+## Common Pitfalls You'll Encounter
 
 **Word splitting**: Unquoted variables split on whitespace and glob. Always quote:
 
@@ -132,7 +132,7 @@ for file in $list; do ...
 for file in "${list[@]}"; do ...
 ```
 
-**Globbing in conditionals**: `[ ]` expands globs; `[[ ]]` doesn’t:
+**Globbing in conditionals**: `[ ]` expands globs; `[[ ]]` doesn't:
 
 ``` bash
 # Dangerous: expands *.txt
@@ -142,7 +142,7 @@ if [ "$file" = *.txt ]; then ...
 if [[ "$file" == *.txt ]]; then ...
 ```
 
-**Subshell scope**: Variables assigned in `(...)` don’t affect the parent:
+**Subshell scope**: Variables assigned in `(...)` don't affect the parent:
 
 ``` bash
 # Wrong: var is unset after the subshell

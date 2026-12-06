@@ -20,7 +20,7 @@ First, check your current remotes:
 git remote -v
 ```
 
-You’ll see `origin` (your fork). Add the upstream repository:
+You'll see `origin` (your fork). Add the upstream repository:
 
 ``` bash
 git remote add upstream https://github.com/original-owner/repo.git
@@ -42,18 +42,18 @@ Fetch all branches and commits from upstream without modifying your local work:
 git fetch upstream
 ```
 
-This downloads upstream’s history but doesn’t merge anything yet. You can safely do this anytime.
+This downloads upstream's history but doesn't merge anything yet. You can safely do this anytime.
 
 ## Merging upstream into your local branch
 
-If you’re on your main branch (usually `main` or `master`):
+If you're on your main branch (usually `main` or `master`):
 
 ``` bash
 git checkout main
 git merge upstream/main
 ```
 
-This merges upstream’s main branch into your local main. If there are no conflicts, it’s a fast-forward merge.
+This merges upstream's main branch into your local main. If there are no conflicts, it's a fast-forward merge.
 
 ## Pushing changes back to your fork
 
@@ -63,11 +63,11 @@ After merging, push the updated branch to your fork on GitHub/GitLab:
 git push origin main
 ```
 
-Now your fork’s main branch matches upstream.
+Now your fork's main branch matches upstream.
 
 ## Handling merge conflicts
 
-If you’ve made local changes that conflict with upstream:
+If you've made local changes that conflict with upstream:
 
 ``` bash
 git merge upstream/main
@@ -81,7 +81,7 @@ git commit -m "Merge upstream/main: resolve conflicts"
 git push origin main
 ```
 
-Use `git diff` to review conflicts before committing, or use your editor’s merge conflict resolution UI.
+Use `git diff` to review conflicts before committing, or use your editor's merge conflict resolution UI.
 
 ## Using rebase instead of merge
 
@@ -98,7 +98,7 @@ Then force-push to your fork (use with caution):
 git push -f origin main
 ```
 
-Only do this if you’re working alone on the branch. Never force-push shared branches.
+Only do this if you're working alone on the branch. Never force-push shared branches.
 
 ## Automating syncs with GitHub
 
@@ -146,7 +146,7 @@ git push origin main
 
 - Always fetch before merging to ensure you have the latest upstream changes
 - Create a feature branch before syncing if you want to test merges safely first
-- Use `git log --oneline upstream/main..main` to see what commits you have locally but upstream doesn’t
+- Use `git log --oneline upstream/main..main` to see what commits you have locally but upstream doesn't
 - Consider syncing regularly (weekly or monthly) to reduce the chance of large conflicts
 - If your fork gets heavily behind, rebasing might be cleaner than multiple merges
 

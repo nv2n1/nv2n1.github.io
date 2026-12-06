@@ -132,14 +132,14 @@ After restarting, check the ResourceManager logs:
 tail -f $HADOOP_HOME/logs/yarn-*.log | grep -i scheduler
 ```
 
-Access the YARN ResourceManager web UI (typically `http://resourcemanager-host:8088`) and verify the scheduler is running correctly under the “Cluster” menu.
+Access the YARN ResourceManager web UI (typically `http://resourcemanager-host:8088`) and verify the scheduler is running correctly under the "Cluster" menu.
 
 ## Key Differences in Job Ordering
 
 - **Capacity Scheduler**: Jobs queue within their assigned queue; higher capacity queues get priority
 - **Fair Scheduler**: Jobs are prioritized by submission order within each pool, with weight-based fair allocation
 
-Choose based on your cluster’s needs: Capacity Scheduler for multi-tenant environments with strict resource guarantees, Fair Scheduler for more flexible, fair resource distribution.
+Choose based on your cluster's needs: Capacity Scheduler for multi-tenant environments with strict resource guarantees, Fair Scheduler for more flexible, fair resource distribution.
 
 ## Hadoop Cluster Health Checks
 
@@ -159,7 +159,7 @@ Practice in a test environment before making changes on production systems. Keep
 
 ## Comprehensive Guide: 2026 Best Practices
 
-This article provides foundational knowledge for working with Configuring Hadoop’s Job Scheduling Policy. In 2026, modern best practices emphasize security, reproducibility, and automation. Following these guidelines helps maintain clean, maintainable systems.
+This article provides foundational knowledge for working with Configuring Hadoop's Job Scheduling Policy. In 2026, modern best practices emphasize security, reproducibility, and automation. Following these guidelines helps maintain clean, maintainable systems.
 
 ## Advanced Techniques and Alternatives
 

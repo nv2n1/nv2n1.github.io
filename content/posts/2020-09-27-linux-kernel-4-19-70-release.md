@@ -24,7 +24,7 @@ A critical fix prevents potential concurrent access to deleted audio sequencer p
 
 **HDA Codec Fixes**
 
-An inverted logic bug in Conexant GPIO mic mute LED handling was fixed. The “enabled” parameter historically referred to device input/output state, not the LED indicator itself. After LED helper function changes, the logic became inverted, causing the LED to display opposite state. This has been corrected in `cxt_update_gpio_led()`.
+An inverted logic bug in Conexant GPIO mic mute LED handling was fixed. The "enabled" parameter historically referred to device input/output state, not the LED indicator itself. After LED helper function changes, the logic became inverted, causing the LED to display opposite state. This has been corrected in `cxt_update_gpio_led()`.
 
 ### Networking
 
@@ -38,7 +38,7 @@ SMC sockets now correctly raise `EPOLLOUT` by setting `SOCK_NOSPACE` on write ti
 
 A null pointer dereference in `__icmp_send()` was fixed. The `rt->dst.dev` can be NULL with tunnel metadata mode (GRE, etc.), causing crashes. The fix uses `skb->dev` as a fallback when `rt->dst.dev` is unavailable.
 
-IPv6 route type handling now defaults to `RTN_UNICAST` when not explicitly set, restoring pre-4.19 behavior. This fixes issues where routes were installed with type 0 (`RTN_UNSPEC`) instead of unicast, particularly affecting legacy ioctl-based interfaces and netlink tools that don’t require `rtm_type`.
+IPv6 route type handling now defaults to `RTN_UNICAST` when not explicitly set, restoring pre-4.19 behavior. This fixes issues where routes were installed with type 0 (`RTN_UNSPEC`) instead of unicast, particularly affecting legacy ioctl-based interfaces and netlink tools that don't require `rtm_type`.
 
 IPv6 multicast address addition is now allowed when the `IFA_F_MCAUTOJOIN` flag is set, fixing a regression where multicast addresses were always rejected in `ipv6_add_addr()` even with the proper flag.
 
@@ -56,7 +56,7 @@ A critical deadlock was fixed that occurred when passthrough commands were sent 
 
 NVMe async probe and device removal now synchronize properly, preventing races where a controller in NEW state could fail to transition to DELETING during removal.
 
-The nvme-loop driver now flushes `nvme_delete_wq` when removing ports, ensuring controllers being deleted won’t access freed port memory.
+The nvme-loop driver now flushes `nvme_delete_wq` when removing ports, ensuring controllers being deleted won't access freed port memory.
 
 Multipath namespace gendisk revalidation was fixed to actually update visible block device capacity, enabling online filesystem expansion on multipath NVMe devices.
 
@@ -92,7 +92,7 @@ IOMMU DMA scatterlist segment merging was fixed to handle devices with `max_segm
 
 STM32 MDMA interrupt handler now properly checks for NULL channel pointer before dereferencing it in error messages.
 
-OMAP DMA frame index register handling was corrected: the FI value was incorrectly calculated, missing the “minus 1” required by OMAP TRM specifications. The fix applies to both omap-dma.c and removes the workaround from omap_vout_vrfb.c.
+OMAP DMA frame index register handling was corrected: the FI value was incorrectly calculated, missing the "minus 1" required by OMAP TRM specifications. The fix applies to both omap-dma.c and removes the workaround from omap_vout_vrfb.c.
 
 **Device Bus and Control**
 
@@ -106,7 +106,7 @@ Logical PIO range registration code was restructured to avoid overlaps when unre
 
 OHCI shutdown now properly synchronizes with interrupt handlers by holding spin locks, preventing race conditions where interrupts could re-enable processing after shutdown on certain hardware.
 
-xHCI R-Car controller now properly matches “renesas” (not “renensas”) in compatible strings, fixing coverage for RZ/G1M and RZ/G1N platforms.
+xHCI R-Car controller now properly matches "renesas" (not "renensas") in compatible strings, fixing coverage for RZ/G1M and RZ/G1N platforms.
 
 XHCI extended capability drivers now work correctly by using managed device resources in PCI probe, ensuring proper resource cleanup order on removal.
 

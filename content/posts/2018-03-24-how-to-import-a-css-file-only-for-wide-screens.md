@@ -69,7 +69,7 @@ Modern best practice is to prefer `<link>` tags in your HTML instead of `@import
 
 This approach is faster because:
 
-- `<link>` tags load in parallel and don’t block rendering
+- `<link>` tags load in parallel and don't block rendering
 - `@import` statements in CSS files block parsing and delay page load
 - Browsers can prefetch `<link>` resources more efficiently
 
@@ -150,7 +150,7 @@ All modern browsers (Chrome, Firefox, Safari, Edge) support `@import` with media
 @import url('wide.css') (min-width: 1440px);
 ```
 
-The key takeaway: use `<link>` tags for responsive stylesheets in most cases. Reserve `@import` for scenarios where you’re already inside a CSS file and need conditional loading, but be aware of the performance cost.
+The key takeaway: use `<link>` tags for responsive stylesheets in most cases. Reserve `@import` for scenarios where you're already inside a CSS file and need conditional loading, but be aware of the performance cost.
 
 ## 2026 Comprehensive Guide: Best Practices
 

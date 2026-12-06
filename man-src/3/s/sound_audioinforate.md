@@ -4,7 +4,7 @@ name: "sound_audioinforate"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-sound_audioinforate/"
-description: "Sound_AudioInfo – Information about an existing sample’s format."
+description: "Sound_AudioInfo – Information about an existing sample's format."
 ---
 
 <p>Sound_AudioInfo &#8211; Information about an existing sample&#8217;s format. </p>

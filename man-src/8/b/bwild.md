@@ -4,7 +4,7 @@ name: "bwild"
 section: "8"
 letter: "b"
 url: "/docs/linux/man/8-bwild/"
-description: "bwild – Bacula’s ‘wildcard’ engine"
+description: "bwild – Bacula's 'wildcard' engine"
 ---
 
 <p>&nbsp;<wbr>bwild &#8211; Bacula&#8217;s&nbsp;<wbr>&#8216;wildcard&#8217;&nbsp;<wbr>engine</p>

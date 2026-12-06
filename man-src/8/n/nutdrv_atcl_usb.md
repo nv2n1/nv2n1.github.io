@@ -4,7 +4,7 @@ name: "nutdrv_atcl_usb"
 section: "8"
 letter: "n"
 url: "/docs/linux/man/8-nutdrv_atcl_usb/"
-description: "nutdrv_atcl_usb – Driver for ‘ATCL FOR UPS’ equipment"
+description: "nutdrv_atcl_usb – Driver for 'ATCL FOR UPS' equipment"
 ---
 
 <p>nutdrv_atcl_usb &#8211; Driver for &#8216;ATCL FOR UPS&#8217; equipment</p>

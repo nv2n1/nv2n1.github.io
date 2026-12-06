@@ -5,7 +5,7 @@ name: "zts-php"
 section: "1"
 letter: "z"
 url: "/docs/linux/man/1-zts-php/"
-description: "zts-php – PHP Command Line Interface ‘CLI’"
+description: "zts-php – PHP Command Line Interface 'CLI'"
 ---
 
 <p> zts-php &#8211; PHP Command Line Interface &#8216;CLI&#8217; </p>

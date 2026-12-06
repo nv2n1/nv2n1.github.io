@@ -14,14 +14,14 @@ By default, libvirt stores VM images as files in `/var/lib/libvirt/images/`. Whi
 
 ## Prerequisites
 
-You’ll need:
+You'll need:
 
 - A working libvirt installation (`libvirtd` running)
 - An existing LVM volume group with available space
 - `virsh` CLI tool
 - Appropriate permissions (typically root or libvirt group membership)
 
-If you don’t have LVM set up yet, create a volume group first:
+If you don't have LVM set up yet, create a volume group first:
 
 ``` bash
 # Create physical volume
@@ -72,8 +72,8 @@ If you prefer the GUI, open virt-manager and navigate to:
 
 - File → Add Connection (if needed)
 - Right-click the connection → Details → Storage
-- Click the “+” button
-- Select “Logical: LVM volume group”
+- Click the "+" button
+- Select "Logical: LVM volume group"
 - Choose your existing VG from the dropdown
 - Confirm and the pool will be created
 
@@ -134,7 +134,7 @@ Resize a logical volume if needed:
 lvextend -L +10G /dev/vg-libvirt/vm-disk1
 ```
 
-Note: VM filesystems won’t automatically grow with the LV. You’ll need to extend partitions/filesystems inside the guest separately using standard tools like `growpart` or `parted`.
+Note: VM filesystems won't automatically grow with the LV. You'll need to extend partitions/filesystems inside the guest separately using standard tools like `growpart` or `parted`.
 
 Delete a volume:
 
@@ -156,7 +156,7 @@ This only removes the libvirt definition; your logical volumes remain intact on 
 ## Performance Considerations
 
 - Use `type='raw'` for VM disks in LVM pools: it provides better performance than `qcow2`
-- Consider using `cache='directsync'` or `cache='none'` for the disk cache mode if you’re not using filesystem-level caching
+- Consider using `cache='directsync'` or `cache='none'` for the disk cache mode if you're not using filesystem-level caching
 - LVM snapshots consume space in your VG; monitor available space regularly with `vgs` and `lvs`
 
 LVM storage pools integrate seamlessly with libvirt and offer a robust alternative to file-based VM storage, especially for production environments where snapshot and cloning performance matter.

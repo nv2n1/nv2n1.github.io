@@ -10,7 +10,7 @@ canonical: /vim-remove-m-returns-from-files/
 url: /vim-remove-m-returns-from-files/
 ---
 
-When you open a Windows file in Vim (or Neovim), you’ll often see `^M` characters at the end of lines. These are carriage returns (`\r`) from Windows line endings (CRLF), which don’t display properly on Unix-like systems that expect LF-only line endings.
+When you open a Windows file in Vim (or Neovim), you'll often see `^M` characters at the end of lines. These are carriage returns (`\r`) from Windows line endings (CRLF), which don't display properly on Unix-like systems that expect LF-only line endings.
 
 ## Quick Fix
 
@@ -38,7 +38,7 @@ So the equivalent shorthand version:
 
 ## Better Approach: Fix the File Format
 
-Rather than removing characters after the fact, it’s better to convert the file format. Vim has a `fileformat` option for this:
+Rather than removing characters after the fact, it's better to convert the file format. Vim has a `fileformat` option for this:
 
 ```vim
 :set fileformat=unix
@@ -55,7 +55,7 @@ Output will show `fileformat=dos` (Windows), `fileformat=unix` (Linux/Mac), or `
 
 ## Automatic Detection and Conversion
 
-If you’re frequently working with cross-platform files, configure Vim to handle this automatically. Add this to your `~/.vimrc` or `~/.config/nvim/init.vim`:
+If you're frequently working with cross-platform files, configure Vim to handle this automatically. Add this to your `~/.vimrc` or `~/.config/nvim/init.vim`:
 
 ```vim
 set fileformats=unix,dos,mac
@@ -92,7 +92,7 @@ The `\r` matches the carriage return character, and `$` anchors it to the end of
 
 ## Checking for Hidden Line Endings
 
-If you’re unsure whether a file has mixed line endings, use `cat -A`:
+If you're unsure whether a file has mixed line endings, use `cat -A`:
 
 ``` bash
 cat -A file.txt
@@ -106,7 +106,7 @@ In Vim, you can also check by looking at the status line (rightmost corner), whi
 :set list
 ```
 
-This shows whitespace characters: `$` marks line ends, and you’ll see `^M` if carriage returns are present.
+This shows whitespace characters: `$` marks line ends, and you'll see `^M` if carriage returns are present.
 
 ## Essential Editor Configuration
 

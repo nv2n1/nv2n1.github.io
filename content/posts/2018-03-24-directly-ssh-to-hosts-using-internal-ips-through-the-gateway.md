@@ -10,11 +10,11 @@ canonical: /directly-ssh-to-hosts-using-internal-ips-through-the-gateway/
 url: /directly-ssh-to-hosts-using-internal-ips-through-the-gateway/
 ---
 
-You have internal hosts on a private network (like 10.0.3.0/24) that aren’t directly accessible from your workstation. They sit behind a gateway (bastion host) like gateway.example.org. You need seamless SSH access to these internal IPs without manually hopping through the gateway each time.
+You have internal hosts on a private network (like 10.0.3.0/24) that aren't directly accessible from your workstation. They sit behind a gateway (bastion host) like gateway.example.org. You need seamless SSH access to these internal IPs without manually hopping through the gateway each time.
 
 ## Using SSH ProxyJump
 
-The modern, straightforward approach is SSH’s built-in `ProxyJump` feature. This tunnels your connection through the gateway in a single command:
+The modern, straightforward approach is SSH's built-in `ProxyJump` feature. This tunnels your connection through the gateway in a single command:
 
 ``` bash
 ssh -J gateway.example.org user@10.0.3.42
@@ -55,7 +55,7 @@ ssh internal-web
 
 ## Using SSH ProxyCommand (Legacy Alternative)
 
-If you’re on an older SSH version (pre-7.3) or need more control, use `ProxyCommand`:
+If you're on an older SSH version (pre-7.3) or need more control, use `ProxyCommand`:
 
     Host internal-*
         ProxyCommand ssh gateway.example.org -W %h:%p
@@ -80,7 +80,7 @@ If you have nested gateways (gateway1 → gateway2 → internal host):
 
 ## Handling SSH Keys on the Gateway
 
-By default, `ProxyJump` doesn’t forward your SSH agent. If your gateway needs to reach another gateway, enable agent forwarding:
+By default, `ProxyJump` doesn't forward your SSH agent. If your gateway needs to reach another gateway, enable agent forwarding:
 
     Host gateway
         HostName gateway.example.org
@@ -90,7 +90,7 @@ By default, `ProxyJump` doesn’t forward your SSH agent. If your gateway needs 
 
 ## Port Forwarding Through the Gateway
 
-While you’re at it, you might need to forward ports (database, web server, etc.) from internal hosts:
+While you're at it, you might need to forward ports (database, web server, etc.) from internal hosts:
 
 ``` bash
 ssh -J gateway.example.org -L 3306:10.0.3.42:3306 user@10.0.3.42

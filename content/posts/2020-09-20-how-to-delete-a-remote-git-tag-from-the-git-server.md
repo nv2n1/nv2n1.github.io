@@ -44,7 +44,7 @@ The first part (`git tag -d`) removes them locally, the second pushes the deleti
 
 ## Verify Before Deleting
 
-Always check what you’re about to delete. List remote tags with:
+Always check what you're about to delete. List remote tags with:
 
 ``` bash
 git ls-remote --tags origin
@@ -62,7 +62,7 @@ This shows all tags on the remote without fetching them locally. Look for the ex
 
 ## Local vs. Remote Cleanup
 
-Deleting the remote tag doesn’t automatically remove it from every developer’s local clone. After you delete from the server, team members need to clean up their local references:
+Deleting the remote tag doesn't automatically remove it from every developer's local clone. After you delete from the server, team members need to clean up their local references:
 
 ``` bash
 git fetch --prune origin
@@ -76,9 +76,9 @@ Alternatively, delete a specific local tag directly:
 git tag -d <tagname>
 ```
 
-This only affects your local repository and doesn’t touch the remote.
+This only affects your local repository and doesn't touch the remote.
 
-## Checking What’s Deleted
+## Checking What's Deleted
 
 After deletion, verify the tag is gone:
 
@@ -90,7 +90,7 @@ If nothing returns, the deletion succeeded. If the tag still appears, the push m
 
 ## Protected Tags
 
-Some repositories enforce tag protection rules (common on GitLab and GitHub enterprise setups). If deletion fails with a permission error, check your repository’s protection settings. You may need elevated permissions or to contact a repository administrator.
+Some repositories enforce tag protection rules (common on GitLab and GitHub enterprise setups). If deletion fails with a permission error, check your repository's protection settings. You may need elevated permissions or to contact a repository administrator.
 
 ## 2026 Best Practices and Advanced Techniques
 

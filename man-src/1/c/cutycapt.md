@@ -5,7 +5,7 @@ name: "cutycapt"
 section: "1"
 letter: "c"
 url: "/docs/linux/man/1-cutycapt/"
-description: "cutycapt – utility to capture WebKit’s rendering of a web page"
+description: "cutycapt – utility to capture WebKit's rendering of a web page"
 ---
 
 <p> cutycapt &#8211; utility to capture WebKit&#8217;s rendering of a web page </p>

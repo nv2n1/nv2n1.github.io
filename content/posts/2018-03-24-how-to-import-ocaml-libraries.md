@@ -14,7 +14,7 @@ The OCaml compiler only finds the standard library (List, Array, etc.) by defaul
 
 ## Using ocamlfind
 
-The standard approach is **ocamlfind**, a package manager that tracks installed libraries and their locations. It’s part of the OPAM ecosystem and should already be installed if you’re using OPAM (the recommended package manager for OCaml).
+The standard approach is **ocamlfind**, a package manager that tracks installed libraries and their locations. It's part of the OPAM ecosystem and should already be installed if you're using OPAM (the recommended package manager for OCaml).
 
 ### Building with ocamlfind
 
@@ -93,7 +93,7 @@ If you must specify paths manually (rarely necessary):
 ocamlc -I /path/to/lib -o myprogram myprogram.ml
 ```
 
-But this is error-prone and doesn’t handle transitive dependencies. Always prefer ocamlfind or Dune.
+But this is error-prone and doesn't handle transitive dependencies. Always prefer ocamlfind or Dune.
 
 ## Common Issues
 

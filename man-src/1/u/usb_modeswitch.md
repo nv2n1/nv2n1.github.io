@@ -5,7 +5,7 @@ name: "usb_modeswitch"
 section: "1"
 letter: "u"
 url: "/docs/linux/man/1-usb_modeswitch/"
-description: "usb_modeswitch – control the mode of ‘multi-state’ USB devices"
+description: "usb_modeswitch – control the mode of 'multi-state' USB devices"
 ---
 
 <p> usb_modeswitch &#8211; control the mode of &#8216;multi-state&#8217; USB devices </p>

@@ -4,7 +4,7 @@ name: "gpt-deps"
 section: "8"
 letter: "g"
 url: "/docs/linux/man/8-gpt-deps/"
-description: "gpt-deps – Reports on an installation’s package dependencies"
+description: "gpt-deps – Reports on an installation's package dependencies"
 ---
 
 <p><code>gpt-deps</code> &#8211; Reports on an installation&#8217;s package dependencies</p>

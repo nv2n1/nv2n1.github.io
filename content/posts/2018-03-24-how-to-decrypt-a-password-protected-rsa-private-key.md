@@ -10,7 +10,7 @@ canonical: /how-to-decrypt-a-password-protected-rsa-private-key/
 url: /how-to-decrypt-a-password-protected-rsa-private-key/
 ---
 
-When you have a password-protected RSA private key (indicated by the `Proc-Type: 4,ENCRYPTED` header), you’ll need to decrypt it before using it with most applications. The `openssl` command handles this straightforwardly.
+When you have a password-protected RSA private key (indicated by the `Proc-Type: 4,ENCRYPTED` header), you'll need to decrypt it before using it with most applications. The `openssl` command handles this straightforwardly.
 
 ## Basic decryption
 
@@ -20,7 +20,7 @@ Use `openssl rsa` to decrypt the key:
 openssl rsa -in encrypted_key.pem -out decrypted_key.pem
 ```
 
-You’ll be prompted to enter the password for the private key. Once authenticated, the decrypted key is written to the output file.
+You'll be prompted to enter the password for the private key. Once authenticated, the decrypted key is written to the output file.
 
 A practical example:
 
@@ -88,6 +88,6 @@ The `pkey` command is more generic and handles both traditional RSA and modern k
 
 ## Troubleshooting
 
-- **“bad decrypt” error**: The password is incorrect. Verify you’re using the right credentials.
-- **“unable to load Private Key”**: The file format might not be recognized. Check the header and ensure it’s a valid PEM-encoded key.
+- **"bad decrypt" error**: The password is incorrect. Verify you're using the right credentials.
+- **"unable to load Private Key"**: The file format might not be recognized. Check the header and ensure it's a valid PEM-encoded key.
 - **Permission denied**: Ensure the encrypted key file is readable by your user.

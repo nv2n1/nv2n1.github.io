@@ -4,7 +4,7 @@ name: "xclasshint"
 section: "3"
 letter: "x"
 url: "/docs/linux/man/3-xclasshint/"
-description: "XAllocClassHint, XSetClassHint, XGetClassHint, XClassHint – allocate class hints structure and set or read a window’s WM_CLASS property"
+description: "XAllocClassHint, XSetClassHint, XGetClassHint, XClassHint – allocate class hints structure and set or read a window's WM_CLASS property"
 ---
 
 <p>XAllocClassHint, XSetClassHint, XGetClassHint, XClassHint &#8211; allocate class hints structure and set or read a window&#8217;s WM_CLASS property </p>

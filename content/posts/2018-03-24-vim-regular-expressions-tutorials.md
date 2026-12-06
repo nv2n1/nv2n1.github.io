@@ -10,7 +10,7 @@ canonical: /vim-regular-expressions-tutorials/
 url: /vim-regular-expressions-tutorials/
 ---
 
-Vim’s regex engine is powerful but requires understanding its syntax rules, which differ significantly from standard POSIX extended regex. Whether you’re doing basic substitutions or complex text transformations, knowing how Vim handles regex patterns will save you hours of frustration.
+Vim's regex engine is powerful but requires understanding its syntax rules, which differ significantly from standard POSIX extended regex. Whether you're doing basic substitutions or complex text transformations, knowing how Vim handles regex patterns will save you hours of frustration.
 
 ## Vim Regex Basics
 
@@ -148,7 +148,7 @@ Invert the match with `:v`:
 :v/keep/d
 ```
 
-Delete all lines that don’t contain “keep”.
+Delete all lines that don't contain "keep".
 
 ## Performance Considerations
 
@@ -167,16 +167,16 @@ sed 's/old/new/g' file.txt > output.txt
 
 ## Debugging Regex Patterns
 
-Use `:set showcmd` to see what you’re typing. Test patterns incrementally:
+Use `:set showcmd` to see what you're typing. Test patterns incrementally:
 
 - Start with `/pattern` to search and verify it matches correctly
 - Once confirmed, use `:%s/pattern/replacement/g`
 
-Vim’s built-in incremental search provides immediate visual feedback. Use `<Ctrl-L>` to add characters to the search one at a time.
+Vim's built-in incremental search provides immediate visual feedback. Use `<Ctrl-L>` to add characters to the search one at a time.
 
 ## Learning Resources
 
-Vim’s built-in help is comprehensive:
+Vim's built-in help is comprehensive:
 
 ```vim
 :help pattern

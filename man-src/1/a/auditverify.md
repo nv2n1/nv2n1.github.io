@@ -20,7 +20,7 @@ description: "AuditVerify – Command-Line utility for verifying Certificate Sys
 <dt><code>-n &lt;signing_certificate_nickname&gt;</code></dt>
 <dd>Gives the nickname of the certificate used to sign the log files. The nickname is whatever was used when the log signing certificate was imported into that database. </dd>
 <dt><code>[-P cert/key_db_prefix]</code></dt>
-<dd>Optional. The prefix to prepend to the certificate and key database filenames. If used, a value of empty quotation marks (“”) should be specified for this argument, since the auditor is using separate certificate and key databases from the Certificate System instance and it is unlikely that the prefix should be prepended to the new audit security database files. </dd>
+<dd>Optional. The prefix to prepend to the certificate and key database filenames. If used, a value of empty quotation marks ("") should be specified for this argument, since the auditor is using separate certificate and key databases from the Certificate System instance and it is unlikely that the prefix should be prepended to the new audit security database files. </dd>
 <dt><code>-a &lt;logListFile&gt;</code></dt>
 <dd>Specifies the file which contains the comma-separate list of file paths (in chronological order) of the signed audit logs to be verified. This file should be created in a directory which is writeable by the auditor, such as a special auditing directory like ~jsmith/auditDir. The contents of the logListFile are the full paths to the audit logs. For example:</dd></dl>
 <pre> /var/log/pki/pki-ca/ca/signedAudit/ca_audit,/var/log/pki/pki-ca/ca/signedAudit/ca_audit.20030227102711,/var/log/pki/pki-ca/ca/signedAudit/ca_audit.20030226094015</pre>

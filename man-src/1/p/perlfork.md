@@ -5,7 +5,7 @@ name: "perlfork"
 section: "1"
 letter: "p"
 url: "/docs/linux/man/1-perlfork/"
-description: "perlfork – Perl’s fork() emulation"
+description: "perlfork – Perl's fork() emulation"
 ---
 
 <p> perlfork &#8211; Perl&#8217;s fork() emulation </p>

@@ -10,7 +10,7 @@ canonical: /mplayer-startup-volume-and-postion/
 url: /mplayer-startup-volume-and-postion/
 ---
 
-mpv inherits much of MPlayer’s command structure, but with modern improvements for hardware acceleration, Wayland support, and codec handling. Here’s how to configure default startup volume and playback position.
+mpv inherits much of MPlayer's command structure, but with modern improvements for hardware acceleration, Wayland support, and codec handling. Here's how to configure default startup volume and playback position.
 
 ## Configuration File
 
@@ -124,7 +124,7 @@ This creates resumable state files. Resume with:
 mpv --watch-later-directory=~/.config/mpv/watch_later video.mkv
 ```
 
-Or manually resume by keybinding (default: Shift+Q to quit and save, ‘q’ to quit without saving).
+Or manually resume by keybinding (default: Shift+Q to quit and save, 'q' to quit without saving).
 
 ## Troubleshooting Config Issues
 
@@ -140,7 +140,7 @@ Check which config file mpv actually loads:
 mpv -v 2>&1 | grep "config"
 ```
 
-If settings don’t apply, ensure the config file is readable:
+If settings don't apply, ensure the config file is readable:
 
 ``` bash
 ls -la ~/.config/mpv/mpv.conf

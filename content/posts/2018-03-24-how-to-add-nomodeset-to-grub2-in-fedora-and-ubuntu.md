@@ -72,7 +72,7 @@ sudo update-grub
 
 Without KMS (`nomodeset` active):
 
-- The kernel doesn’t initialize the GPU
+- The kernel doesn't initialize the GPU
 - X11/Wayland uses the VESA or fbdev driver (basic, low resolution)
 - No hardware-accelerated graphics
 - Higher power consumption (GPU not properly managed)
@@ -111,7 +111,7 @@ sudo apt update && sudo apt upgrade       # Ubuntu
 
 ## Removing nomodeset
 
-Once you’ve installed proper graphics drivers, remove `nomodeset` from GRUB:
+Once you've installed proper graphics drivers, remove `nomodeset` from GRUB:
 
 ```wp-block-code
 sudo nano /etc/default/grub
@@ -148,7 +148,7 @@ The `vga=` parameter sets the console resolution before KMS loads. Common values
 
 ## Debugging Graphics Issues
 
-If you’re still having problems after installing drivers, gather debug info:
+If you're still having problems after installing drivers, gather debug info:
 
 ```wp-block-code
 # Check which GPU driver is loaded

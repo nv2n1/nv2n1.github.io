@@ -15,9 +15,9 @@ When sending POST requests through a Squid proxy with curl, you may encounter a 
     ERROR
     The requested URL could not be retrieved
 
-The root cause is the `Expect: 100-continue` header that curl automatically adds to POST requests with a body. Many Squid proxy configurations don’t support this header, causing the request to be rejected before it even reaches your destination server.
+The root cause is the `Expect: 100-continue` header that curl automatically adds to POST requests with a body. Many Squid proxy configurations don't support this header, causing the request to be rejected before it even reaches your destination server.
 
-## Why GET works but POST doesn’t
+## Why GET works but POST doesn't
 
 When you switch from POST to GET:
 
@@ -29,7 +29,7 @@ curl http://example.com/send --data-urlencode "data=hello"
 curl -G http://example.com/send --data-urlencode "data=hello"
 ```
 
-The difference is that GET requests don’t include the `Expect: 100-continue` header. curl adds this header to POST requests with a body to ask the server “should I send this large request?” before transmitting it. Squid doesn’t handle this negotiation properly and blocks the request.
+The difference is that GET requests don't include the `Expect: 100-continue` header. curl adds this header to POST requests with a body to ask the server "should I send this large request?" before transmitting it. Squid doesn't handle this negotiation properly and blocks the request.
 
 ## Solution: Remove the Expect header
 
@@ -43,7 +43,7 @@ The empty `Expect:` header tells curl to remove that header entirely from the re
 
 ## Using curl options instead of -H
 
-For better clarity, you can also use curl’s built-in option:
+For better clarity, you can also use curl's built-in option:
 
 ``` bash
 curl http://example.com/send --data-urlencode "data=hello" -H "Expect:"
@@ -60,7 +60,7 @@ curl http://example.com/send \
 
 ## In libcurl C code
 
-If you’re using libcurl in your application:
+If you're using libcurl in your application:
 
 ``` c
 CURL *curl = curl_easy_init();
@@ -84,7 +84,7 @@ curl_easy_cleanup(curl);
 
 ## In Python with requests
 
-If you’re using the Python `requests` library, you can set headers similarly:
+If you're using the Python `requests` library, you can set headers similarly:
 
 ``` python
 import requests
@@ -123,16 +123,16 @@ If you control the Squid proxy, you can also configure it to handle Expect heade
     # Allow 100-continue for proper handling
     ignore_expect_100 off
 
-However, for most users on corporate networks, modifying proxy settings isn’t an option, so removing the header from your client is the practical solution.
+However, for most users on corporate networks, modifying proxy settings isn't an option, so removing the header from your client is the practical solution.
 
 ## When to use this workaround
 
 This fix is necessary when:
 
-- You’re behind a corporate or ISP Squid proxy
+- You're behind a corporate or ISP Squid proxy
 - POST requests are being blocked but GET requests work
 - You see 407 Proxy Authentication Required or similar errors with POST
-- You don’t have control over the proxy configuration
+- You don't have control over the proxy configuration
 
 The `Expect:` header removal has no negative side effects for most modern servers and is safe to apply universally to requests going through proxies.
 

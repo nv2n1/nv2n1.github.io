@@ -22,7 +22,7 @@ Check the current configuration:
 cat /usr/lib/tmpfiles.d/tmp.conf
 ```
 
-You’ll see rules like `d /tmp 1777 root root 10d` which tells systemd to clean files older than 10 days.
+You'll see rules like `d /tmp 1777 root root 10d` which tells systemd to clean files older than 10 days.
 
 ## Excluding Specific Files
 
@@ -53,7 +53,7 @@ The `--dry-run` flag shows what would be cleaned without actually removing anyth
 
 ## Understanding tmpfiles.d Format
 
-The main field types you’ll encounter:
+The main field types you'll encounter:
 
 - `d`: create directory if missing
 - `f`: create regular file if missing
@@ -70,7 +70,7 @@ For exclusions, you typically only need:
 
 ## Preserving Application State
 
-If you’re running applications that need persistent state in `/tmp/`, consider these alternatives:
+If you're running applications that need persistent state in `/tmp/`, consider these alternatives:
 
 1.  **Use `/var/lib/` instead**: Designed for application data that should survive reboots:
 

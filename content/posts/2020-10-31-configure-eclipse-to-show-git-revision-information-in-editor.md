@@ -10,9 +10,9 @@ canonical: /configure-eclipse-to-show-git-revision-information-in-editor/
 url: /configure-eclipse-to-show-git-revision-information-in-editor/
 ---
 
-Eclipse’s EGit plugin includes Git blame functionality built-in, allowing you to view revision details directly in the editor. This feature shows commit information, author, and date for each line without leaving your editor. For the line-level diff overlay, see [highlighting changed lines compared to a git commit in Eclipse](/how-to-make-eclipse-to-highlight-changed-lines-compared-to-git-commit/).
+Eclipse's EGit plugin includes Git blame functionality built-in, allowing you to view revision details directly in the editor. This feature shows commit information, author, and date for each line without leaving your editor. For the line-level diff overlay, see [highlighting changed lines compared to a git commit in Eclipse](/how-to-make-eclipse-to-highlight-changed-lines-compared-to-git-commit/).
 
-First, ensure you have EGit installed. If you’re on a recent Eclipse version (2024 or later), EGit comes bundled. If not, install it from the Eclipse Marketplace by going to **Help** → **Eclipse Marketplace** and searching for “EGit”.
+First, ensure you have EGit installed. If you're on a recent Eclipse version (2024 or later), EGit comes bundled. If not, install it from the Eclipse Marketplace by going to **Help** → **Eclipse Marketplace** and searching for "EGit".
 
 To enable revision information display, right-click the left margin of the editor (the line number gutter) and select **Show Revision Information**. A colored overlay will appear showing commit details for each line.
 
@@ -40,7 +40,7 @@ Key configuration options include:
 
 **Information display:**
 
-- **Show author**: Displays the committer’s name
+- **Show author**: Displays the committer's name
 - **Show commit ID**: Shows the abbreviated commit hash (useful for referencing in commit messages or tickets)
 - **Show date**: Shows the commit date
 
@@ -48,7 +48,7 @@ You can enable any combination of these options. A typical setup includes author
 
 ## Combining with Other Git Features
 
-Eclipse’s revision information pairs well with other Git integration features:
+Eclipse's revision information pairs well with other Git integration features:
 
 - **Highlight Changed Lines**: Configure Eclipse to highlight lines modified since the last commit (Window → Preferences → Team → Git → Change Set). This shows uncommitted changes at a glance.
 - **Git History View**: Right-click a file and select **Team** → **Show in History** to see the full commit log for that file.
@@ -65,7 +65,7 @@ Once the revision information is displayed, use these shortcuts for faster navig
 
 For large repositories or files with hundreds of commits, revision information display may briefly slow down editor responsiveness. If you experience lag:
 
-- Disable revision information on files you’re not actively investigating
+- Disable revision information on files you're not actively investigating
 - Ensure your local Git repository is optimized by running `git gc` periodically
 - Consider shallow cloning very large repositories to reduce blame lookup time
 

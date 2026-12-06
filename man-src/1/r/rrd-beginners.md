@@ -5,7 +5,7 @@ name: "rrd-beginners"
 section: "1"
 letter: "r"
 url: "/docs/linux/man/1-rrd-beginners/"
-description: "rrd-beginners – RRDtool Beginners’ Guide"
+description: "rrd-beginners – RRDtool Beginners' Guide"
 ---
 
 <p> rrd-beginners &#8211; RRDtool Beginners&#8217; Guide </p>

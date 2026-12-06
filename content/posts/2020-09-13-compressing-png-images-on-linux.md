@@ -10,7 +10,7 @@ canonical: /compressing-png-images-on-linux/
 url: /compressing-png-images-on-linux/
 ---
 
-PNG images already use DEFLATE compression (a combination of LZ77 and Huffman coding), but you can reduce file sizes further by optimizing the PNG’s internal structure and removing metadata.
+PNG images already use DEFLATE compression (a combination of LZ77 and Huffman coding), but you can reduce file sizes further by optimizing the PNG's internal structure and removing metadata.
 
 OptiPNG recompresses the image data without any quality loss by trying different compression strategies and selecting the best result. Install it on Ubuntu/Debian:
 
@@ -42,7 +42,7 @@ Run `optipng -h` or `man optipng` for full documentation.
 
 ## Lossy PNG Compression with pngquant
 
-When you can tolerate minor quality loss, pngquant significantly reduces file sizes by quantizing the color palette. It’s particularly effective for images with many colors that don’t need full 24-bit color depth.
+When you can tolerate minor quality loss, pngquant significantly reduces file sizes by quantizing the color palette. It's particularly effective for images with many colors that don't need full 24-bit color depth.
 
 Install on Ubuntu/Debian:
 

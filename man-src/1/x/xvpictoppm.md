@@ -5,7 +5,7 @@ name: "xvpictoppm"
 section: "1"
 letter: "x"
 url: "/docs/linux/man/1-xvpictoppm/"
-description: "xvpictoppm – converts XV ‘thumbnail’ files to standard PPM format"
+description: "xvpictoppm – converts XV 'thumbnail' files to standard PPM format"
 ---
 
 <p> xvpictoppm &#8211; converts XV &#8216;thumbnail&#8217; files to standard PPM format</p>

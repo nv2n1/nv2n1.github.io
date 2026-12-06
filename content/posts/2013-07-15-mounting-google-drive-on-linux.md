@@ -10,7 +10,7 @@ canonical: /mounting-google-drive-on-linux/
 url: /mounting-google-drive-on-linux/
 ---
 
-rclone is the modern standard for mounting Google Drive on Linux: it’s actively maintained, handles authentication reliably, and works across distributions without compilation.
+rclone is the modern standard for mounting Google Drive on Linux: it's actively maintained, handles authentication reliably, and works across distributions without compilation.
 
 ## Install rclone
 
@@ -196,6 +196,6 @@ rclone copy gdrive:path/to/folder ~/local-backup
 
 **Bandwidth:** Repeated file access is served from the local cache, reducing API calls and bandwidth. Monitor `~/.cache/rclone` size; it persists until manually deleted.
 
-**SELinux/AppArmor:** If the mount fails silently, check your system’s mandatory access control logs. You may need to configure policies to allow FUSE mounts.
+**SELinux/AppArmor:** If the mount fails silently, check your system's mandatory access control logs. You may need to configure policies to allow FUSE mounts.
 
 **Symlinks:** FUSE mounts handle symlinks inconsistently across tools. Test symlink operations with your workflow before relying on them.

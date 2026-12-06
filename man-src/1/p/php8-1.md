@@ -4,7 +4,7 @@ name: "php8-1"
 section: "1"
 letter: "p"
 url: "/docs/linux/man/1-php8-1/"
-description: "php – PHP Command Line Interface ‘CLI’"
+description: "php – PHP Command Line Interface 'CLI'"
 ---
 
 <p>php &#8211; PHP Command Line Interface &#8216;CLI&#8217; </p>

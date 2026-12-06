@@ -10,7 +10,7 @@ canonical: /how-to-display-chinese-character-in-lxterminal/
 url: /how-to-display-chinese-character-in-lxterminal/
 ---
 
-LXTerminal may fail to display Chinese characters correctly if fonts aren’t properly configured. This is typically a font availability or configuration issue rather than a terminal limitation.
+LXTerminal may fail to display Chinese characters correctly if fonts aren't properly configured. This is typically a font availability or configuration issue rather than a terminal limitation.
 
 ## Check Your Font Setup
 
@@ -59,7 +59,7 @@ You can use any of these common CJK fonts:
 
 ## Configure X Resources (Alternative Method)
 
-If editing the config file doesn’t work, configure fonts via X resources. Edit or create `~/.Xresources`:
+If editing the config file doesn't work, configure fonts via X resources. Edit or create `~/.Xresources`:
 
 ```xresources
 LXTerminal.fontName: Noto Sans Mono CJK JP
@@ -104,7 +104,7 @@ Add this to your shell profile (`.bashrc`, `.zshrc`, etc.) to make it permanent.
 
 ## Verify with Other Terminals
 
-If Chinese characters still don’t display, test with GNOME Terminal or xterm to isolate whether the issue is LXTerminal-specific:
+If Chinese characters still don't display, test with GNOME Terminal or xterm to isolate whether the issue is LXTerminal-specific:
 
 ``` bash
 gnome-terminal
@@ -122,9 +122,9 @@ If these terminals display Chinese correctly, the issue is LXTerminal configurat
 
 **Characters show as boxes:** Font lacks CJK glyphs. Install `fonts-noto-cjk` and ensure LXTerminal is configured to use it.
 
-**Characters don’t appear at all:** Check that your locale is set to UTF-8 and that the LANG environment variable is exported.
+**Characters don't appear at all:** Check that your locale is set to UTF-8 and that the LANG environment variable is exported.
 
-**Configuration changes don’t apply:** LXTerminal may need to be restarted. Close all instances and reopen.
+**Configuration changes don't apply:** LXTerminal may need to be restarted. Close all instances and reopen.
 
 ## Quick Reference
 

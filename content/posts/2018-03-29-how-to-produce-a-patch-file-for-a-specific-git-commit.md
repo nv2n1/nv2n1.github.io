@@ -10,7 +10,7 @@ canonical: /how-to-produce-a-patch-file-for-a-specific-git-commit/
 url: /how-to-produce-a-patch-file-for-a-specific-git-commit/
 ---
 
-Patch files are essential for projects that use email-based code review or maintainer-driven workflows. They’re especially common in Linux kernel development, embedded systems, and projects that don’t rely on pull requests. To pick the right commit first, see [listing all commits in a git repository](/how-to-list-all-commits-in-a-git-repository/).
+Patch files are essential for projects that use email-based code review or maintainer-driven workflows. They're especially common in Linux kernel development, embedded systems, and projects that don't rely on pull requests. To pick the right commit first, see [listing all commits in a git repository](/how-to-list-all-commits-in-a-git-repository/).
 
 ## Creating a patch from a single commit
 
@@ -105,7 +105,7 @@ Git will interactively confirm before sending. This approach handles threading a
 
 ## Inspecting a patch before applying
 
-Before applying someone else’s patch, review it:
+Before applying someone else's patch, review it:
 
 ``` bash
 git apply --check 0001-*.patch

@@ -38,7 +38,7 @@ sudo pacman -S noip2
 
 ### Building from Source
 
-If your distribution doesn’t package noip2, compile it directly:
+If your distribution doesn't package noip2, compile it directly:
 
 ``` bash
 wget https://www.noip.com/client/linux/noip-duc-linux.tar.gz
@@ -172,7 +172,7 @@ curl -s https://checkip.amazonaws.com
 
 ## Troubleshooting
 
-**Service won’t start:**
+**Service won't start:**
 
 ``` bash
 sudo systemctl status noip2
@@ -184,7 +184,7 @@ Running the binary directly shows immediate errors, whereas systemd logs may lag
 
 **Authentication failures:**
 
-Review logs for “Invalid login” or “Permission denied”:
+Review logs for "Invalid login" or "Permission denied":
 
 ``` bash
 sudo journalctl -u noip2 --since="30 minutes ago" -p err
@@ -204,7 +204,7 @@ The No-IP API allows one update per 30 minutes per hostname. If you see rate-lim
 
     interval=30
 
-Don’t set intervals shorter than 15 minutes unless you’re actually changing IPs that frequently.
+Don't set intervals shorter than 15 minutes unless you're actually changing IPs that frequently.
 
 **DNS not resolving after restart:**
 

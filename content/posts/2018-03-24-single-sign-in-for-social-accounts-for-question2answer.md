@@ -10,7 +10,7 @@ canonical: /single-sign-in-for-social-accounts-for-question2answer/
 url: /single-sign-in-for-social-accounts-for-question2answer/
 ---
 
-Question2Answer doesn’t include built-in social authentication out of the box, but several community solutions make it straightforward to add OAuth integrations for Google, Facebook, Twitter, and OpenID providers.
+Question2Answer doesn't include built-in social authentication out of the box, but several community solutions make it straightforward to add OAuth integrations for Google, Facebook, Twitter, and OpenID providers.
 
 ## Modern Approach: Question2Answer Open Login
 
@@ -43,9 +43,9 @@ Then navigate to **Admin \> Plugins** in your Q2A dashboard and activate it.
 
 ## Provider-Specific Notes
 
-**Google OAuth2** is the most reliable and recommended first provider to implement. Setup is straightforward and Google’s infrastructure is stable.
+**Google OAuth2** is the most reliable and recommended first provider to implement. Setup is straightforward and Google's infrastructure is stable.
 
-**Facebook** requires additional permissions configuration. If users report login failures, check that you’ve granted proper permissions in your Facebook app settings.
+**Facebook** requires additional permissions configuration. If users report login failures, check that you've granted proper permissions in your Facebook app settings.
 
 **GitHub** works well for developer communities but may not suit general Q&A sites.
 
@@ -53,7 +53,7 @@ Then navigate to **Admin \> Plugins** in your Q2A dashboard and activate it.
 
 ## Customizing Login UI
 
-Edit the plugin’s template files to match your site styling:
+Edit the plugin's template files to match your site styling:
 
 ``` bash
 ls qa-plugin/open-login/qa-open-login-*.php
@@ -79,17 +79,17 @@ To enable this fallback, ensure password recovery is enabled in your Q2A admin s
 - Proper JSON formatting in config files
 - File encoding (should be UTF-8)
 
-**Redirect URI mismatches**: The most common issue. Verify the exact redirect URL matches what you’ve registered with each provider, including protocol (http vs https) and trailing slashes.
+**Redirect URI mismatches**: The most common issue. Verify the exact redirect URL matches what you've registered with each provider, including protocol (http vs https) and trailing slashes.
 
 **Users stuck after social login failure**: Implement the fallback password recovery flow. Have users verify their email address and reset their password through the forgot password feature, then they can log in normally.
 
-**Session timeouts**: Configure your session duration in Q2A admin settings. Social login sessions follow your main site’s session timeout, not the provider’s.
+**Session timeouts**: Configure your session duration in Q2A admin settings. Social login sessions follow your main site's session timeout, not the provider's.
 
 ## Alternative Solutions
 
 For simpler setups, consider:
 
 - **Question2Answer Google Login plugin**: Lightweight, supports Google only
-- **Custom OAuth middleware**: If you’re comfortable with PHP, roll your own integration using industry libraries like `league/oauth2-client`
+- **Custom OAuth middleware**: If you're comfortable with PHP, roll your own integration using industry libraries like `league/oauth2-client`
 
 Most established Q2A sites use the Open Login plugin for its flexibility and active maintenance. Evaluate your audience before choosing: developer communities benefit from GitHub integration, while general sites do better with Google and Facebook.

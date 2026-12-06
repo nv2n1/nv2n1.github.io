@@ -82,7 +82,7 @@ export VISUAL=vim
 EOF
 ```
 
-This is cleaner than editing `/etc/profile` or `/etc/bashrc` directly, as it isolates the setting and doesn’t interfere with distribution updates.
+This is cleaner than editing `/etc/profile` or `/etc/bashrc` directly, as it isolates the setting and doesn't interfere with distribution updates.
 
 ## Using update-alternatives (Debian/Ubuntu)
 
@@ -122,7 +122,7 @@ export EDITOR='code --wait'
 export VISUAL='code --wait'
 ```
 
-Without `--wait`, the editor launches and immediately returns control, causing issues with tools like git that expect the editor to block until you’re done.
+Without `--wait`, the editor launches and immediately returns control, causing issues with tools like git that expect the editor to block until you're done.
 
 For gedit:
 
@@ -138,7 +138,7 @@ export EDITOR='emacs -nw'
 
 ## Using Custom or Non-Standard Paths
 
-If your editor isn’t in the system PATH, use the full path:
+If your editor isn't in the system PATH, use the full path:
 
 ``` bash
 export EDITOR=/opt/editors/myeditor/bin/editor
@@ -176,12 +176,12 @@ export EDITOR=vim
 
 ## Debugging Editor Issues
 
-If your editor isn’t launching when expected:
+If your editor isn't launching when expected:
 
 1.  Verify the variable is set: `echo $EDITOR`
 2.  Test the editor directly with an empty file: `$EDITOR /tmp/test.txt`
 3.  Check that the path exists: `which $EDITOR` or `ls -l $(which $EDITOR)`
-4.  Try setting `VISUAL` explicitly if `EDITOR` doesn’t work
+4.  Try setting `VISUAL` explicitly if `EDITOR` doesn't work
 5.  Some tools (like git) read from config files instead: check `git config core.editor`
 
 For git specifically, configure it directly:

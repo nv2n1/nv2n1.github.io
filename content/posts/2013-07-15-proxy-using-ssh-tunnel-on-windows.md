@@ -32,7 +32,7 @@ Flag breakdown:
 
 - `-D 8080`: Creates a SOCKS proxy listening on localhost:8080
 - `-C`: Enables compression (reduces bandwidth usage)
-- `-N`: Doesn’t execute a remote command, just forwards ports
+- `-N`: Doesn't execute a remote command, just forwards ports
 - `-p 2222`: Use this if your SSH server runs on a non-standard port
 
 The terminal will hang: this is expected. Keep it running to maintain the tunnel.
@@ -60,7 +60,7 @@ start "" ssh -D 8080 -C -N -o ServerAliveInterval=60 user@example.com
 
 Save as `tunnel.bat`. The `start` command launches SSH in a background process. The `ServerAliveInterval=60` sends keepalive packets every 60 seconds to prevent idle disconnections.
 
-Alternatively, use Windows Task Scheduler to run the SSH command at startup with the “Run whether user is logged in or not” option, though this requires storing credentials carefully.
+Alternatively, use Windows Task Scheduler to run the SSH command at startup with the "Run whether user is logged in or not" option, though this requires storing credentials carefully.
 
 ## Using PuTTY (GUI Alternative)
 
@@ -74,10 +74,10 @@ If you prefer a graphical interface, PuTTY still works well:
       - Destination: Leave blank
       - Type: Select `Dynamic`
       - Click `Add` (shows `D8080` in the list)
-3.  **Session tab**: Save the configuration with a name like “SSH Tunnel” for reuse
+3.  **Session tab**: Save the configuration with a name like "SSH Tunnel" for reuse
 4.  Click `Open` and authenticate
 
-The tunnel runs as long as PuTTY stays open. For persistent background operation, use PuTTY’s command-line mode or switch to native OpenSSH.
+The tunnel runs as long as PuTTY stays open. For persistent background operation, use PuTTY's command-line mode or switch to native OpenSSH.
 
 ## Configuring Applications to Use the Proxy
 
@@ -174,7 +174,7 @@ ssh -D 8080 -C -N -i C:\Users\YourName\.ssh\id_rsa user@example.com
 
 ### Port 8080 already in use
 
-Check what’s using the port:
+Check what's using the port:
 
 ``` bash
 netstat -ano | findstr :8080
@@ -192,13 +192,13 @@ ssh -v user@example.com
 
 Check that:
 
-- Port 22 isn’t blocked by your firewall
+- Port 22 isn't blocked by your firewall
 - The remote server is reachable and accepts SSH connections
 - Your credentials are correct
 
 ### Application ignores proxy settings
 
-Some apps have their own proxy configuration separate from Windows settings. Check the application’s preferences directly: Firefox, for example, has its own proxy settings that override system defaults. Chrome requires the command-line flag; it won’t read Windows proxy settings.
+Some apps have their own proxy configuration separate from Windows settings. Check the application's preferences directly: Firefox, for example, has its own proxy settings that override system defaults. Chrome requires the command-line flag; it won't read Windows proxy settings.
 
 ### No internet through the proxy
 
@@ -208,13 +208,13 @@ Test with a command-line tool first:
 curl --socks5 localhost:8080 https://httpbin.org/ip
 ```
 
-If this returns your remote server’s IP, the tunnel works. If it fails, the tunnel is misconfigured. If it works but your browser doesn’t, the issue is with application proxy settings.
+If this returns your remote server's IP, the tunnel works. If it fails, the tunnel is misconfigured. If it works but your browser doesn't, the issue is with application proxy settings.
 
 ## Security Considerations
 
-- Only tunnel through SSH servers you fully trust: unencrypted proxied traffic is visible to the remote server’s operator
+- Only tunnel through SSH servers you fully trust: unencrypted proxied traffic is visible to the remote server's operator
 - SSH keys are more secure than passwords for remote access
-- If the remote server is compromised, so is your proxied traffic: don’t treat this as a VPN replacement for sensitive work on untrusted networks
+- If the remote server is compromised, so is your proxied traffic: don't treat this as a VPN replacement for sensitive work on untrusted networks
 - For public WiFi, a proper VPN is more appropriate than SSH tunneling alone
 - Monitor your tunnel connection and close it when not needed: leaving it open indefinitely increases your exposure window
 - Consider using a bastion host or jump server as an intermediary for additional security

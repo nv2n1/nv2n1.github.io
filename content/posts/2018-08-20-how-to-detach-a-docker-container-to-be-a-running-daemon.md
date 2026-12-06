@@ -16,7 +16,7 @@ Use the `-d` flag to run a container in the background and return terminal contr
 docker run -d --name my-service my-image
 ```
 
-The container starts as a daemon process. Verify it’s running and check output:
+The container starts as a daemon process. Verify it's running and check output:
 
 ``` bash
 docker ps
@@ -25,7 +25,7 @@ docker logs my-service
 
 ## Essential Configuration for Production Daemons
 
-A single `-d` flag isn’t enough for real workloads. Here’s a practical example with resource limits, restart policy, and networking:
+A single `-d` flag isn't enough for real workloads. Here's a practical example with resource limits, restart policy, and networking:
 
 ``` bash
 docker run -d \
@@ -187,7 +187,7 @@ podman logs -f my-service
 podman stats my-service
 ```
 
-Podman has no daemon process: it directly manages containers. It’s ideal for multi-tenant systems, development machines, and environments where privilege escalation is forbidden. Rootless mode has limitations with certain network configurations and privileged operations, so test your specific use case.
+Podman has no daemon process: it directly manages containers. It's ideal for multi-tenant systems, development machines, and environments where privilege escalation is forbidden. Rootless mode has limitations with certain network configurations and privileged operations, so test your specific use case.
 
 ## Scaling Beyond Single Hosts
 

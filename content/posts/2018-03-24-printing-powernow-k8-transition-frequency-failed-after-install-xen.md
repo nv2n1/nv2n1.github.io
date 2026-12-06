@@ -10,7 +10,7 @@ canonical: /printing-powernow-k8-transition-frequency-failed-after-install-xen/
 url: /printing-powernow-k8-transition-frequency-failed-after-install-xen/
 ---
 
-After installing Xen on AMD systems, you may see continuous “powernow-k8 transition frequency failed” messages on the console. This happens because the `powernow_k8` driver (AMD CPU power management) is incompatible with Xen’s CPU handling and tries to manage frequencies that Xen controls.
+After installing Xen on AMD systems, you may see continuous "powernow-k8 transition frequency failed" messages on the console. This happens because the `powernow_k8` driver (AMD CPU power management) is incompatible with Xen's CPU handling and tries to manage frequencies that Xen controls.
 
 ## Quick Fix
 
@@ -20,7 +20,7 @@ The simplest solution is to unload the conflicting module:
 sudo rmmod powernow_k8
 ```
 
-This stops the error messages immediately, but the change won’t persist after a reboot.
+This stops the error messages immediately, but the change won't persist after a reboot.
 
 ## Persistent Solution Using Kernel Parameters
 
@@ -59,7 +59,7 @@ Add this before the `exit 0` line:
 rmmod powernow_k8 2>/dev/null || true
 ```
 
-The `2>/dev/null || true` ensures the script doesn’t fail if the module isn’t loaded. Make the file executable:
+The `2>/dev/null || true` ensures the script doesn't fail if the module isn't loaded. Make the file executable:
 
 ``` bash
 sudo chmod +x /etc/rc.local
@@ -105,7 +105,7 @@ Check that the module is no longer loaded:
 lsmod | grep powernow
 ```
 
-No output means it’s successfully unloaded. Verify your Xen instance still manages CPU frequency correctly using `xl info` or your monitoring tools.
+No output means it's successfully unloaded. Verify your Xen instance still manages CPU frequency correctly using `xl info` or your monitoring tools.
 
 ## Why This Happens
 

@@ -4,7 +4,7 @@ name: "skb_dst_is_noref"
 section: "9"
 letter: "s"
 url: "/docs/linux/man/9-skb_dst_is_noref/"
-description: "skb_dst_is_noref – Test if skb dst isn’t refcounted"
+description: "skb_dst_is_noref – Test if skb dst isn't refcounted"
 ---
 
 <p>skb_dst_is_noref &#8211; Test if skb dst isn&#8217;t refcounted</p>
