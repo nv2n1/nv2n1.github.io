@@ -1,5 +1,5 @@
 ---
-title: "Configuring MediaWiki\u2019s Main Page: Redirects and Best Practices"
+title: "Configuring MediaWiki's Main Page: Redirects and Best Practices"
 date: 2013-07-16 01:38:27 +0000
 modified: 2026-04-11 17:51:26 +0000
 author: "Eric Ma"

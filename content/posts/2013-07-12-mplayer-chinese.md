@@ -1,5 +1,5 @@
 ---
-title: "MPlayer \u4e2d\u6587\u5b57\u5e55\u663e\u793a\u914d\u7f6e\u6307\u5357"
+title: "MPlayer 中文字幕显示配置指南"
 date: 2013-07-12 16:31:49 +0000
 modified: 2026-04-12 16:11:09 +0000
 author: "Eric Ma"

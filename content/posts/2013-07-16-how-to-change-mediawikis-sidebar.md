@@ -1,5 +1,5 @@
 ---
-title: "Customizing MediaWiki\u2019s Sidebar: A Configuration Guide"
+title: "Customizing MediaWiki's Sidebar: A Configuration Guide"
 date: 2013-07-16 01:32:09 +0000
 modified: 2026-12-06 15:00:00 +0000
 author: "Eric Ma"

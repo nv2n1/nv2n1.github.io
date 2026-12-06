@@ -1,5 +1,5 @@
 ---
-title: "GNOME\u2019s Hidden Easter Eggs: Free the Fish and Gegl from Outer Space"
+title: "GNOME's Hidden Easter Eggs: Free the Fish and Gegl from Outer Space"
 date: 2013-07-12 16:32:16 +0000
 modified: 2026-04-12 08:30:29 +0000
 author: "Eric Ma"

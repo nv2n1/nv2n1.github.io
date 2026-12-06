@@ -1,5 +1,5 @@
 ---
-title: "mrcc \u2013 A Distributed C Compiler System on MapReduce (Archived 2010)"
+title: "mrcc – A Distributed C Compiler System on MapReduce (Archived 2010)"
 date: 2010-01-17 07:18:29 +0000
 modified: 2026-04-12 04:37:39 +0000
 author: "Eric Ma"
@@ -33,7 +33,7 @@ The mrcc project's homepage is here: **<a href="https://www.ericzma.com/projects
 
 ### Abstract
 
-<a href="https://www.ericzma.com/projects/mrcc/" rel="nofollow noopener" target="_blank">mrcc</a> is an open source compilation system that uses MapReduce to distribute C code compilation across the servers of the cloud computing platform. mrcc is built to use Hadoop by default, but it is easy to port it to other could computing platforms, such as MRlite, by only changing the interface to the platform. The mrcc project homepage is <a href="https://www.ericzma.com/projects/mrcc/" rel="nofollow noopener" target="_blank">http://www.ericzma.com/projects/mrcc/</a> and the source code is public available.
+<a href="https://www.ericzma.com/projects/mrcc/" rel="nofollow noopener" target="_blank">mrcc</a> is an open source compilation system that uses MapReduce to distribute C code compilation across the servers of the cloud computing platform. mrcc is built to use Hadoop by default, but it is easy to port it to other cloud computing platforms, such as MRlite, by only changing the interface to the platform. The mrcc project homepage is <a href="https://www.ericzma.com/projects/mrcc/" rel="nofollow noopener" target="_blank">http://www.ericzma.com/projects/mrcc/</a> and the source code is publicly available.
 
 ### Introduction
 
@@ -49,11 +49,11 @@ The system of mrcc consists of one master server that controls the job and many 
 
 Figure 1: The architecture of mrcc
 
-*mrcc* runs as a front end of *cc*. When compiling one project, the user only need to add *"-jN"* parameter and *"CC=mrcc"* at the end of the normal *"make"* arguments and make the project on the master server. make will build a dependency tree of the project source files and then fork multiple *mrcc* instances when several source files can be compiled in parallel.
+*mrcc* runs as a front end of *cc*. When compiling one project, the user only needs to add *"-jN"* parameter and *"CC=mrcc"* at the end of the normal *"make"* arguments and make the project on the master server. make will build a dependency tree of the project source files and then fork multiple *mrcc* instances when several source files can be compiled in parallel.
 
-*mrcc* will first do preprocessing such as expanding the options and inserting the header files into the source file. Then *mrcc* will determines whether the job can be done on MapReduce depending on the compiler's options. For ensuring the correctness of the compilation, mrcc only distributes the jobs to slaves when they are safe. The other jobs are done on the master server locally.
+*mrcc* will first do preprocessing such as expanding the options and inserting the header files into the source file. Then *mrcc* will determine whether the job can be done on MapReduce depending on the compiler's options. For ensuring the correctness of the compilation, mrcc only distributes the jobs to slaves when they are safe. The other jobs are done on the master server locally.
 
-When doing remote compilation, *mrcc* first put the preprocessed source file into the network file system which is HDFS when using Hadoop, then it runs the job on MapReduce. Only the mapper which is called *mrcc-map* is used in this system. *mrcc-map* first gets the source file from the network file system, and then it calls the compiler locally on the slave. After the compilation finished, *mrcc-map* puts the object file which is the result of the compilation back into the network file system. After *mrcc-map* finished, *mrcc* on the master server get the object file from network file system and puts it into the local file system on the master node. By now, the compilation of one source file is finished. *make* can go on to compile the other files that depends on the completed one.
+When doing remote compilation, *mrcc* first put the preprocessed source file into the network file system which is HDFS when using Hadoop, then it runs the job on MapReduce. Only the mapper which is called *mrcc-map* is used in this system. *mrcc-map* first gets the source file from the network file system, and then it calls the compiler locally on the slave. After the compilation finished, *mrcc-map* puts the object file which is the result of the compilation back into the network file system. After *mrcc-map* finished, *mrcc* on the master server get the object file from network file system and puts it into the local file system on the master node. By now, the compilation of one source file is finished. *make* can go on to compile the other files that depend on the completed one.
 
 ### Implementation
 
@@ -73,29 +73,29 @@ In this report, we only introduce the two core parts of this system: *mrcc* and 
 
 #### mrcc
 
-The work flow is shown as Figure 2. There are five time lines in the process: mrcc is called, begins to compile locally or remotely while source file is being preprocessed, the preprocessing finishes, mrcc returns and mrcc finishes. During this process one or two new process is created by mrcc for source preprocessing or compiling. And some other works such as logging are done which we will not introduce. In the work flow graph, only the core functions are shown.
+The work flow is shown as Figure 2. There are five time lines in the process: mrcc is called, begins to compile locally or remotely while source file is being preprocessed, the preprocessing finishes, mrcc returns and mrcc finishes. During this process one or two new processes are created by mrcc for source preprocessing or compiling. And some other works such as logging are done which we will not introduce. In the work flow graph, only the core functions are shown.
 
 <img src="/files/2010/01/mrcc_f2.png" decoding="async" />
 
 Figure 2: Work flow of mrcc
 
-When mrcc is called, it first preprocesses the compiler options by functions such as *expand_preprocessor_options()* which expands the arguments passed to preprocessor. Then\* make_tmpnam()\* is called to creates a temporary file inside the temporary directory and registers it for later cleanup. In *make_tmpnam()* a random number is generated for the temporary file. We use this random number as the id of the job and the object file name. The temporary output directory of the MapReduce job will be generated from this id to avoid name conflict ion. For example, if the temporary file name for storing a preprocessed source file is "/tmp/mrcc_36994a30.i", the object file name and the output directory name are "/tmp/mrcc_36994a30.o" and "/tmp/mrcc_36994a30.odir" on the network file system.
+When mrcc is called, it first preprocesses the compiler options by functions such as *expand_preprocessor_options()* which expands the arguments passed to preprocessor. Then\* make_tmpnam()\* is called to create a temporary file inside the temporary directory and registers it for later cleanup. In *make_tmpnam()* a random number is generated for the temporary file. We use this random number as the id of the job and the object file name. The temporary output directory of the MapReduce job will be generated from this id to avoid name conflict ion. For example, if the temporary file name for storing a preprocessed source file is "/tmp/mrcc_36994a30.i", the object file name and the output directory name are "/tmp/mrcc_36994a30.o" and "/tmp/mrcc_36994a30.odir" on the network file system.
 
-mrcc then scans the options to determine whether this job can be done on remote server by calling scan_args*()*. While scanning the arguments, mrcc should also determine the default output file name according to the input source name. It is a little hard because the cc option rules are pretty complex. After that, mrcc calls the *cpp_maybe()* function to fork another process to run the preprocessor. The preprocessor insert header files into the source file. So the compiler version on the master and slaves needn't to be identical since the remote server needn't to do preprocessing.
+mrcc then scans the options to determine whether this job can be done on remote server by calling scan_args*()*. While scanning the arguments, mrcc should also determine the default output file name according to the input source name. It is a little hard because the cc option rules are pretty complex. After that, mrcc calls the *cpp_maybe()* function to fork another process to run the preprocessor. The preprocessor inserts header files into the source file. So the compiler version on the master and slaves needn't be identical since the remote server needn't do preprocessing.
 
-Then *mrcc* compiles the source remotely or locally depending on the compiler options. Local compilation is straight forward. mrcc wait for the preprocessor process to complete and fork another process to do the compilation.
+Then *mrcc* compiles the source remotely or locally depending on the compiler options. Local compilation is straight forward. mrcc waits for the preprocessor process to complete and fork another process to do the compilation.
 
-If the source file can be compiled on remote server, mrcc calls the function *compile_remote()*. mrcc should first wait for preprocessor to complete. Then mrcc put the preprocessed file into the network file system. After that, mrcc calls *call_mapper()* to generate relevant options and arguments from the id of the temporary file and the options and arguments of the compiler. The it runs the job on MapReduce. In this project, we use Hadoop Streaming to run the mrcc-map on the slaves. The options for mrcc-map are passed with the streaming job options.
+If the source file can be compiled on remote server, mrcc calls the function *compile_remote()*. mrcc should first wait for preprocessor to complete. Then mrcc put the preprocessed file into the network file system. After that, mrcc calls *call_mapper()* to generate relevant options and arguments from the id of the temporary file and the options and arguments of the compiler. Then it runs the job on MapReduce. In this project, we use Hadoop Streaming to run the mrcc-map on the slaves. The options for mrcc-map are passed with the streaming job options.
 
 After mrcc-map successfully finishes the job, the object file now exists on the network file system. mrcc generates the output file name from the id of the temporary file and calls *get_result_fs()* to retrieve the object file from the network file system.
 
-As soon as mrcc gets the object file, it returns so that *make* can continue to compile other source files that may depend on the completed one. But there are still several temporary files and directories on the network file system and local disk that needed to be cleaned up. We use a tricky function *atexit()* to do the cleaning up work after mrcc returns. By using *atexit()* some of the clean up I/O operation are done while the next compilation is running to improve the overall performance.
+As soon as mrcc gets the object file, it returns so that *make* can continue to compile other source files that may depend on the completed one. But there are still several temporary files and directories on the network file system and local disk that needed to be cleaned up. We use a tricky function *atexit()* to do the cleaning up work after mrcc returns. By using *atexit()* some of the clean up I/O operations are done while the next compilation is running to improve the overall performance.
 
 #### mrcc-map
 
-mrcc-map is put in local directories on all the slaves servers. We doing this to avoid distributing the mrcc-map when the job is called because the mrcc-map does not changed during compiling one project. The flow of mrcc-map is simpler than mrcc as shown in Figure 3.
+mrcc-map is put in local directories on all the slave servers. We do this to avoid distributing the mrcc-map when the job is called because the mrcc-map does not change during compiling one project. The flow of mrcc-map is simpler than mrcc as shown in Figure 3.
 
-mrcc-map first parse it's arguments and finds out the file id generated by mrcc and the compilation options and arguments. Then mrcc-map gets the preprocessed file from net file system according to the id. After getting the preprocessed file, mrcc-map calls the local gcc/cc compiler and passes the compilation options and arguments to it. Then mrcc-map puts the object file to the netwrok file system and returns immediately. The clean up work is done after mrcc-map finishes to parallel I/O operation and the compilation in the same way that mrcc does.
+mrcc-map first parses its arguments and finds out the file id generated by mrcc and the compilation options and arguments. Then mrcc-map gets the preprocessed file from net file system according to the id. After getting the preprocessed file, mrcc-map calls the local gcc/cc compiler and passes the compilation options and arguments to it. Then mrcc-map puts the object file to the network file system and returns immediately. The clean up work is done after mrcc-map finishes to parallel I/O operation and the compilation in the same way that mrcc does.
 
 <img src="/files/2010/01/mrcc_f31.png" decoding="async" />
 
@@ -166,9 +166,9 @@ export MRCC_VERBOSE
 
 ### Related work
 
-GNU make can execute many commands simultaneously by using "-j" option. But make can only execute many commands on local machine. mrcc makes use of this feature of make and distributed these commands (compilation) across servers on MapReduce.
+GNU make can execute many commands simultaneously by using "-j" option. But make can only execute many commands on local machine. mrcc makes use of this feature of make and distributes these commands (compilation) across servers on MapReduce.
 
-distcc is a program to distribute compilation of C/C++/Objective code between several machines on a network. distcc must use a daemon on every slaves and the master must controls all the jobs details such as load balance and failure tolerance. distcc is easy to set up and fast in a cluster with a small amount of machines, but it will be hard to manage this system when distcc is running on a computing platform with thousands of machines.
+distcc is a program to distribute compilation of C/C++/Objective code between several machines on a network. distcc must use a daemon on every slave and the master must control all the jobs details such as load balance and failure tolerance. distcc is easy to set up and fast in a cluster with a small number of machines, but it will be hard to manage this system when distcc is running on a computing platform with thousands of machines.
 
 ### References
 

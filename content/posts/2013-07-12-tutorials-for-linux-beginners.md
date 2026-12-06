@@ -1,5 +1,5 @@
 ---
-title: "Getting Started with Linux: A Beginner\u2019s Guide"
+title: "Getting Started with Linux: A Beginner's Guide"
 date: 2013-07-12 16:32:29 +0000
 modified: 2026-04-11 16:42:10 +0000
 author: "Eric Ma"
