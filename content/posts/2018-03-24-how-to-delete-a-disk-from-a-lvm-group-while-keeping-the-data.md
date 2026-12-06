@@ -10,7 +10,7 @@ canonical: /how-to-delete-a-disk-from-a-lvm-group-while-keeping-the-data/
 url: /how-to-delete-a-disk-from-a-lvm-group-while-keeping-the-data/
 ---
 
-You have an LVM physical volume (PV) you need to remove from a volume group (VG), but the data needs to be preserved and moved to other available PVs. This is a straightforward but important operation that requires careful execution. To check which disks back each LV before moving data, see [finding which hard drives a LVM volume uses](/how-to-find-which-hard-drives-a-lvm-volume-uses/).
+You have an LVM physical volume (PV) you need to remove from a volume group (VG), but the data needs to be preserved and moved to other available PVs. This is a straightforward but important operation that requires careful execution. To check which disks back each LV before moving data, see [finding which hard drives an LVM volume uses](/how-to-find-which-hard-drives-a-lvm-volume-uses/).
 
 ### Prerequisites
 

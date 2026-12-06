@@ -121,7 +121,7 @@ done
 
 **Margins are too wide**: Adjust with `-m 0.05` or use `-bpc 99` for aggressive cropping.
 
-**Equations aren't rendering**: Some PDFs have embedded fonts issues. Try converting to an intermediate format first using `gs` (Ghostscript) or `pdftops`.
+**Equations aren't rendering**: Some PDFs have embedded font issues. Try converting to an intermediate format first using `gs` (Ghostscript) or `pdftops`.
 
 k2pdfopt isn't perfect for every PDF (some heavily formatted research papers may still require manual adjustment), but it handles the vast majority of technical documents far better than any automated service. For dense academic papers, it's the most practical solution available on Linux.
 

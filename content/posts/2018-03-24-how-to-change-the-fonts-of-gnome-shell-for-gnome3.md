@@ -127,7 +127,7 @@ dconf read /org/gnome/shell/extensions/user-theme/name
 
 ## Per-Application Font Override
 
-Override fonts for specific applications without changing system-wide settings. For GTK applications, you can set environment variables before launching. For terminal emulators, set the font in the terminal own preferences independently of the GNOME system font.
+Override fonts for specific applications without changing system-wide settings. For GTK applications, you can set environment variables before launching. For terminal emulators, set the font in the terminal's own preferences independently of the GNOME system font.
 
 ## Fixing Blurry Fonts on Wayland
 
