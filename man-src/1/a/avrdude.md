@@ -5,7 +5,7 @@ name: "avrdude"
 section: "1"
 letter: "a"
 url: "/docs/linux/man/1-avrdude/"
-description: "avrdude – driver program for "simple" Atmel AVR MCU programmer"
+description: "avrdude – driver program for \"simple\" Atmel AVR MCU programmer"
 ---
 
 <p> <code>avrdude</code> &#8211; driver program for &#8220;simple&#8221; Atmel AVR MCU programmer </p>

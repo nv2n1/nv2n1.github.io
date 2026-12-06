@@ -4,7 +4,7 @@ name: "sync_mapping_buffers"
 section: "9"
 letter: "s"
 url: "/docs/linux/man/9-sync_mapping_buffers/"
-description: "sync_mapping_buffers – write out & wait upon a mapping's "associated" buffers"
+description: "sync_mapping_buffers – write out & wait upon a mapping's \"associated\" buffers"
 ---
 
 <p>sync_mapping_buffers &#8211; write out &amp; wait upon a mapping&#8217;s &#8220;associated&#8221; buffers</p>

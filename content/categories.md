@@ -12,7 +12,7 @@ Every category is a learning topic inside an academy and learning path.
 
 ### [Linux Essentials Path](/linux-essentials-path/)
 
-- [Files & Storage](/category/files-storage/) (116)
+- [Files & Storage](/category/files-storage/) (115)
 - [Packages, Desktop & Applications](/category/packages-desktop-applications/) (107)
 - [Shell & Scripting](/category/shell-scripting/) (47)
 - [Command Line & Text Tools](/category/command-line-text-tools/) (38)
@@ -25,7 +25,7 @@ Every category is a learning topic inside an academy and learning path.
 - [Storage & LVM](/category/storage-lvm/) (45)
 - [Virtualization & Containers](/category/virtualization-containers/) (42)
 - [Kernel](/category/kernel/) (34)
-- [Performance](/category/performance/) (30)
+- [Performance](/category/performance/) (29)
 - [systemd & Services](/category/systemd-services/) (22)
 - [Kernel History: Release Notes](/category/kernel-release-notes/) (14)
 
@@ -42,7 +42,7 @@ Every category is a learning topic inside an academy and learning path.
 
 ### [Security & Cryptography Path](/security-cryptography-path/)
 
-- [Cryptography & Keys](/category/cryptography-keys/) (17)
+- [Cryptography & Keys](/category/cryptography-keys/) (26)
 - [TLS & Email Security](/category/tls-email-security/) (5)
 - [Data Protection](/category/data-protection/) (1)
 
@@ -50,9 +50,9 @@ Every category is a learning topic inside an academy and learning path.
 
 ### Topics
 
-- [Programming Languages](/category/programming-languages/) (244)
+- [Programming Languages](/category/programming-languages/) (243)
 - [Software Design](/category/software-design/) (116)
-- [Web Development](/category/web-development/) (60)
+- [Web Development](/category/web-development/) (61)
 - [Scripting & Automation](/category/scripting-automation/) (51)
 - [Testing & DevOps](/category/testing-devops/) (32)
 - [Algorithms & Data Structures](/category/algorithms-data-structures/) (16)
@@ -70,6 +70,6 @@ Every category is a learning topic inside an academy and learning path.
 ### Topics
 
 - [Cryptocurrency & Trading](/category/cryptocurrency-trading/) (6)
-- [Blockchain Fundamentals](/category/blockchain-fundamentals/) (4)
+- [Blockchain Fundamentals](/category/blockchain-fundamentals/) (8)
 - [Self-Custody & Security](/category/self-custody-security/) (3)
 - [Web3 & DeFi](/category/web3-defi/) (1)
