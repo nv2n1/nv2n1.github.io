@@ -55,7 +55,7 @@ If the device appears frozen during restart and won't progress past the boot scr
 - Check the battery isn't critically low (plug in for 15 minutes if possible)
 - Try a second hard reset: power button for 30 seconds again
 
-If it remains unresponsive after multiple attempts, the device may have a deeper hardware issue and should be contacted to Amazon Support for repair or replacement.
+If it remains unresponsive after multiple attempts, the device may have a deeper hardware issue and Amazon Support should be contacted for repair or replacement.
 
 ### After the Reset
 

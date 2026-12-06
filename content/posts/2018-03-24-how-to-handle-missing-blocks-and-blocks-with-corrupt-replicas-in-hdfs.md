@@ -141,7 +141,7 @@ hdfs fsck / -list-corruptfileblocks | mail -s "HDFS Corruption Alert" admin@exam
 hdfs dfsadmin -report | grep "Configured Capacity"
 ```
 
-**Replace failing hardware immediately.** Don't let degraded nodes sit in your cluster. If a DataNode is showing signs of disk failure, decomission it and replace the hardware.
+**Replace failing hardware immediately.** Don't let degraded nodes sit in your cluster. If a DataNode is showing signs of disk failure, decommission it and replace the hardware.
 
 **Run regular backups.** No amount of replication replaces actual backups. Use distcp or external tools to snapshot critical datasets.
 

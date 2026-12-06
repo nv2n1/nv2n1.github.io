@@ -55,7 +55,7 @@ epoch_milliseconds = epoch_nanoseconds // 1_000_000
 epoch_microseconds = epoch_nanoseconds // 1_000
 ```
 
-This avoids floating-point precision issues entirely and is essential when correlating events across microsservices or measuring sub-millisecond latencies.
+This avoids floating-point precision issues entirely and is essential when correlating events across microservices or measuring sub-millisecond latencies.
 
 ## Comparison
 
