@@ -10,7 +10,7 @@ canonical: /understanding-tpm-2-0-and-platform-configuration-registers-pcrs/
 url: /understanding-tpm-2-0-and-platform-configuration-registers-pcrs/
 ---
 
-The Trusted Platform Module (TPM) 2.0 is a cryptographic coprocessor (either as discrete hardware or firmware), that provides hardware-rooted security. It’s the foundation for features like Windows Hello, BitLocker, macOS FileVault, and Linux dm-crypt integration with hardware key binding. On modern systems, TPM 2.0 is nearly universal: integrated into recent Intel (PTT), AMD (fTPM), and ARM processors, or available as discrete chips on enterprise hardware.
+The Trusted Platform Module (TPM) 2.0 is a cryptographic coprocessor (either as discrete hardware or firmware), that provides hardware-rooted security. It’s the foundation for features like Windows Hello, BitLocker, and Linux dm-crypt/LUKS integration with hardware key binding. On modern systems, TPM 2.0 is nearly universal: integrated into recent Intel (PTT), AMD (fTPM), and ARM processors, or available as discrete chips on enterprise hardware.
 
 Unlike TPM 1.2, TPM 2.0 uses stronger cryptography (SHA-256 and later), supports more complex policies, and is genuinely recoverable if locked out: critical for production systems.
 
@@ -22,8 +22,10 @@ The standard PCR assignments are:
 
 - **PCR 0**: UEFI firmware code and settings
 - **PCR 1**: UEFI firmware configuration
-- **PCR 2**: UEFI GPT partition table
-- **PCR 3**: UEFI boot variables
+- **PCR 2**: Option ROM code
+- **PCR 3**: Option ROM configuration and data
+- **PCR 5**: Boot configuration, GPT partition table alterations, EFI boot variables
+- **PCR 6**: Boot state transitions, resume and wake events
 - **PCR 4**: Bootloader and GRUB configuration (UEFI/Secure Boot path)
 - **PCR 5**: GPT partition table alterations, Secure Boot state transitions
 - **PCR 7**: Secure Boot state, firmware and OS-specific security policies
@@ -36,7 +38,7 @@ Note that UEFI firmware is responsible for measuring PCR 0–7 at boot time. On 
 
 Measured boot is a chain of trust: each component measures and extends the next, creating an auditable record of what executed.
 
-1.  **Pre-boot**: Firmware verifies its own signature, measures itself into PCR 0, then measures the bootloader.
+1.  **Pre-boot**: The Core Root of Trust for Measurement (CRTM) measures the firmware into PCR 0, and the firmware then measures the bootloader. Signature checking is a separate job done by Secure Boot.
 2.  **Bootloader**: The bootloader (e.g., GRUB, systemd-boot) measures kernel and initramfs, extending PCR 4 and PCR 8–9.
 3.  **Kernel**: The Linux kernel extends PCR 10 with IMA measurements of loaded binaries.
 4.  **Attestation**: The TPM can prove (via a signed quote), that each PCR matches an expected value, proving the system booted cleanly.
@@ -61,7 +63,7 @@ Output example:
 To read a specific PCR:
 
 ``` bash
-tpm2_pcrread 0
+tpm2_pcrread sha256:0
 ```
 
 To retrieve the event log (which PCR banks were extended and why):
@@ -81,18 +83,23 @@ cat /sys/kernel/security/ima/ascii_runtime_measurements
 You can encrypt a secret (like a LUKS passphrase) so it’s only accessible if specific PCR values match. This is done via **unsealing**:
 
 ``` bash
-# Create a sealed secret
-echo "my-secret" | tpm2_seal -L "pcr:sha256:0,4,7" -o secret.sealed
+# Create a parent key and a PCR policy for PCR 0, 4, 7 (SHA-256 bank)
+tpm2_createprimary -c primary.ctx -Q
+tpm2_pcrread -o pcr.bin sha256:0,4,7
+tpm2_createpolicy -Q --policy-pcr -l sha256:0,4,7 -f pcr.bin -L pcr.policy
 
-# Later, unseal (only works if PCR 0, 4, 7 match original values)
-tpm2_unseal -i secret.sealed
+# Seal the secret (reads data from stdin)
+echo "my-secret" | tpm2_create -C primary.ctx -L pcr.policy -i- -u seal.pub -r seal.priv -c seal.ctx -Q
+
+# Later, unseal: works only if PCR 0, 4 and 7 still match
+tpm2_unseal -c seal.ctx -p pcr:sha256:0,4,7
 ```
 
 If PCR values differ, `tpm2_unseal` fails, leaving the secret inaccessible. This powers automated encrypted-root-filesystem unlocking: if firmware or bootloader is tampered with, the root password stays locked.
 
 ## TPM 2.0 in Production and Security Use Cases
 
-**WebAuthn and Passkeys**: TPM 2.0 generates, stores, and never exports ECDSA or RSA private keys for passwordless login. Even if the OS is compromised, the key remains in the TPM. Windows Hello on Windows 11 and modern Linux systems (via libfido2 and systemd-homed) use TPM for key storage.
+**WebAuthn and Passkeys**: TPM 2.0 generates, stores, and never exports [ECDSA](/ecdsa-elliptic-curve-digital-signature-algorithm/) or RSA private keys for passwordless login. Even if the OS is compromised, the key remains in the TPM. Windows Hello on Windows 11 and modern Linux systems (via libfido2 and systemd-homed) use TPM for key storage.
 
 **Encrypted Root Filesystems**: systemd-cryptenroll can bind LUKS encryption to TPM and PCR policy, automatically unlocking the root filesystem only on clean boot. Example:
 

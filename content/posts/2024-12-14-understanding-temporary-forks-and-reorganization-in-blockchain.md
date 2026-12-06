@@ -10,7 +10,7 @@ canonical: /understanding-temporary-forks-and-reorganization-in-blockchain/
 url: /understanding-temporary-forks-and-reorganization-in-blockchain/
 ---
 
-In decentralized networks like Bitcoin and Ethereum, temporary forks are an inevitable part of consensus. They happen when two miners or validators produce valid blocks at nearly the same time.
+In decentralized networks like [Bitcoin](/bitcoin-101/) and [Ethereum](/ethereum-101/), temporary forks are an inevitable part of consensus. They happen when two miners or validators produce valid blocks at nearly the same time.
 
 The sequence looks like this:
 
@@ -21,11 +21,11 @@ The sequence looks like this:
 
 ## Chain Selection: Longest vs. Heaviest
 
-Bitcoin resolves forks using the **Longest Chain Rule**: nodes follow the chain with the most accumulated proof-of-work. The block from the losing fork becomes an “orphan block” or “stale block” and is discarded.
+Bitcoin resolves forks using the **Longest Chain Rule**: nodes follow the chain with the most accumulated [proof-of-work](/proof-of-work-pow-101/). The block from the losing fork becomes an “orphan block” or “stale block” and is discarded.
 
-Proof-of-Stake networks like Ethereum use the **Heaviest Chain Rule**, which selects chains based on accumulated stake weight rather than computational work. The principle is identical: the chain with the most economic backing wins.
+Proof-of-Stake networks like [Ethereum](/ethereum-101/) pick the chain head with LMD-GHOST, which follows the branch backed by the most staked-validator attestations, and finalize blocks with Casper FFG. The principle is similar: the branch with the most economic backing wins.
 
-On Bitcoin, shallow forks (1-2 blocks) occur every few days as a normal network phenomenon. Deeper reorgs (6+ blocks) are extraordinarily rare and typically signal either severe network conditions or a coordinated attack.
+On Bitcoin, 1-block reorganizations are a normal network phenomenon, but stale blocks are rare, typically only a few times per year. Deeper reorgs (6+ blocks) are extraordinarily rare and typically signal either severe network conditions or a coordinated attack.
 
 ## Understanding Reorganizations (Reorgs)
 
@@ -37,7 +37,7 @@ For Ethereum and other PoS chains: The situation is different and depends on the
 
 ## Finality Gadgets: 2026 Standard
 
-Modern blockchain networks use **finality gadgets** to provide absolute certainty that blocks cannot be reorged, regardless of future events. Ethereum’s finality mechanism (running since the Beacon Chain merge) finalizes blocks after approximately 12-15 minutes. Once a block is finalized, reorging it would require forking the entire network or compromising the validator set in a way that triggers protocol penalties and slashing.
+Modern blockchain networks use **finality gadgets** to provide economic finality: reverting a finalized block requires identifiable misbehavior by at least one third of the stake, which is slashed. Ethereum’s finality mechanism (running since the Beacon Chain merge) finalizes blocks after approximately 12-15 minutes. Once a block is finalized, reorging it would require forking the entire network or compromising the validator set in a way that triggers protocol penalties and slashing.
 
 Other chains have adopted similar mechanisms:
 

@@ -10,10 +10,12 @@ canonical: /extracting-ec-public-keys-with-openssl/
 url: /extracting-ec-public-keys-with-openssl/
 ---
 
-Verification: You need the public key to verify digital signatures (e.g., in Bitcoin or TLS).
-Sharing: Public keys are meant to be shared, while the private key must remain secret.
-Conversion: Sometimes you need to convert a private key file into a public-only certificate for a web server or blockchain application.
-System Integration: Many tools require public keys in specific formats for authentication, encryption, or policy enforcement.
+A public key is derived from the EC private key and is safe to share. You need to extract it for several reasons:
+
+- **Verification**: You need the public key to verify digital signatures (e.g., in Bitcoin or TLS).
+- **Sharing**: Public keys are meant to be shared, while the private key must remain secret.
+- **Conversion**: Sometimes you need to convert a private key file into a public-only certificate for a web server or blockchain application.
+- **System Integration**: Many tools require public keys in specific formats for authentication, encryption, or policy enforcement.
 
 ## Generate and Extract Keys
 
@@ -23,7 +25,7 @@ System Integration: Many tools require public keys in specific formats for authe
 openssl ecparam -genkey -name secp256k1 -noout -out private.pem
 ```
 
-This creates a secp256k1 key (Bitcoin/Ethereum standard). Substitute `prime256v1` for TLS/web applications or `P-384` for higher security margins.
+This creates a secp256k1 key (Bitcoin/Ethereum standard). Key generation for both curves is covered in [Generating ECDSA Keys with OpenSSL: K1 and R1 Curves](/generating-ecdsa-keys-using-openssl-in-linux/). Substitute `prime256v1` for TLS/web applications or `P-384` for higher security margins.
 
 ### Extract the public key
 
@@ -49,21 +51,21 @@ If you need the raw X and Y coordinates for blockchain addresses or custom imple
 openssl ec -in private.pem -text -noout | grep -A 5 "pub:"
 ```
 
-For SEC1 format (without PKCS#8 wrapping):
+To print the raw SEC1 uncompressed point (0x04 followed by the X and Y coordinates) as hex:
 
 ``` bash
-openssl ec -in private.pem -pubout -outform PEM | openssl pkey -pubin -inform PEM -text -noout
+openssl ec -in private.pem -pubout -outform DER | tail -c 65 | xxd -p -c 65
 ```
 
 ## Curve Selection in 2026
 
-**secp256k1**: The Bitcoin/Ethereum standard. Smaller keyspace than NIST curves; widely supported in blockchain libraries but consider it legacy for new TLS deployments.
+**secp256k1**: The Bitcoin/Ethereum standard. Same 256-bit security level as P-256; widely supported in blockchain libraries but not approved for TLS, so avoid it for web servers.
 
 **P-256 (prime256v1)**: NIST standard for TLS and government applications. Recommended for web servers and federal systems. Balances security and performance.
 
 **P-384 and P-521**: Higher security margins. Use for long-term key material or when storing encrypted data that must remain secure beyond 2035.
 
-**Ed25519**: Modern default for SSH, certificate signing, and crypto wallets. Faster than P-256, resistant to side-channel attacks, and increasingly standard in production. Generate with:
+**[Ed25519](/ed25519-high-speed-eddsa-signatures/)**: Modern default for SSH, certificate signing, and crypto wallets. Faster than P-256, resistant to side-channel attacks, and increasingly standard in production. Generate with:
 
 ``` bash
 openssl genpkey -algorithm ed25519 -out ed25519_key.pem
@@ -85,7 +87,7 @@ openssl ec -in server.key -pubout -out server.pub
 Extract as SEC1 (traditional EC format):
 
 ``` bash
-openssl pkey -in private.pem -out private-sec1.pem
+openssl pkey -in private.pem -traditional -out private-sec1.pem
 ```
 
 Export in DER format for binary applications:
@@ -115,7 +117,7 @@ Only the owning user can read the file. No group or world permissions.
 In production environments, never store private keys on disk. Use:
 
 - **Hardware Security Modules (HSM)**: Thales Luna, Yubihsm, or cloud HSM services (AWS CloudHSM, Azure Key Vault)
-- **Trusted Platform Module (TPM)**: For local machine security; integrates with systemd and many modern Linux applications
+- **[Trusted Platform Module (TPM)](/understanding-tpm-2-0-and-platform-configuration-registers-pcrs/)**: For local machine security; integrates with systemd and many modern Linux applications
 - **Key Management Services (KMS)**: AWS KMS, Google Cloud KMS, or HashiCorp Vault for distributed systems
 
 ## Verify Key Consistency

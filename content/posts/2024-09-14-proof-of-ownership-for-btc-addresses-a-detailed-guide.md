@@ -10,11 +10,11 @@ canonical: /proof-of-ownership-for-btc-addresses-a-detailed-guide/
 url: /proof-of-ownership-for-btc-addresses-a-detailed-guide/
 ---
 
-Proof of Ownership is a cryptographic method to demonstrate control over a Bitcoin address’s private keys without moving funds or exposing the key itself. It’s essential for withdrawals to new addresses, OTC trades, collateral verification, and exchange account recovery.
+Proof of Ownership is a cryptographic method to demonstrate control over a Bitcoin address’s private keys without moving funds or exposing the key itself. It’s essential for withdrawals to new addresses, OTC trades, collateral verification, and exchange account recovery. For addresses controlled by several keys, see [Proving Ownership of Bitcoin Multisig Addresses](/proving-ownership-of-btc-multisig-addresses/).
 
 ## How Digital Signatures Work
 
-The mechanism relies on public-key cryptography:
+The mechanism relies on public-key cryptography, in practice [ECDSA](/ecdsa-elliptic-curve-digital-signature-algorithm/) for single-key addresses:
 
 1.  **Challenge**: A verifier (exchange, lender, service) provides a random string (nonce) to sign.
 2.  **Signing**: You sign the nonce with your private key using your wallet or signing tool.
@@ -27,7 +27,7 @@ The signature is a mathematical proof: it can’t be forged without the private 
 BIP-322 is now the standard for message signing across all Bitcoin address types. It addresses the fragmented landscape of older signing schemes:
 
 - **Legacy addresses** (P2PKH, starting with `1`) used the original Bitcoin Core signing format
-- **SegWit addresses** (P2WPKH, starting with `3` or `bc1`) required different handling
+- **SegWit addresses** (native P2WPKH starting with `bc1q`, or nested P2SH-P2WPKH starting with `3`) required different handling
 - **Taproot addresses** (P2TR, starting with `bc1p`) needed their own approach
 
 BIP-322 unified this into a single, compatible framework. Most modern wallets and services now support it, though some legacy systems may still request older formats.
@@ -52,7 +52,7 @@ BIP-322 unified this into a single, compatible framework. Most modern wallets an
 bitcoin-cli signmessage "your_bitcoin_address" "challenge_text_from_verifier"
 ```
 
-This returns a signature string you send to the verifier.
+This returns a base64 signature string you send to the verifier. Bitcoin Core's `signmessage` and `verifymessage` implement the legacy scheme and work only for P2PKH (`1...`) addresses. For SegWit and Taproot addresses, use a wallet that implements BIP-322, such as Sparrow.
 
 ### Using a Hardware Wallet
 
@@ -66,7 +66,7 @@ Most hardware wallets (Ledger, Trezor, ColdCard) include signing functionality:
 
 ### Using Web Wallets
 
-Many web-based wallets (Electrum, BlueWallet, MetaMask with Bitcoin support) have built-in signing:
+Many software wallets (Electrum, BlueWallet, Sparrow) have built-in signing:
 
 1.  Go to Tools or Settings → Sign/Verify Message
 2.  Paste the message/nonce
@@ -100,10 +100,10 @@ Web services often provide verification tools. For example:
 
 **Timestamp matters.** Many services include timestamps in challenges to prevent old signatures from being replayed. Always verify the timestamp is recent.
 
-**Address type consistency.** While BIP-322 is standard, some older services may not recognize Taproot or SegWit signatures. If you encounter compatibility issues, try signing from a Legacy address instead, though this is increasingly rare.
+**Address type consistency.** While BIP-322 is standard, some older services may not recognize Taproot or SegWit signatures. If a service cannot verify your address type, confirm it supports BIP-322 before attempting the proof; a signature from a different address says nothing about the address in question.
 
 ## Avoiding Scams
 
 Legitimate services won’t ask you to sign messages outside their official platforms. If someone sends you a message requesting a signature via email or chat, verify it’s actually from the service before proceeding. Scammers may try to trick you into signing messages that grant them control or access.
 
-Always confirm the exact challenge text. Even a single character difference creates a completely different valid signature, so malicious modifications would fail verification, but only if you’re paying attention.
+Always confirm the exact challenge text. Any change to the text produces a different signature, so a verifier rejects a signature made for other text. The real risk is approving a challenge whose content you did not intend to endorse.

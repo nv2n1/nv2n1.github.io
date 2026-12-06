@@ -31,7 +31,7 @@ Each output includes:
 
 The original Bitcoin transaction format stored signatures directly in the transaction input script. This approach had significant drawbacks:
 
-**Transaction Malleability**: The transaction ID could be altered without changing which funds moved or where they went. Attackers could modify non-signature portions of the witness data, creating different txids for the same logical transaction. This caused serious problems for early payment channels and the Lightning Network.
+**Transaction Malleability**: The transaction ID could be altered without changing which funds moved or where they went. Attackers could alter the scriptSig, for example by changing the DER encoding of a signature, creating different txids for the same logical transaction. This caused serious problems for early payment channels and the Lightning Network.
 
 **Inefficient Block Space**: Signatures are large (~72 bytes per input), so legacy transactions consumed considerable block space at 1 byte = 1 weight unit.
 
@@ -41,15 +41,15 @@ Legacy addresses typically start with `1` (P2PKH) or `3` (P2SH). While P2SH adde
 
 ## SegWit (Witness) Transactions
 
-The 2017 SegWit upgrade separated signature data from the transaction structure:
+The 2017 [SegWit upgrade](/what-is-btc-segwit-and-its-impact-on-transaction-fees/) separated signature data from the transaction structure:
 
 **Witness Section**: Signatures moved to a separate data structure appended to the transaction, rather than embedded in inputs. This fixed transaction malleability since the txid is calculated without the witness data.
 
-**Efficiency Gains**: Witness data counts as 0.25 weight units instead of 1, reducing effective transaction size by ~40%. A transaction with 2 inputs and 2 outputs dropped from ~340 bytes to ~200 bytes.
+**Efficiency Gains**: Witness bytes weigh 1 weight unit while non-witness bytes weigh 4 (0.25 vbytes versus 1 vbyte), reducing effective transaction size by ~40%. A transaction with 2 inputs and 2 outputs dropped from ~374 bytes (P2PKH) to ~210 vbytes (P2WPKH).
 
 **Address Format**: SegWit v0 addresses use Bech32 encoding starting with `bc1q`. These are P2WPKH (Pay to Witness PubKey Hash) and P2WSH (Pay to Witness Script Hash).
 
-**Backward Compatibility**: Nodes updated gradually. Old nodes could still verify SegWit transactions but couldn’t validate the witness data: a deliberate design choice to avoid hard forks.
+**Backward Compatibility**: Nodes updated gradually. Pre-SegWit nodes treat witness programs as anyone-can-spend scripts, so they neither enforce nor validate the witness data: a deliberate design choice to avoid a hard fork.
 
 SegWit adoption solved the technical groundwork for Lightning Network, allowing reliable payment channels.
 
@@ -57,11 +57,11 @@ SegWit adoption solved the technical groundwork for Lightning Network, allowing 
 
 The 2021 Taproot upgrade introduced SegWit v1, further optimizing transaction structure:
 
-**Key Aggregation**: Multiple signatures can be combined into a single threshold signature using Schnorr signatures. A 15-of-15 multisig looks identical to a single-signature transaction on-chain, improving privacy and reducing size.
+**Key Aggregation**: Multiple signatures can be combined into a single threshold signature using Schnorr signatures. A 15-of-15 [multisig](/multisig-101/) looks identical to a single-signature transaction on-chain, improving privacy and reducing size.
 
 **Scriptless Scripts**: Complex conditions (timelocks, multisig thresholds, conditional logic) can be committed without revealing them until spending. This is particularly useful for hardware wallets and institutional setups.
 
-**Taproot Addresses**: Addresses start with `bc1p` and are smaller than earlier SegWit variants.
+**Taproot Addresses**: Addresses start with `bc1p` and use Bech32m encoding (BIP-350). P2TR outputs are slightly larger than P2WPKH outputs (43 vbytes versus 31), but key-path spends are cheaper (57.5 vbytes versus 68 per input).
 
 A standard institutional multisig treasury spending from Taproot is indistinguishable from a personal transfer, enhancing privacy for both.
 
@@ -73,7 +73,7 @@ Today, Taproot dominates new address generation:
 
 **Fee Efficiency**: Transaction batching (combining dozens or hundreds of outputs into a single transaction) is standard practice for exchanges. A batch withdrawal of 100 users costs roughly the same as sending 2-3 individual transactions, significantly reducing per-user fees.
 
-**Block Space Demand**: With a 4MB effective block size (1MB base + 3MB witness), the network handles roughly 5-7 transactions per second on average, with peaks during high-volume trading or inscription activity.
+**Block Space Demand**: With a maximum block weight of 4,000,000 weight units (at most 1 MB of non-witness data or close to 4 MB of witness data), the network handles roughly 5-7 transactions per second on average, with peaks during high-volume trading or inscription activity.
 
 **Ordinal Inscriptions**: Since 2023, significant block space has been used for Ordinals: arbitrary data stored in witness sections. These immutable on-chain records compete with payment transactions for block space, pushing base-layer fees higher during active inscription periods.
 
@@ -93,7 +93,7 @@ Example Taproot transaction from 2026:
       "txid": "prev123...",
       "vout": 0,
       "scriptSig": { "asm": "", "hex": "" },
-      "witness": ["3044022..."],
+      "witness": ["a1b2c3d4e5f60718293a4b5c6d7e8f90a1b2c3d4e5f60718293a4b5c6d7e8f90"],
       "sequence": 4294967295
     }
   ],
@@ -117,4 +117,4 @@ The `scriptSig` is empty (witness data is elsewhere), and the `scriptPubKey` sho
 
 When analyzing fees or optimizing transaction batching, remember that witness data is weighted differently. A transaction with 10 outputs to different addresses uses similar block space whether it has 2 inputs or 5 inputs (due to witness data efficiency), making consolidation less urgent than in the legacy era.
 
-For cold storage setups, Taproot multisig with key aggregation reduces the data stored in backup seed phrases and speeds up signature verification on hardware wallets. Most enterprise custodians have standardized on Taproot for these reasons.
+For cold storage setups, Taproot with key aggregation makes an n-of-n multisig spend look like a single-key spend, which lowers fees and improves privacy. Each signer still backs up its own seed plus the cosigners' public keys.
