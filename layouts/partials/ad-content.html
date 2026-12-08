@@ -1,0 +1,150 @@
+{{/*
+  Page body with at most two AdSense units inside the content.
+
+  Context: dict with
+    page       the page
+    length     "short", "medium" or "long" (page-length data)
+    slotTop    AdSense unit for the intro position
+    slotBottom AdSense unit for the second position
+    intro      "synopsis" (Linux man pages: prefer the section break after
+               SYNOPSIS) or "paragraphs" (blog posts: after the second
+               paragraph)
+
+  Placement:
+    short   no ad
+    medium  intro unit, then the second unit after the content
+    long    intro unit, then the second unit at the section break
+            nearest 60% of the visible text
+  The intro unit always sits in the top half of the text (posts: right
+  after the second paragraph), at least a couple of lines below the
+  title. A unit is dropped rather than placed too close to the other
+  one. The second unit loads only when it nears the viewport
+  (ad-init.html).
+*/}}
+{{ $p := .page }}
+{{ $c := $p.Content }}
+{{ $len := len $c }}
+{{ $minGap := 1200 }}
+
+{{/* Split on section headings.
+     $offs[i]: where chunk i starts in $c
+     $textBefore[i]: visible characters before chunk i
+     $textLen: visible characters in total */}}
+{{ $sections := split $c "<h2" }}
+{{ $n := len $sections }}
+{{ $offs := slice }}
+{{ $textBefore := slice }}
+{{ $off := 0 }}
+{{ $tb := 0 }}
+{{ range $sections }}
+  {{ $offs = $offs | append $off }}
+  {{ $textBefore = $textBefore | append $tb }}
+  {{ $off = add $off (len .) 3 }}
+  {{ $tb = add $tb (len (plainify .)) }}
+{{ end }}
+{{ $textLen := $tb }}
+
+{{/* Intro position: the first of these boundaries that lies in the top
+     half of the text, with the NAME line (30 characters) or a couple of
+     lines (150) above it: after SYNOPSIS, before SYNOPSIS, after the
+     first section, after the second section, between the first two code
+     blocks. $min[i] is the text required above $try[i]. */}}
+{{ $cut1 := -1 }}
+{{ $maxShare := div $textLen 2 }}
+{{ $try := slice }}
+{{ $min := slice }}
+{{ if and (eq .intro "synopsis") (ge $n 2) }}
+  {{ $syn := 0 }}
+  {{ range $i, $s := $sections }}
+    {{ if and (eq $syn 0) (gt $i 0) (findRE "(?i)^[^>]*>\\s*SYNOPSIS\\s*<" $s 1) }}
+      {{ $syn = $i }}
+    {{ end }}
+  {{ end }}
+  {{ if gt $syn 0 }}
+    {{ if lt $syn (sub $n 1) }}
+      {{ $try = $try | append (index $offs (add $syn 1)) }}
+      {{ $min = $min | append 30 }}
+    {{ end }}
+    {{ $try = $try | append (index $offs $syn) }}
+    {{ $min = $min | append 30 }}
+  {{ end }}
+{{ end }}
+{{ if ge $n 3 }}
+  {{ $try = $try | append (index $offs 2) }}
+  {{ $min = $min | append 150 }}
+{{ end }}
+{{ if ge $n 4 }}
+  {{ $try = $try | append (index $offs 3) }}
+  {{ $min = $min | append 150 }}
+{{ end }}
+{{ $pres := split $c "</pre>" }}
+{{ if ge (len $pres) 3 }}
+  {{ $try = $try | append (add (len (index $pres 0)) (len (index $pres 1)) 12) }}
+  {{ $min = $min | append 150 }}
+{{ end }}
+{{ range $i, $o := $try }}
+  {{ if lt $cut1 0 }}
+    {{ $t := len (plainify (substr $c 0 $o)) }}
+    {{ if and (ge $t (index $min $i)) (le $t $maxShare) (lt $o $len) }}
+      {{ $cut1 = $o }}
+    {{ end }}
+  {{ end }}
+{{ end }}
+{{ if lt $cut1 0 }}
+  {{/* Fallback: after the second paragraph. */}}
+  {{ $ps := split $c "</p>" }}
+  {{ if ge (len $ps) 3 }}
+    {{ $cut1 = add (len (index $ps 0)) (len (index $ps 1)) 8 }}
+    {{ if and (lt $cut1 300) (ge (len $ps) 4) }}
+      {{ $cut1 = add $cut1 (len (index $ps 2)) 4 }}
+    {{ end }}
+  {{ else if eq (len $ps) 2 }}
+    {{ $cut1 = add (len (index $ps 0)) 4 }}
+  {{ end }}
+{{ end }}
+{{ if lt $cut1 0 }}
+  {{ $cut1 = $len }}
+{{ end }}
+
+{{/* Second position. */}}
+{{ $cut2 := $len }}
+{{ if and (eq .length "long") (ge $n 3) }}
+  {{ $target := div (mul $textLen 3) 5 }}
+  {{ $best := 0 }}
+  {{ $bestDiff := $textLen }}
+  {{ range $i, $s := $sections }}
+    {{ if and (ge $i 1) (le $i (sub $n 2)) }}
+      {{ $diff := sub (index $textBefore $i) $target }}
+      {{ if lt $diff 0 }}
+        {{ $diff = mul $diff -1 }}
+      {{ end }}
+      {{ if lt $diff $bestDiff }}
+        {{ $bestDiff = $diff }}
+        {{ $best = $i }}
+      {{ end }}
+    {{ end }}
+  {{ end }}
+  {{ if and (gt $best 0) (gt (index $offs $best) $cut1) }}
+    {{ $cand := index $offs $best }}
+    {{ if ge (len (plainify (substr $c $cut1 (sub $cand $cut1)))) $minGap }}
+      {{ $cut2 = $cand }}
+    {{ end }}
+  {{ end }}
+{{ end }}
+{{ $gap := 0 }}
+{{ if gt $cut2 $cut1 }}
+  {{ $gap = len (plainify (substr $c $cut1 (sub $cut2 $cut1))) }}
+{{ end }}
+{{ $skip2 := lt $gap 400 }}
+
+{{ if eq .length "short" }}
+  {{ $c }}
+{{ else }}
+  {{ if gt $cut1 0 }}{{ substr $c 0 $cut1 | safeHTML }}{{ end }}
+  {{ partial "ad.html" (dict "slot" .slotTop "class" "ad-slot ad-in-content" "format" .format "label" "in-content-1") }}
+  {{ if gt $cut2 $cut1 }}{{ substr $c $cut1 (sub $cut2 $cut1) | safeHTML }}{{ end }}
+  {{ if not $skip2 }}
+    {{ partial "ad.html" (dict "slot" .slotBottom "class" "ad-slot ad-in-content" "format" .format "lazy" true "label" "in-content-2") }}
+  {{ end }}
+  {{ if lt $cut2 $len }}{{ substr $c $cut2 | safeHTML }}{{ end }}
+{{ end }}

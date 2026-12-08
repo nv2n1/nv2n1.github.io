@@ -3,25 +3,11 @@
 {{ with index hugo.Data "man-page-length" }}
 {{ $lengthTag = index . $.Params.url }}
 {{ end }}
-<p class="crumbs"><a href="/docs/linux/man/">Linux Manual Pages</a> › <a href="/docs/linux/man/{{ .Params.section }}/">Section {{ .Params.section }}</a></p>
+<p class="crumbs"><a href="/docs/linux/man/">Linux Manual Pages</a> &rsaquo; <a href="/docs/linux/man/{{ .Params.section }}/">Section {{ .Params.section }}</a></p>
 <article>
 <header class="man-header">
   <h1>{{ .Title }}</h1>
 </header>
-{{ .Content }}
-{{ if ne $lengthTag "short" }}
-<div class="ad-after-content">
-<!-- after-post-content-1 -->
-<ins class="adsbygoogle"
-     style="display:block"
-     data-ad-client="ca-pub-5988258742963952"
-     data-ad-slot="3544342269"
-     data-ad-format="auto"
-     data-full-width-responsive="true"></ins>
-<script>
-     (adsbygoogle = window.adsbygoogle || []).push({});
-</script>
-</div>
-{{ end }}
+{{ partial "ad-content.html" (dict "page" . "length" $lengthTag "slotTop" "4315544630" "slotBottom" "3544342269" "format" "rectangle" "intro" "synopsis") }}
 </article>
 {{ end }}

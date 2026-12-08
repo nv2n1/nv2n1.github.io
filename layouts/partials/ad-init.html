@@ -1,0 +1,42 @@
+{{/*
+  Starts every AdSense unit on the page (ad.html emits no inline push script).
+  Eager units load at once; units marked ad-lazy load only when they come
+  near the viewport, so the impression is viewable. Pushes follow document
+  order, which is the order AdSense matches them to its units.
+  A slot whose ad never arrives (blocked script, no fill) is marked
+  ad-empty so its reserved space collapses instead of leaving a hole.
+*/}}
+<script>
+(function () {
+  var push = function () { (adsbygoogle = window.adsbygoogle || []).push({}); };
+  var eager = document.querySelectorAll('ins.adsbygoogle:not(.ad-lazy)');
+  var lazy = document.querySelectorAll('ins.adsbygoogle.ad-lazy');
+  var collapseIfUnfilled = function (ins) {
+    setTimeout(function () {
+      var slot = ins.closest('.ad-slot');
+      if (slot && !ins.querySelector('iframe')) { slot.classList.add('ad-empty'); }
+    }, 3000);
+  };
+  eager.forEach(function (ins) { push(); collapseIfUnfilled(ins); });
+  // Script blocked: nothing will ever arrive, drop every reserved space.
+  setTimeout(function () {
+    if (!window.adsbygoogle || Array.isArray(window.adsbygoogle)) {
+      document.querySelectorAll('.ad-slot').forEach(function (el) { el.classList.add('ad-empty'); });
+    }
+  }, 3000);
+  if (!lazy.length) { return; }
+  if (!('IntersectionObserver' in window)) {
+    lazy.forEach(function (ins) { push(); collapseIfUnfilled(ins); });
+    return;
+  }
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (!entry.isIntersecting) { return; }
+      io.unobserve(entry.target);
+      push();
+      collapseIfUnfilled(entry.target);
+    });
+  }, { rootMargin: '400px 0px' });
+  lazy.forEach(function (el) { io.observe(el); });
+})();
+</script>
