@@ -6,6 +6,7 @@
     length     "short", "medium" or "long" (page-length data)
     slotTop    AdSense unit for the intro position
     slotBottom AdSense unit for the second position
+    format     data-ad-format for both units ("auto" when empty)
     intro      "synopsis" (Linux man pages: prefer the section break after
                SYNOPSIS) or "paragraphs" (blog posts: after the second
                paragraph)
@@ -15,45 +16,55 @@
     medium  intro unit, then the second unit after the content
     long    intro unit, then the second unit at the section break
             nearest 60% of the visible text
-  The intro unit always sits in the top half of the text (posts: right
-  after the second paragraph), at least a couple of lines below the
-  title. A unit is dropped rather than placed too close to the other
-  one. The second unit loads only when it nears the viewport
-  (ad-init.html).
+  The intro unit sits in the top half of the text, at least a couple of
+  lines below the title (posts: right after the second paragraph). A
+  unit is dropped rather than placed too close to the other one. The
+  second unit loads only when it nears the viewport (ad-init.html).
+
+  Cut positions are handled as whole prefixes of the content. Hugo's
+  substr counts runes while split, len and replace count bytes, so byte
+  offsets must not be passed to substr (non-ASCII pages were cut
+  mid-tag).
 */}}
 {{ $p := .page }}
 {{ $c := $p.Content }}
 {{ $len := len $c }}
 {{ $minGap := 1200 }}
+{{ $m1 := "\x02AD1\x03" }}
+{{ $m2 := "\x02AD2\x03" }}
 
-{{/* Split on section headings.
-     $offs[i]: where chunk i starts in $c
-     $textBefore[i]: visible characters before chunk i
-     $textLen: visible characters in total */}}
+{{/* Section text sizes. $textBefore[i] is the visible text before
+     section i, used to aim the second unit at 60% of the text. */}}
 {{ $sections := split $c "<h2" }}
 {{ $n := len $sections }}
-{{ $offs := slice }}
 {{ $textBefore := slice }}
-{{ $off := 0 }}
 {{ $tb := 0 }}
 {{ range $sections }}
-  {{ $offs = $offs | append $off }}
   {{ $textBefore = $textBefore | append $tb }}
-  {{ $off = add $off (len .) 3 }}
   {{ $tb = add $tb (len (plainify .)) }}
 {{ end }}
 {{ $textLen := $tb }}
 
-{{/* Intro position: the first of these boundaries that lies in the top
-     half of the text, with the NAME line (30 characters) or a couple of
-     lines (150) above it: after SYNOPSIS, before SYNOPSIS, after the
-     first section, after the second section, between the first two code
-     blocks. $min[i] is the text required above $try[i]. */}}
-{{ $cut1 := -1 }}
-{{ $maxShare := div $textLen 2 }}
+{{/* Prefix after the second paragraph (posts; last resort for man pages). */}}
+{{ $ps := split $c "</p>" }}
+{{ $para := "" }}
+{{ if ge (len $ps) 3 }}
+  {{ $para = print (delimit (first 2 $ps) "</p>") "</p>" }}
+  {{ if and (lt (len (plainify $para)) 300) (ge (len $ps) 4) }}
+    {{ $para = print (delimit (first 3 $ps) "</p>") "</p>" }}
+  {{ end }}
+{{ else if eq (len $ps) 2 }}
+  {{ $para = print (delimit (first 1 $ps) "</p>") "</p>" }}
+{{ end }}
+
+{{/* Intro candidates for man pages: prefixes of the content, each with
+     the visible text required above it ($min). The first one that is in
+     the top half of the page wins: after SYNOPSIS, before SYNOPSIS,
+     after the first section, after the second section, between the
+     first two code blocks. */}}
 {{ $try := slice }}
 {{ $min := slice }}
-{{ if and (eq .intro "synopsis") (ge $n 2) }}
+{{ if eq .intro "synopsis" }}
   {{ $syn := 0 }}
   {{ range $i, $s := $sections }}
     {{ if and (eq $syn 0) (gt $i 0) (findRE "(?i)^[^>]*>\\s*SYNOPSIS\\s*<" $s 1) }}
@@ -62,55 +73,50 @@
   {{ end }}
   {{ if gt $syn 0 }}
     {{ if lt $syn (sub $n 1) }}
-      {{ $try = $try | append (index $offs (add $syn 1)) }}
+      {{ $try = $try | append (delimit (first (add $syn 1) $sections) "<h2") }}
       {{ $min = $min | append 30 }}
     {{ end }}
-    {{ $try = $try | append (index $offs $syn) }}
+    {{ $try = $try | append (delimit (first $syn $sections) "<h2") }}
     {{ $min = $min | append 30 }}
   {{ end }}
-{{ end }}
-{{ if ge $n 3 }}
-  {{ $try = $try | append (index $offs 2) }}
-  {{ $min = $min | append 150 }}
-{{ end }}
-{{ if ge $n 4 }}
-  {{ $try = $try | append (index $offs 3) }}
-  {{ $min = $min | append 150 }}
-{{ end }}
-{{ $pres := split $c "</pre>" }}
-{{ if ge (len $pres) 3 }}
-  {{ $try = $try | append (add (len (index $pres 0)) (len (index $pres 1)) 12) }}
-  {{ $min = $min | append 150 }}
-{{ end }}
-{{ range $i, $o := $try }}
-  {{ if lt $cut1 0 }}
-    {{ $t := len (plainify (substr $c 0 $o)) }}
-    {{ if and (ge $t (index $min $i)) (le $t $maxShare) (lt $o $len) }}
-      {{ $cut1 = $o }}
+  {{ if ge $n 3 }}
+    {{ $try = $try | append (delimit (first 2 $sections) "<h2") }}
+    {{ $min = $min | append 150 }}
+  {{ end }}
+  {{ if ge $n 4 }}
+    {{ $try = $try | append (delimit (first 3 $sections) "<h2") }}
+    {{ $min = $min | append 150 }}
+  {{ end }}
+  {{/* Between the first two code blocks, only when that spot is not
+       inside a paragraph. */}}
+  {{ $pres := split $c "</pre>" }}
+  {{ if ge (len $pres) 3 }}
+    {{ $preCut := print (delimit (first 2 $pres) "</pre>") "</pre>" }}
+    {{ if eq (len (findRE "(?i)<p[\\s>]" $preCut)) (len (findRE "(?i)</p>" $preCut)) }}
+      {{ $try = $try | append $preCut }}
+      {{ $min = $min | append 150 }}
     {{ end }}
   {{ end }}
 {{ end }}
-{{ if lt $cut1 0 }}
-  {{/* Fallback: after the second paragraph. */}}
-  {{ $ps := split $c "</p>" }}
-  {{ if ge (len $ps) 3 }}
-    {{ $cut1 = add (len (index $ps 0)) (len (index $ps 1)) 8 }}
-    {{ if and (lt $cut1 300) (ge (len $ps) 4) }}
-      {{ $cut1 = add $cut1 (len (index $ps 2)) 4 }}
+{{ $cut1 := "" }}
+{{ $maxShare := div $textLen 2 }}
+{{ range $i, $pre := $try }}
+  {{ if eq $cut1 "" }}
+    {{ $t := len (plainify $pre) }}
+    {{ if and (ge $t (index $min $i)) (le $t $maxShare) (lt (len $pre) $len) }}
+      {{ $cut1 = $pre }}
     {{ end }}
-  {{ else if eq (len $ps) 2 }}
-    {{ $cut1 = add (len (index $ps 0)) 4 }}
   {{ end }}
 {{ end }}
-{{ if lt $cut1 0 }}
-  {{ $cut1 = $len }}
+{{ if and (eq $cut1 "") (ne $para "") (lt (len $para) $len) }}
+  {{ $cut1 = $para }}
 {{ end }}
 
-{{/* Second position. */}}
-{{ $cut2 := $len }}
+{{/* Second position: on long pages the section break nearest 60% of the
+     text, provided it leaves enough text after the intro unit. */}}
+{{ $k := 0 }}
 {{ if and (eq .length "long") (ge $n 3) }}
   {{ $target := div (mul $textLen 3) 5 }}
-  {{ $best := 0 }}
   {{ $bestDiff := $textLen }}
   {{ range $i, $s := $sections }}
     {{ if and (ge $i 1) (le $i (sub $n 2)) }}
@@ -120,31 +126,57 @@
       {{ end }}
       {{ if lt $diff $bestDiff }}
         {{ $bestDiff = $diff }}
-        {{ $best = $i }}
+        {{ $k = $i }}
       {{ end }}
     {{ end }}
   {{ end }}
-  {{ if and (gt $best 0) (gt (index $offs $best) $cut1) }}
-    {{ $cand := index $offs $best }}
-    {{ if ge (len (plainify (substr $c $cut1 (sub $cand $cut1)))) $minGap }}
-      {{ $cut2 = $cand }}
-    {{ end }}
+{{ end }}
+{{ $pre2 := "" }}
+{{ if and (ne $cut1 "") (gt $k 0) }}
+  {{ $candidate := delimit (first $k $sections) "<h2" }}
+  {{ if gt (len $candidate) (len $cut1) }}
+    {{ $pre2 = $candidate }}
   {{ end }}
 {{ end }}
-{{ $gap := 0 }}
-{{ if gt $cut2 $cut1 }}
-  {{ $gap = len (plainify (substr $c $cut1 (sub $cut2 $cut1))) }}
-{{ end }}
-{{ $skip2 := lt $gap 400 }}
 
-{{ if eq .length "short" }}
+{{/* Mark both positions, then cut on the markers. */}}
+{{ $head := "" }}
+{{ $middle := $c }}
+{{ $tail := "" }}
+{{ $skip2 := true }}
+{{ if ne $cut1 "" }}
+  {{ $marked := $c }}
+  {{ if ne $pre2 "" }}
+    {{ $marked = replace $marked $pre2 (print $pre2 $m2) 1 }}
+  {{ end }}
+  {{ $marked = replace $marked $cut1 (print $cut1 $m1) 1 }}
+  {{ $halves := split $marked $m1 }}
+  {{ $head = index $halves 0 }}
+  {{ $pieces := split (index $halves 1) $m2 }}
+  {{ $middle = index $pieces 0 }}
+  {{ if eq (len $pieces) 2 }}
+    {{ if ge (len (plainify $middle)) $minGap }}
+      {{ $tail = index $pieces 1 }}
+    {{ else }}
+      {{ $middle = print $middle (index $pieces 1) }}
+    {{ end }}
+  {{ end }}
+  {{ if ge (len (plainify $middle)) 400 }}
+    {{ $skip2 = false }}
+  {{ end }}
+{{ end }}
+
+{{ if or (eq .length "short") (eq $cut1 "") }}
   {{ $c }}
+  {{ if ne .length "short" }}
+    {{ partial "ad.html" (dict "slot" .slotBottom "class" "ad-slot ad-in-content" "format" .format "lazy" true "label" "in-content-2") }}
+  {{ end }}
 {{ else }}
-  {{ if gt $cut1 0 }}{{ substr $c 0 $cut1 | safeHTML }}{{ end }}
+  {{ $head | safeHTML }}
   {{ partial "ad.html" (dict "slot" .slotTop "class" "ad-slot ad-in-content" "format" .format "label" "in-content-1") }}
-  {{ if gt $cut2 $cut1 }}{{ substr $c $cut1 (sub $cut2 $cut1) | safeHTML }}{{ end }}
+  {{ $middle | safeHTML }}
   {{ if not $skip2 }}
     {{ partial "ad.html" (dict "slot" .slotBottom "class" "ad-slot ad-in-content" "format" .format "lazy" true "label" "in-content-2") }}
   {{ end }}
-  {{ if lt $cut2 $len }}{{ substr $c $cut2 | safeHTML }}{{ end }}
+  {{ if ne $tail "" }}{{ $tail | safeHTML }}{{ end }}
 {{ end }}
