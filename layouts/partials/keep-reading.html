@@ -1,0 +1,28 @@
+{{/*
+  "Keep reading" links for a post: other posts of the same category, then
+  the rest of the same learning path, newest first. Falls back to the
+  newest posts when the post has no category. Context: the page.
+*/}}
+{{ $cat := "" }}{{ with .Params.categories }}{{ $cat = index . 0 }}{{ end }}
+{{ $path := "" }}{{ with index hugo.Data.topics.categories $cat }}{{ $path = .path | default "" }}{{ end }}
+{{ $posts := where (where site.RegularPages "Type" "posts") "RelPermalink" "ne" .RelPermalink }}
+{{ $list := where $posts "Params.categories" "intersect" (slice $cat) }}
+{{ if and $path (lt (len $list) 5) }}
+  {{ $pathCats := slice }}
+  {{ range $k, $v := hugo.Data.topics.categories }}
+    {{ if eq (default "" $v.path) $path }}{{ $pathCats = $pathCats | append $k }}{{ end }}
+  {{ end }}
+  {{ $list = union $list (where $posts "Params.categories" "intersect" $pathCats) }}
+{{ end }}
+{{ if eq (len $list) 0 }}{{ $list = first 5 $posts }}{{ end }}
+{{ $list = first 5 (sort $list "Date" "desc") }}
+{{ with $list }}
+<aside class="keep-reading">
+  <h2>Keep reading</h2>
+  <ul class="posts">
+    {{ range . }}
+    <li><time>{{ .Date | time.Format "Jan 2, 2006" }}</time> <a href="{{ .RelPermalink }}">{{ .Title }}</a></li>
+    {{ end }}
+  </ul>
+</aside>
+{{ end }}

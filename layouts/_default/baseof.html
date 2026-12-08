@@ -194,12 +194,35 @@
       font-size: 0.9rem;
       margin-bottom: 1.6rem;
     }
-    .ad-above-fold {
-      margin-top: 1rem;
-      margin-bottom: 2rem;
+    /* AdSense slots: reserve the banner height so the page does not jump
+       when the ad loads; cap the width on desktop so no 970px unit lands
+       inside the text */
+    .ad-slot {
+      margin: 2rem auto;
+      min-height: 100px;
     }
-    .ad-after-content {
-      margin-top: 2rem;
+    /* in-content units use rectangle formats, 250 to 280px tall */
+    .ad-slot.ad-in-content {
+      min-height: 250px;
+    }
+    /* blocked script or no fill: leave no hole */
+    .ad-slot.ad-empty {
+      min-height: 0;
+      margin: 0;
+    }
+    @media (min-width: 768px) {
+      .ad-slot {
+        min-height: 90px;
+        max-width: 728px;
+      }
+    }
+    .keep-reading {
+      border-top: 1px solid #ddd;
+      margin-top: 2.5rem;
+      padding-top: 0.5rem;
+    }
+    .keep-reading h2 {
+      margin-top: 1rem;
     }
     .back {
       display: inline-block;
@@ -229,6 +252,8 @@
     }
   </style>
   {{ block "pageStyles" . }}{{ end }}
+  <link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin>
+  <link rel="preconnect" href="https://googleads.g.doubleclick.net" crossorigin>
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5988258742963952"
        crossorigin="anonymous"></script>
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-ZEXV9L9E6P"></script>
@@ -241,36 +266,6 @@
 </head>
 <body>
   <main>
-  {{ $pl := "" }}
-  {{ if .Params.url }}{{ with index hugo.Data "post-page-length" }}{{ $pl = index . $.Params.url }}{{ end }}{{ end }}
-  {{ if and (eq .Kind "page") (eq .Type "posts") (ne $pl "short") }}
-  <div class="ad-above-fold">
-    <!-- above-the-fold-1 -->
-    <ins class="adsbygoogle"
-         style="display:block;width:100%"
-         data-ad-client="ca-pub-5988258742963952"
-         data-ad-slot="4315544630"
-         data-ad-format="auto"
-         data-full-width-responsive="true"></ins>
-    <script>
-         (adsbygoogle = window.adsbygoogle || []).push({});
-    </script>
-  </div>
-  {{ end }}
-  {{ if eq .RelPermalink "/tools/bbeditor/" }}
-  <div class="ad-above-fold">
-    <!-- bb-code-editor-1 -->
-    <ins class="adsbygoogle"
-         style="display:block;width:100%"
-         data-ad-client="ca-pub-5988258742963952"
-         data-ad-slot="4712122667"
-         data-ad-format="auto"
-         data-full-width-responsive="true"></ins>
-    <script>
-         (adsbygoogle = window.adsbygoogle || []).push({});
-    </script>
-  </div>
-  {{ end }}
     <header class="site">
       <a class="site-name" href="/">SysTutorials</a>
       <nav>
@@ -278,9 +273,14 @@
         <a href="/archive/">Archive</a><a href="/docs/linux/man/">Linux Manual Pages</a>
       </nav>
     </header>
+    {{/* The BB Code Editor page has one unit, under the site header. */}}
+    {{ if eq .RelPermalink "/tools/bbeditor/" }}
+    {{ partial "ad.html" (dict "slot" "4712122667" "label" "bb-code-editor-1") }}
+    {{ end }}
     {{ block "main" . }}{{ end }}
     {{ partial "footer.html" . }}
   </main>
+  {{ partial "ad-init.html" . }}
   <!-- Clean up gsc.tab parameter from URL if present (Google CSE fallback) -->
   <script>
   (function () {
