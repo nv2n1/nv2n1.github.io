@@ -1,25 +1,29 @@
 {{/*
-  Page body with at most two AdSense units inside the content.
+  Page body with up to three AdSense units inside the content.
 
   Context: dict with
     page       the page
     length     "short", "medium" or "long" (page-length data)
     slotTop    AdSense unit for the intro position
-    slotBottom AdSense unit for the second position
-    format     data-ad-format for both units ("auto" when empty)
+    slotMid    AdSense unit for the mid-content position (long pages)
+    slotBottom AdSense unit for the after-content position
+    format     data-ad-format for the intro and after-content units
+               ("auto" when empty)
+    formatMid  data-ad-format for the mid-content unit
     intro      "synopsis" (Linux man pages: prefer the section break after
                SYNOPSIS) or "paragraphs" (blog posts: after the second
                paragraph)
 
   Placement:
     short   no ad
-    medium  intro unit, then the second unit after the content
-    long    intro unit, then the second unit at the section break
-            nearest 60% of the visible text
+    medium  intro unit, then the after-content unit
+    long    intro unit, then a middle unit at the section break nearest
+            60% of the visible text, then the after-content unit
   The intro unit sits in the top half of the text, at least a couple of
   lines below the title (posts: right after the second paragraph). A
-  unit is dropped rather than placed too close to the other one. The
-  second unit loads only when it nears the viewport (ad-init.html).
+  unit is dropped rather than placed too close to a neighbour. The
+  middle and after-content units load only when they near the viewport
+  (ad-init.html).
 
   Cut positions are handled as whole prefixes of the content. Hugo's
   substr counts runes while split, len and replace count bytes, so byte
@@ -112,8 +116,8 @@
   {{ $cut1 = $para }}
 {{ end }}
 
-{{/* Second position: on long pages the section break nearest 60% of the
-     text, provided it leaves enough text after the intro unit. */}}
+{{/* Mid-content position: on long pages the section break nearest 60%
+     of the text, provided it leaves enough text after the intro unit. */}}
 {{ $k := 0 }}
 {{ if and (eq .length "long") (ge $n 3) }}
   {{ $target := div (mul $textLen 3) 5 }}
@@ -139,11 +143,16 @@
   {{ end }}
 {{ end }}
 
-{{/* Mark both positions, then cut on the markers. */}}
+{{/* Mark the positions, then cut on the markers. The middle unit is
+     placed only when it keeps 1200 visible characters of clearance on
+     both sides: after the intro unit and before the after-content
+     unit. Otherwise the after-content unit falls back to the page end
+     alone. */}}
 {{ $head := "" }}
 {{ $middle := $c }}
 {{ $tail := "" }}
-{{ $skip2 := true }}
+{{ $skipMid := true }}
+{{ $skipBottom := true }}
 {{ if ne $cut1 "" }}
   {{ $marked := $c }}
   {{ if ne $pre2 "" }}
@@ -155,14 +164,15 @@
   {{ $pieces := split (index $halves 1) $m2 }}
   {{ $middle = index $pieces 0 }}
   {{ if eq (len $pieces) 2 }}
-    {{ if ge (len (plainify $middle)) $minGap }}
+    {{ if and (ge (len (plainify $middle)) $minGap) (ge (len (plainify (index $pieces 1))) $minGap) }}
       {{ $tail = index $pieces 1 }}
+      {{ $skipMid = false }}
     {{ else }}
       {{ $middle = print $middle (index $pieces 1) }}
     {{ end }}
   {{ end }}
   {{ if ge (len (plainify $middle)) 400 }}
-    {{ $skip2 = false }}
+    {{ $skipBottom = false }}
   {{ end }}
 {{ end }}
 
@@ -175,8 +185,9 @@
   {{ $head | safeHTML }}
   {{ partial "ad.html" (dict "slot" .slotTop "class" "ad-slot ad-in-content" "format" .format "label" "in-content-1") }}
   {{ $middle | safeHTML }}
-  {{ if not $skip2 }}
-    {{ partial "ad.html" (dict "slot" .slotBottom "class" "ad-slot ad-in-content" "format" .format "lazy" true "label" "in-content-2") }}
+  {{ if and (not $skipMid) .slotMid }}
+    {{ partial "ad.html" (dict "slot" .slotMid "class" "ad-slot ad-in-content" "format" .formatMid "lazy" true "label" "in-the-content-1") }}
   {{ end }}
   {{ if ne $tail "" }}{{ $tail | safeHTML }}{{ end }}
+  {{ partial "ad.html" (dict "slot" .slotBottom "class" "ad-slot ad-in-content" "format" .format "lazy" true "label" "in-content-2") }}
 {{ end }}
