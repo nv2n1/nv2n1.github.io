@@ -7,9 +7,7 @@
     slotTop    AdSense unit for the intro position
     slotMid    AdSense unit for the mid-content position (long pages)
     slotBottom AdSense unit for the after-content position
-    format     data-ad-format for the intro and after-content units
-               ("auto" when empty)
-    formatMid  data-ad-format for the mid-content unit
+    format     data-ad-format for the units ("auto" when empty)
     intro      "synopsis" (Linux man pages: prefer the section break after
                SYNOPSIS) or "paragraphs" (blog posts: after the second
                paragraph)
@@ -186,7 +184,7 @@
   {{ partial "ad.html" (dict "slot" .slotTop "class" "ad-slot ad-in-content" "format" .format "label" "in-content-1") }}
   {{ $middle | safeHTML }}
   {{ if and (not $skipMid) .slotMid }}
-    {{ partial "ad.html" (dict "slot" .slotMid "class" "ad-slot ad-in-content" "format" .formatMid "lazy" true "label" "in-the-content-1") }}
+    {{ partial "ad.html" (dict "slot" .slotMid "class" "ad-slot ad-in-content" "format" .format "lazy" true "label" "in-the-content-1") }}
   {{ end }}
   {{ if ne $tail "" }}{{ $tail | safeHTML }}{{ end }}
   {{ partial "ad.html" (dict "slot" .slotBottom "class" "ad-slot ad-in-content" "format" .format "lazy" true "label" "in-content-2") }}
