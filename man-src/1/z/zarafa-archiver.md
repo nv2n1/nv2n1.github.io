@@ -25,16 +25,16 @@ description: "zarafa-archiver – Manages zarafa archives and performs the archi
 <dd> List users that have an archive attached.</dd></dl>
 <p> <code>-A</code>, <code>--archive</code></p>
 <dl>
-<dd> Perform an archive run. If a <i>-u</i> option is provided, only the store of one user will be archived. Otherwise all stores are archived. Optionally the <i>&#8211;local-only</i> option can be set to only archive stores that exist on the server to which zarafa-archiver is connected (usualy the local server).</dd></dl>
+<dd> Perform an archive run. If a <i>-u</i> option is provided, only the store of one user will be archived. Otherwise all stores are archived. Optionally the <i>--local-only</i> option can be set to only archive stores that exist on the server to which zarafa-archiver is connected (usualy the local server).</dd></dl>
 <p> <code>-C</code>, <code>--cleanup</code></p>
 <dl>
-<dd> Perform an archive cleanup run. If a <i>-u</i> option is provided, only the archives of one user will be cleaned. Otherwise all stores are cleaned. Optionally the <i>&#8211;local-only</i> option can be set to only cleanup archives of users that have their primary store on the server to which zarafa-archiver is connected (usualy the local server).</dd></dl>
+<dd> Perform an archive cleanup run. If a <i>-u</i> option is provided, only the archives of one user will be cleaned. Otherwise all stores are cleaned. Optionally the <i>--local-only</i> option can be set to only cleanup archives of users that have their primary store on the server to which zarafa-archiver is connected (usualy the local server).</dd></dl>
 <p> <code>-a</code> <i>archive</i>, <code>--attach-to</code> <i>archive</i></p>
 <dl>
-<dd> Attach an archive to the store of the user specified with the <i>-u</i> option. If no additional options are specified, a folder will be created in the archive store, which will act as the root of the archive for the user. The foldername will be set to the username of the user. This behavior can be changed by providing the <i>&#8211;archive-folder </i> or <i>&#8211;no-folder</i> option.</dd></dl>
+<dd> Attach an archive to the store of the user specified with the <i>-u</i> option. If no additional options are specified, a folder will be created in the archive store, which will act as the root of the archive for the user. The foldername will be set to the username of the user. This behavior can be changed by providing the <i>--archive-folder </i> or <i>--no-folder</i> option.</dd></dl>
 <p> <code>-d</code> <i>archive</i>, <code>--detach-from</code> <i>archive</i></p>
 <dl>
-<dd> Detach an archive from the store of the user specified with the <i>-u</i> option. zarafa-archiver will automatically determine which folder to detach. However if a user has two archives in one archive store, zarafa-archiver won&#8217;t be able to tell which one needs to be detached. In this case the folder needs to be specified with the <i>&#8211;archive-folder</i> option.</dd></dl>
+<dd> Detach an archive from the store of the user specified with the <i>-u</i> option. zarafa-archiver will automatically determine which folder to detach. However if a user has two archives in one archive store, zarafa-archiver won&#8217;t be able to tell which one needs to be detached. In this case the folder needs to be specified with the <i>--archive-folder</i> option.</dd></dl>
 <p> <code>-D</code> <i>archiveno</i>, <code>--detach</code> <i>archiveno</i></p>
 <dl>
 <dd> Detach an archive from the store of the user specified with the <i>-u</i> option. The archive to detach is indicated by archiveno and can be obtained by running <code>zarafa-archiver</code><code>-u</code><i>username</i><code>-l</code></dd></dl>

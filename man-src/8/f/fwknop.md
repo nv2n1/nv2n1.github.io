@@ -31,7 +31,7 @@ description: "fwknop – Firewall Knock Operator"
 <p> By default, the <code>fwknop</code> client sends authorization packets over UDP port 62201, but this can be altered with the <code>--server-port</code> argument (this requires <code>fwknopd</code> to be configured to acquire SPA data over the selected port). Also, <code>fwknop</code> can send the SPA packet over a random port via the <code>--rand-port</code> argument. See <i><a href="/docs/linux/man/8-fwknopd/">fwknopd</a>(8)</i> for further details. See the <code>EXAMPLES</code> section for example invocations of the <code>fwknop</code> client. </p>
 <p> The <code>fwknop</code> client is quite portable, and is known to run on various Linux distributions (all major distros and embedded ones such as OpenWRT as well), FreeBSD, OpenBSD, and Cygwin on Windows. There is also a library <code>libfko</code> that both <code>fwknop</code> and <code>fwknopd</code> use for SPA packet encryption/decryption and HMAC authentication operations. This library can be used to allow third party applications to use SPA subject to the terms of the GNU Public License (GPL).</p>
 <h2>Required Arguments</h2>
-<p>These required arguments can be specified via command-line or from within the <i>~/.fwknoprc</i> file (see <i>-n, &#8211;named-config</i> option and the FWKNOPRC FILE section below). </p>
+<p>These required arguments can be specified via command-line or from within the <i>~/.fwknoprc</i> file (see <i>-n, --named-config</i> option and the FWKNOPRC FILE section below). </p>
 <p> <code>-A, --access</code>=<i>&lt;port list&gt;</i></p>
 <dl>
 <dd>Provide a list of ports and protocols to access on a remote computer running <code>fwknopd</code>. The format of this list is &#8220;+&lt;proto&gt;/&lt;port&gt;&#8230;&lt;proto&gt;/&lt;port&gt;+&#8221;, e.g. &#8220;tcp/22,udp/53&#8221;. <code>NOTE:</code> The vast majority of usages for <code>fwknop</code> require the <code>-A</code> argument, but sending full commands with the <code>--server-cmd</code> argument via an SPA packet to be executed by <code>fwknopd</code> does not require this argument.</dd></dl>
@@ -50,7 +50,7 @@ description: "fwknop – Firewall Knock Operator"
 <dd>Load an encryption key/password from the specified file. The key file contains a line for each destination hostname or IP address, a colon (&quot;:&quot;), optional space and the password, followed by a newline. Note that the last line has to have a terminating newline character. Also note: though this is a convenience, having a file on your system with clear text passwords is not a good idea and is not recommended. Having the <code>fwknop</code> client prompt you for the key is generally more secure. Note also that if a key is stored on disk, the <code>fwknop</code> rc file is a more powerful mechanism for specifying not only the key but other options as well.</dd></dl>
 <p> <code>--stdin</code></p>
 <dl>
-<dd>Read the encryption key/password from stdin. This can be used to send the data via a pipe for example. This command is similar to &#8211;fd 0.</dd></dl>
+<dd>Read the encryption key/password from stdin. This can be used to send the data via a pipe for example. This command is similar to --fd 0.</dd></dl>
 <p> <code>--fd</code>=<i>&lt;number&gt;</i></p>
 <dl>
 <dd>Specify the file descriptor number to read the key/password from. This command avoids the user being prompted for a password if none has been found in the user specific stanza, or none has been supplied on the command line. A file descriptor set to 0 is similar to the stdin command.</dd></dl>
@@ -240,7 +240,7 @@ description: "fwknop – Firewall Knock Operator"
 <dd>Specify the GnuPG key ID, e.g. &#8220;+1234ABCD+&#8221; (see the output of &quot;gpg&#8212;list-keys&quot;) or the key name (associated email address) of the recipient of the Single Packet Authorization message. This key is imported by the <code>fwknopd</code> server and the associated private key is used to decrypt the SPA packet. The recipient&#8217;s key must first be imported into the client GnuPG key ring.</dd></dl>
 <p> <code>--gpg-signer-key</code>=<i>&lt;key ID or Name&gt;</i></p>
 <dl>
-<dd>Specify the GnuPG key ID, e.g. &#8220;+ABCD1234+&#8221; (see the output of &quot;gpg &#8211;list-keys&quot;) or the key name to use when signing the SPA message. The user is prompted for the associated GnuPG password to create the signature. This adds a cryptographically strong mechanism to allow the <code>fwknopd</code> daemon on the remote server to authenticate who created the SPA message.</dd></dl>
+<dd>Specify the GnuPG key ID, e.g. &#8220;+ABCD1234+&#8221; (see the output of &quot;gpg --list-keys&quot;) or the key name to use when signing the SPA message. The user is prompted for the associated GnuPG password to create the signature. This adds a cryptographically strong mechanism to allow the <code>fwknopd</code> daemon on the remote server to authenticate who created the SPA message.</dd></dl>
 <p> <code>--gpg-no-signing-pw</code></p>
 <dl>
 <dd>Instruct <code>fwknop</code> to not acquire a passphrase for usage of GnuPG signing key. This option is provided to make SPA packet construction easier for client-side operations in automated environments where the passphrase for the signing key has been removed from the GnuPG key ring. However, it is usually better to leverage <i>gpg-agent</i> instead of using this option.</dd></dl>
@@ -251,19 +251,19 @@ description: "fwknop – Firewall Knock Operator"
 <p> There are directives to match most of the command-line parameters <code>fwknop</code> supports. Here is the current list of each directive along with a brief description and its matching command-line option(s): </p>
 <p> <code>SPA_SERVER</code> <i>&lt;hostname/IP-address&gt;</i></p>
 <dl>
-<dd>Specify the hostname or IP of the destination (<code>fwknopd</code>) server (<i>-D, &#8211;destination</i>).</dd></dl>
+<dd>Specify the hostname or IP of the destination (<code>fwknopd</code>) server (<i>-D, --destination</i>).</dd></dl>
 <p> <code>ALLOW_IP</code> <i>&lt;IP-address&gt;</i></p>
 <dl>
 <dd>Specify the address to allow within the SPA data. Note: This parameter covers the <code>-a</code>, <code>-s</code>, and <code>-R</code> command-line options. You can specify a hostname or IP address (the <code>-a</code> option), specify the word &quot;source&quot; to tell the <code>fwknopd</code> server to accept the source IP of the packet as the IP to allow (the <code>-s</code> option), or use the word &quot;resolve&quot; to have <code>fwknop</code> resolve the external network IP via HTTP request (the <code>-R</code> option).</dd></dl>
 <p> <code>ACCESS</code> <i>&lt;port list&gt;</i></p>
 <dl>
-<dd>Set the one or more protocol/ports to open on the firewall (<i>-A, &#8211;access</i>). The format of this list is &#8220;+&lt;proto&gt;/&lt;port&gt;&#8230;&lt;proto&gt;/&lt;port&gt;+&#8221;, e.g. &#8220;tcp/22,udp/53&#8221;.</dd></dl>
+<dd>Set the one or more protocol/ports to open on the firewall (<i>-A, --access</i>). The format of this list is &#8220;+&lt;proto&gt;/&lt;port&gt;&#8230;&lt;proto&gt;/&lt;port&gt;+&#8221;, e.g. &#8220;tcp/22,udp/53&#8221;.</dd></dl>
 <p> <code>SPA_SERVER_PORT</code> <i>&lt;port&gt;</i></p>
 <dl>
-<dd>Set the server port to use for sending the SPA packet (<i>-p, &#8211;server-port</i>).</dd></dl>
+<dd>Set the server port to use for sending the SPA packet (<i>-p, --server-port</i>).</dd></dl>
 <p> <code>SPA_SERVER_PROTO</code> <i>&lt;protocol</i>&gt;</p>
 <dl>
-<dd>Set the protocol to use for sending the SPA packet (<i>-P, &#8211;server-proto</i>).</dd></dl>
+<dd>Set the protocol to use for sending the SPA packet (<i>-P, --server-proto</i>).</dd></dl>
 <p> <code>KEY</code> <i>&lt;passphrase&gt;</i></p>
 <dl>
 <dd>This is the passphrase that is used for SPA packet encryption and applies to both Rijndael or GPG encryption modes. The actual encryption key that is used for Rijndael is derived from the PBKDF1 algorithm, and the GPG key is derived from the specified GPG key ring.</dd></dl>
@@ -284,37 +284,37 @@ description: "fwknop – Firewall Knock Operator"
 <dd>Set the HMAC digest algorithm used for authenticated encryption of SPA packets. Choices are: <code>MD5</code>, <code>SHA1</code>, <code>SHA256</code> (the default), <code>SHA384</code>, and <code>SHA512</code>.</dd></dl>
 <p> <code>SPA_SOURCE_PORT</code> <i>&lt;port&gt;</i></p>
 <dl>
-<dd>Set the source port to use for sending the SPA packet (<i>-S, &#8211;source-port</i>).</dd></dl>
+<dd>Set the source port to use for sending the SPA packet (<i>-S, --source-port</i>).</dd></dl>
 <p> <code>FW_TIMEOUT</code> <i>&lt;seconds&gt;</i></p>
 <dl>
-<dd>Set the firewall rule timeout value (<i>-f, &#8211;fw-timeout</i>).</dd></dl>
+<dd>Set the firewall rule timeout value (<i>-f, --fw-timeout</i>).</dd></dl>
 <p> <code>RESOLVE_IP_HTTPS</code> <i>&lt;Y/N&gt;</i></p>
 <dl>
-<dd>Set to <i>Y</i> to automatically resolve the externally routable IP associated with the <code>fwknop</code> client. This is done over SSL via <i>wget</i> in <i>&#8211;secure-protocol</i> mode against the IP resolution service available at <i><a rel="nofollow" href="https://www.cipherdyne.org/cgi-bin/myip">https://www.cipherdyne.org/cgi-bin/myip</a></i>.</dd></dl>
+<dd>Set to <i>Y</i> to automatically resolve the externally routable IP associated with the <code>fwknop</code> client. This is done over SSL via <i>wget</i> in <i>--secure-protocol</i> mode against the IP resolution service available at <i><a rel="nofollow" href="https://www.cipherdyne.org/cgi-bin/myip">https://www.cipherdyne.org/cgi-bin/myip</a></i>.</dd></dl>
 <p> <code>RESOLVE_HTTP_ONLY</code> <i>&lt;Y/N&gt;</i></p>
 <dl>
 <dd>When the <code>fwknop</code> client is instructed to resolve the external client IP, this option can be used to force an <i>HTTP</i> connection instead of an <i>HTTPS</i> connection when set to <i>Y</i>. This option is useful when <i>wget</i> is not installed on the local OS, or when it is not compiled against an SSL library.</dd></dl>
 <p> <code>RESOLVE_URL</code> <i>&lt;url&gt;</i></p>
 <dl>
-<dd>Set to a URL that will be used for resolving the source IP address (<i>&#8211;resolve-url</i>).</dd></dl>
+<dd>Set to a URL that will be used for resolving the source IP address (<i>--resolve-url</i>).</dd></dl>
 <p> <code>WGET_CMD</code> <i>&lt;wget full path&gt;</i></p>
 <dl>
 <dd>Set the full path to the <i>wget</i> command (used for client IP resolution).</dd></dl>
 <p> <code>TIME_OFFSET</code> <i>&lt;time&gt;</i></p>
 <dl>
-<dd>Set a value to apply to the timestamp in the SPA packet. This can be either a positive or negative value (<i>&#8211;time-offset-plus/minus</i>).</dd></dl>
+<dd>Set a value to apply to the timestamp in the SPA packet. This can be either a positive or negative value (<i>--time-offset-plus/minus</i>).</dd></dl>
 <p> <code>ENCRYPTION_MODE</code> <i>&lt;mode&gt;</i></p>
 <dl>
-<dd>Specify the encryption mode when AES is used. This variable is a synonym for the <i>-M, &#8211;encryption-mode</i> command line argument. In general, it is recommended to not include this argument and let the default (CBC) apply. Note that the string &#8220;legacy&#8221; can be specified in order to generate SPA packets with the old initialization vector strategy used by versions of <code>fwknop</code> prior to 2.5.</dd></dl>
+<dd>Specify the encryption mode when AES is used. This variable is a synonym for the <i>-M, --encryption-mode</i> command line argument. In general, it is recommended to not include this argument and let the default (CBC) apply. Note that the string &#8220;legacy&#8221; can be specified in order to generate SPA packets with the old initialization vector strategy used by versions of <code>fwknop</code> prior to 2.5.</dd></dl>
 <p> <code>DIGEST_TYPE</code> <i>&lt;digest algorithm&gt;</i></p>
 <dl>
-<dd>Set the SPA message digest type (<i>-m, &#8211;digest-type</i>). Choices are: <code>MD5</code>, <code>SHA1</code>, <code>SHA256</code> (the default), <code>SHA384</code>, and <code>SHA512</code>.</dd></dl>
+<dd>Set the SPA message digest type (<i>-m, --digest-type</i>). Choices are: <code>MD5</code>, <code>SHA1</code>, <code>SHA256</code> (the default), <code>SHA384</code>, and <code>SHA512</code>.</dd></dl>
 <p> <code>USE_GPG</code> <i>&lt;Y/N&gt;</i></p>
 <dl>
-<dd>Set to <i>Y</i> to specify the use of GPG for encryption (<i>&#8211;gpg-encryption</i>).</dd></dl>
+<dd>Set to <i>Y</i> to specify the use of GPG for encryption (<i>--gpg-encryption</i>).</dd></dl>
 <p> <code>USE_GPG_AGENT</code> <i>&lt;Y/N&gt;</i></p>
 <dl>
-<dd>Set to <i>Y</i> to have <code>fwknop</code> interface with a GPG agent instance for the GPG key password (<i>&#8211;gpg-agent</i>). Agent information itself is specified with the <i>GPG_AGENT_INFO</i> environmental variable.</dd></dl>
+<dd>Set to <i>Y</i> to have <code>fwknop</code> interface with a GPG agent instance for the GPG key password (<i>--gpg-agent</i>). Agent information itself is specified with the <i>GPG_AGENT_INFO</i> environmental variable.</dd></dl>
 <p> <code>GPG_SIGNING_PW</code> <i>&lt;passphrase&gt;</i></p>
 <dl>
 <dd>This is the passphrase that is used for signing SPA packet data in GPG encryption mode, and is a synonym for the <i>KEY</i> variable (i.e. the signing passphrase can be specified with the <i>KEY</i> variable instead). The SPA packet is encrypted with the remote server key and signed with the local client key.</dd></dl>
@@ -323,46 +323,46 @@ description: "fwknop – Firewall Knock Operator"
 <dd>Specify the GPG signing passphrase as a base64 encoded string. This allows non-ascii characters to be included in the base64-decoded key.</dd></dl>
 <p> <code>GPG_SIGNER</code> <i>&lt;key ID or Name&gt;</i></p>
 <dl>
-<dd>Specify the GPG key name or ID for signing the GPG-encrypted SPA data (<i>&#8211;gpg-signer-key</i>).</dd></dl>
+<dd>Specify the GPG key name or ID for signing the GPG-encrypted SPA data (<i>--gpg-signer-key</i>).</dd></dl>
 <p> <code>GPG_RECIPIENT</code> <i>&lt;key ID or Name&gt;</i></p>
 <dl>
-<dd>Specify the GPG key name or ID for the recipient of the GPG-encrypted SPA data (<i>&#8211;gpg-recipient-key</i>).</dd></dl>
+<dd>Specify the GPG key name or ID for the recipient of the GPG-encrypted SPA data (<i>--gpg-recipient-key</i>).</dd></dl>
 <p> <code>GPG_HOMEDIR</code> <i>&lt;dir&gt;</i></p>
 <dl>
-<dd>Specify the GPG home directory (<i>&#8211;gpg-home-dir</i>). Defaults to <i>~/.gnupg</i>.</dd></dl>
+<dd>Specify the GPG home directory (<i>--gpg-home-dir</i>). Defaults to <i>~/.gnupg</i>.</dd></dl>
 <p> <code>GPG_EXE</code> <i>&lt;path&gt;</i></p>
 <dl>
-<dd>Specify the path to GPG (<i>&#8211;gpg-exe</i>). Defaults to <i>/usr/bin/gpg</i>.</dd></dl>
+<dd>Specify the path to GPG (<i>--gpg-exe</i>). Defaults to <i>/usr/bin/gpg</i>.</dd></dl>
 <p> <code>SPOOF_USER</code> <i>&lt;user&gt;</i></p>
 <dl>
-<dd>Set the username in the SPA data to the specified value (<i>-U, &#8211;spoof-user</i>).</dd></dl>
+<dd>Set the username in the SPA data to the specified value (<i>-U, --spoof-user</i>).</dd></dl>
 <p> <code>SPOOF_SOURCE_IP</code> <i>&lt;IP&gt;</i></p>
 <dl>
-<dd>Set the source IP of the outgoing SPA packet to the specified value (<i>-Q, &#8211;spoof-source</i>).</dd></dl>
+<dd>Set the source IP of the outgoing SPA packet to the specified value (<i>-Q, --spoof-source</i>).</dd></dl>
 <p> <code>RAND_PORT</code> <i>&lt;Y/N&gt;</i></p>
 <dl>
-<dd>Send the SPA packet over a randomly assigned port (<i>-r, &#8211;rand-port</i>).</dd></dl>
+<dd>Send the SPA packet over a randomly assigned port (<i>-r, --rand-port</i>).</dd></dl>
 <p> <code>KEY_FILE</code> <i>&lt;file&gt;</i></p>
 <dl>
-<dd>Load an encryption key/password from a file (<i>-G, &#8211;get-key</i>).</dd></dl>
+<dd>Load an encryption key/password from a file (<i>-G, --get-key</i>).</dd></dl>
 <p> <code>HTTP_USER_AGENT</code> <i>&lt;agent string&gt;</i></p>
 <dl>
-<dd>Set the HTTP User-Agent for resolving the external IP via -R, or for sending SPA packets over HTTP (<i>-u, &#8211;user-agent</i>).</dd></dl>
+<dd>Set the HTTP User-Agent for resolving the external IP via -R, or for sending SPA packets over HTTP (<i>-u, --user-agent</i>).</dd></dl>
 <p> <code>USE_WGET_USER_AGENT</code> <i>&lt;Y/N&gt;</i></p>
 <dl>
 <dd>Allow default <code>wget</code> User-Agent string to be used when resolving the external IP instead of a User-Agent supplied by the <code>fwknop</code> client.</dd></dl>
 <p> <code>NAT_ACCESS</code> <i>&lt;internalIP:forwardPort&gt;</i></p>
 <dl>
-<dd>Gain NAT access to an internal service protected by the fwknop server (<i>-N, &#8211;nat-access</i>).</dd></dl>
+<dd>Gain NAT access to an internal service protected by the fwknop server (<i>-N, --nat-access</i>).</dd></dl>
 <p> <code>NAT_LOCAL</code> <i>&lt;Y/N&gt;</i></p>
 <dl>
-<dd>Access a local service via a forwarded port on the fwknopd server system (<i>&#8211;nat-local</i>).</dd></dl>
+<dd>Access a local service via a forwarded port on the fwknopd server system (<i>--nat-local</i>).</dd></dl>
 <p> <code>NAT_PORT</code> <i>&lt;port&gt;</i></p>
 <dl>
-<dd>Specify the port to forward to access a service via NAT (<i>&#8211;nat-port</i>).</dd></dl>
+<dd>Specify the port to forward to access a service via NAT (<i>--nat-port</i>).</dd></dl>
 <p> <code>NAT_RAND_PORT</code> <i>&lt;Y/N&gt;</i></p>
 <dl>
-<dd>Have the fwknop client assign a random port for NAT access (<i>&#8211;nat-rand-port</i>).</dd></dl>
+<dd>Have the fwknop client assign a random port for NAT access (<i>--nat-rand-port</i>).</dd></dl>
 <h2>Environment</h2>
 <p><code>SPOOF_USER</code>, <code>GPG_AGENT_INFO</code> (only used in <code>--gpg-agent</code> mode).</p>
 <h2>Spa Packet Spoofing</h2>

@@ -28,7 +28,7 @@ pw - metadata[options][id[key[value[type]]]]
 <dd> Show version information.</dd>
 <dt><code>-m | --monitor</code></dt>
 <dd> Keeps running and log the changes to the metadata. </dd>
-<p> -d | &#8211;delete Delete all metadata for <i>id</i> or for the specified <i>key</i> of object <i>id</i> </p>
+<p> -d | --delete Delete all metadata for <i>id</i> or for the specified <i>key</i> of object <i>id</i> </p>
 <p> Without any option, all metadata is removed</dl>
 <h2>AUTHORS</h2>
 <p> The PipeWire Developers &lt;<i><a rel="nofollow" href="https://gitlab.freedesktop.org/pipewire/pipewire/issues">https://gitlab.freedesktop.org/pipewire/pipewire/issues</a></i>&gt;; PipeWire is available from <i><a rel="nofollow" href="https://pipewire.org">https://pipewire.org</a></i></p>

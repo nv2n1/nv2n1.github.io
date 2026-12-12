@@ -61,15 +61,15 @@ description: "bwrap – container setup utility"
 <p> <code>--userns </code><code>FD</code></p>
 <dl>
 <dd> Use an existing user namespace instead of creating a new one. The namespace must fulfil the permission requirements for setns(), which generally means that it must be a descendant of the currently active user namespace, owned by the same user. </dd>
-<p> This is incompatible with &#8211;unshare-user, and doesn&#8217;t work in the setuid version of bubblewrap.</dl>
+<p> This is incompatible with --unshare-user, and doesn&#8217;t work in the setuid version of bubblewrap.</dl>
 <p> <code>--userns2 </code><code>FD</code></p>
 <dl>
-<dd> After setting up the new namespace, switch into the specified namespace. For this to work the specified namespace must be a descendant of the user namespace used for the setup, so this is only useful in combination with &#8211;userns. </dd>
-<p> This is useful because sometimes bubblewrap itself creates nested user namespaces (to work around some kernel issues) and &#8211;userns2 can be used to enter these.</dl>
+<dd> After setting up the new namespace, switch into the specified namespace. For this to work the specified namespace must be a descendant of the user namespace used for the setup, so this is only useful in combination with --userns. </dd>
+<p> This is useful because sometimes bubblewrap itself creates nested user namespaces (to work around some kernel issues) and --userns2 can be used to enter these.</dl>
 <p> <code>--pidns </code><code>FD</code></p>
 <dl>
-<dd> Use an existing pid namespace instead of creating one. This is often used with &#8211;userns, because the pid namespace must be owned by the same user namespace that bwrap uses. </dd>
-<p> Note that this can be combined with &#8211;unshare-pid, and in that case it means that the sandbox will be in its own pid namespace, which is a child of the passed in one.</dl>
+<dd> Use an existing pid namespace instead of creating one. This is often used with --userns, because the pid namespace must be owned by the same user namespace that bwrap uses. </dd>
+<p> Note that this can be combined with --unshare-pid, and in that case it means that the sandbox will be in its own pid namespace, which is a child of the passed in one.</dl>
 <p> <code>--uid </code><code>UID</code></p>
 <dl>
 <dd> Use a custom user id in the sandbox (requires <code>--unshare-user</code>)</dd></dl>
@@ -103,7 +103,7 @@ description: "bwrap – container setup utility"
 <p> Any missing parent directories that are required to create a specified destination are automatically created as needed. Their permissions are normally set to 0755 (rwxr-xr-x). However, if a <code>--perms</code> option is in effect, and it sets the permissions for group or other to zero, then newly-created parent directories will also have their corresponding permission set to zero. </p>
 <p> <code>--perms </code><code>OCTAL</code></p>
 <dl>
-<dd> This option does nothing on its own, and must be followed by one of the options that it affects. It sets the permissions for the next operation to OCTAL. Subsequent operations are not affected: for example, &#8211;perms 0700 &#8211;tmpfs /a &#8211;tmpfs /b will mount /a with permissions 0700, then return to the default permissions for /b.</dd></dl>
+<dd> This option does nothing on its own, and must be followed by one of the options that it affects. It sets the permissions for the next operation to OCTAL. Subsequent operations are not affected: for example, --perms 0700 --tmpfs /a --tmpfs /b will mount /a with permissions 0700, then return to the default permissions for /b.</dd></dl>
 <p> <code>--bind </code><code>SRC</code><code>DEST</code></p>
 <dl>
 <dd> Bind mount the host path SRC on DEST</dd></dl>
@@ -180,7 +180,7 @@ description: "bwrap – container setup utility"
 <p> <code>--new-session</code></p>
 <dl>
 <dd> Create a new terminal session for the sandbox (calls setsid()). This disconnects the sandbox from the controlling terminal which means the sandbox can&#8217;t for instance inject input into the terminal. </dd>
-<p> Note: In a general sandbox, if you don&#8217;t use &#8211;new-session, it is recommended to use seccomp to disallow the TIOCSTI ioctl, otherwise the application can feed keyboard input to the terminal.</dl>
+<p> Note: In a general sandbox, if you don&#8217;t use --new-session, it is recommended to use seccomp to disallow the TIOCSTI ioctl, otherwise the application can feed keyboard input to the terminal.</dl>
 <p> <code>--die-with-parent</code></p>
 <dl>
 <dd> Ensures child process (COMMAND) dies when bwrap&#8217;s parent dies. Kills (SIGKILL) all bwrap sandbox processes in sequence from parent to child including COMMAND process when bwrap or bwrap&#8217;s parent dies. See prctl, PR_SET_PDEATHSIG.</dd></dl>

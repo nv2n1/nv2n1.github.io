@@ -562,7 +562,7 @@ description: "groffer – display groff files and man pages on X and tty"
 <p> <i>sh#</i>~groffer~&#8211;debug-params~&#8211;intermediate-output~&#8211;apropos </p>
 <p> <i>sh#</i>~cat~file.gz~|~groffer~-Z~-mfoo </p>
 <p> The file <code>file.gz</code> is sent to standard input, this is decompressed, and then this is transported to the <i>groff intermediate output mode</i> without post-processing (<code>groff</code> option <code>-Z</code>), using macro package <i>foo</i> (<code>groff</code> option <code>-m</code>). </p>
-<p> <i>sh#</i>~echo~&#8217;(CBWOW!&#8217;~| &gt; groffer &#8211;x &#8211;bg red &#8211;fg yellow &#8211;geometry 200&#215;100 &#8211; </p>
+<p> <i>sh#</i>~echo~&#8217;(CBWOW!&#8217;~| &gt; groffer --x --bg red --fg yellow --geometry 200&#215;100 &#8211; </p>
 <p> Display the word WOW! in a small window in constant-width bold font, using color yellow on red background.</p>
 <h2>COMPATIBILITY</h2>
 <p> The <code>groffer</code> program is written in Perl, the Perl version during writing was v5.8.8. </p>

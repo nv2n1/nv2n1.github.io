@@ -36,23 +36,23 @@ description: "btreplay – recreate IO loads recorded by blktrace"
 &nbsp;&nbsp;attempts to generate the same IOs seen during the sample workload phase. </dd>
 <h2>Options</h2>
 <p>-c &lt;<i>num</i>&gt;<br/>
- &#8211;cpus=&lt;<i>num</i>&gt;</p>
+ --cpus=&lt;<i>num</i>&gt;</p>
 <dl>
 <dd>Set number of CPUs to use.</dd></dl>
 <p> -d &lt;<i>dir</i>&gt;<br/>
- &#8211;input-directory=&lt;<i>dir</i>&gt;</p>
+ --input-directory=&lt;<i>dir</i>&gt;</p>
 <dl>
 <dd>Set input directory. This option requires a single parameter providing the directory name for where input files are to be found. The default directory is the current directory (<i>.</i>).</dd></dl>
 <p> -F<br/>
- &#8211;find-records</p>
+ --find-records</p>
 <dl>
 <dd>Find record files automatically This option instructs <i>btreplay</i> to go find all the record files in the directory specified (either via the <i>-d</i> option, or in the default directory (<i>.</i>).</dd></dl>
 <p> -h<br/>
- &#8211;help</p>
+ --help</p>
 <dl>
 <dd>Show help and exit.</dd></dl>
 <p> -i &lt;<i>basename</i>&gt;<br/>
- &#8211;input-base=&lt;<i>basename</i>&gt;</p>
+ --input-base=&lt;<i>basename</i>&gt;</p>
 <dl>
 <dd>Set base name for input files. Each input file has 3 fields:</dd>
 <dl>
@@ -66,11 +66,11 @@ description: "btreplay – recreate IO loads recorded by blktrace"
 &nbsp;<i>blktrace</i>&nbsp;output file name).</dd></dl>
 <p> This option requires a single parameter that will override the default name (replay), and replace it with the specified value.</dl>
 <p> -I &lt;<i>num</i>&gt;<br/>
- &#8211;iterations=&lt;<i>num</i>&gt;</p>
+ --iterations=&lt;<i>num</i>&gt;</p>
 <dl>
 <dd>Set number of iterations to run. This option requires a single parameter which specifies the number of times to run through the input files. The default value is 1</dd></dl>
 <p> -M &lt;<i>filename</i>&gt;<br/>
- &#8211;map-devs=&lt;<i>filename</i>&gt;</p>
+ --map-devs=&lt;<i>filename</i>&gt;</p>
 <dl>
 <dd>Specify device mappings. This option requires a single parameter which specifies the name of a file contain device mappings. The file must be very simply managed, with just two pieces of data per line: </dd>
 <dl>
@@ -88,24 +88,24 @@ sdb sdh</pre>
 <p> The only entries in the file that are allowed are these two element lines &#8212; we do not (yet?) support the notion of blank lines, or comment lines, or the like. </p>
 <p> The utility allows for multiple <i>-M</i> options to be supplied on the command line.</dl>
 <p> -N<br/>
- &#8211;no-stalls</p>
+ --no-stalls</p>
 <dl>
 <dd>Disable pre-bunch stalls. When specified on the command line, all pre-bunch stall indicators will be ignored. IOs will be replayed without inter-bunch delays.</dd></dl>
 <p> -x &lt;<i>factor</i>&gt;<br/>
- &#8211;acc-factor=&lt;<i>factor</i>&gt;</p>
+ --acc-factor=&lt;<i>factor</i>&gt;</p>
 <dl>
 <dd>Specify acceleration factor. Default value is 1 (no acceleration).</dd></dl>
 <p> -v<br/>
- &#8211;verbose</p>
+ --verbose</p>
 <dl>
 <dd>Enable verbose output. When specified on the command line, this option instructs <i>btreplay</i> to store information concerning each <code>stall</code> and IO operation performed by <i>btreplay</i>. The name of each file so created will be the input file name used with an extension of <i>.rep</i> appended onto it. Thus, an input file of the name <i>sdab.replay.3</i> would generate a verbose output file with the name <i>sdab.replay.3.rep</i> in the directory specified for input files. </dd>
 <p> In addition, <i>btreplay</i> will also output to <i>stderr</i> the names of the input files being processed.</dl>
 <p> -V<br/>
- &#8211;version</p>
+ --version</p>
 <dl>
 <dd>Show version number and exit.</dd></dl>
 <p> -W<br/>
- &#8211;write-enable</p>
+ --write-enable</p>
 <dl>
 <dd>Enable writing during replay. As a precautionary measure, by default <i>btreplay</i> will not process <code>write</code> requests. In order to enable <i>btreplay</i> to actually <code>write</code> to devices one must explicitly specify the <i>-W</i> option.</dd></dl>
 <h2>Authors</h2>

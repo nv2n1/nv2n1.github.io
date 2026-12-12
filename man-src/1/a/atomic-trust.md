@@ -24,7 +24,7 @@ description: "atomic-trust – Manage system container trust policy"
 &nbsp;&nbsp;Print usage statement. </p>
 <p> <code>-k</code> <code>--pubkeys</code><br/>
 &nbsp;&nbsp;A reference to a local file, download URL to an exported public key or a<br/>
-&nbsp;&nbsp;local user GPG keyring ID&nbsp;(see output of&nbsp;&#8216;gpg2 &#8211;list-keys&#8217;). Keys are<br/>
+&nbsp;&nbsp;local user GPG keyring ID&nbsp;(see output of&nbsp;&#8216;gpg2 --list-keys&#8217;). Keys are<br/>
 &nbsp;&nbsp;parsed and encoded inline with policy.json. Option may be used multiple<br/>
 &nbsp;&nbsp;times to require an image be sigend by multiple keys. One of<br/>
 &nbsp;&nbsp;<code>--pubkeys</code>&nbsp;or&nbsp;<code>--pubkeysfile</code>&nbsp;is required for&nbsp;<code>signedBy</code>&nbsp;type. This<br/>

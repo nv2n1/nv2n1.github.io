@@ -15,11 +15,11 @@ description: "grenum – An advanced refdes renumber utility"
 <p> The <code>grenum</code> program will renumber the refdes definitions read from <i>infile.</i> </p>
 <h2>OPTIONS</h2>
 <dl>
-<dt>-p, &#8211;pagejump</dt>
+<dt>-p, --pagejump</dt>
 <dd> This will switch on the page jump mode. It means that refdes&#8217;s from each <i>inputfile</i> gets renumbered from 100,200&#8230; etc.</dd>
-<dt>-v, &#8211;version</dt>
+<dt>-v, --version</dt>
 <dd> prints version information</dd>
-<dt>-h, &#8211;help</dt>
+<dt>-h, --help</dt>
 <dd> prints help message </dd>
 </dl>
 <h2>RETURN VALUE</h2>

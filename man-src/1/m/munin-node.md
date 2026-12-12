@@ -10,7 +10,7 @@ description: "munin-node – A daemon to gather information in cooperation with 
 
 <p> munin-node &#8211; A daemon to gather information in cooperation with the main Munin program </p>
 <h2>SYNOPSIS</h2>
-<p> munin-node [&#8211;options]</p>
+<p> munin-node [--options]</p>
 <h2>DESCRIPTION</h2>
 <p> munin-node is a daemon for reporting statistics on system performance. </p>
 <p> It doesn&#8217;t produce these itself, but instead relies on a number of plugins which are responsible for gathering the data they require, and describing how this should be graphed. In fact, it does little more than fielding requests from the Munin master, running the appropriate plugins, and returning the output they produce.</p>
@@ -19,13 +19,13 @@ description: "munin-node – A daemon to gather information in cooperation with 
 <dt><code>--config &lt;configfile&gt;</code></dt>
 <dd> Use &lt;file&gt; as configuration file. [/etc/munin/munin-node.conf]</dd>
 <dt><code> --[no]paranoia </code></dt>
-<dd> Only run plugins owned by root. Check permissions as well. [&#8211;noparanoia]</dd>
+<dd> Only run plugins owned by root. Check permissions as well. [--noparanoia]</dd>
 <dt><code> --help </code></dt>
 <dd> View this help message.</dd>
 <dt><code> --[no]debug </code></dt>
 <dd> View debug messages. This can be very verbose.</dd>
 <dt><code> --[no]pidebug </code></dt>
-<dd> Plugin debug. Sets the environment variable MUNIN_DEBUG to 1 so that plugins may enable debugging. [&#8211;nopidebug]</dd></dl>
+<dd> Plugin debug. Sets the environment variable MUNIN_DEBUG to 1 so that plugins may enable debugging. [--nopidebug]</dd></dl>
 <h2>FILES</h2>
 <pre>
     /etc/munin/munin-node.conf

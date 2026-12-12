@@ -1034,7 +1034,7 @@ xz-- robot-- list *.xz | awk '/^totals/{print $5-$4}'
 <dl>
 <dd>
 <p>if<br/>
-    !eval &#8220;$(xz &#8211;robot &#8211;version 2&gt; /dev/null)&#8221; ||<br/>
+    !eval &#8220;$(xz --robot --version 2&gt; /dev/null)&#8221; ||<br/>
         [&#8220;$XZ_VERSION&#8221; &#8211; lt 50000002];<br/>
 then<br/>
     echo &#8220;Your xz is too old.&#8221; fi<br/>

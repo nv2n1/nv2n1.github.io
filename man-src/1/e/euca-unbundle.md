@@ -12,8 +12,8 @@ description: "euca-unbundle – Recreate an image from its bundled parts"
 <h2>SYNOPSIS</h2>
 <p> euca-unbundle <code>-m</code> FILE [-s DIR] [-d DIR] [-k FILE]</p>
 <dl>
-<dt>[&#8211;progress | <code>--no-progress]</code> [&#8211;region USER [at] REGION]</dt>
-<dd> [&#8211;debug] [&#8211;debugger] [&#8211;version] [-h]</dd></dl>
+<dt>[--progress | <code>--no-progress]</code> [--region USER [at] REGION]</dt>
+<dd> [--debug] [--debugger] [--version] [-h]</dd></dl>
 <h2>DESCRIPTION</h2>
 <p> Recreate an image from its bundled parts</p>
 <h2>DESCRIPTION</h2>

@@ -29,11 +29,11 @@ description: "hwloc-calc – Operate on cpu mask strings and objects"
 <dt><code>-N --number-of &lt;type|depth&gt;</code></dt>
 <dd> Report the number of objects of the given type or depth that intersect the CPU set. This is convenient for finding how many cores, NUMA nodes or PUs are available in a machine.</dd>
 <dt><code>-I --intersect &lt;type|depth&gt;</code></dt>
-<dd> Find the list of objects of the given type or depth that intersect the CPU set and report the comma-separated list of their indexes instead of the cpu mask string. This may be used for determining the list of objects above or below the input objects. When combined with <code>--physical</code>, the list is convenient to pass to external tools such as taskset or numactl <code>--physcpubind</code> or <code>--membind</code>. This is different from &#8211;largest since the latter requires that all reported objects are strictly included inside the input objects.</dd>
+<dd> Find the list of objects of the given type or depth that intersect the CPU set and report the comma-separated list of their indexes instead of the cpu mask string. This may be used for determining the list of objects above or below the input objects. When combined with <code>--physical</code>, the list is convenient to pass to external tools such as taskset or numactl <code>--physcpubind</code> or <code>--membind</code>. This is different from --largest since the latter requires that all reported objects are strictly included inside the input objects.</dd>
 <dt><code>-H --hierarchical &lt;type1&gt;.&lt;type2&gt;&#8230;</code></dt>
 <dd> Find the list of objects of type &lt;type2&gt; that intersect the CPU set and report the space-separated list of their hierarchical indexes with respect to &lt;type1&gt;, &lt;type2&gt;, etc. For instance, if <i>package.core</i> is given, the output would be <i>Package:1.Core:2 Package:2.Core:3</i> if the input contains the third core of the second package and the fourth core of the third package.</dd>
 <dt><code>--largest</code></dt>
-<dd> Report (in a human readable format) the list of largest objects which exactly include all input objects. None of these output objects intersect each other, and the sum of them is exactly equivalent to the input. No largest object is included in the input This is different from &#8211;intersect where reported objects may not be strictly included in the input.</dd>
+<dd> Report (in a human readable format) the list of largest objects which exactly include all input objects. None of these output objects intersect each other, and the sum of them is exactly equivalent to the input. No largest object is included in the input This is different from --intersect where reported objects may not be strictly included in the input.</dd>
 <dt><code>--sep &lt;sep&gt;</code></dt>
 <dd> Change the field separator in the output. By default, a space is used to separate output objects (for instance when <code>--hierarchical</code> or <code>--largest</code> is given) while a comma is used to separate indexes (for instance when <code>--intersect</code> is given).</dd>
 <dt><code>--single</code></dt>
@@ -75,53 +75,53 @@ description: "hwloc-calc – Operate on cpu mask strings and objects"
 <p>&nbsp;$&nbsp;hwloc-calc 0x0000ffff 0xff000000<br/>
 &nbsp;0xff00ffff </p>
 <p> To display the list of logical numbers of processors included in the second package: </p>
-<p>&nbsp;$&nbsp;hwloc-calc &#8211;intersect PU package:1<br/>
+<p>&nbsp;$&nbsp;hwloc-calc --intersect PU package:1<br/>
 &nbsp;4,5,6,7 </p>
 <p> To bind GNU OpenMP threads logically over the whole machine, we need to use physical number output instead: </p>
-<p>&nbsp;$&nbsp;export GOMP_CPU_AFFINITY=`hwloc-calc &#8211;physical-output &#8211;intersect PU machine:0`<br/>
+<p>&nbsp;$&nbsp;export GOMP_CPU_AFFINITY=`hwloc-calc --physical-output --intersect PU machine:0`<br/>
 &nbsp;$&nbsp;echo&nbsp;$GOMP_CPU_AFFINITY<br/>
 &nbsp;0,4,1,5,2,6,3,7 </p>
 <p> To display the list of NUMA nodes, by physical indexes, that intersect a given (physical) CPU mask: </p>
-<p>&nbsp;$&nbsp;hwloc-calc &#8211;physical &#8211;intersect NUMAnode 0xf0f0f0f0<br/>
+<p>&nbsp;$&nbsp;hwloc-calc --physical --intersect NUMAnode 0xf0f0f0f0<br/>
 &nbsp;0,2 </p>
 <p> To display the physical index of a processor given by its logical index: </p>
-<p>&nbsp;$&nbsp;hwloc-calc PU:2 &#8211;physical-output &#8211;intersect PU<br/>
+<p>&nbsp;$&nbsp;hwloc-calc PU:2 --physical-output --intersect PU<br/>
 &nbsp;3 </p>
 <p> To display the set of CPUs near network interface eth0: </p>
 <p>&nbsp;$&nbsp;hwloc-calc os=eth0<br/>
 &nbsp;0x00005555 </p>
 <p> To display the indexes of packages near PCI device whose bus ID is 0000:01:02.0: </p>
-<p>&nbsp;$&nbsp;hwloc-calc pci=0000:01:02.0 &#8211;intersect Package<br/>
+<p>&nbsp;$&nbsp;hwloc-calc pci=0000:01:02.0 --intersect Package<br/>
 &nbsp;1 </p>
 <p> To display the list of per-package cores that intersect the input: </p>
-<p>&nbsp;$&nbsp;hwloc-calc 0x00003c00 &#8211;hierarchical package.core<br/>
+<p>&nbsp;$&nbsp;hwloc-calc 0x00003c00 --hierarchical package.core<br/>
 &nbsp;Package:2.Core:1 Package:3.Core:0 </p>
 <p> To display the (physical) CPU mask of the entire topology except the third package: </p>
 <p>&nbsp;$&nbsp;hwloc-calc all&nbsp;~package:3<br/>
 &nbsp;0x0000f0ff </p>
 <p> To combine both physical and logical indexes as input: </p>
-<p>&nbsp;$&nbsp;hwloc-calc PU:2 &#8211;physical-input PU:3<br/>
+<p>&nbsp;$&nbsp;hwloc-calc PU:2 --physical-input PU:3<br/>
 &nbsp;0x0000000c </p>
 <p> To synthetize a set of cores into largest objects on a 2-node 2-package 2-core machine: </p>
-<p>&nbsp;$&nbsp;hwloc-calc core:0 &#8211;largest<br/>
+<p>&nbsp;$&nbsp;hwloc-calc core:0 --largest<br/>
 &nbsp;Core:0<br/>
-&nbsp;$&nbsp;hwloc-calc core:0-1 &#8211;largest<br/>
+&nbsp;$&nbsp;hwloc-calc core:0-1 --largest<br/>
 &nbsp;Package:0<br/>
-&nbsp;$&nbsp;hwloc-calc core:4-7 &#8211;largest<br/>
+&nbsp;$&nbsp;hwloc-calc core:4-7 --largest<br/>
 &nbsp;NUMANode:1<br/>
-&nbsp;$&nbsp;hwloc-calc core:2-6 &#8211;largest<br/>
+&nbsp;$&nbsp;hwloc-calc core:2-6 --largest<br/>
 &nbsp;Package:1 Package:2 Core:6<br/>
-&nbsp;$&nbsp;hwloc-calc pack:2 &#8211;largest<br/>
+&nbsp;$&nbsp;hwloc-calc pack:2 --largest<br/>
 &nbsp;Package:2<br/>
-&nbsp;$&nbsp;hwloc-calc package:2-3 &#8211;largest<br/>
+&nbsp;$&nbsp;hwloc-calc package:2-3 --largest<br/>
 &nbsp;NUMANode:1 </p>
 <p> To get the set of first threads of all cores: </p>
 <p>&nbsp;$&nbsp;hwloc-calc core:all.pu:0 </p>
 <p> This can also be very useful in order to make GNU OpenMP use exactly one thread per core, and in logical core order: </p>
-<p>&nbsp;$&nbsp;export OMP_NUM_THREADS=`hwloc-calc &#8211;number-of core machine:0`<br/>
+<p>&nbsp;$&nbsp;export OMP_NUM_THREADS=`hwloc-calc --number-of core machine:0`<br/>
 &nbsp;$&nbsp;echo&nbsp;$OMP_NUM_THREADS<br/>
 &nbsp;4<br/>
-&nbsp;$&nbsp;export GOMP_CPU_AFFINITY=`hwloc-calc &#8211;physical-output &#8211;intersect PU core:all.pu:0`<br/>
+&nbsp;$&nbsp;export GOMP_CPU_AFFINITY=`hwloc-calc --physical-output --intersect PU core:all.pu:0`<br/>
 &nbsp;$&nbsp;echo&nbsp;$GOMP_CPU_AFFINITY<br/>
 &nbsp;0,2,1,3 </p>
 <h2>RETURN VALUE</h2>

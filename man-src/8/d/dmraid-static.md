@@ -16,14 +16,14 @@ description: "dmraid – discover, configure and activate software (ATA)RAID"
 &nbsp;[{-P|&#8211;partchar}&nbsp;CHAR]<br/>
 &nbsp;[-p|&#8211;no_partitions]<br/>
 &nbsp;[-Z|&#8211;rm_partitions]<br/>
-&nbsp;[&#8211;separator SEPARATOR]<br/>
+&nbsp;[--separator SEPARATOR]<br/>
 &nbsp;[-t|&#8211;test]<br/>
 &nbsp;[-u|&#8211;update_defer]<br/>
 &nbsp;[RAID-set&#8230;] <code>dmraid</code><br/>
 &nbsp;{-b|&#8211;block_devices}<br/>
 &nbsp;[-c|&#8211;display_columns][FIELD[,FIELD&#8230;]]&#8230;<br/>
 &nbsp;[-d|&#8211;debug]&#8230;&nbsp;[-v|&#8211;verbose]&#8230;<br/>
-&nbsp;[&#8211;separator SEPARATOR]<br/>
+&nbsp;[--separator SEPARATOR]<br/>
 &nbsp;[device-path&#8230;] <code>dmraid</code><br/>
 &nbsp;{-h|&#8211;help} <code>dmraid</code><br/>
 &nbsp;{-l|&#8211;list_formats}<br/>
@@ -31,44 +31,44 @@ description: "dmraid – discover, configure and activate software (ATA)RAID"
 &nbsp;{-n|&#8211;native_log}<br/>
 &nbsp;[-d|&#8211;debug]&#8230;&nbsp;[-v|&#8211;verbose]&#8230;&nbsp;[-i|&#8211;ignorelocking]<br/>
 &nbsp;[-f|&#8211;format FORMAT[,FORMAT&#8230;]]<br/>
-&nbsp;[&#8211;separator SEPARATOR]<br/>
+&nbsp;[--separator SEPARATOR]<br/>
 &nbsp;[device-path&#8230;] <code>dmraid</code><br/>
-&nbsp;{-R| &#8211;rebuild}<br/>
+&nbsp;{-R| --rebuild}<br/>
 &nbsp;RAID-set<br/>
 &nbsp;[device-path]<br/>
 &nbsp;[-u|&#8211;update_defer] <code>dmraid</code><br/>
-&nbsp;{-x| &#8211;remove}<br/>
+&nbsp;{-x| --remove}<br/>
 &nbsp;[RAID-set] <code>dmraid</code><br/>
-&nbsp;-f FORMAT-handler {-C| &#8211;create} set<br/>
+&nbsp;-f FORMAT-handler {-C| --create} set<br/>
 &nbsp;&#8211;type raidlevel<br/>
-&nbsp;[&#8211;size setsize &#8211;str[ide]&nbsp;stridesize]&nbsp;<br/>
+&nbsp;[--size setsize --str[ide]&nbsp;stridesize]&nbsp;<br/>
 &nbsp;&#8211;disk&nbsp;&quot;device-path, device-path&nbsp;[, device-path &#8230;]&quot; <code>dmraid</code> [ -f|&#8211;format FORMAT-handler] -S|&#8211;spare [RAID-set] -M|&#8211;media &quot;device-path&quot; <code>dmraid</code><br/>
 &nbsp;{-r|&#8211;raid_devices}<br/>
 &nbsp;[-c|&#8211;display_columns][FIELD[,FIELD&#8230;]]&#8230;<br/>
 &nbsp;[-d|&#8211;debug]&#8230;&nbsp;[-v|&#8211;verbose]&#8230;&nbsp;[-i|&#8211;ignorelocking]<br/>
 &nbsp;[-D|&#8211;dump_metadata]<br/>
 &nbsp;[-f|&#8211;format FORMAT[,FORMAT&#8230;]]<br/>
-&nbsp;[&#8211;separator SEPARATOR]<br/>
+&nbsp;[--separator SEPARATOR]<br/>
 &nbsp;[device-path&#8230;] <code>dmraid</code><br/>
 &nbsp;{-r|&#8211;raid_devices}<br/>
 &nbsp;[-d|&#8211;debug]&#8230;&nbsp;[-v|&#8211;verbose]&#8230;&nbsp;[-i|&#8211;ignorelocking]<br/>
 &nbsp;[-E|&#8211;erase_metadata]<br/>
 &nbsp;[-f|&#8211;format FORMAT[,FORMAT&#8230;]]<br/>
-&nbsp;[&#8211;separator SEPARATOR]<br/>
+&nbsp;[--separator SEPARATOR]<br/>
 &nbsp;[device-path&#8230;] <code>dmraid</code><br/>
 &nbsp;{-s|&#8211;sets}&#8230;[a|i|active|inactive]<br/>
 &nbsp;[-c|&#8211;display_columns][FIELD[,FIELD&#8230;]]&#8230;<br/>
 &nbsp;[-d|&#8211;debug]&#8230;&nbsp;[-v|&#8211;verbose]&#8230;&nbsp;[-i|&#8211;ignorelocking]<br/>
 &nbsp;[-f|&#8211;format FORMAT[,FORMAT&#8230;]]<br/>
 &nbsp;[-g|&#8211;display_group]<br/>
-&nbsp;[&#8211;separator SEPARATOR]<br/>
+&nbsp;[--separator SEPARATOR]<br/>
 &nbsp;[RAID-set&#8230;] <code>dmraid</code><br/>
 &nbsp;{-V/&#8211;version} </p>
 <h2>Description</h2>
 <p>dmraid discovers block and software RAID devices (e.g., ATARAID) by using multiple different metadata format handlers which support various formats (e.g., Highpoint 37x series). It offers activating RAID sets made up by 2 or more discovered RAID devices, display properties of devices and sets (see option <code>-l</code> for supported metadata formats). Block device access to activated RAID sets occurs via device-mapper nodes /dev/mapper/RaidSetName. RaidSetName starts with the format name (see <code>-l</code> option) which can be used to access all RAID sets of a specific format easily with certain options (e.g., <code>-a</code> below).</p>
 <h3>Options</h3>
 <dl>
-<dt><i>-a, &#8211;activate {y|n} [RAID set&#8230;]</i></dt>
+<dt><i>-a, --activate {y|n} [RAID set&#8230;]</i></dt>
 <dd>Activates or deactivates all or particular software RAID set. In case metadata format handlers are chosen with <code>-f</code> , only RAID sets with such format(s) can be activated or deactivated. Useful if devices have multiple metadata signatures. When activating RAID sets, <code>-p</code> disables the activation of partitions on them, and <code>-Z</code> will make dmraid tell the kernel to remove the partitions from the disks underlying the set, i.e. if sda is part of the set, remove sda1, sda2, etc. This prevents applications from directly accessiong the disks bypassing dmraid. RAID set names given on command line don&#8217;t need to be fully specified (e.g., &quot;dmraid -ay sil&quot; would activate all discovered Silicon Image Medley RAID sets). Option <code>-u</code> defers metadata update in case of rebuild is triggered parallelly with activation. Avoids metadata update to &quot;OK&quot; state if volume is not registered to the event monitoring. Useful if volume is activating at early stage of booting process when registration to the event monitoring is impossible.</dd>
 <dt><i>{-b|&#8211;block_devices} [device-path&#8230;]</i></dt>
 <dd>List all or particular discovered block devices with their properties (size, serial number). Add <code>-c</code> to display block device names only and <code>-cc</code> for CSV column output of block device properties. See description of <code>-c</code> below for FIELD identifiers.</dd>
@@ -99,7 +99,7 @@ description: "dmraid – discover, configure and activate software (ATA)RAID"
 <dd>Display metadata in native, vendor-specific format. In case a metadata format handler is chosen with <code>-f</code> only RAID devices with such format will be displayed in native format. If device-path(s) is/are given on the command line, native metadata output is restricted to those listed.</dd>
 <dt><i>[{-P|&#8211;partchar} CHAR]</i></dt>
 <dd>Use CHAR as the separator between the device name and the partition number.</dd>
-<dt><i>{-R| &#8211;rebuild} RAID-set [device-path]</i></dt>
+<dt><i>{-R| --rebuild} RAID-set [device-path]</i></dt>
 <dd>Rebuild raid array after a drive has failed and a new drive is added. For Intel chipset based systems, there are two methods in which a new drive is added to the system. Option <code>-u</code> defers metadata update in case of rebuild is triggered. Avoids metadata update to &quot;OK&quot; state if volume is not registered to the event monitoring. 1. Using OROM to identify a new drive<br/>
 &nbsp;During system reboot, enter OROM and mark the new drive as the rebuild drive.&nbsp;&nbsp;<br/>
 &nbsp;After booting to the OS, use the dmraid command to rebuild.<br/>
@@ -110,16 +110,16 @@ description: "dmraid – discover, configure and activate software (ATA)RAID"
 &nbsp;Example: dmraid -R raid_set</dd>
 <dt><i>{-x|&#8211;remove} [RAID-set]</i></dt>
 <dd>Delete one or all existing software RAID devices from the metadata.</dd>
-<dt><i>-f FORMAT-handler {-C|&#8211;create} &#8211;type raidlevel [&#8211;size=setsize &#8211;strip stripsize] &#8211;disk[s] device-path, device-path [,device-path]</i></dt>
+<dt><i>-f FORMAT-handler {-C|&#8211;create} --type raidlevel [--size=setsize --strip stripsize] --disk[s] device-path, device-path [,device-path]</i></dt>
 <dd>Delete one or all existing Configure a software RAID device and store the configuration data in a group of hard drive devices consisting of this array. This command requires the following options: -f FORMAT-handler<br/>
  <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>metadata format (see &quot;dmraid -l&quot;)</dd>
-<p> &#8211;type digit[digit&#8230;]<br/>
+<p> --type digit[digit&#8230;]<br/>
  <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>specify the raid level of the software RAID set. </p>
 <p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>0: raid0</p>
 <p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>1: raid1</p>
 <p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>5: raid5</p>
 <p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>01: raid01 (isw raid10)</p>
-<p> &#8211;size: [digits[k|K|m|M|g|G][b|B]]<br/>
+<p> --size: [digits[k|K|m|M|g|G][b|B]]<br/>
  <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>specify the size of the RAID set.The number is an integer followed by [kKmMgG] and/or [bB].</p>
 <p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>b: byte (default)</p>
 <p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>B: block (512 bytes)</p>
@@ -127,15 +127,15 @@ description: "dmraid – discover, configure and activate software (ATA)RAID"
 <p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>m or M: on the base of 1024*1024</p>
 <p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>g or G: on the base of 1024*1024*1024</p>
 <p> If this option is missing, it&#8217;s set to the default value pre-configured by the vendor. Note that different vendors may apply different constraints on the granularity of the size or the minimal value.<br/>
- &#8211;strip: [digits[k|K|m|M|g|G][b|B]]<br/>
+ --strip: [digits[k|K|m|M|g|G][b|B]]<br/>
  <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>specify the strip size of a RAID1, RAID5, and RAID10 RAID set (as above)</p>
-<p> &#8211;disk: device-path[{,| }device-path&#8230;]<br/>
+<p> --disk: device-path[{,| }device-path&#8230;]<br/>
  <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>specify the array of the hard drives, e.g. /dev/sda.</p>
 <dt><i>-f FORMAT-handler -S -M device-path</i></dt>
 <dd><i>-S -M device-path</i> This command adds hot spare support for one or more RAID sets. 1. When used with a format handler, which supports hot spare sets (e.g. isw), a hot spare is marked to be used when rebuilding any RAID set of that format. 2. When used when specifying a RAID set, the drive is added to that RAID set and will be used only to rebuild that set. Note: If the specified name does not match an existing RAID-set, a set with the new name will be created.</dd>
 <dt><i>{-r|&#8211;raid_devices} [device-path&#8230;]</i></dt>
 <dd>List all discovered RAID devices with format, RAID level, sectors used and data offset into the device. In case a metadata format handler is chosen with <code>-f</code> , only RAID devices with such format can be discovered. Useful if devices have multiple metadata signatures. If <code>-D</code> is added to <code>-r</code> the RAID metadata gets dumped into a subdirectory named dmraid.format_name (e.g. format_name = isw) in files named devicename.dat. The byte offset where the metadata is located on the device is written into files named devicename.offset and the size of the device in sectors into files named devicename.size. If <code>-E</code> is added to <code>-r</code> the RAID metadata on the devices gets conditionally erased. Useful to erase old metadata after new one of different type has been stored on a device in order to avoid discovering both. If you enter <code>-E</code> option <code>-D</code> will be enforced in order to have a fallback in case the wrong metadata got erased. Manual copying back onto the device is needed to recover from erasing the wrong metadata using the dumped files devicename_formatname.dat and devicename_formatname.offset. Eg, to restore all *.dat files in the working directory to the respective devices:  If device-path(s) is/are given on the command line, the above actions are restricted to those listed. Add <code>-c</code> to display RAID device names only and <code>-cc</code> for CSV column output of RAID device properties. See description of <code>-c</code> above for FIELD identifiers.</dd>
-<dt><i>&#8211;separator SEPARATOR</i></dt>
+<dt><i>--separator SEPARATOR</i></dt>
 <dd>Use SEPARATOR as a delimiter for all options taking or displaying lists.</dd>
 <dt><i>-s&#8230; [a|i] [RAID-set&#8230;]</i></dt>
 <dd>Display properties of RAID sets. Multiple RAID set names can be given on the command line which don&#8217;t need to be fully specified (e.g., &quot;dmraid -s hpt&quot; would display all discovered Highpoint RAID sets). Enter <code>-s</code> twice to display RAID subsets too. Add <code>-c</code> to display names of RAID sets only, <code>-cc</code> for CSV column output of RAID set properties and <code>-ccc</code> for inclusion of block devices in the listing. Doesn&#8217;t imply <code>-s -s</code> to show RAID subsets (implied for group sets, e.g. isw). Add <code>-g</code> to include information about group RAID sets (as with Intel Software RAID) in the listing. See description of <code>-c</code> above for FIELD identifiers. Note: Size is given in sectors (not bytes).</dd>
@@ -187,7 +187,7 @@ description: "dmraid – discover, configure and activate software (ATA)RAID"
  &quot;dmraid -s -ccs hpt45&quot; displays properties in column format of all sets and subsets with hpt45* format, e.g.:<br/>
  hpt45x_chidjhaiaa,640345856,128,raid10,ok,4,0<br/>
  hpt45x_chidjhaiaa-a,640345856,128,stripe,ok,2,0<br/>
- hpt45x_chidjhaiaa-b,640345856,128,stripe,ok,2,0 &quot;dmraid -r &#8211;sep : -cpath:size&quot; display paths and sizes in sectors for RAID devices in column format using &#8216;:&#8217; as a delimiter, e.g.:<br/>
+ hpt45x_chidjhaiaa-b,640345856,128,stripe,ok,2,0 &quot;dmraid -r --sep : -cpath:size&quot; display paths and sizes in sectors for RAID devices in column format using &#8216;:&#8217; as a delimiter, e.g.:<br/>
  /dev/dm-8:320173055<br/>
  /dev/dm-12:320173055<br/>
  /dev/dm-22:320173055<br/>
@@ -201,7 +201,7 @@ description: "dmraid – discover, configure and activate software (ATA)RAID"
  /dev/dm-54:390624896<br/>
  /dev/dm-58:390624896<br/>
  /dev/dm-62:390624896<br/>
- /dev/dm-66:390624896 &quot;dmraid -f isw -C Raid0 &#8211;type 0 &#8211;strip 8k &#8211;size 20g &#8211;disk &quot;/dev/sdb /dev/sdc&quot;&quot; creates an ISW volume with a name of &quot;Raid0&quot;, 20Gig bytes in total, and 8kilo bytes strip size on two disks. &quot;dmraid -f isw -C Test0 &#8211;type 0 &#8211;disk &quot;/dev/sdd /dev/sde&quot;&quot; creates an ISW volume with the default size and strip size. &quot;dmraid -f isw -C Test10 &#8211;type 01 &#8211;strip 128B &#8211;disk &quot;/dev/sda /dev/sdb /dev/sdc /dev/sdd&quot; creates a stacked RAID device, RAID10 (isw format), with a name of &quot;Test10&quot;, 128 blocks (512bytes) strip size , and the default volume size on 4 disks. &quot;dmraid -f isw -S -M /dev/sde&quot; marks the device /dev/sde as a hot spare for rebuild &quot;dmraid -R isw_djaggchdde_RAID1 /dev/sde&quot; starts rebuild of the RAID volume on device /dev/sde </p>
+ /dev/dm-66:390624896 &quot;dmraid -f isw -C Raid0 --type 0 --strip 8k --size 20g --disk &quot;/dev/sdb /dev/sdc&quot;&quot; creates an ISW volume with a name of &quot;Raid0&quot;, 20Gig bytes in total, and 8kilo bytes strip size on two disks. &quot;dmraid -f isw -C Test0 --type 0 --disk &quot;/dev/sdd /dev/sde&quot;&quot; creates an ISW volume with the default size and strip size. &quot;dmraid -f isw -C Test10 --type 01 --strip 128B --disk &quot;/dev/sda /dev/sdb /dev/sdc /dev/sdd&quot; creates a stacked RAID device, RAID10 (isw format), with a name of &quot;Test10&quot;, 128 blocks (512bytes) strip size , and the default volume size on 4 disks. &quot;dmraid -f isw -S -M /dev/sde&quot; marks the device /dev/sde as a hot spare for rebuild &quot;dmraid -R isw_djaggchdde_RAID1 /dev/sde&quot; starts rebuild of the RAID volume on device /dev/sde </p>
 <h2>Diagnostics</h2>
 <p>dmraid returns an exit code of 0 for success or 1 for error.</p>
 <h2>Author</h2>

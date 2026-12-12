@@ -24,7 +24,7 @@ description: "dir – list directory contents"
 <dt><code>-b</code>, <code>--escape</code></dt>
 <dd> print C-style escapes for nongraphic characters</dd>
 <dt><code>--block-size</code>=<i>SIZE</i></dt>
-<dd> with <code>-l</code>, scale sizes by SIZE when printing them; e.g., &#8216;&#8211;block-size=M&#8217;; see SIZE format below</dd>
+<dd> with <code>-l</code>, scale sizes by SIZE when printing them; e.g., &#8216;--block-size=M&#8217;; see SIZE format below</dd>
 <dt><code>-B</code>, <code>--ignore-backups</code></dt>
 <dd> do not list implied entries ending with ~</dd>
 <dt><code>-c</code></dt>

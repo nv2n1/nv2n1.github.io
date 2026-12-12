@@ -374,7 +374,7 @@ From : s - S1 t - T1-- -- -- = -- -- --S2 - S1 T2 - T1 T2 - T1 S2 *T1 - S1 *T2 t
 <dl>
 <dd>
 For cases 2 and 3, the sensor chip input network looks like : Vs o&#8211; &#8212; /\/\/ &#8212; -o&#8211; &#8212; &#8212; &#8212; &#8212; &#8212; -o Vin R1 |<br/>
-                       o&#8211; /\/\/ &#8211;o Vref R2
+                       o&#8211; /\/\/ --o Vref R2
 </dd></dl>
 <dl>
 <dt>where,</dt>

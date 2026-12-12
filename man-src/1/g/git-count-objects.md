@@ -16,7 +16,7 @@ git count - objects[-v][-H | --human - readable]
 <h2>DESCRIPTION</h2>
 <p> This counts the number of unpacked object files and disk space consumed by them, to help you decide when it is a good time to repack.</p>
 <h2>OPTIONS</h2>
-<p> -v, &#8211;verbose</p>
+<p> -v, --verbose</p>
 <dl>
 <dd> Report in more detail: </dd>
 <p> count: the number of loose objects </p>
@@ -27,7 +27,7 @@ git count - objects[-v][-H | --human - readable]
 <p> garbage: the number of files in object database that are neither valid loose objects nor valid packs </p>
 <p> size-garbage: disk space consumed by garbage files, in KiB (unless -H is specified) </p>
 <p> alternate: absolute path of alternate object databases; may appear multiple times, one line per path. Note that if the path contains non-printable characters, it may be surrounded by double-quotes and contain C-style backslashed escape sequences.</dl>
-<p> -H, &#8211;human-readable</p>
+<p> -H, --human-readable</p>
 <dl>
 <dd> Print sizes in human readable format</dd></dl>
 <h2>GIT</h2>

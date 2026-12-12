@@ -13,12 +13,12 @@ description: "qdrouterd – dispatch router"
 <h2>Description</h2>
 <p>The Qpid Dispatch router (qdrouterd) is a network daemon that directs AMQP 1.0 messages between endpoints, such as messaging clients and servers.</p>
 <h2>Options</h2>
-<p>-c, &#8211;config=PATH (/etc/qpid-dispatch/qdrouterd.conf) : Load configuration from file at PATH </p>
-<p> -I, &#8211;include=PATH (/usr/lib/qpid-dispatch/python) : Location of Dispatch&#8217;s Python library </p>
-<p> -d, &#8211;daemon : Run process as a SysV-style daemon </p>
-<p> -P, &#8211;pidfile : If daemon, the file for the stored daemon pid </p>
-<p> -U, &#8211;user : If daemon, the username to run as </p>
-<p> -h, &#8211;help : Print this help</p>
+<p>-c, --config=PATH (/etc/qpid-dispatch/qdrouterd.conf) : Load configuration from file at PATH </p>
+<p> -I, --include=PATH (/usr/lib/qpid-dispatch/python) : Location of Dispatch&#8217;s Python library </p>
+<p> -d, --daemon : Run process as a SysV-style daemon </p>
+<p> -P, --pidfile : If daemon, the file for the stored daemon pid </p>
+<p> -U, --user : If daemon, the username to run as </p>
+<p> -h, --help : Print this help</p>
 <h2>Files</h2>
 <dl>
 <dt><code>/etc/qdrouterd.conf</code></dt>

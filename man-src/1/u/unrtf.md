@@ -18,28 +18,28 @@ description: "UnRTF – converts document in RTF format to other formats"
 <p> Code page conversion is performed with the iconv(3) package.</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt>&#8211;nopict</dt>
+<dt>--nopict</dt>
 <dd> disables the automatic storing of embedded pictures to the current directory.</dd>
-<dt>&#8211;noremap</dt>
+<dt>--noremap</dt>
 <dd> disables charset conversion (currently only works for 8-bit charsets).</dd>
-<dt>&#8211;html</dt>
+<dt>--html</dt>
 <dd> selects HTML output (default).</dd>
-<dt>&#8211;rtf</dt>
+<dt>--rtf</dt>
 <dd> selects RTF output. The resulting output will often be much smaller than the input.</dd>
-<dt>&#8211;text</dt>
+<dt>--text</dt>
 <dd> selects plain ASCII text output.</dd>
-<dt>&#8211;vt</dt>
+<dt>--vt</dt>
 <dd> selects text output with VT100 escape codes.</dd>
-<dt>&#8211;latex</dt>
+<dt>--latex</dt>
 <dd> selects output of a LaTeX document.</dd>
-<dt>&#8211;verbose</dt>
+<dt>--verbose</dt>
 <dd> prints additional information.</dd>
-<dt>&#8211;quiet</dt>
+<dt>--quiet</dt>
 <dd> suppress output of leading comments</dd>
-<dt>&#8211;version</dt>
+<dt>--version</dt>
 <dd> prints the program version.</dd>
 <dt>-t tags_file</dt>
-<dd> specifies the tags output configuration file to be used. The command &quot;unrtf -t html&quot; is functionally identical to &quot;unrtf &#8211;html&quot;. The configuration files are a simple format. To change the behaviour of unrtf, a local copy of a system configuration file can be be made and edited. The most complete configuration file and hence the best starting point is /usr/share/unrtf/html.conf.</dd>
+<dd> specifies the tags output configuration file to be used. The command &quot;unrtf -t html&quot; is functionally identical to &quot;unrtf --html&quot;. The configuration files are a simple format. To change the behaviour of unrtf, a local copy of a system configuration file can be be made and edited. The most complete configuration file and hence the best starting point is /usr/share/unrtf/html.conf.</dd>
 <dt>-P config_search_path</dt>
 <dd> specifies the directories in which the configuration file for the specified format will be sought. The path can be provided as a single directory or a list of colon separated directories. The default is /usr/share/unrtf where distributed output configuration files are installed.</dd></dl>
 <h2>FILES</h2>

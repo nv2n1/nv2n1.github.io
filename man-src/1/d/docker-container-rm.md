@@ -47,7 +47,7 @@ hello
 $ docker container rm -v hello
 </pre>
 </dd></dl>
-<p> In this example, the volume for /foo will remain in tact, but the volume for /bar will be removed. The same behavior holds for volumes inherited with &#8211;volumes-from. </p>
+<p> In this example, the volume for /foo will remain in tact, but the volume for /bar will be removed. The same behavior holds for volumes inherited with --volumes-from. </p>
 <h2>OPTIONS</h2>
 <p> <code>-f</code>, <code>--force</code>[=false] <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>Force the removal of a running container (uses SIGKILL)</p>
 <p> <code>-h</code>, <code>--help</code>[=false] <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>help for rm</p>

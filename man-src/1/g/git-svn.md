@@ -15,59 +15,59 @@ git svn&lt;command&gt;[options][arguments]
 </code></pre>
 <h2>DESCRIPTION</h2>
 <p> <i>git svn</i> is a simple conduit for changesets between Subversion and Git. It provides a bidirectional flow of changes between a Subversion and a Git repository. </p>
-<p> <i>git svn</i> can track a standard Subversion repository, following the common &quot;trunk/branches/tags&quot; layout, with the &#8211;stdlayout option. It can also follow branches and tags in any layout with the -T/-t/-b options (see options to <i>init</i> below, and also the <i>clone</i> command). </p>
+<p> <i>git svn</i> can track a standard Subversion repository, following the common &quot;trunk/branches/tags&quot; layout, with the --stdlayout option. It can also follow branches and tags in any layout with the -T/-t/-b options (see options to <i>init</i> below, and also the <i>clone</i> command). </p>
 <p> Once tracking a Subversion repository (with any of the above methods), the Git repository can be updated from Subversion by the <i>fetch</i> command and Subversion updated from Git by the <i>dcommit</i> command.</p>
 <h2>COMMANDS</h2>
 <p> <i>init</i></p>
 <dl>
 <dd> Initializes an empty Git repository with additional metadata directories for <i>git svn</i>. The Subversion URL may be specified as a command-line argument, or as full URL arguments to -T/-t/-b. Optionally, the target directory to operate on can be specified as a second argument. Normally this command initializes the current directory. </dd>
-<p> -T&lt;trunk_subdir&gt;, &#8211;trunk=&lt;trunk_subdir&gt;, -t&lt;tags_subdir&gt;, &#8211;tags=&lt;tags_subdir&gt;, -b&lt;branches_subdir&gt;, &#8211;branches=&lt;branches_subdir&gt;, -s, &#8211;stdlayout</p>
+<p> -T&lt;trunk_subdir&gt;, --trunk=&lt;trunk_subdir&gt;, -t&lt;tags_subdir&gt;, --tags=&lt;tags_subdir&gt;, -b&lt;branches_subdir&gt;, --branches=&lt;branches_subdir&gt;, -s, --stdlayout</p>
 <dl>
-<dd> These are optional command-line options for init. Each of these flags can point to a relative repository path (&#8211;tags=project/tags) or a full url (&#8211;tags=<a rel="nofollow" href="https://foo.org/project/tags">https://foo.org/project/tags</a>). You can specify more than one &#8211;tags and/or &#8211;branches options, in case your Subversion repository places tags or branches under multiple paths. The option &#8211;stdlayout is a shorthand way of setting trunk,tags,branches as the relative paths, which is the Subversion default. If any of the other options are given as well, they take precedence.</dd></dl>
-<p> &#8211;no-metadata</p>
+<dd> These are optional command-line options for init. Each of these flags can point to a relative repository path (--tags=project/tags) or a full url (--tags=<a rel="nofollow" href="https://foo.org/project/tags">https://foo.org/project/tags</a>). You can specify more than one --tags and/or --branches options, in case your Subversion repository places tags or branches under multiple paths. The option --stdlayout is a shorthand way of setting trunk,tags,branches as the relative paths, which is the Subversion default. If any of the other options are given as well, they take precedence.</dd></dl>
+<p> --no-metadata</p>
 <dl>
 <dd> Set the <i>noMetadata</i> option in the [svn-remote] config. This option is not recommended, please read the <i>svn.noMetadata</i> section of this manpage before using this option.</dd></dl>
-<p> &#8211;use-svm-props</p>
+<p> --use-svm-props</p>
 <dl>
 <dd> Set the <i>useSvmProps</i> option in the [svn-remote] config.</dd></dl>
-<p> &#8211;use-svnsync-props</p>
+<p> --use-svnsync-props</p>
 <dl>
 <dd> Set the <i>useSvnsyncProps</i> option in the [svn-remote] config.</dd></dl>
-<p> &#8211;rewrite-root=&lt;URL&gt;</p>
+<p> --rewrite-root=&lt;URL&gt;</p>
 <dl>
 <dd> Set the <i>rewriteRoot</i> option in the [svn-remote] config.</dd></dl>
-<p> &#8211;rewrite-uuid=&lt;UUID&gt;</p>
+<p> --rewrite-uuid=&lt;UUID&gt;</p>
 <dl>
 <dd> Set the <i>rewriteUUID</i> option in the [svn-remote] config.</dd></dl>
-<p> &#8211;username=&lt;user&gt;</p>
+<p> --username=&lt;user&gt;</p>
 <dl>
 <dd> For transports that SVN handles authentication for (http, https, and plain svn), specify the username. For other transports (eg svn+<a href="ssh://">ssh://</a>), you must include the username in the URL, eg svn+<a href="ssh://foo@svn.bar.com/project">ssh://foo@svn.bar.com/project</a></dd></dl>
-<p> &#8211;prefix=&lt;prefix&gt;</p>
+<p> --prefix=&lt;prefix&gt;</p>
 <dl>
-<dd> This allows one to specify a prefix which is prepended to the names of remotes if trunk/branches/tags are specified. The prefix does not automatically include a trailing slash, so be sure you include one in the argument if that is what you want. If &#8211;branches/-b is specified, the prefix must include a trailing slash. Setting a prefix is useful if you wish to track multiple projects that share a common repository.</dd></dl>
-<p> &#8211;ignore-paths=&lt;regex&gt;</p>
+<dd> This allows one to specify a prefix which is prepended to the names of remotes if trunk/branches/tags are specified. The prefix does not automatically include a trailing slash, so be sure you include one in the argument if that is what you want. If --branches/-b is specified, the prefix must include a trailing slash. Setting a prefix is useful if you wish to track multiple projects that share a common repository.</dd></dl>
+<p> --ignore-paths=&lt;regex&gt;</p>
 <dl>
-<dd> When passed to <i>init</i> or <i>clone</i> this regular expression will be preserved as a config key. See <i>fetch</i> for a description of <i>&#8211;ignore-paths</i>.</dd></dl>
-<p> &#8211;include-paths=&lt;regex&gt;</p>
+<dd> When passed to <i>init</i> or <i>clone</i> this regular expression will be preserved as a config key. See <i>fetch</i> for a description of <i>--ignore-paths</i>.</dd></dl>
+<p> --include-paths=&lt;regex&gt;</p>
 <dl>
-<dd> When passed to <i>init</i> or <i>clone</i> this regular expression will be preserved as a config key. See <i>fetch</i> for a description of <i>&#8211;include-paths</i>.</dd></dl>
-<p> &#8211;no-minimize-url</p>
+<dd> When passed to <i>init</i> or <i>clone</i> this regular expression will be preserved as a config key. See <i>fetch</i> for a description of <i>--include-paths</i>.</dd></dl>
+<p> --no-minimize-url</p>
 <dl>
-<dd> When tracking multiple directories (using &#8211;stdlayout, &#8211;branches, or &#8211;tags options), git svn will attempt to connect to the root (or highest allowed level) of the Subversion repository. This default allows better tracking of history if entire projects are moved within a repository, but may cause issues on repositories where read access restrictions are in place. Passing <i>&#8211;no-minimize-url</i> will allow git svn to accept URLs as-is without attempting to connect to a higher level directory. This option is off by default when only one URL/branch is tracked (it would do little good).</dd></dl>
+<dd> When tracking multiple directories (using --stdlayout, --branches, or --tags options), git svn will attempt to connect to the root (or highest allowed level) of the Subversion repository. This default allows better tracking of history if entire projects are moved within a repository, but may cause issues on repositories where read access restrictions are in place. Passing <i>--no-minimize-url</i> will allow git svn to accept URLs as-is without attempting to connect to a higher level directory. This option is off by default when only one URL/branch is tracked (it would do little good).</dd></dl>
 </dl>
 <p> <i>fetch</i></p>
 <dl>
 <dd> Fetch unfetched revisions from the Subversion remote we are tracking. The name of the [svn-remote &quot;&#8230;&quot;] section in the .git/config file may be specified as an optional command-line argument. </dd>
-<p> &#8211;localtime</p>
+<p> --localtime</p>
 <dl>
-<dd> Store Git commit times in the local timezone instead of UTC. This makes <i>git log</i> (even without &#8211;date=local) show the same times that svn log would in the local timezone. </dd>
+<dd> Store Git commit times in the local timezone instead of UTC. This makes <i>git log</i> (even without --date=local) show the same times that svn log would in the local timezone. </dd>
 <p> This doesn&#8217;t interfere with interoperating with the Subversion repository you cloned from, but if you wish for your local Git repository to be able to interoperate with someone else&#8217;s local Git repository, either don&#8217;t use this option or you should both use it in the same local timezone.</dl>
-<p> &#8211;parent</p>
+<p> --parent</p>
 <dl>
 <dd> Fetch only from the SVN parent of the current HEAD.</dd></dl>
-<p> &#8211;ignore-paths=&lt;regex&gt;</p>
+<p> --ignore-paths=&lt;regex&gt;</p>
 <dl>
-<dd> This allows one to specify a Perl regular expression that will cause skipping of all matching paths from checkout from SVN. The <i>&#8211;ignore-paths</i> option should match for every <i>fetch</i> (including automatic fetches due to <i>clone</i>, <i>dcommit</i>, <i>rebase</i>, etc) on a given repository. </dd>
+<dd> This allows one to specify a Perl regular expression that will cause skipping of all matching paths from checkout from SVN. The <i>--ignore-paths</i> option should match for every <i>fetch</i> (including automatic fetches due to <i>clone</i>, <i>dcommit</i>, <i>rebase</i>, etc) on a given repository. </dd>
 <dl>
 <dd>
 <pre>
@@ -95,30 +95,30 @@ config key: svn-remote.&lt;name&gt;.ignore-paths
 </dd></dl>
 </dl>
 </dl>
-<p> &#8211;include-paths=&lt;regex&gt;</p>
+<p> --include-paths=&lt;regex&gt;</p>
 <dl>
-<dd> This allows one to specify a Perl regular expression that will cause the inclusion of only matching paths from checkout from SVN. The <i>&#8211;include-paths</i> option should match for every <i>fetch</i> (including automatic fetches due to <i>clone</i>, <i>dcommit</i>, <i>rebase</i>, etc) on a given repository. <i>&#8211;ignore-paths</i> takes precedence over <i>&#8211;include-paths</i>.</dd></dl>
-<p> &#8211;log-window-size=&lt;n&gt;</p>
+<dd> This allows one to specify a Perl regular expression that will cause the inclusion of only matching paths from checkout from SVN. The <i>--include-paths</i> option should match for every <i>fetch</i> (including automatic fetches due to <i>clone</i>, <i>dcommit</i>, <i>rebase</i>, etc) on a given repository. <i>--ignore-paths</i> takes precedence over <i>--include-paths</i>.</dd></dl>
+<p> --log-window-size=&lt;n&gt;</p>
 <dl>
 <dd> Fetch &lt;n&gt; log entries per request when scanning Subversion history. The default is 100. For very large Subversion repositories, larger values may be needed for <i>clone</i>/<i>fetch</i> to complete in reasonable time. But overly large values may lead to higher memory usage and request timeouts.</dd></dl>
 </dl>
 <p> <i>clone</i></p>
 <dl>
-<dd> Runs <i>init</i> and <i>fetch</i>. It will automatically create a directory based on the basename of the URL passed to it; or if a second argument is passed; it will create a directory and work within that. It accepts all arguments that the <i>init</i> and <i>fetch</i> commands accept; with the exception of <i>&#8211;fetch-all</i> and <i>&#8211;parent</i>. After a repository is cloned, the <i>fetch</i> command will be able to update revisions without affecting the working tree; and the <i>rebase</i> command will be able to update the working tree with the latest changes. </dd>
-<p> &#8211;preserve-empty-dirs</p>
+<dd> Runs <i>init</i> and <i>fetch</i>. It will automatically create a directory based on the basename of the URL passed to it; or if a second argument is passed; it will create a directory and work within that. It accepts all arguments that the <i>init</i> and <i>fetch</i> commands accept; with the exception of <i>--fetch-all</i> and <i>--parent</i>. After a repository is cloned, the <i>fetch</i> command will be able to update revisions without affecting the working tree; and the <i>rebase</i> command will be able to update the working tree with the latest changes. </dd>
+<p> --preserve-empty-dirs</p>
 <dl>
 <dd> Create a placeholder file in the local Git repository for each empty directory fetched from Subversion. This includes directories that become empty by removing all entries in the Subversion repository (but not the directory itself). The placeholder files are also tracked and removed when no longer necessary.</dd></dl>
-<p> &#8211;placeholder-filename=&lt;filename&gt;</p>
+<p> --placeholder-filename=&lt;filename&gt;</p>
 <dl>
-<dd> Set the name of placeholder files created by &#8211;preserve-empty-dirs. Default: &quot;.gitignore&quot;</dd></dl>
+<dd> Set the name of placeholder files created by --preserve-empty-dirs. Default: &quot;.gitignore&quot;</dd></dl>
 </dl>
 <p> <i>rebase</i></p>
 <dl>
 <dd> This fetches revisions from the SVN parent of the current HEAD and rebases the current (uncommitted to SVN) work against it. </dd>
 <p> This works similarly to svn update or <i>git pull</i> except that it preserves linear history with <i>git rebase</i> instead of <i>git merge</i> for ease of dcommitting with <i>git svn</i>. </p>
-<p> This accepts all options that <i>git svn fetch</i> and <i>git rebase</i> accept. However, <i>&#8211;fetch-all</i> only fetches from the current [svn-remote], and not all [svn-remote] definitions. </p>
+<p> This accepts all options that <i>git svn fetch</i> and <i>git rebase</i> accept. However, <i>--fetch-all</i> only fetches from the current [svn-remote], and not all [svn-remote] definitions. </p>
 <p> Like <i>git rebase</i>; this requires that the working tree be clean and have no uncommitted changes. </p>
-<p> -l, &#8211;local</p>
+<p> -l, --local</p>
 <dl>
 <dd> Do not fetch remotely; only run <i>git rebase</i> against the last fetched commit from the upstream SVN.</dd></dl>
 </dl>
@@ -127,10 +127,10 @@ config key: svn-remote.&lt;name&gt;.ignore-paths
 <dd> Commit each diff from the current branch directly to the SVN repository, and then rebase or reset (depending on whether or not there is a diff between SVN and head). This will create a revision in SVN for each commit in Git. </dd>
 <p> When an optional Git branch name (or a Git commit object name) is specified as an argument, the subcommand works on the specified branch, not on the current branch. </p>
 <p> Use of <i>dcommit</i> is preferred to <i>set-tree</i> (below). </p>
-<p> &#8211;no-rebase</p>
+<p> --no-rebase</p>
 <dl>
 <dd> After committing, do not rebase or reset.</dd></dl>
-<p> &#8211;commit-url &lt;URL&gt;</p>
+<p> --commit-url &lt;URL&gt;</p>
 <dl>
 <dd> Commit to this SVN URL (the full path). This is intended to allow existing <i>git svn</i> repositories created with one transport method (e.g. svn:// or http:// for anonymous read) to be reused if a user is later given access to an alternate transport method (e.g. svn+ssh:// or <a rel="nofollow" href="https://)">https://)</a> for commit. </dd>
 <dl>
@@ -141,9 +141,9 @@ config key: svn.commiturl (overwrites all svn-remote.&lt;name&gt;.commiturl opti
 </pre>
 </dd></dl>
 <p> Using this option for any other purpose (don&#8217;t ask) is very strongly discouraged.</dl>
-<p> &#8211;mergeinfo=&lt;mergeinfo&gt;</p>
+<p> --mergeinfo=&lt;mergeinfo&gt;</p>
 <dl>
-<dd> Add the given merge information during the dcommit (e.g. &#8211;mergeinfo=&quot;/branches/foo:1-10&quot;). All svn server versions can store this information (as a property), and svn clients starting from version 1.5 can make use of it. To specify merge information from multiple branches, use a single space character between the branches (&#8211;mergeinfo=&quot;/branches/foo:1-10 /branches/bar:3,5-6,8&quot;) </dd>
+<dd> Add the given merge information during the dcommit (e.g. --mergeinfo=&quot;/branches/foo:1-10&quot;). All svn server versions can store this information (as a property), and svn clients starting from version 1.5 can make use of it. To specify merge information from multiple branches, use a single space character between the branches (--mergeinfo=&quot;/branches/foo:1-10 /branches/bar:3,5-6,8&quot;) </dd>
 <dl>
 <dd>
 <pre>
@@ -151,22 +151,22 @@ config key: svn.pushmergeinfo
 </pre>
 </dd></dl>
 <p> This option will cause git-svn to attempt to automatically populate the svn:mergeinfo property in the SVN repository when possible. Currently, this can only be done when dcommitting non-fast-forward merges where all parents but the first have already been pushed into SVN.</dl>
-<p> &#8211;interactive</p>
+<p> --interactive</p>
 <dl>
 <dd> Ask the user to confirm that a patch set should actually be sent to SVN. For each patch, one may answer &quot;yes&quot; (accept this patch), &quot;no&quot; (discard this patch), &quot;all&quot; (accept all patches), or &quot;quit&quot;. <i>git svn dcommit</i> returns immediately if answer if &quot;no&quot; or &quot;quit&quot;, without committing anything to SVN.</dd></dl>
 </dl>
 <p> <i>branch</i></p>
 <dl>
 <dd> Create a branch in the SVN repository. </dd>
-<p> -m, &#8211;message</p>
+<p> -m, --message</p>
 <dl>
 <dd> Allows to specify the commit message.</dd></dl>
-<p> -t, &#8211;tag</p>
+<p> -t, --tag</p>
 <dl>
 <dd> Create a tag by using the tags_subdir instead of the branches_subdir specified during git svn init.</dd></dl>
-<p> -d&lt;path&gt;, &#8211;destination=&lt;path&gt;</p>
+<p> -d&lt;path&gt;, --destination=&lt;path&gt;</p>
 <dl>
-<dd> If more than one &#8211;branches (or &#8211;tags) option was given to the <i>init</i> or <i>clone</i> command, you must provide the location of the branch (or tag) you wish to create in the SVN repository. &lt;path&gt; specifies which path to use to create the branch or tag and should match the pattern on the left-hand side of one of the configured branches or tags refspecs. You can see these refspecs with the commands </dd>
+<dd> If more than one --branches (or --tags) option was given to the <i>init</i> or <i>clone</i> command, you must provide the location of the branch (or tag) you wish to create in the SVN repository. &lt;path&gt; specifies which path to use to create the branch or tag and should match the pattern on the left-hand side of one of the configured branches or tags refspecs. You can see these refspecs with the commands </dd>
 <dl>
 <dd>
 <pre>
@@ -175,10 +175,10 @@ git config --get-all svn-remote.&lt;name&gt;.tags
 </pre>
 </dd></dl>
 <p> where &lt;name&gt; is the name of the SVN repository as specified by the -R option to <i>init</i> (or &quot;svn&quot; by default).</dl>
-<p> &#8211;username</p>
+<p> --username</p>
 <dl>
 <dd> Specify the SVN username to perform the commit as. This option overrides the <i>username</i> configuration property.</dd></dl>
-<p> &#8211;commit-url</p>
+<p> --commit-url</p>
 <dl>
 <dd> Use the specified URL to connect to the destination Subversion repository. This is useful in cases where the source SVN repository is read-only. This option overrides configuration property <i>commiturl</i>. </dd>
 <dl>
@@ -188,9 +188,9 @@ git config --get-all svn-remote.&lt;name&gt;.commiturl
 </pre>
 </dd></dl>
 </dl>
-<p> &#8211;parents</p>
+<p> --parents</p>
 <dl>
-<dd> Create parent folders. This parameter is equivalent to the parameter &#8211;parents on svn cp commands and is useful for non-standard repository layouts.</dd></dl>
+<dd> Create parent folders. This parameter is equivalent to the parameter --parents on svn cp commands and is useful for non-standard repository layouts.</dd></dl>
 </dl>
 <p> <i>tag</i></p>
 <dl>
@@ -199,25 +199,25 @@ git config --get-all svn-remote.&lt;name&gt;.commiturl
 <dl>
 <dd> This should make it easy to look up svn log messages when svn users refer to -r/&#8211;revision numbers. </dd>
 <p> The following features from &#8216;svn log&#8217; are supported: </p>
-<p> -r &lt;n&gt;[:&lt;n&gt;], &#8211;revision=&lt;n&gt;[:&lt;n&gt;]</p>
+<p> -r &lt;n&gt;[:&lt;n&gt;], --revision=&lt;n&gt;[:&lt;n&gt;]</p>
 <dl>
 <dd> is supported, non-numeric args are not: HEAD, NEXT, BASE, PREV, etc &#8230;</dd></dl>
-<p> -v, &#8211;verbose</p>
+<p> -v, --verbose</p>
 <dl>
-<dd> it&#8217;s not completely compatible with the &#8211;verbose output in svn log, but reasonably close.</dd></dl>
-<p> &#8211;limit=&lt;n&gt;</p>
+<dd> it&#8217;s not completely compatible with the --verbose output in svn log, but reasonably close.</dd></dl>
+<p> --limit=&lt;n&gt;</p>
 <dl>
-<dd> is NOT the same as &#8211;max-count, doesn&#8217;t count merged/excluded commits</dd></dl>
-<p> &#8211;incremental</p>
+<dd> is NOT the same as --max-count, doesn&#8217;t count merged/excluded commits</dd></dl>
+<p> --incremental</p>
 <dl>
 <dd> supported</dd></dl>
 <p> New features: </p>
-<p> &#8211;show-commit</p>
+<p> --show-commit</p>
 <dl>
 <dd> shows the Git commit sha1, as well</dd></dl>
-<p> &#8211;oneline</p>
+<p> --oneline</p>
 <dl>
-<dd> our version of &#8211;pretty=oneline</dd></dl>
+<dd> our version of --pretty=oneline</dd></dl>
 <dl>
 <dd>
   <code>Note</code> <br/>
@@ -227,17 +227,17 @@ git config --get-all svn-remote.&lt;name&gt;.commiturl
 <p> <i>blame</i></p>
 <dl>
 <dd> Show what revision and author last modified each line of a file. The output of this mode is format-compatible with the output of &#8216;svn blame&#8217; by default. Like the SVN blame command, local uncommitted changes in the working tree are ignored; the version of the file in the HEAD revision is annotated. Unknown arguments are passed directly to <i>git blame</i>. </dd>
-<p> &#8211;git-format</p>
+<p> --git-format</p>
 <dl>
 <dd> Produce output in the same format as <i>git blame</i>, but with SVN revision numbers instead of Git commit hashes. In this mode, changes that haven&#8217;t been committed to SVN (including local working-copy edits) are shown as revision 0.</dd></dl>
 </dl>
 <p> <i>find-rev</i></p>
 <dl>
 <dd> When given an SVN revision number of the form <i>rN</i>, returns the corresponding Git commit hash (this can optionally be followed by a tree-ish to specify which branch should be searched). When given a tree-ish, returns the corresponding SVN revision number. </dd>
-<p> &#8211;before</p>
+<p> --before</p>
 <dl>
 <dd> Don&#8217;t require an exact match if given an SVN revision, instead find the commit corresponding to the state of the SVN repository (on the current branch) at the specified revision.</dd></dl>
-<p> &#8211;after</p>
+<p> --after</p>
 <dl>
 <dd> Don&#8217;t require an exact match if given an SVN revision; if there is not an exact match return the closest match searching forward in the history.</dd></dl>
 </dl>
@@ -258,7 +258,7 @@ git config --get-all svn-remote.&lt;name&gt;.commiturl
 <dd> Commits the diff of two tree-ish arguments from the command-line. This command does not rely on being inside an git svn init-ed repository. This command takes three arguments, (a) the original tree to diff against, (b) the new tree result, (c) the URL of the target Subversion repository. The final argument (URL) may be omitted if you are working from a <i>git svn</i>-aware repository (that has been init-ed with <i>git svn</i>). The -r&lt;revision&gt; option is required for this.</dd></dl>
 <p> <i>info</i></p>
 <dl>
-<dd> Shows information about a file or directory similar to what &#8216;svn info&#8217; provides. Does not currently support a -r/&#8211;revision argument. Use the &#8211;url option to output only the value of the <i>URL:</i> field.</dd></dl>
+<dd> Shows information about a file or directory similar to what &#8216;svn info&#8217; provides. Does not currently support a -r/&#8211;revision argument. Use the --url option to output only the value of the <i>URL:</i> field.</dd></dl>
 <p> <i>proplist</i></p>
 <dl>
 <dd> Lists the properties stored in the Subversion repository about a given file or directory. Use -r/&#8211;revision to refer to a specific Subversion revision.</dd></dl>
@@ -273,12 +273,12 @@ git config --get-all svn-remote.&lt;name&gt;.commiturl
 <dd> Compress $GIT_DIR/svn/&lt;refname&gt;/unhandled.log files in .git/svn and remove $GIT_DIR/svn/&lt;refname&gt;index files in .git/svn.</dd></dl>
 <p> <i>reset</i></p>
 <dl>
-<dd> Undoes the effects of <i>fetch</i> back to the specified revision. This allows you to re-<i>fetch</i> an SVN revision. Normally the contents of an SVN revision should never change and <i>reset</i> should not be necessary. However, if SVN permissions change, or if you alter your &#8211;ignore-paths option, a <i>fetch</i> may fail with &quot;not found in commit&quot; (file not previously visible) or &quot;checksum mismatch&quot; (missed a modification). If the problem file cannot be ignored forever (with &#8211;ignore-paths) the only way to repair the repo is to use <i>reset</i>. </dd>
+<dd> Undoes the effects of <i>fetch</i> back to the specified revision. This allows you to re-<i>fetch</i> an SVN revision. Normally the contents of an SVN revision should never change and <i>reset</i> should not be necessary. However, if SVN permissions change, or if you alter your --ignore-paths option, a <i>fetch</i> may fail with &quot;not found in commit&quot; (file not previously visible) or &quot;checksum mismatch&quot; (missed a modification). If the problem file cannot be ignored forever (with --ignore-paths) the only way to repair the repo is to use <i>reset</i>. </dd>
 <p> Only the rev_map and refs/remotes/git-svn are changed. Follow <i>reset</i> with a <i>fetch</i> and then <i>git reset</i> or <i>git rebase</i> to move local branches onto the new tree. </p>
-<p> -r &lt;n&gt;, &#8211;revision=&lt;n&gt;</p>
+<p> -r &lt;n&gt;, --revision=&lt;n&gt;</p>
 <dl>
 <dd> Specify the most recent revision to keep. All later revisions are discarded.</dd></dl>
-<p> -p, &#8211;parent</p>
+<p> -p, --parent</p>
 <dl>
 <dd> Discard the specified revision as well, keeping the nearest parent instead.</dd></dl>
 <p> Example:</p>
@@ -302,7 +302,7 @@ git svn fetch
 </dd></dl>
 <dl>
 <dd>
-r1&#8211; &#8211; r2 &#8216;&#8211;r3&#8217; remotes / git &#8211; svn</dd>
+r1&#8211; &#8211; r2 &#8216;--r3&#8217; remotes / git &#8211; svn</dd>
 <p>                                     r2&#8211; &#8211;<br/>
     r3&#8211; &#8211; A&#8211; &#8211; B master
 </dl>
@@ -324,19 +324,19 @@ git rebase --onto remotes/git-svn A^ master
 </dl>
 </dl>
 <h2>OPTIONS</h2>
-<p> &#8211;shared[=(false|true|umask|group|all|world|everybody)], &#8211;template=&lt;template_directory&gt;</p>
+<p> --shared[=(false|true|umask|group|all|world|everybody)], --template=&lt;template_directory&gt;</p>
 <dl>
 <dd> Only used with the <i>init</i> command. These are passed directly to <i>git init</i>.</dd></dl>
-<p> -r &lt;arg&gt;, &#8211;revision &lt;arg&gt;</p>
+<p> -r &lt;arg&gt;, --revision &lt;arg&gt;</p>
 <dl>
 <dd> Used with the <i>fetch</i> command. </dd>
 <p> This allows revision ranges for partial/cauterized history to be supported. $NUMBER, $NUMBER1:$NUMBER2 (numeric ranges), $NUMBER:HEAD, and BASE:$NUMBER are all supported. </p>
 <p> This can allow you to make partial mirrors when running fetch; but is generally not recommended because history will be skipped and lost.</dl>
-<p> -, &#8211;stdin</p>
+<p> -, --stdin</p>
 <dl>
 <dd> Only used with the <i>set-tree</i> command. </dd>
-<p> Read a list of commits from stdin and commit them in reverse order. Only the leading sha1 is read from each line, so <i>git rev-list &#8211;pretty=oneline</i> output can be used.</dl>
-<p> &#8211;rmdir</p>
+<p> Read a list of commits from stdin and commit them in reverse order. Only the leading sha1 is read from each line, so <i>git rev-list --pretty=oneline</i> output can be used.</dl>
+<p> --rmdir</p>
 <dl>
 <dd> Only used with the <i>dcommit</i>, <i>set-tree</i> and <i>commit-diff</i> commands. </dd>
 <p> Remove directories from the SVN tree if there are no files left behind. SVN can version empty directories, and they are not removed by default if there are no files left in them. Git cannot version empty directories. Enabling this flag will make the commit to SVN act like Git. </p>
@@ -347,7 +347,7 @@ config key: svn.rmdir
 </pre>
 </dd></dl>
 </dl>
-<p> -e, &#8211;edit</p>
+<p> -e, --edit</p>
 <dl>
 <dd> Only used with the <i>dcommit</i>, <i>set-tree</i> and <i>commit-diff</i> commands. </dd>
 <p> Edit the commit message before committing to SVN. This is off by default for objects that are commits, and forced on when committing tree objects. </p>
@@ -358,7 +358,7 @@ config key: svn.edit
 </pre>
 </dd></dl>
 </dl>
-<p> -l&lt;num&gt;, &#8211;find-copies-harder</p>
+<p> -l&lt;num&gt;, --find-copies-harder</p>
 <dl>
 <dd> Only used with the <i>dcommit</i>, <i>set-tree</i> and <i>commit-diff</i> commands. </dd>
 <p> They are both passed directly to <i>git diff-tree</i>; see <code><a href="/docs/linux/man/1-git-diff-tree/">git-diff-tree</a></code>(1) for more information. </p>
@@ -370,7 +370,7 @@ config key: svn.findcopiesharder
 </pre>
 </dd></dl>
 </dl>
-<p> -A&lt;filename&gt;, &#8211;authors-file=&lt;filename&gt;</p>
+<p> -A&lt;filename&gt;, --authors-file=&lt;filename&gt;</p>
 <dl>
 <dd> Syntax is compatible with the file used by <i>git cvsimport</i>: </dd>
 <dl>
@@ -387,17 +387,17 @@ config key: svn.authorsfile
 </pre>
 </dd></dl>
 </dl>
-<p> &#8211;authors-prog=&lt;filename&gt;</p>
+<p> --authors-prog=&lt;filename&gt;</p>
 <dl>
 <dd> If this option is specified, for each SVN committer name that does not exist in the authors file, the given file is executed with the committer name as the first argument. The program is expected to return a single line of the form &quot;Name &lt;email&gt;&quot;, which will be treated as if included in the authors file.</dd></dl>
-<p> -q, &#8211;quiet</p>
+<p> -q, --quiet</p>
 <dl>
 <dd> Make <i>git svn</i> less verbose. Specify a second time to make it even less verbose.</dd></dl>
-<p> &#8211;repack[=&lt;n&gt;], &#8211;repack-flags=&lt;flags&gt;</p>
+<p> --repack[=&lt;n&gt;], --repack-flags=&lt;flags&gt;</p>
 <dl>
 <dd> These should help keep disk usage sane for large fetches with many revisions. </dd>
-<p> &#8211;repack takes an optional argument for the number of revisions to fetch before repacking. This defaults to repacking every 1000 commits fetched if no argument is specified. </p>
-<p> &#8211;repack-flags are passed directly to <i>git repack</i>. </p>
+<p> --repack takes an optional argument for the number of revisions to fetch before repacking. This defaults to repacking every 1000 commits fetched if no argument is specified. </p>
+<p> --repack-flags are passed directly to <i>git repack</i>. </p>
 <dl>
 <dd>
 <pre>
@@ -406,32 +406,32 @@ config key: svn.repackflags
 </pre>
 </dd></dl>
 </dl>
-<p> -m, &#8211;merge, -s&lt;strategy&gt;, &#8211;strategy=&lt;strategy&gt;, -p, &#8211;preserve-merges</p>
+<p> -m, --merge, -s&lt;strategy&gt;, --strategy=&lt;strategy&gt;, -p, --preserve-merges</p>
 <dl>
 <dd> These are only used with the <i>dcommit</i> and <i>rebase</i> commands. </dd>
 <p> Passed directly to <i>git rebase</i> when using <i>dcommit</i> if a <i>git reset</i> cannot be used (see <i>dcommit</i>).</dl>
-<p> -n, &#8211;dry-run</p>
+<p> -n, --dry-run</p>
 <dl>
 <dd> This can be used with the <i>dcommit</i>, <i>rebase</i>, <i>branch</i> and <i>tag</i> commands. </dd>
 <p> For <i>dcommit</i>, print out the series of Git arguments that would show which diffs would be committed to SVN. </p>
 <p> For <i>rebase</i>, display the local branch associated with the upstream svn repository associated with the current branch and the URL of svn repository that will be fetched from. </p>
 <p> For <i>branch</i> and <i>tag</i>, display the urls that will be used for copying when creating the branch or tag.</dl>
-<p> &#8211;use-log-author</p>
+<p> --use-log-author</p>
 <dl>
 <dd> When retrieving svn commits into Git (as part of <i>fetch</i>, <i>rebase</i>, or <i>dcommit</i> operations), look for the first From: or Signed-off-by: line in the log message and use that as the author string.</dd></dl>
-<p> &#8211;add-author-from</p>
+<p> --add-author-from</p>
 <dl>
-<dd> When committing to svn from Git (as part of <i>commit-diff</i>, <i>set-tree</i> or <i>dcommit</i> operations), if the existing log message doesn&#8217;t already have a From: or Signed-off-by: line, append a From: line based on the Git commit&#8217;s author string. If you use this, then &#8211;use-log-author will retrieve a valid author string for all commits.</dd></dl>
+<dd> When committing to svn from Git (as part of <i>commit-diff</i>, <i>set-tree</i> or <i>dcommit</i> operations), if the existing log message doesn&#8217;t already have a From: or Signed-off-by: line, append a From: line based on the Git commit&#8217;s author string. If you use this, then --use-log-author will retrieve a valid author string for all commits.</dd></dl>
 <h2>ADVANCED OPTIONS</h2>
-<p> -i&lt;GIT_SVN_ID&gt;, &#8211;id &lt;GIT_SVN_ID&gt;</p>
+<p> -i&lt;GIT_SVN_ID&gt;, --id &lt;GIT_SVN_ID&gt;</p>
 <dl>
 <dd> This sets GIT_SVN_ID (instead of using the environment). This allows the user to override the default refname to fetch from when tracking a single URL. The <i>log</i> and <i>dcommit</i> commands no longer require this switch as an argument.</dd></dl>
-<p> -R&lt;remote name&gt;, &#8211;svn-remote &lt;remote name&gt;</p>
+<p> -R&lt;remote name&gt;, --svn-remote &lt;remote name&gt;</p>
 <dl>
 <dd> Specify the [svn-remote &quot;&lt;remote name&gt;&quot;] section to use, this allows SVN multiple repositories to be tracked. Default: &quot;svn&quot;</dd></dl>
-<p> &#8211;follow-parent</p>
+<p> --follow-parent</p>
 <dl>
-<dd> This option is only relevant if we are tracking branches (using one of the repository layout options &#8211;trunk, &#8211;tags, &#8211;branches, &#8211;stdlayout). For each tracked branch, try to find out where its revision was copied from, and set a suitable parent in the first Git commit for the branch. This is especially helpful when we&#8217;re tracking a directory that has been moved around within the repository. If this feature is disabled, the branches created by <i>git svn</i> will all be linear and not share any history, meaning that there will be no information on where branches were branched off or merged. However, following long/convoluted histories can take a long time, so disabling this feature may speed up the cloning process. This feature is enabled by default, use &#8211;no-follow-parent to disable it. </dd>
+<dd> This option is only relevant if we are tracking branches (using one of the repository layout options --trunk, --tags, --branches, --stdlayout). For each tracked branch, try to find out where its revision was copied from, and set a suitable parent in the first Git commit for the branch. This is especially helpful when we&#8217;re tracking a directory that has been moved around within the repository. If this feature is disabled, the branches created by <i>git svn</i> will all be linear and not share any history, meaning that there will be no information on where branches were branched off or merged. However, following long/convoluted histories can take a long time, so disabling this feature may speed up the cloning process. This feature is enabled by default, use --no-follow-parent to disable it. </dd>
 <dl>
 <dd>
 <pre>
@@ -545,8 +545,8 @@ ssh server &#8220;cd /pub &amp;&amp; git svn clone http://svn.example.com/projec
 <h2>MERGE TRACKING</h2>
 <p> While <i>git svn</i> can track copy history (including branches and tags) for repositories adopting a standard layout, it cannot yet represent merge history that happened inside git back upstream to SVN users. Therefore it is advised that users keep history as linear as possible inside Git to ease compatibility with SVN (see the CAVEATS section below).</p>
 <h2>HANDLING OF SVN BRANCHES</h2>
-<p> If <i>git svn</i> is configured to fetch branches (and &#8211;follow-branches is in effect), it sometimes creates multiple Git branches for one SVN branch, where the additional branches have names of the form <i>branchname@nnn</i> (with nnn an SVN revision number). These additional branches are created if <i>git svn</i> cannot find a parent commit for the first commit in an SVN branch, to connect the branch to the history of the other branches. </p>
-<p> Normally, the first commit in an SVN branch consists of a copy operation. <i>git svn</i> will read this commit to get the SVN revision the branch was created from. It will then try to find the Git commit that corresponds to this SVN revision, and use that as the parent of the branch. However, it is possible that there is no suitable Git commit to serve as parent. This will happen, among other reasons, if the SVN branch is a copy of a revision that was not fetched by <i>git svn</i> (e.g. because it is an old revision that was skipped with <i>&#8211;revision</i>), or if in SVN a directory was copied that is not tracked by <i>git svn</i> (such as a branch that is not tracked at all, or a subdirectory of a tracked branch). In these cases, <i>git svn</i> will still create a Git branch, but instead of using an existing Git commit as the parent of the branch, it will read the SVN history of the directory the branch was copied from and create appropriate Git commits. This is indicated by the message &quot;Initializing parent: &lt;branchname&gt;&quot;. </p>
+<p> If <i>git svn</i> is configured to fetch branches (and --follow-branches is in effect), it sometimes creates multiple Git branches for one SVN branch, where the additional branches have names of the form <i>branchname@nnn</i> (with nnn an SVN revision number). These additional branches are created if <i>git svn</i> cannot find a parent commit for the first commit in an SVN branch, to connect the branch to the history of the other branches. </p>
+<p> Normally, the first commit in an SVN branch consists of a copy operation. <i>git svn</i> will read this commit to get the SVN revision the branch was created from. It will then try to find the Git commit that corresponds to this SVN revision, and use that as the parent of the branch. However, it is possible that there is no suitable Git commit to serve as parent. This will happen, among other reasons, if the SVN branch is a copy of a revision that was not fetched by <i>git svn</i> (e.g. because it is an old revision that was skipped with <i>--revision</i>), or if in SVN a directory was copied that is not tracked by <i>git svn</i> (such as a branch that is not tracked at all, or a subdirectory of a tracked branch). In these cases, <i>git svn</i> will still create a Git branch, but instead of using an existing Git commit as the parent of the branch, it will read the SVN history of the directory the branch was copied from and create appropriate Git commits. This is indicated by the message &quot;Initializing parent: &lt;branchname&gt;&quot;. </p>
 <p> Additionally, it will create a special branch named <i>&lt;branchname&gt;@&lt;SVN-Revision&gt;</i>, where &lt;SVN-Revision&gt; is the SVN revision number the branch was copied from. This branch will point to the newly created parent commit of the branch. If in SVN the branch was deleted and later recreated from a different version, there will be multiple such branches with an <i>@</i>. </p>
 <p> Note that this may mean that multiple Git commits are created for a single SVN revision. </p>
 <p> An example: in an SVN repository with a standard trunk/tags/branches layout, a directory trunk/sub is created in r.100. In r.200, trunk/sub is branched by copying it to branches/. <i>git svn clone -s</i> will then create a branch <i>sub</i>. It will also create new Git commits for r.100 through r.199 and use these as the history of branch <i>sub</i>. Thus there will be two Git commits for each revision from r.100 to r.199 (one containing trunk/, one containing trunk/sub/). Finally, it will create a branch <i>sub@200</i> pointing to the new parent commit of branch <i>sub</i> (i.e. the commit for r.200 and trunk/sub/).</p>
@@ -563,9 +563,9 @@ git log --grep=^git-svn-id: --first-parent -1
 <p> You <i>must</i> therefore ensure that the most recent commit of the branch you want to dcommit to is the <i>first</i> parent of the merge. Chaos will ensue otherwise, especially if the first parent is an older commit on the same SVN branch. </p>
 <p> <i>git clone</i> does not clone branches under the refs/remotes/ hierarchy or any <i>git svn</i> metadata, or config. So repositories created and managed with using <i>git svn</i> should use <i>rsync</i> for cloning, if cloning is to be done at all. </p>
 <p> Since <i>dcommit</i> uses rebase internally, any Git branches you <i>git push</i> to before <i>dcommit</i> on will require forcing an overwrite of the existing ref on the remote repository. This is generally considered bad practice, see the <code><a href="/docs/linux/man/1-git-push/">git-push</a></code>(1) documentation for details. </p>
-<p> Do not use the &#8211;amend option of <code><a href="/docs/linux/man/1-git-commit/">git-commit</a></code>(1) on a change you&#8217;ve already dcommitted. It is considered bad practice to &#8211;amend commits you&#8217;ve already pushed to a remote repository for other users, and dcommit with SVN is analogous to that. </p>
-<p> When cloning an SVN repository, if none of the options for describing the repository layout is used (&#8211;trunk, &#8211;tags, &#8211;branches, &#8211;stdlayout), <i>git svn clone</i> will create a Git repository with completely linear history, where branches and tags appear as separate directories in the working copy. While this is the easiest way to get a copy of a complete repository, for projects with many branches it will lead to a working copy many times larger than just the trunk. Thus for projects using the standard directory structure (trunk/branches/tags), it is recommended to clone with option <i>&#8211;stdlayout</i>. If the project uses a non-standard structure, and/or if branches and tags are not required, it is easiest to only clone one directory (typically trunk), without giving any repository layout options. If the full history with branches and tags is required, the options <i>&#8211;trunk</i> / <i>&#8211;branches</i> / <i>&#8211;tags</i> must be used. </p>
-<p> When using multiple &#8211;branches or &#8211;tags, <i>git svn</i> does not automatically handle name collisions (for example, if two branches from different paths have the same name, or if a branch and a tag have the same name). In these cases, use <i>init</i> to set up your Git repository then, before your first <i>fetch</i>, edit the .git/config file so that the branches and tags are associated with different name spaces. For example: </p>
+<p> Do not use the --amend option of <code><a href="/docs/linux/man/1-git-commit/">git-commit</a></code>(1) on a change you&#8217;ve already dcommitted. It is considered bad practice to --amend commits you&#8217;ve already pushed to a remote repository for other users, and dcommit with SVN is analogous to that. </p>
+<p> When cloning an SVN repository, if none of the options for describing the repository layout is used (--trunk, --tags, --branches, --stdlayout), <i>git svn clone</i> will create a Git repository with completely linear history, where branches and tags appear as separate directories in the working copy. While this is the easiest way to get a copy of a complete repository, for projects with many branches it will lead to a working copy many times larger than just the trunk. Thus for projects using the standard directory structure (trunk/branches/tags), it is recommended to clone with option <i>--stdlayout</i>. If the project uses a non-standard structure, and/or if branches and tags are not required, it is easiest to only clone one directory (typically trunk), without giving any repository layout options. If the full history with branches and tags is required, the options <i>--trunk</i> / <i>--branches</i> / <i>--tags</i> must be used. </p>
+<p> When using multiple --branches or --tags, <i>git svn</i> does not automatically handle name collisions (for example, if two branches from different paths have the same name, or if a branch and a tag have the same name). In these cases, use <i>init</i> to set up your Git repository then, before your first <i>fetch</i>, edit the .git/config file so that the branches and tags are associated with different name spaces. For example: </p>
 <dl>
 <dd>
 <pre>
@@ -612,7 +612,7 @@ branches = debug/*:refs/remotes/svn/debug/*
         tags = tags/server/*:refs/remotes/project-a/tags/*
 </pre>
 </dd></dl>
-<p> Creating a branch in such a configuration requires disambiguating which location to use using the -d or &#8211;destination flag: </p>
+<p> Creating a branch in such a configuration requires disambiguating which location to use using the -d or --destination flag: </p>
 <dl>
 <dd>
 <pre>

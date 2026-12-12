@@ -10,7 +10,7 @@ description: "amcheck – run Amanda self-checks"
 <p>amcheck &#8211; run Amanda self-checks</p>
 <h2>Synopsis</h2>
 <dl>
-<dt> <code>amcheck</code> [-am] [-w] [-sclt] [-M&nbsp;<i>address</i>] [&#8211;client-verbose] [&#8211;exact-match] [<code>-o</code>&nbsp;<i>configoption</i>&#8230;] <i>config</i> [<i>host</i>&nbsp;[<i>disk</i>&#8230;]&#8230;]</dt></dl>
+<dt> <code>amcheck</code> [-am] [-w] [-sclt] [-M&nbsp;<i>address</i>] [--client-verbose] [--exact-match] [<code>-o</code>&nbsp;<i>configoption</i>&#8230;] <i>config</i> [<i>host</i>&nbsp;[<i>disk</i>&#8230;]&#8230;]</dt></dl>
 <h2>Description</h2>
 <p><code>Amcheck</code></p>
 <dd>runs a number of self-checks on both the Amanda tape server host and the Amanda client hosts. </dd>

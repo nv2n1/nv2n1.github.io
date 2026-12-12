@@ -16,19 +16,19 @@ description: "imlib-config – Display Imlib and GDK-Imlib Library Configuration
 <p> Note that <code>imlib-config</code> is not the same as the <code>imlib_config</code> program.</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt>&#8211;version</dt>
+<dt>--version</dt>
 <dd> Imlib/GDK-Imlib version information</dd>
-<dt>&#8211;prefix</dt>
+<dt>--prefix</dt>
 <dd> displays prefix of directory where Imlib and GDK-Imlib were installed.</dd>
-<dt>&#8211;exec-prefix</dt>
+<dt>--exec-prefix</dt>
 <dd> displays exec-prefix of directory where Imlib and GDK-Imlib were installed.</dd>
-<dt>&#8211;cflags</dt>
+<dt>--cflags</dt>
 <dd> C pre-processor and compiler flags for use with Imlib.</dd>
-<dt>&#8211;cflags-gdk</dt>
+<dt>--cflags-gdk</dt>
 <dd> C pre-processor and compiler flags for use with GDK-Imlib</dd>
-<dt>&#8211;libs</dt>
+<dt>--libs</dt>
 <dd> Imlib library linking information</dd>
-<dt>&#8211;libs-gdk</dt>
+<dt>--libs-gdk</dt>
 <dd> GDK-Imlib library linking information</dd></dl>
 <h2>SEE ALSO</h2>
 <p> <code><a href="/docs/linux/man/1-imlib_config/">imlib_config</a></code>(1)</p>

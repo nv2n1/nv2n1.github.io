@@ -27,23 +27,23 @@ description: "lzop – compress or expand files"
 <dl>
 <dt>-3</dt>
 <dd> the default level offers pretty fast compression. -2, -3, -4, -5 and -6 are currently all equivalent &#8211; this may change in a future release.</dd>
-<dt>-1, &#8211;fast</dt>
+<dt>-1, --fast</dt>
 <dd> can be even a little bit faster in some cases &#8211; but most times you won&#8217;t notice the difference</dd>
-<dt>-7, -8, -9, &#8211;best</dt>
+<dt>-7, -8, -9, --best</dt>
 <dd> these compression levels are mainly intended for generating pre-compressed data &#8211; especially <code>-9</code> can be somewhat slow</dd></dl>
 <p> Decompression is <i>very</i> fast for all compression levels, and decompression speed is not affected by the compression level.</p>
 <h2>MAIN COMMAND</h2>
 <p> If no other command is given then lzop defaults to compression (using compression level -3).</p>
 <dl>
-<dt>-#, &#8211;fast, &#8211;best</dt>
-<dd> Regulate the speed of compression using the specified digit <code>#</code>, where -1 or &#8211;fast indicates the fastest compression method (less compression) and -9 or &#8211;best indicates the slowest compression method (best compression). The default compression level is -3.</dd>
-<dt>-d, &#8211;decompress, &#8211;uncompress</dt>
+<dt>-#, --fast, --best</dt>
+<dd> Regulate the speed of compression using the specified digit <code>#</code>, where -1 or --fast indicates the fastest compression method (less compression) and -9 or --best indicates the slowest compression method (best compression). The default compression level is -3.</dd>
+<dt>-d, --decompress, --uncompress</dt>
 <dd> Decompress. Each file will be placed into same the directory as the compressed file.</dd>
-<dt>-x, &#8211;extract</dt>
+<dt>-x, --extract</dt>
 <dd> Extract compressed files to the current working directory. This is the same as &#8216;-dPp&#8217;.</dd>
-<dt>-t, &#8211;test</dt>
+<dt>-t, --test</dt>
 <dd> Test. Check the compressed file integrity.</dd>
-<dt>-l, &#8211;list</dt>
+<dt>-l, --list</dt>
 <dd> For each compressed file, list the following fields: </dd>
 <pre>
   method: compression method
@@ -52,40 +52,40 @@ description: "lzop – compress or expand files"
   ratio: compression ratio
   uncompressed_name: name of the uncompressed file
 </pre>
-<p> In combination with the &#8211;verbose option, the following fields are also displayed: </p>
+<p> In combination with the --verbose option, the following fields are also displayed: </p>
 <pre>
   date &amp; time: time stamp for the uncompressed file
 </pre>
-<p> With &#8211;name, the uncompressed name, date and time are those stored within the compress file if present. </p>
-<p> With &#8211;verbose, the size totals and compression ratio for all files is also displayed. With &#8211;quiet, the title and totals lines are not displayed. </p>
+<p> With --name, the uncompressed name, date and time are those stored within the compress file if present. </p>
+<p> With --verbose, the size totals and compression ratio for all files is also displayed. With --quiet, the title and totals lines are not displayed. </p>
 <p> Note that lzop defines compression ratio as compressed_size / uncompressed_size.</p>
-<dt>&#8211;ls, &#8211;ls=<i></i><i>FLAGS</i><i></i></dt>
+<dt>--ls, --ls=<i></i><i>FLAGS</i><i></i></dt>
 <dd> List each compressed file in a format similar to <code>ls -ln</code>. </dd>
 <p> The following flags are currently honoured:<br/>
 &nbsp;&nbsp;F&nbsp;&nbsp;Append a&nbsp;&#8216;*&#8217;&nbsp;for executable files.<br/>
 &nbsp;&nbsp;G&nbsp;&nbsp;Inhibit display of group information.<br/>
 &nbsp;&nbsp;Q&nbsp;&nbsp;Enclose file names in double quotes.</p>
-<dt>&#8211;info</dt>
+<dt>--info</dt>
 <dd> For each compressed file, list the internal header fields.</dd>
-<dt>-I, &#8211;sysinfo</dt>
+<dt>-I, --sysinfo</dt>
 <dd> Display information about the system and quit.</dd>
-<dt>-L, &#8211;license</dt>
+<dt>-L, --license</dt>
 <dd> Display the lzop license and quit.</dd>
-<dt>-h, -H, &#8211;help</dt>
+<dt>-h, -H, --help</dt>
 <dd> Display a help screen and quit.</dd>
 <dt>-V</dt>
 <dd> Version. Display the version number and compilation options and quit.</dd>
-<dt>&#8211;version</dt>
+<dt>--version</dt>
 <dd> Version. Display the version number and quit.</dd></dl>
 <h2>OPTIONS</h2>
 <dl>
-<dt>-c, &#8211;stdout, &#8211;to-stdout</dt>
+<dt>-c, --stdout, --to-stdout</dt>
 <dd> Write output on standard output. If there are several input files, the output consists of a sequence of independently (de)compressed members. To obtain better compression, concatenate all input files before compressing them.</dd>
-<dt>-o <i></i><i>FILE</i><i></i>, &#8211;output=<i></i><i>FILE</i><i></i></dt>
+<dt>-o <i></i><i>FILE</i><i></i>, --output=<i></i><i>FILE</i><i></i></dt>
 <dd> Write output to the file <i></i><i>FILE</i><i></i>. If there are several input files, the output consists of a sequence of independently (de)compressed members.</dd>
-<dt>-p, -p<i></i><i>DIR</i><i></i>, &#8211;path=<i></i><i>DIR</i><i></i></dt>
+<dt>-p, -p<i></i><i>DIR</i><i></i>, --path=<i></i><i>DIR</i><i></i></dt>
 <dd> Write output files into the directory <i></i><i>DIR</i><i></i> instead of the directory determined by the input file. If <i></i><i>DIR</i><i></i> is omitted, then write to the current working directory.</dd>
-<dt>-f, &#8211;force</dt>
+<dt>-f, --force</dt>
 <dd> Force lzop to </dd>
 <pre>
  - overwrite existing files
@@ -100,51 +100,51 @@ description: "lzop – compress or expand files"
  - try to handle compressed files with unknown header flags
 </pre>
 <p> Use with care.</p>
-<dt>-F, &#8211;no-checksum</dt>
+<dt>-F, --no-checksum</dt>
 <dd> Do not store or verify a checksum of the uncompressed file when compressing or decompressing. This speeds up the operation of lzop a little bit (especially when decompressing), but as unnoticed data corruption can happen in case of damaged compressed files the usage of this option is not generally recommended. Also, a checksum is always stored when compressing with one of the slow compression levels (-7, -8 or -9), regardless of this option.</dd>
-<dt>-n, &#8211;no-name</dt>
+<dt>-n, --no-name</dt>
 <dd> When decompressing, do not restore the original file name if present (remove only the lzop suffix from the compressed file name). This option is the default under UNIX.</dd>
-<dt>-N, &#8211;name</dt>
+<dt>-N, --name</dt>
 <dd> When decompressing, restore the original file name if present. This option is useful on systems which have a limit on file name length. If the original name saved in the compressed file is not suitable for its file system, a new name is constructed from the original one to make it legal. This option is the default under DOS, Windows and OS/2.</dd>
 <dt>-P</dt>
 <dd> When decompressing, restore the original path and file name if present. When compressing, store the relative (and cleaned) path name. This option is mainly useful when using <code>archive mode</code> &#8211; see usage examples below.</dd>
-<dt>&#8211;no-mode</dt>
+<dt>--no-mode</dt>
 <dd> When decompressing, do not restore the original mode (permissions) saved in the compressed file.</dd>
-<dt>&#8211;no-time</dt>
+<dt>--no-time</dt>
 <dd> When decompressing, do not restore the original time stamp saved in the compressed file.</dd>
-<dt>-S <i>.suf</i>, &#8211;suffix=<i>.suf</i></dt>
+<dt>-S <i>.suf</i>, --suffix=<i>.suf</i></dt>
 <dd> Use suffix <i>.suf</i> instead of <i>.lzo</i>. The suffix must not contain multiple dots and special characters like &#8216;+&#8217; or &#8216;*&#8217;, and suffixes other than <i>.lzo</i> should be avoided to avoid confusion when files are transferred to other systems.</dd>
-<dt>-k, &#8211;keep</dt>
+<dt>-k, --keep</dt>
 <dd> Do not delete input files. This is the default.</dd>
-<dt>-U, &#8211;unlink, &#8211;delete</dt>
+<dt>-U, --unlink, --delete</dt>
 <dd> Delete input files after successful compression or decompression. Use this option to make lzop behave like <code>gzip</code> and <code>bzip2</code>. Note that explicitly giving <code>-k</code> overrides <code>-U</code>.</dd>
-<dt>&#8211;crc32</dt>
+<dt>--crc32</dt>
 <dd> Use a crc32 checksum instead of an adler32 checksum.</dd>
-<dt>&#8211;no-warn</dt>
+<dt>--no-warn</dt>
 <dd> Suppress all warnings.</dd>
-<dt>&#8211;ignore-warn</dt>
+<dt>--ignore-warn</dt>
 <dd> Suppress all warnings, and never exit with exit status 2.</dd>
-<dt>-q, &#8211;quiet, &#8211;silent</dt>
+<dt>-q, --quiet, --silent</dt>
 <dd> Suppress all warnings and decrease the verbosity of some commands like <code>--list</code> or <code>--test</code>.</dd>
-<dt>-v, &#8211;verbose</dt>
+<dt>-v, --verbose</dt>
 <dd> Verbose. Display the name for each file compressed or decompressed. Multiple <code>-v</code> can be used to increase the verbosity of some commands like <code>--list</code> or <code>--test</code>.</dd>
 <dt>&#8212;</dt>
 <dd> Specifies that this is the end of the options. Any file name after <code>&#8212;</code> will not be interpreted as an option even if it starts with a hyphen.</dd></dl>
 <h2>OTHER OPTIONS</h2>
 <dl>
-<dt>&#8211;no-stdin</dt>
+<dt>--no-stdin</dt>
 <dd> Do not try to read standard input (but a file name &#8220;-&#8221; will still override this option). In old versions of <code>lzop</code>, this option was necessary when used in cron jobs (which do not have a controlling terminal).</dd>
-<dt>&#8211;filter=<i></i><i>NUMBER</i><i></i></dt>
+<dt>--filter=<i></i><i>NUMBER</i><i></i></dt>
 <dd> Rarely useful. Preprocess data with a special &#8220;multimedia&#8221; filter before compressing in order to improve compression ratio. <i></i><i>NUMBER</i><i></i> must be a decimal number from 1 to 16, inclusive. Using a filter slows down both compression and decompression quite a bit, and the compression ratio usually doesn&#8217;t improve much either&#8230; More effective filters may be added in the future, though. </dd>
-<p> You can try &#8211;filter=1 with data like 8-bit sound samples, &#8211;filter=2 with 16-bit samples or depth-16 images, etc. </p>
+<p> You can try --filter=1 with data like 8-bit sound samples, --filter=2 with 16-bit samples or depth-16 images, etc. </p>
 <p> Un-filtering during decompression is handled automatically.</p>
-<dt>-C, &#8211;checksum</dt>
+<dt>-C, --checksum</dt>
 <dd> Deprecated. Only for compatibility with very old versions as lzop now uses a checksum by default. This option will get removed in a future release.</dd>
-<dt>&#8211;no-color</dt>
+<dt>--no-color</dt>
 <dd> Do not use any color escape sequences.</dd>
-<dt>&#8211;mono</dt>
+<dt>--mono</dt>
 <dd> Assume a mono ANSI terminal. This is the default under UNIX (if console support is compiled in).</dd>
-<dt>&#8211;color</dt>
+<dt>--color</dt>
 <dd> Assume a color ANSI terminal or try full-screen access. This is the default under DOS and in a Linux virtual console (if console support is compiled in).</dd></dl>
 <h2>ADVANCED USAGE</h2>
 <p> lzop allows you to deal with your files in many flexible ways. Here are some usage examples:</p>

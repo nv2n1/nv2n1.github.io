@@ -143,7 +143,7 @@ push +refs/heads/foo:refs/heads/bar
 <p> <i>option dry-run</i> {<i>true</i>|<i>false</i>}: If true, pretend the operation completed successfully, but don&#8217;t actually change any repository data. For most helpers this only applies to the <i>push</i>, if supported. </p>
 <p> <i>option servpath &lt;c-style-quoted-path&gt;</i></p>
 <dl>
-<dd> Sets service path (&#8211;upload-pack, &#8211;receive-pack etc.) for next connect. Remote helper may support this option, but must not rely on this option being set before connect request occurs.</dd></dl>
+<dd> Sets service path (--upload-pack, --receive-pack etc.) for next connect. Remote helper may support this option, but must not rely on this option being set before connect request occurs.</dd></dl>
 <h2>SEE ALSO</h2>
 <p> <code><a href="/docs/linux/man/1-git-remote/">git-remote</a></code>(1) </p>
 <p> <code><a href="/docs/linux/man/1-git-remote-testgit/">git-remote-testgit</a></code>(1)</p>

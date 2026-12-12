@@ -31,7 +31,7 @@ description: "ras-mc-ctl – RAS memory controller admin utility"
 <dt><code>--labeldb=DB</code></dt>
 <dd>Specify an alternate location for the labels database.</dd>
 <dt><code>--delay=time</code></dt>
-<dd>Specify a delay of <code>time</code> seconds before registering DIMM labels. Only meaninful if used together with &#8211;register-labels.</dd>
+<dd>Specify a delay of <code>time</code> seconds before registering DIMM labels. Only meaninful if used together with --register-labels.</dd>
 <dt><code>--layout</code></dt>
 <dd>Prints the memory layout as detected by the EDAC driver. Useful to check if the EDAC driver is properly detecting the memory controller architecture. </dd>
 </dl>

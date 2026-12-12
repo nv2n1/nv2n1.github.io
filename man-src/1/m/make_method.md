@@ -23,29 +23,29 @@ make_method-- name = system.identification-- helptext = 'System ID string' --sig
 <h2>OPTIONS</h2>
 <p> The tool recognizes the following options:</p>
 <dl>
-<dt>&#8211;help</dt>
+<dt>--help</dt>
 <dd> Prints a short summary of the options.</dd>
-<dt>&#8211;name=STRING</dt>
+<dt>--name=STRING</dt>
 <dd> Specifies the published name of the method being encoded. This is the name by which it will be visible to clients of the server.</dd>
-<dt>&#8211;namespace=STRING</dt>
+<dt>--namespace=STRING</dt>
 <dd> Specifies a namespace that the code of the method will be evaluated in, when the XPL file is loaded by a server instance.</dd>
-<dt>&#8211;type=STRING</dt>
+<dt>--type=STRING</dt>
 <dd> Specify the type for the resulting file. &#8220;Type&#8221; here refers to whether the container tag used in the resulting XML will specify a <code>procedure</code> or a <code>method</code>. The default is <code>method</code>. The string is treated case-independant, and only the first character (<tt>&quot;m&quot;</tt> or <tt>&quot;p&quot;</tt>) is actually regarded.</dd>
-<dt>&#8211;version=STRING</dt>
+<dt>--version=STRING</dt>
 <dd> Specify a version stamp for the code routine.</dd>
-<dt>&#8211;hidden</dt>
+<dt>--hidden</dt>
 <dd> If this is passe, the resulting file will include a tag that tells the server daemon to not make the routine visible through any introspection interfaces.</dd>
-<dt>&#8211;signature=STRING [ &#8211;signature=STRING &#8230; ]</dt>
+<dt>--signature=STRING [ --signature=STRING &#8230; ]</dt>
 <dd> Specify one or more signatures for the method. Signatures should be the type names as laid out in the documentation in RPC::XML, with the elements separated by a colon. You may also separate them with spaces, if you quote the argument. This option may be specified more than once, as some methods may have several signatures.</dd>
-<dt>&#8211;helptext=STRING</dt>
+<dt>--helptext=STRING</dt>
 <dd> Specify the help text for the method as a simple string on the command line. Not suited for terribly long help strings.</dd>
-<dt>&#8211;helpfile=FILE</dt>
+<dt>--helpfile=FILE</dt>
 <dd> Read the help text for the method from the file specified.</dd>
-<dt>&#8211;code=FILE</dt>
+<dt>--code=FILE</dt>
 <dd> Read the actual code for the routine from the file specified. If this option is not given, the code is read from the standard input file descriptor.</dd>
-<dt>&#8211;output=FILE</dt>
+<dt>--output=FILE</dt>
 <dd> Write the resulting XML representation to the specified file. If this option is not given, then the output goes to the standard output file descriptor.</dd>
-<dt>&#8211;base=NAME</dt>
+<dt>--base=NAME</dt>
 <dd> This is a special, &#8220;all-in-one&#8221; option. If passed, all other options are ignored. </dd>
 <p> The value is used as the base element for reading information from a file named <code>BASE</code>.base. This file will contain specification of the name, version, hidden status, signatures and other method information. Each line of the file should look like one of the following:</p>
 <dl>

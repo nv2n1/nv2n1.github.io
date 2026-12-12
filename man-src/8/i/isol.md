@@ -90,8 +90,8 @@ description: "ipmiutil_sol – an IPMI Serial-Over-LAN Console application"
 <p>&nbsp;&nbsp;#Omit the splashimage or gfxmenu </p>
 <p>&nbsp;&nbsp;#&nbsp;splashimage=(hd0,0)/grub/splash.xpm.gz </p>
 <p>&nbsp;&nbsp;#The serial and terminal lines are not usually needed </p>
-<p>&nbsp;&nbsp;#&nbsp;serial &#8211;unit=1 &#8211;speed=19200 &#8211;word=8 &#8211;parity=no &#8211;stop=1 </p>
-<p>&nbsp;&nbsp;#&nbsp;terminal &#8211;timeout=10 serial console </p>
+<p>&nbsp;&nbsp;#&nbsp;serial --unit=1 --speed=19200 --word=8 --parity=no --stop=1 </p>
+<p>&nbsp;&nbsp;#&nbsp;terminal --timeout=10 serial console </p>
 <p>&nbsp;&nbsp;#Add the console=ttyS*&nbsp;parameter to the kernel line </p>
 <p>&nbsp;kernel&nbsp;(hd0,0)&nbsp;/vmlinuz root=/dev/sda2 console=ttyS1,19200n8 </p>
 <p> Add this line to /etc/initab, if ttyS1 is not already there: </p>

@@ -26,83 +26,83 @@ git am[--signoff][--keep][--[no - ] keep - cr][--[no - ] utf8]
 <p> (&lt;mbox&gt;|&lt;Maildir&gt;)&#8230;</p>
 <dl>
 <dd> The list of mailbox files to read patches from. If you do not supply this argument, the command reads from the standard input. If you supply directories, they will be treated as Maildirs.</dd></dl>
-<p> -s, &#8211;signoff</p>
+<p> -s, --signoff</p>
 <dl>
 <dd> Add a <code>Signed-off-by</code> trailer to the commit message, using the committer identity of yourself. See the signoff option in <code><a href="/docs/linux/man/1-git-commit/">git-commit</a></code>(1) for more information.</dd></dl>
-<p> -k, &#8211;keep</p>
+<p> -k, --keep</p>
 <dl>
 <dd> Pass <code>-k</code> flag to <i>git mailinfo</i> (see <code><a href="/docs/linux/man/1-git-mailinfo/">git-mailinfo</a></code>(1)).</dd></dl>
-<p> &#8211;keep-non-patch</p>
+<p> --keep-non-patch</p>
 <dl>
 <dd> Pass <code>-b</code> flag to <i>git mailinfo</i> (see <code><a href="/docs/linux/man/1-git-mailinfo/">git-mailinfo</a></code>(1)).</dd></dl>
 <p> &#8211;[no-]keep-cr</p>
 <dl>
 <dd> With <code>--keep-cr</code>, call <i>git mailsplit</i> (see <code><a href="/docs/linux/man/1-git-mailsplit/">git-mailsplit</a></code>(1)) with the same option, to prevent it from stripping CR at the end of lines. <code>am.keepcr</code> configuration variable can be used to specify the default behaviour. <code>--no-keep-cr</code> is useful to override <code>am.keepcr</code>.</dd></dl>
-<p> -c, &#8211;scissors</p>
+<p> -c, --scissors</p>
 <dl>
 <dd> Remove everything in body before a scissors line (see <code><a href="/docs/linux/man/1-git-mailinfo/">git-mailinfo</a></code>(1)). Can be activated by default using the <code>mailinfo.scissors</code> configuration variable.</dd></dl>
-<p> &#8211;no-scissors</p>
+<p> --no-scissors</p>
 <dl>
 <dd> Ignore scissors lines (see <code><a href="/docs/linux/man/1-git-mailinfo/">git-mailinfo</a></code>(1)).</dd></dl>
-<p> &#8211;quoted-cr=&lt;action&gt;</p>
+<p> --quoted-cr=&lt;action&gt;</p>
 <dl>
 <dd> This flag will be passed down to <i>git mailinfo</i> (see <code><a href="/docs/linux/man/1-git-mailinfo/">git-mailinfo</a></code>(1)).</dd></dl>
-<p> -m, &#8211;message-id</p>
+<p> -m, --message-id</p>
 <dl>
 <dd> Pass the <code>-m</code> flag to <i>git mailinfo</i> (see <code><a href="/docs/linux/man/1-git-mailinfo/">git-mailinfo</a></code>(1)), so that the Message-ID header is added to the commit message. The <code>am.messageid</code> configuration variable can be used to specify the default behaviour.</dd></dl>
-<p> &#8211;no-message-id</p>
+<p> --no-message-id</p>
 <dl>
 <dd> Do not add the Message-ID header to the commit message. <code>no-message-id</code> is useful to override <code>am.messageid</code>.</dd></dl>
-<p> -q, &#8211;quiet</p>
+<p> -q, --quiet</p>
 <dl>
 <dd> Be quiet. Only print error messages.</dd></dl>
-<p> -u, &#8211;utf8</p>
+<p> -u, --utf8</p>
 <dl>
 <dd> Pass <code>-u</code> flag to <i>git mailinfo</i> (see <code><a href="/docs/linux/man/1-git-mailinfo/">git-mailinfo</a></code>(1)). The proposed commit log message taken from the e-mail is re-coded into UTF-8 encoding (configuration variable <code>i18n.commitEncoding</code> can be used to specify project&#8217;s preferred encoding if it is not UTF-8). </dd>
 <p> This was optional in prior versions of git, but now it is the default. You can use <code>--no-utf8</code> to override this.</dl>
-<p> &#8211;no-utf8</p>
+<p> --no-utf8</p>
 <dl>
 <dd> Pass <code>-n</code> flag to <i>git mailinfo</i> (see <code><a href="/docs/linux/man/1-git-mailinfo/">git-mailinfo</a></code>(1)).</dd></dl>
-<p> -3, &#8211;3way, &#8211;no-3way</p>
+<p> -3, &#8211;3way, --no-3way</p>
 <dl>
 <dd> When the patch does not apply cleanly, fall back on 3-way merge if the patch records the identity of blobs it is supposed to apply to and we have those blobs available locally. <code>--no-3way</code> can be used to override am.threeWay configuration variable. For more information, see am.threeWay in <code><a href="/docs/linux/man/1-git-config/">git-config</a></code>(1).</dd></dl>
-<p> &#8211;rerere-autoupdate, &#8211;no-rerere-autoupdate</p>
+<p> --rerere-autoupdate, --no-rerere-autoupdate</p>
 <dl>
 <dd> Allow the rerere mechanism to update the index with the result of auto-conflict resolution if possible.</dd></dl>
-<p> &#8211;ignore-space-change, &#8211;ignore-whitespace, &#8211;whitespace=&lt;option&gt;, -C&lt;n&gt;, -p&lt;n&gt;, &#8211;directory=&lt;dir&gt;, &#8211;exclude=&lt;path&gt;, &#8211;include=&lt;path&gt;, &#8211;reject</p>
+<p> --ignore-space-change, --ignore-whitespace, --whitespace=&lt;option&gt;, -C&lt;n&gt;, -p&lt;n&gt;, --directory=&lt;dir&gt;, --exclude=&lt;path&gt;, --include=&lt;path&gt;, --reject</p>
 <dl>
 <dd> These flags are passed to the <i>git apply</i> (see <code><a href="/docs/linux/man/1-git-apply/">git-apply</a></code>(1)) program that applies the patch.</dd></dl>
-<p> &#8211;patch-format</p>
+<p> --patch-format</p>
 <dl>
 <dd> By default the command will try to detect the patch format automatically. This option allows the user to bypass the automatic detection and specify the patch format that the patch(es) should be interpreted as. Valid formats are mbox, mboxrd, stgit, stgit-series and hg.</dd></dl>
-<p> -i, &#8211;interactive</p>
+<p> -i, --interactive</p>
 <dl>
 <dd> Run interactively.</dd></dl>
-<p> &#8211;committer-date-is-author-date</p>
+<p> --committer-date-is-author-date</p>
 <dl>
 <dd> By default the command records the date from the e-mail message as the commit author date, and uses the time of commit creation as the committer date. This allows the user to lie about the committer date by using the same value as the author date.</dd></dl>
-<p> &#8211;ignore-date</p>
+<p> --ignore-date</p>
 <dl>
 <dd> By default the command records the date from the e-mail message as the commit author date, and uses the time of commit creation as the committer date. This allows the user to lie about the author date by using the same value as the committer date.</dd></dl>
-<p> &#8211;skip</p>
+<p> --skip</p>
 <dl>
 <dd> Skip the current patch. This is only meaningful when restarting an aborted patch.</dd></dl>
-<p> -S[&lt;keyid&gt;], &#8211;gpg-sign[=&lt;keyid&gt;], &#8211;no-gpg-sign</p>
+<p> -S[&lt;keyid&gt;], --gpg-sign[=&lt;keyid&gt;], --no-gpg-sign</p>
 <dl>
 <dd> GPG-sign commits. The <code>keyid</code> argument is optional and defaults to the committer identity; if specified, it must be stuck to the option without a space. <code>--no-gpg-sign</code> is useful to countermand both <code>commit.gpgSign</code> configuration variable, and earlier <code>--gpg-sign</code>.</dd></dl>
-<p> &#8211;continue, -r, &#8211;resolved</p>
+<p> --continue, -r, --resolved</p>
 <dl>
 <dd> After a patch failure (e.g. attempting to apply conflicting patch), the user has applied it by hand and the index file stores the result of the application. Make a commit using the authorship and commit log extracted from the e-mail message and the current index file, and continue.</dd></dl>
-<p> &#8211;resolvemsg=&lt;msg&gt;</p>
+<p> --resolvemsg=&lt;msg&gt;</p>
 <dl>
 <dd> When a patch failure occurs, &lt;msg&gt; will be printed to the screen before exiting. This overrides the standard message informing you to use <code>--continue</code> or <code>--skip</code> to handle the failure. This is solely for internal use between <i>git rebase</i> and <i>git am</i>.</dd></dl>
-<p> &#8211;abort</p>
+<p> --abort</p>
 <dl>
 <dd> Restore the original branch and abort the patching operation. Revert contents of files involved in the am operation to their pre-am state.</dd></dl>
-<p> &#8211;quit</p>
+<p> --quit</p>
 <dl>
 <dd> Abort the patching operation but keep HEAD and the index untouched.</dd></dl>
-<p> &#8211;show-current-patch[=(diff|raw)]</p>
+<p> --show-current-patch[=(diff|raw)]</p>
 <dl>
 <dd> Show the message at which <code>git am</code> has stopped due to conflicts. If <code>raw</code> is specified, show the raw contents of the e-mail message; if <code>diff</code>, show the diff portion only. Defaults to <code>raw</code>.</dd></dl>
 <h2>DISCUSSION</h2>

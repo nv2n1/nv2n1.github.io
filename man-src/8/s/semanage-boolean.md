@@ -14,27 +14,27 @@ description: "semanage-boolean – SELinux Policy Management boolean tool"
 <p>semanage is used to configure certain elements of SELinux policy without requiring modification to or recompilation from policy sources. semanage boolean command controls the settings of booleans in SELinux policy. booleans are if-then-else rules written in SELinux Policy. They can be used to customize the way that SELinux Policy rules effect a confined domain.</p>
 <h2>Options</h2>
 <dl>
-<dt><i>-h, &#8211;help</i></dt>
+<dt><i>-h, --help</i></dt>
 <dd>show this help message and exit</dd>
-<dt><i>-n, &#8211;noheading</i></dt>
+<dt><i>-n, --noheading</i></dt>
 <dd>Do not print heading when listing the specified object type</dd>
-<dt><i>-N, &#8211;noreload</i></dt>
+<dt><i>-N, --noreload</i></dt>
 <dd>Do not reload policy after commit</dd>
-<dt><i>-S STORE, &#8211;store STORE</i></dt>
+<dt><i>-S STORE, --store STORE</i></dt>
 <dd>Select an alternate SELinux Policy Store to manage</dd>
-<dt><i>-C, &#8211;locallist</i></dt>
+<dt><i>-C, --locallist</i></dt>
 <dd>List local customizations</dd>
-<dt><i>-m, &#8211;modify</i></dt>
+<dt><i>-m, --modify</i></dt>
 <dd>Modify a record of the specified object type</dd>
-<dt><i>-l, &#8211;list</i></dt>
+<dt><i>-l, --list</i></dt>
 <dd>List records of the specified object type</dd>
-<dt><i>-E, &#8211;extract</i></dt>
+<dt><i>-E, --extract</i></dt>
 <dd>Extract customizable commands, for use within a transaction</dd>
-<dt><i>-D, &#8211;deleteall</i></dt>
+<dt><i>-D, --deleteall</i></dt>
 <dd>Remove all local customizations</dd>
-<dt><i>-1, &#8211;on</i></dt>
+<dt><i>-1, --on</i></dt>
 <dd>Enable the boolean</dd>
-<dt><i>-0, &#8211;off</i></dt>
+<dt><i>-0, --off</i></dt>
 <dd>Disable the boolean </dd>
 </dl>
 <h2>Example</h2>

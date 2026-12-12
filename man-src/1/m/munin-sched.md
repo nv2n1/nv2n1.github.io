@@ -10,7 +10,7 @@ description: "munin-sched – A daemon to gather information in cooperation with
 
 <p> munin-sched &#8211; A daemon to gather information in cooperation with the main Munin program </p>
 <h2>SYNOPSIS</h2>
-<p> munin-sched [&#8211;options]</p>
+<p> munin-sched [--options]</p>
 <h2>DESCRIPTION</h2>
 <p> munin-sched is a daemon for reporting statistics on system performance. </p>
 <p> It doesn&#8217;t produce these itself, but instead relies on a number of plugins which are responsible for gathering the data they require, and describing how this should be graphed. In fact, it does little more than fielding requests from the Munin master, running the appropriate plugins, and returning the output they produce.</p>
@@ -19,7 +19,7 @@ description: "munin-sched – A daemon to gather information in cooperation with
 <dt><code>--config &lt;configfile&gt;</code></dt>
 <dd> Use &lt;file&gt; as configuration file. [/etc/munin/munin-node.conf]</dd>
 <dt><code> --[no]paranoia </code></dt>
-<dd> Only run plugins owned by root. Check permissions as well. [&#8211;noparanoia]</dd>
+<dd> Only run plugins owned by root. Check permissions as well. [--noparanoia]</dd>
 <dt><code> --help </code></dt>
 <dd> View this help message.</dd>
 <dt><code> --debug </code></dt>

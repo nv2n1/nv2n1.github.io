@@ -10,7 +10,7 @@ description: "stdair – C++ Standard Airline IT Object Library"
 
 <p> stdair &#8211; C++ Standard Airline IT Object Library</p>
 <h2>SYNOPSIS</h2>
-<p> <code>stdair</code> [&#8211;prefix] [-v|&#8211;version] [-h|&#8211;help] [-b|&#8211;builtin] [-i|&#8211;input &lt;path-to-input&gt;] [-l|&#8211;log &lt;path-to-output-log-file&gt;]</p>
+<p> <code>stdair</code> [--prefix] [-v|&#8211;version] [-h|&#8211;help] [-b|&#8211;builtin] [-i|&#8211;input &lt;path-to-input&gt;] [-l|&#8211;log &lt;path-to-output-log-file&gt;]</p>
 <h2>DESCRIPTION</h2>
 <p> <i>stdair</i> is a small program showing how to use the StdAir library. </p>
 <p> <i>stdair</i> accepts the following options: </p>
@@ -30,7 +30,7 @@ description: "stdair – C++ Standard Airline IT Object Library"
 <p>&nbsp;Path&nbsp;(absolute or relative)&nbsp;of the&nbsp;(CVS)&nbsp;input file specifying the demand distribution parameters and resource&nbsp;(cabin)&nbsp;capacities. </p>
 <p> <code>-l</code>, <code>--log</code> &lt;path-to-output-log-file&gt; </p>
 <p>&nbsp;Path&nbsp;(absolute or relative)&nbsp;of the output log file. </p>
-<p> See the output of the `stdair &#8211;help&#8217; command for default options.</p>
+<p> See the output of the `stdair --help&#8217; command for default options.</p>
 <h2>SEE ALSO</h2>
 <p> <code><a href="/docs/linux/man/1-stdair-config/">stdair-config</a></code>(1), <code><a href="/docs/linux/man/3-stdair-library/">stdair-library</a></code>(3)</p>
 <h2>SUPPORT</h2>

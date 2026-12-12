@@ -11,18 +11,18 @@ description: "regpatch – Applies registry patches to registry files"
 <p> regpatch &#8211; Applies registry patches to registry files </p>
 <h2>SYNOPSIS</h2>
 <dl>
-<dt> <code>regpatch</code> [&#8211;help] [&#8211;backend=BACKEND] [&#8211;credentials=CREDENTIALS] [location] [patch-file]</dt></dl>
+<dt> <code>regpatch</code> [--help] [--backend=BACKEND] [--credentials=CREDENTIALS] [location] [patch-file]</dt></dl>
 <h2>DESCRIPTION</h2>
 <dd>The regpatch utility applies registry patches to Windows registry files. The patch files should have the same format as is being used by the regdiff utility and regedit32.exe from Windows. </dd>
 <p> If no patch file is specified on the command line, regpatch attempts to read it from standard input.</p>
 <h2>OPTIONS</h2>
-<p> &#8211;help</p>
+<p> --help</p>
 <dl>
 <dd> Show list of available options.</dd></dl>
-<p> &#8211;backend BACKEND</p>
+<p> --backend BACKEND</p>
 <dl>
 <dd> Name of backend to load. Possible values are: creg, regf, dir and rpc. The default is <i>dir</i>.</dd></dl>
-<p> &#8211;credentials=CREDENTIALS</p>
+<p> --credentials=CREDENTIALS</p>
 <dl>
 <dd> Credentials to use, if any. Password should be separated from user name by a percent sign.</dd></dl>
 <h2>VERSION</h2>

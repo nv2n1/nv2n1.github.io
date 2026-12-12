@@ -17,61 +17,61 @@ description: "ProZilla – a download accelerator for GNU/Linux"
 <p> FTP passwords can be specified with the URL, or can be obtained automatically from <code>~/.netrc</code> if it exists.</p>
 <h2>Options:</h2>
 <dl>
-<dt>-r, &#8211;resume</dt>
+<dt>-r, --resume</dt>
 <dd> Resume an interrupted download</dd>
-<dt>-f, &#8211;force</dt>
+<dt>-f, --force</dt>
 <dd> Never prompt the user when overwriting files</dd>
 <dt>-1</dt>
 <dd> Force a single connection only</dd>
-<dt>-n, &#8211;no-netrc</dt>
+<dt>-n, --no-netrc</dt>
 <dd> Don&#8217;t use .netrc, get the user/password from the command line, otherwise use the anonymous login for FTP sessions</dd>
-<dt>&#8211;debug</dt>
+<dt>--debug</dt>
 <dd> Log debugging info to a file (default is debug.log)</dd>
 <dt>-v,&#8211;verbose</dt>
 <dd> Increase the amount of information sent to stdout</dd>
-<dt>&#8211;no-curses</dt>
+<dt>--no-curses</dt>
 <dd> Don&#8217;t use the Curses interface, but the traditional plain text interface</dd></dl>
 <h2>Directories:</h2>
 <dl>
-<dt>-P, &#8211;directory-prefix=DIR</dt>
+<dt>-P, --directory-prefix=DIR</dt>
 <dd> save the generated file to DIR/</dd></dl>
 <h2>FTP Options:</h2>
 <dl>
-<dt>&#8211;use-port</dt>
+<dt>--use-port</dt>
 <dd> Force usage of PORT insted of PASV (default) for ftp transactions</dd></dl>
 <h2>Download Options:</h2>
 <dl>
-<dt>-s, &#8211;ftpsearch</dt>
+<dt>-s, --ftpsearch</dt>
 <dd> Do a ftpsearch for faster mirrors</dd>
-<dt>&#8211;no-search</dt>
+<dt>--no-search</dt>
 <dd> Do a direct download (no ftpsearch)</dd>
 <dt>-k=n</dt>
 <dd> Use &lt;n&gt; connections instead of the default(4)</dd>
-<dt>&#8211;timeout=n</dt>
+<dt>--timeout=n</dt>
 <dd> Set the timeout for connections to &lt;n&gt; seconds (default 180)</dd>
-<dt>-t, &#8211;tries=n</dt>
+<dt>-t, --tries=n</dt>
 <dd> Set number of attempts to n (default(200), 0=unlimited)</dd>
-<dt>&#8211;retry-delay=n</dt>
+<dt>--retry-delay=n</dt>
 <dd> Set the time between retrys to &lt;n&gt; seconds (default 15 seconds)</dd>
-<dt>&#8211;max-bps=n</dt>
+<dt>--max-bps=n</dt>
 <dd> Limit bandwith consumed to &lt;n&gt; bps (0=unlimited)</dd></dl>
 <h2>FTP Search Options:</h2>
 <dl>
-<dt>&#8211;pt=n</dt>
+<dt>--pt=n</dt>
 <dd> Wait 2*n seconds for a server response (default 2*4)</dd>
-<dt>&#8211;pao=n</dt>
+<dt>--pao=n</dt>
 <dd> Ping n servers at once(default 5 servers at once)</dd>
-<dt>&#8211;max-ftps-servers=n</dt>
+<dt>--max-ftps-servers=n</dt>
 <dd> Request a max of &lt;n&gt; servers from ftpsearch (default 40)</dd>
-<dt>&#8211;min-size=n</dt>
+<dt>--min-size=n</dt>
 <dd> If a file is smaller than &lt;n&gt;Kb, don&#8217;t search, just download it</dd>
-<dt>&#8211;ftpsid=n</dt>
+<dt>--ftpsid=n</dt>
 <dd> The ftpsearch server to use (0=filesearching.com, 1=ftpsearch.elmundo.es)</dd></dl>
 <h2>Information Options:</h2>
 <dl>
-<dt>-L, &#8211;license</dt>
+<dt>-L, --license</dt>
 <dd> Display software license</dd>
-<dt>-V, &#8211;version</dt>
+<dt>-V, --version</dt>
 <dd> Display version number</dd></dl>
 <h2>EXAMPLES</h2>
 <dl>
@@ -85,7 +85,7 @@ description: "ProZilla – a download accelerator for GNU/Linux"
 <dd> invokes ftpsearch and will download from the fastest servers using 10 connections</dd></dl>
 <h2>GENTOO EXAMPLE</h2>
 <dl>
-<dt>FETCHCOMMAND=&#8217;/usr/local/bin/proz &#8211;no-curses &#8211;min-size=500 &#8211;no-getch -s ${URI} -P ${DISTDIR}&#8217;</dt>
+<dt>FETCHCOMMAND=&#8217;/usr/local/bin/proz --no-curses --min-size=500 --no-getch -s ${URI} -P ${DISTDIR}&#8217;</dt>
 <dd> can be placed in /etc/make.conf to use ProZilla to download your system updates. This example will not do FTP searches for files &lt; 500Kb, uses the text interface (handier with portage) and saves the files in your ${DISTDIR} (normally /usr/portage/distfiles)</dd></dl>
 <h2>FILES</h2>
 <dl>

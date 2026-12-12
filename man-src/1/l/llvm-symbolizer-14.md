@@ -18,7 +18,7 @@ description: "llvm-symbolizer – convert addresses into source code locations"
 <p> Object files can be specified together with the addresses either on standard input or as positional arguments on the command-line, following any "DATA" or "CODE" prefix. </p>
 <p> <code>llvm-symbolizer</code> parses options from the environment variable <code>LLVM_SYMBOLIZER_OPTS</code> after parsing options from the command line. <code>LLVM_SYMBOLIZER_OPTS</code> is primarily useful for supplementing the command-line options when <code>llvm-symbolizer</code> is invoked by another program or runtime.</p>
 <h2>EXAMPLES</h2>
-<p> All of the following examples use the following two source files as input. They use a mixture of C-style and C++-style linkage to illustrate how these names are printed differently (see <i>&#8211;demangle</i>). </p>
+<p> All of the following examples use the following two source files as input. They use a mixture of C-style and C++-style linkage to illustrate how these names are printed differently (see <i>--demangle</i>). </p>
 <pre><code>
 // test.h
 extern "C" inline int foz()
@@ -102,13 +102,13 @@ bar
 6295592 4
 </pre>
 <p> Example 5 &#8211; path-style options: </p>
-<p> This example uses the same source file as above, but the source file's full path is /tmp/foo/test.cpp and is compiled as follows. The first case shows the default absolute path, the second –basenames, and the third shows –relativenames. </p>
+<p> This example uses the same source file as above, but the source file's full path is /tmp/foo/test.cpp and is compiled as follows. The first case shows the default absolute path, the second --basenames, and the third shows --relativenames. </p>
 <p>$ pwd / tmp<br/>
             $ clang &#8211;<br/>
-    g foo / test.cpp &#8211; o test.elf $ llvm &#8211; symbolizer&#8211; obj = test.elf 0x4004a0 main / tmp / foo / test.cpp : 15 : 0 $ llvm &#8211; symbolizer&#8211; obj = test.elf 0x4004a0 &#8211;basenames<br/>
+    g foo / test.cpp &#8211; o test.elf $ llvm &#8211; symbolizer&#8211; obj = test.elf 0x4004a0 main / tmp / foo / test.cpp : 15 : 0 $ llvm &#8211; symbolizer&#8211; obj = test.elf 0x4004a0 --basenames<br/>
                                                                                                                                                      main<br/>
                                                                                                                                                          test.cpp : 15 : 0 $ llvm &#8211;<br/>
-                                                                                                                                                 symbolizer&#8211; obj = test.elf 0x4004a0 &#8211;relativenames<br/>
+                                                                                                                                                 symbolizer&#8211; obj = test.elf 0x4004a0 --relativenames<br/>
                                                                                                                                                                         main<br/>
                                                                                                                                                                             foo /<br/>
                                                                                                                                                                     test.cpp : 15 : 0</p>
@@ -148,20 +148,20 @@ bar
 <dd> Prints an address's debug-data discriminator when it is non-zero. One way to produce discriminators is to compile with clang's -fdebug-info-for-profiling.</dd>
 <dt><code>JSON</code> style provides a machine readable output in JSON. If addresses are</dt>
 <dd> supplied via stdin, the output JSON will be a series of individual objects. Otherwise, all results will be contained in a single array. </dd>
-<p>$ llvm-symbolizer &#8211;obj=inlined.elf 0x4004be 0x400486 -p<br/>
+<p>$ llvm-symbolizer --obj=inlined.elf 0x4004be 0x400486 -p<br/>
 baz() at /tmp/test.cpp:11:18<br/>
  (inlined by) main at /tmp/test.cpp:15:0<br/>
 foo() at /tmp/test.cpp:6:3<br/>
-$ llvm-symbolizer &#8211;output-style=LLVM &#8211;obj=inlined.elf 0x4004be 0x400486 -p &#8211;no-inlines<br/>
+$ llvm-symbolizer --output-style=LLVM --obj=inlined.elf 0x4004be 0x400486 -p --no-inlines<br/>
 main at /tmp/test.cpp:11:18<br/>
 foo() at /tmp/test.cpp:6:3<br/>
-$ llvm-symbolizer &#8211;output-style=GNU &#8211;obj=inlined.elf 0x4004be 0x400486 -p &#8211;no-inlines<br/>
+$ llvm-symbolizer --output-style=GNU --obj=inlined.elf 0x4004be 0x400486 -p --no-inlines<br/>
 baz() at /tmp/test.cpp:11<br/>
 foo() at /tmp/test.cpp:6<br/>
 $ clang -g -fdebug-info-for-profiling test.cpp -o profiling.elf<br/>
-$ llvm-symbolizer &#8211;output-style=GNU &#8211;obj=profiling.elf 0x401167 -p &#8211;no-inlines<br/>
+$ llvm-symbolizer --output-style=GNU --obj=profiling.elf 0x401167 -p --no-inlines<br/>
 main at /tmp/test.cpp:15 (discriminator 2)<br/>
-$ llvm-symbolizer &#8211;output-style=JSON &#8211;obj=inlined.elf 0x4004be 0x400486 -p<br/>
+$ llvm-symbolizer --output-style=JSON --obj=inlined.elf 0x4004be 0x400486 -p<br/>
 [<br/>
   {<br/>
     &#8220;Address&#8221;: &#8220;0x4004be&#8221;,<br/>
@@ -207,7 +207,7 @@ $ llvm-symbolizer &#8211;output-style=JSON &#8211;obj=inlined.elf 0x4004be 0x400
   }<br/>
 ]</p>
 <dt><code>--pretty-print, -p</code></dt>
-<dd> Print human readable output. If <i>&#8211;inlining</i> is specified, the enclosing scope is prefixed by (inlined by). For JSON output, the option will cause JSON to be indented and split over new lines. Otherwise, the JSON output will be printed in a compact form. </dd>
+<dd> Print human readable output. If <i>--inlining</i> is specified, the enclosing scope is prefixed by (inlined by). For JSON output, the option will cause JSON to be indented and split over new lines. Otherwise, the JSON output will be printed in a compact form. </dd>
 <pre>
 $ llvm-symbolizer --obj=inlined.elf 0x4004be --inlining --pretty-print
 baz() at /tmp/test.cpp:11:18
@@ -215,7 +215,7 @@ baz() at /tmp/test.cpp:11:18
 </pre>
 <dt><code>--print-address, --addresses, -a</code></dt>
 <dd> Print address before the source code location. Defaults to false. </dd>
-<p>$ llvm &#8211; symbolizer&#8211; obj = inlined.elf&#8211; print &#8211; address 0x4004be 0x4004be baz() / tmp / test.cpp : 11 : 18 main / tmp / test.cpp : 15 : 0 $ llvm &#8211; symbolizer&#8211; obj = inlined.elf 0x4004be &#8211;pretty &#8211; print&#8211; print &#8211; address 0x4004be : baz() at / tmp / test.cpp : 11 : 18(inlined by)main at / tmp / test.cpp : 15 : 0</p>
+<p>$ llvm &#8211; symbolizer&#8211; obj = inlined.elf&#8211; print &#8211; address 0x4004be 0x4004be baz() / tmp / test.cpp : 11 : 18 main / tmp / test.cpp : 15 : 0 $ llvm &#8211; symbolizer&#8211; obj = inlined.elf 0x4004be --pretty &#8211; print&#8211; print &#8211; address 0x4004be : baz() at / tmp / test.cpp : 11 : 18(inlined by)main at / tmp / test.cpp : 15 : 0</p>
 <dt><code>--print-source-context-lines &lt;N&gt;</code></dt>
 <dd> Print <code>N</code> lines of source context for each symbolized address. </dd>
 <pre><code>

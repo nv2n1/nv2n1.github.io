@@ -21,7 +21,7 @@ description: "ipa-advise – Provide configurations advice for various use cases
 <dt><code>--v</code>, <code>--verbose</code></dt>
 <dd> Print debugging information</dd>
 <dt><code>-d</code>, <code>--debug</code></dt>
-<dd> Alias for &#8211;verbose</dd>
+<dd> Alias for --verbose</dd>
 <dt><code>-q</code>, <code>--quiet</code></dt>
 <dd> Output only errors</dd>
 <dt><code>--log-file</code>=<i>FILE</i></dt>

@@ -22,7 +22,7 @@ description: "profiles – A utility to report and change SIDs in registry files
 <p> -v,&#8211;verbose</p>
 <dl>
 <dd> Increases verbosity of messages.</dd></dl>
-<p> -c SID1 -n SID2, &#8211;change-sid SID1 &#8211;new-sid SID2</p>
+<p> -c SID1 -n SID2, --change-sid SID1 --new-sid SID2</p>
 <dl>
 <dd> Change all occurrences of SID1 in file by SID2.</dd></dl>
 <p> -d|&#8211;debuglevel=level</p>
@@ -40,13 +40,13 @@ description: "profiles – A utility to report and change SIDs in registry files
 <p> -l|&#8211;log-basename=logdirectory</p>
 <dl>
 <dd> Base directory name for log/debug files. The extension <code>&quot;.progname&quot;</code> will be appended (e.g. log.smbclient, log.smbd, etc&#8230;). The log file is never removed by the client.</dd></dl>
-<p> &#8211;option=&lt;name&gt;=&lt;value&gt;</p>
+<p> --option=&lt;name&gt;=&lt;value&gt;</p>
 <dl>
 <dd> Set the <code><a href="/docs/linux/man/5-smb-conf/">smb.conf</a></code>(5) option &quot;&lt;name&gt;&quot; to value &quot;&lt;value&gt;&quot; from the command line. This overrides compiled-in defaults and options read from the configuration file.</dd></dl>
 <p> -?|&#8211;help</p>
 <dl>
 <dd> Print a summary of command line options.</dd></dl>
-<p> &#8211;usage</p>
+<p> --usage</p>
 <dl>
 <dd> Display brief usage message.</dd></dl>
 <h2>VERSION</h2>

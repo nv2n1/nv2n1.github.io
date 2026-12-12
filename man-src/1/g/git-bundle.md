@@ -46,19 +46,19 @@ git bundle create[-q | --quiet | --progress | --all - progress][--all - progress
 <p> [&lt;refname&gt;&#8230;]</p>
 <dl>
 <dd> A list of references used to limit the references reported as available. This is principally of use to <i>git fetch</i>, which expects to receive only those references asked for and not necessarily everything in the pack (in this case, <i>git bundle</i> acts like <i>git fetch-pack</i>).</dd></dl>
-<p> &#8211;progress</p>
+<p> --progress</p>
 <dl>
 <dd> Progress status is reported on the standard error stream by default when it is attached to a terminal, unless -q is specified. This flag forces progress status even if the standard error stream is not directed to a terminal.</dd></dl>
-<p> &#8211;all-progress</p>
+<p> --all-progress</p>
 <dl>
-<dd> When &#8211;stdout is specified then progress report is displayed during the object count and compression phases but inhibited during the write-out phase. The reason is that in some cases the output stream is directly linked to another command which may wish to display progress status of its own as it processes incoming pack data. This flag is like &#8211;progress except that it forces progress report for the write-out phase as well even if &#8211;stdout is used.</dd></dl>
-<p> &#8211;all-progress-implied</p>
+<dd> When --stdout is specified then progress report is displayed during the object count and compression phases but inhibited during the write-out phase. The reason is that in some cases the output stream is directly linked to another command which may wish to display progress status of its own as it processes incoming pack data. This flag is like --progress except that it forces progress report for the write-out phase as well even if --stdout is used.</dd></dl>
+<p> --all-progress-implied</p>
 <dl>
-<dd> This is used to imply &#8211;all-progress whenever progress display is activated. Unlike &#8211;all-progress this flag doesn&#8217;t actually force any progress display by itself.</dd></dl>
-<p> &#8211;version=&lt;version&gt;</p>
+<dd> This is used to imply --all-progress whenever progress display is activated. Unlike --all-progress this flag doesn&#8217;t actually force any progress display by itself.</dd></dl>
+<p> --version=&lt;version&gt;</p>
 <dl>
 <dd> Specify the bundle version. Version 2 is the older format and can only be used with SHA-1 repositories; the newer version 3 contains capabilities that permit extensions. The default is the oldest supported format, based on the hash algorithm in use.</dd></dl>
-<p> -q, &#8211;quiet</p>
+<p> -q, --quiet</p>
 <dl>
 <dd> This flag makes the command not to report its progress on the standard error stream.</dd></dl>
 <h2>SPECIFYING REFERENCES</h2>

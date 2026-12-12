@@ -44,9 +44,9 @@ description: "lit – LLVM Integrated Tester"
 <dt><code>--path</code>=<i></i><i>PATH</i><i></i></dt>
 <dd> Specify an addition <i></i><i>PATH</i><i></i> to use when searching for executables in tests.</dd>
 <dt><code>--vg</code></dt>
-<dd> Run individual tests under valgrind (using the memcheck tool). The <i>&#8211;error-exitcode</i> argument for valgrind is used so that valgrind failures will cause the program to exit with a non-zero status.</dd>
+<dd> Run individual tests under valgrind (using the memcheck tool). The <i>--error-exitcode</i> argument for valgrind is used so that valgrind failures will cause the program to exit with a non-zero status.</dd>
 <dt><code>--vg-arg</code>=<i></i><i>ARG</i><i></i></dt>
-<dd> When <i>&#8211;vg</i> is used, specify an additional argument to pass to valgrind itself.</dd>
+<dd> When <i>--vg</i> is used, specify an additional argument to pass to valgrind itself.</dd>
 <dt><code>--time-tests</code></dt>
 <dd> Track the wall time individual tests take to execute and includes the results in the summary output. This is useful for determining which tests in a test suite take the most time to execute. Note that this option is most useful with <i>-j 1</i>.</dd></dl>
 <h2>SELECTION OPTIONS</h2>

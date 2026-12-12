@@ -18,7 +18,7 @@ description: "btrfs – a toolbox to manage btrfs filesystems"
 <p>Any command name can be shortened so long as the shortened form is unambiguous, however, it is recommended to use full command names in scripts. All command groups have their manual page named <code>btrfs-</code><i>&lt;group&gt;</i>. </p>
 <p> For example: it is possible to run <code>btrfs sub snaps</code> instead of <code>btrfs subvolume snapshot</code>. But <code>btrfs file s</code> is not allowed, because <code>file s</code> may be interpreted both as <code>filesystem show</code> and as <code>filesystem sync</code>. </p>
 <p> If the command name is ambiguous, the list of conflicting options is printed. </p>
-<p> For an overview of a given command use <i>btrfs command &#8211;help</i> or <i>btrfs [command&#8230;] &#8211;help &#8211;full</i> to print all available options.</p>
+<p> For an overview of a given command use <i>btrfs command --help</i> or <i>btrfs [command&#8230;] --help --full</i> to print all available options.</p>
 <h2>Commands</h2>
 <p><code>balance</code></p>
 <dl>

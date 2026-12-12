@@ -11,7 +11,7 @@ description: "mock – build SRPMs in a chroot"
 <p> mock &#8211; build SRPMs in a chroot</p>
 <h2>SYNTAX</h2>
 <p> mock [options] <code>--rebuild</code> <i>SRPM [SRPM&#8230;</i>] </p>
-<p> mock [options] <code>--buildsrpm</code> {&#8211;spec <i>spec</i> &#8211;sources <i>src</i> &#8211;symlink-dereference | &#8211;scm-enable} </p>
+<p> mock [options] <code>--buildsrpm</code> {&#8211;spec <i>spec</i> --sources <i>src</i> --symlink-dereference | --scm-enable} </p>
 <p> mock [options] <code>--chroot</code> <i>&lt;cmd&gt;</i> </p>
 <p> mock [options] {<code>--init</code>|<code>clean</code>|<code>shell</code>} </p>
 <p> mock [options] <code>--installdeps</code> {SRPM|RPM} </p>
@@ -22,7 +22,7 @@ description: "mock – build SRPMs in a chroot"
 <p> mock [options] <code>-p</code>, <code>--print-root-path</code> </p>
 <p> mock [options] <code>--copyin</code> <i>path [path&#8230;</i>] <i>destination</i> </p>
 <p> mock [options] <code>--copyout</code> <i>path [path&#8230;</i>] <i>destination</i> </p>
-<p> mock [options] <code>--scm-enable</code> [<i>&#8211;scm-option key=value &#8230;</i>] </p>
+<p> mock [options] <code>--scm-enable</code> [<i>--scm-option key=value &#8230;</i>] </p>
 <p> mock [options] <code>-l</code>, <code>--list-snapshots</code> </p>
 <p> mock [options] <code>--snapshot</code> [<i>snapshot-name</i>] </p>
 <p> mock [options] <code>--rollback-to</code> [<i>snapshot-name</i>] </p>
@@ -43,7 +43,7 @@ description: "mock – build SRPMs in a chroot"
 <h2>COMMANDS</h2>
 <dl>
 <dt><code>--buildsrpm</code></dt>
-<dd> Builds the specified SRPM either from a spec file and source file/directory or from SCM. The chroot (includining the results directory) is cleaned first, unless &#8211;no-clean is specified.</dd>
+<dd> Builds the specified SRPM either from a spec file and source file/directory or from SCM. The chroot (includining the results directory) is cleaned first, unless --no-clean is specified.</dd>
 <dt><code>--clean</code></dt>
 <dd> Purge the chroot tree.</dd>
 <dt><code>--copyin</code></dt>
@@ -53,7 +53,7 @@ description: "mock – build SRPMs in a chroot"
 <dt><code>--chroot</code> <i>COMMAND [ARGS&#8230;</i>]</dt>
 <dd> Run the specified command non-interactively within the chroot (no &#8216;clean&#8217; is performed). Command output will be sent to the log files. Note that COMMAND is shell expanded only if there are no ARGS. Otherwise there is no shell expansion.</dd>
 <dt><code>--dnf-cmd</code></dt>
-<dd> Execute following arguments with DNF with installroot set to the chroot path. DNF must be installed on the system. It will use the binary which is specified in &#8216;dnf_command&#8217; option in site-defaults.cfg config, which by default is /usr/bin/dnf. This option will enforce &#8211;dnf.</dd>
+<dd> Execute following arguments with DNF with installroot set to the chroot path. DNF must be installed on the system. It will use the binary which is specified in &#8216;dnf_command&#8217; option in site-defaults.cfg config, which by default is /usr/bin/dnf. This option will enforce --dnf.</dd>
 <dt><code>--init</code></dt>
 <dd> Initialize a chroot (clean, install chroot packages, etc.)</dd>
 <dt><code>-i</code>, <code>--install</code></dt>
@@ -71,7 +71,7 @@ description: "mock – build SRPMs in a chroot"
 <dt><code>-p</code>, <code>--print-root-path</code></dt>
 <dd> Prints a path to the currently used chroot directory.</dd>
 <dt><code>--rebuild</code></dt>
-<dd> If no command is specified, rebuild is assumed. Rebuilds the specified SRPM(s). The chroot (includining the results directory) is cleaned first, unless &#8211;no-clean is specified.</dd>
+<dd> If no command is specified, rebuild is assumed. Rebuilds the specified SRPM(s). The chroot (includining the results directory) is cleaned first, unless --no-clean is specified.</dd>
 <dt><code>--remove</code></dt>
 <dd> Do a yum remove PACKAGE inside the chroot. No &#8216;clean&#8217; is performed</dd>
 <dt><code>--remove-snapshot</code></dt>
@@ -85,17 +85,17 @@ description: "mock – build SRPMs in a chroot"
 <dt><code>--shell</code> [<i>COMMAND [ARGS&#8230;]</i>]</dt>
 <dd> Run the specified command interactively within the chroot (no &#8216;clean&#8217; is performed). If no command specified, /bin/sh is run. Note that COMMAND is shell expanded using shell in chroot. Note that this command does not produce logs.</dd>
 <dt><code>--sources</code>=<i>SOURCES</i></dt>
-<dd> Specifies sources (either a single file or a directory of files) to use to build an SRPM (used only with &#8211;buildsrpm).</dd>
+<dd> Specifies sources (either a single file or a directory of files) to use to build an SRPM (used only with --buildsrpm).</dd>
 <dt><code>--spec</code>=<i>SPEC</i></dt>
-<dd> Specifies spec file to use to build an SRPM (used only with &#8211;buildsrpm).</dd>
+<dd> Specifies spec file to use to build an SRPM (used only with --buildsrpm).</dd>
 <dt><code>--update</code> [<i>PACKAGE&#8230;]</i></dt>
 <dd> Do a package update inside the chroot. The package list is optional, if omitted, all packages will be updated. No &#8216;clean&#8217; is performed</dd>
 <dt><code>--snapshot</code></dt>
-<dd> Make a snapshot of the current state of the chroot. That snapshot will be set as the current base to which &#8211;clean and implicit clean happening during rebuild command will return. This feature is available only when lvm_root plugin is installed and enabled.</dd>
+<dd> Make a snapshot of the current state of the chroot. That snapshot will be set as the current base to which --clean and implicit clean happening during rebuild command will return. This feature is available only when lvm_root plugin is installed and enabled.</dd>
 <dt><code>--umount</code></dt>
 <dd> Umount all everything mounted in the chroot path including the root itself that might have been a LVM volume or TMPFS.</dd>
 <dt><code>--yum-cmd</code></dt>
-<dd> Execute following arguments with YUM with installroot set to the chroot path. Yum must be installed on the system. It will use the binary which is specified in &#8216;yum_command&#8217; option in site-defaults.cfg config, which by default is /usr/bin/yum. Note that in config files for Fedora 22+ this value is overwriten in chroot config to default to /usr/bin/yum-deprecated. This option will enforce &#8211;yum.</dd>
+<dd> Execute following arguments with YUM with installroot set to the chroot path. Yum must be installed on the system. It will use the binary which is specified in &#8216;yum_command&#8217; option in site-defaults.cfg config, which by default is /usr/bin/yum. Note that in config files for Fedora 22+ this value is overwriten in chroot config to default to /usr/bin/yum-deprecated. This option will enforce --yum.</dd>
 <dt>Note: While you can specify more commands on command line, only one can be executed. The last command will win.</dt>
 </dl>
 <h2>OPTIONS</h2>
@@ -103,15 +103,15 @@ description: "mock – build SRPMs in a chroot"
 <dt><code>--arch</code>=<i>ARCH</i></dt>
 <dd> Calls the linux personality() syscall to tell the kernel to emulate a secondary architecture. For example, building i386 packages on an x86_64 buildhost.</dd>
 <dt><code>--cache-alterations</code></dt>
-<dd> Rebuild the root cache after making alterations to the chroot (i.e. &#8211;install). Only useful when using tmpfs plugin.</dd>
+<dd> Rebuild the root cache after making alterations to the chroot (i.e. --install). Only useful when using tmpfs plugin.</dd>
 <dt><code>--cleanup-after</code></dt>
-<dd> Clean chroot after building. Use with &#8211;resultdir. Only active for &#8216;&#8211;rebuild&#8217;.</dd>
+<dd> Clean chroot after building. Use with --resultdir. Only active for &#8216;--rebuild&#8217;.</dd>
 <dt><code>--configdir</code>=<i>CONFIGDIR</i></dt>
 <dd> Change directory where config files are found</dd>
 <dt><code>--cwd</code>=<i>DIR</i></dt>
-<dd> Change to the specified directory (relative to the chroot) before running command when using &#8211;chroot</dd>
+<dd> Change to the specified directory (relative to the chroot) before running command when using --chroot</dd>
 <dt><code>-D </code>&quot;<i>MACRO EXPR</i>&quot;, <code>--define</code>=&quot;<i>MACRO EXPR</i>&quot;</dt>
-<dd> Specify macro definitions used for the build. This option may be used multiple times, just as the rpmbuild &#8211;define option can be. For example: </dd>
+<dd> Specify macro definitions used for the build. This option may be used multiple times, just as the rpmbuild --define option can be. For example: </dd>
 <p> <code>--define &quot;with_extra_cheese 1&quot; --define=&quot;packager Monkey&quot;</code></p>
 <dt><code>--disable-plugin</code>=<i>PLUGIN</i></dt>
 <dd> Disable the specified plugin. This option may be used multiple times.</dd>
@@ -126,13 +126,13 @@ description: "mock – build SRPMs in a chroot"
 <dt><code>-h</code>, <code>--help</code></dt>
 <dd> Show usage information and exit.</dd>
 <dt><code>--macro-file</code>=<i>FILE</i></dt>
-<dd> Use pre-defined rpm macro file. Macros passed to &#8216;&#8211;define&#8217; override macros of the same name from FILE.</dd>
+<dd> Use pre-defined rpm macro file. Macros passed to &#8216;--define&#8217; override macros of the same name from FILE.</dd>
 <dt><code>--new-chroot</code></dt>
 <dd> use new chroot (systemd-nspawn) &#8211; this is experimental and will break existing scripts.</dd>
 <dt><code>-n</code>, <code>--no-clean</code></dt>
 <dd> Do not clean chroot before building package.</dd>
 <dt><code>--nocheck</code></dt>
-<dd> Pass &#8211;nocheck to rpmbuild to skip &#8216;make check&#8217; tests.</dd>
+<dd> Pass --nocheck to rpmbuild to skip &#8216;make check&#8217; tests.</dd>
 <dt><code>--no-cleanup-after</code></dt>
 <dd> Don&#8217;t clean chroot after building. If automatic cleanup is enabled, use this to disable.</dd>
 <dt><code>--offline</code></dt>
@@ -152,7 +152,7 @@ description: "mock – build SRPMs in a chroot"
 <dt><code>--resultdir</code>=<i>RESULTDIR</i></dt>
 <dd> Change directory where resulting files (RPMs and build logs) are written. Resultdir can contain python-string substitutions for any variable in the chroot config. For example: </dd>
 <p> <code>--resultdir=./my/&quot;%(dist)s&quot;/&quot;%(target_arch)s&quot;/</code> </p>
-<p> This option enables automatic cleanup, this can be changed in config file (by cleanup_on_success, cleanup_on_failure configuration options) or overridden by &#8211;no-cleanup-after/&#8211;cleanup-after arguments.</p>
+<p> This option enables automatic cleanup, this can be changed in config file (by cleanup_on_success, cleanup_on_failure configuration options) or overridden by --no-cleanup-after/&#8211;cleanup-after arguments.</p>
 <dt><code>--rootdir</code>=<i>ROOTDIR</i></dt>
 <dd> Path for where the chroot should be built. By default it is created in /var/lib/mock/&lt;<i>CONFIG</i>&gt;/root/.</dd>
 <dt><code>--rpmbuild-opts</code>=<i>OPTIONS</i></dt>
@@ -162,17 +162,17 @@ description: "mock – build SRPMs in a chroot"
 <dt><code>--scm-option</code>=<i>OPTIONS</i></dt>
 <dd> define an SCM option (may be used more than once).</dd>
 <dt><code>--short-circuit</code>=<i>STAGE</i></dt>
-<dd> Use rpmbuild&#8217;s short-circuit mechanism to skip already executed stages of build. It doesn&#8217;t produce RPMs, it&#8217;s useful only for debugging packaging. Implies <i>&#8211;no-clean</i>. STAGE specifies which stage will be executed as the first. Available values: prep, build, install, binary.</dd>
+<dd> Use rpmbuild&#8217;s short-circuit mechanism to skip already executed stages of build. It doesn&#8217;t produce RPMs, it&#8217;s useful only for debugging packaging. Implies <i>--no-clean</i>. STAGE specifies which stage will be executed as the first. Available values: prep, build, install, binary.</dd>
 <dt><code>--symlink-dereference</code></dt>
-<dd> Follow symlinks in sources (used only with &#8211;buildsrpm).</dd>
+<dd> Follow symlinks in sources (used only with --buildsrpm).</dd>
 <dt><code>--target</code>=<i>ARCH</i></dt>
-<dd> This argument is passed to rpmbuild to specify the target arch to build. It defaults to whatever is specified for &#8211;arch, or whatever is specified in the config file as config_opts[&#8216;target_arch&#8217;].</dd>
+<dd> This argument is passed to rpmbuild to specify the target arch to build. It defaults to whatever is specified for --arch, or whatever is specified in the config file as config_opts[&#8216;target_arch&#8217;].</dd>
 <dt><code>--trace</code></dt>
 <dd> Enables verbose tracing of function enter/exit with function arguments and return codes. Useful for debugging mock itself.</dd>
 <dt><code>--uniqueext</code>=<i>text</i></dt>
 <dd> Arbitrary, unique extension to append to chroot directory name</dd>
 <dt><code>--unpriv</code></dt>
-<dd> Drop privileges before running command when using &#8211;chroot</dd>
+<dd> Drop privileges before running command when using --chroot</dd>
 <dt><code>-v</code>, <code>--verbose</code></dt>
 <dd> Output verbose progress information.</dd>
 <dt><code>--version</code></dt>

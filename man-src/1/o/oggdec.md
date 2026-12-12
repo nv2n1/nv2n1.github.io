@@ -18,21 +18,21 @@ description: "oggdec – simple decoder, Ogg Vorbis file to PCM audio file (Wave
 <p> Writing Wave format to stdout is a bad idea. Wave requires a seekable medium for the header to be rewritten after all the data is written out; stdout is not seekable. </p>
 <h2>OPTIONS</h2>
 <dl>
-<dt>-Q, &#8211;quiet</dt>
+<dt>-Q, --quiet</dt>
 <dd> Suppresses program output.</dd>
-<dt>-h, &#8211;help</dt>
+<dt>-h, --help</dt>
 <dd> Print help message.</dd>
-<dt>-V, &#8211;version</dt>
+<dt>-V, --version</dt>
 <dd> Display version information.</dd>
-<dt>-b n, &#8211;bits=n</dt>
+<dt>-b n, --bits=n</dt>
 <dd> Bits per sample. Valid values are 8 or 16.</dd>
-<dt>-e n, &#8211;endianness=n</dt>
+<dt>-e n, --endianness=n</dt>
 <dd> Set endianness for 16-bit output. 0 (default) is little-endian (Intel byte order). 1 is big-endian (sane byte order).</dd>
-<dt>-R, &#8211;raw</dt>
+<dt>-R, --raw</dt>
 <dd> Output in raw format. If not specified, writes Wave file (RIFF headers).</dd>
-<dt>-s n, &#8211;sign=n</dt>
+<dt>-s n, --sign=n</dt>
 <dd> Set signedness for output. 0 for unsigned, 1 (default) for signed.</dd>
-<dt>-o filename, &#8211;output=filename</dt>
+<dt>-o filename, --output=filename</dt>
 <dd> Write output to specified filename. This option is only valid if one input [file] is specified, or if raw mode is used. </dd>
 </dl>
 <h2>EXAMPLES</h2>
@@ -42,7 +42,7 @@ description: "oggdec – simple decoder, Ogg Vorbis file to PCM audio file (Wave
 <dd> oggdec enabler.ogg</dd></dl>
 <p> Decode a file <code>enabler.ogg</code> to <code>enabler.raw</code> as headerless little-endian unsigned 16-bit:</p>
 <dl>
-<dd> oggdec &#8211;raw=1 enabler.ogg</dd></dl>
+<dd> oggdec --raw=1 enabler.ogg</dd></dl>
 <p> Decode <code>enabler.ogg</code> to <code>enabler.crazymonkey</code> as unsigned 8-bit:</p>
 <dl>
 <dd> oggdec -b 8 -s 0 -o enabler.crazymonkey enabler.ogg</dd></dl>

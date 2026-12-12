@@ -26,11 +26,11 @@ description: "seaudit – SELinux graphical audit log analysis tool"
 <p> If no policy file is provided, <code>seaudit</code> will search for the system default policy: checking first for a source policy, next for a binary policy matching the running kernel&#8217;s preferred version, and finally for the highest version that can be found. If no policy can be found, <code>seaudit</code> will begin with no policy loaded.</p>
 <h2>Options</h2>
 <dl>
-<dt>-l FILE, &#8211;log=FILE</dt>
+<dt>-l FILE, --log=FILE</dt>
 <dd>Upon startup, open the log FILE instead of the system log file.</dd>
-<dt>-h, &#8211;help</dt>
+<dt>-h, --help</dt>
 <dd>Print help information and exit.</dd>
-<dt>-V, &#8211;version</dt>
+<dt>-V, --version</dt>
 <dd>Print version information and exit.</dd></dl>
 <h2>Author</h2>
 <p>This manual page was written by Jeremy A. Mowery &lt;jmowery [at] tresys.com&gt;.</p>

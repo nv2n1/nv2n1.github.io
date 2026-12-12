@@ -40,7 +40,7 @@ description: "libabigail – Library to analyze and compare ELF ABIs"
 <dd><code>--help | -h</code> </dd>
 <p> Display a short help about the command and exit.</p>
 <dt>&bull;</dt>
-<dd><i>&#8211;version | -v</i> </dd>
+<dd><i>--version | -v</i> </dd>
 <p> Display the version of the program and exit.</p>
 <dt>&bull;</dt>
 <dd><code>--debug-info-dir1 | --d1</code> &lt;<i>di-path1</i>&gt; </dd>
@@ -326,7 +326,7 @@ $</pre>
 <dd><code>--help | -h</code> </dd>
 <p> Display a short help about the command and exit.</p>
 <dt>&bull;</dt>
-<dd><i>&#8211;version | -v</i> </dd>
+<dd><i>--version | -v</i> </dd>
 <p> Display the version of the program and exit.</p>
 <dt>&bull;</dt>
 <dd><code>--debug-info-pkg1 | --d1</code> &lt;path&gt; </dd>
@@ -395,7 +395,7 @@ $</pre>
 <dd><code>--help</code> </dd>
 <p> Display a short help about the command and exit.</p>
 <dt>&bull;</dt>
-<dd><i>&#8211;version | -v</i> </dd>
+<dd><i>--version | -v</i> </dd>
 <p> Display the version of the program and exit.</p>
 <dt>&bull;</dt>
 <dd><code>--list-undefined-symbols | -u</code> </dd>
@@ -590,7 +590,7 @@ $</pre>
 <dd><code>--help | -h</code> </dd>
 <p> Display a short help about the command and exit.</p>
 <dt>&bull;</dt>
-<dd><i>&#8211;version | -v</i> </dd>
+<dd><i>--version | -v</i> </dd>
 <p> Display the version of the program and exit.</p>
 <dt>&bull;</dt>
 <dd><code>--debug-info-dir | -d</code> &lt;<i>dir-path</i>&gt; </dd>
@@ -644,7 +644,7 @@ $</pre>
 <dd><code>--help</code> </dd>
 <p> Display a short help message and exits.</p>
 <dt>&bull;</dt>
-<dd><i>&#8211;version | -v</i> </dd>
+<dd><i>--version | -v</i> </dd>
 <p> Display the version of the program and exit.</p>
 <dt>&bull;</dt>
 <dd><code>--debug-info-dir</code> &lt;<i>path</i>&gt; </dd>
@@ -749,7 +749,7 @@ $</pre>
 <p>But if we want to perform the ABI comparison for a specific architecture, say, x86_64, then the command line invocation would be: </p>
 <pre>$ fedabipkgdiff httpd-2.8.14.fc23.x86_64 httpd-2.8.14.fc24.x86_64</pre>
 <dt>4.</dt>
-<dd>If the use wants to also compare the sub-packages of a given package, she can use the &#8211;all-subpackages option. The first command of the previous example would thus look like: </dd>
+<dd>If the use wants to also compare the sub-packages of a given package, she can use the --all-subpackages option. The first command of the previous example would thus look like: </dd>
 <pre>$ fedabipkgdiff --all-subpackages httpd-2.8.14.fc23 httpd-2.8.14.fc24</pre>
 </dl>
 <h2>Concepts</h2>

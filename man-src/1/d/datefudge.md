@@ -10,7 +10,7 @@ description: "datefudge – pretend the system time is different"
 
 <p> datefudge &#8211; pretend the system time is different</p>
 <h2>SYNOPSIS</h2>
-<p> <code>datefudge</code> [<i>-s</i>|<i>&#8211;static</i>] <i>at_date program</i> [<i>arguments</i> &#8230;]</p>
+<p> <code>datefudge</code> [<i>-s</i>|<i>--static</i>] <i>at_date program</i> [<i>arguments</i> &#8230;]</p>
 <h2>DESCRIPTION</h2>
 <p> <code>datefudge</code> is a small utility that pretends that the system time is different by pre-loading a small library which modifies the <code><a href="/docs/linux/man/2-time/">time</a></code>(2), <code><a href="/docs/linux/man/2-gettimeofday/">gettimeofday</a></code>(2) and <code><a href="/docs/linux/man/2-clock_gettime/">clock_gettime</a></code>(2) system calls.</p>
 <h2>DATE FORMAT</h2>

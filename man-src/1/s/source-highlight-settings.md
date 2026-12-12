@@ -14,7 +14,7 @@ description: "Source-highlight-settings – utility that can be used to write a 
 <h2>DESCRIPTION</h2>
 <p> Since version 3.0, GNU Source-highlight includes also the utility source-highlight-settings, which can be used to check whether source-highlight will be able to find its language definition files, and other configuration files, and in case, to store the correct settings in a configuration file, in the user home directory. </p>
 <p> In particular, the stored configuration file will be called source-highlight.conf and will be stored in $HOME/.source-highlight/. </p>
-<p> For the moment, this file only stores the default value for the &#8211;data-dir option. </p>
+<p> For the moment, this file only stores the default value for the --data-dir option. </p>
 <p> This utility is part of GNU Source-highlight, maintained by:<br/>
  Lorenzo Bettini &lt;<a rel="nofollow" href="http://www.lorenzobettini.it">http://www.lorenzobettini.it</a>&gt;</p>
 <h2>REPORTING BUGS</h2>

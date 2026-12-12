@@ -25,7 +25,7 @@ mail - lock[--use - pid][--retry retry - count] mail - unlock mail - touchlock[-
 <code>lockfile-check</code> - check the lock on a given file
 </dd></dl>
 </pre>
-<p> By default, the <i>filename</i> argument refers to the name of the file to be locked, and the name of the lockfile will be <i>filename</i> .lock. However, if the &#8211;lock-name argument is specified, then <i>filename</i> will be taken as the name of the lockfile itself. </p>
+<p> By default, the <i>filename</i> argument refers to the name of the file to be locked, and the name of the lockfile will be <i>filename</i> .lock. However, if the --lock-name argument is specified, then <i>filename</i> will be taken as the name of the lockfile itself. </p>
 <p> Each of the mail locking commands attempts to lock /var/spool/mail/&lt;user&gt;, where &lt;user&gt; is the name associated with the effective user ID, as determined by via <a href="/docs/linux/man/2-geteuid/">geteuid</a>(2). </p>
 <p> Once a file is locked, the lock must be touched at least once every five minutes or the lock will be considered stale, and subsequent lock attempts will succeed. Also see the <code>--use-pid</code> option and the <code>lockfile_create</code>(3) manpage. </p>
 <p> The <code>lockfile-check</code> command tests whether or not a valid lock already exists. </p>

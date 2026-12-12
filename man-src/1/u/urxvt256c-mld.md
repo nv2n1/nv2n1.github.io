@@ -30,7 +30,7 @@ description: "urxvt256c-mld – urxvt256c-ml terminal daemon"
 <dt><code>-m</code>, <code>--mlock</code></dt>
 <dd> This makes <code>urxvt256c-mld</code> call <i><a href="/docs/linux/man/2-mlockall/">mlockall</a></i>(2) on itself. This locks <code>urxvt256c-mld</code> in RAM and prevents it from being swapped out to disk, at the cost of consuming a lot more memory on most operating systems. </dd>
 <p> Note: In order to use this feature, your system administrator must have set your user&#8217;s RLIMIT_MEMLOCK to a size greater than or equal to the size of the <code>urxvt256c-mld</code> binary (or to unlimited). See <i>/etc/security/limits.conf</i>. </p>
-<p> Note 2: There is a known bug in glibc (possibly fixed in 2.8 and later versions) where calloc returns non-zeroed memory when mlockall is in effect. If you experience crashes or other odd behaviour while using &#8211;mlock, try it without it.</p>
+<p> Note 2: There is a known bug in glibc (possibly fixed in 2.8 and later versions) where calloc returns non-zeroed memory when mlockall is in effect. If you experience crashes or other odd behaviour while using --mlock, try it without it.</p>
 <dt><code>-e</code>, <code>--eval</code> <i>perlstring</i></dt>
 <dd> Evaluate the given perl code after basic initialisation (requires perl support to be enabled when compiling <code>urxvt256c-mld</code>). </dd>
 <p> This can be used for example to configure the internal perl interpreter, which is shared between all terminal instances, or create additional listening sockets for additional protocols. </p>

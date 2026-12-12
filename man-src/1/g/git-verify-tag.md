@@ -16,10 +16,10 @@ description: "git-verify-tag – Check the GPG signature of tags"
 <h2>DESCRIPTION</h2>
 <p> Validates the gpg signature created by <i>git tag</i>.</p>
 <h2>OPTIONS</h2>
-<p> &#8211;raw</p>
+<p> --raw</p>
 <dl>
 <dd> Print the raw gpg status output to standard error instead of the normal human-readable output.</dd></dl>
-<p> -v, &#8211;verbose</p>
+<p> -v, --verbose</p>
 <dl>
 <dd> Print the contents of the tag object before validating it.</dd></dl>
 <p> &lt;tag&gt;&#8230;</p>

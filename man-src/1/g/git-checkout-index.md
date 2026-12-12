@@ -20,31 +20,31 @@ git checkout - index[-u][-q][-a][-f][-n][--prefix = &lt;string&gt;]
 <h2>DESCRIPTION</h2>
 <p> Will copy all files listed from the index to the working directory (not overwriting existing files).</p>
 <h2>OPTIONS</h2>
-<p> -u, &#8211;index</p>
+<p> -u, --index</p>
 <dl>
 <dd> update stat information for the checked out entries in the index file.</dd></dl>
-<p> -q, &#8211;quiet</p>
+<p> -q, --quiet</p>
 <dl>
 <dd> be quiet if files exist or are not in the index</dd></dl>
-<p> -f, &#8211;force</p>
+<p> -f, --force</p>
 <dl>
 <dd> forces overwrite of existing files</dd></dl>
-<p> -a, &#8211;all</p>
+<p> -a, --all</p>
 <dl>
 <dd> checks out all files in the index. Cannot be used together with explicit filenames.</dd></dl>
-<p> -n, &#8211;no-create</p>
+<p> -n, --no-create</p>
 <dl>
 <dd> Don&#8217;t checkout new files, only refresh files already checked out.</dd></dl>
-<p> &#8211;prefix=&lt;string&gt;</p>
+<p> --prefix=&lt;string&gt;</p>
 <dl>
 <dd> When creating files, prepend &lt;string&gt; (usually a directory including a trailing /)</dd></dl>
-<p> &#8211;stage=&lt;number&gt;|all</p>
+<p> --stage=&lt;number&gt;|all</p>
 <dl>
-<dd> Instead of checking out unmerged entries, copy out the files from named stage. &lt;number&gt; must be between 1 and 3. Note: &#8211;stage=all automatically implies &#8211;temp.</dd></dl>
-<p> &#8211;temp</p>
+<dd> Instead of checking out unmerged entries, copy out the files from named stage. &lt;number&gt; must be between 1 and 3. Note: --stage=all automatically implies --temp.</dd></dl>
+<p> --temp</p>
 <dl>
 <dd> Instead of copying the files to the working directory write the content to temporary files. The temporary name associations will be written to stdout.</dd></dl>
-<p> &#8211;stdin</p>
+<p> --stdin</p>
 <dl>
 <dd> Instead of taking list of paths from the command line, read list of paths from the standard input. Paths are separated by LF (i.e. one path per line) by default.</dd></dl>
 <p> -z</p>
@@ -62,7 +62,7 @@ git checkout - index[-u][-q][-a][-f][-n][--prefix = &lt;string&gt;]
 $ find . -name '*.h' -print0 | xargs -0 git checkout-index -f --
 </pre>
 </dd></dl>
-<p> which will force all existing <code>*.h</code> files to be replaced with their cached copies. If an empty command line implied &quot;all&quot;, then this would force-refresh everything in the index, which was not the point. But since <i>git checkout-index</i> accepts &#8211;stdin it would be faster to use: </p>
+<p> which will force all existing <code>*.h</code> files to be replaced with their cached copies. If an empty command line implied &quot;all&quot;, then this would force-refresh everything in the index, which was not the point. But since <i>git checkout-index</i> accepts --stdin it would be faster to use: </p>
 <dl>
 <dd>
 <pre>
@@ -70,7 +70,7 @@ $ find . -name '*.h' -print0 | git checkout-index -f -z --stdin
 </pre>
 </dd></dl>
 <p> The <code>&#8212;</code> is just a good idea when you know the rest will be filenames; it will prevent problems with a filename of, for example, <code>-a</code>. Using <code>&#8212;</code> is probably a good policy in scripts.</p>
-<h2>USING &#8211;TEMP OR &#8211;STAGE=ALL</h2>
+<h2>USING --TEMP OR --STAGE=ALL</h2>
 <p> When <code>--temp</code> is used (or implied by <code>--stage=all</code>) <i>git checkout-index</i> will create a temporary file for each index entry being checked out. The index will not be updated with stat information. These options can be useful if the caller needs all stages of all unmerged entries so that the unmerged files can be processed by an external merge tool. </p>
 <p> A listing will be written to stdout providing the association of temporary file names to tracked path names. The listing format has two variations: </p>
 <dl>

@@ -43,7 +43,7 @@ description: "exonerate – a generic tool for sequence comparison"
 <p> Pairwise comparisons will be performed between all query sequences and all target sequences. Generally, for the best performance, shorter sequences (eg. ESTs, shotgun reads, proteins) should be used as the query sequences, and longer sequences (eg. genomic sequences) should be used as the target sequences.</p>
 <dl>
 <dt><code>-q | --query &lt;paths&gt;</code></dt>
-<dd> Specify the query sequences required. These must be in a FASTA format file. Single or muiltiple query sequences may be supplied. Additionally multiple copies of the fasta file may be supplied following a &#8211;query flag, or by using with multiple &#8211;query flags.</dd>
+<dd> Specify the query sequences required. These must be in a FASTA format file. Single or muiltiple query sequences may be supplied. Additionally multiple copies of the fasta file may be supplied following a --query flag, or by using with multiple --query flags.</dd>
 <dt><code>-t | --target &lt;paths&gt;</code></dt>
 <dd> Specify the target sequences required. Also, must be in a FASTA format file. As with the query sequences, single or multiple target sequences and files may be supplied. The target filename may by replace by a server name and port number in the form of <code>hostname:port</code> when using <code>exonerate-server.</code> See the man page for <code>exonerate-server</code> for more information on running exonerate in client:server mode. <code>NEW(v2.4.0):</code> multiple servers may now be used. These will be queried in parallel if you have set the <code>--cores</code> option. <code>NEW(v2.4.0):</code> If an input file is not a FASTA format file, it is assumed to contain a list of other fasta files, directories or servers (one per line).</dd>
 <dt><code>-Q | --querytype &lt;dna | protein&gt;</code></dt>
@@ -57,14 +57,14 @@ description: "exonerate – a generic tool for sequence comparison"
 <dd> These options to facilitate running exonerate on compute farms, and avoid having to split up sequence databases into small chunks to run on different nodes. If, for example, you wished to split the target database into three parts, you would run three exonerate jobs on different nodes including the options:</dd></dl>
 <dl>
 <dl>
-<dt>&#8211;targetchunkid 1 &#8211;targetchunktotal 3</dt>
-<dt>&#8211;targetchunkid 2 &#8211;targetchunktotal 3</dt>
-<dt>&#8211;targetchunkid 3 &#8211;targetchunktotal 3</dt>
+<dt>--targetchunkid 1 --targetchunktotal 3</dt>
+<dt>--targetchunkid 2 --targetchunktotal 3</dt>
+<dt>--targetchunkid 3 --targetchunktotal 3</dt>
 </dl>
 <p> NB. The granularity offered by this option only goes down to a single sequence, so when there are more chunks than sequences in the database, some processes will do nothing.</dl>
 <dl>
 <dt><code>-V | --verbose &lt;int&gt;</code></dt>
-<dd> Be verbose &#8211; show information about what is going on during the analysis. The default is 1 (little information), the higher the number given, the more information is printed. To silence all the default output from exonerate, use &#8211;verbose 0 &#8211;showalignment no &#8211;showvulgar no </dd>
+<dd> Be verbose &#8211; show information about what is going on during the analysis. The default is 1 (little information), the higher the number given, the more information is printed. To silence all the default output from exonerate, use --verbose 0 --showalignment no --showvulgar no </dd>
 </dl>
 <h2>ANALYSIS OPTIONS</h2>
 <dl>
@@ -123,7 +123,7 @@ description: "exonerate – a generic tool for sequence comparison"
 <dt><code>coding2genome</code></dt>
 <dd> This is similar to the est2genome model, except that the query sequence is translated during comparison, allowing a more sensitive comparison.</dd>
 <dt><code>cdna2genome</code></dt>
-<dd> This combines properties of the est2genome and coding2genome models, to allow modeling of an whole cDNA where a central coding region can be flanked by non-coding UTRs. When the CDS start and end is known it may be specified using the &#8211;annotation option (see below) to permit only the correct coding region to appear in the alignemnt.</dd>
+<dd> This combines properties of the est2genome and coding2genome models, to allow modeling of an whole cDNA where a central coding region can be flanked by non-coding UTRs. When the CDS start and end is known it may be specified using the --annotation option (see below) to permit only the correct coding region to appear in the alignemnt.</dd>
 <dt><code>genome2genome</code></dt>
 <dd> This model is similar to the coding2coding model, except introns are modelled on both sequences. (not working well yet) </dd>
 </dl>
@@ -241,11 +241,11 @@ description: "exonerate – a generic tool for sequence comparison"
 <dd> Per-transition output for {name,score,label}</dd></dl>
 </dl>
 <p> This option is very useful and flexible. For example, to report all the sections of query sequences which feature in alignments in fasta format, use: </p>
-<p> &#8211;ryo <code>&quot;&gt;%qi %qd
+<p> --ryo <code>&quot;&gt;%qi %qd
 %qas
 &quot;</code> </p>
 <p> To output all the symbols and scores in an alignment, try something like: </p>
-<p> &#8211;ryo <code>&quot;%V{%Pqs %Pts %Ps
+<p> --ryo <code>&quot;%V{%Pqs %Pts %Ps
 }&quot;</code> </p>
 <dl>
 <dt><code>-n | --bestn &lt;number&gt;</code></dt>
@@ -255,7 +255,7 @@ description: "exonerate – a generic tool for sequence comparison"
 <dd> This option allows for the reporting of (Waterman-Eggert style) suboptimal alignments. (It is on by default.) All suboptimal (ie. non-intersecting) alignments will be reported for each pair of sequences scoring at least the threshold provided by <code>--score.</code> </dd>
 <p> When this option is used with exhaustive alignments, several full quadratic time passes will be required, so the running time will be considerably increased.</p>
 <dt><code>-g | --gappedextension &lt;boolean&gt;</code></dt>
-<dd> Causes a gapped extension stage to be performed ie. dynamic programming is applied in arbitrarily shaped and dynamically sized regions surrounding HSP seeds. The extension threshold is controlled by the &#8211;extensionthreshold option. </dd>
+<dd> Causes a gapped extension stage to be performed ie. dynamic programming is applied in arbitrarily shaped and dynamically sized regions surrounding HSP seeds. The extension threshold is controlled by the --extensionthreshold option. </dd>
 <p> Although sometimes slower than BSDP, gapped extension improves sensitivity with weak, gap-rich alignments such as during cross-species comparison. </p>
 <p> <code>NB. This option is now the default. Set it to false</code> to reverse to the old BSDP type alignments. This option may be slower than BSDP for some large scale analyses with simple alignment models.</p>
 <dt><code>--refine &lt;strategy&gt;</code></dt>
@@ -448,7 +448,7 @@ description: "exonerate – a generic tool for sequence comparison"
 <dt><code>--geneseed &lt;threshold&gt;</code></dt>
 <dd> Exclude HSPs from gapped alignment computation which cannot feature in a alignment containing at least one HSP scoring at least this threshold. </dd>
 <p> This option provides considerable speed up for gapped alignment computation, but may cause some very gap-rich alignments to be missed. </p>
-<p> It is useful when aligning similar sequences back onto genome quickly, eg. try &#8211;geneseed 250</p>
+<p> It is useful when aligning similar sequences back onto genome quickly, eg. try --geneseed 250</p>
 <dt><code>--geneseedrepeat &lt;count&gt;</code></dt>
 <dd> The geneseedrepeat parameter is like the seedrepeat parameter, but is only applied when looking for the geneseed hsps. Using a larger value for <code>--geneseedrepeat</code> will speed up searches when the <code>--geneseed</code> parameter is also used. (experimental, implementation incomplete)</dd></dl>
 <h2>ALIGNMENT OPTIONS</h2>
@@ -510,11 +510,11 @@ description: "exonerate – a generic tool for sequence comparison"
 </dl>
 <h2>STRATEGIES FOR SPEED</h2>
 <p> Keep all data on local disks. </p>
-<p> Apply the highest acceptable score thresholds using a combination of &#8211;score, &#8211;percent and &#8211;bestn. </p>
-<p> Repeat mask and dust the genomic (target) sequence. (Softmask these sequences and use &#8211;softmasktarget). </p>
-<p> Increase the &#8211;fsmmemory option to allow more query multiplexing. </p>
-<p> Increase the value for &#8211;seedrepeat </p>
-<p> When using an alignment model containing introns, set &#8211;geneseed as high as possible. </p>
+<p> Apply the highest acceptable score thresholds using a combination of --score, --percent and --bestn. </p>
+<p> Repeat mask and dust the genomic (target) sequence. (Softmask these sequences and use --softmasktarget). </p>
+<p> Increase the --fsmmemory option to allow more query multiplexing. </p>
+<p> Increase the value for --seedrepeat </p>
+<p> When using an alignment model containing introns, set --geneseed as high as possible. </p>
 <p> If you are compiling exonerate yourself, see the README file supplied with the source code for details of compile-time optimisations. </p>
 <h2>STRATEGIES FOR SENSITIVITY</h2>
 <p> Not documented yet. </p>

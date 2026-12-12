@@ -60,7 +60,7 @@ $ git worktree add --track -b &lt;branch&gt; &lt;path&gt; &lt;remote&gt;/&lt;bra
 <dl>
 <dd> Unlock a working tree, allowing it to be pruned, moved or deleted.</dd></dl>
 <h2>OPTIONS</h2>
-<p> -f, &#8211;force</p>
+<p> -f, --force</p>
 <dl>
 <dd> By default, <code>add</code> refuses to create a new working tree when <code>&lt;commit-ish&gt;</code> is a branch name and is already checked out by another working tree, or if <code>&lt;path&gt;</code> is already assigned to some working tree but is missing (for instance, if <code>&lt;path&gt;</code> was deleted manually). This option overrides these safeguards. To add a missing but locked working tree path, specify <code>--force</code> twice. </dd>
 <p> <code>move</code> refuses to move a locked working tree unless <code>--force</code> is specified twice. If the destination is already assigned to some other working tree but is missing (for instance, if <code>&lt;new-path&gt;</code> was deleted manually), then <code>--force</code> allows the move to proceed; use <code>--force</code> twice if the destination is locked. </p>
@@ -68,7 +68,7 @@ $ git worktree add --track -b &lt;branch&gt; &lt;path&gt; &lt;remote&gt;/&lt;bra
 <p> -b &lt;new-branch&gt;, -B &lt;new-branch&gt;</p>
 <dl>
 <dd> With <code>add</code>, create a new branch named <code>&lt;new-branch&gt;</code> starting at <code>&lt;commit-ish&gt;</code>, and check out <code>&lt;new-branch&gt;</code> into the new working tree. If <code>&lt;commit-ish&gt;</code> is omitted, it defaults to <code>HEAD</code>. By default, <code>-b</code> refuses to create a new branch if it already exists. <code>-B</code> overrides this safeguard, resetting <code>&lt;new-branch&gt;</code> to <code>&lt;commit-ish&gt;</code>.</dd></dl>
-<p> -d, &#8211;detach</p>
+<p> -d, --detach</p>
 <dl>
 <dd> With <code>add</code>, detach <code>HEAD</code> in the new working tree. See &quot;DETACHED HEAD&quot; in <code><a href="/docs/linux/man/1-git-checkout/">git-checkout</a></code>(1).</dd></dl>
 <p> &#8211;[no-]checkout</p>
@@ -81,27 +81,27 @@ $ git worktree add --track -b &lt;branch&gt; &lt;path&gt; &lt;remote&gt;/&lt;bra
 <p> &#8211;[no-]track</p>
 <dl>
 <dd> When creating a new branch, if <code>&lt;commit-ish&gt;</code> is a branch, mark it as &quot;upstream&quot; from the new branch. This is the default if <code>&lt;commit-ish&gt;</code> is a remote-tracking branch. See <code>--track</code> in <code><a href="/docs/linux/man/1-git-branch/">git-branch</a></code>(1) for details.</dd></dl>
-<p> &#8211;lock</p>
+<p> --lock</p>
 <dl>
 <dd> Keep the working tree locked after creation. This is the equivalent of <code>git worktree lock</code> after <code>git worktree add</code>, but without a race condition.</dd></dl>
-<p> -n, &#8211;dry-run</p>
+<p> -n, --dry-run</p>
 <dl>
 <dd> With <code>prune</code>, do not remove anything; just report what it would remove.</dd></dl>
-<p> &#8211;porcelain</p>
+<p> --porcelain</p>
 <dl>
 <dd> With <code>list</code>, output in an easy-to-parse format for scripts. This format will remain stable across Git versions and regardless of user configuration. See below for details.</dd></dl>
-<p> -q, &#8211;quiet</p>
+<p> -q, --quiet</p>
 <dl>
 <dd> With <code>add</code>, suppress feedback messages.</dd></dl>
-<p> -v, &#8211;verbose</p>
+<p> -v, --verbose</p>
 <dl>
 <dd> With <code>prune</code>, report all removals. </dd>
 <p> With <code>list</code>, output additional information about worktrees (see below).</dl>
-<p> &#8211;expire &lt;time&gt;</p>
+<p> --expire &lt;time&gt;</p>
 <dl>
 <dd> With <code>prune</code>, only expire unused working trees older than <code>&lt;time&gt;</code>. </dd>
 <p> With <code>list</code>, annotate missing working trees as prunable if they are older than <code>&lt;time&gt;</code>.</dl>
-<p> &#8211;reason &lt;string&gt;</p>
+<p> --reason &lt;string&gt;</p>
 <dl>
 <dd> With <code>lock</code> or with <code>add --lock</code>, an explanation why the working tree is locked.</dd></dl>
 <p> &lt;worktree&gt;</p>

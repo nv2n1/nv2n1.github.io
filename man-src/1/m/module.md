@@ -40,47 +40,47 @@ Global RC file as specified by ${MODULERCFILE} or ${MODULESHOME} / etc / rc User
 <p> The module command accepts command line switches as its first parameter. These may be used to control output format of all information displayed and the <i>module</i> behavior in case of locating and interpreting module files. </p>
 <p> All switches may be entered either in short or long notation. The following switches are accepted: </p>
 <dl>
-<dt><i>&#8211;help, -H</i></dt>
+<dt><i>--help, -H</i></dt>
 <dd> Give some helpful usage information, and terminates the command.</dd>
 <dl>
 </dl>
-<dt><i>&#8211;version, -V</i></dt>
+<dt><i>--version, -V</i></dt>
 <dd> Lists the current version of the module command, and some configured option values. The command then terminates without further processing.</dd>
 <dl>
 </dl>
-<dt><i>&#8211;force, -f</i></dt>
+<dt><i>--force, -f</i></dt>
 <dd> Force active dependency resolution. This will result in modules found on a <i>prereq</i> command inside a module file being load automatically. Unloading module files using this switch will result in all required modules which have been loaded automatically using the <i>-f</i> switch being unload. This switch is experimental at the moment.</dd>
 <dl>
 </dl>
-<dt><i>&#8211;terse, -t</i></dt>
+<dt><i>--terse, -t</i></dt>
 <dd> Display <i>avail</i> and <i>list</i> output in short format.</dd>
 <dl>
 </dl>
-<dt><i>&#8211;long, -l</i></dt>
+<dt><i>--long, -l</i></dt>
 <dd> Display <i>avail</i> and <i>list</i> output in long format.</dd>
 <dl>
 </dl>
-<dt><i>&#8211;human, -h</i></dt>
+<dt><i>--human, -h</i></dt>
 <dd> Display short output of the <i>avail</i> and <i>list</i> commands in human readable format.</dd>
 <dl>
 </dl>
-<dt><i>&#8211;verbose, -v</i></dt>
+<dt><i>--verbose, -v</i></dt>
 <dd> Enable verbose messages during module command execution.</dd>
 <dl>
 </dl>
-<dt><i>&#8211;silent, -s</i></dt>
+<dt><i>--silent, -s</i></dt>
 <dd> Disable verbose messages. Redirect <i>stderr</i> to <i>/dev/null</i> if <i>stderr</i> is found not to be a tty. This is a useful option for module commands being written into <i>.cshrc</i>, <i>.login</i> or <i>.profile</i> files, because some remote shells (as <i><a href="/docs/linux/man/1-rsh/">rsh</a></i>(1)) and remote execution commands (like <i>rdist</i>) get confused if there is output on stderr.</dd>
 <dl>
 </dl>
-<dt><i>&#8211;create, -c</i></dt>
+<dt><i>--create, -c</i></dt>
 <dd> Create caches for <i>module avail</i> and <i>module apropos</i>. You must be granted write access to the ${MODULEHOME}/modulefiles/ directory if you try to invoke <i>module</i> with the <i>-c</i> option.</dd>
 <dl>
 </dl>
-<dt><i>&#8211;icase, -i</i></dt>
+<dt><i>--icase, -i</i></dt>
 <dd> Case insensitive module parameter evaluation. Currently only implemented for the <i>module apropos</i> command.</dd>
 <dl>
 </dl>
-<dt><i>&#8211;userlvl &lt;lvl&gt;, -u &lt;lvl&gt;</i></dt>
+<dt><i>--userlvl &lt;lvl&gt;, -u &lt;lvl&gt;</i></dt>
 <dd> Set the user level to the specified value. The argument of this option may be one of:</dd></dl>
 <p> <i>novice, nov</i> Novice </p>
 <p> <i>expert, exp</i> Experienced module user </p>
@@ -110,11 +110,11 @@ Global RC file as specified by ${MODULERCFILE} or ${MODULESHOME} / etc / rc User
 <p> If an argument is given, then each directory in the MODULEPATH is searched for modulefiles whose pathname match the argument. </p>
 <p> Multiple versions of an application can be supported by creating a subdirectory for the application containing modulefiles for each version.</p>
 <dt><code>use [-a|--append] directory&#8230;</code></dt>
-<dd> Prepend one or more directories to the MODULEPATH environment variable. The &#8211;append flag will append the directory to MODULEPATH.</dd>
+<dd> Prepend one or more directories to the MODULEPATH environment variable. The --append flag will append the directory to MODULEPATH.</dd>
 <dt><code>unuse directory&#8230;</code></dt>
 <dd> Remove one or more directories from the MODULEPATH environment variable.</dd>
 <dt><code>update</code></dt>
-<dd> Attempt to reload all loaded modulefiles. The environment will be reconfigured to match the environment saved in <i>${</i><i>HOME</i><i>}/.modulesbeginenv</i> (if BEGINENV=1) or the file pointed at by <i>$MODULESBEGINEV</i> (if BEGINENV=99) and the modulefiles will be reloaded. This is only valid if modules was configured with &#8211;enable-beginenv (which defines BEGINENV), otherwise this will cause a warning. <code>update</code> will only change the environment variables that the <i>modulefile</i>s set.</dd>
+<dd> Attempt to reload all loaded modulefiles. The environment will be reconfigured to match the environment saved in <i>${</i><i>HOME</i><i>}/.modulesbeginenv</i> (if BEGINENV=1) or the file pointed at by <i>$MODULESBEGINEV</i> (if BEGINENV=99) and the modulefiles will be reloaded. This is only valid if modules was configured with --enable-beginenv (which defines BEGINENV), otherwise this will cause a warning. <code>update</code> will only change the environment variables that the <i>modulefile</i>s set.</dd>
 <dt><code>clear</code></dt>
 <dd> Force the Modules package to believe that no modules are currently loaded.</dd>
 <dt><code>purge</code></dt>
@@ -178,7 +178,7 @@ Global RC file as specified by ${MODULERCFILE} or ${MODULESHOME} / etc / rc User
 <dt><code>${</code><code>MODULESHOME</code><code>}/init/</code><i>&lt;shell&gt;</i></dt>
 <dd> The Modules package initialization file sourced into the user&#8217;s environment.</dd>
 <dt><code>${</code><code>MODULEPATH</code><code>}/.moduleavailcache</code></dt>
-<dd> File containing the cached list of all <i>modulefiles</i> for each directory in the MODULEPATH (only when the avail cache is enabled via the configure option &#8211;enable-cache which sets CACHE_AVAIL).</dd>
+<dd> File containing the cached list of all <i>modulefiles</i> for each directory in the MODULEPATH (only when the avail cache is enabled via the configure option --enable-cache which sets CACHE_AVAIL).</dd>
 <dt><code>${</code><code>MODULEPATH</code><code>}/.moduleavailcachedir</code></dt>
 <dd> File containing the names and modification times for all sub-directories with an avail cache (see above).</dd>
 <dt><code>${</code><code>HOME</code><code>}/.modulesbeginenv</code></dt>

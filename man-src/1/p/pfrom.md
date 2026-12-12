@@ -12,6 +12,6 @@ description: "pfrom – fetch a list of the current mail via POP"
 <h2>SYNOPSIS</h2>
 <p> [-<code>4 | --krb4</code> ] [-<code>5 | --krb5</code> ] [-<code>v | --verbose</code> ] [-<code>c | -count</code> ] [-<code>-header</code> ] [-<code>p </code><i>port-spec | </i> &#8211;<code>-port= </code><i>port-spec</i> ]</p>
 <h2>DESCRIPTION</h2>
-<p> is a script that does push &#8211;from.</p>
+<p> is a script that does push --from.</p>
 <h2>SEE ALSO</h2>
 <p> <a href="/docs/linux/man/8-push/">push</a>(8) </p>

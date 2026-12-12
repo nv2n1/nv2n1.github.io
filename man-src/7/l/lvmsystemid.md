@@ -16,7 +16,7 @@ description: "lvmsystemid — LVM system ID"
 <dt>&bull;</dt>
 <dd>A VG without a system ID can be used without restriction from any host where it is visible, even from hosts that have a system ID.</dd>
 <dt>&bull;</dt>
-<dd>Many VGs will not have a system ID set because LVM has not enabled it by default, and even when enabled, many VGs were created before the feature was added to LVM or enabled. A system ID can be assigned to these VGs by using vgchange &#8211;systemid (see below).</dd>
+<dd>Many VGs will not have a system ID set because LVM has not enabled it by default, and even when enabled, many VGs were created before the feature was added to LVM or enabled. A system ID can be assigned to these VGs by using vgchange --systemid (see below).</dd>
 <dt>&bull;</dt>
 <dd>Two hosts should not be assigned the same system ID. Doing so defeats the purpose of distinguishing different hosts with this value.</dd>
 <dt>&bull;</dt>
@@ -71,9 +71,9 @@ local {
 <p> A safer option may be configuring the extra values as needed on the command line as:<br/>
  <code>--config &#8216;local/extra_system_ids=[&quot;</code><i>id</i><code>&quot;]&#8217;</code></p>
 <h3>vgcreate</h3>
-<p>In vgcreate, the host running the command assigns its own system ID to the new VG. To override this and set another system ID: <code>vgcreate --systemid</code> <i>SystemID VG PVs</i> Overriding the host&#8217;s system ID makes it possible for a host to create a VG that it may not be able to use. Another host with a system ID matching the one specified may not recognize the new VG without manually rescanning devices. If the &#8211;systemid argument is an empty string (&quot;&quot;), the VG is created with no system ID, making it accessible to other hosts (see warnings above.)</p>
+<p>In vgcreate, the host running the command assigns its own system ID to the new VG. To override this and set another system ID: <code>vgcreate --systemid</code> <i>SystemID VG PVs</i> Overriding the host&#8217;s system ID makes it possible for a host to create a VG that it may not be able to use. Another host with a system ID matching the one specified may not recognize the new VG without manually rescanning devices. If the --systemid argument is an empty string (&quot;&quot;), the VG is created with no system ID, making it accessible to other hosts (see warnings above.)</p>
 <h3>report/display</h3>
-<p>The system ID of a VG is displayed with the &quot;systemid&quot; reporting option. Report/display commands ignore foreign VGs by default. To report foreign VGs, the &#8211;foreign option can be used. This causes the VGs to be read from disk. <code>vgs --foreign -o +systemid</code> When a host with no system ID sees foreign VGs, it warns about them as they are skipped. The host should be assigned a system ID, after which standard reporting commands will silently ignore foreign VGs.</p>
+<p>The system ID of a VG is displayed with the &quot;systemid&quot; reporting option. Report/display commands ignore foreign VGs by default. To report foreign VGs, the --foreign option can be used. This causes the VGs to be read from disk. <code>vgs --foreign -o +systemid</code> When a host with no system ID sees foreign VGs, it warns about them as they are skipped. The host should be assigned a system ID, after which standard reporting commands will silently ignore foreign VGs.</p>
 <h3>vgexport/vgimport</h3>
 <p>vgexport clears the VG system ID when exporting the VG. vgimport sets the VG system ID to the system ID of the host doing the import.</p>
 <h3>vgchange</h3>

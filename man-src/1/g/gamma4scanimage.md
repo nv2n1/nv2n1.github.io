@@ -19,7 +19,7 @@ description: "gamma4scanimage – create a gamma table for scanimage"
 <p> <code>maxin</code> defines the size of the gamma table. The size depends on the scanner/backend. If the scanner uses 8 bit gamma input then <code>maxin</code> must be set to 255, 1023 for 10 bits, 4095 for 12 bits, and 16383 for 14 bits. The default is 16383. To find out what value <code>maxin</code> has to be, call <code><a href="/docs/linux/man/1-scanimage/">scanimage</a></code>(1) with a very large gamma table [0]0-[99999]255 and <code><a href="/docs/linux/man/1-scanimage/">scanimage</a></code>(1) will print an error message with the needed gamma table size. </p>
 <p> <code>maxout</code> defines the maximum output value. Take a look at the output of <i>scanimage -h</i> to find out what <code>maxout</code> must be. The default value is 255. </p>
 <h2>EXAMPLE</h2>
-<p> scanimage &#8211;custom-gamma=yes &#8211;gamma-table `gamma4scanimage 1.8 0 11500 16383 255` &gt;image.pnm </p>
+<p> scanimage --custom-gamma=yes --gamma-table `gamma4scanimage 1.8 0 11500 16383 255` &gt;image.pnm </p>
 <h2>SEE ALSO</h2>
 <p> <code><a href="/docs/linux/man/7-sane/">sane</a></code>(7), <code><a href="/docs/linux/man/1-scanimage/">scanimage</a></code>(1) </p>
 <h2>AUTHOR</h2>

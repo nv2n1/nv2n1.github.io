@@ -11,8 +11,8 @@ description: "flipdiff – exchange the order of two incremental patches"
 <p> flipdiff &#8211; exchange the order of two incremental patches </p>
 <h2>SYNOPSIS</h2>
 <dl>
-<dt> <code>flipdiff</code> [[-p&nbsp;<i>n</i>] | [&#8211;strip-match=<i>n</i>]] [[-U&nbsp;<i>n</i>] | [&#8211;unified=<i>n</i>]] [[-d&nbsp;<i>PAT</i>] | [&#8211;drop-context=<i>PAT</i>]] [[-q] | [&#8211;quiet]] [[-z] | [&#8211;decompress]] [[-b] | [&#8211;ignore-space-change]] [[-B] | [&#8211;ignore-blank-lines]] [[-i] | [&#8211;ignore-case]] [[-w] | [&#8211;ignore-all-space]] [&#8211;in-place] <i>diff1</i> <i>diff2</i></dt>
-<dt> <code>flipdiff</code> {[&#8211;help] | [&#8211;version]}</dt></dl>
+<dt> <code>flipdiff</code> [[-p&nbsp;<i>n</i>] | [--strip-match=<i>n</i>]] [[-U&nbsp;<i>n</i>] | [--unified=<i>n</i>]] [[-d&nbsp;<i>PAT</i>] | [--drop-context=<i>PAT</i>]] [[-q] | [--quiet]] [[-z] | [--decompress]] [[-b] | [--ignore-space-change]] [[-B] | [--ignore-blank-lines]] [[-i] | [--ignore-case]] [[-w] | [--ignore-all-space]] [--in-place] <i>diff1</i> <i>diff2</i></dt>
+<dt> <code>flipdiff</code> {[--help] | [--version]}</dt></dl>
 <h2>DESCRIPTION</h2>
 <p> <code>flipdiff</code></p>
 <dd>exchanges the order of two patch files that apply one after the other. The patches must be &#8220;clean&#8221;: the context lines must match and there should be no mis-matched offsets. </dd>

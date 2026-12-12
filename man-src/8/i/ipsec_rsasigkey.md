@@ -10,7 +10,7 @@ description: "ipsec_rsasigkey – generate RSA signature key"
 <p>ipsec_rsasigkey &#8211; generate RSA signature key</p>
 <h2>Synopsis</h2>
 <dl>
-<dt> <code>ipsec</code> <i>rsasigkey</i> [&#8211;verbose] [&#8211;seeddev&nbsp;<i>device</i>] [&#8211;seed&nbsp;<i>numbits</i>] [&#8211;nssdir&nbsp;<i>nssdir</i>] [&#8211;password&nbsp;<i>nsspassword</i>] [&#8211;hostname&nbsp;<i>hostname</i>] [nbits]</dt></dl>
+<dt> <code>ipsec</code> <i>rsasigkey</i> [--verbose] [--seeddev&nbsp;<i>device</i>] [--seed&nbsp;<i>numbits</i>] [--nssdir&nbsp;<i>nssdir</i>] [--password&nbsp;<i>nsspassword</i>] [--hostname&nbsp;<i>hostname</i>] [nbits]</dt></dl>
 <h2>Description</h2>
 <p><i>rsasigkey</i></p>
 <dd>generates an RSA public/private key pair, suitable for digital signatures, of (exactly) <i>nbits</i> bits (that is, two primes each of exactly <i>nbits</i>/2 bits, and related numbers) and emits it on standard output as ASCII (mostly hex) data. <i>nbits</i> must be a multiple of 16. </dd>
@@ -48,8 +48,8 @@ description: "ipsec_rsasigkey – generate RSA signature key"
 <p><code><a href="/docs/linux/man/4-random/">random</a></code>(4), <code><a href="/docs/linux/man/8-rngd/">rngd</a></code>(8), <code><a href="/docs/linux/man/8-ipsec_showhostkey/">ipsec_showhostkey</a></code>(8), <i>Applied Cryptography, 2nd. ed., by Bruce Schneier, Wiley 1996</i>, <i>RFCs 2537, 2313</i>, <i>GNU MP, the GNU multiple precision arithmetic library, edition 2.0.2, by Torbj Granlund</i></p>
 <h2>History</h2>
 <p>Originally written for the Linux FreeS/WAN project &lt;m[blue]<code><a rel="nofollow" href="http://www.freeswan.org">http://www.freeswan.org</a></code>m[]&gt; by Henry Spencer. Updated for the Libreswan Project by Paul Wouters. </p>
-<p> The <i>&#8211;round</i> and <i>&#8211;noopt</i> options were obsoleted as these were only used with the old non-library crypto code </p>
-<p> The <i>&#8211;random</i> device is only used for seeding the crypto library, not for direct random to generate keys</p>
+<p> The <i>--round</i> and <i>--noopt</i> options were obsoleted as these were only used with the old non-library crypto code </p>
+<p> The <i>--random</i> device is only used for seeding the crypto library, not for direct random to generate keys</p>
 <h2>Bugs</h2>
 <p>There is an internal limit on <i>nbits</i>, currently 20000. </p>
 <p> <i>rsasigkey</i>&#8216;s run time is difficult to predict, since /dev/random output can be arbitrarily delayed if the system&#8217;s entropy pool is low on randomness, and the time taken by the search for primes is also somewhat unpredictable. Specifically, embedded systems and most virtual machines are low on entropy. In such a situation, consider generating the RSA key on another machine, and copying ipsec.secrets and the /etc/ipsec.d directory tree to the embedded platform. Note that NSS embeds the full path in the DB files, so the path on proxy machine must be identical to the path on the destination machine.</p>

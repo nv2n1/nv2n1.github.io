@@ -22,7 +22,7 @@ description: "atomic-host – Manage Atomic Host Commands"
 <p> <code>rollback</code> Switch to alternate installed tree at next boot </p>
 <p> <code>upgrade</code> Upgrade to the latest Atomic tree if one is available </p>
 <p> <code>deploy</code> Download and deploy a specific Atomic tree </p>
-<p> <code>unlock</code> Remove the read-only bind mount on /usr and replace it with a writable overlay filesystem. This default invocation of &quot;unlock&quot; is intended for development/testing purposes. All changes in the overlay are lost on reboot (or upgrade). Pass &#8211;hotfix to create changes that persist on reboot (but still not upgrades). </p>
+<p> <code>unlock</code> Remove the read-only bind mount on /usr and replace it with a writable overlay filesystem. This default invocation of &quot;unlock&quot; is intended for development/testing purposes. All changes in the overlay are lost on reboot (or upgrade). Pass --hotfix to create changes that persist on reboot (but still not upgrades). </p>
 <h2>SEE ALSO</h2>
 <dl>
 <dd>

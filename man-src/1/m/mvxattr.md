@@ -11,28 +11,28 @@ description: "mvxattr – Recursively rename extended attributes"
 <p> mvxattr &#8211; Recursively rename extended attributes </p>
 <h2>SYNOPSIS</h2>
 <dl>
-<dd>mvxattr {-s STRING, &#8211;from=STRING} {-d STRING, &#8211;to=STRING} [-l, &#8211;follow-symlinks] [-p, &#8211;print] [-v, &#8211;verbose] [-f, &#8211;force] {PATH&nbsp;[PATH &#8230;]}</dd></dl>
+<dd>mvxattr {-s STRING, --from=STRING} {-d STRING, --to=STRING} [-l, --follow-symlinks] [-p, --print] [-v, --verbose] [-f, --force] {PATH&nbsp;[PATH &#8230;]}</dd></dl>
 <h2>DESCRIPTION</h2>
 <p> This tool is part of the <code>samba</code>(1) suite. </p>
 <p> mvxattr is a simple utility to recursively rename extended attributes. </p>
 <p> By default all symlinks are ignored, use <code>-l</code> to follow them.</p>
 <h2>OPTIONS</h2>
-<p> -s STRING, &#8211;from=STRING</p>
+<p> -s STRING, --from=STRING</p>
 <dl>
 <dd> Source xattr name</dd></dl>
-<p> -d STRING, &#8211;to=STRING</p>
+<p> -d STRING, --to=STRING</p>
 <dl>
 <dd> Destination xattr name</dd></dl>
-<p> -l, &#8211;follow-symlinks</p>
+<p> -l, --follow-symlinks</p>
 <dl>
 <dd> Follow symlinks, the default is to ignore them.</dd></dl>
-<p> -p, &#8211;print</p>
+<p> -p, --print</p>
 <dl>
 <dd> Print files where the xattr got renamed.</dd></dl>
-<p> -v, &#8211;verbose</p>
+<p> -v, --verbose</p>
 <dl>
 <dd> Print files as they are checked.</dd></dl>
-<p> -f, &#8211;force</p>
+<p> -f, --force</p>
 <dl>
 <dd> Force overwriting of destination xattr.</dd></dl>
 <h2>VERSION</h2>

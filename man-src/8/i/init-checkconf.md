@@ -22,13 +22,13 @@ description: "init-checkconf – manual page for init-checkconf"
 <dl>
 <dt><code>-d</code> , <code>--debug</code></dt>
 <dd>Show some debug output.</dd>
-<dt><code>-f</code> <i>file</i><code> , </code>&#8211;file=<i>file</i></dt>
+<dt><code>-f</code> <i>file</i><code> , </code>--file=<i>file</i></dt>
 <dd>Specify job configuration file to check.</dd>
-<dt><code>-i</code> <i>path</i><code> , </code>&#8211;initctl-path=<i>path</i></dt>
+<dt><code>-i</code> <i>path</i><code> , </code>--initctl-path=<i>path</i></dt>
 <dd>Specify path to <code><a href="/docs/linux/man/8-initctl/">initctl</a></code>(8) binary.</dd>
 <dt><code>-s</code> , <code>--noscript</code></dt>
 <dd>Do not check script sections.</dd>
-<dt><code>-x</code> <i>path</i><code> , </code>&#8211;upstart-path=<i>path</i></dt>
+<dt><code>-x</code> <i>path</i><code> , </code>--upstart-path=<i>path</i></dt>
 <dd>Specify path to <code><a href="/docs/linux/man/8-init/">init</a></code>(8) binary.</dd>
 <dt><code>-h</code> , <code>--help</code></dt>
 <dd>Display usage statement.</dd></dl>

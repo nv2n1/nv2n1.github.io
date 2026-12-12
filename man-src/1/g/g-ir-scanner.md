@@ -28,7 +28,7 @@ description: "g-ir-scanner – extracting C metadata from sources and headers"
 <dt><code>--include=NAME</code></dt>
 <dd> Add the specified introspection dependency to the scanned namespace. NAME is of the form NAMESPACE-VERSION, like Gtk-3.0.</dd>
 <dt><code>--include-uninstalled=PATH</code></dt>
-<dd> Add the specified introspection dependency to the scanned namespace. This differs from &#8211;include in that it takes a file path, and does not process the pkg-config dependencies (since they may not be installed yet).</dd>
+<dd> Add the specified introspection dependency to the scanned namespace. This differs from --include in that it takes a file path, and does not process the pkg-config dependencies (since they may not be installed yet).</dd>
 <dt><code>--add-include-path=PATH</code></dt>
 <dd> Add a directory to the path which the scanner uses to find GIR files. Can be used multiple times to specify multiple directories</dd>
 <dt><code>-i, --library=LIBRARY</code></dt>
@@ -46,7 +46,7 @@ description: "g-ir-scanner – extracting C metadata from sources and headers"
 <dt><code>--nsversion=VERSION</code></dt>
 <dd> The namespace version. For instance 1.0. This is usually the platform version, eg 2.0 for Gtk+, not 2.12.7.</dd>
 <dt><code>-p, --program=PROGRAM</code></dt>
-<dd> Specifies a binary that will be introspected. This means that the *_get_type() functions in it will be called for GObject data types. The binary must be modified to take a &#8211;introspect-dump= option, and to pass the argument to this function to g_irepository_dump.</dd>
+<dd> Specifies a binary that will be introspected. This means that the *_get_type() functions in it will be called for GObject data types. The binary must be modified to take a --introspect-dump= option, and to pass the argument to this function to g_irepository_dump.</dd>
 <dt><code>--program-arg=ARG</code></dt>
 <dd> Additional argument to pass to program for introspection.</dd>
 <dt><code>--identifier-prefix=PREFIX</code></dt>
@@ -60,7 +60,7 @@ description: "g-ir-scanner – extracting C metadata from sources and headers"
 <dt><code>--pkg=PACKAGE</code></dt>
 <dd> List of pkg-config packages to get compiler and linker flags from. This option can be specified multiple times to include flags from several pkg-config packages.</dd>
 <dt><code>--pkg-export=PACKAGE</code></dt>
-<dd> List of pkg-config packages that are provided by the generated gir. This option can be specified multiple times if the gir provides more packages. If not specified, the packages specified with &#8211;pkg= will be used.</dd>
+<dd> List of pkg-config packages that are provided by the generated gir. This option can be specified multiple times if the gir provides more packages. If not specified, the packages specified with --pkg= will be used.</dd>
 <dt><code>--verbose</code></dt>
 <dd> Be verbose, include some debugging information.</dd>
 </dl>

@@ -10,17 +10,17 @@ description: "guilt-patchbomb – Email a series of commits interactively"
 
 <p> guilt-patchbomb &#8211; Email a series of commits interactively </p>
 <h2>SYNOPSIS</h2>
-<p> <i>guilt-patchbomb</i> [-n] [&#8211;in-reply-to &lt;msgid&gt;] [&#8211;git] [&lt;hash&gt; | &lt;since&gt;..[&lt;until&gt;] | ..&lt;until&gt;]</p>
+<p> <i>guilt-patchbomb</i> [-n] [--in-reply-to &lt;msgid&gt;] [--git] [&lt;hash&gt; | &lt;since&gt;..[&lt;until&gt;] | ..&lt;until&gt;]</p>
 <h2>DESCRIPTION</h2>
 <p> Send a series of commits via email asking for To, CC and other information interactively.</p>
 <h2>OPTIONS</h2>
 <p> -n</p>
 <dl>
 <dd> Doncqt send</dd></dl>
-<p> &#8211;in-reply-to &lt;msgid&gt;</p>
+<p> --in-reply-to &lt;msgid&gt;</p>
 <dl>
 <dd> Set the In-reply-to header to the specified message id. This allows the patches to be sent as replies to an arbitrary message.</dd></dl>
-<p> &#8211;git</p>
+<p> --git</p>
 <dl>
 <dd> Generate a patch which uses all the features offered by the git diff format (e.g., rename and copy detection).</dd></dl>
 <p> &lt;hash&gt;</p>

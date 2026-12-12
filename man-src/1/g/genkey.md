@@ -28,7 +28,7 @@ description: "genkey – generate SSL certificates and certificate requests"
 <dd> Generate a Certificate Signing Request for an existing private key, which can be submitted to a CA (for example, for renewal).</dd></dl>
 <p> <code>--renew</code></p>
 <dl>
-<dd> Used with &#8211;genreq to indicate a renewal, the existing keypair will be used. Certs and keys must reside in the nss database, therefore &#8211;nss is also required. Pem file based cert renewal is not currently supported.</dd></dl>
+<dd> Used with --genreq to indicate a renewal, the existing keypair will be used. Certs and keys must reside in the nss database, therefore --nss is also required. Pem file based cert renewal is not currently supported.</dd></dl>
 <p> <code>--cacert</code></p>
 <dl>
 <dd> The certificate renewal is for a CA, needed for openssl certs only.</dd></dl>

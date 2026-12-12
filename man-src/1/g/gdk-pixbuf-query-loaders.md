@@ -11,7 +11,7 @@ description: "gdk-pixbuf-query-loaders – GdkPixbuf loader registration utility
 <p> gdk-pixbuf-query-loaders &#8211; GdkPixbuf loader registration utility </p>
 <h2>SYNOPSIS</h2>
 <dl>
-<dt> <code>gdk-pixbuf-query-loaders</code> [&#8211;update-cache] [MODULE&#8230;]</dt></dl>
+<dt> <code>gdk-pixbuf-query-loaders</code> [--update-cache] [MODULE&#8230;]</dt></dl>
 <h2>DESCRIPTION</h2>
 <p> <code>gdk-pixbuf-query-loaders</code></p>
 <dd>collects information about loadable modules for gdk-pixbuf and writes it to the default cache file location, or to stdout. </dd>
@@ -19,7 +19,7 @@ description: "gdk-pixbuf-query-loaders – GdkPixbuf loader registration utility
 <p> If called with arguments, it looks for the specified modules. The arguments may be absolute or relative paths. </p>
 <p> Normally, the output of <code>gdk-pixbuf-queryloaders</code> is written to <i>libdir</i>/gdk-pixbuf-2.0/2.10.0/loaders.cache, where gdk-pixbuf looks for it by default. If it is written to some other location, the environment variable <code>GDK_PIXBUF_MODULE_FILE</code> can be set to point gdk-pixbuf at the file.</p>
 <h2>OPTIONS</h2>
-<p> &#8211;update-cache</p>
+<p> --update-cache</p>
 <dl>
 <dd> Write the output to the default cache location instead of stdout</dd></dl>
 <h2>ENVIRONMENT</h2>

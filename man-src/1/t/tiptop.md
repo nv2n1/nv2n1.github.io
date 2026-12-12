@@ -137,7 +137,7 @@ See file /proc/sys/kernel/perf_event_paranoid
 &nbsp;&nbsp;&lt;option name=&quot;option2&quot;&nbsp;value=&quot;value_option2&quot;/&gt;<br/>
 &nbsp;&#8230; &lt;/options&gt; </p>
 <p> Recognized options listed below, with their corresponding command line option. </p>
-<p> cpu_threshold (&#8211;cpu-min), delay (-d), idle (-i), max_iter (-n), show_cmdline (-c), show_epoch (&#8211;epoch), show_kernel (-K), show_timestamp (&#8211;timestamp), show_threads (-H), show_user (-U), watch_name (-w), sticky (&#8211;sticky), watch_uid (-w) </p>
+<p> cpu_threshold (--cpu-min), delay (-d), idle (-i), max_iter (-n), show_cmdline (-c), show_epoch (--epoch), show_kernel (-K), show_timestamp (--timestamp), show_threads (-H), show_user (-U), watch_name (-w), sticky (--sticky), watch_uid (-w) </p>
 <dt>Screens</dt>
 <dd> Screens are defined inside a &lt;screen&gt; block. A screen is made of counters and columns. A screen has a name and an optional description. </dd>
 <p> &lt;screen name=&quot;my_screen&quot; desc=&quot;what this screen is about&quot;&gt;<br/>
@@ -227,7 +227,7 @@ See file /proc/sys/kernel/perf_event_paranoid
 <h2>CAVEATS</h2>
 <p> tiptop does not seem to work within a virtualized environment. </p>
 <p> Attaching counters to processes may fail for various reasons, such as asking for more than available in hardware (tiptop does not implement sampling), or reaching the maximum number of open files. In these cases, you may consider filtering the processes (see flags -u, -p). </p>
-<p> To mitigate the limitation of the maximum number of open files, tiptop tries to close the events attached to idle processes. If this is a problem, see the flag &#8211;no-collect. </p>
+<p> To mitigate the limitation of the maximum number of open files, tiptop tries to close the events attached to idle processes. If this is a problem, see the flag --no-collect. </p>
 <h2>BUGS</h2>
 <p> Send bug reports to:<br/>
 Erven Rohou&nbsp;&lt;erven.rohou [at] inria.fr&gt; </p>

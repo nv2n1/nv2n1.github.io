@@ -21,7 +21,7 @@ description: "upsd.conf – Configuration for Network UPS Tools upsd"
 <p> &quot;LISTEN <i>interface</i> <i>port</i>&quot;</p>
 <dl>
 <dd>Bind a listening port to the interface specified by its Internet address. This may be useful on hosts with multiple interfaces. You should not rely exclusively on this for security, as it can be subverted on many systems. </dd>
-<p> Listen on TCP port <i>port</i> instead of the default value which was compiled into the code. This overrides any value you may have set with <i>configure &#8211;with-port</i>. If you don&#8217;t change it with configure or this value, upsd will listen on port 3493 for this interface. </p>
+<p> Listen on TCP port <i>port</i> instead of the default value which was compiled into the code. This overrides any value you may have set with <i>configure --with-port</i>. If you don&#8217;t change it with configure or this value, upsd will listen on port 3493 for this interface. </p>
 <p> Multiple LISTEN addresses may be specified. The default is to bind to 127.0.0.1 if no LISTEN addresses are specified (and ::1 if IPv6 support is compiled in). </p>
 <dl>
 <dd>

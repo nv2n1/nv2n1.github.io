@@ -16,8 +16,8 @@ description: "mongooplog – MongoDB Oplog Utility"
 <pre>
 mongooplog  --from mongodb0.example.net --host mongodb1.example.net
 </pre>
-<p> This command copies oplog entries from the <code>mongod</code> instance running on the host <code>mongodb0.example.net</code> and duplicates operations to the host <code>mongodb1.example.net</code>. If you do not need to keep the <i>&#8211;from</i> host running during the migration, consider using <code>mongodump</code> and <code>mongorestore</code> or another <code>backup</code> operation, which may be better suited to your operation. </p>
-<p> <code>NOTE:</code> If the <code>mongod</code> instance specified by the <i>&#8211;from</i> argument is running with <code>authentication</code>, then <code>mongooplog</code> will not be able to copy oplog entries. </p>
+<p> This command copies oplog entries from the <code>mongod</code> instance running on the host <code>mongodb0.example.net</code> and duplicates operations to the host <code>mongodb1.example.net</code>. If you do not need to keep the <i>--from</i> host running during the migration, consider using <code>mongodump</code> and <code>mongorestore</code> or another <code>backup</code> operation, which may be better suited to your operation. </p>
+<p> <code>NOTE:</code> If the <code>mongod</code> instance specified by the <i>--from</i> argument is running with <code>authentication</code>, then <code>mongooplog</code> will not be able to copy oplog entries. </p>
 <p> <code>SEE ALSO:</code> <code>mongodump</code>, <code>mongorestore</code>, <a rel="nofollow" href="http://docs.mongodb.org/manual/core/backups,">http://docs.mongodb.org/manual/core/backups,</a> <a href="http://docs.mongodb.org/manual/core/replica-set-oplog.">http://docs.mongodb.org/manual/core/replica-set-oplog.</a></p>
 <h2>OPTIONS</h2>
 <dl>
@@ -40,7 +40,7 @@ mongooplog  --from mongodb0.example.net --host mongodb1.example.net
 <dt><code>--version</code></dt>
 <dd> Returns the <code>mongooplog</code> release number.</dd>
 <dt><code>--host &lt;hostname&gt;&lt;:port&gt;, -h</code></dt>
-<dd> Specifies a resolvable hostname for the <code>mongod</code> instance to which <code>mongooplog</code> will apply <i>oplog</i> operations retrieved from the server specified by the <i>&#8211;from</i> option. </dd>
+<dd> Specifies a resolvable hostname for the <code>mongod</code> instance to which <code>mongooplog</code> will apply <i>oplog</i> operations retrieved from the server specified by the <i>--from</i> option. </dd>
 <p> By default <code>mongooplog</code> attempts to connect to a MongoDB instance running on the localhost on port number <code>27017</code>. </p>
 <p> To connect to a replica set, specify the replica set seed name and the seed list of set members. Use the following format: </p>
 <pre>
@@ -48,7 +48,7 @@ mongooplog  --from mongodb0.example.net --host mongodb1.example.net
 </pre>
 <p> You can always connect directly to a single MongoDB instance by specifying the host and port number directly.</p>
 <dt><code>--port</code></dt>
-<dd> Specifies the port number of the <code>mongod</code> instance where <code>mongooplog</code> will apply <i>oplog</i> entries. Specify this option only if the MongoDB instance to connect to is not running on the standard port of <code>27017</code>. You may also specify a port number using the <i>&#8211;host</i> command.</dd>
+<dd> Specifies the port number of the <code>mongod</code> instance where <code>mongooplog</code> will apply <i>oplog</i> entries. Specify this option only if the MongoDB instance to connect to is not running on the standard port of <code>27017</code>. You may also specify a port number using the <i>--host</i> command.</dd>
 <dt><code>--ipv6</code></dt>
 <dd> Enables IPv6 support, which allows <code>mongooplog</code> to connect to the MongoDB instance using an IPv6 network. All MongoDB programs and processes, including <code>mongooplog</code>, disable IPv6 support by default.</dd>
 <dt><code>--ssl</code></dt>
@@ -62,12 +62,12 @@ mongooplog  --from mongodb0.example.net --host mongodb1.example.net
 <dt><code>--sslPEMKeyFile &lt;filename&gt;</code></dt>
 <dd> New in version 2.6. </dd>
 <p> Specifies the <code>.pem</code> file that contains both the SSL certificate and key. Specify the file name of the <code>.pem</code> file using relative or absolute paths. </p>
-<p> This option is required when using the <i>&#8211;ssl</i> option to connect to a <code>mongod</code> or <code>mongos</code> that has <code>sslCAFile</code> enabled <i>without</i> <code>sslWeakCertificateValidation</code>. </p>
+<p> This option is required when using the <i>--ssl</i> option to connect to a <code>mongod</code> or <code>mongos</code> that has <code>sslCAFile</code> enabled <i>without</i> <code>sslWeakCertificateValidation</code>. </p>
 <p> The default distribution of MongoDB does not contain support for SSL. For more information on MongoDB and SSL, see <a rel="nofollow" href="http://docs.mongodb.org/manual/tutorial/configure-ssl.">http://docs.mongodb.org/manual/tutorial/configure-ssl.</a></p>
 <dt><code>--sslPEMKeyPassword &lt;value&gt;</code></dt>
 <dd> New in version 2.6. </dd>
-<p> Specifies the password to de-crypt the certificate-key file (i.e. <i>&#8211;sslPEMKeyFile</i>). Use <i>&#8211;sslPEMKeyPassword</i> only if the certificate-key file is encrypted. In all cases, <code>mongooplog</code> will redact the password from all logging and reporting output. </p>
-<p> If the private key in the PEM file is encrypted and you do not specify <i>&#8211;sslPEMKeyPassword</i>, <code>mongooplog</code> will prompt for a passphrase. See <i>ssl-certificate-password</i>. </p>
+<p> Specifies the password to de-crypt the certificate-key file (i.e. <i>--sslPEMKeyFile</i>). Use <i>--sslPEMKeyPassword</i> only if the certificate-key file is encrypted. In all cases, <code>mongooplog</code> will redact the password from all logging and reporting output. </p>
+<p> If the private key in the PEM file is encrypted and you do not specify <i>--sslPEMKeyPassword</i>, <code>mongooplog</code> will prompt for a passphrase. See <i>ssl-certificate-password</i>. </p>
 <p> The default distribution of MongoDB does not contain support for SSL. For more information on MongoDB and SSL, see <a rel="nofollow" href="http://docs.mongodb.org/manual/tutorial/configure-ssl.">http://docs.mongodb.org/manual/tutorial/configure-ssl.</a></p>
 <dt><code>--sslCRLFile &lt;filename&gt;</code></dt>
 <dd> New in version 2.6. </dd>
@@ -79,7 +79,7 @@ mongooplog  --from mongodb0.example.net --host mongodb1.example.net
 <p> The default distribution of MongoDB does not contain support for SSL. For more information on MongoDB and SSL, see <a rel="nofollow" href="http://docs.mongodb.org/manual/tutorial/configure-ssl.">http://docs.mongodb.org/manual/tutorial/configure-ssl.</a></p>
 <dt><code>--sslFIPSMode</code></dt>
 <dd> New in version 2.6. </dd>
-<p> Directs <code>mongooplog</code> to use the FIPS mode of the installed OpenSSL library. Your system must have a FIPS compliant OpenSSL library to use <i>&#8211;sslFIPSMode</i>. </p>
+<p> Directs <code>mongooplog</code> to use the FIPS mode of the installed OpenSSL library. Your system must have a FIPS compliant OpenSSL library to use <i>--sslFIPSMode</i>. </p>
 <p> The default distribution of MongoDB does not contain support for SSL. For more information on MongoDB and SSL, see <a rel="nofollow" href="http://docs.mongodb.org/manual/tutorial/configure-ssl.">http://docs.mongodb.org/manual/tutorial/configure-ssl.</a></p>
 <dt><code>--username &lt;username&gt;, -u</code></dt>
 <dd> Specifies a username with which to authenticate to a MongoDB database that uses authentication. Use in conjunction with the <code>--password</code> and <code>--authenticationDatabase</code> options.</dd>
@@ -87,18 +87,18 @@ mongooplog  --from mongodb0.example.net --host mongodb1.example.net
 <dd> Specifies a password with which to authenticate to a MongoDB database that uses authentication. Use in conjunction with the <code>--username</code> and <code>--authenticationDatabase</code> options.</dd>
 <dt><code>--authenticationDatabase &lt;dbname&gt;</code></dt>
 <dd> New in version 2.4. </dd>
-<p> Specifies the database that holds the user&#8217;s credentials. If you do not specify an authentication database, <code>mongooplog</code> assumes that the database specified as the argument to the <i>&#8211;db</i> option holds the user&#8217;s credentials.</p>
+<p> Specifies the database that holds the user&#8217;s credentials. If you do not specify an authentication database, <code>mongooplog</code> assumes that the database specified as the argument to the <i>--db</i> option holds the user&#8217;s credentials.</p>
 <dt><code>--authenticationMechanism &lt;name&gt;</code></dt>
 <dd> New in version 2.4. </dd>
 <p> Specifies the authentication mechanism. By default, the authentication mechanism is <code>MONGODB-CR</code>, which is the MongoDB challenge/response authentication mechanism. In MongoDB Enterprise, <code>mongooplog</code> also includes support for <code>GSSAPI</code> to handle Kerberos authentication. See <a rel="nofollow" href="http://docs.mongodb.org/manual/tutorial/control-access-to-mongodb-with-kerberos-authentication">http://docs.mongodb.org/manual/tutorial/control-access-to-mongodb-with-kerberos-authentication</a> for more information about Kerberos authentication.</p>
 <dt><code>--dbpath &lt;path&gt;</code></dt>
-<dd> Specifies a directory, containing MongoDB data files, to which <code>mongooplog</code> will apply operations from the <i>oplog</i> of the database specified with the <i>&#8211;from</i> option. </dd>
-<p> When used, the <i>&#8211;dbpath</i> option enables <code>mongo</code> to attach directly to local data files and write data without a running <code>mongod</code> instance. </p>
-<p> To run with <i>&#8211;dbpath</i>, <code>mongooplog</code> needs to restrict access to the data directory: as a result, no <code>mongod</code> can be access the same path while the process runs.</p>
+<dd> Specifies a directory, containing MongoDB data files, to which <code>mongooplog</code> will apply operations from the <i>oplog</i> of the database specified with the <i>--from</i> option. </dd>
+<p> When used, the <i>--dbpath</i> option enables <code>mongo</code> to attach directly to local data files and write data without a running <code>mongod</code> instance. </p>
+<p> To run with <i>--dbpath</i>, <code>mongooplog</code> needs to restrict access to the data directory: as a result, no <code>mongod</code> can be access the same path while the process runs.</p>
 <dt><code>--directoryperdb</code></dt>
-<dd> When used in conjunction with the corresponding option in <code>mongod</code>, allows <code>mongooplog</code> to access data from MongoDB instances that use an on-disk format where every database has a distinct directory. This option is only relevant when specifying the <i>&#8211;dbpath</i> option.</dd>
+<dd> When used in conjunction with the corresponding option in <code>mongod</code>, allows <code>mongooplog</code> to access data from MongoDB instances that use an on-disk format where every database has a distinct directory. This option is only relevant when specifying the <i>--dbpath</i> option.</dd>
 <dt><code>--journal</code></dt>
-<dd> Allows <code>mongooplog</code> operations to use the durability <i>journal</i> to ensure data files remain valid and recoverable. This option is only relevant when specifying the <i>&#8211;dbpath</i> option.</dd>
+<dd> Allows <code>mongooplog</code> operations to use the durability <i>journal</i> to ensure data files remain valid and recoverable. This option is only relevant when specifying the <i>--dbpath</i> option.</dd>
 <dt><code>--db &lt;database&gt;, -d</code></dt>
 <dd> Specifies the name of the database on which to run <code>mongooplog</code>.</dd>
 <dt><code>--collection &lt;collection&gt;, -c</code></dt>
@@ -107,16 +107,16 @@ mongooplog  --from mongodb0.example.net --host mongodb1.example.net
 <dd> Specify a number of seconds of operations for <code>mongooplog</code> to pull from the <i>remote host</i>. Unless specified the default value is <code>86400</code> seconds, or 24 hours.</dd>
 <dt><code>--from &lt;host[:port]&gt;</code></dt>
 <dd> Specify the host for <code>mongooplog</code> to retrieve <i>oplog</i> operations from. <code>mongooplog</code> <i>requires</i> this option. </dd>
-<p> Unless you specify the <i>&#8211;host</i> option, <code>mongooplog</code> will apply the operations collected with this option to the oplog of the <code>mongod</code> instance running on the localhost interface connected to port <code>27017</code>.</p>
+<p> Unless you specify the <i>--host</i> option, <code>mongooplog</code> will apply the operations collected with this option to the oplog of the <code>mongod</code> instance running on the localhost interface connected to port <code>27017</code>.</p>
 <dt><code>--oplogns &lt;namespace&gt;</code></dt>
-<dd> Specify a namespace in the <i>&#8211;from</i> host where the oplog resides. The default value is <code>local.oplog.rs</code>, which is the where <i>replica set</i> members store their operation log. However, if you&#8217;ve copied <i>oplog</i> entries into another database or collection, use this option to copy oplog entries stored in another location. Namespaces take the form of <code>[database].[collection]</code>.</dd></dl>
+<dd> Specify a namespace in the <i>--from</i> host where the oplog resides. The default value is <code>local.oplog.rs</code>, which is the where <i>replica set</i> members store their operation log. However, if you&#8217;ve copied <i>oplog</i> entries into another database or collection, use this option to copy oplog entries stored in another location. Namespaces take the form of <code>[database].[collection]</code>.</dd></dl>
 <h2>USE</h2>
 <p> Consider the following prototype <code>mongooplog</code> command: </p>
 <pre>
 mongooplog  --from mongodb0.example.net --host mongodb1.example.net
 </pre>
 <p> Here, entries from the <i>oplog</i> of the <code>mongod</code> running on port <code>27017</code>. This only pull entries from the last 24 hours. </p>
-<p> Use the <i>&#8211;seconds</i> argument to capture a greater or smaller amount of time. Consider the following example: </p>
+<p> Use the <i>--seconds</i> argument to capture a greater or smaller amount of time. Consider the following example: </p>
 <pre>
 mongooplog  --from mongodb0.example.net --seconds 172800
 </pre>

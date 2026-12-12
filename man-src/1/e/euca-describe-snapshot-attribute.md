@@ -10,10 +10,10 @@ description: "euca-describe-snapshot-attribute – Show information about an att
 
 <p> euca-describe-snapshot-attribute &#8211; Show information about an attribute of a snapshot</p>
 <h2>SYNOPSIS</h2>
-<p> euca-describe-snapshot-attribute (<code>-c</code> | <code>-p</code>) [&#8211;show-empty-fields]</p>
+<p> euca-describe-snapshot-attribute (<code>-c</code> | <code>-p</code>) [--show-empty-fields]</p>
 <dl>
-<dt>[-U URL] [&#8211;region USER [at] REGION]</dt>
-<dd> [-I KEY_ID] [-S KEY] [&#8211;security-token TOKEN] [&#8211;debug] [&#8211;debugger] [&#8211;version] [-h] SNAPSHOT</dd></dl>
+<dt>[-U URL] [--region USER [at] REGION]</dt>
+<dd> [-I KEY_ID] [-S KEY] [--security-token TOKEN] [--debug] [--debugger] [--version] [-h] SNAPSHOT</dd></dl>
 <h2>DESCRIPTION</h2>
 <p> Show information about an attribute of a snapshot</p>
 <h3>positional arguments:</h3>

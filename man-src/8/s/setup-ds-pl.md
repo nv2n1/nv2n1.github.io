@@ -9,7 +9,7 @@ description: "setup-ds.pl – Set up an instance of Directory Server"
 
 <p>setup-ds.pl &#8211; Set up an instance of Directory Server</p>
 <h2>Synopsis</h2>
-<p><code>setup-ds.pl</code> [<i>&#8211;options</i>] <i>&#8212; </i>[<i>args</i>]</p>
+<p><code>setup-ds.pl</code> [<i>--options</i>] <i>&#8212; </i>[<i>args</i>]</p>
 <h2>Description</h2>
 <p>Set up a Directory Server instance. Creates the configuration files for an instance of Directory Server based on a few parameters like the hostname, port number, and directory manager information. Can be run in interactive mode with different levels of verbosity, or in silent mode with parameters supplied in a .inf format file or on the command line. </p>
 <h2>Options</h2>

@@ -43,7 +43,7 @@ salt-cloud -p PROFILE NAME1 NAME2 NAME3 NAME4 NAME5 NAME6
 <dt><code>-m MAP, --map=MAP</code></dt>
 <dd> Specify a map file to use. If used without any other options, this option will ensure that all of the mapped VMs are created. If the named VM already exists then it will be skipped.</dd>
 <dt><code>-H, --hard</code></dt>
-<dd> When specifying a map file, the default behavior is to ensure that all of the VMs specified in the map file are created. If the &#8211;hard option is set, then any VMs that exist on configured cloud providers that are not specified in the map file will be destroyed. Be advised that this can be a destructive operation and should be used with care.</dd>
+<dd> When specifying a map file, the default behavior is to ensure that all of the VMs specified in the map file are created. If the --hard option is set, then any VMs that exist on configured cloud providers that are not specified in the map file will be destroyed. Be advised that this can be a destructive operation and should be used with care.</dd>
 <dt><code>-d, --destroy</code></dt>
 <dd> Pass in the name(s) of VMs to destroy, salt-cloud will search the configured cloud providers for the specified names and destroy the VMs. Be advised that this is a destructive operation and should be used with care. Can be used in conjunction with the -m option to specify a map of VMs to be deleted.</dd>
 <dt><code>-P, --parallel</code></dt>

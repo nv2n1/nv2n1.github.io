@@ -17,7 +17,7 @@ description: "afpd – AppleTalk Filing Protocol daemon"
 <h2>Options</h2>
 <p>-d</p>
 <dl>
-<dd>Specifies that the daemon should not fork. If netatalk has been configured with <i>&#8211;enable-debug1</i>, a trace of all AFP commands will be written to stdout.</dd></dl>
+<dd>Specifies that the daemon should not fork. If netatalk has been configured with <i>--enable-debug1</i>, a trace of all AFP commands will be written to stdout.</dd></dl>
 <p> -p</p>
 <dl>
 <dd>Prevents clients from saving their passwords. (Equivalent to &#8211;<code>nosavepasswd</code> in afpd.conf.)</dd></dl>
@@ -82,7 +82,7 @@ description: "afpd – AppleTalk Filing Protocol daemon"
 <dd>The <code>afpd</code> process will send the message &quot;The server is going down for maintenance.&quot; to the client and shut itself down in 5 minutes. New connections are not allowed. If this is sent to a child afpd, the other children are not affected. However, the main process will still exit, disabling all new connections.</dd></dl>
 <p> SIGUSR2</p>
 <dl>
-<dd>The <code>afpd</code> process will look in the message directory configured at build time for a file named message.pid. For each one found, a the contents will be sent as a message to the associated AFP client. The file is removed after the message is sent. This should only be sent to a child <code>afpd</code>. Warning: If the &#8211;with-message-dir option was not used, this will kill the <code>afpd</code> process </dd>
+<dd>The <code>afpd</code> process will look in the message directory configured at build time for a file named message.pid. For each one found, a the contents will be sent as a message to the associated AFP client. The file is removed after the message is sent. This should only be sent to a child <code>afpd</code>. Warning: If the --with-message-dir option was not used, this will kill the <code>afpd</code> process </dd>
 <p> To shut down a user&#8217;s <code>afpd</code> process it is recommended that <code>SIGKILL (-9)</code> <i>NOT</i> be used, except as a last resort, as this may leave the CNID database in an inconsistent state. The safe way to terminate an <code>afpd</code> is to send it a <code>SIGTERM (-15)</code> signal and wait for it to die on its own.</dl>
 <h2>Files</h2>
 <p>/etc/atalk//AppleVolumes.default</p>

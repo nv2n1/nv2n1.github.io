@@ -13,7 +13,7 @@ description: "euca-describe-network-interface-attribute – Show an attribute of
 <p> euca-describe-network-interface-attribute</p>
 <dl>
 <dt>(<code>-d</code> | <code>--source-dest-check</code> | <code>--group-set</code> | <code>-a</code>)</dt>
-<dd> [&#8211;show-empty-fields] [-U URL] [&#8211;region USER [at] REGION] [-I KEY_ID] [-S KEY] [&#8211;security-token TOKEN] [&#8211;debug] [&#8211;debugger] [&#8211;version] [-h] INTERFACE</dd></dl>
+<dd> [--show-empty-fields] [-U URL] [--region USER [at] REGION] [-I KEY_ID] [-S KEY] [--security-token TOKEN] [--debug] [--debugger] [--version] [-h] INTERFACE</dd></dl>
 <h2>DESCRIPTION</h2>
 <p> Show an attribute of a VPC network interface</p>
 <h3>positional arguments:</h3>

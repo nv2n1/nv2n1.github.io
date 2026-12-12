@@ -18,9 +18,9 @@ description: "cryptsetup-reencrypt – tool for offline LUKS device re-encryptio
 <dt>To start (or continue) re-encryption for &lt;device&gt; use:</dt>
 </dl>
 <p> <i>cryptsetup-reencrypt</i> &lt;device&gt; </p>
-<p> <code>&lt;options&gt;</code> can be [&#8211;batch-mode, &#8211;block-size, &#8211;cipher | &#8211;keep-key, &#8211;debug, &#8211;device-size, &#8211;hash, &#8211;header, &#8211;iter-time | &#8211;pbkdf-force-iterations, &#8211;key-file, &#8211;key-size, &#8211;key-slot, &#8211;keyfile-offset, &#8211;keyfile-size, &#8211;master-key-file, &#8211;tries, &#8211;pbkdf, &#8211;pbkdf-memory, &#8211;pbkdf-parallel, &#8211;progress-frequency, &#8211;use-directio, &#8211;use-random | &#8211;use-urandom, &#8211;use-fsync, &#8211;uuid, &#8211;verbose, &#8211;write-log] </p>
-<p> To encrypt data on (not yet encrypted) device, use <i>&#8211;new</i> in combination with <i>&#8211;reduce-device-size</i> or with <i>&#8211;header</i> option for detached header. </p>
-<p> To remove encryption from device, use <i>&#8211;decrypt</i>. </p>
+<p> <code>&lt;options&gt;</code> can be [--batch-mode, --block-size, --cipher | --keep-key, --debug, --device-size, --hash, --header, --iter-time | --pbkdf-force-iterations, --key-file, --key-size, --key-slot, --keyfile-offset, --keyfile-size, --master-key-file, --tries, --pbkdf, --pbkdf-memory, --pbkdf-parallel, --progress-frequency, --use-directio, --use-random | --use-urandom, --use-fsync, --uuid, --verbose, --write-log] </p>
+<p> To encrypt data on (not yet encrypted) device, use <i>--new</i> in combination with <i>--reduce-device-size</i> or with <i>--header</i> option for detached header. </p>
+<p> To remove encryption from device, use <i>--decrypt</i>. </p>
 <p> For detailed description of encryption and key file options see <i><a href="/docs/linux/man/8-cryptsetup/">cryptsetup</a>(8)</i> man page.</p>
 <dl>
 <dt><code>--batch-mode, -q</code></dt>
@@ -44,24 +44,24 @@ description: "cryptsetup-reencrypt – tool for offline LUKS device re-encryptio
 <dt><code>--hash, -h </code><i>&lt;hash-spec&gt;</i></dt>
 <dd>Specifies the hash used in the LUKS1 key setup scheme and volume key digest. </dd>
 <p> <code>NOTE:</code> if this parameter is not specified, default hash algorithm is always used for new LUKS1 device header. </p>
-<p> <code>NOTE:</code> with LUKS2 format this option is only relevant when new keyslot pbkdf algorithm is set to PBKDF2 (see <i>&#8211;pbkdf</i>).</p>
+<p> <code>NOTE:</code> with LUKS2 format this option is only relevant when new keyslot pbkdf algorithm is set to PBKDF2 (see <i>--pbkdf</i>).</p>
 <dt><code>--header</code> <i>&lt;LUKS header file&gt;</i></dt>
 <dd>Use a detached (separated) metadata device or file where the LUKS header is stored. This option allows one to store ciphertext and LUKS header on different devices. </dd>
-<p> <code>WARNING:</code> There is no check whether the ciphertext device specified actually belongs to the header given. If used with <i>&#8211;new</i> option, the header file will created (or overwritten). Use with care.</p>
+<p> <code>WARNING:</code> There is no check whether the ciphertext device specified actually belongs to the header given. If used with <i>--new</i> option, the header file will created (or overwritten). Use with care.</p>
 <dt><code>--iter-time, -i </code><i>&lt;milliseconds&gt;</i></dt>
 <dd>The number of milliseconds to spend with PBKDF2 passphrase processing for the new LUKS header.</dd>
 <dt><code>--keep-key</code></dt>
 <dd>Do not change encryption key, just reencrypt the LUKS header and keyslots. </dd>
-<p> This option can be combined only with <i>&#8211;hash</i>, <i>&#8211;iter-time</i>, <i>&#8211;pbkdf-force-iterations</i>, <i>&#8211;pbkdf</i> (LUKS2 only), <i>&#8211;pbkdf-memory</i> (Argon2i/id and LUKS2 only) and <i>&#8211;pbkdf-parallel</i> (Argon2i/id and LUKS2 only) options.</p>
+<p> This option can be combined only with <i>--hash</i>, <i>--iter-time</i>, <i>--pbkdf-force-iterations</i>, <i>--pbkdf</i> (LUKS2 only), <i>--pbkdf-memory</i> (Argon2i/id and LUKS2 only) and <i>--pbkdf-parallel</i> (Argon2i/id and LUKS2 only) options.</p>
 <dt><code>--key-file, -d </code><i>name</i></dt>
 <dd>Read the passphrase from file. </dd>
-<p> <code>WARNING:</code> &#8211;key-file option can be used only if there is only one active keyslot, or alternatively, also if &#8211;key-slot option is specified (then all other keyslots will be disabled in new LUKS device). </p>
+<p> <code>WARNING:</code> --key-file option can be used only if there is only one active keyslot, or alternatively, also if --key-slot option is specified (then all other keyslots will be disabled in new LUKS device). </p>
 <p> If this option is not used, cryptsetup-reencrypt will ask for all active keyslot passphrases.</p>
 <dt><code>--key-size, -s </code><i>&lt;bits&gt;</i></dt>
 <dd>Set key size in bits. The argument has to be a multiple of 8. </dd>
 <p> The possible key-sizes are limited by the cipher and mode used. </p>
 <p> If you are increasing key size, there must be enough space in the LUKS header for enlarged keyslots (data offset must be large enough) or reencryption cannot be performed. </p>
-<p> If there is not enough space for keyslots with new key size, you can destructively shrink device with &#8211;reduce-device-size option.</p>
+<p> If there is not enough space for keyslots with new key size, you can destructively shrink device with --reduce-device-size option.</p>
 <dt><code>--key-slot, -S &lt;0-MAX&gt;</code></dt>
 <dd>Specify which key slot is used. For LUKS1, max keyslot number is 7. For LUKS2, it&#8217;s 31. </dd>
 <p> <code>WARNING:</code> All other keyslots will be disabled if this option is used.</p>
@@ -73,7 +73,7 @@ description: "cryptsetup-reencrypt – tool for offline LUKS device re-encryptio
 <dd>Use new volume (master) key stored in a file.</dd>
 <dt><code>--new, -N</code></dt>
 <dd>Create new header (encrypt not yet encrypted device). </dd>
-<p> This option must be used together with &#8211;reduce-device-size. </p>
+<p> This option must be used together with --reduce-device-size. </p>
 <p> <code>WARNING:</code> This is destructive operation and cannot be reverted.</p>
 <dt><code>--pbkdf</code></dt>
 <dd>Set Password-Based Key Derivation Function (PBKDF) algorithm for LUKS keyslot. The PBKDF can be: <i>pbkdf2</i>, <i>argon2i</i> for Argon2i or <i>argon2id</i> for Argon2id. </dd>
@@ -90,13 +90,13 @@ description: "cryptsetup-reencrypt – tool for offline LUKS device re-encryptio
 <dd>Enlarge data offset to specified value by shrinking device size. </dd>
 <p> This means that last sectors on the original device will be lost, ciphertext data will be effectively shifted by specified number of sectors. </p>
 <p> It can be useful if you e.g. added some space to underlying partition (so last sectors contains no data). </p>
-<p> For units suffix see &#8211;device-size parameter description. </p>
+<p> For units suffix see --device-size parameter description. </p>
 <p> You cannot shrink device more than by 64 MiB (131072 sectors). </p>
 <p> <code>WARNING:</code> This is destructive operation and cannot be reverted. Use with extreme care &#8211; shrunk filesystems are usually unrecoverable.</p>
 <dt><code>--tries, -T</code></dt>
 <dd>Number of retries for invalid passphrase entry.</dd>
 <dt><code>--type &lt;type&gt;</code></dt>
-<dd>Use only while encrypting not yet encrypted device (see &#8211;new). </dd>
+<dd>Use only while encrypting not yet encrypted device (see --new). </dd>
 <p> Specify LUKS version when performing in-place encryption. If the parameter is omitted default value (LUKS1) is used. Type may be one of: <code>luks</code> (default), <code>luks1</code> or <code>luks2</code>.</p>
 <dt><code>--use-directio</code></dt>
 <dd>Use direct-io (O_DIRECT) for all read/write data operations related to block device undergoing reencryption. </dd>
@@ -107,7 +107,7 @@ description: "cryptsetup-reencrypt – tool for offline LUKS device re-encryptio
 <dt><code>--use-urandom</code></dt>
 <dd>Define which kernel random number generator will be used to create the volume key.</dd>
 <dt><code>--uuid </code><i>&lt;uuid&gt;</i></dt>
-<dd>Use only while resuming an interrupted decryption process (see &#8211;decrypt). </dd>
+<dd>Use only while resuming an interrupted decryption process (see --decrypt). </dd>
 <p> To find out what <i>&lt;uuid&gt;</i> to pass look for temporary files LUKS-&lt;uuid&gt;.[|log|org|new] of the interrupted decryption process.</p>
 <dt><code>--verbose, -v</code></dt>
 <dd>Print more information on command execution.</dd>
@@ -127,11 +127,11 @@ description: "cryptsetup-reencrypt – tool for offline LUKS device re-encryptio
 <dd>cryptsetup-reencrypt /dev/sdb1 -c aes-xts-plain64</dd>
 <dt>Add LUKS encryption to not yet encrypted device</dt>
 <dd>First, be sure you have space added to disk. Or alternatively shrink filesystem in advance.<br/>
- Here we need 4096 512-bytes sectors (enough for 2&#215;128 bit key). fdisk -u /dev/sdb # move sdb1 partition end + 4096 sectors (or use resize2fs or tool for your filesystem and shrink it) cryptsetup-reencrypt /dev/sdb1 &#8211;new &#8211;reduce-device-size 4096S</dd>
+ Here we need 4096 512-bytes sectors (enough for 2&#215;128 bit key). fdisk -u /dev/sdb # move sdb1 partition end + 4096 sectors (or use resize2fs or tool for your filesystem and shrink it) cryptsetup-reencrypt /dev/sdb1 --new --reduce-device-size 4096S</dd>
 <dt>Remove LUKS encryption completely</dt>
-<dd>cryptsetup-reencrypt /dev/sdb1 &#8211;decrypt </dd>
+<dd>cryptsetup-reencrypt /dev/sdb1 --decrypt </dd>
 <h2>Reporting Bugs</h2>
-<p>Report bugs, including ones in the documentation, on the cryptsetup mailing list at &lt;dm-crypt [at] saout.de&gt; or in the &#8216;Issues&#8217; section on LUKS website. Please attach the output of the failed command with the &#8211;debug option added.</p>
+<p>Report bugs, including ones in the documentation, on the cryptsetup mailing list at &lt;dm-crypt [at] saout.de&gt; or in the &#8216;Issues&#8217; section on LUKS website. Please attach the output of the failed command with the --debug option added.</p>
 <h2>Authors</h2>
 <p>Cryptsetup-reencrypt was written by Milan Broz &lt;gmazyland [at] gmail.com&gt;.</p>
 <h2>Copyright</h2>

@@ -9,9 +9,9 @@ description: "smp_rep_self_conf_stat – invoke REPORT SELF-CONFIGURATION STATUS
 
 <p>smp_rep_self_conf_stat &#8211; invoke REPORT SELF-CONFIGURATION STATUS SMP function</p>
 <h2>Synopsis</h2>
-<p><code>smp_rep_self_conf_stat</code> [<i>&#8211;brief</i>] [<i>&#8211;help</i>] [<i>&#8211;hex</i>] [<i>&#8211;index=SDI</i>] [<i>&#8211;interface=PARAMS</i>] [<i>&#8211;last</i>] [<i>&#8211;one</i>] [<i>&#8211;raw</i>] [<i>&#8211;sa=SAS_ADDR</i>] [<i>&#8211;verbose</i>] [<i>&#8211;version</i>] <i>SMP_DEVICE[,N]</i></p>
+<p><code>smp_rep_self_conf_stat</code> [<i>--brief</i>] [<i>--help</i>] [<i>--hex</i>] [<i>--index=SDI</i>] [<i>--interface=PARAMS</i>] [<i>--last</i>] [<i>--one</i>] [<i>--raw</i>] [<i>--sa=SAS_ADDR</i>] [<i>--verbose</i>] [<i>--version</i>] <i>SMP_DEVICE[,N]</i></p>
 <h2>Description</h2>
-<p>Sends a SAS Serial Management Protocol (SMP) REPORT SELF-CONFIGURATION STATUS function request to an SMP target. The SMP target is identified by the <i>SMP_DEVICE</i> and the <i>&#8211;sa=SAS_ADDR</i>. Depending on the interface, the <i>SAS_ADDR</i> may be deduced from the <i>SMP_DEVICE</i>. The mpt interface uses <i>SMP_DEVICE</i> to identify a HBA (an SMP initiator) and needs the additional <i>,N</i> to differentiate between HBAs if there are multiple present.</p>
+<p>Sends a SAS Serial Management Protocol (SMP) REPORT SELF-CONFIGURATION STATUS function request to an SMP target. The SMP target is identified by the <i>SMP_DEVICE</i> and the <i>--sa=SAS_ADDR</i>. Depending on the interface, the <i>SAS_ADDR</i> may be deduced from the <i>SMP_DEVICE</i>. The mpt interface uses <i>SMP_DEVICE</i> to identify a HBA (an SMP initiator) and needs the additional <i>,N</i> to differentiate between HBAs if there are multiple present.</p>
 <h2>Options</h2>
 <p>Mandatory arguments to long options are mandatory for short options as well.</p>
 <dl>
@@ -39,7 +39,7 @@ description: "smp_rep_self_conf_stat – invoke REPORT SELF-CONFIGURATION STATUS
 <dd>print the version string and then exit.</dd></dl>
 <h2>Notes</h2>
 <p>The &quot;last self-configuration status descriptor index&quot; field in the response may indicate the lowest index of the last recorded (i.e. most recent) &quot;clump&quot; of status descriptors placed in the expander&#8217;s storage. </p>
-<p> This utility flags the &quot;last self-configuration status descriptor index&quot; descriptor in its output with a &quot;&gt;&gt;&gt;&quot; indication. For brief output the descriptor line starts with &quot;&gt;&gt;&gt;&quot; while for normal output (i.e. when <i>&#8211;brief</i> not given) the index has &quot;&gt;&gt;&gt;&quot; placed in front of it.</p>
+<p> This utility flags the &quot;last self-configuration status descriptor index&quot; descriptor in its output with a &quot;&gt;&gt;&gt;&quot; indication. For brief output the descriptor line starts with &quot;&gt;&gt;&gt;&quot; while for normal output (i.e. when <i>--brief</i> not given) the index has &quot;&gt;&gt;&gt;&quot; placed in front of it.</p>
 <h2>Conforming To</h2>
 <p>The SMP REPORT SELF-CONFIGURATION STATUS function was introduced in SAS-2 .</p>
 <h2>Authors</h2>

@@ -17,10 +17,10 @@ description: "cpupower – Shows and sets processor power related values"
 <p> <code>cpupower </code> is a collection of tools to examine and tune power saving related features of your processor. </p>
 <p> The manpages of the commands (cpupower-&lt;command&gt;(1)) provide detailed descriptions of supported features. Run <code>cpupower help</code> to get an overview of supported commands. </p>
 <h2>Options</h2>
-<p> &#8211;help, -h</p>
+<p> --help, -h</p>
 <dl>
 <dd> Shows supported commands and general usage.</dd></dl>
-<p> &#8211;cpu cpulist, -c cpulist</p>
+<p> --cpu cpulist, -c cpulist</p>
 <dl>
 <dd> Only show or set values for specific cores. This option is not supported by all commands, details can be found in the manpages of the commands. </dd>
 <p> Some commands access all cores (typically the *-set commands), some only the first core (typically the *-info commands) by default. </p>
@@ -42,7 +42,7 @@ description: "cpupower – Shows and sets processor power related values"
 </dd></dl>
 </dl>
 </dl>
-<p> &#8211;version, -v</p>
+<p> --version, -v</p>
 <dl>
 <dd> Print the package name and version number. </dd>
 </dl>

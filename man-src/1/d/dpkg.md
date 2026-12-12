@@ -285,7 +285,7 @@ description: "dpkg – package manager for Debian"
 <dd> Ignore dependency-checking for specified packages (actually, checking is performed, but only warnings about conflicts are given, nothing else). This affects the <code>Pre-Depends</code>, <code>Depends</code> and <code>Breaks</code> fields.</dd>
 <dt><code>--no-act</code>, <code>--dry-run</code>, <code>--simulate</code></dt>
 <dd> Do everything which is supposed to be done, but don&#8217;t write any changes. This is used to see what would happen with the specified action, without actually modifying anything. </dd>
-<p> Be sure to give <code>--no-act</code> before the action-parameter, or you might end up with undesirable results. (e.g. <code>dpkg --purge foo --no-act</code> will first purge package &#8220;foo&#8221; and then try to purge package &#8220;&#8211;no-act&#8221;, even though you probably expected it to actually do nothing).</p>
+<p> Be sure to give <code>--no-act</code> before the action-parameter, or you might end up with undesirable results. (e.g. <code>dpkg --purge foo --no-act</code> will first purge package &#8220;foo&#8221; and then try to purge package &#8220;--no-act&#8221;, even though you probably expected it to actually do nothing).</p>
 <dt><code>-R</code>, <code>--recursive</code></dt>
 <dd> Recursively handle all regular files matching pattern <code>*.deb</code> found at specified directories and all of its subdirectories. This can be used with <code>-i</code>, <code>-A</code>, <code>--install</code>, <code>--unpack</code> and <code>--record-avail</code> actions.</dd>
 <dt><code>-G</code></dt>

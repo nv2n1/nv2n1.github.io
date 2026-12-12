@@ -106,7 +106,7 @@ description: "ipmi-sensors – display IPMI sensor information"
 <dt><code>--ignore-not-available-sensors</code></dt>
 <dd>Ignore not-available (i.e. N/A) sensors in output.</dd>
 <dt><code>--ignore-unrecognized-events</code></dt>
-<dd>Ignore unrecognized sensor events. This will suppress output of unrecognized events, typically shown as &#8216;Unrecognized Event = XXXXh&#8217; in output. In addition, unrecognized events will be ignored when calculating sensor state with <i>&#8211;output-sensor-state</i> below.</dd>
+<dd>Ignore unrecognized sensor events. This will suppress output of unrecognized events, typically shown as &#8216;Unrecognized Event = XXXXh&#8217; in output. In addition, unrecognized events will be ignored when calculating sensor state with <i>--output-sensor-state</i> below.</dd>
 <dt><code>--output-event-bitmask</code></dt>
 <dd>Output event bitmask value instead of the string representation.</dd>
 <dt><code>--output-sensor-state</code></dt>

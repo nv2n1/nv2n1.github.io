@@ -27,7 +27,7 @@ description: "ndbd – the MySQL Cluster data node daemon"
 </tr>
 <tr VALIGN=top>
 <td> <code>Command-Line Format</code> </td>
-<td COLSPAN=2> &#8211;bind-address=name
+<td COLSPAN=2> --bind-address=name
 </td>
 </tr>
 <tr VALIGN=top>
@@ -50,7 +50,7 @@ description: "ndbd – the MySQL Cluster data node daemon"
 <table BORDER>
 <tr VALIGN=top>
 <td> <code>Command-Line Format</code> </td>
-<td COLSPAN=2> &#8211;daemon
+<td COLSPAN=2> --daemon
 </td>
 </tr>
 <tr VALIGN=top>
@@ -73,7 +73,7 @@ description: "ndbd – the MySQL Cluster data node daemon"
 <table BORDER>
 <tr VALIGN=top>
 <td> <code>Command-Line Format</code> </td>
-<td COLSPAN=2> &#8211;initial
+<td COLSPAN=2> --initial
 </td>
 </tr>
 <tr VALIGN=top>
@@ -119,7 +119,7 @@ description: "ndbd – the MySQL Cluster data node daemon"
 </tr>
 <tr VALIGN=top>
 <td> <code>Command-Line Format</code> </td>
-<td COLSPAN=2> &#8211;initial-start
+<td COLSPAN=2> --initial-start
 </td>
 </tr>
 <tr VALIGN=top>
@@ -157,7 +157,7 @@ shell&gt; <code>ndbd --ndb-nodeid=5 --nowait-nodes=3 --initial-start</code></pre
 </tr>
 <tr VALIGN=top>
 <td> <code>Command-Line Format</code> </td>
-<td COLSPAN=2> &#8211;nowait-nodes=list
+<td COLSPAN=2> --nowait-nodes=list
 </td>
 </tr>
 <tr VALIGN=top>
@@ -180,7 +180,7 @@ shell&gt; <code>ndbd --ndb-nodeid=5 --nowait-nodes=3 --initial-start</code></pre
 <table BORDER>
 <tr VALIGN=top>
 <td> <code>Command-Line Format</code> </td>
-<td COLSPAN=2> &#8211;nodaemon
+<td COLSPAN=2> --nodaemon
 </td>
 </tr>
 <tr VALIGN=top>
@@ -216,7 +216,7 @@ shell&gt; <code>ndbd --ndb-nodeid=5 --nowait-nodes=3 --initial-start</code></pre
 <table BORDER>
 <tr VALIGN=top>
 <td> <code>Command-Line Format</code> </td>
-<td COLSPAN=2> &#8211;nostart
+<td COLSPAN=2> --nostart
 </td>
 </tr>
 <tr VALIGN=top>

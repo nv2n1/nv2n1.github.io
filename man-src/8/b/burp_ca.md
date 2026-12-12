@@ -22,7 +22,7 @@ description: "burp_ca – program for generating certificates for use with burp"
 <dt><code>-r|--request </code></dt>
 <dd>generate certificate sign request</dd>
 <dt><code>-s|--sign</code></dt>
-<dd>sign csr (use &#8211;ca &lt;ca&gt; and &#8211;name &lt;name&gt;)</dd>
+<dd>sign csr (use --ca &lt;ca&gt; and --name &lt;name&gt;)</dd>
 <dd><code>--batch</code> do not prompt for anything</dd>
 <dd><code>--revoke</code> <code>&lt;number&gt;</code> revoke certificate with serial number</dd>
 <dd><code>--crl</code> generate certificate revoke list</dd>

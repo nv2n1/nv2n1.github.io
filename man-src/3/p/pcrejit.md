@@ -14,13 +14,13 @@ description: "PCRE – Perl-compatible regular expressions"
 <h2>8-Bit, 16-Bit And 32-Bit Support</h2>
 <p>JIT support is available for all of the 8-bit, 16-bit and 32-bit PCRE libraries. To keep this documentation simple, only the 8-bit interface is described in what follows. If you are using the 16-bit library, substitute the 16-bit functions and 16-bit structures (for example, <i>pcre16_jit_stack</i> instead of <i>pcre_jit_stack</i>). If you are using the 32-bit library, substitute the 32-bit functions and 32-bit structures (for example, <i>pcre32_jit_stack</i> instead of <i>pcre_jit_stack</i>).</p>
 <h2>Availability Of Jit Support</h2>
-<p>JIT support is an optional feature of PCRE. The &quot;configure&quot; option &#8211;enable-jit (or equivalent CMake option) must be set when PCRE is built if you want to use JIT. The support is limited to the following hardware platforms: </p>
+<p>JIT support is an optional feature of PCRE. The &quot;configure&quot; option --enable-jit (or equivalent CMake option) must be set when PCRE is built if you want to use JIT. The support is limited to the following hardware platforms: </p>
 <p>&nbsp;&nbsp;ARM v5, v7, and Thumb2<br/>
 &nbsp;&nbsp;Intel x86 32-bit and 64-bit<br/>
 &nbsp;&nbsp;MIPS 32-bit<br/>
 &nbsp;&nbsp;Power PC 32-bit and 64-bit<br/>
 &nbsp;&nbsp;SPARC 32-bit&nbsp;(experimental) </p>
-<p> If &#8211;enable-jit is set on an unsupported platform, compilation fails. </p>
+<p> If --enable-jit is set on an unsupported platform, compilation fails. </p>
 <p> A program that is linked with PCRE 8.20 or later can tell if JIT support is available by calling <code>pcre_config()</code> with the PCRE_CONFIG_JIT option. The result is 1 when JIT is available, and 0 otherwise. However, a simple program does not need to check this in order to use JIT. The normal API is implemented in a way that falls back to the interpretive code if JIT is not available. For programs that need the best possible performance, there is also a &quot;fast path&quot; API that is JIT-specific. </p>
 <p> If your program may sometimes be linked with versions of PCRE that are older than 8.20, but you want to use JIT when it is available, you can test the values of PCRE_MAJOR and PCRE_MINOR, or the existence of a JIT macro such as PCRE_CONFIG_JIT, for compile-time control of your code.</p>
 <h2>Simple Use Of Jit</h2>

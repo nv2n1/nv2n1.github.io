@@ -21,8 +21,8 @@ description: "rrddump – dump the contents of an RRD to XML format"
 <dt><code>--header</code>|<code>-h</code> {none,xsd,dtd}</dt>
 <dd> By default RRDtool will add a dtd header to the xml file. Here you can customize this to and xsd header or no header at all.</dd>
 <dt><code>--no-header</code></dt>
-<dd> A shortcut for &#8211;header=none. </dd>
-<p> If you want to restore the dump with RRDtool 1.2 you should use the &#8211;no-header option since 1.2 can not deal with xml headers.</p>
+<dd> A shortcut for --header=none. </dd>
+<p> If you want to restore the dump with RRDtool 1.2 you should use the --no-header option since 1.2 can not deal with xml headers.</p>
 <dt><code>--daemon</code> <i>address</i></dt>
 <dd> Address of the rrdcached daemon. If specified, a <tt>&quot;flush&quot;</tt> command is sent to the server before reading the RRD files. This allows <code>rrdtool</code> to return fresh data even if the daemon is configured to cache values for a long time. For a list of accepted formats, see the <code>-l</code> option in the rrdcached manual. </dd>
 <pre>

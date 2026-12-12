@@ -22,7 +22,7 @@ git config credential.helper 'store [&lt;options&gt;]'
 <p> This command stores credentials indefinitely on disk for use by future Git programs. </p>
 <p> You probably don&#8217;t want to invoke this command directly; it is meant to be used as a credential helper by other parts of git. See <code><a href="/docs/linux/man/7-gitcredentials/">gitcredentials</a></code>(7) or <code>EXAMPLES</code> below.</p>
 <h2>OPTIONS</h2>
-<p> &#8211;file=&lt;path&gt;</p>
+<p> --file=&lt;path&gt;</p>
 <dl>
 <dd> Use <code>&lt;path&gt;</code> to lookup and store credentials. The file will have its filesystem permissions set to prevent other users on the system from reading it, but will not be encrypted or otherwise protected. If not specified, credentials will be searched for from <code>~/.git-credentials</code> and <code>$XDG_CONFIG_HOME/git/credentials</code>, and credentials will be written to <code>~/.git-credentials</code> if it exists, or <code>$XDG_CONFIG_HOME/git/credentials</code> if it exists and the former does not. See also the section called &#8220;FILES&#8221;.</dd></dl>
 <h2>FILES</h2>

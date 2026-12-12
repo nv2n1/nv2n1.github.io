@@ -21,7 +21,7 @@ description: "ocf_heartbeat_VirtualDomain – Manages virtual domains through th
 <p> (unique, required, string, no default)</dl>
 <p> <code>hypervisor</code></p>
 <dl>
-<dd>Hypervisor URI to connect to. See the libvirt documentation for details on supported URI formats. The default is system dependent. Determine the system&#8217;s default uri by running &#8216;virsh &#8211;quiet uri&#8217;. </dd>
+<dd>Hypervisor URI to connect to. See the libvirt documentation for details on supported URI formats. The default is system dependent. Determine the system&#8217;s default uri by running &#8216;virsh --quiet uri&#8217;. </dd>
 <p> (optional, string, no default)</dl>
 <p> <code>force_stop</code></p>
 <dl>
@@ -47,7 +47,7 @@ description: "ocf_heartbeat_VirtualDomain – Manages virtual domains through th
 <p> (optional, string, no default)</dl>
 <p> <code>migrate_options</code></p>
 <dl>
-<dd>Extra virsh options for the guest live migration. You can also specify here &#8211;migrateuri if the calculated migrate URI is unsuitable for your environment. If &#8211;migrateuri is set then migration_network_suffix and migrateport are effectively ignored. Use &quot;%n&quot; as the placeholder for the target node name. </dd>
+<dd>Extra virsh options for the guest live migration. You can also specify here --migrateuri if the calculated migrate URI is unsuitable for your environment. If --migrateuri is set then migration_network_suffix and migrateport are effectively ignored. Use &quot;%n&quot; as the placeholder for the target node name. </dd>
 <p> Please refer to the libvirt documentation for details on guest migration. </p>
 <p> (optional, string, no default)</dl>
 <p> <code>monitor_scripts</code></p>

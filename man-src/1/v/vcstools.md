@@ -166,7 +166,7 @@ easy_install vcstools
 <dt><code>update(version=u&#8221;, verbose=False, timeout=None)</code></dt>
 <dt><code>url_matches(url, url_or_shortcut)</code></dt>
 <dt><code>vcstools.bzr._get_bzr_version()</code></dt>
-<dd> Looks up bzr version by calling bzr &#8211;version. :raises: VcsError if bzr is not installed</dd></dl>
+<dd> Looks up bzr version by calling bzr --version. :raises: VcsError if bzr is not installed</dd></dl>
 <h3><code>git</code> Module</h3>
 <p> git vcs support. </p>
 <p> refnames in git can be branchnames, hashes, partial hashes, tags. On checkout, git will disambiguate by checking them in that order, taking the first that applies </p>
@@ -218,7 +218,7 @@ easy_install vcstools
 <dt><code>_get_default_remote()</code></dt>
 <dd> in order to support users who name their default origin something else than origin, read remote name.</dd>
 <dt><code>_is_commit_in_orphaned_subtree(version, mask_self=False, fetch=True)</code></dt>
-<dd> checks git log &#8211;all (the list of all commits reached by references, meaning branches or tags) for version. If it shows up, that means git garbage collection will not remove the commit. Else it would eventually be deleted.</dd>
+<dd> checks git log --all (the list of all commits reached by references, meaning branches or tags) for version. If it shows up, that means git garbage collection will not remove the commit. Else it would eventually be deleted.</dd>
 <dt><code>Parameters</code></dt>
 <dt>&bull;</dt>
 <dd> <code>version</code> &#8212; SHA IDs (if partial, caller is responsible for mismatch)</dd>
@@ -288,7 +288,7 @@ easy_install vcstools
 <dt><code>exception vcstools.git.GitError</code></dt>
 <dd> Bases: <code>exceptions.Exception</code></dd>
 <dt><code>vcstools.git._get_git_version()</code></dt>
-<dd> Looks up git version by calling git &#8211;version.</dd>
+<dd> Looks up git version by calling git --version.</dd>
 <dt><code>Raises </code></dt>
 <dd> VcsError if git is not installed or returns </dd>
 <p> something unexpected</p>
@@ -312,7 +312,7 @@ easy_install vcstools
 <dt><code>get_branches(local_only=False)</code></dt>
 <dt><code>get_current_version_label()</code></dt>
 <dt><code>Parameters</code></dt>
-<dd> <code>spec</code> &#8212; (optional) spec can be what &#8216;svn info &#8211;help&#8217; allows, meaning a revnumber, {date}, HEAD, BASE, PREV, or COMMITTED.</dd>
+<dd> <code>spec</code> &#8212; (optional) spec can be what &#8216;svn info --help&#8217; allows, meaning a revnumber, {date}, HEAD, BASE, PREV, or COMMITTED.</dd>
 <dt><code>Returns</code></dt>
 <dd> current revision number of the repository. Or if spec provided, the number of a revision specified by some token.</dd>
 <dt><code>get_diff(basepath=None)</code></dt>
@@ -332,7 +332,7 @@ easy_install vcstools
 <dt><code>static static_detect_presence(path)</code></dt>
 <dt><code>update(version=u&#8221;, verbose=False, timeout=None)</code></dt>
 <dt><code>vcstools.hg._get_hg_version()</code></dt>
-<dd> Looks up hg version by calling hg &#8211;version. :raises: VcsError if hg is not installed</dd>
+<dd> Looks up hg version by calling hg --version. :raises: VcsError if hg is not installed</dd>
 <dt><code>vcstools.hg._hg_diff_path_change(diff, path)</code></dt>
 <dd> Parses hg diff result and changes the filename prefixes.</dd></dl>
 <h3><code>svn</code> Module</h3>
@@ -348,7 +348,7 @@ easy_install vcstools
 <dt><code>_get_version_from_path(spec=None, path=None)</code></dt>
 <dt><code>Parameters</code></dt>
 <dt>&bull;</dt>
-<dd> <code>spec</code> &#8212; (optional) spec can be what &#8216;svn info &#8211;help&#8217; allows, meaning a revnumber, {date}, HEAD, BASE, PREV, or COMMITTED.</dd>
+<dd> <code>spec</code> &#8212; (optional) spec can be what &#8216;svn info --help&#8217; allows, meaning a revnumber, {date}, HEAD, BASE, PREV, or COMMITTED.</dd>
 <dt>&bull;</dt>
 <dd> <code>path</code> &#8212; the url to use, default is for this repo</dd>
 <dt><code>Returns</code></dt>
@@ -369,7 +369,7 @@ easy_install vcstools
 <dt><code>get_version(spec=None)</code></dt>
 <dt><code>Parameters</code></dt>
 <dt>&bull;</dt>
-<dd> <code>spec</code> &#8212; (optional) spec can be what &#8216;svn info &#8211;help&#8217; allows, meaning a revnumber, {date}, HEAD, BASE, PREV, or COMMITTED.</dd>
+<dd> <code>spec</code> &#8212; (optional) spec can be what &#8216;svn info --help&#8217; allows, meaning a revnumber, {date}, HEAD, BASE, PREV, or COMMITTED.</dd>
 <dt>&bull;</dt>
 <dd> <code>path</code> &#8212; the url to use, default is for this repo</dd>
 <dt><code>Returns</code></dt>
@@ -377,7 +377,7 @@ easy_install vcstools
 <dt><code>static static_detect_presence(path)</code></dt>
 <dt><code>update(version=None, verbose=False, timeout=None)</code></dt>
 <dt><code>vcstools.svn._get_svn_version()</code></dt>
-<dd> Looks up svn version by calling svn &#8211;version. :raises: VcsError if svn is not installed</dd>
+<dd> Looks up svn version by calling svn --version. :raises: VcsError if svn is not installed</dd>
 <dt><code>vcstools.svn.canonical_svn_url_split(url)</code></dt>
 <dd> checks url for traces of canonical svn structure, and return root, type, name (of tag or branch), subfolder, query and fragment (see urllib urlparse) This should allow creating a different url for switching to a different tag or branch</dd>
 <dt><code>Parameters</code></dt>
@@ -684,7 +684,7 @@ easy_install vcstools
 <h3>0.1.20</h3>
 <dl>
 <dt>&bull;</dt>
-<dd> rosws update &#8211;verbose for git prints small message when rebasing</dd>
+<dd> rosws update --verbose for git prints small message when rebasing</dd>
 <dt>&bull;</dt>
 <dd> improved python3 compatibility</dd></dl>
 <h3>0.1.19</h3>

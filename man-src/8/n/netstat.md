@@ -16,44 +16,44 @@ description: "netstat – Print network connections, routing tables, interface s
 <p><code>Netstat</code> prints information about the Linux networking subsystem. The type of information printed is controlled by the first argument, as follows:</p>
 <h3>(none)</h3>
 <p>By default, <code>netstat </code> displays a list of open sockets. If you don&#8217;t specify any address families, then the active sockets of all configured address families will be printed.</p>
-<h3>&#8211;route, -r</h3>
+<h3>--route, -r</h3>
 <p>Display the kernel routing tables. See the description in <code><a href="/docs/linux/man/8-route/">route</a></code>(8) for details. <code>netstat -r </code> and <code>route -e </code> produce the same output.</p>
-<h3>&#8211;groups, -g</h3>
+<h3>--groups, -g</h3>
 <p>Display multicast group membership information for IPv4 and IPv6.</p>
-<h3>&#8211;interfaces, -i</h3>
+<h3>--interfaces, -i</h3>
 <p>Display a table of all network interfaces.</p>
-<h3>&#8211;masquerade, -M</h3>
+<h3>--masquerade, -M</h3>
 <p>Display a list of masqueraded connections.</p>
-<h3>&#8211;statistics, -s</h3>
+<h3>--statistics, -s</h3>
 <p>Display summary statistics for each protocol.</p>
 <h2>Options</h2>
-<h3>&#8211;verbose, -v</h3>
+<h3>--verbose, -v</h3>
 <p>Tell the user what is going on by being verbose. Especially print some useful information about unconfigured address families.</p>
-<h3>&#8211;wide, -W</h3>
+<h3>--wide, -W</h3>
 <p>Do not truncate IP addresses by using output as wide as needed. This is optional for now to not break existing scripts.</p>
-<h3>&#8211;numeric, -n</h3>
+<h3>--numeric, -n</h3>
 <p>Show numerical addresses instead of trying to determine symbolic host, port or user names.</p>
-<h3>&#8211;numeric-hosts</h3>
+<h3>--numeric-hosts</h3>
 <p>shows numerical host addresses but does not affect the resolution of port or user names.</p>
-<h3>&#8211;numeric-ports</h3>
+<h3>--numeric-ports</h3>
 <p>shows numerical port numbers but does not affect the resolution of host or user names.</p>
-<h3>&#8211;numeric-users</h3>
+<h3>--numeric-users</h3>
 <p>shows numerical user IDs but does not affect the resolution of host or port names.</p>
-<h3>&#8211;protocol=</code><i>family</i>, <code>-A</h3>
+<h3>--protocol=</code><i>family</i>, <code>-A</h3>
 <p>Specifies the address families (perhaps better described as low level protocols) for which connections are to be shown. </code><i>family </i> is a comma (&#8216;,&#8217;) separated list of address family keywords like <code>inet</code>, <code>inet6</code>, <code>unix</code>, <code>ipx</code>, <code>ax25</code>, <code>netrom</code>, <code>econet</code>, <code>ddp</code>, and <code>bluetooth</code>. This has the same effect as using the <code>--inet</code>|<code>-4</code>, <code>--inet6</code>|<code>-6</code>, <code>--unix</code>|<code>-x</code>, <code>--ipx</code>, <code>--ax25</code>, <code>--netrom</code>, <code>--ddp</code>, and <code>--bluetooth</code> options. </p>
 <p> The address family <code>inet</code> (Iv4) includes raw, udp, udplite and tcp protocol sockets. </p>
 <p> The address family <code>bluetooth</code> (Iv4) includes l2cap and rfcomm protocol sockets.</p>
-<h3>-c, &#8211;continuous</h3>
+<h3>-c, --continuous</h3>
 <p>This will cause <code>netstat</code> to print the selected information every second continuously.</p>
-<h3>-e, &#8211;extend</h3>
+<h3>-e, --extend</h3>
 <p>Display additional information. Use this option twice for maximum detail.</p>
-<h3>-o, &#8211;timers</h3>
+<h3>-o, --timers</h3>
 <p>Include information related to networking timers.</p>
-<h3>-p, &#8211;program</h3>
+<h3>-p, --program</h3>
 <p>Show the PID and name of the program to which each socket belongs.</p>
-<h3>-l, &#8211;listening</h3>
+<h3>-l, --listening</h3>
 <p>Show only listening sockets. (These are omitted by default.)</p>
-<h3>-a, &#8211;all</h3>
+<h3>-a, --all</h3>
 <p>Show both listening and non-listening sockets. With the <code>--interfaces</code> option, show interfaces that are not up</p>
 <h3>-F</h3>
 <p>Print routing information from the FIB. (This is the default.)</p>

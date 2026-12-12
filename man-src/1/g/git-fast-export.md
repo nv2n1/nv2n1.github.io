@@ -17,14 +17,14 @@ description: "git-fast-export – Git data exporter"
 <p> This program dumps the given revisions in a form suitable to be piped into <i>git fast-import</i>. </p>
 <p> You can use it as a human-readable bundle replacement (see <code><a href="/docs/linux/man/1-git-bundle/">git-bundle</a></code>(1)), or as a format that can be edited before being fed to <i>git fast-import</i> in order to do history rewrites (an ability relied on by tools like <i>git filter-repo</i>).</p>
 <h2>OPTIONS</h2>
-<p> &#8211;progress=&lt;n&gt;</p>
+<p> --progress=&lt;n&gt;</p>
 <dl>
 <dd> Insert <i>progress</i> statements every &lt;n&gt; objects, to be shown by <i>git fast-import</i> during import.</dd></dl>
-<p> &#8211;signed-tags=(verbatim|warn|warn-strip|strip|abort)</p>
+<p> --signed-tags=(verbatim|warn|warn-strip|strip|abort)</p>
 <dl>
 <dd> Specify how to handle signed tags. Since any transformation after the export can change the tag names (which can also happen when excluding revisions) the signatures will not match. </dd>
 <p> When asking to <i>abort</i> (which is the default), this program will die when encountering a signed tag. With <i>strip</i>, the tags will silently be made unsigned, with <i>warn-strip</i> they will be made unsigned but a warning will be displayed, with <i>verbatim</i>, they will be silently exported and with <i>warn</i>, they will be exported, but you will see a warning.</dl>
-<p> &#8211;tag-of-filtered-object=(abort|drop|rewrite)</p>
+<p> --tag-of-filtered-object=(abort|drop|rewrite)</p>
 <dl>
 <dd> Specify how to handle tags whose tagged object is filtered out. Since revisions and files to export can be limited by path, tagged objects may be filtered completely. </dd>
 <p> When asking to <i>abort</i> (which is the default), this program will die when encountering such a tag. With <i>drop</i> it will omit such tags from the output. With <i>rewrite</i>, if the tagged object is a commit, it will rewrite the tag to tag an ancestor commit (via parent rewriting; see <code><a href="/docs/linux/man/1-git-rev-list/">git-rev-list</a></code>(1))</dl>
@@ -32,49 +32,49 @@ description: "git-fast-export – Git data exporter"
 <dl>
 <dd> Perform move and/or copy detection, as described in the <code><a href="/docs/linux/man/1-git-diff/">git-diff</a></code>(1) manual page, and use it to generate rename and copy commands in the output dump. </dd>
 <p> Note that earlier versions of this command did not complain and produced incorrect results if you gave these options.</dl>
-<p> &#8211;export-marks=&lt;file&gt;</p>
+<p> --export-marks=&lt;file&gt;</p>
 <dl>
-<dd> Dumps the internal marks table to &lt;file&gt; when complete. Marks are written one per line as <code>:markid SHA-1</code>. Only marks for revisions are dumped; marks for blobs are ignored. Backends can use this file to validate imports after they have been completed, or to save the marks table across incremental runs. As &lt;file&gt; is only opened and truncated at completion, the same path can also be safely given to &#8211;import-marks. The file will not be written if no new object has been marked/exported.</dd></dl>
-<p> &#8211;import-marks=&lt;file&gt;</p>
+<dd> Dumps the internal marks table to &lt;file&gt; when complete. Marks are written one per line as <code>:markid SHA-1</code>. Only marks for revisions are dumped; marks for blobs are ignored. Backends can use this file to validate imports after they have been completed, or to save the marks table across incremental runs. As &lt;file&gt; is only opened and truncated at completion, the same path can also be safely given to --import-marks. The file will not be written if no new object has been marked/exported.</dd></dl>
+<p> --import-marks=&lt;file&gt;</p>
 <dl>
-<dd> Before processing any input, load the marks specified in &lt;file&gt;. The input file must exist, must be readable, and must use the same format as produced by &#8211;export-marks.</dd></dl>
-<p> &#8211;mark-tags</p>
+<dd> Before processing any input, load the marks specified in &lt;file&gt;. The input file must exist, must be readable, and must use the same format as produced by --export-marks.</dd></dl>
+<p> --mark-tags</p>
 <dl>
 <dd> In addition to labelling blobs and commits with mark ids, also label tags. This is useful in conjunction with <code>--export-marks</code> and <code>--import-marks</code>, and is also useful (and necessary) for exporting of nested tags. It does not hurt other cases and would be the default, but many fast-import frontends are not prepared to accept tags with mark identifiers. </dd>
-<p> Any commits (or tags) that have already been marked will not be exported again. If the backend uses a similar &#8211;import-marks file, this allows for incremental bidirectional exporting of the repository by keeping the marks the same across runs.</dl>
-<p> &#8211;fake-missing-tagger</p>
+<p> Any commits (or tags) that have already been marked will not be exported again. If the backend uses a similar --import-marks file, this allows for incremental bidirectional exporting of the repository by keeping the marks the same across runs.</dl>
+<p> --fake-missing-tagger</p>
 <dl>
 <dd> Some old repositories have tags without a tagger. The fast-import protocol was pretty strict about that, and did not allow that. So fake a tagger to be able to fast-import the output.</dd></dl>
-<p> &#8211;use-done-feature</p>
+<p> --use-done-feature</p>
 <dl>
 <dd> Start the stream with a <i>feature done</i> stanza, and terminate it with a <i>done</i> command.</dd></dl>
-<p> &#8211;no-data</p>
+<p> --no-data</p>
 <dl>
 <dd> Skip output of blob objects and instead refer to blobs via their original SHA-1 hash. This is useful when rewriting the directory structure or history of a repository without touching the contents of individual files. Note that the resulting stream can only be used by a repository which already contains the necessary objects.</dd></dl>
-<p> &#8211;full-tree</p>
+<p> --full-tree</p>
 <dl>
 <dd> This option will cause fast-export to issue a &quot;deleteall&quot; directive for each commit followed by a full list of all files in the commit (as opposed to just listing the files which are different from the commit&#8217;s first parent).</dd></dl>
-<p> &#8211;anonymize</p>
+<p> --anonymize</p>
 <dl>
 <dd> Anonymize the contents of the repository while still retaining the shape of the history and stored tree. See the section on <code>ANONYMIZING</code> below.</dd></dl>
-<p> &#8211;anonymize-map=&lt;from&gt;[:&lt;to&gt;]</p>
+<p> --anonymize-map=&lt;from&gt;[:&lt;to&gt;]</p>
 <dl>
 <dd> Convert token <code>&lt;from&gt;</code> to <code>&lt;to&gt;</code> in the anonymized output. If <code>&lt;to&gt;</code> is omitted, map <code>&lt;from&gt;</code> to itself (i.e., do not anonymize it). See the section on <code>ANONYMIZING</code> below.</dd></dl>
-<p> &#8211;reference-excluded-parents</p>
+<p> --reference-excluded-parents</p>
 <dl>
-<dd> By default, running a command such as <code>git fast-export master~5..master</code> will not include the commit master~5 and will make master~4 no longer have master~5 as a parent (though both the old master~4 and new master~4 will have all the same files). Use &#8211;reference-excluded-parents to instead have the stream refer to commits in the excluded range of history by their sha1sum. Note that the resulting stream can only be used by a repository which already contains the necessary parent commits.</dd></dl>
-<p> &#8211;show-original-ids</p>
+<dd> By default, running a command such as <code>git fast-export master~5..master</code> will not include the commit master~5 and will make master~4 no longer have master~5 as a parent (though both the old master~4 and new master~4 will have all the same files). Use --reference-excluded-parents to instead have the stream refer to commits in the excluded range of history by their sha1sum. Note that the resulting stream can only be used by a repository which already contains the necessary parent commits.</dd></dl>
+<p> --show-original-ids</p>
 <dl>
 <dd> Add an extra directive to the output for commits and blobs, <code>original-oid &lt;SHA1SUM&gt;</code>. While such directives will likely be ignored by importers such as git-fast-import, it may be useful for intermediary filters (e.g. for rewriting commit messages which refer to older commits, or for stripping blobs by id).</dd></dl>
-<p> &#8211;reencode=(yes|no|abort)</p>
+<p> --reencode=(yes|no|abort)</p>
 <dl>
 <dd> Specify how to handle <code>encoding</code> header in commit objects. When asking to <i>abort</i> (which is the default), this program will die when encountering such a commit object. With <i>yes</i>, the commit message will be re-encoded into UTF-8. With <i>no</i>, the original encoding will be preserved.</dd></dl>
-<p> &#8211;refspec</p>
+<p> --refspec</p>
 <dl>
 <dd> Apply the specified refspec to each ref exported. Multiple of them can be specified.</dd></dl>
 <p> [&lt;git-rev-list-args&gt;&#8230;]</p>
 <dl>
-<dd> A list of arguments, acceptable to <i>git rev-parse</i> and <i>git rev-list</i>, that specifies the specific objects and references to export. For example, <code>master~10..master</code> causes the current master reference to be exported along with all objects added since its 10th ancestor commit and (unless the &#8211;reference-excluded-parents option is specified) all files common to master~9 and master~10.</dd></dl>
+<dd> A list of arguments, acceptable to <i>git rev-parse</i> and <i>git rev-list</i>, that specifies the specific objects and references to export. For example, <code>master~10..master</code> causes the current master reference to be exported along with all objects added since its 10th ancestor commit and (unless the --reference-excluded-parents option is specified) all files common to master~9 and master~10.</dd></dl>
 <h2>EXAMPLES</h2>
 <dl>
 <dd>

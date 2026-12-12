@@ -15,9 +15,9 @@ git show[&lt;options&gt;][&lt;object&gt;...]
 </code></pre>
 <h2>DESCRIPTION</h2>
 <p> Shows one or more objects (blobs, trees, tags and commits). </p>
-<p> For commits it shows the log message and textual diff. It also presents the merge commit in a special format as produced by <i>git diff-tree &#8211;cc</i>. </p>
+<p> For commits it shows the log message and textual diff. It also presents the merge commit in a special format as produced by <i>git diff-tree --cc</i>. </p>
 <p> For tags, it shows the tag message and the referenced objects. </p>
-<p> For trees, it shows the names (equivalent to <i>git ls-tree</i> with &#8211;name-only). </p>
+<p> For trees, it shows the names (equivalent to <i>git ls-tree</i> with --name-only). </p>
 <p> For plain blobs, it shows the plain contents. </p>
 <p> The command takes options applicable to the <i>git diff-tree</i> command to control how the changes the commit introduces are shown. </p>
 <p> This manual page describes only the most frequently used options.</p>
@@ -25,41 +25,41 @@ git show[&lt;options&gt;][&lt;object&gt;...]
 <p> &lt;object&gt;&#8230;</p>
 <dl>
 <dd> The names of objects to show (defaults to <i>HEAD</i>). For a more complete list of ways to spell object names, see &quot;SPECIFYING REVISIONS&quot; section in <code><a href="/docs/linux/man/7-gitrevisions/">gitrevisions</a></code>(7).</dd></dl>
-<p> &#8211;pretty[=&lt;format&gt;], &#8211;format=&lt;format&gt;</p>
+<p> --pretty[=&lt;format&gt;], --format=&lt;format&gt;</p>
 <dl>
-<dd> Pretty-print the contents of the commit logs in a given format, where <i>&lt;format&gt;</i> can be one of <i>oneline</i>, <i>short</i>, <i>medium</i>, <i>full</i>, <i>fuller</i>, <i>reference</i>, <i>email</i>, <i>raw</i>, <i>format:&lt;string&gt;</i> and <i>tformat:&lt;string&gt;</i>. When <i>&lt;format&gt;</i> is none of the above, and has <i>%placeholder</i> in it, it acts as if <i>&#8211;pretty=tformat:&lt;format&gt;</i> were given. </dd>
+<dd> Pretty-print the contents of the commit logs in a given format, where <i>&lt;format&gt;</i> can be one of <i>oneline</i>, <i>short</i>, <i>medium</i>, <i>full</i>, <i>fuller</i>, <i>reference</i>, <i>email</i>, <i>raw</i>, <i>format:&lt;string&gt;</i> and <i>tformat:&lt;string&gt;</i>. When <i>&lt;format&gt;</i> is none of the above, and has <i>%placeholder</i> in it, it acts as if <i>--pretty=tformat:&lt;format&gt;</i> were given. </dd>
 <p> See the &quot;PRETTY FORMATS&quot; section for some additional details for each format. When <i>=&lt;format&gt;</i> part is omitted, it defaults to <i>medium</i>. </p>
 <p> Note: you can specify the default pretty format in the repository configuration (see <code><a href="/docs/linux/man/1-git-config/">git-config</a></code>(1)).</dl>
-<p> &#8211;abbrev-commit</p>
+<p> --abbrev-commit</p>
 <dl>
 <dd> Instead of showing the full 40-byte hexadecimal commit object name, show a prefix that names the object uniquely. &quot;&#8211;abbrev=&lt;n&gt;&quot; (which also modifies diff output, if it is displayed) option can be used to specify the minimum length of the prefix. </dd>
 <p> This should make &quot;&#8211;pretty=oneline&quot; a whole lot more readable for people using 80-column terminals.</dl>
-<p> &#8211;no-abbrev-commit</p>
+<p> --no-abbrev-commit</p>
 <dl>
 <dd> Show the full 40-byte hexadecimal commit object name. This negates <code>--abbrev-commit</code>, either explicit or implied by other options such as &quot;&#8211;oneline&quot;. It also overrides the <code>log.abbrevCommit</code> variable.</dd></dl>
-<p> &#8211;oneline</p>
+<p> --oneline</p>
 <dl>
-<dd> This is a shorthand for &quot;&#8211;pretty=oneline &#8211;abbrev-commit&quot; used together.</dd></dl>
-<p> &#8211;encoding=&lt;encoding&gt;</p>
+<dd> This is a shorthand for &quot;&#8211;pretty=oneline --abbrev-commit&quot; used together.</dd></dl>
+<p> --encoding=&lt;encoding&gt;</p>
 <dl>
 <dd> Commit objects record the character encoding used for the log message in their encoding header; this option can be used to tell the command to re-code the commit log message in the encoding preferred by the user. For non plumbing commands this defaults to UTF-8. Note that if an object claims to be encoded in <code>X</code> and we are outputting in <code>X</code>, we will output the object verbatim; this means that invalid sequences in the original commit may be copied to the output. Likewise, if iconv(3) fails to convert the commit, we will quietly output the original object verbatim.</dd></dl>
-<p> &#8211;expand-tabs=&lt;n&gt;, &#8211;expand-tabs, &#8211;no-expand-tabs</p>
+<p> --expand-tabs=&lt;n&gt;, --expand-tabs, --no-expand-tabs</p>
 <dl>
 <dd> Perform a tab expansion (replace each tab with enough spaces to fill to the next display column that is multiple of <i>&lt;n&gt;</i>) in the log message before showing it in the output. <code>--expand-tabs</code> is a short-hand for <code>--expand-tabs=8</code>, and <code>--no-expand-tabs</code> is a short-hand for <code>--expand-tabs=0</code>, which disables tab expansion. </dd>
 <p> By default, tabs are expanded in pretty formats that indent the log message by 4 spaces (i.e. <i>medium</i>, which is the default, <i>full</i>, and <i>fuller</i>).</dl>
-<p> &#8211;notes[=&lt;ref&gt;]</p>
+<p> --notes[=&lt;ref&gt;]</p>
 <dl>
 <dd> Show the notes (see <code><a href="/docs/linux/man/1-git-notes/">git-notes</a></code>(1)) that annotate the commit, when showing the commit log message. This is the default for <code>git log</code>, <code>git show</code> and <code>git whatchanged</code> commands when there is no <code>--pretty</code>, <code>--format</code>, or <code>--oneline</code> option given on the command line. </dd>
 <p> By default, the notes shown are from the notes refs listed in the <code>core.notesRef</code> and <code>notes.displayRef</code> variables (or corresponding environment overrides). See <code><a href="/docs/linux/man/1-git-config/">git-config</a></code>(1) for more details. </p>
 <p> With an optional <i>&lt;ref&gt;</i> argument, use the ref to find the notes to display. The ref can specify the full refname when it begins with <code>refs/notes/</code>; when it begins with <code>notes/</code>, <code>refs/</code> and otherwise <code>refs/notes/</code> is prefixed to form a full name of the ref. </p>
-<p> Multiple &#8211;notes options can be combined to control which notes are being displayed. Examples: &quot;&#8211;notes=foo&quot; will show only notes from &quot;refs/notes/foo&quot;; &quot;&#8211;notes=foo &#8211;notes&quot; will show both notes from &quot;refs/notes/foo&quot; and from the default notes ref(s).</dl>
-<p> &#8211;no-notes</p>
+<p> Multiple --notes options can be combined to control which notes are being displayed. Examples: &quot;&#8211;notes=foo&quot; will show only notes from &quot;refs/notes/foo&quot;; &quot;&#8211;notes=foo --notes&quot; will show both notes from &quot;refs/notes/foo&quot; and from the default notes ref(s).</dl>
+<p> --no-notes</p>
 <dl>
-<dd> Do not show notes. This negates the above <code>--notes</code> option, by resetting the list of notes refs from which notes are shown. Options are parsed in the order given on the command line, so e.g. &quot;&#8211;notes &#8211;notes=foo &#8211;no-notes &#8211;notes=bar&quot; will only show notes from &quot;refs/notes/bar&quot;.</dd></dl>
-<p> &#8211;show-notes[=&lt;ref&gt;], &#8211;[no-]standard-notes</p>
+<dd> Do not show notes. This negates the above <code>--notes</code> option, by resetting the list of notes refs from which notes are shown. Options are parsed in the order given on the command line, so e.g. &quot;&#8211;notes --notes=foo --no-notes --notes=bar&quot; will only show notes from &quot;refs/notes/bar&quot;.</dd></dl>
+<p> --show-notes[=&lt;ref&gt;], &#8211;[no-]standard-notes</p>
 <dl>
-<dd> These options are deprecated. Use the above &#8211;notes/&#8211;no-notes options instead.</dd></dl>
-<p> &#8211;show-signature</p>
+<dd> These options are deprecated. Use the above --notes/&#8211;no-notes options instead.</dd></dl>
+<p> --show-signature</p>
 <dl>
 <dd> Check the validity of a signed commit object by passing the signature to <code>gpg --verify</code> and show the output.</dd></dl>
 <h2>PRETTY FORMATS</h2>
@@ -193,7 +193,7 @@ Subject: [PATCH] &lt;title line&gt;
 <p> Like <i>email</i>, but lines in the commit message starting with &quot;From &quot; (preceded by zero or more &quot;&gt;&quot;) are quoted with &quot;&gt;&quot; so they aren&#8217;t confused as starting a new commit.</dl>
 <dl>
 <dd> &bull; <i>raw</i> </dd>
-<p> The <i>raw</i> format shows the entire commit exactly as stored in the commit object. Notably, the hashes are displayed in full, regardless of whether &#8211;abbrev or &#8211;no-abbrev are used, and <i>parents</i> information show the true parent commits, without taking grafts or history simplification into account. Note that this format affects the way commits are displayed, but not the way the diff is shown e.g. with <code>git log --raw</code>. To get full object names in a raw diff format, use <code>--no-abbrev</code>.</dl>
+<p> The <i>raw</i> format shows the entire commit exactly as stored in the commit object. Notably, the hashes are displayed in full, regardless of whether --abbrev or --no-abbrev are used, and <i>parents</i> information show the true parent commits, without taking grafts or history simplification into account. Note that this format affects the way commits are displayed, but not the way the diff is shown e.g. with <code>git log --raw</code>. To get full object names in a raw diff format, use <code>--no-abbrev</code>.</dl>
 <dl>
 <dd> &bull; <i>format:&lt;string&gt;</i> </dd>
 <p> The <i>format:&lt;string&gt;</i> format allows you to specify which information you want to show. It works a little bit like printf format, with the notable exception that you get a newline with <i>%n</i> instead of <i>
@@ -298,7 +298,7 @@ The title was &gt;&gt;t4119: test autocomputing -p&lt;n&gt; for traditional diff
 <dd> author local-part (see <i>%al</i>) respecting .mailmap, see <code><a href="/docs/linux/man/1-git-shortlog/">git-shortlog</a></code>(1) or <code><a href="/docs/linux/man/1-git-blame/">git-blame</a></code>(1))</dd></dl>
 <p> <i>%ad</i></p>
 <dl>
-<dd> author date (format respects &#8211;date= option)</dd></dl>
+<dd> author date (format respects --date= option)</dd></dl>
 <p> <i>%aD</i></p>
 <dl>
 <dd> author date, RFC2822 style</dd></dl>
@@ -340,7 +340,7 @@ The title was &gt;&gt;t4119: test autocomputing -p&lt;n&gt; for traditional diff
 <dd> committer local-part (see <i>%cl</i>) respecting .mailmap, see <code><a href="/docs/linux/man/1-git-shortlog/">git-shortlog</a></code>(1) or <code><a href="/docs/linux/man/1-git-blame/">git-blame</a></code>(1))</dd></dl>
 <p> <i>%cd</i></p>
 <dl>
-<dd> committer date (format respects &#8211;date= option)</dd></dl>
+<dd> committer date (format respects --date= option)</dd></dl>
 <p> <i>%cD</i></p>
 <dl>
 <dd> committer date, RFC2822 style</dd></dl>
@@ -364,7 +364,7 @@ The title was &gt;&gt;t4119: test autocomputing -p&lt;n&gt; for traditional diff
 <dd> committer date, human style (like the <code>--date=human</code> option of <code><a href="/docs/linux/man/1-git-rev-list/">git-rev-list</a></code>(1))</dd></dl>
 <p> <i>%d</i></p>
 <dl>
-<dd> ref names, like the &#8211;decorate option of <code><a href="/docs/linux/man/1-git-log/">git-log</a></code>(1)</dd></dl>
+<dd> ref names, like the --decorate option of <code><a href="/docs/linux/man/1-git-log/">git-log</a></code>(1)</dd></dl>
 <p> <i>%D</i></p>
 <dl>
 <dd> ref names without the &quot; (&quot;, &quot;)&quot; wrapping.</dd></dl>
@@ -473,9 +473,9 @@ The title was &gt;&gt;t4119: test autocomputing -p&lt;n&gt; for traditional diff
 <p> The <i>tformat:</i> format works exactly like <i>format:</i>, except that it provides &quot;terminator&quot; semantics instead of &quot;separator&quot; semantics. In other words, each commit has the message terminator character (usually a newline) appended, rather than a separator placed between entries. This means that the final entry of a single-line format will be properly terminated with a new line, just as the &quot;oneline&quot; format does. For example: </p>
 <dl>
 <dd>
-$ git log &#8211; 2 &#8211;pretty = format : % h 4da45bef | perl &#8211; pe &#8216;$_ .= &#8221; &#8212; NO NEWLINE
+$ git log &#8211; 2 --pretty = format : % h 4da45bef | perl &#8211; pe &#8216;$_ .= &#8221; &#8212; NO NEWLINE
 &#8221; unless /
-/&#8217; 4da45be 7134973 &#8211;NO NEWLINE $ git log &#8211; 2 &#8211;pretty = tformat : % h 4da45bef | perl &#8211; pe &#8216;$_ .= &#8221; &#8212; NO NEWLINE
+/&#8217; 4da45be 7134973 --NO NEWLINE $ git log &#8211; 2 --pretty = tformat : % h 4da45bef | perl &#8211; pe &#8216;$_ .= &#8221; &#8212; NO NEWLINE
 &#8221; unless /
 /&#8217; 4da45be 7134973
 </dd></dl>
@@ -490,76 +490,76 @@ $ git log -2 --pretty=%h 4da45bef
 </dl>
 <h2>DIFF FORMATTING</h2>
 <p> The options below can be used to change the way <code>git show</code> generates diff output. </p>
-<p> -p, -u, &#8211;patch</p>
+<p> -p, -u, --patch</p>
 <dl>
 <dd> Generate patch (see section on generating patches).</dd></dl>
-<p> -s, &#8211;no-patch</p>
+<p> -s, --no-patch</p>
 <dl>
 <dd> Suppress diff output. Useful for commands like <code>git show</code> that show the patch by default, or to cancel the effect of <code>--patch</code>.</dd></dl>
-<p> &#8211;diff-merges=(off|none|on|first-parent|1|separate|m|combined|c|dense-combined|cc), &#8211;no-diff-merges</p>
+<p> --diff-merges=(off|none|on|first-parent|1|separate|m|combined|c|dense-combined|cc), --no-diff-merges</p>
 <dl>
 <dd> Specify diff format to be used for merge commits. Default is <code>dense-combined</code> unless <code>--first-parent</code> is in use, in which case <code>first-parent</code> is the default. </dd>
-<p> &#8211;diff-merges=(off|none), &#8211;no-diff-merges</p>
+<p> --diff-merges=(off|none), --no-diff-merges</p>
 <dl>
 <dd> Disable output of diffs for merge commits. Useful to override implied value.</dd></dl>
-<p> &#8211;diff-merges=on, &#8211;diff-merges=m, -m</p>
+<p> --diff-merges=on, --diff-merges=m, -m</p>
 <dl>
 <dd> This option makes diff output for merge commits to be shown in the default format. <code>-m</code> will produce the output only if <code>-p</code> is given as well. The default format could be changed using <code>log.diffMerges</code> configuration parameter, which default value is <code>separate</code>.</dd></dl>
-<p> &#8211;diff-merges=first-parent, &#8211;diff-merges=1</p>
+<p> --diff-merges=first-parent, --diff-merges=1</p>
 <dl>
 <dd> This option makes merge commits show the full diff with respect to the first parent only.</dd></dl>
-<p> &#8211;diff-merges=separate</p>
+<p> --diff-merges=separate</p>
 <dl>
 <dd> This makes merge commits show the full diff with respect to each of the parents. Separate log entry and diff is generated for each parent.</dd></dl>
-<p> &#8211;diff-merges=combined, &#8211;diff-merges=c, -c</p>
+<p> --diff-merges=combined, --diff-merges=c, -c</p>
 <dl>
 <dd> With this option, diff output for a merge commit shows the differences from each of the parents to the merge result simultaneously instead of showing pairwise diff between a parent and the result one at a time. Furthermore, it lists only files which were modified from all parents. <code>-c</code> implies <code>-p</code>.</dd></dl>
-<p> &#8211;diff-merges=dense-combined, &#8211;diff-merges=cc, &#8211;cc</p>
+<p> --diff-merges=dense-combined, --diff-merges=cc, --cc</p>
 <dl>
 <dd> With this option the output produced by <code>--diff-merges=combined</code> is further compressed by omitting uninteresting hunks whose contents in the parents have only two variants and the merge result picks one of them without modification. <code>--cc</code> implies <code>-p</code>.</dd></dl>
 </dl>
-<p> &#8211;combined-all-paths</p>
+<p> --combined-all-paths</p>
 <dl>
 <dd> This flag causes combined diffs (used for merge commits) to list the name of the file from all parents. It thus only has effect when <code>--diff-merges=[dense-]combined</code> is in use, and is likely only useful if filename changes are detected (i.e. when either rename or copy detection have been requested).</dd></dl>
-<p> -U&lt;n&gt;, &#8211;unified=&lt;n&gt;</p>
+<p> -U&lt;n&gt;, --unified=&lt;n&gt;</p>
 <dl>
 <dd> Generate diffs with &lt;n&gt; lines of context instead of the usual three. Implies <code>--patch</code>.</dd></dl>
-<p> &#8211;output=&lt;file&gt;</p>
+<p> --output=&lt;file&gt;</p>
 <dl>
 <dd> Output to a specific file instead of stdout.</dd></dl>
-<p> &#8211;output-indicator-new=&lt;char&gt;, &#8211;output-indicator-old=&lt;char&gt;, &#8211;output-indicator-context=&lt;char&gt;</p>
+<p> --output-indicator-new=&lt;char&gt;, --output-indicator-old=&lt;char&gt;, --output-indicator-context=&lt;char&gt;</p>
 <dl>
 <dd> Specify the character used to indicate new, old or context lines in the generated patch. Normally they are <i>+</i>, <i>&#8211;</i> and &#8216; &#8216; respectively.</dd></dl>
-<p> &#8211;raw</p>
+<p> --raw</p>
 <dl>
 <dd> For each commit, show a summary of changes using the raw diff format. See the &quot;RAW OUTPUT FORMAT&quot; section of <code><a href="/docs/linux/man/1-git-diff/">git-diff</a></code>(1). This is different from showing the log itself in raw format, which you can achieve with <code>--format=raw</code>.</dd></dl>
-<p> &#8211;patch-with-raw</p>
+<p> --patch-with-raw</p>
 <dl>
 <dd> Synonym for <code>-p --raw</code>.</dd></dl>
 <p> -t</p>
 <dl>
 <dd> Show the tree objects in the diff output.</dd></dl>
-<p> &#8211;indent-heuristic</p>
+<p> --indent-heuristic</p>
 <dl>
 <dd> Enable the heuristic that shifts diff hunk boundaries to make patches easier to read. This is the default.</dd></dl>
-<p> &#8211;no-indent-heuristic</p>
+<p> --no-indent-heuristic</p>
 <dl>
 <dd> Disable the indent heuristic.</dd></dl>
-<p> &#8211;minimal</p>
+<p> --minimal</p>
 <dl>
 <dd> Spend extra time to make sure the smallest possible diff is produced.</dd></dl>
-<p> &#8211;patience</p>
+<p> --patience</p>
 <dl>
 <dd> Generate a diff using the &quot;patience diff&quot; algorithm.</dd></dl>
-<p> &#8211;histogram</p>
+<p> --histogram</p>
 <dl>
 <dd> Generate a diff using the &quot;histogram diff&quot; algorithm.</dd></dl>
-<p> &#8211;anchored=&lt;text&gt;</p>
+<p> --anchored=&lt;text&gt;</p>
 <dl>
 <dd> Generate a diff using the &quot;anchored diff&quot; algorithm. </dd>
 <p> This option may be specified more than once. </p>
 <p> If a line exists in both the source and destination, exists only once, and starts with this text, this algorithm attempts to prevent it from appearing as a deletion or addition in the output. It uses the &quot;patience diff&quot; algorithm internally.</dl>
-<p> &#8211;diff-algorithm={patience|minimal|histogram|myers}</p>
+<p> --diff-algorithm={patience|minimal|histogram|myers}</p>
 <dl>
 <dd> Choose a diff algorithm. The variants are as follows: </dd>
 <p> <code>default</code>, <code>myers</code></p>
@@ -575,20 +575,20 @@ $ git log -2 --pretty=%h 4da45bef
 <dl>
 <dd> This algorithm extends the patience algorithm to &quot;support low-occurrence common elements&quot;.</dd></dl>
 <p> For instance, if you configured the <code>diff.algorithm</code> variable to a non-default value and want to use the default one, then you have to use <code>--diff-algorithm=default</code> option.</dl>
-<p> &#8211;stat[=&lt;width&gt;[,&lt;name-width&gt;[,&lt;count&gt;]]]</p>
+<p> --stat[=&lt;width&gt;[,&lt;name-width&gt;[,&lt;count&gt;]]]</p>
 <dl>
 <dd> Generate a diffstat. By default, as much space as necessary will be used for the filename part, and the rest for the graph part. Maximum width defaults to terminal width, or 80 columns if not connected to a terminal, and can be overridden by <code>&lt;width&gt;</code>. The width of the filename part can be limited by giving another width <code>&lt;name-width&gt;</code> after a comma. The width of the graph part can be limited by using <code>--stat-graph-width=&lt;width&gt;</code> (affects all commands generating a stat graph) or by setting <code>diff.statGraphWidth=&lt;width&gt;</code> (does not affect <code>git format-patch</code>). By giving a third parameter <code>&lt;count&gt;</code>, you can limit the output to the first <code>&lt;count&gt;</code> lines, followed by <code>&#8230;</code> if there are more. </dd>
 <p> These parameters can also be set individually with <code>--stat-width=&lt;width&gt;</code>, <code>--stat-name-width=&lt;name-width&gt;</code> and <code>--stat-count=&lt;count&gt;</code>.</dl>
-<p> &#8211;compact-summary</p>
+<p> --compact-summary</p>
 <dl>
 <dd> Output a condensed summary of extended header information such as file creations or deletions (&quot;new&quot; or &quot;gone&quot;, optionally &quot;+l&quot; if it&#8217;s a symlink) and mode changes (&quot;+x&quot; or &quot;-x&quot; for adding or removing executable bit respectively) in diffstat. The information is put between the filename part and the graph part. Implies <code>--stat</code>.</dd></dl>
-<p> &#8211;numstat</p>
+<p> --numstat</p>
 <dl>
 <dd> Similar to <code>--stat</code>, but shows number of added and deleted lines in decimal notation and pathname without abbreviation, to make it more machine friendly. For binary files, outputs two <code>--</code> instead of saying <code>0 0</code>.</dd></dl>
-<p> &#8211;shortstat</p>
+<p> --shortstat</p>
 <dl>
 <dd> Output only the last line of the <code>--stat</code> format containing total number of modified files, as well as number of added and deleted lines.</dd></dl>
-<p> -X[&lt;param1,param2,&#8230;&gt;], &#8211;dirstat[=&lt;param1,param2,&#8230;&gt;]</p>
+<p> -X[&lt;param1,param2,&#8230;&gt;], --dirstat[=&lt;param1,param2,&#8230;&gt;]</p>
 <dl>
 <dd> Output the distribution of relative amount of changes for each sub-directory. The behavior of <code>--dirstat</code> can be customized by passing it a comma separated list of parameters. The defaults are controlled by the <code>diff.dirstat</code> configuration variable (see <code><a href="/docs/linux/man/1-git-config/">git-config</a></code>(1)). The following parameters are available: </dd>
 <p> <code>changes</code></p>
@@ -607,16 +607,16 @@ $ git log -2 --pretty=%h 4da45bef
 <dl>
 <dd> An integer parameter specifies a cut-off percent (3% by default). Directories contributing less than this percentage of the changes are not shown in the output.</dd></dl>
 <p> Example: The following will count changed files, while ignoring directories with less than 10% of the total amount of changed files, and accumulating child directory counts in the parent directories: <code>--dirstat=files,10,cumulative</code>.</dl>
-<p> &#8211;cumulative</p>
+<p> --cumulative</p>
 <dl>
-<dd> Synonym for &#8211;dirstat=cumulative</dd></dl>
-<p> &#8211;dirstat-by-file[=&lt;param1,param2&gt;&#8230;]</p>
+<dd> Synonym for --dirstat=cumulative</dd></dl>
+<p> --dirstat-by-file[=&lt;param1,param2&gt;&#8230;]</p>
 <dl>
-<dd> Synonym for &#8211;dirstat=files,param1,param2&#8230;</dd></dl>
-<p> &#8211;summary</p>
+<dd> Synonym for --dirstat=files,param1,param2&#8230;</dd></dl>
+<p> --summary</p>
 <dl>
 <dd> Output a condensed summary of extended header information such as creations, renames and mode changes.</dd></dl>
-<p> &#8211;patch-with-stat</p>
+<p> --patch-with-stat</p>
 <dl>
 <dd> Synonym for <code>-p --stat</code>.</dd></dl>
 <p> -z</p>
@@ -624,22 +624,22 @@ $ git log -2 --pretty=%h 4da45bef
 <dd> Separate the commits with NULs instead of with new newlines. </dd>
 <p> Also, when <code>--raw</code> or <code>--numstat</code> has been given, do not munge pathnames and use NULs as output field terminators. </p>
 <p> Without this option, pathnames with &quot;unusual&quot; characters are quoted as explained for the configuration variable <code>core.quotePath</code> (see <code><a href="/docs/linux/man/1-git-config/">git-config</a></code>(1)).</dl>
-<p> &#8211;name-only</p>
+<p> --name-only</p>
 <dl>
 <dd> Show only names of changed files. The file names are often encoded in UTF-8. For more information see the discussion about encoding in the <code><a href="/docs/linux/man/1-git-log/">git-log</a></code>(1) manual page.</dd></dl>
-<p> &#8211;name-status</p>
+<p> --name-status</p>
 <dl>
 <dd> Show only names and status of changed files. See the description of the <code>--diff-filter</code> option on what the status letters mean. Just like <code>--name-only</code> the file names are often encoded in UTF-8.</dd></dl>
-<p> &#8211;submodule[=&lt;format&gt;]</p>
+<p> --submodule[=&lt;format&gt;]</p>
 <dl>
 <dd> Specify how differences in submodules are shown. When specifying <code>--submodule=short</code> the <i>short</i> format is used. This format just shows the names of the commits at the beginning and end of the range. When <code>--submodule</code> or <code>--submodule=log</code> is specified, the <i>log</i> format is used. This format lists the commits in the range like <code><a href="/docs/linux/man/1-git-submodule/">git-submodule</a></code>(1) <code>summary</code> does. When <code>--submodule=diff</code> is specified, the <i>diff</i> format is used. This format shows an inline diff of the changes in the submodule contents between the commit range. Defaults to <code>diff.submodule</code> or the <i>short</i> format if the config option is unset.</dd></dl>
-<p> &#8211;color[=&lt;when&gt;]</p>
+<p> --color[=&lt;when&gt;]</p>
 <dl>
 <dd> Show colored diff. <code>--color</code> (i.e. without <i>=&lt;when&gt;</i>) is the same as <code>--color=always</code>. <i>&lt;when&gt;</i> can be one of <code>always</code>, <code>never</code>, or <code>auto</code>.</dd></dl>
-<p> &#8211;no-color</p>
+<p> --no-color</p>
 <dl>
 <dd> Turn off colored diff. It is the same as <code>--color=never</code>.</dd></dl>
-<p> &#8211;color-moved[=&lt;mode&gt;]</p>
+<p> --color-moved[=&lt;mode&gt;]</p>
 <dl>
 <dd> Moved lines of code are colored differently. The &lt;mode&gt; defaults to <i>no</i> if the option is not given and to <i>zebra</i> if the option with no mode is given. The mode must be one of: </dd>
 <p> no</p>
@@ -661,10 +661,10 @@ $ git log -2 --pretty=%h 4da45bef
 <dl>
 <dd> Similar to <i>zebra</i>, but additional dimming of uninteresting parts of moved code is performed. The bordering lines of two adjacent blocks are considered interesting, the rest is uninteresting. <code>dimmed_zebra</code> is a deprecated synonym.</dd></dl>
 </dl>
-<p> &#8211;no-color-moved</p>
+<p> --no-color-moved</p>
 <dl>
 <dd> Turn off move detection. This can be used to override configuration settings. It is the same as <code>--color-moved=no</code>.</dd></dl>
-<p> &#8211;color-moved-ws=&lt;modes&gt;</p>
+<p> --color-moved-ws=&lt;modes&gt;</p>
 <dl>
 <dd> This configures how whitespace is ignored when performing the move detection for <code>--color-moved</code>. These modes can be given as a comma separated list: </dd>
 <p> no</p>
@@ -683,10 +683,10 @@ $ git log -2 --pretty=%h 4da45bef
 <dl>
 <dd> Initially ignore any whitespace in the move detection, then group the moved code blocks only into a block if the change in whitespace is the same per line. This is incompatible with the other modes.</dd></dl>
 </dl>
-<p> &#8211;no-color-moved-ws</p>
+<p> --no-color-moved-ws</p>
 <dl>
 <dd> Do not ignore whitespace when performing move detection. This can be used to override configuration settings. It is the same as <code>--color-moved-ws=no</code>.</dd></dl>
-<p> &#8211;word-diff[=&lt;mode&gt;]</p>
+<p> --word-diff[=&lt;mode&gt;]</p>
 <dl>
 <dd> Show a word diff, using the &lt;mode&gt; to delimit changed words. By default, words are delimited by whitespace; see <code>--word-diff-regex</code> below. The &lt;mode&gt; defaults to <i>plain</i>, and must be one of: </dd>
 <p> color</p>
@@ -702,58 +702,58 @@ $ git log -2 --pretty=%h 4da45bef
 <dl>
 <dd> Disable word diff again.</dd></dl>
 <p> Note that despite the name of the first mode, color is used to highlight the changed parts in all modes if enabled.</dl>
-<p> &#8211;word-diff-regex=&lt;regex&gt;</p>
+<p> --word-diff-regex=&lt;regex&gt;</p>
 <dl>
 <dd> Use &lt;regex&gt; to decide what a word is, instead of considering runs of non-whitespace to be a word. Also implies <code>--word-diff</code> unless it was already enabled. </dd>
 <p> Every non-overlapping match of the &lt;regex&gt; is considered a word. Anything between these matches is considered whitespace and ignored(!) for the purposes of finding differences. You may want to append <code>|[^[:space:]]</code> to your regular expression to make sure that it matches all non-whitespace characters. A match that contains a newline is silently truncated(!) at the newline. </p>
 <p> For example, <code>--word-diff-regex=.</code> will treat each character as a word and, correspondingly, show differences character by character. </p>
 <p> The regex can also be set via a diff driver or configuration option, see <code><a href="/docs/linux/man/5-gitattributes/">gitattributes</a></code>(5) or <code><a href="/docs/linux/man/1-git-config/">git-config</a></code>(1). Giving it explicitly overrides any diff driver or configuration setting. Diff drivers override configuration settings.</dl>
-<p> &#8211;color-words[=&lt;regex&gt;]</p>
+<p> --color-words[=&lt;regex&gt;]</p>
 <dl>
 <dd> Equivalent to <code>--word-diff=color</code> plus (if a regex was specified) <code>--word-diff-regex=&lt;regex&gt;</code>.</dd></dl>
-<p> &#8211;no-renames</p>
+<p> --no-renames</p>
 <dl>
 <dd> Turn off rename detection, even when the configuration file gives the default to do so.</dd></dl>
 <p> &#8211;[no-]rename-empty</p>
 <dl>
 <dd> Whether to use empty blobs as rename source.</dd></dl>
-<p> &#8211;check</p>
+<p> --check</p>
 <dl>
-<dd> Warn if changes introduce conflict markers or whitespace errors. What are considered whitespace errors is controlled by <code>core.whitespace</code> configuration. By default, trailing whitespaces (including lines that consist solely of whitespaces) and a space character that is immediately followed by a tab character inside the initial indent of the line are considered whitespace errors. Exits with non-zero status if problems are found. Not compatible with &#8211;exit-code.</dd></dl>
-<p> &#8211;ws-error-highlight=&lt;kind&gt;</p>
+<dd> Warn if changes introduce conflict markers or whitespace errors. What are considered whitespace errors is controlled by <code>core.whitespace</code> configuration. By default, trailing whitespaces (including lines that consist solely of whitespaces) and a space character that is immediately followed by a tab character inside the initial indent of the line are considered whitespace errors. Exits with non-zero status if problems are found. Not compatible with --exit-code.</dd></dl>
+<p> --ws-error-highlight=&lt;kind&gt;</p>
 <dl>
 <dd> Highlight whitespace errors in the <code>context</code>, <code>old</code> or <code>new</code> lines of the diff. Multiple values are separated by comma, <code>none</code> resets previous values, <code>default</code> reset the list to <code>new</code> and <code>all</code> is a shorthand for <code>old,new,context</code>. When this option is not given, and the configuration variable <code>diff.wsErrorHighlight</code> is not set, only whitespace errors in <code>new</code> lines are highlighted. The whitespace errors are colored with <code>color.diff.whitespace</code>.</dd></dl>
-<p> &#8211;full-index</p>
+<p> --full-index</p>
 <dl>
 <dd> Instead of the first handful of characters, show the full pre- and post-image blob object names on the &quot;index&quot; line when generating patch format output.</dd></dl>
-<p> &#8211;binary</p>
+<p> --binary</p>
 <dl>
 <dd> In addition to <code>--full-index</code>, output a binary diff that can be applied with <code>git-apply</code>. Implies <code>--patch</code>.</dd></dl>
-<p> &#8211;abbrev[=&lt;n&gt;]</p>
+<p> --abbrev[=&lt;n&gt;]</p>
 <dl>
 <dd> Instead of showing the full 40-byte hexadecimal object name in diff-raw format output and diff-tree header lines, show the shortest prefix that is at least <i>&lt;n&gt;</i> hexdigits long that uniquely refers the object. In diff-patch output format, <code>--full-index</code> takes higher precedence, i.e. if <code>--full-index</code> is specified, full blob names will be shown regardless of <code>--abbrev</code>. Non default number of digits can be specified with <code>--abbrev=&lt;n&gt;</code>.</dd></dl>
-<p> -B[&lt;n&gt;][/&lt;m&gt;], &#8211;break-rewrites[=[&lt;n&gt;][/&lt;m&gt;]]</p>
+<p> -B[&lt;n&gt;][/&lt;m&gt;], --break-rewrites[=[&lt;n&gt;][/&lt;m&gt;]]</p>
 <dl>
 <dd> Break complete rewrite changes into pairs of delete and create. This serves two purposes: </dd>
 <p> It affects the way a change that amounts to a total rewrite of a file not as a series of deletion and insertion mixed together with a very few lines that happen to match textually as the context, but as a single deletion of everything old followed by a single insertion of everything new, and the number <code>m</code> controls this aspect of the -B option (defaults to 60%). <code>-B/70%</code> specifies that less than 30% of the original should remain in the result for Git to consider it a total rewrite (i.e. otherwise the resulting patch will be a series of deletion and insertion mixed together with context lines). </p>
 <p> When used with -M, a totally-rewritten file is also considered as the source of a rename (usually -M only considers a file that disappeared as the source of a rename), and the number <code>n</code> controls this aspect of the -B option (defaults to 50%). <code>-B20%</code> specifies that a change with addition and deletion compared to 20% or more of the file&#8217;s size are eligible for being picked up as a possible source of a rename to another file.</dl>
-<p> -M[&lt;n&gt;], &#8211;find-renames[=&lt;n&gt;]</p>
+<p> -M[&lt;n&gt;], --find-renames[=&lt;n&gt;]</p>
 <dl>
 <dd> If generating diffs, detect and report renames for each commit. For following files across renames while traversing history, see <code>--follow</code>. If <code>n</code> is specified, it is a threshold on the similarity index (i.e. amount of addition/deletions compared to the file&#8217;s size). For example, <code>-M90%</code> means Git should consider a delete/add pair to be a rename if more than 90% of the file hasn&#8217;t changed. Without a <code>%</code> sign, the number is to be read as a fraction, with a decimal point before it. I.e., <code>-M5</code> becomes 0.5, and is thus the same as <code>-M50%</code>. Similarly, <code>-M05</code> is the same as <code>-M5%</code>. To limit detection to exact renames, use <code>-M100%</code>. The default similarity index is 50%.</dd></dl>
-<p> -C[&lt;n&gt;], &#8211;find-copies[=&lt;n&gt;]</p>
+<p> -C[&lt;n&gt;], --find-copies[=&lt;n&gt;]</p>
 <dl>
 <dd> Detect copies as well as renames. See also <code>--find-copies-harder</code>. If <code>n</code> is specified, it has the same meaning as for <code>-M&lt;n&gt;</code>.</dd></dl>
-<p> &#8211;find-copies-harder</p>
+<p> --find-copies-harder</p>
 <dl>
 <dd> For performance reasons, by default, <code>-C</code> option finds copies only if the original file of the copy was modified in the same changeset. This flag makes the command inspect unmodified files as candidates for the source of copy. This is a very expensive operation for large projects, so use it with caution. Giving more than one <code>-C</code> option has the same effect.</dd></dl>
-<p> -D, &#8211;irreversible-delete</p>
+<p> -D, --irreversible-delete</p>
 <dl>
 <dd> Omit the preimage for deletes, i.e. print only the header but not the diff between the preimage and <code>/dev/null</code>. The resulting patch is not meant to be applied with <code>patch</code> or <code>git apply</code>; this is solely for people who want to just concentrate on reviewing the text after the change. In addition, the output obviously lacks enough information to apply such a patch in reverse, even manually, hence the name of the option. </dd>
 <p> When used together with <code>-B</code>, omit also the preimage in the deletion part of a delete/create pair.</dl>
 <p> -l&lt;num&gt;</p>
 <dl>
 <dd> The <code>-M</code> and <code>-C</code> options involve some preliminary steps that can detect subsets of renames/copies cheaply, followed by an exhaustive fallback portion that compares all remaining unpaired destinations to all relevant sources. (For renames, only remaining unpaired sources are relevant; for copies, all original sources are relevant.) For N sources and destinations, this exhaustive check is O(N^2). This option prevents the exhaustive portion of rename/copy detection from running if the number of source/destination files involved exceeds the specified number. Defaults to diff.renameLimit. Note that a value of 0 is treated as unlimited.</dd></dl>
-<p> &#8211;diff-filter=[(A|C|D|M|R|T|U|X|B)&#8230;[*]]</p>
+<p> --diff-filter=[(A|C|D|M|R|T|U|X|B)&#8230;[*]]</p>
 <dl>
 <dd> Select only files that are Added (<code>A</code>), Copied (<code>C</code>), Deleted (<code>D</code>), Modified (<code>M</code>), Renamed (<code>R</code>), have their type (i.e. regular file, symlink, submodule, &#8230;) changed (<code>T</code>), are Unmerged (<code>U</code>), are Unknown (<code>X</code>), or have had their pairing Broken (<code>B</code>). Any combination of the filter characters (including none) can be used. When <code>*</code> (All-or-none) is added to the combination, all paths are selected if there is any file that matches other criteria in the comparison; if there is no file that matches other criteria, nothing is selected. </dd>
 <p> Also, these upper-case letters can be downcased to exclude. E.g. <code>--diff-filter=ad</code> excludes added and deleted paths. </p>
@@ -775,14 +775,14 @@ $ git log -2 --pretty=%h 4da45bef
 <p> While <code>git log -G&quot;frotz\(nitfol&quot;</code> will show this commit, <code>git log -S&quot;frotz\(nitfol&quot; --pickaxe-regex</code> will not (because the number of occurrences of that string did not change). </p>
 <p> Unless <code>--text</code> is supplied patches of binary files without a textconv filter will be ignored. </p>
 <p> See the <i>pickaxe</i> entry in <code><a href="/docs/linux/man/7-gitdiffcore/">gitdiffcore</a></code>(7) for more information.</dl>
-<p> &#8211;find-object=&lt;object-id&gt;</p>
+<p> --find-object=&lt;object-id&gt;</p>
 <dl>
 <dd> Look for differences that change the number of occurrences of the specified object. Similar to <code>-S</code>, just the argument is different in that it doesn&#8217;t search for a specific string but for a specific object id. </dd>
 <p> The object can be a blob or a submodule commit. It implies the <code>-t</code> option in <code>git-log</code> to also find trees.</dl>
-<p> &#8211;pickaxe-all</p>
+<p> --pickaxe-all</p>
 <dl>
 <dd> When <code>-S</code> or <code>-G</code> finds a change, show all the changes in that changeset, not just the files that contain the change in &lt;string&gt;.</dd></dl>
-<p> &#8211;pickaxe-regex</p>
+<p> --pickaxe-regex</p>
 <dl>
 <dd> Treat the &lt;string&gt; given to <code>-S</code> as an extended POSIX regular expression to match.</dd></dl>
 <p> -O&lt;orderfile&gt;</p>
@@ -797,69 +797,69 @@ $ git log -2 --pretty=%h 4da45bef
 <dl>
 <dd> &bull; Each other line contains a single pattern.</dd></dl>
 <p> Patterns have the same syntax and semantics as patterns used for <a href="/docs/linux/man/3-fnmatch/">fnmatch</a>(3) without the FNM_PATHNAME flag, except a pathname also matches a pattern if removing any number of the final pathname components matches the pattern. For example, the pattern &quot;<code>foo*bar</code>&quot; matches &quot;<code>fooasdfbar</code>&quot; and &quot;<code>foo/bar/baz/asdf</code>&quot; but not &quot;<code>foobarx</code>&quot;.</dl>
-<p> &#8211;skip-to=&lt;file&gt;, &#8211;rotate-to=&lt;file&gt;</p>
+<p> --skip-to=&lt;file&gt;, --rotate-to=&lt;file&gt;</p>
 <dl>
 <dd> Discard the files before the named &lt;file&gt; from the output (i.e. <i>skip to</i>), or move them to the end of the output (i.e. <i>rotate to</i>). These were invented primarily for use of the <code>git difftool</code> command, and may not be very useful otherwise.</dd></dl>
 <p> -R</p>
 <dl>
 <dd> Swap two inputs; that is, show differences from index or on-disk file to tree contents.</dd></dl>
-<p> &#8211;relative[=&lt;path&gt;], &#8211;no-relative</p>
+<p> --relative[=&lt;path&gt;], --no-relative</p>
 <dl>
 <dd> When run from a subdirectory of the project, it can be told to exclude changes outside the directory and show pathnames relative to it with this option. When you are not in a subdirectory (e.g. in a bare repository), you can name which subdirectory to make the output relative to by giving a &lt;path&gt; as an argument. <code>--no-relative</code> can be used to countermand both <code>diff.relative</code> config option and previous <code>--relative</code>.</dd></dl>
-<p> -a, &#8211;text</p>
+<p> -a, --text</p>
 <dl>
 <dd> Treat all files as text.</dd></dl>
-<p> &#8211;ignore-cr-at-eol</p>
+<p> --ignore-cr-at-eol</p>
 <dl>
 <dd> Ignore carriage-return at the end of line when doing a comparison.</dd></dl>
-<p> &#8211;ignore-space-at-eol</p>
+<p> --ignore-space-at-eol</p>
 <dl>
 <dd> Ignore changes in whitespace at EOL.</dd></dl>
-<p> -b, &#8211;ignore-space-change</p>
+<p> -b, --ignore-space-change</p>
 <dl>
 <dd> Ignore changes in amount of whitespace. This ignores whitespace at line end, and considers all other sequences of one or more whitespace characters to be equivalent.</dd></dl>
-<p> -w, &#8211;ignore-all-space</p>
+<p> -w, --ignore-all-space</p>
 <dl>
 <dd> Ignore whitespace when comparing lines. This ignores differences even if one line has whitespace where the other line has none.</dd></dl>
-<p> &#8211;ignore-blank-lines</p>
+<p> --ignore-blank-lines</p>
 <dl>
 <dd> Ignore changes whose lines are all blank.</dd></dl>
-<p> -I&lt;regex&gt;, &#8211;ignore-matching-lines=&lt;regex&gt;</p>
+<p> -I&lt;regex&gt;, --ignore-matching-lines=&lt;regex&gt;</p>
 <dl>
 <dd> Ignore changes whose all lines match &lt;regex&gt;. This option may be specified more than once.</dd></dl>
-<p> &#8211;inter-hunk-context=&lt;lines&gt;</p>
+<p> --inter-hunk-context=&lt;lines&gt;</p>
 <dl>
 <dd> Show the context between diff hunks, up to the specified number of lines, thereby fusing hunks that are close to each other. Defaults to <code>diff.interHunkContext</code> or 0 if the config option is unset.</dd></dl>
-<p> -W, &#8211;function-context</p>
+<p> -W, --function-context</p>
 <dl>
 <dd> Show whole function as context lines for each change. The function names are determined in the same way as <code>git diff</code> works out patch hunk headers (see <i>Defining a custom hunk-header</i> in <code><a href="/docs/linux/man/5-gitattributes/">gitattributes</a></code>(5)).</dd></dl>
-<p> &#8211;ext-diff</p>
+<p> --ext-diff</p>
 <dl>
 <dd> Allow an external diff helper to be executed. If you set an external diff driver with <code><a href="/docs/linux/man/5-gitattributes/">gitattributes</a></code>(5), you need to use this option with <code><a href="/docs/linux/man/1-git-log/">git-log</a></code>(1) and friends.</dd></dl>
-<p> &#8211;no-ext-diff</p>
+<p> --no-ext-diff</p>
 <dl>
 <dd> Disallow external diff drivers.</dd></dl>
-<p> &#8211;textconv, &#8211;no-textconv</p>
+<p> --textconv, --no-textconv</p>
 <dl>
 <dd> Allow (or disallow) external text conversion filters to be run when comparing binary files. See <code><a href="/docs/linux/man/5-gitattributes/">gitattributes</a></code>(5) for details. Because textconv filters are typically a one-way conversion, the resulting diff is suitable for human consumption, but cannot be applied. For this reason, textconv filters are enabled by default only for <code><a href="/docs/linux/man/1-git-diff/">git-diff</a></code>(1) and <code><a href="/docs/linux/man/1-git-log/">git-log</a></code>(1), but not for <code><a href="/docs/linux/man/1-git-format-patch/">git-format-patch</a></code>(1) or diff plumbing commands.</dd></dl>
-<p> &#8211;ignore-submodules[=&lt;when&gt;]</p>
+<p> --ignore-submodules[=&lt;when&gt;]</p>
 <dl>
 <dd> Ignore changes to submodules in the diff generation. &lt;when&gt; can be either &quot;none&quot;, &quot;untracked&quot;, &quot;dirty&quot; or &quot;all&quot;, which is the default. Using &quot;none&quot; will consider the submodule modified when it either contains untracked or modified files or its HEAD differs from the commit recorded in the superproject and can be used to override any settings of the <i>ignore</i> option in <code><a href="/docs/linux/man/1-git-config/">git-config</a></code>(1) or <code><a href="/docs/linux/man/5-gitmodules/">gitmodules</a></code>(5). When &quot;untracked&quot; is used submodules are not considered dirty when they only contain untracked content (but they are still scanned for modified content). Using &quot;dirty&quot; ignores all changes to the work tree of submodules, only changes to the commits stored in the superproject are shown (this was the behavior until 1.7.0). Using &quot;all&quot; hides all changes to submodules.</dd></dl>
-<p> &#8211;src-prefix=&lt;prefix&gt;</p>
+<p> --src-prefix=&lt;prefix&gt;</p>
 <dl>
 <dd> Show the given source prefix instead of &quot;a/&quot;.</dd></dl>
-<p> &#8211;dst-prefix=&lt;prefix&gt;</p>
+<p> --dst-prefix=&lt;prefix&gt;</p>
 <dl>
 <dd> Show the given destination prefix instead of &quot;b/&quot;.</dd></dl>
-<p> &#8211;no-prefix</p>
+<p> --no-prefix</p>
 <dl>
 <dd> Do not show any source or destination prefix.</dd></dl>
-<p> &#8211;line-prefix=&lt;prefix&gt;</p>
+<p> --line-prefix=&lt;prefix&gt;</p>
 <dl>
 <dd> Prepend an additional prefix to every line of output.</dd></dl>
-<p> &#8211;ita-invisible-in-index</p>
+<p> --ita-invisible-in-index</p>
 <dl>
-<dd> By default entries added by &quot;git add -N&quot; appear as an existing empty file in &quot;git diff&quot; and a new file in &quot;git diff &#8211;cached&quot;. This option makes the entry appear as a new file in &quot;git diff&quot; and non-existent in &quot;git diff &#8211;cached&quot;. This option could be reverted with <code>--ita-visible-in-index</code>. Both options are experimental and could be removed in future.</dd></dl>
+<dd> By default entries added by &quot;git add -N&quot; appear as an existing empty file in &quot;git diff&quot; and a new file in &quot;git diff --cached&quot;. This option makes the entry appear as a new file in &quot;git diff&quot; and non-existent in &quot;git diff --cached&quot;. This option could be reverted with <code>--ita-visible-in-index</code>. Both options are experimental and could be removed in future.</dd></dl>
 <p> For more detailed explanation on these common options, see also <code><a href="/docs/linux/man/7-gitdiffcore/">gitdiffcore</a></code>(7).</p>
 <h2>GENERATING PATCH TEXT WITH -P</h2>
 <p> Running <code><a href="/docs/linux/man/1-git-diff/">git-diff</a></code>(1), <code><a href="/docs/linux/man/1-git-log/">git-log</a></code>(1), <code><a href="/docs/linux/man/1-git-show/">git-show</a></code>(1), <code><a href="/docs/linux/man/1-git-diff-index/">git-diff-index</a></code>(1), <code><a href="/docs/linux/man/1-git-diff-tree/">git-diff-tree</a></code>(1), or <code><a href="/docs/linux/man/1-git-diff-files/">git-diff-files</a></code>(1) with the <code>-p</code> option produces patch text. You can customize the creation of patch text via the <code>GIT_EXTERNAL_DIFF</code> and the <code>GIT_DIFF_OPTS</code> environment variables (see <code><a href="/docs/linux/man/1-git/">git</a></code>(1)), and the <code>diff</code> attribute (see <code><a href="/docs/linux/man/5-gitattributes/">gitattributes</a></code>(5)). </p>
@@ -979,7 +979,7 @@ deleted file mode &lt;mode&gt;,&lt;mode&gt;
 </pre>
 </dd></dl>
 <p> Similar to two-line header for traditional <i>unified</i> diff format, <code>/dev/null</code> is used to signal created or deleted files. </p>
-<p> However, if the &#8211;combined-all-paths option is provided, instead of a two-line from-file/to-file you get a N+1 line from-file/to-file header, where N is the number of parents in the merge commit </p>
+<p> However, if the --combined-all-paths option is provided, instead of a two-line from-file/to-file you get a N+1 line from-file/to-file header, where N is the number of parents in the merge commit </p>
 <dl>
 <dd>
 <pre><code>

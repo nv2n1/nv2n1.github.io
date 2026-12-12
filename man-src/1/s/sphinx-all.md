@@ -289,7 +289,7 @@ $ sphinx-apidoc [options] -o outputdir packagedir [pathnames]
 <dd> This option makes sphinx-apidoc follow symbolic links when recursing the filesystem to discover packages and modules. You may need it if you want to generate documentation from a source directory managed by <i>collective.recipe.omelette</i>. By default, symbolic links are skipped. </dd>
 <p> New in version 1.2. </p>
 <dt><code>-T, --no-toc</code></dt>
-<dd> This prevents the generation of a table-of-contents file <code>modules.rst</code>. This has no effect when <i>&#8211;full</i> is given.</dd>
+<dd> This prevents the generation of a table-of-contents file <code>modules.rst</code>. This has no effect when <i>--full</i> is given.</dd>
 <dt><code>-F, --full</code></dt>
 <dd> This option makes sphinx-apidoc create a full Sphinx project, using the same mechanism as <code>sphinx-quickstart</code>. Most configuration values are set to default values, but you can influence the most important ones using the following options.</dd>
 <dt><code>-H project</code></dt>
@@ -5734,7 +5734,7 @@ hg push
 <h3>Features added</h3>
 <dl>
 <dt>&bull;</dt>
-<dd> #1518: <i>sphinx-apidoc</i> command now have a <i>&#8211;version</i> option to show version information and exit</dd>
+<dd> #1518: <i>sphinx-apidoc</i> command now have a <i>--version</i> option to show version information and exit</dd>
 <dt>&bull;</dt>
 <dd> New locales: Hebrew, European Portuguese, Vietnamese.</dd></dl>
 <h3>Bugs fixed</h3>
@@ -6132,7 +6132,7 @@ hg push
 <dt>&bull;</dt>
 <dd> #869: sphinx-build now has the option <i>-T</i> for printing the full traceback after an unhandled exception.</dd>
 <dt>&bull;</dt>
-<dd> sphinx-build now supports the standard <i>&#8211;help</i> and <i>&#8211;version</i> options.</dd>
+<dd> sphinx-build now supports the standard <i>--help</i> and <i>--version</i> options.</dd>
 <dt>&bull;</dt>
 <dd> sphinx-build now provides more specific error messages when called with invalid options or arguments.</dd>
 <dt>&bull;</dt>

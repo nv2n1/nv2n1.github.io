@@ -56,7 +56,7 @@ description: "abcde – Grab an entire CD and compress it to Ogg/Vorbis, MP3, FL
 <dt><code>-f</code></dt>
 <dd> Force the removal of the temporary ABCDETEMPDIR directory, even when we have not finished. For example, one can read and encode several formats, including &#8216;.ogg&#8217;, and later on execute a &#8216;move&#8217; action with only one of the given formats. On a normal situation it would erase the rest of those encoded formats. In this case, <code>abcde</code> will refuse to execute such command, except if -f is used.</dd>
 <dt><code>-g</code></dt>
-<dd> Enable lame&#8217;s &#8211;nogap option. See the NOGAP variable. WARNING: lame&#8217;s &#8211;nogap disables the Xing mp3 tag. This tag is required for mp3 players to correctly display track lengths when playing variable-bit-rate mp3 files.</dd>
+<dd> Enable lame&#8217;s --nogap option. See the NOGAP variable. WARNING: lame&#8217;s --nogap disables the Xing mp3 tag. This tag is required for mp3 players to correctly display track lengths when playing variable-bit-rate mp3 files.</dd>
 <dt><code>-h</code></dt>
 <dd> Get help information.</dd>
 <dt><code>-j [number]</code></dt>
@@ -203,7 +203,7 @@ description: "abcde – Grab an entire CD and compress it to Ogg/Vorbis, MP3, FL
 <dt><code>BATCHNORM</code></dt>
 <dd> If set to y, enables batch mode normalization, which preserves relative volume differences between tracks of an album. Also enables nogap encoding when using the &#8216;lame&#8217; encoder.</dd>
 <dt><code>NOGAP</code></dt>
-<dd> Activate the lame&#8217;s &#8211;nogap option, that allows files found in CDs with no silence between songs (such as live concerts) to be encoded without noticeable gaps. WARNING: lame&#8217;s &#8211;nogap disables the Xing mp3 tag. This tag is required for mp3 players to correctly display track lengths when playing variable-bit-rate mp3 files.</dd>
+<dd> Activate the lame&#8217;s --nogap option, that allows files found in CDs with no silence between songs (such as live concerts) to be encoded without noticeable gaps. WARNING: lame&#8217;s --nogap disables the Xing mp3 tag. This tag is required for mp3 players to correctly display track lengths when playing variable-bit-rate mp3 files.</dd>
 <dt><code>PLAYLISTFORMAT</code></dt>
 <dd> Specifies the format for completed playlist filenames. Works like the OUTPUTFORMAT configuration variable. Default is &#8216;${ARTISTFILE}_-_${ALBUMFILE}.m3u&#8217;. Make sure to use single quotes around this variable.</dd>
 <dt><code>PLAYLISTDATAPREFIX</code></dt>

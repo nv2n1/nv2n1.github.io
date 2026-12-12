@@ -84,16 +84,16 @@ description: "lvmreport — LVM reporting and related features"
 <dl>
 <dl>
 <dt>&#8211;</dt>
-<dd>&#8211;options|-o FieldSet<br/>
+<dd>--options|-o FieldSet<br/>
  Field set to use. See <code>main report specifics</code> and <code>log report specifics</code> for information about field sets configured with global configuratin settings that this option overrides.</dd>
 <dt>&#8211;</dt>
-<dd>&#8211;options|-o+ FieldSet<br/>
+<dd>--options|-o+ FieldSet<br/>
  Fields to include to current field set. See <code>main report specifics</code>&nbsp;and <code>log report specifics</code> for information about field sets configured with global configuration settings that this option extends.</dd>
 <dt>&#8211;</dt>
-<dd>&#8211;options|-o- FieldSet<br/>
+<dd>--options|-o- FieldSet<br/>
  Fields to exclude from current field set. See <code>main report specifics</code> and <code>log report specifics</code> for information about field sets configured with global configuration settings that this option reduces.</dd>
 <dt>&#8211;</dt>
-<dd>&#8211;options|-o# FieldSet<br/>
+<dd>--options|-o# FieldSet<br/>
  Compaction of unused fields. Overrides report/compact_output_cols configuration setting.</dd></dl>
 </dl>
 <dt>&bull;</dt>
@@ -101,10 +101,10 @@ description: "lvmreport — LVM reporting and related features"
 <dl>
 <dl>
 <dt>&#8211;</dt>
-<dd>&#8211;sort|-O+ FieldSet<br/>
+<dd>--sort|-O+ FieldSet<br/>
  Fields to sort by in ascending order. See <code>main report specifics</code> and <code>log report specifics</code> for information about field sets configured with global configuration settings that this option overrides.</dd>
 <dt>&#8211;</dt>
-<dd>&#8211;sort|-O- FieldSet<br/>
+<dd>--sort|-O- FieldSet<br/>
  Fields to sort by in descending order. See <code>main report specifics</code> and <code>log report specifics</code> for information about fields sets configured with global configuration settings that this options overrides.</dd></dl>
 </dl>
 <dt>&bull;</dt>
@@ -112,7 +112,7 @@ description: "lvmreport — LVM reporting and related features"
 <dl>
 <dl>
 <dt>&#8211;</dt>
-<dd>&#8211;select|-S Selection<br/>
+<dd>--select|-S Selection<br/>
  Define selection criteria for report output. For <code>log report</code>, this also overrides log/command_log_selection configuration setting, see also <code>log report specifics</code>.</dd></dl>
 </dl>
 <dt>&bull;</dt>
@@ -120,34 +120,34 @@ description: "lvmreport — LVM reporting and related features"
 <dl>
 <dl>
 <dt>&#8211;</dt>
-<dd>&#8211;reportformat<br/>
+<dd>--reportformat<br/>
  Overrides report/output_format configuration setting.</dd>
 <dt>&#8211;</dt>
-<dd>&#8211;aligned<br/>
+<dd>--aligned<br/>
  Overrides report/aligned configuration setting.</dd>
 <dt>&#8211;</dt>
-<dd>&#8211;binary<br/>
+<dd>--binary<br/>
  Overrides report/binary_values_as_numeric configuration setting.</dd>
 <dt>&#8211;</dt>
-<dd>&#8211;nameprefixes<br/>
+<dd>--nameprefixes<br/>
  Overrides report/prefixes configuration setting.</dd>
 <dt>&#8211;</dt>
-<dd>&#8211;noheadings<br/>
+<dd>--noheadings<br/>
  Overrides report/noheadings configuration setting.</dd>
 <dt>&#8211;</dt>
-<dd>&#8211;nosuffix<br/>
+<dd>--nosuffix<br/>
  Overrides global/suffix configuration setting.</dd>
 <dt>&#8211;</dt>
-<dd>&#8211;rows<br/>
+<dd>--rows<br/>
  Overrides report/columns_as_rows configuration setting.</dd>
 <dt>&#8211;</dt>
-<dd>&#8211;separator<br/>
+<dd>--separator<br/>
  Overrides report/separator configuration setting.</dd>
 <dt>&#8211;</dt>
-<dd>&#8211;units<br/>
+<dd>--units<br/>
  Overrides global/units configuration setting.</dd>
 <dt>&#8211;</dt>
-<dd>&#8211;unquoted<br/>
+<dd>--unquoted<br/>
  Overrides report/quoted configuration setting.</dd></dl>
 </dl>
 <dt>&bull;</dt>
@@ -155,13 +155,13 @@ description: "lvmreport — LVM reporting and related features"
 <dl>
 <dl>
 <dt>&#8211;</dt>
-<dd>&#8211;configreport <code>ReportName</code><br/>
+<dd>--configreport <code>ReportName</code><br/>
  This defines the <code>ReportName</code> for which any subsequent -o&#8211;columns, -O&#8211;sort or -S&#8211;select applies to. See also <code>main report specifics</code> and <code>log report specifics</code> for possible <code>ReportName</code> values.</dd>
 <dt>&#8211;</dt>
-<dd>&#8211;logonly<br/>
+<dd>--logonly<br/>
  When an LVM command contains both <code>main report</code> and <code>log report</code>, this option suppresses the <code>main report</code> output and it causes the <code>log report</code> output to be displayed only.</dd>
 <dt>&#8211;</dt>
-<dd>&#8211;unbuffered<br/>
+<dd>--unbuffered<br/>
  Overrides report/bufffered configuration setting.</dd></dl>
 </dl>
 </dl>
@@ -254,7 +254,7 @@ description: "lvmreport — LVM reporting and related features"
 </dl>
 </dl>
 <p> Use <code>pvs, vgs, lvs -o help</code> or <code>lvm devtypes -o help</code> to get complete list of fields that you can use for main report. The list of fields in the help output is separated in groups based on which report type they belong to. Note that LVM can change final report type used if fields from different groups are combined together. Some of these combinations are not allowed in which case LVM will issue an error. </p>
-<p> For all main report subtypes except <code>full</code>, it&#8217;s not necessary to use <code>--configreport ReportName</code> to denote which report any subsequent <code>-o, -O or -S</code> option applies to as they always apply to the single main report type. Currently, <code>lvm fullreport</code> is the only command that includes more than one <code>main report</code> subtype. Therefore, the &#8211;configreport is particularly suitable for the full report if you need to configure each of its subreports in a different way.</p>
+<p> For all main report subtypes except <code>full</code>, it&#8217;s not necessary to use <code>--configreport ReportName</code> to denote which report any subsequent <code>-o, -O or -S</code> option applies to as they always apply to the single main report type. Currently, <code>lvm fullreport</code> is the only command that includes more than one <code>main report</code> subtype. Therefore, the --configreport is particularly suitable for the full report if you need to configure each of its subreports in a different way.</p>
 <h2>Log report specifics</h2>
 <p>You can enable log report with <code>log/report_command_log</code> configuration setting &#8211; this functionality is disabled by default. The <code>log report</code> contains a log collected during LVM command execution and then the log is displayed just like any other report known from main report. There is only one log report subtype as shown below together with related configuration settings for fields, sorting and selection: </p>
 <dl>

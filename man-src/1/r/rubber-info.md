@@ -15,7 +15,7 @@ description: "rubber-info – extract information from LaTeX documents"
 <p> Rubber-info is a utility for extracting various kinds of information from a LaTeX document. Information can be extracted from the source (for instance when calculating dependencies) or from the compilation log files (to extract errors and warnings). This program is a complement for the compilation system <code><a href="/docs/linux/man/1-rubber/">rubber</a></code>(1). </p>
 <p> The command-line options are those used by <code><a href="/docs/linux/man/1-rubber/">rubber</a></code>(1) plus one of the actions described below. </p>
 <h2>ACTIONS</h2>
-<p> One of the following command-line options must be specified, to decide which information to extract. Of course, for actions that read a log file, a compilation must have been done before. If none of these actions is specified, <i>&#8211;check</i> is assumed.</p>
+<p> One of the following command-line options must be specified, to decide which information to extract. Of course, for actions that read a log file, a compilation must have been done before. If none of these actions is specified, <i>--check</i> is assumed.</p>
 <dl>
 <dt><code>--boxes</code></dt>
 <dd> Extracts from the log file the places in the source where bad boxes appeared (these are the famous overfull and underfull \hbox and box)</dd>

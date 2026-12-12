@@ -32,7 +32,7 @@ eval $RES</pre>
 <p>All command line options may be set using the configuration file, the descriptions indicate the configuration option to set. For boolean options you can override the config file by using something like <code>-f-</code>,<code>--no-f</code>, <code>-f=no</code> or several other variations. </p>
 <p> <code>--empty</code></p>
 <dl>
-<dd>Include options which have an empty value. This is the default, so use &#8211;no-empty to remove them from the output.</dd></dl>
+<dd>Include options which have an empty value. This is the default, so use --no-empty to remove them from the output.</dd></dl>
 <p> <code>--format &#8216;</code><i>%f &quot;%v&quot;;%n</i><code>&#8216;</code></p>
 <dl>
 <dd>Defines the output of each config option. %t will be replaced with its individual name, %f with its full hierarchical name and %v with its value. Use uppercase letters and special characters in the value will be encoded to ensure that it can e.g. be safely used in a quoted-string as defined by RFC822. Additionally %n will be replaced by a newline, and %N by a tab. A % can be printed by using %%.</dd></dl>

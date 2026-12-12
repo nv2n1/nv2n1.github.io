@@ -23,7 +23,7 @@ description: "emacsclient – tells a running Emacs to visit a file"
 <dt><code>+</code><i>line</i>[<code>:</code>column]</dt>
 <dd>Go to the specified <i>line</i> and <i>column</i>. A missing <i>column</i> is treated as column 1. This option applies only to the next file specified.</dd>
 <dt><code>-a, --alternate-editor=COMMAND</code></dt>
-<dd>if the Emacs server is not running, run the specified shell command instead. This can also be specified via the ALTERNATE_EDITOR environment variable. If the value of ALTERNATE_EDITOR is the empty string, run &quot;emacs &#8211;daemon&quot; to start Emacs in daemon mode, and try to connect to it.</dd>
+<dd>if the Emacs server is not running, run the specified shell command instead. This can also be specified via the ALTERNATE_EDITOR environment variable. If the value of ALTERNATE_EDITOR is the empty string, run &quot;emacs --daemon&quot; to start Emacs in daemon mode, and try to connect to it.</dd>
 <dt><code>-c, --create-frame</code></dt>
 <dd>create a new frame instead of trying to use the current Emacs frame</dd>
 <dt><code>-F, --frame-parameters=ALIST</code></dt>

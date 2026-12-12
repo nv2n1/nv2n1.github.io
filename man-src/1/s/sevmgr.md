@@ -13,7 +13,7 @@ description: "sevmgr –"
       Command-line interpreter for the C++ Simulation-Oriented Discrete Event Management Library
 </pre>
 <h2>SYNOPSIS</h2>
-<p> <code>sevmgr</code> [&#8211;prefix] [-v|&#8211;version] [-h|&#8211;help] [-l|&#8211;log &lt;path-to-output-log-file&gt;]</p>
+<p> <code>sevmgr</code> [--prefix] [-v|&#8211;version] [-h|&#8211;help] [-l|&#8211;log &lt;path-to-output-log-file&gt;]</p>
 <h2>DESCRIPTION</h2>
 <p> <i>sevmgr</i> is a small program showing how to use the SEvMgr library. </p>
 <p> <i>sevmgr</i> accepts the following options: </p>
@@ -25,7 +25,7 @@ description: "sevmgr –"
 <p>&nbsp;Produce that message and show usage. </p>
 <p> <code>-l</code>, <code>--log</code> &lt;path-to-output-log-file&gt; </p>
 <p>&nbsp;Path&nbsp;(absolute or relative)&nbsp;of the output log file. </p>
-<p> See the output of the `sevmgr &#8211;help&#8217; command for default options.</p>
+<p> See the output of the `sevmgr --help&#8217; command for default options.</p>
 <h2>SEE ALSO</h2>
 <p> <code><a href="/docs/linux/man/1-sevmgr_demo/">sevmgr_demo</a>(1)</code>, <code><a href="/docs/linux/man/1-sevmgr-config/">sevmgr-config</a></code>(1), <code><a href="/docs/linux/man/3-sevmgr-library/">sevmgr-library</a></code>(3)</p>
 <h2>SUPPORT</h2>

@@ -168,7 +168,7 @@ description: "cfgmaker – Creates mrtg.cfg files (for mrtg-2.17.4)"
 <dt><code>--show-op-down</code></dt>
 <dd> Include interfaces which are operatively down.</dd>
 <dt><code>--zero-speed</code> <i>speed</i></dt>
-<dd> Assign this speed in bits-per-second to all interfaces which return 0 for ifSpeed and ifHighSpeed. Some switches, notably Foundry equipment, return a speed of zero for some interfaces. For example, to have all interfaces reporting zero set to 100Mbps, use &#8211;zero-speed=100000000.</dd>
+<dd> Assign this speed in bits-per-second to all interfaces which return 0 for ifSpeed and ifHighSpeed. Some switches, notably Foundry equipment, return a speed of zero for some interfaces. For example, to have all interfaces reporting zero set to 100Mbps, use --zero-speed=100000000.</dd>
 <dt><code>--subdirs</code> <i>format</i></dt>
 <dd> Give each router its own subdirectory for the HTML and graphics (or .rrd) files. The directory name is the given <i>format</i> string with a couple of pattern replacements. The string &#8220;HOSTNAME&#8221; will be replaced by the hostname of the router (however you specified it on the <code>cfgmaker</code> commandline &#8212; it may be an actual hostname or just an IP address), and &#8220;SNMPNAME&#8221; will be replaced with the device&#8217;s idea of its own name (the same name that appears on the right side of the &#8220;Title&#8221; lines). For instance, a call like: </dd>
 <pre>
@@ -185,11 +185,11 @@ description: "cfgmaker – Creates mrtg.cfg files (for mrtg-2.17.4)"
 <p> This makes cfgmaker skip all steps related to interfaces which means it will not do any polling of the router to retrieve interface information which speeds up the execution of cfgmaker and it will neither run any interface templates.</p>
 <dt><code>--interfaces</code></dt>
 <dd> This makes cfgmaker generate configuration lines for interfaces (the default behaviour). </dd>
-<p> The main usage of this option is to negate an &#8211;nointerfaces appearing earlier on the command line.</dl>
+<p> The main usage of this option is to negate an --nointerfaces appearing earlier on the command line.</dl>
 <h3>SNMP V3 Options</h3>
 <p> <code>Cfgmaker</code> supports SNMP V3 using the <code>Net:SNMP</code> perl module. There are optional parameters affecting SNMP operation.</p>
 <dl>
-<dt>&#8211;enablesnmpv3 {yes|no}</dt>
+<dt>--enablesnmpv3 {yes|no}</dt>
 <dd> The <code>--enablesnmpv3</code> option is an optional flag to check for the presence of the <code>Net::SNMP</code> libraries. <code>Cfgmaker</code> will try to determine whether this flag is required and will set the values automatically.</dd></dl>
 <p> <i>SNMPv3 Arguments</i> </p>
 <p> A SNMP context is a collection of management information accessible by a SNMP entity. An item of management information may exist in more than one context and a SNMP entity potentially has access to many contexts. The combination of a contextEngineID and a contextName unambiguously identifies a context within an administrative domain. In a SNMPv3 message, the contextEngineID and contextName are included as part of the scopedPDU. All methods that generate a SNMP message optionally take a <code>--contextengineid</code> and <code>--contextname</code> argument to configure these fields.</p>
@@ -298,7 +298,7 @@ description: "cfgmaker – Creates mrtg.cfg files (for mrtg-2.17.4)"
  '--if-filter=$default'
 </pre>
 <p> The following filter will make cfgmaker exclude PPP (23) interfaces: </p>
-<p>&#8216;&#8211;if-filter=$default &amp;&amp; $if_type!=23&#8217;</p>
+<p>&#8216;--if-filter=$default &amp;&amp; $if_type!=23&#8217;</p>
 <p> The following filter will make cfgmaker behave as usual except that it will consider the operational state of an interface irrelevant but still reject all interfaces which are administratively down. </p>
 <pre>
  '--if-filter=$if_admin &amp;&amp; $default_iftype'
@@ -574,12 +574,12 @@ CPU Load : LegendO[$target_name] : WithPeak[$target_name] : ywm<br/>
                                                                                                                                                                                                                                                                            ECHO</p>
 <h2>EXAMPLES</h2>
 <p> The first example creates a config file for <i>router.place.xyz</i>: the router has the community name <i>public</i>. Interfaces get identified by their IP number. Two global options get added to the config file. The config file gets redirected to <i>mrtg.conf</i>. The &#8216;\&#8217; signs at the end of the line mean that this command should be written on a single line. </p>
-<p>cfgmaker&#8211; global &#8220;WorkDir: /home/tobi&#8221; &#8211;global &#8220;Options[_]: growright,bits&#8221; &#8211;ifref = ip public[at] router.place.xyz &gt; mrtg.cfg</p>
+<p>cfgmaker&#8211; global &#8220;WorkDir: /home/tobi&#8221; --global &#8220;Options[_]: growright,bits&#8221; --ifref = ip public[at] router.place.xyz &gt; mrtg.cfg</p>
 <p> Note: if cfgmaker is not in your path, but you are in the directory where cfgmaker is stored, you can start it with ./cfgmaker </p>
 <p> The next example creates a config file for four devices: <i>router1.place.xyz</i>, <i>router2.place.xyz</i>, <i>switch1.place.xyz</i> and <i>switch2.place.xyz</i> all with the community <i>public</i>. </p>
 <p> The two routers will have <code>--ifref</code> set to <code>descr</code> whilst the two switches will use <code>--ifref</code> set to <code>name</code>. Further the routers will use <code>--ifdesc</code> set to <code>alias</code> and <i>switch1.place.xyz</i> will use <code>--ifdesc</code> set to <code>descr</code> whilst <i>switch2.place.xyz</i> use <code>name</code> instead. </p>
 <p> Finally, there will be two Options lines inserted in the configuration: One will be in the beginning, whilst the other will be inserted after the lines related to the two routers but before those lines related to the switches. </p>
-<p>cfgmaker&#8211; global &#8220;WorkDir: /home/tobi&#8221; &#8211;global &#8220;Options[_]: growright,bits&#8221; &#8211;ifref = descr&#8211; ifdesc = alias public[at] router1.place.xyz public[at] router2.place.xyz&#8211; global &#8220;Options[_]: growright&#8221; &#8211;ifref = name&#8211; ifdesc = descr public[at] switch1.place.xyz&#8211; ifdesc = name public[at] switch2.place.xyz &gt; mrtg.cfg</p>
+<p>cfgmaker&#8211; global &#8220;WorkDir: /home/tobi&#8221; --global &#8220;Options[_]: growright,bits&#8221; --ifref = descr&#8211; ifdesc = alias public[at] router1.place.xyz public[at] router2.place.xyz&#8211; global &#8220;Options[_]: growright&#8221; --ifref = name&#8211; ifdesc = descr public[at] switch1.place.xyz&#8211; ifdesc = name public[at] switch2.place.xyz &gt; mrtg.cfg</p>
 <p> The next example demonstrates how to use the <code>--community</code>, <code>--snmp-options</code> and <code>--dns-domain</code> to make the command line simpler. All the equipment will use the community <i>hidden</i>, except for the ppp-server which use community <i>access</i>. All equipment uses these SNMP options: <code>1s timeout</code>, <code>1 retry</code> and <code>SNMP</code><code> version 2</code> (<code>backoff</code> and <code>port</code> is unspecified which means they use the default values). The exception again is the ppp-server which uses <code>SNMP</code><code> version 1</code>. Finally, all the equipment is part of the domain <i>place.xyz</i>, except for the ppp-server which is part of the domain <i>remote.place.xyz</i>. Note that the latter is achieved simply by specifying the name of the ppp-server to be <i>ppp-server.</i>remote<i></i> . </p>
 <pre><code>
 cfgmaker-- global "WorkDir: /home/tobi" --global "Options[_]: growright,bits" --dns - domain = place.xyz-- community = hidden-- snmp - options = ::1 : 1 ::2 router1

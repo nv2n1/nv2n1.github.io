@@ -11,7 +11,7 @@ description: "kf5-config – Prints Qt(TM) and Frameworks installation paths"
 <p> kf5-config &#8211; Prints Qt(TM) and Frameworks installation paths </p>
 <h2>SYNOPSIS</h2>
 <dl>
-<dt> <code>kf5-config</code> [&#8211;expandvars] [&#8211;prefix] [&#8211;exec-prefix] [&#8211;libsuffix] [&#8211;localprefix] [&#8211;version] [&#8211;kde-version] [&#8211;types] [&#8211;path&nbsp;<i>type</i>] [&#8211;userpath&nbsp;<i>type</i>] [&#8211;install&nbsp;<i>type</i>] [&#8211;qt-prefix] [&#8211;qt-binaries] [&#8211;qt-libraries] [&#8211;qt-plugins]</dt></dl>
+<dt> <code>kf5-config</code> [--expandvars] [--prefix] [--exec-prefix] [--libsuffix] [--localprefix] [--version] [--kde-version] [--types] [--path&nbsp;<i>type</i>] [--userpath&nbsp;<i>type</i>] [--install&nbsp;<i>type</i>] [--qt-prefix] [--qt-binaries] [--qt-libraries] [--qt-plugins]</dt></dl>
 <h2>DESCRIPTION</h2>
 <dd>kf5-config is a command line program used to retrieve information about Frameworks installation or user paths. </dd>
 <p> Use this program to determine where the various aspects of the Frameworks installation reside on your system. </p>

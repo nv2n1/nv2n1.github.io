@@ -10,12 +10,12 @@ description: "unoconv – convert any document from and to any LibreOffice suppo
 <p>unoconv &#8211; convert any document from and to any LibreOffice supported format </p>
 <h2>Synopsis</h2>
 <p><i>unoconv</i> [options] file [file2 ..] </p>
-<p> <i>unoconv</i> &#8211;listener [&#8211;server SRV] [&#8211;port PRT] [&#8211;connection CON]</p>
+<p> <i>unoconv</i> --listener [--server SRV] [--port PRT] [--connection CON]</p>
 <h2>Description</h2>
 <p>unoconv is a command line utility that can convert any file format that LibreOffice can import, to any file format that LibreOffice is capable of exporting. </p>
 <p> unoconv uses the LibreOffice&#8217;s UNO bindings for non-interactive conversion of documents and therefore needs an LibreOffice instance to communicate with. Therefore if it cannot find one, it will start its own instance for temporary usage. If desired, one can start a &#8220;listener&#8221; instance to use for subsequent connections or even for remote connections.</p>
 <h2>Options</h2>
-<p>-c, &#8211;connection</p>
+<p>-c, --connection</p>
 <dl COMPACT>
 <dd>UNO connection string to be used by the client to connect to an LibreOffice instance, or used by the listener to make LibreOffice listen. </dd>
 <dl COMPACT>
@@ -23,7 +23,7 @@ description: "unoconv – convert any document from and to any LibreOffice suppo
 <pre>Default connection string is &quot;socket,host=localhost,port=2002;urp;StarOffice.ComponentContext&quot;</pre>
 </dd></dl>
 </dl>
-<p> -d, &#8211;doctype</p>
+<p> -d, --doctype</p>
 <dl COMPACT>
 <dd>Specify the LibreOffice document type of the backend format. Possible document types are: <i>document</i>, <i>graphics</i>, <i>presentation</i>, <i>spreadsheet</i>. </dd>
 <dl COMPACT>
@@ -31,7 +31,7 @@ description: "unoconv – convert any document from and to any LibreOffice suppo
 <pre>Default document type is 'document'.</pre>
 </dd></dl>
 </dl>
-<p> -e, &#8211;export</p>
+<p> -e, --export</p>
 <dl COMPACT>
 <dd>Set specific export filter options (related to the used LibreOffice filter). </dd>
 <dl COMPACT>
@@ -43,15 +43,15 @@ description: "unoconv – convert any document from and to any LibreOffice suppo
 <pre>See the *EXPORT FILTERS* section.</pre>
 </dd></dl>
 </dl>
-<p> -f, &#8211;format</p>
+<p> -f, --format</p>
 <dl COMPACT>
-<dd>Specify the output format for the document. You can get a list of possible output formats per document type by using the &#8211;show option. </dd>
+<dd>Specify the output format for the document. You can get a list of possible output formats per document type by using the --show option. </dd>
 <dl COMPACT>
 <dd>
 <pre>Default document type is 'pdf'.</pre>
 </dd></dl>
 </dl>
-<p> -F, &#8211;field</p>
+<p> -F, --field</p>
 <dl COMPACT>
 <dd>Replace user-defined text field with value </dd>
 <dl COMPACT>
@@ -59,7 +59,7 @@ description: "unoconv – convert any document from and to any LibreOffice suppo
 <pre>eg. -F Client_Name=&quot;Oracle&quot;</pre>
 </dd></dl>
 </dl>
-<p> -i, &#8211;import</p>
+<p> -i, --import</p>
 <dl COMPACT>
 <dd>Set specific import filters options (related to the used LibreOffice import filter based on the input filename). </dd>
 <dl COMPACT>
@@ -67,22 +67,22 @@ description: "unoconv – convert any document from and to any LibreOffice suppo
 <pre>See the *IMPORT FILTERS* section.</pre>
 </dd></dl>
 </dl>
-<p> -l, &#8211;listener</p>
+<p> -l, --listener</p>
 <dl COMPACT>
 <dd>Start unoconv as listener for unoconv clients to connect to.</dd></dl>
-<p> -n, &#8211;no-launch</p>
+<p> -n, --no-launch</p>
 <dl COMPACT>
 <dd>By default if no listener is running, unoconv will launch its own (temporary) listener to make sure the conversion works. This option will abort the conversion if no listener is found, rather than starting our own listener.</dd></dl>
-<p> -o, &#8211;output</p>
+<p> -o, --output</p>
 <dl COMPACT>
 <dd>If the argument is a directory, put the converted documents in this directory. If multiple input files are provided, use it as a basename (and add output extension). Otherwise use it as the output filename.</dd></dl>
-<p> &#8211;password</p>
+<p> --password</p>
 <dl COMPACT>
 <dd>Provide a password to decrypt the document</dd></dl>
-<p> &#8211;pipe</p>
+<p> --pipe</p>
 <dl COMPACT>
 <dd>Use a pipe as an alternative connection mechanism to talk to LibreOffice.</dd></dl>
-<p> -p, &#8211;port</p>
+<p> -p, --port</p>
 <dl COMPACT>
 <dd>Port to listen on (as listener) or to connect to (as client). </dd>
 <dl COMPACT>
@@ -90,10 +90,10 @@ description: "unoconv – convert any document from and to any LibreOffice suppo
 <pre>Default port is '2002'.</pre>
 </dd></dl>
 </dl>
-<p> &#8211;preserve</p>
+<p> --preserve</p>
 <dl COMPACT>
 <dd>Keep timestamp and permissions of the original document</dd></dl>
-<p> -s, &#8211;server</p>
+<p> -s, --server</p>
 <dl COMPACT>
 <dd>Server (address) to listen on (as listener) or to connect to (as client). </dd>
 <dl COMPACT>
@@ -101,22 +101,22 @@ description: "unoconv – convert any document from and to any LibreOffice suppo
 <pre>Default server is 'localhost'.</pre>
 </dd></dl>
 </dl>
-<p> &#8211;show</p>
+<p> --show</p>
 <dl COMPACT>
 <dd>List the possible output formats to be used with -f.</dd></dl>
-<p> &#8211;stdin</p>
+<p> --stdin</p>
 <dl COMPACT>
 <dd>Read input file from stdin (filenames are ignored if provided)</dd></dl>
-<p> &#8211;stdout</p>
+<p> --stdout</p>
 <dl COMPACT>
 <dd>Print converted output file to stdout.</dd></dl>
-<p> -t, &#8211;template</p>
+<p> -t, --template</p>
 <dl COMPACT>
 <dd>Specify the template to use for importing styles from. This can be very useful if you have a corporate identity you have to apply to every document you distribute.</dd></dl>
-<p> -T, &#8211;timeout</p>
+<p> -T, --timeout</p>
 <dl COMPACT>
 <dd>When unoconv starts its own listener, try to connect to it for an amount of seconds before giving up. Increasing this may help when you receive random errors caused by the listener not being ready to accept conversion jobs.</dd></dl>
-<p> -v, &#8211;verbose</p>
+<p> -v, --verbose</p>
 <dl COMPACT>
 <dd>Be more and more and more verbose.</dd></dl>
 <h2>Arguments</h2>

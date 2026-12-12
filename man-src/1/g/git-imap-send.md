@@ -16,18 +16,18 @@ git imap - send[-v][-q][--[no - ] curl]
 <h2>DESCRIPTION</h2>
 <p> This command uploads a mailbox generated with <i>git format-patch</i> into an IMAP drafts folder. This allows patches to be sent as other email is when using mail clients that cannot read mailbox files directly. The command also works with any general mailbox in which emails have the fields &quot;From&quot;, &quot;Date&quot;, and &quot;Subject&quot; in that order. </p>
 <p> Typical usage is something like: </p>
-<p> git format-patch &#8211;signoff &#8211;stdout &#8211;attach origin | git imap-send</p>
+<p> git format-patch --signoff --stdout --attach origin | git imap-send</p>
 <h2>OPTIONS</h2>
-<p> -v, &#8211;verbose</p>
+<p> -v, --verbose</p>
 <dl>
 <dd> Be verbose.</dd></dl>
-<p> -q, &#8211;quiet</p>
+<p> -q, --quiet</p>
 <dl>
 <dd> Be quiet.</dd></dl>
-<p> &#8211;curl</p>
+<p> --curl</p>
 <dl>
 <dd> Use libcurl to communicate with the IMAP server, unless tunneling into it. Ignored if Git was built without the USE_CURL_FOR_IMAP_SEND option set.</dd></dl>
-<p> &#8211;no-curl</p>
+<p> --no-curl</p>
 <dl>
 <dd> Talk to the IMAP server using git&#8217;s own IMAP routines instead of using libcurl. Ignored if Git was built with the NO_OPENSSL option set.</dd></dl>
 <h2>CONFIGURATION</h2>

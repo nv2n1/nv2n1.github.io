@@ -33,15 +33,15 @@ description: "mosh – mobile shell with roaming and intelligent local echo"
 <p> This option can be used to set environment variables for the server by using the <code><a href="/docs/linux/man/1-env/">env</a></code>(1) command to wrap the actual server command. See <code><a href="/docs/linux/man/1-mosh-server/">mosh-server</a></code>(1) for available environment variables. </p>
 <dt><code>--ssh=</code><i>COMMAND</i></dt>
 <dd> OpenSSH command to remotely execute mosh-server on remote machine (default: &quot;ssh&quot;) </dd>
-<p> An alternate ssh port can be specified with, <i>e.g.</i>, &#8211;ssh=&quot;ssh -p 2222&quot;. </p>
+<p> An alternate ssh port can be specified with, <i>e.g.</i>, --ssh=&quot;ssh -p 2222&quot;. </p>
 <dt><code>--predict=</code><i>WHEN</i></dt>
 <dd> Controls use of speculative local echo. WHEN defaults to `adaptive&#8217; (show predictions on slower links and to smooth out network glitches) and can also be `always` or `never&#8217;. </dd>
 <p> The MOSH_PREDICTION_DISPLAY environment variable controls this setting permanently and can adopt the same three values. </p>
 <p> Even on `always&#8217;, <code>mosh</code> will only show predictions when it is confident. This generally means a previous prediction on the same row of the terminal has been confirmed by the server, without any intervening control character keystrokes. </p>
 <dt><code>-a</code></dt>
-<dd> Synonym for &#8211;predict=always </dd>
+<dd> Synonym for --predict=always </dd>
 <dt><code>-n</code></dt>
-<dd> Synonym for &#8211;predict=never </dd>
+<dd> Synonym for --predict=never </dd>
 <dt><code>--family=inet</code></dt>
 <dd> Only use IPv4 for the SSH connection and Mosh session. </dd>
 <dt><code>--family=inet6</code></dt>
@@ -55,16 +55,16 @@ description: "mosh – mobile shell with roaming and intelligent local echo"
 <dt><code>--family=prefer-inet6</code></dt>
 <dd> Similar to <code>--family=all</code>, but attempt connects to the IPv6 addresses first. </dd>
 <dt><code>-4</code></dt>
-<dd> Synonym for &#8211;family=inet </dd>
+<dd> Synonym for --family=inet </dd>
 <dt><code>-6</code></dt>
-<dd> Synonym for &#8211;family=inet6 </dd>
-<dt><code>-p </code><i>PORT</i>[:<i>PORT2</i>], &#8211;port=<i>PORT</i>[:<i>PORT2</i>]</dt>
+<dd> Synonym for --family=inet6 </dd>
+<dt><code>-p </code><i>PORT</i>[:<i>PORT2</i>], --port=<i>PORT</i>[:<i>PORT2</i>]</dt>
 <dd> Use a particular server-side UDP port or port range, for example, if this is the only port that is forwarded through a firewall to the server. Otherwise, <code>mosh</code> will choose a port between 60000 and 61000. </dd>
 <dt><code>--bind-server={ssh|any|</code><i>IP</i>}</dt>
 <dd> Control the IP address that the <code>mosh-server</code> binds to. </dd>
 <p> The default is `ssh&#8217;, in which case the server will reply from the IP address that the SSH connection came from (as found in the <code>SSH_CONNECTION</code> environment variable). This is useful for multihomed servers. </p>
-<p> With &#8211;bind-server=any, the server will reply on the default interface and will not bind to a particular IP address. This can be useful if the connection is made through <code>sslh</code> or another tool that makes the SSH connection appear to come from localhost. </p>
-<p> With &#8211;bind-server=<i>IP</i>, the server will attempt to bind to the specified IP address. </p>
+<p> With --bind-server=any, the server will reply on the default interface and will not bind to a particular IP address. This can be useful if the connection is made through <code>sslh</code> or another tool that makes the SSH connection appear to come from localhost. </p>
+<p> With --bind-server=<i>IP</i>, the server will attempt to bind to the specified IP address. </p>
 <dt><code>--no-init</code></dt>
 <dd> Do not send the <code>smcup</code> initialization string and <code>rmcup</code> deinitialization string to the client&#8217;s terminal. On many terminals this disables alternate screen mode. </dd>
 <dt><code>--local</code></dt>

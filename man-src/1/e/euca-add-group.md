@@ -11,7 +11,7 @@ description: "euca-add-group – Eucalyptus tool: Creates a new security group."
 <p> euca-add-group &#8211; Eucalyptus tool: Creates a new security group.</p>
 <h2>DESCRIPTION</h2>
 <p> Creates a new security group. </p>
-<p> euca-add-group <code>-d</code>, <code>--description</code> group_description [-h, <code>--help]</code> [&#8211;version] [&#8211;debug] group_name </p>
+<p> euca-add-group <code>-d</code>, <code>--description</code> group_description [-h, <code>--help]</code> [--version] [--debug] group_name </p>
 <p> REQUIRED PARAMETERS </p>
 <p> <code>-d</code>, <code>--description</code> Description for the group to be created. </p>
 <p> OPTIONAL PARAMETERS </p>

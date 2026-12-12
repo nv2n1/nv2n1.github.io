@@ -120,10 +120,10 @@ description: "sfconvert – convert audio files"
 <dl>
 <dd> Convert to floating-point audio data with a maximum amplitude of <i>m</i> (usually 1.0). The integer and float options are mutually exclusive.</dd></dl>
 <p> The following options take no additional arguments: </p>
-<p> &#8211;help, -h</p>
+<p> --help, -h</p>
 <dl>
 <dd> Print help message.</dd></dl>
-<p> &#8211;version, -v</p>
+<p> --version, -v</p>
 <dl>
 <dd> Print version information.</dd></dl>
 <h2>SEE ALSO</h2>

@@ -10,9 +10,9 @@ description: "euimage-describe-pack – ***TECH PREVIEW***"
 
 <p> euimage-describe-pack &#8211; ***TECH PREVIEW***</p>
 <h2>SYNOPSIS</h2>
-<p> euimage-describe-pack [&#8211;show-empty-fields] [&#8211;debug] [&#8211;debugger]</p>
+<p> euimage-describe-pack [--show-empty-fields] [--debug] [--debugger]</p>
 <dl>
-<dt>[&#8211;version] [-h]</dt>
+<dt>[--version] [-h]</dt>
 <dd> FILE</dd></dl>
 <h2>DESCRIPTION</h2>
 <p> ***TECH PREVIEW***</p>

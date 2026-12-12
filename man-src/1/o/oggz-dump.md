@@ -11,9 +11,9 @@ description: "oggz-dump — Hexdump packets of an Ogg file, or revert an Ogg fil
 <p> oggz-dump &#8212; Hexdump packets of an Ogg file, or revert an Ogg file from such a hexdump<br/>
 &nbsp;</p>
 <h2>SYNOPSIS</h2>
-<p> <code>oggz-dump</code> [-b | &#8211;binary ] [-x | &#8211;hexadecimal ] [-n | &#8211;new ] [-o <code>filename</code> | &#8211;output <code>filename</code> ] [-c <code>content-type</code> | &#8211;content-type <code>content-type</code> ] [-s <code>serialno</code> | &#8211;serialno <code>serialno</code> ] [-O | &#8211;hide-offset ] [-S | &#8211;hide-serialno ] [-G | &#8211;hide-granulepos ] [-P | &#8211;hide-packetno ] filename </p>
-<p> <code>oggz-dump</code> [-r | &#8211;revert ] [-o <code>filename</code> | &#8211;output <code>filename</code> ] filename </p>
-<p> <code>oggz-dump</code> [-h | &#8211;help ] [-v | &#8211;version ]</p>
+<p> <code>oggz-dump</code> [-b | --binary ] [-x | --hexadecimal ] [-n | --new ] [-o <code>filename</code> | --output <code>filename</code> ] [-c <code>content-type</code> | --content-type <code>content-type</code> ] [-s <code>serialno</code> | --serialno <code>serialno</code> ] [-O | --hide-offset ] [-S | --hide-serialno ] [-G | --hide-granulepos ] [-P | --hide-packetno ] filename </p>
+<p> <code>oggz-dump</code> [-r | --revert ] [-o <code>filename</code> | --output <code>filename</code> ] filename </p>
+<p> <code>oggz-dump</code> [-h | --help ] [-v | --version ]</p>
 <h2>Description</h2>
 <p> <code>oggz-dump</code> generates a hexadecimal or binary dump of packets in an Ogg file, or creates an Ogg file from a hexadecimal oggz-dump file.<br/>
 &nbsp;</p>
@@ -22,38 +22,38 @@ description: "oggz-dump — Hexdump packets of an Ogg file, or revert an Ogg fil
 &nbsp;</p>
 <h3>Dump format options</h3>
 <dl>
-<dt>-b, &#8211;binary</dt>
+<dt>-b, --binary</dt>
 <dd> Generate a binary dump of each packet<br/>
 &nbsp;</dd>
-<dt>-x, &#8211;hexadecimal</dt>
+<dt>-x, --hexadecimal</dt>
 <dd> Generate a hexadecimal dump of each packet<br/>
 &nbsp;</dd></dl>
 <h3>Filtering options</h3>
 <dl>
-<dt>-n, &#8211;new</dt>
+<dt>-n, --new</dt>
 <dd> Only dump the first packet of each new logical bitstream found; for correctly formed Ogg files, this dumps only the beginning-of-stream packets.<br/>
 &nbsp;</dd>
-<dt>-c <code>content-type</code>, &#8211;content-type <code>content-type</code></dt>
+<dt>-c <code>content-type</code>, --content-type <code>content-type</code></dt>
 <dd> Dump only the logical bitstreams for a specific <code>content-type</code>. Run <code><a href="/docs/linux/man/1-oggz-known-codecs/">oggz-known-codecs</a></code><code>(1)</code> for a full list of codecs known by the installed version of oggz.<br/>
 &nbsp;</dd>
-<dt>-s <code>serialno</code>, &#8211;serialno <code>serialno</code></dt>
+<dt>-s <code>serialno</code>, --serialno <code>serialno</code></dt>
 <dd> Dump only the logical bitstream with specified <code>serialno</code>.<br/>
 &nbsp;</dd>
-<dt>-O, &#8211;hide-offset</dt>
+<dt>-O, --hide-offset</dt>
 <dd> Hide the byte offset field of the preamble for each packet dumped. This is particularly useful in conjunction with <code>oggzdiff</code><code>(1)</code> when comparing Ogg bitstreams that differ only in page structure.<br/>
 &nbsp;</dd>
-<dt>-S, &#8211;hide-serialno</dt>
+<dt>-S, --hide-serialno</dt>
 <dd> Hide the serialno field of the preamble for each packet dumped. This is particularly useful in conjunction with <code>oggzdiff</code><code>(1)</code> when comparing Ogg bitstreams that differ only in serialno assignment.<br/>
 &nbsp;</dd>
-<dt>-G, &#8211;hide-granulepos</dt>
+<dt>-G, --hide-granulepos</dt>
 <dd> Hide the granulepos field of the preamble for each packet dumped.<br/>
 &nbsp;</dd>
-<dt>-P, &#8211;hide-packetno</dt>
+<dt>-P, --hide-packetno</dt>
 <dd> Hide the packetno field of the preamble for each packet dumped.<br/>
 &nbsp;</dd></dl>
 <h3>Mode options</h3>
 <dl>
-<dt>-r, &#8211;revert</dt>
+<dt>-r, --revert</dt>
 <dd> Revert an oggz-dump. Generates an Ogg bitstream as prescribed in the input oggz-dump.<br/>
 &nbsp;</dd>
 <dd> The serialno, granulepos and packetno fields of the packet preambles in the oggz-dump, as well as any bos or eos markers if present, are used to structure the packets into logical bitstreams. Hence it is advised that the original input oggz-dump not be generated with any hiding filters.<br/>
@@ -62,12 +62,12 @@ description: "oggz-dump — Hexdump packets of an Ogg file, or revert an Ogg fil
 &nbsp;</dd></dl>
 <h3>Miscellaneous options</h3>
 <dl>
-<dt>-o <code>filename</code>, &#8211;output <code>filename</code></dt>
+<dt>-o <code>filename</code>, --output <code>filename</code></dt>
 <dd> Write output to the specified <code>filename</code> instead of printing it to standard output.<br/>
 &nbsp;</dd>
-<dt>-h, &#8211;help</dt>
+<dt>-h, --help</dt>
 <dd> Display usage information and exit.</dd>
-<dt>-v, &#8211;version</dt>
+<dt>-v, --version</dt>
 <dd> Output version information and exit. </dd>
 </dl>
 <h2>EXAMPLES</h2>

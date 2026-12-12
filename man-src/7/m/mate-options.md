@@ -54,6 +54,6 @@ description: "mate-options – Standard Command Line Options for MATE Programs"
 <dt><code>--load-modules</code>=<i>MODULE1</i>,MODULE2,&#8230;</dt>
 <dd>Dynamic modules to load</dd></dl>
 <h2>See Also</h2>
-<p>For most MATE programs there will be additional command line options, which are specific to the program. These will be explained in the <i>Application options</i> section of the <i>&#8211;help</i> output and in the application&#8217;s online help.</p>
+<p>For most MATE programs there will be additional command line options, which are specific to the program. These will be explained in the <i>Application options</i> section of the <i>--help</i> output and in the application&#8217;s online help.</p>
 <h2>Author</h2>
 <p>This manual page was written by Jochen Voss &lt;voss [at] debian.org&gt;. A first version was generated with the help of the <i>help2man</i> program. The program&#8217;s output was manually edited later.</p>

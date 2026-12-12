@@ -7,7 +7,7 @@ url: "/docs/linux/man/1-strongimcv_pki-pkcs7/"
 description: "pki –pkcs7 – Provides PKCS#7 wrap/unwrap functions"
 ---
 
-<p>pki &#8211;pkcs7 &#8211; Provides PKCS#7 wrap/unwrap functions</p>
+<p>pki --pkcs7 &#8211; Provides PKCS#7 wrap/unwrap functions</p>
 <h2>Synopsis</h2>
 <p><code>--sign</code>|<code>--verify</code>|<code>--encrypt</code>|<code>--decrypt</code>|<code>--show</code> [ <code>--in </code><i>file</i> ] [ <code>--cert </code><i>file</i> ] [ <code>--key </code><i>file</i> ] [ <code>--debug </code><i>level</i> ] <code>--options~</code><i>file</i> <code>-h</code> | <code>--help</code></p>
 <h2>Description</h2>

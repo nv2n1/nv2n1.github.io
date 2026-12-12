@@ -11,7 +11,7 @@ description: "sane-epsonds – SANE backend for EPSON ESC/I-2 scanners"
 <h2>Description</h2>
 <p>The <code>sane-epsonds</code> library implements a SANE (Scanner Access Now Easy) backend that provides access to Epson ESC/I-2 scanners. Valid command line options and their syntax can be listed by using</p>
 <dl>
-<dd>scanimage &#8211;help -d epsonds</dd></dl>
+<dd>scanimage --help -d epsonds</dd></dl>
 <p> Not all devices support all options.</p>
 <dl>
 <dt><i>Scan Mode</i></dt>

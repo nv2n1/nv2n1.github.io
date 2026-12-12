@@ -13,7 +13,7 @@ description: "opachassisadmin"
 <p>opachassisadmin [-c] [-F <i>chassisfile</i>] [-H &#8216;<i>chassis</i>&#8216;] [-P <i>packages</i>] [-a <i>action</i>] [-I <i>fm_bootstate</i>] [-S] [-d <i>upload_dir</i>] [-s <i>securityfiles</i>] <i>operation</i>&#8230;</p>
 <h2>Options</h2>
 <dl>
-<dt>&#8211;help</dt>
+<dt>--help</dt>
 <dd>Produces full help text. </dd>
 <dt>-c</dt>
 <dd>Clobbers result files from any previous run before starting this run. </dd>

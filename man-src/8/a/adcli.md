@@ -13,15 +13,15 @@ description: "adcli – Tool for performing actions on an Active Directory domai
 <dt> <code>adcli info</code> domain.example.com</dt>
 <dt> <code>adcli join</code> domain.example.com</dt>
 <dt> <code>adcli update</code></dt>
-<dt> <code>adcli create-user</code> [&#8211;domain=domain.example.com] user</dt>
-<dt> <code>adcli delete-user</code> [&#8211;domain=domain.example.com] user</dt>
-<dt> <code>adcli create-group</code> [&#8211;domain=domain.example.com] user</dt>
-<dt> <code>adcli delete-group</code> [&#8211;domain=domain.example.com] user</dt>
-<dt> <code>adcli add-member</code> [&#8211;domain=domain.example.com] group user&#8230;</dt>
-<dt> <code>adcli remove-member</code> [&#8211;domain=domain.example.com] group user&#8230;</dt>
-<dt> <code>adcli preset-computer</code> [&#8211;domain=domain.example.com] computer&#8230;</dt>
-<dt> <code>adcli reset-computer</code> [&#8211;domain=domain.example.com] computer</dt>
-<dt> <code>adcli delete-computer</code> [&#8211;domain=domain.example.com] computer</dt></dl>
+<dt> <code>adcli create-user</code> [--domain=domain.example.com] user</dt>
+<dt> <code>adcli delete-user</code> [--domain=domain.example.com] user</dt>
+<dt> <code>adcli create-group</code> [--domain=domain.example.com] user</dt>
+<dt> <code>adcli delete-group</code> [--domain=domain.example.com] user</dt>
+<dt> <code>adcli add-member</code> [--domain=domain.example.com] group user&#8230;</dt>
+<dt> <code>adcli remove-member</code> [--domain=domain.example.com] group user&#8230;</dt>
+<dt> <code>adcli preset-computer</code> [--domain=domain.example.com] computer&#8230;</dt>
+<dt> <code>adcli reset-computer</code> [--domain=domain.example.com] computer</dt>
+<dt> <code>adcli delete-computer</code> [--domain=domain.example.com] computer</dt></dl>
 <h2>General Overview</h2>
 <p><code>adcli</code></p>
 <dd>is a command line tool that can perform actions in an Active Directory domain. Among other things it can be used to join a computer to a domain. </dd>

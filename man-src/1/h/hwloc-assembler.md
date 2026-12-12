@@ -10,7 +10,7 @@ description: "hwloc-assembler – Assemble multiple XML topologies"
 
 <p> hwloc-assembler &#8211; Assemble multiple XML topologies</p>
 <h2>SYNOPSIS</h2>
-<p> <code>hwloc-assembler</code> [<i>options</i>] output.xml [&#8211;name &lt;name1&gt;] input1.xml [&#8211;name &lt;name2&gt;] input2.xml &#8230;</p>
+<p> <code>hwloc-assembler</code> [<i>options</i>] output.xml [--name &lt;name1&gt;] input1.xml [--name &lt;name2&gt;] input2.xml &#8230;</p>
 <h2>OPTIONS</h2>
 <dl>
 <dt><code>-n --name &lt;name&gt;</code></dt>
@@ -25,7 +25,7 @@ description: "hwloc-assembler – Assemble multiple XML topologies"
 <p> hwloc-assembler-remote offers a frontend for assembling remote nodes topologies without having to manually gather and transfer each of them.</p>
 <h2>EXAMPLES</h2>
 <p> To assemble two nodes topologies: </p>
-<p>&nbsp;$&nbsp;hwloc-assembler output.xml &#8211;name host1 host1.xml &#8211;name host2 host2.xml</p>
+<p>&nbsp;$&nbsp;hwloc-assembler output.xml --name host1 host1.xml --name host2 host2.xml</p>
 <h2>RETURN VALUE</h2>
 <p> Upon successful execution, hwloc-assembler returns 0. </p>
 <p> hwloc-assembler will return nonzero if any kind of error occurs, such as (but not limited to) failure to parse the command line.</p>

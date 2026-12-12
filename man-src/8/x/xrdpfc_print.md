@@ -29,7 +29,7 @@ description: "xrdpfc_print – print content of ProxyFileCache meta data"
 <h2>Operands</h2>
 <p>path</p>
 <dl>
-<dd>Path to a file or directory for which the information is to be printed. Path can be relative or absoulte. If the path begins with root:/ the path is assumed to be a LFN and gets translated via the standard OSS rules (in the least, it gets prefixed by the oss.localroot). In this case &#8211;config option is mandatory. </dd>
+<dd>Path to a file or directory for which the information is to be printed. Path can be relative or absoulte. If the path begins with root:/ the path is assumed to be a LFN and gets translated via the standard OSS rules (in the least, it gets prefixed by the oss.localroot). In this case --config option is mandatory. </dd>
 </dl>
 <h2>Notes</h2>
 <p>Documentation for all components associated with <code>xrdpfc_print</code> can be found at <a rel="nofollow" href="http://xrootd.org/docs.html">http://xrootd.org/docs.html</a></p>

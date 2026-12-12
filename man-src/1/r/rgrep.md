@@ -36,9 +36,9 @@ description: "grep, egrep, fgrep, rgrep – print lines that match patterns"
 <dd> Interpret I&lt;PATTERNS&gt; as Perl-compatible regular expressions (PCREs). This option is experimental when combined with the <code>-z</code> (<code>--null-data</code>) option, and <code>grep -P</code> may warn of unimplemented features.</dd></dl>
 <h3>Matching Control</h3>
 <dl>
-<dt><code>-e</code><i> PATTERNS</i>, &#8211;regexp=<i>PATTERNS</i></dt>
+<dt><code>-e</code><i> PATTERNS</i>, --regexp=<i>PATTERNS</i></dt>
 <dd> Use <i>PATTERNS</i> as the patterns. If this option is used multiple times or is combined with the <code>-f</code> (<code>--file</code>) option, search for all patterns given. This option can be used to protect a pattern beginning with &#8220;-&#8221;.</dd>
-<dt><code>-f</code><i> FILE</i>, &#8211;file=<i>FILE</i></dt>
+<dt><code>-f</code><i> FILE</i>, --file=<i>FILE</i></dt>
 <dd> Obtain patterns from <i>FILE</i>, one per line. If this option is used multiple times or is combined with the <code>-e</code> (<code>--regexp</code>) option, search for all patterns given. The empty file contains zero patterns, and therefore matches nothing.</dd>
 <dt><code>-i</code>, <code>--ignore-case</code></dt>
 <dd> Ignore case distinctions in patterns and input data, so that characters that differ only in case match each other.</dd>
@@ -62,7 +62,7 @@ description: "grep, egrep, fgrep, rgrep – print lines that match patterns"
 <dd> Suppress normal output; instead print the name of each input file from which no output would normally have been printed.</dd>
 <dt><code>-l</code>, <code>--files-with-matches</code></dt>
 <dd> Suppress normal output; instead print the name of each input file from which output would normally have been printed. Scanning each input file stops upon first match.</dd>
-<dt><code>-m</code><i> NUM</i>, &#8211;max-count=<i>NUM</i></dt>
+<dt><code>-m</code><i> NUM</i>, --max-count=<i>NUM</i></dt>
 <dd> Stop reading a file after <i>NUM</i> matching lines. If the input is standard input from a regular file, and <i>NUM</i> matching lines are output, <code>grep</code> ensures that the standard input is positioned to just after the last matching line before exiting, regardless of the presence of trailing context lines. This enables a calling process to resume a search. When <code>grep</code> stops after <i>NUM</i> matching lines, it outputs any trailing context lines. When the <code>-c</code> or <code>--count</code> option is also used, <code>grep</code> does not output a count greater than <i>NUM</i>. When the <code>-v</code> or <code>--invert-match</code> option is also used, <code>grep</code> stops after outputting <i>NUM</i> non-matching lines.</dd>
 <dt><code>-o</code>, <code>--only-matching</code></dt>
 <dd> Print only the matched (non-empty) parts of a matching line, with each such part on a separate output line.</dd>
@@ -88,11 +88,11 @@ description: "grep, egrep, fgrep, rgrep – print lines that match patterns"
 <dd> Output a zero byte (the ASCII <code>NUL</code> character) instead of the character that normally follows a file name. For example, <code>grep -lZ</code> outputs a zero byte after each file name instead of the usual newline. This option makes the output unambiguous, even in the presence of file names containing unusual characters like newlines. This option can be used with commands like <code>find -print0</code>, <code>perl -0</code>, <code>sort -z</code>, and <code>xargs -0</code> to process arbitrary file names, even those that contain newline characters.</dd></dl>
 <h3>Context Line Control</h3>
 <dl>
-<dt><code>-A</code><i> NUM</i>, &#8211;after-context=<i>NUM</i></dt>
+<dt><code>-A</code><i> NUM</i>, --after-context=<i>NUM</i></dt>
 <dd> Print <i>NUM</i> lines of trailing context after matching lines. Places a line containing a group separator (<code>&#8212;</code>) between contiguous groups of matches. With the <code>-o</code> or <code>--only-matching</code> option, this has no effect and a warning is given.</dd>
-<dt><code>-B</code><i> NUM</i>, &#8211;before-context=<i>NUM</i></dt>
+<dt><code>-B</code><i> NUM</i>, --before-context=<i>NUM</i></dt>
 <dd> Print <i>NUM</i> lines of leading context before matching lines. Places a line containing a group separator (<code>&#8212;</code>) between contiguous groups of matches. With the <code>-o</code> or <code>--only-matching</code> option, this has no effect and a warning is given.</dd>
-<dt><code>-C</code><i> NUM</i>, &#8211;<i>NUM</i>, &#8211;context=<i>NUM</i></dt>
+<dt><code>-C</code><i> NUM</i>, &#8211;<i>NUM</i>, --context=<i>NUM</i></dt>
 <dd> Print <i>NUM</i> lines of output context. Places a line containing a group separator (<code>&#8212;</code>) between contiguous groups of matches. With the <code>-o</code> or <code>--only-matching</code> option, this has no effect and a warning is given.</dd>
 <dt><code>--group-separator=</code><i>SEP</i></dt>
 <dd> When <code>-A</code>, <code>-B</code>, or <code>-C</code> are in use, print <i>SEP</i> instead of <code>&#8212;</code> between groups of lines.</dd>
@@ -109,9 +109,9 @@ description: "grep, egrep, fgrep, rgrep – print lines that match patterns"
 <dd> If <i>TYPE</i> is <code>text</code>, <code>grep</code> processes a binary file as if it were text; this is equivalent to the <code>-a</code> option.</dd>
 <dd> When <i>type</i> is <code>binary</code>, <code>grep</code> may treat non-text bytes as line terminators even without the <code>-z</code> option. This means choosing <code>binary</code> versus <code>text</code> can affect whether a pattern matches a file. For example, when <i>type</i> is <code>binary</code> the pattern <code>q$ might</code> match <code>q</code> immediately followed by a null byte, even though this is not matched when <i>type</i> is <code>text</code>. Conversely, when <i>type</i> is <code>binary</code> the pattern <code>.</code> (period) might not match a null byte.</dd>
 <dd> <i>Warning:</i> The <code>-a</code> option might output binary garbage, which can have nasty side effects if the output is a terminal and if the terminal driver interprets some of it as commands. On the other hand, when reading files whose text encodings are unknown, it can be helpful to use <code>-a</code> or to set <code>LC_ALL=&#8217;C&#8217;</code> in the environment, in order to find more matches even if the matches are unsafe for direct display.</dd>
-<dt><code>-D</code><i> ACTION</i>, &#8211;devices=<i>ACTION</i></dt>
+<dt><code>-D</code><i> ACTION</i>, --devices=<i>ACTION</i></dt>
 <dd> If an input file is a device, FIFO or socket, use <i>ACTION</i> to process it. By default, <i>ACTION</i> is <code>read</code>, which means that devices are read just as if they were ordinary files. If <i>ACTION</i> is <code>skip</code>, devices are silently skipped.</dd>
-<dt><code>-d</code><i> ACTION</i>, &#8211;directories=<i>ACTION</i></dt>
+<dt><code>-d</code><i> ACTION</i>, --directories=<i>ACTION</i></dt>
 <dd> If an input file is a directory, use <i>ACTION</i> to process it. By default, <i>ACTION</i> is <code>read</code>, i.e., read directories just as if they were ordinary files. If <i>ACTION</i> is <code>skip</code>, silently skip directories. If <i>ACTION</i> is <code>recurse</code>, read all files under each directory, recursively, following symbolic links only if they are on the command line. This is equivalent to the <code>-r</code> option.</dd>
 <dt><code>--exclude=</code><i>GLOB</i></dt>
 <dd> Skip any command-line file with a name suffix that matches the pattern <i>GLOB</i>, using wildcard matching; a name suffix is either the whole name, or a trailing part that starts with a non-slash character immediately after a slash (<code>/</code>) in the name. When searching recursively, skip any subfile whose base name matches <i>GLOB</i>; the base name is the part after the last slash. A pattern can use <code>*</code>, <code>?</code>, and <code>[</code>&#8230;<code>]</code> as wildcards, and <code>\</code> to quote a wildcard or backslash character literally.</dd>

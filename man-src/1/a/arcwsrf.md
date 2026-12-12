@@ -14,12 +14,12 @@ description: "arcwsrf – run WSRF query against service"
 <h2>SYNOPSIS</h2>
 <p> <code>arcwsrf [options] service_url [query]</code> </p>
 <h2>OPTIONS</h2>
-<p>&nbsp;&nbsp;-h, &#8211;help&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Show help options<br/>
-&nbsp;&nbsp;-p, &#8211;property=[-]name&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Request for specific Resource Property<br/>
-&nbsp;&nbsp;-t, &#8211;timeout=seconds&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;timeout in seconds&nbsp;(default 20)<br/>
-&nbsp;&nbsp;-z, &#8211;conffile=filename&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;configuration file&nbsp;(default&nbsp;~/.arc/client.conf)<br/>
-&nbsp;&nbsp;-d, &#8211;debug=debuglevel&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;FATAL, ERROR, WARNING, INFO, VERBOSE or DEBUG<br/>
-&nbsp;&nbsp;-v, &#8211;version&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;print version information </p>
+<p>&nbsp;&nbsp;-h, --help&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Show help options<br/>
+&nbsp;&nbsp;-p, --property=[-]name&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Request for specific Resource Property<br/>
+&nbsp;&nbsp;-t, --timeout=seconds&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;timeout in seconds&nbsp;(default 20)<br/>
+&nbsp;&nbsp;-z, --conffile=filename&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;configuration file&nbsp;(default&nbsp;~/.arc/client.conf)<br/>
+&nbsp;&nbsp;-d, --debug=debuglevel&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;FATAL, ERROR, WARNING, INFO, VERBOSE or DEBUG<br/>
+&nbsp;&nbsp;-v, --version&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;print version information </p>
 <dl>
 <dt><code>-p</code>, <code>--property</code></dt>
 <dd> request specific Resource Property.</dd>

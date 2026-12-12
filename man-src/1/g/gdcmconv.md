@@ -113,7 +113,7 @@ gdcmconv -i input.dcm -o output.dcm
 <h3>File Meta Header</h3>
 <p> Running </p>
 <p> gdcmconv input.dcm output.dcm </p>
-<p> Is not enough to recompute file meta header, when input file is buggy. You may want to use: &#8211;check-meta </p>
+<p> Is not enough to recompute file meta header, when input file is buggy. You may want to use: --check-meta </p>
 <pre>
 $ gdcmconv --check-meta input.dcm output.dcm
 </pre>
@@ -146,7 +146,7 @@ $ gdcmconv --jpegls uncompressed.dcm compressed.dcm
 $ gdcmconv --lossy --jpegls -e 2 uncompressed.dcm lossy_compressed.dcm
 </pre>
 <p> Note: </p>
-<p> -e (or &#8211;lossy-error) means that the maximum tolerate error is 2 for each pixel value</p>
+<p> -e (or --lossy-error) means that the maximum tolerate error is 2 for each pixel value</p>
 <h3>Compressing to lossless J2K</h3>
 <p> To compress an uncompressed DICOM file to a JPEG-2000 Lossless encapsulated format: </p>
 <pre>
@@ -166,8 +166,8 @@ $ gdcmconv --rle uncompressed.dcm compressed.dcm
 </pre>
 <p> There is no such thing as lossy RLE compression.</p>
 <h3>Forcing (re)compression</h3>
-<p> Sometime it is necessary to use the &#8211;force option. By default when user specify &#8211;j2k and input file is already in JPEG 2000 encapsulated DICOM format then no operation takes places. By using &#8211;force you make sure that (re)compression operation takes places. </p>
-<p> Real life example of why you would use &#8211;force: </p>
+<p> Sometime it is necessary to use the --force option. By default when user specify --j2k and input file is already in JPEG 2000 encapsulated DICOM format then no operation takes places. By using --force you make sure that (re)compression operation takes places. </p>
+<p> Real life example of why you would use --force: </p>
 <dl>
 <dt>*</dt>
 <dd> When Pixel Data is missing data / is padded with junk</dd>
@@ -200,7 +200,7 @@ $ gdcmconv --raw --planar-configuration 1 uncompressed1.dcm uncompressed2.dcm
 <dd> For DCMTK use: dcmdump</dd>
 <dt>*</dt>
 <dd> For dicom3tools use: dcdump</dd></dl>
-<p> For reference, gdcmconv &#8211;raw will act as dcmdjpeg +cn +px, since it never tries to convert color space.</p>
+<p> For reference, gdcmconv --raw will act as dcmdjpeg +cn +px, since it never tries to convert color space.</p>
 <h3>VIM: vimdiff</h3>
 <p> You can setup your favorite editor to compare the output, for instance in vim: </p>
 <pre>

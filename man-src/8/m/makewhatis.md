@@ -21,7 +21,7 @@ description: "makewhatis – Create the whatis database"
 <dt><code>-v</code></dt>
 <dd>Verbose output</dd>
 <dt><code>-w</code></dt>
-<dd>Use manpath obtained from `man &#8211;path`</dd>
+<dd>Use manpath obtained from `man --path`</dd>
 <dt><code>-s</code><i> sections</i></dt>
 <dd>Looks in the <i>sections</i> of <i>manpath</i> or <i>catpath</i>. If the option is absent, the MANSECT env var will be used. If it too is absent, the MANSECT setting in man.conf will be used.</dd>
 <dt><code>-c</code><i> catpath</i></dt>

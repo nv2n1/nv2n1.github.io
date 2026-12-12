@@ -24,7 +24,7 @@ description: "arccp – copy files"
 <dt><code>-i</code>, <code>--indicate</code></dt>
 <dd> show progress indicator. Using this option forces a check of the source file before trying to transfer it, in order to find its size. Depending on other information obtained about the source, there may be side-effects of using this option, for example checksum verification or pre-staging data from tape.</dd>
 <dt><code>-T</code>, <code>--notransfer</code></dt>
-<dd> do not transfer, but register source into destination. destination must be a meta-url. If destination already exists then meta-information of source must match meta-information of destination. This can be overridden using the &#8211;force option.</dd>
+<dd> do not transfer, but register source into destination. destination must be a meta-url. If destination already exists then meta-information of source must match meta-information of destination. This can be overridden using the --force option.</dd>
 <dt><code>-3</code>, <code>--thirdparty</code></dt>
 <dd> perform third party transfer, where the destination pulls from the source (only available with GFAL plugin)</dd>
 <dt><code>-u</code>, <code>--secure</code></dt>

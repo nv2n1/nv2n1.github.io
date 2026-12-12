@@ -64,7 +64,7 @@ description: "fundisp – display data in a Funtools data file"
 <p>fundisp &#8211; l &#8220;test1.fits[2:6,2:7]&#8221; bitpix = -32 X Y VAL&#8211; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; -2 2 6.00 3 2 1.00 4 2 1.00 5 2 1.00 6 2 1.00 2 3 1.00 3 3 5.00 4 3 1.00 5 3 1.00 6 3 1.00 2 4 1.00 3 4 1.00 4 4 4.00 5 4 1.00 6 4 1.00 2 5 1.00 3 5 1.00 4 5 1.00 5 5 3.00 6 5 1.00 2 6 1.00 3 6 1.00 4 6 1.00 5 6 1.00 6 6 2.00 2 7 1.00 3 7 1.00 4 7 1.00 5 7 1.00 6 7 1.00</p>
 <p> If the <code>-n</code> (nohead) switch is used, then no header is output for tables. This is useful, for example, when fundisp output is being directed into gnuplot. </p>
 <p> The <code>fundisp</code> program uses a default set of display formats: </p>
-<p>datatype TFORM format&#8211; &#8212; &#8212; &#8212; &#8212; &#8212; &#8211; &#8212; &#8212; &#8212; &#8211;double D &#8220;%21.8f&#8221; float E &#8220;%11.2f&#8221; int J &#8220;%10d&#8221; short I &#8220;%8d&#8221; byte B &#8220;%6d&#8221; string A &#8220;%12.12s&#8221; bits X &#8220;%8x&#8221; logical L &#8220;%1x&#8221;</p>
+<p>datatype TFORM format&#8211; &#8212; &#8212; &#8212; &#8212; &#8212; &#8211; &#8212; &#8212; &#8212; --double D &#8220;%21.8f&#8221; float E &#8220;%11.2f&#8221; int J &#8220;%10d&#8221; short I &#8220;%8d&#8221; byte B &#8220;%6d&#8221; string A &#8220;%12.12s&#8221; bits X &#8220;%8x&#8221; logical L &#8220;%1x&#8221;</p>
 <p> Thus, the default display of 1 double and 2 shorts gives: </p>
 <pre>
   [sh] fundisp snr.ev &quot;time x y&quot;

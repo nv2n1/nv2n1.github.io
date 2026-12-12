@@ -32,7 +32,7 @@ description: "clamdscan – scan files and directories for viruses using Clam An
 <dt><code>-f FILE, --file-list=FILE</code></dt>
 <dd> Scan files listed line by line in FILE.</dd>
 <dt><code>-m, --multiscan</code></dt>
-<dd> In the multiscan mode clamd will attempt to scan the directory contents in parallel using available threads. This option is especially useful on multiprocessor and multi-core systems. If you pass more than one file or directory in the command line, they are put in a queue and sent to clamd individually. This means, that single files are always scanned by a single thread. Similarly, clamdscan will wait for clamd to finish a directory scan (performed in multiscan mode) before sending request to scan another directory. This option can be combined with &#8211;fdpass (see below).</dd>
+<dd> In the multiscan mode clamd will attempt to scan the directory contents in parallel using available threads. This option is especially useful on multiprocessor and multi-core systems. If you pass more than one file or directory in the command line, they are put in a queue and sent to clamd individually. This means, that single files are always scanned by a single thread. Similarly, clamdscan will wait for clamd to finish a directory scan (performed in multiscan mode) before sending request to scan another directory. This option can be combined with --fdpass (see below).</dd>
 <dt><code>-z, --allmatch</code></dt>
 <dd> After a match, continue scanning within the file for additional matches.</dd>
 <dt><code>--remove</code></dt>
@@ -46,7 +46,7 @@ description: "clamdscan – scan files and directories for viruses using Clam An
 <dt><code>--fdpass</code></dt>
 <dd> Pass the file descriptor permissions to clamd. This is useful if clamd is running as a different user as it is faster than streaming the file to clamd. Only available if connected to clamd via local(unix) socket.</dd>
 <dt><code>--stream</code></dt>
-<dd> Forces file streaming to clamd. This is generally not needed as clamdscan detects automatically if streaming is required. This option only exists for debugging and testing purposes, in all other cases &#8211;fdpass is preferred.</dd></dl>
+<dd> Forces file streaming to clamd. This is generally not needed as clamdscan detects automatically if streaming is required. This option only exists for debugging and testing purposes, in all other cases --fdpass is preferred.</dd></dl>
 <h2>EXAMPLES</h2>
 <dl>
 <dt>(0) To scan a one file:</dt>

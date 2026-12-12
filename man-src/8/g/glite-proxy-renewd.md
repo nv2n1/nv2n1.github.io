@@ -14,29 +14,29 @@ description: "glite-proxy-renewd – proxy renewal daemon"
 <p><code>glite-proxy-renewd</code> registers X.509 proxy certificates and periodicaly renews them using a MyProxy repository. </p>
 <h2>Options</h2>
 <dl>
-<dt><code>-A</code><i> DIR</i>, &#8211;VOMSdir <i>DIR</i></dt>
+<dt><code>-A</code><i> DIR</i>, --VOMSdir <i>DIR</i></dt>
 <dd>Renew also VOMS attributes if they are embeded in the renewed proxy. If the option is given, the renewal daemon will retrieve a fresh copy of the VOMS attributes and place it inside the new proxy. </dd>
-<dt><code>-C</code><i> DIR</i>, &#8211;CAdir <i>DIR</i></dt>
+<dt><code>-C</code><i> DIR</i>, --CAdir <i>DIR</i></dt>
 <dd>An alternative directory with trusted root anchors. This option overrides the $X509_USER_DIR environment variable. </dd>
-<dt><code>-c</code><i> NUM</i>, &#8211;condor-limit <i>NUM</i></dt>
+<dt><code>-c</code><i> NUM</i>, --condor-limit <i>NUM</i></dt>
 <dd>Specifies how many <i>NUM</i> seconds before expiration of a proxy should the renewal process be started. It defaults to 1800 seconds. </dd>
-<dt><code>-d</code><i></i>, &#8211;debug</dt>
+<dt><code>-d</code><i></i>, --debug</dt>
 <dd>Don&#8217;t daemonize and start logging to stdout. Increased level of debugging is enabled, too. </dd>
-<dt><code>-G</code><i> FILE</i>, &#8211;voms-config <i>FILE</i></dt>
+<dt><code>-G</code><i> FILE</i>, --voms-config <i>FILE</i></dt>
 <dd>An alternative location of the VOMS configuration. </dd>
-<dt><code>-h</code><i></i>, &#8211;help</dt>
+<dt><code>-h</code><i></i>, --help</dt>
 <dd>Display a list of valid options. </dd>
-<dt><code>-k</code><i> FILE</i>, &#8211;key <i>FILE</i></dt>
+<dt><code>-k</code><i> FILE</i>, --key <i>FILE</i></dt>
 <dd>Get certificate from <i>FILE</i>. This option overrides the $X509_USER_CERT environment variable. </dd>
-<dt><code>-O</code><i></i>, &#8211;order-attributes</dt>
+<dt><code>-O</code><i></i>, --order-attributes</dt>
 <dd>Make sure that the order of renewed VOMS attributes is retained. Enabling this option may cause crashes of old VOMS servers (older than 1.8.12). </dd>
-<dt><code>-r</code><i> DIR</i>, &#8211;repository <i>DIR</i></dt>
+<dt><code>-r</code><i> DIR</i>, --repository <i>DIR</i></dt>
 <dd>All registered proxies and corresponding metadata will be stored in <i>repository</i>. The directory must exist and be writeable by the proxy renewal daemon. </dd>
-<dt><code>-t</code><i> FILE</i>, &#8211;cert <i>FILE</i></dt>
+<dt><code>-t</code><i> FILE</i>, --cert <i>FILE</i></dt>
 <dd>Get private key from <i>FILE</i>. This option overrides the $X509_USER_KEY environment variable. </dd>
-<dt><code>-V</code><i> DIR</i>, &#8211;VOMSdir <i>DIR</i></dt>
+<dt><code>-V</code><i> DIR</i>, --VOMSdir <i>DIR</i></dt>
 <dd>An alternative directory with trusted VOMS certificates </dd>
-<dt><code>-v</code><i></i>, &#8211;version</dt>
+<dt><code>-v</code><i></i>, --version</dt>
 <dd>Display the version of the proxy renewal daemon. </dd>
 </dl>
 <h2>Files</h2>

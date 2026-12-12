@@ -38,7 +38,7 @@ go-md2man -in image_help.1.md -out image_help.1
 <p> <code>prune</code> </p>
 <p> Prune/delete all <code>dangling</code> images, freeing wasted disk space. </p>
 <p> <code>update</code> </p>
-<p> Pulls the latest update of the image from the repository. If a container based on this image exists, the container will continue to use the old image. Use &#8211;force to remove the container. </p>
+<p> Pulls the latest update of the image from the repository. If a container based on this image exists, the container will continue to use the old image. Use --force to remove the container. </p>
 <p> <code>verify</code> </p>
 <p> Checks whether there is a newer image available. If the image differs, it will capture any of its relevant information like version (where applicable).<br/>
 &nbsp;&nbsp;Verify will always attempt to use the&nbsp;<code>Version</code>&nbsp;and&nbsp;<code>Release</code>&nbsp;labels to determine if there is a newer version.&nbsp;&nbsp;If that information is not<br/>
@@ -52,11 +52,11 @@ go-md2man -in image_help.1.md -out image_help.1
 <p> [<code>-f|--force</code>]<br/>
 &nbsp;&nbsp;Force the deletion of specified local images, even if they are in use. </p>
 <p> [<code>--remote</code>]<br/>
-&nbsp;&nbsp;Delete images in remote registry.&nbsp;&nbsp;<i>&#8211;force</i>&nbsp;is not supported with this option. </p>
+&nbsp;&nbsp;Delete images in remote registry.&nbsp;&nbsp;<i>--force</i>&nbsp;is not supported with this option. </p>
 <p> [<code>--storage=[ostree|docker]</code>]<br/>
 &nbsp;&nbsp;Optionally specify the storage from which to delete the image from. Will prompt user to specify if the same image name exists in both ostree and docker, and the user did not specify. </p>
 <h2>Note:</h2>
-<p> Atomic &#8211;assumeyes option can be used </p>
+<p> Atomic --assumeyes option can be used </p>
 <p> [<code>-y|--assumeyes</code>]<br/>
 &nbsp;&nbsp;Delete image(s)&nbsp;without conformation from the user </p>
 <h2>info OPTIONS</h2>
@@ -72,7 +72,7 @@ go-md2man -in image_help.1.md -out image_help.1
 <p> [<code>-a|--all</code>]<br/>
 &nbsp;&nbsp;Show all images, including intermediate images </p>
 <p> [<code>-f|--filter</code>]<br/>
-&nbsp;&nbsp;Filter output based on given filters, example usage:&nbsp;&#8216;&#8211;filter repo=foo&#8217; will list all images that has &quot;foo&quot; as part of their repository name. </p>
+&nbsp;&nbsp;Filter output based on given filters, example usage:&nbsp;&#8216;--filter repo=foo&#8217; will list all images that has &quot;foo&quot; as part of their repository name. </p>
 <p> [<code>-n|--noheading</code>]<br/>
 &nbsp;&nbsp;Do not print heading when listing the images </p>
 <p> [<code>--no-trunc</code>]<br/>

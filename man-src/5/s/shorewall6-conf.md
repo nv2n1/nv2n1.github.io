@@ -369,7 +369,7 @@ net all DROP info</pre>
 <dd>This parameter tells the /sbin/shorewall6 program where to look for Shorewall6 messages when processing the <code>dump</code>, <code>logwatch</code>, <code>show log</code>, and <code>hits</code> commands. If not assigned or if assigned an empty value, /var/log/messages is assumed. Beginning with Shorewall 5.0.10.1, you may specify <code>systemd</code> to use <code>journelctl -r</code> to read the log.</dd></dl>
 <p> <code>LOGFORMAT=</code>[<code>&quot;</code><i>formattemplate</i><code>&quot;</code>]</p>
 <dl>
-<dd>The value of this variable generate the &#8211;log-prefix setting for Shorewall6 logging rules. It contains a &#8220;printf&#8221; formatting template which accepts three arguments (the chain name, logging rule number (optional) and the disposition). To use LOGFORMAT with fireparse, set it as: </dd>
+<dd>The value of this variable generate the --log-prefix setting for Shorewall6 logging rules. It contains a &#8220;printf&#8221; formatting template which accepts three arguments (the chain name, logging rule number (optional) and the disposition). To use LOGFORMAT with fireparse, set it as: </dd>
 <dl>
 <dd>
 <pre> LOGFORMAT=&quot;fp=%s:%d a=%s &quot;</pre>

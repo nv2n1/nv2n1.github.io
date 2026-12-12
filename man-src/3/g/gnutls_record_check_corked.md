@@ -17,7 +17,7 @@ description: "gnutls_record_check_corked – API function"
 <dt>gnutls_session_t session</dt>
 <dd> is a <code>gnutls_session_t</code> structure.</dd></dl>
 <h2>DESCRIPTION</h2>
-<p> This function checks if there pending corked data in the gnutls buffers &#8211;see <code>gnutls_record_cork()</code>.</p>
+<p> This function checks if there pending corked data in the gnutls buffers --see <code>gnutls_record_cork()</code>.</p>
 <h2>RETURNS</h2>
 <p> Returns the size of the corked data or zero.</p>
 <h2>SINCE</h2>

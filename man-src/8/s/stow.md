@@ -27,42 +27,42 @@ description: "stow – software package installation manager"
 <p>The stow directory is assumed to be the value of the <tt>&quot;STOW_DIR&quot;</tt> environment variable or if unset the current directory, and the target directory is assumed to be the parent of the current directory (so it is typical to execute <i>stow</i> from the directory <i>/usr/local/stow</i>). Each <i>package</i> given on the command line is the name of a package in the stow directory (e.g., <i>perl</i>). By default, they are installed into the target directory (but they can be deleted instead using <tt>&quot;-D&quot;</tt>).</p>
 <dl>
 <dt>-n</dt>
-<dt>&#8211;no</dt>
+<dt>--no</dt>
 <dd>Do not perform any operations that modify the filesystem; merely show what would happen.</dd>
 <dt>-d DIR</dt>
-<dt>&#8211;dir=DIR</dt>
+<dt>--dir=DIR</dt>
 <dd>Set the stow directory to <tt>&quot;DIR&quot;</tt> instead of the current directory. This also has the effect of making the default target directory be the parent of <tt>&quot;DIR&quot;</tt>.</dd>
 <dt>-t DIR</dt>
-<dt>&#8211;target=DIR</dt>
+<dt>--target=DIR</dt>
 <dd>Set the target directory to <tt>&quot;DIR&quot;</tt> instead of the parent of the stow directory.</dd>
 <dt>-v</dt>
-<dt>&#8211;verbose[=N]</dt>
+<dt>--verbose[=N]</dt>
 <dd>Send verbose output to standard error describing what Stow is doing. Verbosity levels are 0, 1, 2, 3, and 4; 0 is the default. Using <tt>&quot;-v&quot;</tt> or <tt>&quot;--verbose&quot;</tt> increases the verbosity by one; using `&#8211;verbose=N&#8217; sets it to N.</dd>
 <dt>-S</dt>
-<dt>&#8211;stow</dt>
+<dt>--stow</dt>
 <dd>Stow the packages that follow this option into the target directory. This is the default action and so can be omitted if you are only stowing packages rather than performing a mixture of stow/delete/restow actions.</dd>
 <dt>-D</dt>
-<dt>&#8211;delete</dt>
+<dt>--delete</dt>
 <dd>Unstow the packages that follow this option from the target directory rather than installing them.</dd>
 <dt>-R</dt>
-<dt>&#8211;restow</dt>
+<dt>--restow</dt>
 <dd>Restow packages (first unstow, then stow again). This is useful for pruning obsolete symlinks from the target tree after updating the software in a package.</dd>
-<dt>&#8211;adopt</dt>
+<dt>--adopt</dt>
 <dd><code>Warning!</code> This behaviour is specifically intended to alter the contents of your stow directory. If you do not want that, this option is not for you. </dd>
 <p> When stowing, if a target is encountered which already exists but is a plain file (and hence not owned by any existing stow package), then normally Stow will register this as a conflict and refuse to proceed. This option changes that behaviour so that the file is moved to the same relative place within the package&#8217;s installation image within the stow directory, and then stowing proceeds as before. So effectively, the file becomes adopted by the stow package, without its contents changing.</p>
-<dt>&#8211;no-folding</dt>
+<dt>--no-folding</dt>
 <dd>Disable folding of newly stowed directories when stowing, and refolding of newly foldable directories when unstowing.</dd>
-<dt>&#8211;ignore=REGEX</dt>
+<dt>--ignore=REGEX</dt>
 <dd>Ignore files ending in this Perl regex.</dd>
-<dt>&#8211;defer=REGEX</dt>
+<dt>--defer=REGEX</dt>
 <dd>Don&#8217;t stow files beginning with this Perl regex if the file is already stowed to another package.</dd>
-<dt>&#8211;override=REGEX</dt>
+<dt>--override=REGEX</dt>
 <dd>Force stowing files beginning with this Perl regex if the file is already stowed to another package.</dd>
 <dt>-V</dt>
-<dt>&#8211;version</dt>
+<dt>--version</dt>
 <dd>Show Stow version number, and exit.</dd>
 <dt>-h</dt>
-<dt>&#8211;help</dt>
+<dt>--help</dt>
 <dd>Show Stow command syntax, and exit.</dd></dl>
 <h2>Installing Packages</h2>
 <p>The default action of Stow is to install a package. This means creating symlinks in the target tree that point into the package tree. Stow attempts to do this with as few symlinks as possible; in other words, if Stow can create a single symlink that points to an entire subtree within the package tree, it will choose to do that rather than create a directory in the target tree and populate it with symlinks. </p>

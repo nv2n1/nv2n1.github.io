@@ -45,7 +45,7 @@ description: "fuser – identify processes using files or sockets"
 <dd> Same as <code>-m</code> option, used for POSIX compatibility.</dd>
 <dt><code>-f</code></dt>
 <dd> Silently ignored, used for POSIX compatibility.</dd>
-<dt><code>-k</code>, &#8211;kill</dt>
+<dt><code>-k</code>, --kill</dt>
 <dd> Kill processes accessing the file. Unless changed with <code>--</code><i>SIGNAL/</i>, SIGKILL is sent. An <code>fuser</code> process never kills itself, but may kill other <code>fuser</code> processes. The effective user ID of the process executing <code>fuser</code> is set to its real user ID before attempting to kill.</dd>
 <dt><code>-i</code>, <code>--interactive</code></dt>
 <dd> Ask the user for confirmation before killing a process. This option is silently ignored if <code>-k</code> is not present too.</dd>

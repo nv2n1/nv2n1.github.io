@@ -26,11 +26,11 @@ description: "libinput-debug-events – debug helper for libinput"
 <dt><code>--help</code></dt>
 <dd> Print help</dd>
 <dt><code>--quiet</code></dt>
-<dd> Only print libinput messages, don&#8217;t print anything from this tool. This is useful in combination with &#8211;verbose for internal state debugging.</dd>
+<dd> Only print libinput messages, don&#8217;t print anything from this tool. This is useful in combination with --verbose for internal state debugging.</dd>
 <dt><code>--show-keycodes</code></dt>
 <dd> Key events shown by this tool are partially obfuscated to avoid passwords and other sensitive information showing up in the output. Use the <code>--show-keycodes</code> argument to make all keycodes visible.</dd>
 <dt><code>--udev </code><i>&lt;seat&gt;</i></dt>
-<dd> Use the udev backend to listen for device notifications on the given seat. The default behavior is equivalent to &#8211;udev &quot;seat0&quot;.</dd>
+<dd> Use the udev backend to listen for device notifications on the given seat. The default behavior is equivalent to --udev &quot;seat0&quot;.</dd>
 <dt><code>--verbose</code></dt>
 <dd> Use verbose output</dd></dl>
 <h3>libinput configuration options</h3>

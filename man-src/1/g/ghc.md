@@ -34,11 +34,11 @@ description: "GHC – the Glasgow Haskell Compiler"
 </dl>
 <h2>OPTIONS</h2>
 <h3>Help and verbosity options</h3>
-<p> -? -help -v -v<i>n</i> -V &#8211;supported-extensions or &#8211;supported-languages &#8211;info &#8211;version &#8211;numeric-version &#8211;print-libdir -ferror-spans -H<i>size</i> -Rghc-timing </p>
+<p> -? -help -v -v<i>n</i> -V --supported-extensions or --supported-languages --info --version --numeric-version --print-libdir -ferror-spans -H<i>size</i> -Rghc-timing </p>
 <h3>Which phases to run</h3>
 <p> -E -C -S -c -x <i>suffix</i> </p>
 <h3>Alternative modes of operation</h3>
-<p> &#8211;interactive &#8211;make -e expr -M </p>
+<p> --interactive --make -e expr -M </p>
 <h3>Redirecting output</h3>
 <p> -hcsuf <i>suffix</i> -hidir <i>dir</i> -hisuf <i>suffix</i> -o <i>filename</i> -odir <i>dir</i> -ohi <i>filename</i> -osuf <i>suffix</i> -stubdir <i>dir</i> -dumpdir <i>dir</i> -outputdir <i>dir</i> </p>
 <h3>Keeping intermediate files</h3>
@@ -51,7 +51,7 @@ description: "GHC – the Glasgow Haskell Compiler"
 <h3>Finding imports</h3>
 <p> -i<i>dir1</i>:<i>dir2</i>:&#8230; -i </p>
 <h3>Interface file options</h3>
-<p> -ddump-hi -ddump-hi-diffs -ddump-minimal-imports &#8211;show-iface <i>file</i> </p>
+<p> -ddump-hi -ddump-hi-diffs -ddump-minimal-imports --show-iface <i>file</i> </p>
 <h3>Recompilation checking</h3>
 <p> -fforce-recomp -fno-force-recomp </p>
 <h3>Interactive-mode options</h3>
@@ -77,7 +77,7 @@ description: "GHC – the Glasgow Haskell Compiler"
 <h3>Code generation options</h3>
 <p> -fasm -fllvm -fno-code -fbyte-code -fobject-code </p>
 <h3>Linking options</h3>
-<p> -shared -fPIC -dynamic -dynload -framework <i>name</i> -framework-path <i>name</i> -l<i>lib</i> -L<i>dir</i> -main-is &#8211;mk-dll -no-hs-main -rtsopts, -rtsopts={none,some,all} -with-rtsopts=opts -no-link -split-objs -static -threaded -debug -eventlog -fno-gen-manifest -fno-embed-manifest -fno-shared-implib -dylib-install-name <i>path</i> </p>
+<p> -shared -fPIC -dynamic -dynload -framework <i>name</i> -framework-path <i>name</i> -l<i>lib</i> -L<i>dir</i> -main-is --mk-dll -no-hs-main -rtsopts, -rtsopts={none,some,all} -with-rtsopts=opts -no-link -split-objs -static -threaded -debug -eventlog -fno-gen-manifest -fno-embed-manifest -fno-shared-implib -dylib-install-name <i>path</i> </p>
 <h3>Plugin options</h3>
 <p> -fplugin=<i>module</i> -fplugin-opt=<i>module:args</i> </p>
 <h3>Replacing phases</h3>

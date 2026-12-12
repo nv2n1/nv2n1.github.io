@@ -54,9 +54,9 @@ description: "rx, rb, rz – XMODEM, YMODEM, ZMODEM (Batch) file receive"
 <dt><code>-h, --help</code></dt>
 <dd> give help screen.</dd>
 <dt><code>-m N, --min-bps N</code></dt>
-<dd> Stop transmission if BPS-Rate (Bytes Per Second) falls below N for a certain time (see &#8211;min-bps-time option).</dd>
+<dd> Stop transmission if BPS-Rate (Bytes Per Second) falls below N for a certain time (see --min-bps-time option).</dd>
 <dt><code>-M N, --min-bps-time</code></dt>
-<dd> Used together with &#8211;min-bps. Default is 120 (seconds).</dd>
+<dd> Used together with --min-bps. Default is 120 (seconds).</dd>
 <dt><code>-O, --disable-timeouts</code></dt>
 <dd> Disable read timeout handling code. This makes lrz hang if the sender does not send any more, but increases performance (a bit) and decreases system load (through reducing the number of system calls by about 50 percent). </dd>
 <p> Use this option with care.</p>

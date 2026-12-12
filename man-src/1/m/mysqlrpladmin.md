@@ -44,7 +44,7 @@ description: "mysqlrpladmin – Administration utility for MySQL replication"
 &lt;*login-path*&gt;[:&lt;*port*&gt;][:&lt;*socket*&gt;]
 </code></pre>
 </dd></dl>
-<p> The utility permits users to discover slaves connected to the master. In order to use the discover slaves feature, all slaves must use the &#8211;report-host and &#8211;report-port startup variables to specify the correct hostname and ip port of the slave. If these are missing or report the incorrect information, the slaves health may not be reported correctly or the slave may not be listed at all. The discover slaves feature ignores any slaves it cannot connect to or with the IO thread stopped (i.e. not connected to the master). </p>
+<p> The utility permits users to discover slaves connected to the master. In order to use the discover slaves feature, all slaves must use the --report-host and --report-port startup variables to specify the correct hostname and ip port of the slave. If these are missing or report the incorrect information, the slaves health may not be reported correctly or the slave may not be listed at all. The discover slaves feature ignores any slaves it cannot connect to or with the IO thread stopped (i.e. not connected to the master). </p>
 <p> The utility permits the user to demote a master to a slave during the switchover operation. The <code>--demote-master</code> option tells the utility to, once the new master is established, make the old master a slave of the new master. This permits rotation of the master role among a set of servers. </p>
 <p> The utility permits the user to specify an external script to execute before and after the switchover and failover commands. The user can specify these with the <code>--exec-before</code> and <code>--exec-after</code> options. The return code of the script is used to determine success thus each script must report 0 (success) to be considered successful. If a script returns a value other than 0, the result code is presented in an error message. </p>
 <p> The utility permits the user to log all actions taken during the commands. The <code>--log</code> option requires a valid path and file name of the file to use for logging operations. The log is active only when this option is specified. The option <code>--log-age</code> specifies the age in days that log entries are kept. The default is seven (7) days. Older entries are automatically deleted from the log file (but only if the <code>--log</code> option is specified). </p>
@@ -58,88 +58,88 @@ description: "mysqlrpladmin – Administration utility for MySQL replication"
 OPTIONS </p>
 <p> <code>mysqlrpladmin</code> accepts the following command-line options: </p>
 <dl>
-<dd> &bull; &#8211;help </dd>
+<dd> &bull; --help </dd>
 <p> Display a help message and exit.</dl>
 <dl>
-<dd> &bull; &#8211;candidates=&lt;candidate slave connections&gt; </dd>
+<dd> &bull; --candidates=&lt;candidate slave connections&gt; </dd>
 <p> Connection information for candidate slave servers for failover in the form: &lt;<i>user</i>&gt;[:&lt;<i>passwd</i>&gt;]@&lt;<i>host</i>&gt;[:&lt;<i>port</i>&gt;][:&lt;<i>socket</i>&gt;] or &lt;<i>login-path</i>&gt;[:&lt;<i>port</i>&gt;][:&lt;<i>socket</i>&gt;]. Valid only with failover command. List multiple slaves in comma-separated list.</dl>
 <dl>
-<dd> &bull; &#8211;demote-master </dd>
+<dd> &bull; --demote-master </dd>
 <p> Make master a slave after switchover.</dl>
 <dl>
-<dd> &bull; &#8211;discover-slaves-login=&lt;slave_login&gt; </dd>
-<p> At startup, query master for all registered slaves and use the user name and password specified to connect. Supply the user and password in the form &lt;<i>user</i>&gt;[:&lt;<i>passwd</i>&gt;] or &lt;<i>login-path</i>&gt;. For example, &#8211;discover=joe:secret will use &#8216;joe&#8217; as the user and &#8216;secret&#8217; as the password for each discovered slave.</dl>
+<dd> &bull; --discover-slaves-login=&lt;slave_login&gt; </dd>
+<p> At startup, query master for all registered slaves and use the user name and password specified to connect. Supply the user and password in the form &lt;<i>user</i>&gt;[:&lt;<i>passwd</i>&gt;] or &lt;<i>login-path</i>&gt;. For example, --discover=joe:secret will use &#8216;joe&#8217; as the user and &#8216;secret&#8217; as the password for each discovered slave.</dl>
 <dl>
-<dd> &bull; &#8211;exec-after=&lt;script&gt; </dd>
+<dd> &bull; --exec-after=&lt;script&gt; </dd>
 <p> Name of script to execute after failover or switchover. Script name may include the path.</dl>
 <dl>
-<dd> &bull; &#8211;exec-before=&lt;script&gt; </dd>
+<dd> &bull; --exec-before=&lt;script&gt; </dd>
 <p> Name of script to execute before failover or switchover. Script name may include the path.</dl>
 <dl>
-<dd> &bull; &#8211;force </dd>
+<dd> &bull; --force </dd>
 <p> Ignore prerequisite checks or any inconsistencies found (e.g. errant transactions on the slaves or SQL thread errors) forcing the execution of the specified command. This option need to be used carefully as it will not solve any detected issue, but will only ignore them displaying a warning message.</dl>
 <dl>
-<dd> &bull; &#8211;format=&lt;format&gt;, -f &lt;format&gt; </dd>
+<dd> &bull; --format=&lt;format&gt;, -f &lt;format&gt; </dd>
 <p> Display the replication health output in either grid (default), tab, csv, or vertical format.</dl>
 <dl>
-<dd> &bull; &#8211;log=&lt;log_file&gt; </dd>
+<dd> &bull; --log=&lt;log_file&gt; </dd>
 <p> Specify a log file to use for logging messages</dl>
 <dl>
-<dd> &bull; &#8211;log-age=&lt;days&gt; </dd>
+<dd> &bull; --log-age=&lt;days&gt; </dd>
 <p> Specify maximum age of log entries in days. Entries older than this will be purged on startup. Default = 7 days.</dl>
 <dl>
-<dd> &bull; &#8211;master=&lt;connection&gt; </dd>
+<dd> &bull; --master=&lt;connection&gt; </dd>
 <p> Connection information for the master server in the format: &lt;<i>user</i>&gt;[:&lt;<i>passwd</i>&gt;]@&lt;<i>host</i>&gt;[:&lt;<i>port</i>&gt;][:&lt;<i>socket</i>&gt;] or &lt;<i>login-path</i>&gt;[:&lt;<i>port</i>&gt;][:&lt;<i>socket</i>&gt;].</dl>
 <dl>
-<dd> &bull; &#8211;max-position=&lt;position&gt; </dd>
+<dd> &bull; --max-position=&lt;position&gt; </dd>
 <p> Used to detect slave delay. The maximum difference between the master&#8217;s log position and the slave&#8217;s reported read position of the master. A value greater than this means the slave is too far behind the master. Default = 0.</dl>
 <dl>
-<dd> &bull; &#8211;new-master=&lt;connection&gt; </dd>
+<dd> &bull; --new-master=&lt;connection&gt; </dd>
 <p> Connection information for the slave to be used to replace the master for switchover in the form: &lt;<i>user</i>&gt;[:&lt;<i>passwd</i>&gt;]@&lt;<i>host</i>&gt;[:&lt;<i>port</i>&gt;][:&lt;<i>socket</i>&gt;] or &lt;<i>login-path</i>&gt;[:&lt;<i>port</i>&gt;][:&lt;<i>socket</i>&gt;]. Valid only with switchover command.</dl>
 <dl>
-<dd> &bull; &#8211;no-health </dd>
+<dd> &bull; --no-health </dd>
 <p> Turn off health report after switchover or failover.</dl>
 <dl>
-<dd> &bull; &#8211;ping=&lt;number&gt; </dd>
+<dd> &bull; --ping=&lt;number&gt; </dd>
 <p> Number of ping attempts for detecting downed server. Note: on some platforms this is the same as number of seconds to wait for <i>ping</i> to return. This value is also used to check down status of master. Failover will wait <i>ping</i> seconds to check master response. If no response, failover event occurs.</dl>
 <dl>
-<dd> &bull; &#8211;quiet, -q </dd>
+<dd> &bull; --quiet, -q </dd>
 <p> Turn off all messages for quiet execution.</dl>
 <dl>
-<dd> &bull; &#8211;rpl-user=&lt;replication_user&gt; </dd>
+<dd> &bull; --rpl-user=&lt;replication_user&gt; </dd>
 <p> The user and password for the replication user requirement, in the format: &lt;<i>user</i>&gt;[:&lt;<i>password</i>&gt;] or &lt;<i>login-path</i>&gt;. E.g. rpl:passwd Default = None.</dl>
 <dl>
-<dd> &bull; &#8211;script-threshold=&lt;return_code&gt; </dd>
+<dd> &bull; --script-threshold=&lt;return_code&gt; </dd>
 <p> Value for external scripts to trigger aborting the operation if result is greater than or equal to the threshold. </p>
 <p> Default = None (no threshold checking).</dl>
 <dl>
-<dd> &bull; &#8211;seconds-behind=&lt;seconds&gt; </dd>
+<dd> &bull; --seconds-behind=&lt;seconds&gt; </dd>
 <p> Used to detect slave delay. The maximum number of seconds behind the master permitted before slave is considered behind the master. Default = 0.</dl>
 <dl>
-<dd> &bull; &#8211;slaves=&lt;slave connections&gt; </dd>
+<dd> &bull; --slaves=&lt;slave connections&gt; </dd>
 <p> Connection information for slave servers in the form: &lt;<i>user</i>&gt;[:&lt;<i>passwd</i>&gt;]@&lt;<i>host</i>&gt;[:&lt;<i>port</i>&gt;][:&lt;<i>socket</i>&gt;] or &lt;<i>login-path</i>&gt;[:&lt;<i>port</i>&gt;][:&lt;<i>socket</i>&gt;]. List multiple slaves in comma-separated list. The list will be evaluated literally whereby each server is considered a slave to the master listed regardless if they are a slave of the master.</dl>
 <dl>
-<dd> &bull; &#8211;timeout=&lt;seconds&gt; </dd>
+<dd> &bull; --timeout=&lt;seconds&gt; </dd>
 <p> Maximum timeout in seconds to wait for each replication command to complete. For example, timeout for slave waiting to catch up to master. Default = 300 seconds.</dl>
 <dl>
-<dd> &bull; &#8211;verbose, -v </dd>
+<dd> &bull; --verbose, -v </dd>
 <p> Specify how much information to display. Use this option multiple times to increase the amount of information. For example, <code>-v</code> = verbose, <code>-vv</code> = more verbose, <code>-vvv</code> = debug.</dl>
 <dl>
-<dd> &bull; &#8211;version </dd>
+<dd> &bull; --version </dd>
 <p> Display version information and exit.</dl>
 <p>NOTES </p>
 <p> The login user must have the appropriate permissions to execute <code>SHOW SLAVE STATUS</code>, <code>SHOW MASTER STATUS</code>, and <code>SHOW VARIABLES</code> on the appropriate servers as well as grant the REPLICATE SLAVE privilege. The utility checks permissions for the master, slaves, and candidates at startup. </p>
 <p> Mixing IP and hostnames is not recommended. The replication-specific utilities will attempt to compare hostnames and IP addresses as aliases for checking slave connectivity to the master. However, if your installation does not support reverse name lookup, the comparison could fail. Without the ability to do a reverse name lookup, the replication utilities could report a false negative that the slave is (not) connected to the master. </p>
-<p> For example, if you setup replication using MASTER_HOST=ubuntu.net on the slave and later connect to the slave with mysqlrplcheck and have the master specified as &#8211;master=192.168.0.6 using the valid IP address for ubuntu.net, you must have the ability to do a reverse name lookup to compare the IP (192.168.0.6) and the hostname (ubuntu.net) to determine if they are the same machine. </p>
+<p> For example, if you setup replication using MASTER_HOST=ubuntu.net on the slave and later connect to the slave with mysqlrplcheck and have the master specified as --master=192.168.0.6 using the valid IP address for ubuntu.net, you must have the ability to do a reverse name lookup to compare the IP (192.168.0.6) and the hostname (ubuntu.net) to determine if they are the same machine. </p>
 <p> Similarly, if you use localhost to connect to the master, the health report may not show all of the slaves. It is best to use the actual hostname of the master when connecting or setting up replication. </p>
-<p> If the user does not specify the <code>--rpl-user </code> and the user has specified the switchover or failover command, the utility will check to see if the slaves are using &#8211;master-info-repository=TABLE. If they are not, the utility will stop with an error. </p>
+<p> If the user does not specify the <code>--rpl-user </code> and the user has specified the switchover or failover command, the utility will check to see if the slaves are using --master-info-repository=TABLE. If they are not, the utility will stop with an error. </p>
 <p> All the commands require either the <code>--slaves</code> or <code>--discover-slaves-login</code> option but both cannot be used at the same time. In fact, some commands only allow the use of the <code>--slaves</code> option which is safer to specify the list slaves, because <code>--discover-slaves-login</code> might not provide an up to date list of available slaves. </p>
 <p> The path to the MySQL client tools should be included in the PATH environment variable in order to use the authentication mechanism with login-paths. This will allow the utility to use the my_print_defaults tools which is required to read the login-path values from the login configuration file (.mylogin.cnf).<br/>
 EXAMPLES </p>
 <p> To perform best slave election for a topology with GTID_MODE=ON (server version 5.6.5 or higher) where all slaves are specified with the <code>--slaves</code> option, run the following command.: </p>
 <dl>
 <dd>
-$ mysqlrpladmin&#8211; master = root[at] localhost : 3331 &#8211;slaves = root[at] localhost : 3332, root[at] localhost : 3333, root[at] localhost : 3334 elect<br/>
+$ mysqlrpladmin&#8211; master = root[at] localhost : 3331 --slaves = root[at] localhost : 3332, root[at] localhost : 3333, root[at] localhost : 3334 elect<br/>
 #Electing candidate slave from known slaves.<br/>
 #Best slave found is located on localhost : 3332.<br/>
 #&#8230; done.
@@ -147,7 +147,7 @@ $ mysqlrpladmin&#8211; master = root[at] localhost : 3331 &#8211;slaves = root[a
 <p> To perform best slave election supplying a candidate list, use the following command.: </p>
 <dl>
 <dd>
-$ mysqlrpladmin&#8211; master = root[at] localhost : 3331 &#8211;slaves = root[at] localhost : 3332, root[at] localhost : 3333, root[at] localhost : 3334 &#8211;candidates = root[at] localhost : 3333, root[at] localhost : 3334 elect<br/>
+$ mysqlrpladmin&#8211; master = root[at] localhost : 3331 --slaves = root[at] localhost : 3332, root[at] localhost : 3333, root[at] localhost : 3334 --candidates = root[at] localhost : 3333, root[at] localhost : 3334 elect<br/>
 #Electing candidate slave from candidate list then slaves list.<br/>
 #Best slave found is located on localhost : 3332.<br/>
 #&#8230; done.
@@ -155,7 +155,7 @@ $ mysqlrpladmin&#8211; master = root[at] localhost : 3331 &#8211;slaves = root[a
 <p> To perform failover after a master has failed, use the following command.: </p>
 <dl>
 <dd>
-$ mysqlrpladmin&#8211; slaves = root[at] localhost : 3332, root[at] localhost : 3333, root[at] localhost : 3334 &#8211;candidates = root[at] localhost : 3333, root[at] localhost : 3334 failover<br/>
+$ mysqlrpladmin&#8211; slaves = root[at] localhost : 3332, root[at] localhost : 3333, root[at] localhost : 3334 --candidates = root[at] localhost : 3333, root[at] localhost : 3334 failover<br/>
 #Performing failover.<br/>
 #Candidate slave localhost : 3333 will become the new master.<br/>
 #Preparing candidate for failover.<br/>
@@ -172,7 +172,7 @@ $ mysqlrpladmin&#8211; slaves = root[at] localhost : 3332, root[at] localhost : 
 <p> To see the replication health of a topology with GTID_MODE=ON (server version 5.6.5 or higher) and discover all slaves attached to the master, run the following command. We use the result of the failover command above.: </p>
 <dl>
 <dd>
-$ mysqlrpladmin&#8211; master = root[at] localhost : 3333 &#8211;slaves = root[at] localhost : 3332, root[at] localhost : 3334 health<br/>
+$ mysqlrpladmin&#8211; master = root[at] localhost : 3333 --slaves = root[at] localhost : 3332, root[at] localhost : 3334 health<br/>
 #Getting health for master : localhost : 3333.<br/>
 #<br/>
 #Replication Topology Health:<br/>
@@ -187,7 +187,7 @@ $ mysqlrpladmin&#8211; master = root[at] localhost : 3333 &#8211;slaves = root[a
 <p> To view a detailed replication health report but with all of the replication health checks revealed, use the <code>--verbose</code> option as shown below. In this example, we use vertical format to make viewing easier.: </p>
 <dl>
 <dd>
-$ mysqlrpladmin&#8211; master = root[at] localhost : 3331 &#8211;slaves = root[at] localhost : 3332, root[at] localhost : 3333, root[at] localhost : 3334 &#8211;verbose health<br/>
+$ mysqlrpladmin&#8211; master = root[at] localhost : 3331 --slaves = root[at] localhost : 3332, root[at] localhost : 3333, root[at] localhost : 3334 --verbose health<br/>
 #Getting health for master : localhost : 3331.<br/>
 #Attempting to contact localhost&#8230; Success<br/>
 #Attempting to contact localhost&#8230; Success<br/>
@@ -203,7 +203,7 @@ $ mysqlrpladmin&#8211; master = root[at] localhost : 3331 &#8211;slaves = root[a
 <p> To run the same failover command above, but specify a log file, use the following command.: </p>
 <dl>
 <dd>
-$ mysqlrpladmin&#8211; slaves = root[at] localhost : 3332, root[at] localhost : 3333, root[at] localhost : 3334 &#8211;candidates = root[at] localhost : 3333, root[at] localhost : 3334 &#8211;log = test_log.txt failover<br/>
+$ mysqlrpladmin&#8211; slaves = root[at] localhost : 3332, root[at] localhost : 3333, root[at] localhost : 3334 --candidates = root[at] localhost : 3333, root[at] localhost : 3334 --log = test_log.txt failover<br/>
 #Performing failover.<br/>
 #Candidate slave localhost : 3333 will become the new master.<br/>
 #Preparing candidate for failover.<br/>
@@ -239,7 +239,7 @@ $ mysqlrpladmin&#8211; slaves = root[at] localhost : 3332, root[at] localhost : 
 <p> To perform switchover and demote the current master to a slave, use the following command.: </p>
 <dl>
 <dd>
-$ mysqlrpladmin&#8211; master = root[at] localhost : 3331 &#8211;slaves = root[at] localhost : 3332, root[at] localhost : 3333, root[at] localhost : 3334 &#8211;new &#8211; master = root[at] localhost : 3332 &#8211;demote &#8211; master switchover<br/>
+$ mysqlrpladmin&#8211; master = root[at] localhost : 3331 --slaves = root[at] localhost : 3332, root[at] localhost : 3333, root[at] localhost : 3334 --new &#8211; master = root[at] localhost : 3332 --demote &#8211; master switchover<br/>
 #Performing switchover from master at localhost : 3331 to slave at localhost : 3332.<br/>
 #Checking candidate slave prerequisites.<br/>
 #Waiting for slaves to catch up to old master.<br/>

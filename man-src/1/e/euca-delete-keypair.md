@@ -10,10 +10,10 @@ description: "euca-delete-keypair – Delete a key pair"
 
 <p> euca-delete-keypair &#8211; Delete a key pair</p>
 <h2>SYNOPSIS</h2>
-<p> euca-delete-keypair [&#8211;show-empty-fields] [-U URL]</p>
+<p> euca-delete-keypair [--show-empty-fields] [-U URL]</p>
 <dl>
-<dt>[&#8211;region USER [at] REGION] [-I KEY_ID] [-S KEY]</dt>
-<dd> [&#8211;security-token TOKEN] [&#8211;debug] [&#8211;debugger] [&#8211;version] [-h] KEYPAIR</dd></dl>
+<dt>[--region USER [at] REGION] [-I KEY_ID] [-S KEY]</dt>
+<dd> [--security-token TOKEN] [--debug] [--debugger] [--version] [-h] KEYPAIR</dd></dl>
 <h2>DESCRIPTION</h2>
 <p> Delete a key pair</p>
 <h3>positional arguments:</h3>

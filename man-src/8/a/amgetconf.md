@@ -10,14 +10,14 @@ description: "amgetconf – look up configuration parameters and manipulate debu
 <p>amgetconf &#8211; look up configuration parameters and manipulate debug logs</p>
 <h2>Synopsis</h2>
 <dl>
-<dt> <code>amgetconf</code> [<i>-l|&#8211;list</i>] [<i>&#8211;client</i>] [<i>&#8211;execute-where client|server</i>] [<code>-o</code>&nbsp;<i>configoption</i>&#8230;] [<i>config</i>] <i>parameter</i></dt></dl>
+<dt> <code>amgetconf</code> [<i>-l|&#8211;list</i>] [<i>--client</i>] [<i>--execute-where client|server</i>] [<code>-o</code>&nbsp;<i>configoption</i>&#8230;] [<i>config</i>] <i>parameter</i></dt></dl>
 <h2>Description</h2>
 <p><code>Amgetconf</code></p>
 <dd>has three main jobs: to fetch configuration information from the Amanda configuration; to fetch build-time configuration values; and to open and close debug logs for shell scripts. Each is treated in its own subsection, below. If <i>config</i> is not specified, <code>amgetconf</code> assumes it is being run from the configuration directory and that <i>amanda.conf</i> is present. The order of options and arguments does not matter. <i>parameter</i> is always case-insensitive, and &#8216;-&#8216; and &#8216;_&#8217; are treated as identical, just as in <code><a href="/docs/linux/man/5-amanda-conf/">amanda.conf</a></code>(5). See the &quot;<code>CONFIGURATION OVERRIDE</code>&quot; section in <code><a href="/docs/linux/man/8-amanda/">amanda</a></code>(8) for information on the -o option.</dd>
 <h3>Amanda Configuration</h3>
-<p>If <i>parameter</i> is a configuration keyword (from <code><a href="/docs/linux/man/5-amanda-conf/">amanda.conf</a></code>(5)), then amgetconf will return the corresponding value. For keywords which can take multiple values, amgetconf will return all values, one on each line. Values in configuration subsections are specified with parameters of the form TYPE:NAME:PARAMETER, where TYPE is the subsection type (one of dumptype, tapetype, interface, holdingdisk, application-tool, or script-tool; NAME is the name of the subsection (e.g., user-tar), and PARAMETER is the name of the disired parameter within that subsection. The &#8211;list option lists the subsections of a certain type, where the type is givein as the parameter. The &#8211;client option is equivalent to &#8211;execute-where server (below). The &#8211;execute-where option tells amgetconf whether to operate on the client or the server; the server is the default.</p>
+<p>If <i>parameter</i> is a configuration keyword (from <code><a href="/docs/linux/man/5-amanda-conf/">amanda.conf</a></code>(5)), then amgetconf will return the corresponding value. For keywords which can take multiple values, amgetconf will return all values, one on each line. Values in configuration subsections are specified with parameters of the form TYPE:NAME:PARAMETER, where TYPE is the subsection type (one of dumptype, tapetype, interface, holdingdisk, application-tool, or script-tool; NAME is the name of the subsection (e.g., user-tar), and PARAMETER is the name of the disired parameter within that subsection. The --list option lists the subsections of a certain type, where the type is givein as the parameter. The --client option is equivalent to --execute-where server (below). The --execute-where option tells amgetconf whether to operate on the client or the server; the server is the default.</p>
 <h3>Build Configuration</h3>
-<p>If <i>parameter</i> begins with build., then the following name is a build environment variable. Variables without a value (e.g. XFSDUMP on a system that does not support that type of file system) will not report an error and will return an empty string as the value. Some boolean variables (e.g. <i>USE_AMANDAHOSTS</i>) will return 1 if the flag is set or an empty string if it is not, while others return yes or no, as indicated below (the difference is historical). Combining the &#8211;list option with the parameter build will enumerate all available build parameters. <code>Build Parameters</code> bindir, sbindir, libexecdir, mandir</p>
+<p>If <i>parameter</i> begins with build., then the following name is a build environment variable. Variables without a value (e.g. XFSDUMP on a system that does not support that type of file system) will not report an error and will return an empty string as the value. Some boolean variables (e.g. <i>USE_AMANDAHOSTS</i>) will return 1 if the flag is set or an empty string if it is not, while others return yes or no, as indicated below (the difference is historical). Combining the --list option with the parameter build will enumerate all available build parameters. <code>Build Parameters</code> bindir, sbindir, libexecdir, mandir</p>
 <dl>
 <dd>Install directories</dd></dl>
 <p> AMANDA_TMPDIR, CONFIG_DIR, AMANDA_DBGDIR, GNUTAR_LISTED_INCREMENTAL_DIR</p>
@@ -52,7 +52,7 @@ description: "amgetconf – look up configuration parameters and manipulate debu
 <dd>Default values for configuration parameters</dd></dl>
 <p> CLIENT_LOGIN</p>
 <dl>
-<dd>Userid under which the client runs (from &#8211;with-user).</dd></dl>
+<dd>Userid under which the client runs (from --with-user).</dd></dl>
 <p> USE_RUNDUMP</p>
 <dl>
 <dd>Should Amanda use the rundump wrapper? (empty or 1)</dd></dl>

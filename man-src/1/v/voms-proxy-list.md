@@ -28,7 +28,7 @@ description: "voms-proxy-list – Shows a list of all availabel attributes from 
 <p> <code>-certdir</code> <i>certdir</i> Non standard location where the trusted CAs certificates are kept. </p>
 <p> <code>-out</code> <i>proxyfile</i> Location of new proxy cert </p>
 <p> <code>-voms</code> <i>voms</i> Specifies the VOMS server to contact using the nickname voms. </p>
-<p> Example : voms-proxy-list &#8211;voms myVO </p>
+<p> Example : voms-proxy-list --voms myVO </p>
 <p> <code>-conf</code> <i>file</i> Read options from file. </p>
 <p> <code>-confile</code> <i>file</i> </p>
 <p> <code>-userconf</code> <i>file</i> </p>

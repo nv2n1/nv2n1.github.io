@@ -19,7 +19,7 @@ description: "cjdroute — Cjdns packet switch"
 <dt>&bull;</dt>
 <dd> <code>--help</code>: Print usage summary.</dd>
 <dt>&bull;</dt>
-<dd> <code>--genconf</code> [&#8211;no-eth]: Generate a configuration file, write it to stdout. If &#8211;no-eth is specified then ethernet beaconing will be disabled.</dd>
+<dd> <code>--genconf</code> [--no-eth]: Generate a configuration file, write it to stdout. If --no-eth is specified then ethernet beaconing will be disabled.</dd>
 <dt>&bull;</dt>
 <dd> <code>--bench</code>: Run some cryptography performance benchmarks.</dd>
 <dt>&bull;</dt>
@@ -37,7 +37,7 @@ description: "cjdroute — Cjdns packet switch"
 <dt>&bull;</dt>
 <dd> Step 1: Generate a new configuration file if one doesn&#8217;t already exist.</dd>
 <dd>
-&nbsp;&nbsp;cjdroute &#8211;genconf&nbsp;&gt;&nbsp;/etc/cjdroute.conf</dd>
+&nbsp;&nbsp;cjdroute --genconf&nbsp;&gt;&nbsp;/etc/cjdroute.conf</dd>
 <dd> You can also simply:</dd>
 <dd>
 &nbsp;&nbsp;systemctl start cjdns</dd>
@@ -66,7 +66,7 @@ description: "cjdroute — Cjdns packet switch"
 <dt>&bull;</dt>
 <dd> <code>--help</code>: Print usage summary.</dd>
 <dt>&bull;</dt>
-<dd> <code>--genconf</code> [&#8211;no-eth]: Generate a configuration file, write it to stdout. If &#8211;no-eth is specified then ethernet beaconing will be disabled.</dd>
+<dd> <code>--genconf</code> [--no-eth]: Generate a configuration file, write it to stdout. If --no-eth is specified then ethernet beaconing will be disabled.</dd>
 <dt>&bull;</dt>
 <dd> <code>--bench</code>: Run some cryptography performance benchmarks.</dd>
 <dt>&bull;</dt>
@@ -84,7 +84,7 @@ description: "cjdroute — Cjdns packet switch"
 <dt>&bull;</dt>
 <dd> Step 1: Generate a new configuration file if one doesn&#8217;t already exist.</dd>
 <dd>
-&nbsp;&nbsp;cjdroute &#8211;genconf&nbsp;&gt;&nbsp;/etc/cjdroute.conf</dd>
+&nbsp;&nbsp;cjdroute --genconf&nbsp;&gt;&nbsp;/etc/cjdroute.conf</dd>
 <dd> You can also simply:</dd>
 <dd>
 &nbsp;&nbsp;systemctl start cjdns</dd>

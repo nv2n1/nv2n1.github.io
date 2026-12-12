@@ -19,7 +19,7 @@ description: "update-texmf – shell script to generate /etc/texmf/texmf.cnf"
 <dt><code>-v, --verbose</code></dt>
 <dd>Show verbose messages.</dd>
 <dt><code>-d, --debug</code></dt>
-<dd>Show debugging information, and don&#8217;t delete temporary files. Implies &#8211;verbose.</dd>
+<dd>Show debugging information, and don&#8217;t delete temporary files. Implies --verbose.</dd>
 <dt><code>-o, --output FILE</code></dt>
 <dd>Generate output in FILE instead of /etc/texmf/web2c/texmf.cnf.</dd></dl>
 <h2>See Also</h2>

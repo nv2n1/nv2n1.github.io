@@ -52,7 +52,7 @@ description: "cxxtestgen – performs test discovery to create a CxxTest test ru
 <dd> Create a test runner using the XUnitPrinter class.</dd></dl>
 <p> <code>--xunit-file</code></p>
 <dl>
-<dd> The file to which the XML summary is written for test runners using the XUnitPrinter class. The default XML filename is TEST-&lt;world&gt;.xml, where &lt;world&gt; is the value of the &#8211;world option. (default: cxxtest)</dd></dl>
+<dd> The file to which the XML summary is written for test runners using the XUnitPrinter class. The default XML filename is TEST-&lt;world&gt;.xml, where &lt;world&gt; is the value of the --world option. (default: cxxtest)</dd></dl>
 <p> <code>--have-std</code></p>
 <dl>
 <dd> Use the standard library (even if not found in tests).</dd></dl>

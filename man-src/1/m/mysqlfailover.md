@@ -29,7 +29,7 @@ description: "mysqlfailover – Automatic replication failover"
 &lt;*login-path*&gt;[:&lt;*port*&gt;][:&lt;*socket*&gt;]
 </code></pre>
 </dd></dl>
-<p> The utility permits users to discover slaves connected to the master. In order to use the discover slaves feature, all slaves must use the &#8211;report-host and &#8211;report-port startup variables to specify the correct hostname and ip port of the slave. If these are missing or report the incorrect information, the slaves health may not be reported correctly or the slave may not be listed at all. The discover slaves feature ignores any slaves it cannot connect to. </p>
+<p> The utility permits users to discover slaves connected to the master. In order to use the discover slaves feature, all slaves must use the --report-host and --report-port startup variables to specify the correct hostname and ip port of the slave. If these are missing or report the incorrect information, the slaves health may not be reported correctly or the slave may not be listed at all. The discover slaves feature ignores any slaves it cannot connect to. </p>
 <p> The discover slaves feature is run automatically on each interval. </p>
 <p> The utility permits the user to specify an external script to execute before and after the switchover and failover commands. The user can specify these with the <code>--exec-before</code> and <code>--exec-after</code> options. The return code of the script is used to determine success thus each script must report 0 (success) to be considered successful. If a script returns a value other than 0, the result code is presented in an error message. </p>
 <p> The utility also permits the user to specify a script to be used for detecting a downed master or an application-level event to trigger failover. This can be specified using the <code>--exec-fail-check</code> option. The return code for the script is used to invoke failover. A return code of 0 indicates failover should not take place. A return code other than 0 indicates failover should take place. This is checked at the start of each interval if a script is supplied. The timeout option is not used in this case and the script is run once at the start of each interval. </p>
@@ -80,61 +80,61 @@ description: "mysqlfailover – Automatic replication failover"
 <p>OPTIONS </p>
 <p> <code>mysqlfailover</code> accepts the following command-line options: </p>
 <dl>
-<dd> &bull; &#8211;help </dd>
+<dd> &bull; --help </dd>
 <p> Display a help message and exit.</dl>
 <dl>
-<dd> &bull; &#8211;candidates=&lt;candidate slave connections&gt; </dd>
+<dd> &bull; --candidates=&lt;candidate slave connections&gt; </dd>
 <p> Connection information for candidate slave servers for failover in the form: &lt;<i>user</i>&gt;[:&lt;<i>passwd</i>&gt;]@&lt;<i>host</i>&gt;[:&lt;<i>port</i>&gt;][:&lt;<i>socket</i>&gt;] or &lt;<i>login-path</i>&gt;[:&lt;<i>port</i>&gt;][:&lt;<i>socket</i>&gt;]. Valid only with failover command. List multiple slaves in comma-separated list.</dl>
 <dl>
-<dd> &bull; &#8211;daemon=&lt;command&gt; </dd>
+<dd> &bull; --daemon=&lt;command&gt; </dd>
 <p> Run as a daemon. It can be <code>start</code> (start daemon), <code>stop</code> (stop daemon), <code>restart</code> (stop then start the daemon) or <code>nodetach</code> (start but do not detach the process). This option is only available for POSIX systems.</dl>
 <dl>
-<dd> &bull; &#8211;discover-slaves-login=&lt;user:password&gt; </dd>
-<p> At startup, query master for all registered slaves and use the user name and password specified to connect. Supply the user and password in the form &lt;<i>user</i>&gt;[:&lt;<i>passwd</i>&gt;] or &lt;<i>login-path</i>&gt;. For example, &#8211;discover=joe:secret will use &#8216;joe&#8217; as the user and &#8216;secret&#8217; as the password for each discovered slave.</dl>
+<dd> &bull; --discover-slaves-login=&lt;user:password&gt; </dd>
+<p> At startup, query master for all registered slaves and use the user name and password specified to connect. Supply the user and password in the form &lt;<i>user</i>&gt;[:&lt;<i>passwd</i>&gt;] or &lt;<i>login-path</i>&gt;. For example, --discover=joe:secret will use &#8216;joe&#8217; as the user and &#8216;secret&#8217; as the password for each discovered slave.</dl>
 <dl>
-<dd> &bull; &#8211;exec-after=&lt;script&gt; </dd>
+<dd> &bull; --exec-after=&lt;script&gt; </dd>
 <p> Name of script to execute after failover or switchover. Script name may include the path.</dl>
 <dl>
-<dd> &bull; &#8211;exec-before=&lt;script&gt; </dd>
+<dd> &bull; --exec-before=&lt;script&gt; </dd>
 <p> Name of script to execute before failover or switchover. Script name may include the path.</dl>
 <dl>
-<dd> &bull; &#8211;exec-fail-check=&lt;script&gt; </dd>
+<dd> &bull; --exec-fail-check=&lt;script&gt; </dd>
 <p> Name of script to execute on each interval to invoke failover.</dl>
 <dl>
-<dd> &bull; &#8211;exec-post-failover=&lt;script&gt; </dd>
+<dd> &bull; --exec-post-failover=&lt;script&gt; </dd>
 <p> Name of script to execute after failover is complete and the utility has refreshed the health report.</dl>
 <dl>
-<dd> &bull; &#8211;failover-mode=&lt;mode&gt;, -f &lt;mode&gt; </dd>
+<dd> &bull; --failover-mode=&lt;mode&gt;, -f &lt;mode&gt; </dd>
 <p> Action to take when the master fails. &#8216;auto&#8217; = automatically fail to best slave, &#8216;elect&#8217; = fail to candidate list or if no candidate meets criteria fail, &#8216;fail&#8217; = take no action and stop when master fails. Default = &#8216;auto&#8217;.</dl>
 <dl>
-<dd> &bull; &#8211;force </dd>
+<dd> &bull; --force </dd>
 <p> Override the registration check on master for multiple instances of the console monitoring the same master. See notes.</dl>
 <dl>
-<dd> &bull; &#8211;interval=&lt;seconds&gt;, -i &lt;seconds&gt; </dd>
+<dd> &bull; --interval=&lt;seconds&gt;, -i &lt;seconds&gt; </dd>
 <p> Interval in seconds for polling the master for failure and reporting health. Default = 15 seconds. Minimum is 5 seconds.</dl>
 <dl>
-<dd> &bull; &#8211;log=&lt;log_file&gt; </dd>
+<dd> &bull; --log=&lt;log_file&gt; </dd>
 <p> Specify a log file to use for logging messages</dl>
 <dl>
-<dd> &bull; &#8211;log-age=&lt;days&gt; </dd>
+<dd> &bull; --log-age=&lt;days&gt; </dd>
 <p> Specify maximum age of log entries in days. Entries older than this will be purged on startup. Default = 7 days.</dl>
 <dl>
-<dd> &bull; &#8211;master=&lt;connection&gt; </dd>
+<dd> &bull; --master=&lt;connection&gt; </dd>
 <p> Connection information for the master server in the format: &lt;<i>user</i>&gt;[:&lt;<i>passwd</i>&gt;]@&lt;<i>host</i>&gt;[:&lt;<i>port</i>&gt;][:&lt;<i>socket</i>&gt;] or &lt;<i>login-path</i>&gt;[:&lt;<i>port</i>&gt;][:&lt;<i>socket</i>&gt;].</dl>
 <dl>
-<dd> &bull; &#8211;max-position=&lt;position&gt; </dd>
+<dd> &bull; --max-position=&lt;position&gt; </dd>
 <p> Used to detect slave delay. The maximum difference between the master&#8217;s log position and the slave&#8217;s reported read position of the master. A value greater than this means the slave is too far behind the master. Default = 0.</dl>
 <dl>
-<dd> &bull; &#8211;pedantic, -p </dd>
+<dd> &bull; --pedantic, -p </dd>
 <p> Used to stop failover if some inconsistencies are found (e.g. errant transactions on slaves or SQL thread errors) during servers checks. By default, the utility will only issue warnings if issues are found when checking slaves status during failover and will continue its execution unless this option is specified.</dl>
 <dl>
-<dd> &bull; &#8211;pidfile=&lt;pidfile&gt; </dd>
+<dd> &bull; --pidfile=&lt;pidfile&gt; </dd>
 <p> Pidfile for running mysqlfailover as a daemon. This file contains the PID (process identifier), that uniquely identify a process. It is needed to identify and control the process forked by mysqlfailover.</dl>
 <dl>
-<dd> &bull; &#8211;ping=&lt;number&gt; </dd>
+<dd> &bull; --ping=&lt;number&gt; </dd>
 <p> Number of ping attempts for detecting downed server. Note: on some platforms this is the same as number of seconds to wait for ping to return. Default is 3 seconds.</dl>
 <dl>
-<dd> &bull; &#8211;report-values=&lt;report_values&gt; </dd>
+<dd> &bull; --report-values=&lt;report_values&gt; </dd>
 <p> Report values used in mysqlfailover running as a daemon. It can be health, gtid or uuid. Multiple values can be used separated by commas. </p>
 <dl>
 <dd> &bull; health </dd>
@@ -147,37 +147,37 @@ description: "mysqlfailover – Automatic replication failover"
 <p> Display universally unique identifiers (UUIDs) for all servers.</dl>
 <p> Default = health.</dl>
 <dl>
-<dd> &bull; &#8211;rpl-user=:&lt;replication_user&gt; </dd>
+<dd> &bull; --rpl-user=:&lt;replication_user&gt; </dd>
 <p> The user and password for the replication user requirement , in the form: &lt;<i>user</i>&gt;[:&lt;<i>password</i>&gt;] or &lt;<i>login-path</i>&gt;. E.g. rpl:passwd </p>
 <p> Default = None.</dl>
 <dl>
-<dd> &bull; &#8211;script-threshold=&lt;return_code&gt; </dd>
+<dd> &bull; --script-threshold=&lt;return_code&gt; </dd>
 <p> Value for external scripts to trigger aborting the operation if result is greater than or equal to the threshold. </p>
 <p> Default = None (no threshold checking).</dl>
 <dl>
-<dd> &bull; &#8211;seconds-behind=&lt;seconds&gt; </dd>
+<dd> &bull; --seconds-behind=&lt;seconds&gt; </dd>
 <p> Used to detect slave delay. The maximum number of seconds behind the master permitted before slave is considered behind the master. Default = 0.</dl>
 <dl>
-<dd> &bull; &#8211;slaves=&lt;slave connections&gt; </dd>
+<dd> &bull; --slaves=&lt;slave connections&gt; </dd>
 <p> Connection information for slave servers in the form: &lt;<i>user</i>&gt;[:&lt;<i>passwd</i>&gt;]@&lt;<i>host</i>&gt;[:&lt;<i>port</i>&gt;][:&lt;<i>socket</i>&gt;] or &lt;<i>login-path</i>&gt;[:&lt;<i>port</i>&gt;][:&lt;<i>socket</i>&gt;]. List multiple slaves in comma-separated list. The list will be evaluated literally whereby each server is considered a slave to the master listed regardless if they are a slave of the master.</dl>
 <dl>
-<dd> &bull; &#8211;timeout=&lt;seconds&gt; </dd>
+<dd> &bull; --timeout=&lt;seconds&gt; </dd>
 <p> Maximum timeout in seconds to wait for each replication command to complete. For example, timeout for slave waiting to catch up to master. </p>
 <p> Default = 3.</dl>
 <dl>
-<dd> &bull; &#8211;verbose, -v </dd>
+<dd> &bull; --verbose, -v </dd>
 <p> Specify how much information to display. Use this option multiple times to increase the amount of information. For example, <code>-v</code> = verbose, <code>-vv</code> = more verbose, <code>-vvv</code> = debug.</dl>
 <dl>
-<dd> &bull; &#8211;version </dd>
+<dd> &bull; --version </dd>
 <p> Display version information and exit.</dl>
 <p>NOTES </p>
 <p> The login user must have the appropriate permissions to execute <code>SHOW SLAVE STATUS</code>, <code>SHOW MASTER STATUS</code>, and <code>SHOW VARIABLES</code> on the appropriate servers as well as grant the REPLICATE SLAVE privilege. Different permission are required by the failover utility to run successfully for master and slaves. In particular, users connectioned to slaves and candidates require <code>SUPER</code>, <code>GRANT OPTION</code>, <code>REPLICATION SLAVE</code>, and <code>RELOAD</code> privileges. </p>
 <p> In addition, the user connected to the master requires <code>DROP</code>, <code>CREATE</code>, <code>INSERT</code> and <code>SELECT</code> privileges to register the failover console. The utility checks permissions for the master, slaves, and candidates at startup. </p>
 <p> At startup, the console will attempt to register itself with the master. If another console is already registered, and the failover mode is auto or elect, the console will be blocked from running failover. When a console quits, it deregisters itself from the master. If this process is broken, the user may override the registration check by using the <code>--force</code> option. </p>
 <p> Mixing IP and hostnames is not recommended. The replication-specific utilities will attempt to compare hostnames and IP addresses as aliases for checking slave connectivity to the master. However, if your installation does not support reverse name lookup, the comparison could fail. Without the ability to do a reverse name lookup, the replication utilities could report a false negative that the slave is (not) connected to the master. </p>
-<p> For example, if you setup replication using MASTER_HOST=ubuntu.net on the slave and later connect to the slave with mysqlrplcheck and have the master specified as &#8211;master=192.168.0.6 using the valid IP address for ubuntu.net, you must have the ability to do a reverse name lookup to compare the IP (192.168.0.6) and the hostname (ubuntu.net) to determine if they are the same machine. </p>
+<p> For example, if you setup replication using MASTER_HOST=ubuntu.net on the slave and later connect to the slave with mysqlrplcheck and have the master specified as --master=192.168.0.6 using the valid IP address for ubuntu.net, you must have the ability to do a reverse name lookup to compare the IP (192.168.0.6) and the hostname (ubuntu.net) to determine if they are the same machine. </p>
 <p> Similarly, in order to avoid issues mixing local IP &#8216;127.0.0.1&#8217; with &#8216;localhost&#8217;, all the addresses &#8216;127.0.0.1&#8217; will be internally converted to &#8216;localhost&#8217; by the utility. Nevertheless, It is best to use the actual hostname of the master when connecting or setting up replication. </p>
-<p> The utility will check to see if the slaves are using the option &#8211;master-info-repository=TABLE. If they are not, the utility will stop with an error. </p>
+<p> The utility will check to see if the slaves are using the option --master-info-repository=TABLE. If they are not, the utility will stop with an error. </p>
 <p> The path to the MySQL client tools should be included in the PATH environment variable in order to use the authentication mechanism with login-paths. This will allow the utility to use the my_print_defaults tools which is required to read the login-path values from the login configuration file (.mylogin.cnf). </p>
 <p> The console creates a special table in the mysql database that is used to keep track of which instance is communicating with the master. If you use the <code>--force</code> option, the console will remove the rows in this table. The table is constructed with: </p>
 <dl>
@@ -200,9 +200,9 @@ EXAMPLES </p>
 <p> The default interface will display the replication health report like the following. In this example the log file is enabled. A sample startup command is shown below: </p>
 <dl>
 <dd>
-$ mysqlfailover&#8211; master = root[at] localhost : 3331 &#8211;discover &#8211; slaves &#8211; login = root&#8211; log = log.txt<br/>
+$ mysqlfailover&#8211; master = root[at] localhost : 3331 --discover &#8211; slaves &#8211; login = root&#8211; log = log.txt<br/>
                                                                                                     MySQL Replication Monitor and Failover Utility<br/>
-                                                                                                        Failover Mode = auto Next Interval = Mon Mar 19 15 : 56 : 03 2012 Master Information&#8211; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8211;Binary Log File Position Binlog_Do_DB Binlog_Ignore_DB<br/>
+                                                                                                        Failover Mode = auto Next Interval = Mon Mar 19 15 : 56 : 03 2012 Master Information&#8211; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; --Binary Log File Position Binlog_Do_DB Binlog_Ignore_DB<br/>
                                                                                                                                                      mysql &#8211;<br/>
                                                                                                                                                  bin .000001 571 GTID Executed Set 2A67DE00 &#8211; 2DA1 &#8211; 11E2 &#8211; A711 &#8211; 00764F2BE90F : 1 &#8211; 7 [&#8230;] Replication Health Status + &#8212; &#8212; &#8212; &#8212; &#8212; &#8211;+&#8211; &#8212; &#8212; -+&#8211; &#8212; &#8212; &#8212; -+&#8211; &#8212; &#8212; &#8211;+&#8211; &#8212; &#8212; &#8212; &#8212; &#8211;+&#8211; &#8212; &#8212; &#8212; -+ |<br/>
                                                                                                                                              host | port | role | state | gtid_mode | health |<br/>
@@ -217,7 +217,7 @@ $ mysqlfailover&#8211; master = root[at] localhost : 3331 &#8211;discover &#8211
 <dl>
 <dd>
 MySQL Replication Monitor and Failover Utility<br/>
-    Failover Mode = auto Next Interval = Mon Mar 19 15 : 59 : 33 2012 Master Information&#8211; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8211;Binary Log File Position Binlog_Do_DB Binlog_Ignore_DB<br/>
+    Failover Mode = auto Next Interval = Mon Mar 19 15 : 59 : 33 2012 Master Information&#8211; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; --Binary Log File Position Binlog_Do_DB Binlog_Ignore_DB<br/>
                                                  mysql &#8211;<br/>
                                              bin .000001 571 GTID Executed Set 2A67DE00 &#8211; 2DA1 &#8211; 11E2 &#8211; A711 &#8211; 00764F2BE90F : 1 &#8211; 7 [&#8230;] Master GTID Executed Set + &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; -+ |<br/>
                                          gtid |<br/>
@@ -231,7 +231,7 @@ MySQL Replication Monitor and Failover Utility<br/>
 <dl>
 <dd>
 MySQL Replication Monitor and Failover Utility<br/>
-    Failover Mode = auto Next Interval = Mon Mar 19 16 : 02 : 34 2012 Master Information&#8211; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8211;Binary Log File Position Binlog_Do_DB Binlog_Ignore_DB<br/>
+    Failover Mode = auto Next Interval = Mon Mar 19 16 : 02 : 34 2012 Master Information&#8211; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; --Binary Log File Position Binlog_Do_DB Binlog_Ignore_DB<br/>
                                                  mysql &#8211;<br/>
                                              bin .000001 571 GTID Executed Set 2A67DE00 &#8211; 2DA1 &#8211; 11E2 &#8211; A711 &#8211; 00764F2BE90F : 1 &#8211; 7 [&#8230;] UUIDs + &#8212; &#8212; &#8212; &#8212; &#8212; &#8211;+&#8211; &#8212; &#8212; -+&#8211; &#8212; &#8212; &#8212; -+&#8211; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; -+ |<br/>
                                          host | port | role | uuid |<br/>
@@ -262,7 +262,7 @@ Failover starting&#8230;<br/>
 <dl>
 <dd>
 MySQL Replication Monitor and Failover Utility<br/>
-    Failover Mode = auto Next Interval = Mon Mar 19 16 : 05 : 12 2012 Master Information&#8211; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8211;Binary Log File Position Binlog_Do_DB Binlog_Ignore_DB<br/>
+    Failover Mode = auto Next Interval = Mon Mar 19 16 : 05 : 12 2012 Master Information&#8211; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; --Binary Log File Position Binlog_Do_DB Binlog_Ignore_DB<br/>
                                                  mysql &#8211;<br/>
                                              bin .000001 1117 GTID Executed Set 2A67DE00 &#8211; 2DA1 &#8211; 11E2 &#8211; A711 &#8211; 00764F2BE90F : 1 &#8211; 7 [&#8230;] UUIDs + &#8212; &#8212; &#8212; &#8212; &#8212; &#8211;+&#8211; &#8212; &#8212; -+&#8211; &#8212; &#8212; &#8212; -+&#8211; &#8212; &#8212; &#8211;+&#8211; &#8212; &#8212; &#8212; &#8212; &#8211;+&#8211; &#8212; &#8212; &#8212; -+ |<br/>
                                          host | port | role | state | gtid_mode | health |<br/>

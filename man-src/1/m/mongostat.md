@@ -56,12 +56,12 @@ description: "mongostat – MongoDB Use Statistics"
 <dt><code>--sslPEMKeyFile &lt;filename&gt;</code></dt>
 <dd> New in version 2.6. </dd>
 <p> Specifies the <code>.pem</code> file that contains both the SSL certificate and key. Specify the file name of the <code>.pem</code> file using relative or absolute paths. </p>
-<p> This option is required when using the <i>&#8211;ssl</i> option to connect to a <code>mongod</code> or <code>mongos</code> that has <code>sslCAFile</code> enabled <i>without</i> <code>sslWeakCertificateValidation</code>. </p>
+<p> This option is required when using the <i>--ssl</i> option to connect to a <code>mongod</code> or <code>mongos</code> that has <code>sslCAFile</code> enabled <i>without</i> <code>sslWeakCertificateValidation</code>. </p>
 <p> The default distribution of MongoDB does not contain support for SSL. For more information on MongoDB and SSL, see <a rel="nofollow" href="http://docs.mongodb.org/manual/tutorial/configure-ssl.">http://docs.mongodb.org/manual/tutorial/configure-ssl.</a></p>
 <dt><code>--sslPEMKeyPassword &lt;value&gt;</code></dt>
 <dd> New in version 2.6. </dd>
-<p> Specifies the password to de-crypt the certificate-key file (i.e. <i>&#8211;sslPEMKeyFile</i>). Use <i>&#8211;sslPEMKeyPassword</i> only if the certificate-key file is encrypted. In all cases, <code>mongostat</code> will redact the password from all logging and reporting output. </p>
-<p> If the private key in the PEM file is encrypted and you do not specify <i>&#8211;sslPEMKeyPassword</i>, <code>mongostat</code> will prompt for a passphrase. See <i>ssl-certificate-password</i>. </p>
+<p> Specifies the password to de-crypt the certificate-key file (i.e. <i>--sslPEMKeyFile</i>). Use <i>--sslPEMKeyPassword</i> only if the certificate-key file is encrypted. In all cases, <code>mongostat</code> will redact the password from all logging and reporting output. </p>
+<p> If the private key in the PEM file is encrypted and you do not specify <i>--sslPEMKeyPassword</i>, <code>mongostat</code> will prompt for a passphrase. See <i>ssl-certificate-password</i>. </p>
 <p> The default distribution of MongoDB does not contain support for SSL. For more information on MongoDB and SSL, see <a rel="nofollow" href="http://docs.mongodb.org/manual/tutorial/configure-ssl.">http://docs.mongodb.org/manual/tutorial/configure-ssl.</a></p>
 <dt><code>--sslCRLFile &lt;filename&gt;</code></dt>
 <dd> New in version 2.6. </dd>
@@ -73,7 +73,7 @@ description: "mongostat – MongoDB Use Statistics"
 <p> The default distribution of MongoDB does not contain support for SSL. For more information on MongoDB and SSL, see <a rel="nofollow" href="http://docs.mongodb.org/manual/tutorial/configure-ssl.">http://docs.mongodb.org/manual/tutorial/configure-ssl.</a></p>
 <dt><code>--sslFIPSMode</code></dt>
 <dd> New in version 2.6. </dd>
-<p> Directs <code>mongostat</code> to use the FIPS mode of the installed OpenSSL library. Your system must have a FIPS compliant OpenSSL library to use <i>&#8211;sslFIPSMode</i>. </p>
+<p> Directs <code>mongostat</code> to use the FIPS mode of the installed OpenSSL library. Your system must have a FIPS compliant OpenSSL library to use <i>--sslFIPSMode</i>. </p>
 <p> The default distribution of MongoDB does not contain support for SSL. For more information on MongoDB and SSL, see <a rel="nofollow" href="http://docs.mongodb.org/manual/tutorial/configure-ssl.">http://docs.mongodb.org/manual/tutorial/configure-ssl.</a></p>
 <dt><code>--username &lt;username&gt;, -u</code></dt>
 <dd> Specifies a username with which to authenticate to a MongoDB database that uses authentication. Use in conjunction with the <code>--password</code> and <code>--authenticationDatabase</code> options.</dd>
@@ -81,7 +81,7 @@ description: "mongostat – MongoDB Use Statistics"
 <dd> Specifies a password with which to authenticate to a MongoDB database that uses authentication. Use in conjunction with the <code>--username</code> and <code>--authenticationDatabase</code> options.</dd>
 <dt><code>--authenticationDatabase &lt;dbname&gt;</code></dt>
 <dd> New in version 2.4. </dd>
-<p> Specifies the database that holds the user&#8217;s credentials. If you do not specify an authentication database, <code>mongostat</code> assumes that the database specified as the argument to the <i>&#8211;db</i> option holds the user&#8217;s credentials.</p>
+<p> Specifies the database that holds the user&#8217;s credentials. If you do not specify an authentication database, <code>mongostat</code> assumes that the database specified as the argument to the <i>--db</i> option holds the user&#8217;s credentials.</p>
 <dt><code>--authenticationMechanism &lt;name&gt;</code></dt>
 <dd> New in version 2.4. </dd>
 <p> Specifies the authentication mechanism. By default, the authentication mechanism is <code>MONGODB-CR</code>, which is the MongoDB challenge/response authentication mechanism. In MongoDB Enterprise, <code>mongostat</code> also includes support for <code>GSSAPI</code> to handle Kerberos authentication. See <a rel="nofollow" href="http://docs.mongodb.org/manual/tutorial/control-access-to-mongodb-with-kerberos-authentication">http://docs.mongodb.org/manual/tutorial/control-access-to-mongodb-with-kerberos-authentication</a> for more information about Kerberos authentication.</p>
@@ -89,13 +89,13 @@ description: "mongostat – MongoDB Use Statistics"
 <dd> Disables the output of column or field names.</dd>
 <dt><code>--rowcount &lt;number&gt;, -n</code></dt>
 <dd> Controls the number of rows to output. Use in conjunction with the <code>sleeptime</code> argument to control the duration of a <code>mongostat</code> operation. </dd>
-<p> Unless <i>&#8211;rowcount</i> is specified, <code>mongostat</code> will return an infinite number of rows (e.g. value of <code>0</code>.)</p>
+<p> Unless <i>--rowcount</i> is specified, <code>mongostat</code> will return an infinite number of rows (e.g. value of <code>0</code>.)</p>
 <dt><code>--http</code></dt>
 <dd> Configures <code>mongostat</code> to collect data using the HTTP interface rather than a raw database connection.</dd>
 <dt><code>--discover</code></dt>
-<dd> Discovers and reports on statistics from all members of a <i>replica set</i> or <i>sharded cluster</i>. When connected to any member of a replica set, <i>&#8211;discover</i> all non-<i>hidden members</i> of the replica set. When connected to a <code>mongos</code>, <code>mongostat</code> will return data from all <i>shards</i> in the cluster. If a replica set provides a shard in the sharded cluster, <code>mongostat</code> will report on non-hidden members of that replica set. </dd>
-<p> The <i>mongostat &#8211;host</i> option is not required but potentially useful in this case. </p>
-<p> Changed in version 2.6: When running with <i>&#8211;discover</i>, <code>mongostat</code> now respects :option:&#8211;rowcount`. </p>
+<dd> Discovers and reports on statistics from all members of a <i>replica set</i> or <i>sharded cluster</i>. When connected to any member of a replica set, <i>--discover</i> all non-<i>hidden members</i> of the replica set. When connected to a <code>mongos</code>, <code>mongostat</code> will return data from all <i>shards</i> in the cluster. If a replica set provides a shard in the sharded cluster, <code>mongostat</code> will report on non-hidden members of that replica set. </dd>
+<p> The <i>mongostat --host</i> option is not required but potentially useful in this case. </p>
+<p> Changed in version 2.6: When running with <i>--discover</i>, <code>mongostat</code> now respects :option:&#8211;rowcount`. </p>
 <dt><code>--all</code></dt>
 <dd> Configures <code>mongostat</code> to return all optional <i>fields</i>.</dd>
 <dt><code>&lt;sleeptime&gt;</code></dt>
@@ -247,7 +247,7 @@ mongostat 300
 mongostat --rowcount 12 300
 mongostat -n 12 300
 </pre>
-<p> In many cases, using the <i>&#8211;discover</i> will help provide a more complete snapshot of the state of an entire group of machines. If a <code>mongos</code> process connected to a <i>sharded cluster</i> is running on port <code>27017</code> of the local machine, you can use the following form to return statistics from all members of the cluster: </p>
+<p> In many cases, using the <i>--discover</i> will help provide a more complete snapshot of the state of an entire group of machines. If a <code>mongos</code> process connected to a <i>sharded cluster</i> is running on port <code>27017</code> of the local machine, you can use the following form to return statistics from all members of the cluster: </p>
 <pre>
 mongostat --discover
 </pre>

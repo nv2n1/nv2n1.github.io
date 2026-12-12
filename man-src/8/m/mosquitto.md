@@ -10,7 +10,7 @@ description: "mosquitto – an MQTT broker"
 <p>mosquitto &#8211; an MQTT broker</p>
 <h2>Synopsis</h2>
 <dl>
-<dt> <code>mosquitto</code> [-c&nbsp;<i>config file</i>] [-d | &#8211;daemon] [-p&nbsp;<i>port number</i>] [-v]</dt></dl>
+<dt> <code>mosquitto</code> [-c&nbsp;<i>config file</i>] [-d | --daemon] [-p&nbsp;<i>port number</i>] [-v]</dt></dl>
 <h2>Description</h2>
 <p><code>mosquitto</code></p>
 <dd>is a broker for the MQTT protocol version 3.1.</dd>

@@ -14,7 +14,7 @@ description: "opasmaquery"
 <p> opasmaquery [-v] [-d <i>detail</i>][-g] [-l <i>lid</i>] [-h <i>hfi</i>] [-p <i>port</i>] [-K <i>mkey</i>] [-o <i>otype</i>] [-m <i>port</i>| <i>port1,port2</i>] [-f <i>flid</i>] [-b <i>block[,count]</i>] [hop hop &#8230;]</p>
 <h2>Options</h2>
 <dl>
-<dt>&#8211;help</dt>
+<dt>--help</dt>
 <dd> Produces full help text. </dd>
 <dt>-v</dt>
 <dd> Returns verbose output. Can be specified more than once for additional openib and libibumad debugging. </dd>

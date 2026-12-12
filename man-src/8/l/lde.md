@@ -64,7 +64,7 @@ description: "lde – a curses based file system viewer/editor for Linux"
 <dt><code>--superscan</code></dt>
 <dd>Try to find ext2 signature on device. Supersedes functionaly previously provided by <code>find_ext2_fs</code>.</dd>
 <dt><code>-S string</code></dt>
-<dd>Search disk for data (of questionable usefulness). This was more for searching for a specific type of file (which is now easier with <code>-T</code> ) rather than file data. To search for data or strings, use the &#8211;grep option. If you insist on using <code>-S</code> which might be prudent occasionally, The offset of the string must be specified with <code>-O</code> , and each block will only be inspected at that offset. If <code>-O</code> is not specified, then 0 is assumed and the string must lie at the start of a block. You can also specify the block to begin/resume searching from with <code>-N</code> which defaults to the first data zone.</dd>
+<dd>Search disk for data (of questionable usefulness). This was more for searching for a specific type of file (which is now easier with <code>-T</code> ) rather than file data. To search for data or strings, use the --grep option. If you insist on using <code>-S</code> which might be prudent occasionally, The offset of the string must be specified with <code>-O</code> , and each block will only be inspected at that offset. If <code>-O</code> is not specified, then 0 is assumed and the string must lie at the start of a block. You can also specify the block to begin/resume searching from with <code>-N</code> which defaults to the first data zone.</dd>
 <dt><code>-t fstype</code></dt>
 <dd>Override the auto-detect. fstype = {no, minix, xiafs, ext2fs, msdos}</dd>
 <dt><code>-T type</code></dt>
@@ -226,19 +226,19 @@ description: "lde – a curses based file system viewer/editor for Linux"
 <dl>
 <dd>Cat blocks 100-150 to stdout (binary data), which is equivalent to </dd>
 <p> dd if=/dev/hda1 of=MyOutput bs=1024 count=51 skip=100</dl>
-<p> lde -I 1 &#8211;recoverable /dev/hda5</p>
+<p> lde -I 1 --recoverable /dev/hda5</p>
 <dl>
 <dd>Display all inodes on /dev/hda5 which have been deleted, but can be recovered.</dd></dl>
-<p> lde -I 1 &#8211;recoverable /dev/hda5 | grep &quot;Sep 23&quot;</p>
+<p> lde -I 1 --recoverable /dev/hda5 | grep &quot;Sep 23&quot;</p>
 <dl>
 <dd>Display all inodes on /dev/hda5 which have been deleted today September 23, but can be recovered. The date format is that of <code><a href="/docs/linux/man/3-ctime/">ctime</a></code>(3):</dd>
 <dl>
 <dd>&quot;Wed Jun 30 21:49:08 1993&quot;</dd></dl>
 <p> <code>Note:</code> the day will have a leading space if is less than 10.</dl>
-<p> lde -b 100 &#8211;ilookup /dev/hda1</p>
+<p> lde -b 100 --ilookup /dev/hda1</p>
 <dl>
 <dd>Find first inode that references block 100 on /dev/hda1 (to search for multiple occurances, use the curses interface).</dd></dl>
-<p> lde &#8211;paranoid -T tgz &#8211;ilookup &#8211;recoverable /dev/hda5</p>
+<p> lde --paranoid -T tgz --ilookup --recoverable /dev/hda5</p>
 <dl>
 <dd>Find all tgz files which have been deleted, display possible inodes and check if it is possible to recover the files, open the file system read only while searching.</dd></dl>
 <p> See docs/UNERASE included with the lde distribution for more examples and instructions for the best way to go about restoring files.</p>

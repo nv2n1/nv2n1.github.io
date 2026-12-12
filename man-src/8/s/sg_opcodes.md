@@ -9,10 +9,10 @@ description: "sg_opcodes – report supported SCSI commands or task management f
 
 <p>sg_opcodes &#8211; report supported SCSI commands or task management functions</p>
 <h2>Synopsis</h2>
-<p><code>sg_opcodes</code> [<i>&#8211;alpha</i>] [<i>&#8211;help</i>] [<i>&#8211;hex</i>] [<i>&#8211;no-inquiry</i>] [<i>&#8211;opcode=OP</i>] [<i>&#8211;raw</i>] [<i>&#8211;rctd</i>] [<i>&#8211;repd</i>] [<i>&#8211;sa=SA</i>] [<i>&#8211;tmf</i>] [<i>&#8211;unsorted</i>] [<i>&#8211;verbose</i>] [<i>&#8211;version</i>] <i>DEVICE</i> </p>
+<p><code>sg_opcodes</code> [<i>--alpha</i>] [<i>--help</i>] [<i>--hex</i>] [<i>--no-inquiry</i>] [<i>--opcode=OP</i>] [<i>--raw</i>] [<i>--rctd</i>] [<i>--repd</i>] [<i>--sa=SA</i>] [<i>--tmf</i>] [<i>--unsorted</i>] [<i>--verbose</i>] [<i>--version</i>] <i>DEVICE</i> </p>
 <p> <code>sg_opcodes</code> [<i>-a</i>] [<i>-n</i>] [<i>-o=OP</i>] [<i>-q</i>] [<i>-R</i>] [<i>-s=SA</i>] [<i>-t</i>] [<i>-u</i>] [<i>-v</i>] [<i>-V</i>] [<i>-?</i>] <i>DEVICE</i></p>
 <h2>Description</h2>
-<p>This utility sends a SCSI REPORT SUPPORTED OPERATION CODES or a REPORT SUPPORTED TASK MANAGEMENT FUNCTIONS command to the <i>DEVICE</i> and then outputs the response. The default action is to report supported operation codes. In this mode it will either list all supported commands or give detailed information on a specific command identified by the <i>&#8211;opcode=OP</i> option (perhaps with additional information from the <i>&#8211;sa=SA</i> option). </p>
+<p>This utility sends a SCSI REPORT SUPPORTED OPERATION CODES or a REPORT SUPPORTED TASK MANAGEMENT FUNCTIONS command to the <i>DEVICE</i> and then outputs the response. The default action is to report supported operation codes. In this mode it will either list all supported commands or give detailed information on a specific command identified by the <i>--opcode=OP</i> option (perhaps with additional information from the <i>--sa=SA</i> option). </p>
 <p> The name of a SCSI command depends on its peripheral device type (e.g. a disk). The REPORT SUPPORTED OPERATION CODES and REPORT SUPPORTED TASK MANAGEMENT FUNCTIONS commands are not supported in the MMC command set for CD and DVD devices. This utility does an INQUIRY to obtain the peripheral device type and prints out the vendor, product and revision strings. </p>
 <p> A similar facility to query supported operation codes previously was available via the CmdDt bit in the SCSI INQUIRY command (see <a href="/docs/linux/man/8-sg_inq/">sg_inq</a>(8)). However that facility was made obsolete and replaced by the REPORT SUPPORTED OPERATION CODES command in SPC-3 (revision 4) during February 2002. </p>
 <p> This utility supports two command line syntaxes, the preferred one is shown first in the synopsis and explained in this section. A later section on the old command line syntax outlines the second group of options.</p>
@@ -26,7 +26,7 @@ description: "sg_opcodes – report supported SCSI commands or task management f
 <dt><code>-H</code>, <code>--hex</code></dt>
 <dd>outputs the response in ASCII hexadecimal to stdout.</dd>
 <dt><code>-n</code>, <code>--no-inquiry</code></dt>
-<dd>Prior to calling a SCSI REPORT SUPPORTED OPERATION CODES or a REPORT SUPPORTED TASK MANAGEMENT FUNCTIONS command, a SCSI INQUIRY command is performed. The reason is to determine the peripheral device type (pdt) of the <i>DEVICE</i> as this is helpful in translating operation codes to the command names. By default this utility prints a summary of INQUIRY command response on stdout. If this option (or the <i>&#8211;raw</i> option) is given then that summary is not printed on stdout.</dd>
+<dd>Prior to calling a SCSI REPORT SUPPORTED OPERATION CODES or a REPORT SUPPORTED TASK MANAGEMENT FUNCTIONS command, a SCSI INQUIRY command is performed. The reason is to determine the peripheral device type (pdt) of the <i>DEVICE</i> as this is helpful in translating operation codes to the command names. By default this utility prints a summary of INQUIRY command response on stdout. If this option (or the <i>--raw</i> option) is given then that summary is not printed on stdout.</dd>
 <dt><code>-O</code>, <code>--old</code></dt>
 <dd>switch to older style options.</dd>
 <dt><code>-o</code>, <code>--opcode</code>=<i>OP</i></dt>
@@ -38,9 +38,9 @@ description: "sg_opcodes – report supported SCSI commands or task management f
 <dt><code>-q</code>, <code>--repd</code></dt>
 <dd>set read extended parameter data (REPD) bit in the report task management functions cdb. 16 bytes rather than the default 4 bytes expected in the response. This was added in SPC-4 (revision 26).</dd>
 <dt><code>-s</code>, <code>--sa</code>=<i>SA</i></dt>
-<dd>the <i>DEVICE</i> will be queried for a command with the given service action (i.e. the <i>SA</i> value). Used in conjunction with the <i>&#8211;opcode=OP</i> option. If this option is not given, <i>&#8211;opcode=OP</i> is given and the command in question does have a service action then a value of 0 will be assumed. <i>SA</i> is decimal and expected to be in the range 0 to 65535 (0xffff) inclusive.</dd>
+<dd>the <i>DEVICE</i> will be queried for a command with the given service action (i.e. the <i>SA</i> value). Used in conjunction with the <i>--opcode=OP</i> option. If this option is not given, <i>--opcode=OP</i> is given and the command in question does have a service action then a value of 0 will be assumed. <i>SA</i> is decimal and expected to be in the range 0 to 65535 (0xffff) inclusive.</dd>
 <dt><code>-t</code>, <code>--tmf</code></dt>
-<dd>list supported task management functions. This is done with the SCSI REPORT SUPPORTED TASK MANAGEMENT FUNCTIONS command. When this option is chosen the <i>&#8211;alpha</i>, <i>&#8211;opcode=OP</i>, <i>&#8211;rctd</i>, <i>&#8211;sa=SA</i> and <i>&#8211;unsorted</i> options are ignored.</dd>
+<dd>list supported task management functions. This is done with the SCSI REPORT SUPPORTED TASK MANAGEMENT FUNCTIONS command. When this option is chosen the <i>--alpha</i>, <i>--opcode=OP</i>, <i>--rctd</i>, <i>--sa=SA</i> and <i>--unsorted</i> options are ignored.</dd>
 <dt><code>-u</code>, <code>--unsorted</code></dt>
 <dd>when all supported commands are being listed there is no requirement for the device server (i.e. the <i>DEVICE</i>) to sort the list of commands. When this option is given the list of supported commands is in the order given by the <i>DEVICE</i>. When this option is not given the supported commands are sorted numerically (first by operation code and then by service action).</dd>
 <dt><code>-v</code>, <code>--verbose</code></dt>
@@ -53,10 +53,10 @@ description: "sg_opcodes – report supported SCSI commands or task management f
 <h2>Exit Status</h2>
 <p>The exit status of sg_opcodes is 0 when it is successful. Otherwise see the <a href="/docs/linux/man/8-sg3_utils/">sg3_utils</a>(8) man page.</p>
 <h2>Older Command Line Options</h2>
-<p>The options in this section were the only ones available prior to sg3_utils version 1.23 . In sg3_utils version 1.23 and later these older options can be selected by either setting the SG3_UTILS_OLD_OPTS environment variable or using &#8216;&#8211;old&#8217; (or &#8216;-O) as the first option.</p>
+<p>The options in this section were the only ones available prior to sg3_utils version 1.23 . In sg3_utils version 1.23 and later these older options can be selected by either setting the SG3_UTILS_OLD_OPTS environment variable or using &#8216;--old&#8217; (or &#8216;-O) as the first option.</p>
 <dl>
 <dt><code>-a</code></dt>
-<dd>sort command alphabetically. Equivalent to <i>&#8211;alpha</i> in main description.</dd>
+<dd>sort command alphabetically. Equivalent to <i>--alpha</i> in main description.</dd>
 <dt><code>-n</code></dt>
 <dd>don&#8217;t print a summary of the SCSI INQUIRY response on stdout.</dd>
 <dt><code>-N</code></dt>
@@ -64,15 +64,15 @@ description: "sg_opcodes – report supported SCSI commands or task management f
 <dt><code>-o</code>=<i>OP</i></dt>
 <dd>the <i>DEVICE</i> will be queried for the given operation code (i.e. <i>OP</i>) which is the first byte of a SCSI command. <i>OP</i> is hexadecimal and expected to be in the range 0 to ff inclusive. When this option is not given then all available SCSI commands supported by the <i>DEVICE</i> are listed.</dd>
 <dt><code>-q</code></dt>
-<dd>set the read extended parameter data (REPD) bit in report TMF cdb. Equivalent to <i>&#8211;repd</i> in main description.</dd>
+<dd>set the read extended parameter data (REPD) bit in report TMF cdb. Equivalent to <i>--repd</i> in main description.</dd>
 <dt><code>-R</code></dt>
-<dd>set the report command timeout descriptor (RCTD) bit in cdb. Equivalent to <i>&#8211;rctd</i> in main description.</dd>
+<dd>set the report command timeout descriptor (RCTD) bit in cdb. Equivalent to <i>--rctd</i> in main description.</dd>
 <dt><code>-s</code>=<i>SA</i></dt>
 <dd>the <i>DEVICE</i> will be queried for a command with the given service action (i.e. <i>SA</i>). Used in conjunction with the <i>-o=OP</i> option. If this option is not given, <i>-o=OP</i> is given and the command in question does have a service action then a value of 0 will be assumed. <i>SA</i> is hexadecimal and expected to be in the range 0 to ffff inclusive.</dd>
 <dt><code>-t</code></dt>
-<dd>list supported task management functions. Equivalent to <i>&#8211;tmf</i> in the main description.</dd>
+<dd>list supported task management functions. Equivalent to <i>--tmf</i> in the main description.</dd>
 <dt><code>-u</code></dt>
-<dd>output all supported commands in the order given by <i>DEVICE</i>. Equivalent to <i>&#8211;unsorted</i> in main description.</dd>
+<dd>output all supported commands in the order given by <i>DEVICE</i>. Equivalent to <i>--unsorted</i> in main description.</dd>
 <dt><code>-v</code></dt>
 <dd>increase level of verbosity. Can be used multiple times.</dd>
 <dt><code>-V</code></dt>
@@ -80,14 +80,14 @@ description: "sg_opcodes – report supported SCSI commands or task management f
 <dt><code>-?</code></dt>
 <dd>output usage message. Ignore all other parameters.</dd></dl>
 <h2>Examples</h2>
-<p>The examples in this page use Linux device names. For suitable device names in other supported Operating Systems see the <a href="/docs/linux/man/8-sg3_utils/">sg3_utils</a>(8) man page. To see the information about a specific command give its operation code to the &#8216;&#8211;op=&#8217; option. A command line invocation is shown first followed by a typical response: </p>
+<p>The examples in this page use Linux device names. For suitable device names in other supported Operating Systems see the <a href="/docs/linux/man/8-sg3_utils/">sg3_utils</a>(8) man page. To see the information about a specific command give its operation code to the &#8216;--op=&#8217; option. A command line invocation is shown first followed by a typical response: </p>
 <pre><code># sg_opcodes --op=93h /dev/sdb
 Opcode=0x93
 Command_name: Write same(16)
 Command supported [conforming to SCSI standard]
 Usage data: 93 e2 00 00 00 00 ff ff ff ff 00 00 ff ff 00 00</code></pre>
 <p> The next example shows the supported task management functions:<br/>
-#&nbsp;sg_opcodes &#8211;tmf -n&nbsp;/dev/sdb Task Management Functions supported by device: </p>
+#&nbsp;sg_opcodes --tmf -n&nbsp;/dev/sdb Task Management Functions supported by device: </p>
 <p>&nbsp;Abort task </p>
 <p>&nbsp;Abort task set </p>
 <p>&nbsp;Clear ACA </p>

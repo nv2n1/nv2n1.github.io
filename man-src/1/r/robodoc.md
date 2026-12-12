@@ -10,36 +10,36 @@ description: "ROBODoc – Extract documentation from source code."
 
 <p> ROBODoc &#8211; Extract documentation from source code.</p>
 <h2>SYNOPSIS</h2>
-<p> <code>robodoc</code> <i>&#8211;src</i> &lt;source&gt; <i>&#8211;doc</i> &lt;destination&gt; <code>[options]</code> </p>
+<p> <code>robodoc</code> <i>--src</i> &lt;source&gt; <i>--doc</i> &lt;destination&gt; <code>[options]</code> </p>
 <h2>DESCRIPTION</h2>
 <p> ROBODoc extracts specially formated documentation from the source code. It allows you to maintain a program and its documentation in a single file. </p>
 <h2>OPTIONS</h2>
 <dl>
 <dt>-c</dt>
 <dd> Show the copyright message. </dd>
-<dt>&#8211;version</dt>
+<dt>--version</dt>
 <dd> Print version information and exit. </dd>
-<dt>&#8211;doc</dt>
+<dt>--doc</dt>
 <dd> Define the documentation directory or documentation file. A directory should start with a &#8216;/&#8217; or a &#8216;./&#8217; and should not include any &#8216;..&#8217;. </dd>
-<dt>&#8211;src</dt>
+<dt>--src</dt>
 <dd> Define the source directory or source file. A directory should start with a &#8216;/&#8217; or a &#8216;./&#8217; and should not include any &#8216;..&#8217;. </dd>
-<dt>&#8211;ascii</dt>
+<dt>--ascii</dt>
 <dd> Generate documentation in ASCII format. </dd>
-<dt>&#8211;html</dt>
+<dt>--html</dt>
 <dd> Generate documentation in HTML format. </dd>
-<dt>&#8211;dbxml</dt>
+<dt>--dbxml</dt>
 <dd> Generate documentation in XML DocBook format. </dd>
-<dt>&#8211;latex</dt>
+<dt>--latex</dt>
 <dd> Generate documentation in LaTeX format. </dd>
-<dt>&#8211;rtf</dt>
+<dt>--rtf</dt>
 <dd> Generate documentation in RTF format. </dd>
-<dt>&#8211;index</dt>
+<dt>--index</dt>
 <dd> Create an additional master index file. </dd>
-<dt>&#8211;multidoc</dt>
+<dt>--multidoc</dt>
 <dd> Store all documentation in seperate files. </dd>
-<dt>&#8211;singledoc</dt>
+<dt>--singledoc</dt>
 <dd> Store all documentation in a single file. </dd>
-<dt>&#8211;singlefile</dt>
+<dt>--singlefile</dt>
 <dd> Generate a single document from a single file </dd>
 <p> The complete list of options can be found in the HTML documentation. (Reference at the end of this page.) </p>
 </dl>

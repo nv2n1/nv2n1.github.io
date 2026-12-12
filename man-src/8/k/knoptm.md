@@ -38,7 +38,7 @@ description: "knoptm – Daemon in charge to remove firewall rules."
 <dd>Override config variable values that are normally read from the /etc/fwknop/fwknop.conf file with values from the specified file. Multiple override config files can be given as a comma separated list. </dd>
 </dl>
 <h2>Diagnostics</h2>
-<p><code>knoptm</code> can be run in debug mode with the &#8211;debug command line option. This will disable daemon mode execution, and print verbose information to the screen on STDERR.</p>
+<p><code>knoptm</code> can be run in debug mode with the --debug command line option. This will disable daemon mode execution, and print verbose information to the screen on STDERR.</p>
 <h2>See Also</h2>
 <p><code><a href="/docs/linux/man/8-fwknopd/">fwknopd</a></code>(8), </p>
 <h2>Author</h2>

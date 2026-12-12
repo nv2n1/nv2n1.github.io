@@ -51,7 +51,7 @@ description: "gst-launch – build and run a GStreamer pipeline"
 <dd> Causes <i>GStreamer</i> to abort if a warning message occurs. This is equivalent to setting the environment variable G_DEBUG to &#8216;fatal_warnings&#8217; (see the section <i>environment variables</i> below for further information).</dd>
 <dt><code>--gst-debug=STRING</code></dt>
 <dd> A comma separated list of category_name:level pairs to specify debugging levels for each category. Level is in the range 0-5 where 0 will show no messages, and 5 will show all messages. The wildcard * can be used to match category names. </dd>
-<p> Use &#8211;gst-debug-help to show category names </p>
+<p> Use --gst-debug-help to show category names </p>
 <p> Example: GST_CAT:5,GST_ELEMENT_*:3,oggdemux:5 </p>
 <dt><code>--gst-debug-level=LEVEL</code></dt>
 <dd> Sets the threshold for printing debugging messages. A higher level will print more messages. The useful range is 0-5, with the default being 0.</dd>

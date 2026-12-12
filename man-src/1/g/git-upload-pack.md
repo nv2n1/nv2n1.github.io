@@ -20,13 +20,13 @@ git - upload - pack[--[no - ] strict][--timeout = &lt;n&gt;][--stateless - rpc][
 <p> &#8211;[no-]strict</p>
 <dl>
 <dd> Do not try &lt;directory&gt;/.git/ if &lt;directory&gt; is no Git directory.</dd></dl>
-<p> &#8211;timeout=&lt;n&gt;</p>
+<p> --timeout=&lt;n&gt;</p>
 <dl>
 <dd> Interrupt transfer after &lt;n&gt; seconds of inactivity.</dd></dl>
-<p> &#8211;stateless-rpc</p>
+<p> --stateless-rpc</p>
 <dl>
 <dd> Perform only a single read-write cycle with stdin and stdout. This fits with the HTTP POST request processing model where a program may read the request, write a response, and must exit.</dd></dl>
-<p> &#8211;http-backend-info-refs</p>
+<p> --http-backend-info-refs</p>
 <dl>
 <dd> Used by <code><a href="/docs/linux/man/1-git-http-backend/">git-http-backend</a></code>(1) to serve up <code>$GIT_URL/info/refs?service=git-upload-pack</code> requests. See &quot;Smart Clients&quot; in m[blue]<code>the HTTP transfer protocols</code>m[][1] documentation and &quot;HTTP Transport&quot; in m[blue]<code>the Git Wire Protocol, Version 2</code>m[][2] documentation. Also understood by <code><a href="/docs/linux/man/1-git-receive-pack/">git-receive-pack</a></code>(1).</dd></dl>
 <p> &lt;directory&gt;</p>

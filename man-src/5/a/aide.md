@@ -22,9 +22,9 @@ description: "aide.conf – The configuration file for Advanced Intrusion Detect
 <dt>database_out</dt>
 <dd>The url to which the new database is written to. There can only be one of these lines. If there are multiple database_out lines then the first is used. The default value is &quot;/usr/etc/aide.db.new&quot;.</dd>
 <dt>database_new</dt>
-<dd>The url from which the other database for &#8211;compare is read. There is no default for this one.</dd>
+<dd>The url from which the other database for --compare is read. There is no default for this one.</dd>
 <dt>verbose</dt>
-<dd>The level of messages that is output. This value can be 0-255 inclusive. This parameter can only be given once. Value from the first occurence is used. If &#8211;verbose or -V is used then the value from that is used. The default is 5. If verbosity is 20 then additional report output is written when doing &#8211;check, &#8211;update or &#8211;compare.</dd>
+<dd>The level of messages that is output. This value can be 0-255 inclusive. This parameter can only be given once. Value from the first occurence is used. If --verbose or -V is used then the value from that is used. The default is 5. If verbosity is 20 then additional report output is written when doing --check, --update or --compare.</dd>
 <dt>report_url</dt>
 <dd>The url that the output is written to. There can be multiple instances of this parameter. Output is written to all of them. The default is stdout.</dd>
 <dt>gzip_dbout</dt>

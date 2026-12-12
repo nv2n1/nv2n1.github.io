@@ -17,36 +17,36 @@ description: "vorbisgain – calculate the replay gain for Ogg Vorbis files"
 <p> All streams in a chained file are processed, but the ReplayGain tags are only written to (or removed from) the first stream. </p>
 <h2>OPTIONS</h2>
 <dl>
-<dt>-h, &#8211;help</dt>
+<dt>-h, --help</dt>
 <dd> Show command help. </dd>
-<dt>-a, &#8211;album</dt>
+<dt>-a, --album</dt>
 <dd> Activates album mode, in which the album gain (sometimes called the audiophile gain) is calculated in addition to the track gain (sometimes called the radio gain). </dd>
-<dt>-g n, &#8211;album-gain=n</dt>
+<dt>-g n, --album-gain=n</dt>
 <dd> Sets the album gain value to use. Default is to calculate it, if <i>-a</i> is specified. Implies <i>-a</i> in the sense that the album gain tag is written. This is a relative value, in dB, specifying the <code>change</code> in volume that should be applied. </dd>
-<dt>-c, &#8211;clean</dt>
+<dt>-c, --clean</dt>
 <dd> Remove any ReplayGain tags from the specified files. If a file does not contain any ReplayGain tags, the file is not modified. </dd>
-<dt>-C, &#8211;convert</dt>
+<dt>-C, --convert</dt>
 <dd> Convert old format ReplayGain tags to a new format (see section TAG FORMAT below for details). If a file does not contain all ReplayGain tags that are needed for a conversion, the file is not modified. The album peak tag is only created if <i>-a</i> is specified, and the album gain value is then checked for consistency. Otherwise any album gain is converted without any checks. </dd>
-<dt>-d, &#8211;display-only</dt>
+<dt>-d, --display-only</dt>
 <dd> Display the result only; do not write anything to disk. This applies to all options. </dd>
-<dt>-f, &#8211;fast</dt>
+<dt>-f, --fast</dt>
 <dd> Only calculate the gain for files that do not contain all replay gain tags needed (the album gain and peak tags are only considered if <i>-a</i> has been specified). </dd>
-<dt>-n, &#8211;no-progress</dt>
+<dt>-n, --no-progress</dt>
 <dd> Only display results, but don&#8217;t show progress in percentages and times. This can be useful if the output is piped into other programs. </dd>
-<dt>-q, &#8211;quiet</dt>
+<dt>-q, --quiet</dt>
 <dd> Do not display any output while processing. Only error and warning messages will be printed. </dd>
-<dt>-r, &#8211;recursive</dt>
-<dd> Enter directories (recursively) and search for files, if directories or file patterns are specified. <i>Note:</i> Only available if <code>vorbisgain</code> was configured with &#8211;enable-recursive. </dd>
-<dt>-s, &#8211;silent</dt>
+<dt>-r, --recursive</dt>
+<dd> Enter directories (recursively) and search for files, if directories or file patterns are specified. <i>Note:</i> Only available if <code>vorbisgain</code> was configured with --enable-recursive. </dd>
+<dt>-s, --silent</dt>
 <dd> Silently skip any non-Vorbis files found. Vorbis files that can&#8217;t be processed for some reason are skipped as well, though not silently. Default is to stop when such files are encountered. </dd>
-<dt>-v, &#8211;version</dt>
+<dt>-v, --version</dt>
 <dd> Display the version of the program. </dd>
 </dl>
 <h2>EXAMPLES</h2>
 <p> Simplest version. Calculate the track gain and peak only. </p>
 <dl>
 <dd> vorbisgain somefile.ogg</dd></dl>
-<p> Note that the following examples are only possible if <code>vorbisgain</code> was configured with &#8211;enable-recursive. </p>
+<p> Note that the following examples are only possible if <code>vorbisgain</code> was configured with --enable-recursive. </p>
 <p> Calculate the album gain and peak, in addition to the track gain and peak, for all .ogg files in the directory &quot;music&quot; (and all subdirectories). All files in one directory are treated as belonging to the same album. Files that already have ReplayGain tags are not re-calculated. Note the quotes, as they cause the shell to not do any filename globbing: </p>
 <dl>
 <dd> vorbisgain -a -f -r &quot;music/*.ogg&quot;</dd></dl>

@@ -68,15 +68,15 @@ description: "pip – A tool for installing and managing Python packages"
 <dd> Local project directories.</dd>
 <dt>&bull;</dt>
 <dd> Local or remote source archives</dd>
-<dt><code>-e</code>,<i>&#8211;editable</i><code>&nbsp;&lt;path/url&gt;</code></dt>
+<dt><code>-e</code>,<i>--editable</i><code>&nbsp;&lt;path/url&gt;</code></dt>
 <dd> Install a project in editable mode (i.e. setuptools &quot;develop mode&quot;) from a local project path or a VCS url.</dd>
-<dt><code>-r</code>,<i>&#8211;requirement</i><code>&nbsp;&lt;file&gt;</code></dt>
+<dt><code>-r</code>,<i>--requirement</i><code>&nbsp;&lt;file&gt;</code></dt>
 <dd> Install from the given requirements file. This option can be used multiple times.</dd>
-<dt><code>-b</code>,<i>&#8211;build</i><code>&nbsp;&lt;dir&gt;</code></dt>
+<dt><code>-b</code>,<i>--build</i><code>&nbsp;&lt;dir&gt;</code></dt>
 <dd> Directory to unpack packages into and build in. The default in a virtualenv is &quot;&lt;venv path&gt;/build&quot;. The default for global installs is &quot;&lt;OS temp dir&gt;/pip_build_&lt;username&gt;&quot;.</dd>
-<dt><code>-t</code>,<i>&#8211;target</i><code>&nbsp;&lt;dir&gt;</code></dt>
+<dt><code>-t</code>,<i>--target</i><code>&nbsp;&lt;dir&gt;</code></dt>
 <dd> Install packages into &lt;dir&gt;.</dd>
-<dt><code>-d</code>,<i>&#8211;download</i><code>&nbsp;&lt;dir&gt;</code></dt>
+<dt><code>-d</code>,<i>--download</i><code>&nbsp;&lt;dir&gt;</code></dt>
 <dd> Download packages into &lt;dir&gt; instead of installing them, regardless of what&#8217;s already installed.</dd>
 <dt><code>--download-cache</code><i>&nbsp;&lt;dir&gt;</i></dt>
 <dd> Cache downloaded packages in &lt;dir&gt;.</dd>
@@ -91,7 +91,7 @@ description: "pip – A tool for installing and managing Python packages"
 <dt><code>--no-deps</code></dt>
 <dd> Don&#8217;t install package dependencies.</dd>
 <dt><code>--install-option</code><i>&nbsp;&lt;options&gt;</i></dt>
-<dd> Extra arguments to be supplied to the setup.py install command (use like &#8211;install-option =&quot;&#8211;install-scripts=/usr/local/bin&quot;). Use multiple &#8211;install-option options to pass multiple options to setup.py install. If you are using an option with a directory path, be sure to use absolute path.</dd>
+<dd> Extra arguments to be supplied to the setup.py install command (use like --install-option =&quot;&#8211;install-scripts=/usr/local/bin&quot;). Use multiple --install-option options to pass multiple options to setup.py install. If you are using an option with a directory path, be sure to use absolute path.</dd>
 <dt><code>--global-option</code><i>&nbsp;&lt;options&gt;</i></dt>
 <dd> Extra global options to be supplied to the setup.py call before the install command.</dd>
 <dt><code>--user</code></dt>
@@ -111,13 +111,13 @@ description: "pip – A tool for installing and managing Python packages"
 <dt><code>--no-clean</code></dt>
 <dd> Don&#8217;t clean up build directories. </dd>
 <p> Package Index Options:</p>
-<dt><code>-i</code>,<i>&#8211;index-url</i><code>&nbsp;&lt;url&gt;</code></dt>
+<dt><code>-i</code>,<i>--index-url</i><code>&nbsp;&lt;url&gt;</code></dt>
 <dd> Base URL of Python Package Index (default <i><a rel="nofollow" href="https://pypi.python.org/simple/">https://pypi.python.org/simple/</a></i>).</dd>
 <dt><code>--extra-index-url</code><i>&nbsp;&lt;url&gt;</i></dt>
-<dd> Extra URLs of package indexes to use in addition to &#8211;index-url.</dd>
+<dd> Extra URLs of package indexes to use in addition to --index-url.</dd>
 <dt><code>--no-index</code></dt>
-<dd> Ignore package index (only looking at &#8211;find-links URLs instead).</dd>
-<dt><code>-f</code>,<i>&#8211;find-links</i><code>&nbsp;&lt;url&gt;</code></dt>
+<dd> Ignore package index (only looking at --find-links URLs instead).</dd>
+<dt><code>-f</code>,<i>--find-links</i><code>&nbsp;&lt;url&gt;</code></dt>
 <dd> If a url or path to an html file, then parse for links to archives. If a local path or <i>file://</i> url that&#8217;s a directory, then look for archives in the directory listing.</dd>
 <dt><code>--allow-external</code><i>&nbsp;&lt;package&gt;</i></dt>
 <dd> Allow the installation of externally hosted files</dd>
@@ -134,7 +134,7 @@ description: "pip – A tool for installing and managing Python packages"
 <dd> Pure distutils packages installed with <code>python setup.py install</code>, which leave behind no metadata to determine what files were installed.</dd>
 <dt>&bull;</dt>
 <dd> Script wrappers installed by <code>python setup.py develop</code>.</dd>
-<dt><code>-r</code>,<i>&#8211;requirement</i><code>&nbsp;&lt;file&gt;</code></dt>
+<dt><code>-r</code>,<i>--requirement</i><code>&nbsp;&lt;file&gt;</code></dt>
 <dd> Uninstall all the packages listed in the given requirements file. This option can be used multiple times.</dd>
 <dt><code>-y</code>,<code> --yes</code></dt>
 <dd> Don&#8217;t ask for confirmation of uninstall deletions.</dd></dl>

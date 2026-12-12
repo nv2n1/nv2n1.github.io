@@ -11,14 +11,14 @@ description: "cargo-install – Install a Rust binary"
 <p> cargo-install &#8211; Install a Rust binary </p>
 <h2>SYNOPSIS</h2>
 <p> cargo install [OPTIONS] &lt;CRATE&gt; </p>
-<p> cargo install [OPTIONS] &#8211;list</p>
+<p> cargo install [OPTIONS] --list</p>
 <h2>DESCRIPTION</h2>
 <p> Install a Rust binary </p>
-<p> This command manages Cargo&#8217;s local set of install binary crates. Only packages which have [[bin]] targets can be installed, and all binaries are installed into the installation root&#8217;s bin folder. The installation root is determined, in order of precedence, by &#8211;root, $CARGO_INSTALL_ROOT, the install.root configuration key, and finally the home directory (which is either $CARGO_HOME if set or $HOME/.cargo by default). </p>
-<p> There are multiple sources from which a crate can be installed. The default location is crates.io but the &#8211;git and &#8211;path flags can change this source. If the source contains more than one package (such as crates.io or a git repository with multiple crates) the argument is required to indicate which crate should be installed. </p>
-<p> Crates from crates.io can optionally specify the version they wish to install via the &#8211;vers flags, and similarly packages from git repositories can optionally specify the branch, tag, or revision that should be installed. If a crate has multiple binaries, the &#8211;bin argument can selectively install only one of them, and if you&#8217;d rather install examples the &#8211;example argument can be used as well. </p>
-<p> As a special convenience, omitting the &lt;crate&gt; specification entirely will install the crate in the current directory. That is, install is equivalent to the more explicit &quot;install &#8211;path .&quot;. </p>
-<p> The &#8211;list option will list all installed packages (and their versions).</p>
+<p> This command manages Cargo&#8217;s local set of install binary crates. Only packages which have [[bin]] targets can be installed, and all binaries are installed into the installation root&#8217;s bin folder. The installation root is determined, in order of precedence, by --root, $CARGO_INSTALL_ROOT, the install.root configuration key, and finally the home directory (which is either $CARGO_HOME if set or $HOME/.cargo by default). </p>
+<p> There are multiple sources from which a crate can be installed. The default location is crates.io but the --git and --path flags can change this source. If the source contains more than one package (such as crates.io or a git repository with multiple crates) the argument is required to indicate which crate should be installed. </p>
+<p> Crates from crates.io can optionally specify the version they wish to install via the --vers flags, and similarly packages from git repositories can optionally specify the branch, tag, or revision that should be installed. If a crate has multiple binaries, the --bin argument can selectively install only one of them, and if you&#8217;d rather install examples the --example argument can be used as well. </p>
+<p> As a special convenience, omitting the &lt;crate&gt; specification entirely will install the crate in the current directory. That is, install is equivalent to the more explicit &quot;install --path .&quot;. </p>
+<p> The --list option will list all installed packages (and their versions).</p>
 <h2>OPTIONS</h2>
 <h3>Query options</h3>
 <dl>
@@ -60,7 +60,7 @@ description: "cargo-install – Install a Rust binary"
 <dd> Print this message.</dd>
 <dl>
 </dl>
-<dt><code>-j </code>N, &#8211;jobs N</dt>
+<dt><code>-j </code>N, --jobs N</dt>
 <dd> Number of parallel jobs, defaults to # of CPUs.</dd>
 <dl>
 </dl>

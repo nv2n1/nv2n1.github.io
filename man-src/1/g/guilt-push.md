@@ -10,12 +10,12 @@ description: "guilt-push – Push patches onto the tree"
 
 <p> guilt-push &#8211; Push patches onto the tree </p>
 <h2>SYNOPSIS</h2>
-<p> <i>guilt-push</i> [ -f ] [-a | &#8211;all | -n &lt;num&gt; | &lt;patchname&gt;]</p>
+<p> <i>guilt-push</i> [ -f ] [-a | --all | -n &lt;num&gt; | &lt;patchname&gt;]</p>
 <h2>OPTIONS</h2>
 <p> -f</p>
 <dl>
 <dd> Force the push if the patch doesncqt apply cleanly</dd></dl>
-<p> &#8211;all, -a</p>
+<p> --all, -a</p>
 <dl>
 <dd> Push all patches on the tree</dd></dl>
 <p> -n &lt;num&gt;</p>

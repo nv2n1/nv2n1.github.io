@@ -16,13 +16,13 @@ description: "jsattach – attach a serial line to a joystick device"
 <p> Exactly one of the following modes must be specified on the command line.</p>
 <h2>MODES</h2>
 <dl>
-<dt><i>&#8211;sball4</i></dt>
+<dt><i>--sball4</i></dt>
 <dd> Use this option for the SpaceBall 4000 FLX.</dd>
-<dt><i>&#8211;spaceorb</i></dt>
+<dt><i>--spaceorb</i></dt>
 <dd> Use this option for the SpaceOrb 360 or SpaceBall Avenger.</dd>
-<dt><i>&#8211;magellan</i></dt>
+<dt><i>--magellan</i></dt>
 <dd> Use this option for the Magellan or SpaceMouse.</dd>
-<dt><i>&#8211;warrior</i></dt>
+<dt><i>--warrior</i></dt>
 <dd> Use this option for the WingMan Warrior.</dd></dl>
 <h2>SEE ALSO</h2>
 <p> <code><a href="/docs/linux/man/1-jscal/">jscal</a></code>(1), <code><a href="/docs/linux/man/1-jstest/">jstest</a></code>(1). </p>

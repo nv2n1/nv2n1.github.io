@@ -21,7 +21,7 @@ description: "gnutls_session_get_data – API function"
 <dt>size_t * session_data_size</dt>
 <dd> is the session_data&#8217;s size, or it will be set by the function.</dd></dl>
 <h2>DESCRIPTION</h2>
-<p> Returns all session parameters needed to be stored to support resumption. The client should call this, and store the returned session data. A session may be resumed later by calling <code>gnutls_session_set_data()</code>. This function must be called after a successful (full) handshake. It should not be used in resumed sessions &#8211;see <code>gnutls_session_is_resumed()</code>.</p>
+<p> Returns all session parameters needed to be stored to support resumption. The client should call this, and store the returned session data. A session may be resumed later by calling <code>gnutls_session_set_data()</code>. This function must be called after a successful (full) handshake. It should not be used in resumed sessions --see <code>gnutls_session_is_resumed()</code>.</p>
 <h2>RETURNS</h2>
 <p> On success, <code>GNUTLS_E_SUCCESS</code> (0) is returned, otherwise an error code is returned.</p>
 <h2>REPORTING BUGS</h2>

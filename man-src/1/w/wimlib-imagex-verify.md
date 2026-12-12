@@ -42,6 +42,6 @@ description: "wimlib-imagex-verify – Verify a WIM file"
 <p> Verify the split WIM file consisting of &#8216;boot.swm&#8217;, &#8216;boot2.swm&#8217;, &#8216;boot3.swm&#8217;, &#8230;:</p>
 <dl>
 <dd>
-<p> wimverify boot.swm &#8211;ref=&quot;boot*.swm&quot;</dd></dl>
+<p> wimverify boot.swm --ref=&quot;boot*.swm&quot;</dd></dl>
 <h2>SEE ALSO</h2>
 <p> <code><a href="/docs/linux/man/1-wimlib-imagex/">wimlib-imagex</a></code>(1) <code><a href="/docs/linux/man/1-wimlib-imagex-optimize/">wimlib-imagex-optimize</a></code>(1) </p>

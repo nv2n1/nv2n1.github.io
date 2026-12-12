@@ -101,29 +101,29 @@ mime - construct-- to "$recip" --subject "$file" --string "Here's the file I tol
 </code></pre>
 <p> Most people think of attachments as multipart messages, but they don&#8217;t have to be. This generates a zip of all the files in the current directory and sends them as an attachment but as a single part message. </p>
 <p>zip &#8211; q &#8211; * |<br/>
-    mime &#8211; construct&#8211; to &#8220;$recip&#8221; &#8211;subject &#8216;zipped directory&#8217; &#8211;attachment dir.zip&#8211; type application / zip&#8211; file &#8211;</p>
+    mime &#8211; construct&#8211; to &#8220;$recip&#8221; --subject &#8216;zipped directory&#8217; --attachment dir.zip&#8211; type application / zip&#8211; file &#8211;</p>
 <p> You can use the full expressiveness of Perl&#8217;s <i>open()</i> when constructing file names. Eg, you can run processes XXX bad examples, there&#8217;s no file names </p>
-<p>mime &#8211; construct&#8211; to &#8220;$recip&#8221; &#8211;subject &#8220;$subject&#8221; &#8211;string &#8220;Here are those two files you wanted.$nl&#8221; &#8211;type application / x &#8211; gzip&#8211; attachment file1.gz&#8211; file &#8216;gzip -c file1 |&#8217; &#8211;type application / x &#8211; gzip&#8211; attachment file1.gz&#8211; file &#8216;gzip -c file2 |&#8217;</p>
+<p>mime &#8211; construct&#8211; to &#8220;$recip&#8221; --subject &#8220;$subject&#8221; --string &#8220;Here are those two files you wanted.$nl&#8221; --type application / x &#8211; gzip&#8211; attachment file1.gz&#8211; file &#8216;gzip -c file1 |&#8217; --type application / x &#8211; gzip&#8211; attachment file1.gz&#8211; file &#8216;gzip -c file2 |&#8217;</p>
 <p> or read from alternate file descriptors (<tt>&quot;&lt;&amp;=4&quot;</tt> to read from file descriptor 4) or whatever. See perlopentut for a tutorial. </p>
 <p> Here&#8217;s an example of using a separate invocation of <code>mime-construct</code> to create a subpart. This creates a message which has two parts at the top level. The first part is some text, the second part is a digest. The digest itself is a multipart message which contains a number of message/rfc822 parts. </p>
 <p>    msg_args=<br/>
     for msg in $msg_list<br/>
     do<br/>
-        msg_args=&#8221;$msg_args &#8211;type message/rfc822 &#8211;file $msg&#8221;<br/>
+        msg_args=&#8221;$msg_args --type message/rfc822 --file $msg&#8221;<br/>
     done<br/>
     set fnord<br/>
     for recip in $recip_list<br/>
     do<br/>
-        set &#8220;$@&#8221; &#8211;bcc $recip<br/>
+        set &#8220;$@&#8221; --bcc $recip<br/>
     done<br/>
     shift<br/>
-    mime-construct &#8211;subpart &#8211;multipart multipart/digest $msg_args |<br/>
+    mime-construct --subpart --multipart multipart/digest $msg_args |<br/>
         mime-construct \<br/>
-            &#8211;header &#8220;To: Digest recipients:;$nl&#8221; \<br/>
-            &#8211;subject &#8216;Foo digest&#8217; \<br/>
+            --header &#8220;To: Digest recipients:;$nl&#8221; \<br/>
+            --subject &#8216;Foo digest&#8217; \<br/>
             &#8220;$@&#8221; \<br/>
-            &#8211;file &#8220;$introduction&#8221; \<br/>
-            &#8211;subpart-file &#8211;</p>
+            --file &#8220;$introduction&#8221; \<br/>
+            --subpart-file &#8211;</p>
 <p> Here is how to send an encrypted messages (multipart/encrypted, as defined in RFC 1847). You use <code>mime-construct</code> <tt>&quot;--subpart&quot;</tt> to generate the real message you want to send (which can be kind of MIME message &#8212; non-text, multi-part, what have you), then encrypt that and use another <code>mime-construct</code> to contruct and send the multipart/encrypted message which contains it. </p>
 <pre><code>
 enc_type = application / pgp - encrypted

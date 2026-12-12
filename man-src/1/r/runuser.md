@@ -85,7 +85,7 @@ description: "runuser – run a command with substitute user and group ID"
 <dd> Defines the <code>PATH</code> environment variable for root. <code>ENV_SUPATH</code> takes precedence. The default value is <i>/usr/local/sbin:/usr/local/bin:/sbin:/bin:/usr/sbin:/usr/bin</i>.</dd></dl>
 <p> <code>ALWAYS_SET_PATH</code> (boolean)</p>
 <dl>
-<dd> If set to <i>yes</i> and &#8211;login and &#8211;preserve-environment were not specified <code>runuser</code> initializes <code>PATH</code>.</dd></dl>
+<dd> If set to <i>yes</i> and --login and --preserve-environment were not specified <code>runuser</code> initializes <code>PATH</code>.</dd></dl>
 <p> The environment variable <code>PATH</code> may be different on systems where <i>/bin</i> and <i>/sbin</i> are merged into <i>/usr</i>; this variable is also affected by the <code>--login</code> command-line option and the PAM system setting (e.g., <code><a href="/docs/linux/man/8-pam_env/">pam_env</a></code>(8)).</p>
 <h2>EXIT STATUS</h2>
 <p> <code>runuser</code> normally returns the exit status of the command it executed. If the command was killed by a signal, <code>runuser</code> returns the number of the signal plus 128. </p>

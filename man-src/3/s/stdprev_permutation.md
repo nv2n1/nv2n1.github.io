@@ -43,7 +43,7 @@ BidirIt must meet the requirements of ValueSwappable and LegacyBidirectionalIter
 &nbsp;&nbsp;{<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if (first == last) return false;<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;BidirIt i = last;<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if (first == &#8211;i) return false; </p>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if (first == --i) return false; </p>
 <p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;while <code>(1)</code> {<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;BidirIt i1, i2; </p>
 <p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;i1 = i;<br/>

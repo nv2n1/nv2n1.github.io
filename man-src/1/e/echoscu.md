@@ -41,27 +41,27 @@ port  tcp/ip port number of peer
 </code></pre>
 <h3>network options</h3>
 <p>application entity titles:<br/>
-  -aet  &#8211;aetitle  [a]etitle: string<br/>
+  -aet  --aetitle  [a]etitle: string<br/>
           set my calling AE title (default: ECHOSCU)<br/>
-  -aec  &#8211;call  [a]etitle: string<br/>
+  -aec  --call  [a]etitle: string<br/>
           set called AE title of peer (default: ANY-SCP)<br/>
 association negotiation debugging:<br/>
-  -pts  &#8211;propose-ts  [n]umber: integer (1..28)<br/>
+  -pts  --propose-ts  [n]umber: integer (1..28)<br/>
           propose n transfer syntaxes<br/>
-  -ppc  &#8211;propose-pc  [n]umber: integer (1..128)<br/>
+  -ppc  --propose-pc  [n]umber: integer (1..128)<br/>
           propose n presentation contexts<br/>
 other network options:<br/>
-  -to   &#8211;timeout  [s]econds: integer (default: unlimited)<br/>
+  -to   --timeout  [s]econds: integer (default: unlimited)<br/>
           timeout for connection requests<br/>
-  -ta   &#8211;acse-timeout  [s]econds: integer (default: 30)<br/>
+  -ta   --acse-timeout  [s]econds: integer (default: 30)<br/>
           timeout for ACSE messages<br/>
-  -td   &#8211;dimse-timeout  [s]econds: integer (default: unlimited)<br/>
+  -td   --dimse-timeout  [s]econds: integer (default: unlimited)<br/>
           timeout for DIMSE messages<br/>
-  -pdu  &#8211;max-pdu  [n]umber of bytes: integer (4096..131072)<br/>
+  -pdu  --max-pdu  [n]umber of bytes: integer (4096..131072)<br/>
           set max receive pdu to n bytes (default: 16384)<br/>
-        &#8211;repeat  [n]umber: integer<br/>
+        --repeat  [n]umber: integer<br/>
           repeat n times<br/>
-        &#8211;abort<br/>
+        --abort<br/>
           abort association instead of releasing it</p>
 <h3>transport layer security (TLS) options</h3>
 <pre><code>
@@ -115,13 +115,13 @@ peer authentication:
 <pre>
 VerificationSOPClass                1.2.840.10008.1.1
 </pre>
-<p> Unless the <i>&#8211;propose-ts</i> option is used, the echoscu application will only propose the transfer syntax </p>
+<p> Unless the <i>--propose-ts</i> option is used, the echoscu application will only propose the transfer syntax </p>
 <pre>
 LittleEndianImplicitTransferSyntax  1.2.840.10008.1.2
 </pre>
 <h2>LOGGING</h2>
-<p> The level of logging output of the various command line tools and underlying libraries can be specified by the user. By default, only errors and warnings are written to the standard error stream. Using option <i>&#8211;verbose</i> also informational messages like processing details are reported. Option <i>&#8211;debug</i> can be used to get more details on the internal activity, e.g. for debugging purposes. Other logging levels can be selected using option <i>&#8211;log-level</i>. In <i>&#8211;quiet</i> mode only fatal errors are reported. In such very severe error events, the application will usually terminate. For more details on the different logging levels, see documentation of module &#8216;oflog&#8217;. </p>
-<p> In case the logging output should be written to file (optionally with logfile rotation), to syslog (Unix) or the event log (Windows) option <i>&#8211;log-config</i> can be used. This configuration file also allows for directing only certain messages to a particular output stream and for filtering certain messages based on the module or application where they are generated. An example configuration file is provided in <i>&lt;etcdir&gt;/logger.cfg</i>).</p>
+<p> The level of logging output of the various command line tools and underlying libraries can be specified by the user. By default, only errors and warnings are written to the standard error stream. Using option <i>--verbose</i> also informational messages like processing details are reported. Option <i>--debug</i> can be used to get more details on the internal activity, e.g. for debugging purposes. Other logging levels can be selected using option <i>--log-level</i>. In <i>--quiet</i> mode only fatal errors are reported. In such very severe error events, the application will usually terminate. For more details on the different logging levels, see documentation of module &#8216;oflog&#8217;. </p>
+<p> In case the logging output should be written to file (optionally with logfile rotation), to syslog (Unix) or the event log (Windows) option <i>--log-config</i> can be used. This configuration file also allows for directing only certain messages to a particular output stream and for filtering certain messages based on the module or application where they are generated. An example configuration file is provided in <i>&lt;etcdir&gt;/logger.cfg</i>).</p>
 <h2>COMMAND LINE</h2>
 <p> All command line tools use the following notation for parameters: square brackets enclose optional values (0-1), three trailing dots indicate that multiple values are allowed (1-n), a combination of both means 0 to n values. </p>
 <p> Command line options are distinguished from parameters by a leading &#8216;+&#8217; or &#8216;-&#8216; sign, respectively. Usually, order and position of command line options are arbitrary (i.e. they can appear anywhere). However, if options are mutually exclusive the rightmost appearance is used. This behaviour conforms to the standard evaluation rules of common Unix shells. </p>

@@ -10,7 +10,7 @@ description: "mousetweaks – Accessibility enhancements for pointing devices"
 
 <p> mousetweaks &#8211; Accessibility enhancements for pointing devices </p>
 <h2>SYNOPSIS</h2>
-<p> <code>mousetweaks</code> [&#8211;dwell] [&#8211;ssc] [&#8211;dwell-time=FLOAT] [&#8211;ssc-time=FLOAT] [-m|&#8211;dwell-mode=STRING] [-c|&#8211;show-ctw] [-t|&#8211;threshold=INT] [-g|&#8211;geometry] [-s|&#8211;shutdown] [&#8211;daemonize] [-?|&#8211;help]</p>
+<p> <code>mousetweaks</code> [--dwell] [--ssc] [--dwell-time=FLOAT] [--ssc-time=FLOAT] [-m|&#8211;dwell-mode=STRING] [-c|&#8211;show-ctw] [-t|&#8211;threshold=INT] [-g|&#8211;geometry] [-s|&#8211;shutdown] [--daemonize] [-?|&#8211;help]</p>
 <h2>DESCRIPTION</h2>
 <p> <code>mousetweaks</code> is a collection of accessibility enhancements for pointing devices. This manual page describes the mousetweaks daemon.</p>
 <h2>OPTIONS</h2>
@@ -26,7 +26,7 @@ description: "mousetweaks – Accessibility enhancements for pointing devices"
 <dt><code>-m, --dwell-mode=STRING</code></dt>
 <dd> Select a dwell mode. Available options: <code>window</code> &#8211; Select the click type from a window or a panel applet. <code>gesture</code> &#8211; Perform different clicks by moving in different directions.</dd>
 <dt><code>-c, --show-ctw</code></dt>
-<dd> Show the click-type window. Only useful in combination with &#8211;dwell-mode=window.</dd>
+<dd> Show the click-type window. Only useful in combination with --dwell-mode=window.</dd>
 <dt><code>-t, --threshold=INT</code></dt>
 <dd> Ignore small pointer movements. Range: 0 &#8211; 30 pixels.</dd>
 <dt><code>-g, --geometry</code></dt>

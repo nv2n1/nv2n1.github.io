@@ -10,9 +10,9 @@ description: "arm4_dump – dump the ARM 4 database"
 
 <p> arm4_dump &#8211; dump the ARM 4 database</p>
 <h2>SYNOPSIS</h2>
-<p> <code>arm4_dump</code> <i>&#8211;help|-h</i><br/>
- <code>arm4_dump</code> <i>&#8211;version|-V</i><br/>
- <code>arm4_dump</code> [<i>&#8211;config|-C config_file</i>] [<i>&#8211;archive|-a archive_directory</i>]</p>
+<p> <code>arm4_dump</code> <i>--help|-h</i><br/>
+ <code>arm4_dump</code> <i>--version|-V</i><br/>
+ <code>arm4_dump</code> [<i>--config|-C config_file</i>] [<i>--archive|-a archive_directory</i>]</p>
 <h2>DESCRIPTION</h2>
 <p> The <code>arm4_dump</code> program dumps the <i>ARM 4</i> agent database in a human readable format. It is intended primarily as a debugging tool and not as a user tool.</p>
 <h2>OPTIONS</h2>
@@ -24,7 +24,7 @@ description: "arm4_dump – dump the ARM 4 database"
 <dt><code>-C</code>, <code>--Config</code> <i>config_file</i></dt>
 <dd> specifies a configuration file for this instance instead of using the default configuration file. The default configuration file <i>/etc/arm4.conf</i> is used if none is specified.</dd>
 <dt><code>-a</code>, <code>--archive</code> <i>archive_directory</i></dt>
-<dd> read an archive created using the <code>arm4_control</code> <i>&#8211;archive</i> command.</dd></dl>
+<dd> read an archive created using the <code>arm4_control</code> <i>--archive</i> command.</dd></dl>
 <h2>REPORTING BUGS</h2>
 <p> Report bugs at &lt;<a rel="nofollow" href="http://www.arm4.org">http://www.arm4.org</a>&gt;</p>
 <h2>COPYRIGHT</h2>

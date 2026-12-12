@@ -16,10 +16,10 @@ perf bench[&lt;common options&gt;]&lt;subsystem&gt;&lt;suite&gt;[&lt;options&gt;
 <h2>DESCRIPTION</h2>
 <p> This <i>perf bench</i> command is a general framework for benchmark suites.</p>
 <h2>COMMON OPTIONS</h2>
-<p> -r, &#8211;repeat=</p>
+<p> -r, --repeat=</p>
 <dl>
 <dd> Specify amount of times to repeat the run (default 10).</dd></dl>
-<p> -f, &#8211;format=</p>
+<p> -f, --format=</p>
 <dl>
 <dd> Specify format style. Current available format styles are:</dd></dl>
 <p> <i>default</i></p>
@@ -72,16 +72,16 @@ perf bench[&lt;common options&gt;]&lt;subsystem&gt;&lt;suite&gt;[&lt;options&gt;
 <p>  <code>Options of messaging</code></p>
 <dl>
 <dd>
-<p> -p, &#8211;pipe</p>
+<p> -p, --pipe</p>
 </dd><dl>
 <dd> Use pipe() instead of socketpair()</dd></dl>
-<p> -t, &#8211;thread</p>
+<p> -t, --thread</p>
 <dl>
 <dd> Be multi thread instead of multi process</dd></dl>
-<p> -g, &#8211;group=</p>
+<p> -g, --group=</p>
 <dl>
 <dd> Specify number of groups</dd></dl>
-<p> -l, &#8211;loop=</p>
+<p> -l, --loop=</p>
 <dl>
 <dd> Specify number of loops</dd></dl>
 </dl>
@@ -109,7 +109,7 @@ options (20 sender and receiver processes per group)
 <p>  <code>Options of pipe</code></p>
 <dl>
 <dd>
-<p> -l, &#8211;loop=</p>
+<p> -l, --loop=</p>
 </dd><dl>
 <dd> Specify number of loops.</dd></dl>
 </dl>
@@ -140,22 +140,22 @@ options (20 sender and receiver processes per group)
 <p>  <code>Options of memcpy</code></p>
 <dl>
 <dd>
-<p> -l, &#8211;length</p>
+<p> -l, --length</p>
 </dd><dl>
 <dd> Specify length of memory to copy (default: 1MB). Available units are B, KB, MB, GB and TB (case insensitive).</dd></dl>
-<p> -r, &#8211;routine</p>
+<p> -r, --routine</p>
 <dl>
 <dd> Specify routine to copy (default: default). Available routines are depend on the architecture. On x86-64, x86-64-unrolled, x86-64-movsq and x86-64-movsb are supported.</dd></dl>
-<p> -i, &#8211;iterations</p>
+<p> -i, --iterations</p>
 <dl>
 <dd> Repeat memcpy invocation this number of times.</dd></dl>
-<p> -c, &#8211;cycle</p>
+<p> -c, --cycle</p>
 <dl>
 <dd> Use perf&#8217;s cpu-cycles event instead of gettimeofday syscall.</dd></dl>
-<p> -o, &#8211;only-prefault</p>
+<p> -o, --only-prefault</p>
 <dl>
 <dd> Show only the result with page faults before memcpy.</dd></dl>
-<p> -n, &#8211;no-prefault</p>
+<p> -n, --no-prefault</p>
 <dl>
 <dd> Show only the result without page faults before memcpy.</dd></dl>
 <p> <code>memset</code></p>
@@ -165,22 +165,22 @@ options (20 sender and receiver processes per group)
 <p>  <code>Options of memset</code></p>
 <dl>
 <dd>
-<p> -l, &#8211;length</p>
+<p> -l, --length</p>
 </dd><dl>
 <dd> Specify length of memory to set (default: 1MB). Available units are B, KB, MB, GB and TB (case insensitive).</dd></dl>
-<p> -r, &#8211;routine</p>
+<p> -r, --routine</p>
 <dl>
 <dd> Specify routine to set (default: default). Available routines are depend on the architecture. On x86-64, x86-64-unrolled, x86-64-stosq and x86-64-stosb are supported.</dd></dl>
-<p> -i, &#8211;iterations</p>
+<p> -i, --iterations</p>
 <dl>
 <dd> Repeat memset invocation this number of times.</dd></dl>
-<p> -c, &#8211;cycle</p>
+<p> -c, --cycle</p>
 <dl>
 <dd> Use perf&#8217;s cpu-cycles event instead of gettimeofday syscall.</dd></dl>
-<p> -o, &#8211;only-prefault</p>
+<p> -o, --only-prefault</p>
 <dl>
 <dd> Show only the result with page faults before memset.</dd></dl>
-<p> -n, &#8211;no-prefault</p>
+<p> -n, --no-prefault</p>
 <dl>
 <dd> Show only the result without page faults before memset.</dd></dl>
 </dl>

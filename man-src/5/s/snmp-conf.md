@@ -19,7 +19,7 @@ description: "snmp.conf – configuration files for the Net-SNMP applications"
 <p> Host-specific configuration files are loaded at the time the connection is opened. Thus they&#8217;re generally loaded after all other configuration files and can be used to override settings from the generic files. </p>
 <p> To avoid loading any host-specific config files set &quot;dontLoadHostConfig true&quot; in your snmp.conf file.</p>
 <h2>Command-Line Options</h2>
-<p>All of the tokens described in this file can be used on the command line of Net-SNMP applications as well by prefixing them with &quot;&#8211;&quot;. EG, specifying <i>&#8211;dontLoadHostConfig=true</i> on the command line will turn of loading of the host specific configuration files.</p>
+<p>All of the tokens described in this file can be used on the command line of Net-SNMP applications as well by prefixing them with &quot;&#8211;&quot;. EG, specifying <i>--dontLoadHostConfig=true</i> on the command line will turn of loading of the host specific configuration files.</p>
 <h2>Important Note</h2>
 <p>Several of these directives may contain sensitive information (such as pass phrases). Configuration files that include such settings should only be readable by the user concerned. </p>
 <p> As well as application-specific configuration tokens, there are several directives that relate to standard library behaviour, relevant to most Net-SNMP applications. Many of these correspond to standard command-line options, which are described in the <i><a href="/docs/linux/man/1-snmpcmd/">snmpcmd</a>(1)</i> manual page. </p>

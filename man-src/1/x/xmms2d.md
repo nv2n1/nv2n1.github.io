@@ -22,19 +22,19 @@ description: "xmms2d – XMMS2 daemon which handles the playback of music and st
 <dd> Increases the vebosity of <i>xmms2d</i></dd>
 <dt><i>-q</i></dt>
 <dd> Decrease the verbosity of <i>xmms2d</i></dd>
-<dt><i>-V | &#8211;version </i></dt>
+<dt><i>-V | --version </i></dt>
 <dd> Returns the <code>XMMS2</code> version</dd>
-<dt><i>-? | &#8211;help</i></dt>
+<dt><i>-? | --help</i></dt>
 <dd> Displays basic help information for <i>xmms2d</i></dd>
-<dt><i>-n | &#8211;no-logging</i></dt>
+<dt><i>-n | --no-logging</i></dt>
 <dd> Disables logging</dd>
-<dt><i>-o output_plugin | &#8211;output=output_plugin</i></dt>
+<dt><i>-o output_plugin | --output=output_plugin</i></dt>
 <dd> Specifies a different output plugin to use in place of the default</dd>
-<dt><i>-p plugin_path | &#8211;plugindir=plugin_path</i></dt>
+<dt><i>-p plugin_path | --plugindir=plugin_path</i></dt>
 <dd> Specifies a different plugin directory path than the default</dd>
-<dt><i>-c path_to_config_file | &#8211;conf=path_to_config_file</i></dt>
+<dt><i>-c path_to_config_file | --conf=path_to_config_file</i></dt>
 <dd> Specifies a path to an alternative configuration file</dd>
-<dt><i>-s fd | &#8211;status-fd=fd</i></dt>
+<dt><i>-s fd | --status-fd=fd</i></dt>
 <dd> Specifies a file descriptor to write to when started</dd></dl>
 <h2>IPC SOCKET</h2>
 <p> <code>XMMS2</code> clients uses IPC sockets to communicate with <i>xmms2d. </i> These IPC sockets are specified in a URL based format with three possible transport methods: unix, tcp, and tcp6. </p>

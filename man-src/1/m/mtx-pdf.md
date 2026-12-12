@@ -22,7 +22,7 @@ description: "mtx-pdf – ConTeXt PDF Helpers"
 <dt><code>--pretty</code></dt>
 <dd> replace newlines in metadata</dd>
 <dt><code>--fonts</code></dt>
-<dd> show used fonts (&#8211;detail)</dd></dl>
+<dd> show used fonts (--detail)</dd></dl>
 <h2>AUTHOR</h2>
 <p> More information about ConTeXt and the tools that come with it can be found at: </p>
 <p> <code>maillist:</code> ntg-context [at] ntg.nl / <a rel="nofollow" href="http://www.ntg.nl/mailman/listinfo/ntg-context">http://www.ntg.nl/mailman/listinfo/ntg-context</a> </p>

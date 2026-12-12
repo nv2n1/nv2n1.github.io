@@ -64,7 +64,7 @@ description: "flatpak-build-update-repo – Create a repository from a build dir
 <dd> Limit the number of parallel jobs creating static deltas. The default is the number of cpus.</dd></dl>
 <p> <code>--static-delta-ignore-ref=PATTERN</code></p>
 <dl>
-<dd> Don&#8217;t generate deltas for runtime or application id matching this pattern. For instance, &#8211;static-delta-ignore-ref=*.Sources means there will not be any deltas for source refs.</dd></dl>
+<dd> Don&#8217;t generate deltas for runtime or application id matching this pattern. For instance, --static-delta-ignore-ref=*.Sources means there will not be any deltas for source refs.</dd></dl>
 <p> <code>--prune</code></p>
 <dl>
 <dd> Remove unreferenced objects in repo.</dd></dl>

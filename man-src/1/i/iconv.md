@@ -16,9 +16,9 @@ description: "iconv – convert text from one character encoding to another"
 <p> If no <i>from-encoding</i> is given, the default is derived from the current locale&#8217;s character encoding. If no <i>to-encoding</i> is given, the default is derived from the current locale&#8217;s character encoding.</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-f</code><i> from-encoding</i>, &#8211;from-code=<i>from-encoding</i></dt>
+<dt><code>-f</code><i> from-encoding</i>, --from-code=<i>from-encoding</i></dt>
 <dd> Use <i>from-encoding</i> for input characters.</dd>
-<dt><code>-t</code><i> to-encoding</i>, &#8211;to-code=<i>to-encoding</i></dt>
+<dt><code>-t</code><i> to-encoding</i>, --to-code=<i>to-encoding</i></dt>
 <dd> Use <i>to-encoding</i> for output characters.</dd>
 <dd> If the string <code>//IGNORE</code> is appended to <i>to-encoding</i>, characters that cannot be converted are discarded and an error is printed after conversion.</dd>
 <dd> If the string <code>//TRANSLIT</code> is appended to <i>to-encoding</i>, characters being converted are transliterated when needed and possible. This means that when a character cannot be represented in the target character set, it can be approximated through one or several similar looking characters. Characters that are outside of the target character set and cannot be transliterated are replaced with a question mark (?) in the output.</dd>
@@ -26,7 +26,7 @@ description: "iconv – convert text from one character encoding to another"
 <dd> List all known character set encodings.</dd>
 <dt><code>-c</code></dt>
 <dd> Silently discard characters that cannot be converted instead of terminating when encountering such characters.</dd>
-<dt><code>-o</code><i> outputfile</i>, &#8211;output=<i>outputfile</i></dt>
+<dt><code>-o</code><i> outputfile</i>, --output=<i>outputfile</i></dt>
 <dd> Use <i>outputfile</i> for output.</dd>
 <dt><code>-s</code>, <code>--silent</code></dt>
 <dd> This option is ignored; it is provided only for compatibility.</dd>

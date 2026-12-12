@@ -33,7 +33,7 @@ description: "nmcli-examples – usage examples of nmcli"
  alfa Infra 1 54 Mbit/s 67 ▂▄▆_ WPA2
  bertnet Infra 5 54 Mbit/s 20 ▂___ WPA1 WPA2</pre>
 </dd></dl>
-<p> This command shows how to list available Wi-Fi networks (APs). You can also use <i>&#8211;fields</i> option for displaying different columns. <code>nmcli -f all dev wifi list</code> will show all of them. </p>
+<p> This command shows how to list available Wi-Fi networks (APs). You can also use <i>--fields</i> option for displaying different columns. <code>nmcli -f all dev wifi list</code> will show all of them. </p>
 <p> <code>Example 2. Connect to a password-protected wifi network</code> </p>
 <dl>
 <dd>
@@ -131,7 +131,7 @@ $ <code>nmcli g log level INFO domains DEFAULT</code></pre>
 <dd>
 <pre>$ <code>nmcli --ask con up my-vpn-con</code></pre>
 </dd></dl>
-<p> This command activates a VPN connection profile enabling nmcli to interact with the user (&#8216;&#8211;ask&#8217;): this will allow nmcli to prompt for the VPN password on the command line when the <i>password-flags</i> are set to &#8216;0x02&#8217; (&#8216;always ask&#8217;, see <code><a href="/docs/linux/man/5-nm-settings/">nm-settings</a></code>(5) ). This is particularly useful for OTP based VPNs, as the user needs to be prompted for the password each time the connection is activated. </p>
+<p> This command activates a VPN connection profile enabling nmcli to interact with the user (&#8216;--ask&#8217;): this will allow nmcli to prompt for the VPN password on the command line when the <i>password-flags</i> are set to &#8216;0x02&#8217; (&#8216;always ask&#8217;, see <code><a href="/docs/linux/man/5-nm-settings/">nm-settings</a></code>(5) ). This is particularly useful for OTP based VPNs, as the user needs to be prompted for the password each time the connection is activated. </p>
 <p> <code>Example 8. Adding a bonding master and two slave connection profiles</code> </p>
 <dl>
 <dd>
@@ -191,7 +191,7 @@ $ <code>nmcli -p con show my-con-em1</code></pre>
 <pre>$ <code>nmcli -g ip4 connection show my-con-eth0</code>
 IP4:192.168.1.12/24:192.168.1.1::192.168.1.1::</pre>
 </dd></dl>
-<p> This example shows retrieval of ip4 connection field values via the &#8211;get-values option. Multiple comma separated fields can be provided: they will be printed one per line. If a whole section is provided instead of a single field, the name of the section will be printed followed by all the related field values on the same line. See also &#8211;terse, &#8211;mode, &#8211;fields and &#8211;escape options in <code><a href="/docs/linux/man/1-nmcli/">nmcli</a></code>(1) manual page for more customized output. </p>
+<p> This example shows retrieval of ip4 connection field values via the --get-values option. Multiple comma separated fields can be provided: they will be printed one per line. If a whole section is provided instead of a single field, the name of the section will be printed followed by all the related field values on the same line. See also --terse, --mode, --fields and --escape options in <code><a href="/docs/linux/man/1-nmcli/">nmcli</a></code>(1) manual page for more customized output. </p>
 <p> <code>Example 13. Adding an Ethernet connection and configuring SR-IOV VFs</code> </p>
 <dl>
 <dd>

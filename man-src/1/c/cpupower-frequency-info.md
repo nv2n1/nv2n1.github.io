@@ -46,7 +46,7 @@ description: "cpupower frequency-info – Utility to retrieve cpufreq kernel inf
 </dl>
 <h2>REMARKS</h2>
 <dd>
-<p> By default only values of core zero are displayed. How to display settings of other cores is described in the <a href="/docs/linux/man/1-cpupower/">cpupower</a>(1) manpage in the &#8211;cpu option section. </p>
+<p> By default only values of core zero are displayed. How to display settings of other cores is described in the <a href="/docs/linux/man/1-cpupower/">cpupower</a>(1) manpage in the --cpu option section. </p>
 <p> You can&#8217;t specify more than one of the output specific options -o -e -a -g -p -d -l -w -f -y. </p>
 <p> You also can&#8217;t specify the -o option combined with the -c option.</p>
 <h2>FILES</h2>

@@ -22,11 +22,11 @@ description: "GBall – The Console Ball and Racket Game"
  +&#8212;+&#8212;+&#8212;+ +&#8212;-+&#8212;-+&#8212;-+ </p>
 <h2>OPTIONS</h2>
 <dl>
-<dt>-h, &#8211;help</dt>
+<dt>-h, --help</dt>
 <dd> Print command line help </dd>
-<dt>-v, &#8211;version</dt>
+<dt>-v, --version</dt>
 <dd> Display program version and exit </dd>
-<dt>-l, &#8211;level n</dt>
+<dt>-l, --level n</dt>
 <dd> Start playing from level &#8216;n&#8217; </dd>
 </dl>
 <h2>FILES</h2>

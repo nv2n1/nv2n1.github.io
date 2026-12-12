@@ -9,23 +9,23 @@ description: "grub-install — Install GRUB on a device."
 
 <p><code>grub-install</code> &#8212; Install GRUB on a device. </p>
 <h2>Synopsis</h2>
-<p><code>grub-install</code> [&#8211;modules=<i>MODULES</i>] [&#8211;install-modules=<i>MODULES</i>]</p>
+<p><code>grub-install</code> [--modules=<i>MODULES</i>] [--install-modules=<i>MODULES</i>]</p>
 <dl>
-<dd>[&#8211;themes=<i>THEMES</i>] [&#8211;fonts=<i>FONTS</i>] [&#8211;locales=<i>LOCALES</i>]</dd></dl>
+<dd>[--themes=<i>THEMES</i>] [--fonts=<i>FONTS</i>] [--locales=<i>LOCALES</i>]</dd></dl>
 <dl>
-<dd>[&#8211;compress[=<i>no</i>,<i>xz</i>,<i>gz</i>,<i>lzo</i>]] [-d | &#8211;directory=<i>DIR</i>]</dd></dl>
+<dd>[--compress[=<i>no</i>,<i>xz</i>,<i>gz</i>,<i>lzo</i>]] [-d | --directory=<i>DIR</i>]</dd></dl>
 <dl>
-<dd>[&#8211;grub-mkimage=<i>FILE</i>] [&#8211;boot-directory=<i>DIR</i>]</dd></dl>
+<dd>[--grub-mkimage=<i>FILE</i>] [--boot-directory=<i>DIR</i>]</dd></dl>
 <dl>
-<dd>[&#8211;target=<i>TARGET</i>] [&#8211;grub-setup=<i>FILE</i>]</dd></dl>
+<dd>[--target=<i>TARGET</i>] [--grub-setup=<i>FILE</i>]</dd></dl>
 <dl>
-<dd>[&#8211;grub-mkrelpath=<i>FILE</i>] [&#8211;grub-probe=<i>FILE</i>]</dd></dl>
+<dd>[--grub-mkrelpath=<i>FILE</i>] [--grub-probe=<i>FILE</i>]</dd></dl>
 <dl>
-<dd>[&#8211;allow-floppy] [&#8211;recheck] [&#8211;force] [&#8211;force-file-id]</dd></dl>
+<dd>[--allow-floppy] [--recheck] [--force] [--force-file-id]</dd></dl>
 <dl>
-<dd>[&#8211;disk-module=<i>MODULE</i>] [&#8211;no-nvram] [&#8211;removable]</dd></dl>
+<dd>[--disk-module=<i>MODULE</i>] [--no-nvram] [--removable]</dd></dl>
 <dl>
-<dd>[&#8211;bootloader-id=<i>ID</i>] [&#8211;efi-directory=<i>DIR</i>] <i>INSTALL_DEVICE</i> </dd>
+<dd>[--bootloader-id=<i>ID</i>] [--efi-directory=<i>DIR</i>] <i>INSTALL_DEVICE</i> </dd>
 <h2>Description</h2>
 <p><code>grub-install</code> installs GRUB onto a device. This includes copying GRUB images into the target directory (generally <i>/boot/grub</i>), and on some platforms may also include installing GRUB onto a boot sector. </p>
 <h2>Options</h2>

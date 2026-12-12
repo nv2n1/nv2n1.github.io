@@ -44,7 +44,7 @@ description: "dockerd – Enable daemon mode"
 <p> <code>-D</code>, <code>--debug</code>=<i>true</i>|<i>false</i><br/>
 &nbsp;&nbsp;Enable debug mode. Default is false. </p>
 <p> <code>--default-gateway</code>=&quot;&quot;<br/>
-&nbsp;&nbsp;IPv4 address of the container default gateway;&nbsp;this address must be part of the bridge subnet&nbsp;(which is defined by -b or &#8211;bip) </p>
+&nbsp;&nbsp;IPv4 address of the container default gateway;&nbsp;this address must be part of the bridge subnet&nbsp;(which is defined by -b or --bip) </p>
 <p> <code>--default-gateway-v6</code>=&quot;&quot;<br/>
 &nbsp;&nbsp;IPv6 address of the container default gateway </p>
 <p> <code>--default-ulimit</code>=[]<br/>
@@ -64,7 +64,7 @@ description: "dockerd – Enable daemon mode"
 <p> <code>--exec-root</code>=&quot;&quot;<br/>
 &nbsp;&nbsp;Path to use as the root of the Docker execution state files. Default is&nbsp;/var/run/docker. </p>
 <p> <code>--fixed-cidr</code>=&quot;&quot;<br/>
-&nbsp;&nbsp;IPv4 subnet for fixed IPs&nbsp;(e.g., 10.20.0.0/16);&nbsp;this subnet must be nested in the bridge subnet&nbsp;(which is defined by -b or &#8211;bip) </p>
+&nbsp;&nbsp;IPv4 subnet for fixed IPs&nbsp;(e.g., 10.20.0.0/16);&nbsp;this subnet must be nested in the bridge subnet&nbsp;(which is defined by -b or --bip) </p>
 <p> <code>--fixed-cidr-v6</code>=&quot;&quot;<br/>
 &nbsp;&nbsp;IPv6 subnet for global IPv6 addresses&nbsp;(e.g., 2a00:1450::/64) </p>
 <p> <code>-G</code>, <code>--group</code>=&quot;&quot;<br/>
@@ -82,18 +82,18 @@ description: "dockerd – Enable daemon mode"
 <p> <code>--insecure-registry</code>=[]<br/>
 &nbsp;&nbsp;Enable insecure registry communication, i.e., enable un-encrypted and/or untrusted communication. </p>
 <p> List of insecure registries can contain an element with CIDR notation to specify a whole subnet. Insecure registries accept HTTP and/or accept HTTPS with certificates from unknown CAs. </p>
-<p> Enabling &#8211;insecure-registry is useful when running a local registry. However, because its use creates security vulnerabilities it should ONLY be enabled for testing purposes. For increased security, users should add their CA to their system&#8217;s list of trusted CAs instead of using &#8211;insecure-registry. </p>
+<p> Enabling --insecure-registry is useful when running a local registry. However, because its use creates security vulnerabilities it should ONLY be enabled for testing purposes. For increased security, users should add their CA to their system&#8217;s list of trusted CAs instead of using --insecure-registry. </p>
 <p> <code>--ip</code>=&quot;&quot;<br/>
 &nbsp;&nbsp;Default IP address to use when binding container ports. Default is 0.0.0.0. </p>
 <p> <code>--ip-forward</code>=<i>true</i>|<i>false</i><br/>
-&nbsp;&nbsp;Enables IP forwarding on the Docker host. The default is true. This flag interacts with the IP forwarding setting on your host system&#8217;s kernel. If your system has IP forwarding disabled, this setting enables it. If your system has IP forwarding enabled, setting this flag to &#8211;ip-forward=false has no effect. </p>
-<p> This setting will also enable IPv6 forwarding if you have both &#8211;ip-forward=true and &#8211;fixed-cidr-v6 set. Note that this may reject Router Advertisements and interfere with the host&#8217;s existing IPv6 configuration. For more information, please consult the documentation about &quot;Advanced Networking &#8211; IPv6&quot;. </p>
+&nbsp;&nbsp;Enables IP forwarding on the Docker host. The default is true. This flag interacts with the IP forwarding setting on your host system&#8217;s kernel. If your system has IP forwarding disabled, this setting enables it. If your system has IP forwarding enabled, setting this flag to --ip-forward=false has no effect. </p>
+<p> This setting will also enable IPv6 forwarding if you have both --ip-forward=true and --fixed-cidr-v6 set. Note that this may reject Router Advertisements and interfere with the host&#8217;s existing IPv6 configuration. For more information, please consult the documentation about &quot;Advanced Networking &#8211; IPv6&quot;. </p>
 <p> <code>--ip-masq</code>=<i>true</i>|<i>false</i><br/>
 &nbsp;&nbsp;Enable IP masquerading for bridge&#8217;s IP range. Default is true. </p>
 <p> <code>--iptables</code>=<i>true</i>|<i>false</i><br/>
 &nbsp;&nbsp;Enable Docker&#8217;s addition of iptables rules. Default is true. </p>
 <p> <code>--ipv6</code>=<i>true</i>|<i>false</i><br/>
-&nbsp;&nbsp;Enable IPv6 support. Default is false. Docker will create an IPv6-enabled bridge with address fe80::1 which will allow you to create IPv6-enabled containers. Use together with &#8211;fixed-cidr-v6 to provide globally routable IPv6 addresses. IPv6 forwarding will be enabled if not used with &#8211;ip-forward=false. This may collide with your host&#8217;s current IPv6 settings. For more information please consult the documentation about&nbsp;&quot;Advanced Networking &#8211; IPv6&quot;. </p>
+&nbsp;&nbsp;Enable IPv6 support. Default is false. Docker will create an IPv6-enabled bridge with address fe80::1 which will allow you to create IPv6-enabled containers. Use together with --fixed-cidr-v6 to provide globally routable IPv6 addresses. IPv6 forwarding will be enabled if not used with --ip-forward=false. This may collide with your host&#8217;s current IPv6 settings. For more information please consult the documentation about&nbsp;&quot;Advanced Networking &#8211; IPv6&quot;. </p>
 <p> <code>--isolation</code>=&quot;<i>default</i>&quot;<br/>
 Isolation specifies the type of isolation technology used by containers. Note that the default on Windows server is process, and the default on Windows client is hyperv. Linux only supports default. </p>
 <p> <code>-l</code>, <code>--log-level</code>=&quot;<i>debug</i>|<i>info</i>|<i>warn</i>|<i>error</i>|<i>fatal</i>&quot;<br/>
@@ -132,7 +132,7 @@ Isolation specifies the type of isolation technology used by containers. Note th
 &nbsp;&nbsp;members. This can be a hostname, an IP address, or an interface such as eth0. A port cannot be specified with<br/>
 &nbsp;&nbsp;this option. </p>
 <p> <code>--tls</code>=<i>true</i>|<i>false</i><br/>
-&nbsp;&nbsp;Use TLS;&nbsp;implied by &#8211;tlsverify. Default is false. </p>
+&nbsp;&nbsp;Use TLS;&nbsp;implied by --tlsverify. Default is false. </p>
 <p> <code>--tlscacert</code>=<i>~/.docker/ca.pem</i><br/>
 &nbsp;&nbsp;Trust certs signed only by this CA. </p>
 <p> <code>--tlscert</code>=<i>~/.docker/cert.pem</i><br/>
@@ -152,20 +152,20 @@ Isolation specifies the type of isolation technology used by containers. Note th
 <p>Docker uses storage backends (known as &quot;graphdrivers&quot; in the Docker internals) to create writable containers from images. Many of these backends use operating system level technologies and can be configured. </p>
 <p> Specify options to the storage backend with <code>--storage-opt</code> flags. The backends that currently take options are <i>devicemapper</i>, <i>zfs</i> and <i>btrfs</i>. Options for <i>devicemapper</i> are prefixed with <i>dm</i>, options for <i>zfs</i> start with <i>zfs</i> and options for <i>btrfs</i> start with <i>btrfs</i>. </p>
 <p> Specifically for devicemapper, the default is a &quot;loopback&quot; model which requires no pre-configuration, but is extremely inefficient. Do not use it in production. </p>
-<p> To make the best use of Docker with the devicemapper backend, you must have a recent version of LVM. Use lvm to create a thin pool; for more information see man lvmthin. Then, use &#8211;storage-opt dm.thinpooldev to tell the Docker engine to use that pool for allocating images and container snapshots.</p>
+<p> To make the best use of Docker with the devicemapper backend, you must have a recent version of LVM. Use lvm to create a thin pool; for more information see man lvmthin. Then, use --storage-opt dm.thinpooldev to tell the Docker engine to use that pool for allocating images and container snapshots.</p>
 <h2>Devicemapper options</h2>
 <h3>dm.thinpooldev</h3>
 <p>Specifies a custom block storage device to use for the thin pool. </p>
 <p> If using a block device for device mapper storage, it is best to use lvm to create and manage the thin-pool volume. This volume is then handed to Docker to exclusively create snapshot volumes needed for images and containers. </p>
 <p> Managing the thin-pool outside of Engine makes for the most feature-rich method of having Docker utilize device mapper thin provisioning as the backing storage for Docker containers. The highlights of the lvm-based thin-pool management feature include: automatic or interactive thin-pool resize support, dynamically changing thin-pool features, automatic thinp metadata checking when lvm activates the thin-pool, etc. </p>
-<p> As a fallback if no thin pool is provided, loopback files are created. Loopback is very slow, but can be used without any pre-configuration of storage. It is strongly recommended that you do not use loopback in production. Ensure your Engine daemon has a &#8211;storage-opt dm.thinpooldev argument provided. </p>
+<p> As a fallback if no thin pool is provided, loopback files are created. Loopback is very slow, but can be used without any pre-configuration of storage. It is strongly recommended that you do not use loopback in production. Ensure your Engine daemon has a --storage-opt dm.thinpooldev argument provided. </p>
 <p> Example use: </p>
 <p> $ dockerd \<br/>
 &nbsp;&nbsp;&nbsp;&#8211;storage-opt dm.thinpooldev=/dev/mapper/thin-pool</p>
 <h3>dm.basesize</h3>
 <p>Specifies the size to use when creating the base device, which limits the size of images and containers. The default value is 10G. Note, thin devices are inherently &quot;sparse&quot;, so a 10G device which is mostly empty doesn&#8217;t use 10 GB of space on the pool. However, the filesystem will use more space for base images the larger the device is. </p>
 <p> The base device size can be increased at daemon restart which will allow all future images and containers (based on those new images) to be of the new base device size. </p>
-<p> Example use: dockerd &#8211;storage-opt dm.basesize=50G </p>
+<p> Example use: dockerd --storage-opt dm.basesize=50G </p>
 <p> This will increase the base device size to 50G. The Docker daemon will throw an error if existing base device size is larger than 50G. A user can use this option to expand the base device size however shrinking is not permitted. </p>
 <p> This value affects the system-wide &quot;base&quot; empty filesystem that may already be initialized and inherited by pulled images. Typically, a change to this value requires additional steps to take effect: </p>
 <dl>
@@ -174,36 +174,36 @@ Isolation specifies the type of isolation technology used by containers. Note th
  $ sudo rm -rf /var/lib/docker
  $ sudo service docker start</pre>
 </dd></dl>
-<p> Example use: dockerd &#8211;storage-opt dm.basesize=20G</p>
+<p> Example use: dockerd --storage-opt dm.basesize=20G</p>
 <h3>dm.fs</h3>
 <p>Specifies the filesystem type to use for the base device. The supported options are ext4 and xfs. The default is ext4. </p>
-<p> Example use: dockerd &#8211;storage-opt dm.fs=xfs</p>
+<p> Example use: dockerd --storage-opt dm.fs=xfs</p>
 <h3>dm.mkfsarg</h3>
 <p>Specifies extra mkfs arguments to be used when creating the base device. </p>
-<p> Example use: dockerd &#8211;storage-opt &quot;dm.mkfsarg=-O ^has_journal&quot;</p>
+<p> Example use: dockerd --storage-opt &quot;dm.mkfsarg=-O ^has_journal&quot;</p>
 <h3>dm.mountopt</h3>
 <p>Specifies extra mount options used when mounting the thin devices. </p>
-<p> Example use: dockerd &#8211;storage-opt dm.mountopt=nodiscard</p>
+<p> Example use: dockerd --storage-opt dm.mountopt=nodiscard</p>
 <h3>dm.use_deferred_removal</h3>
 <p>Enables use of deferred device removal if libdm and the kernel driver support the mechanism. </p>
 <p> Deferred device removal means that if device is busy when devices are being removed/deactivated, then a deferred removal is scheduled on device. And devices automatically go away when last user of the device exits. </p>
 <p> For example, when a container exits, its associated thin device is removed. If that device has leaked into some other mount namespace and can&#8217;t be removed, the container exit still succeeds and this option causes the system to schedule the device for deferred removal. It does not wait in a loop trying to remove a busy device. </p>
-<p> Example use: dockerd &#8211;storage-opt dm.use_deferred_removal=true</p>
+<p> Example use: dockerd --storage-opt dm.use_deferred_removal=true</p>
 <h3>dm.use_deferred_deletion</h3>
 <p>Enables use of deferred device deletion for thin pool devices. By default, thin pool device deletion is synchronous. Before a container is deleted, the Docker daemon removes any associated devices. If the storage driver can not remove a device, the container deletion fails and daemon returns. </p>
 <p> Error deleting container: Error response from daemon: Cannot destroy container </p>
 <p> To avoid this failure, enable both deferred device deletion and deferred device removal on the daemon. </p>
-<p> dockerd &#8211;storage-opt dm.use_deferred_deletion=true &#8211;storage-opt dm.use_deferred_removal=true </p>
+<p> dockerd --storage-opt dm.use_deferred_deletion=true --storage-opt dm.use_deferred_removal=true </p>
 <p> With these two options enabled, if a device is busy when the driver is deleting a container, the driver marks the device as deleted. Later, when the device isn&#8217;t in use, the driver deletes it. </p>
 <p> In general it should be safe to enable this option by default. It will help when unintentional leaking of mount point happens across multiple mount namespaces.</p>
 <h3>dm.loopdatasize</h3>
 <p><code>Note</code>: This option configures devicemapper loopback, which should not be used in production. </p>
 <p> Specifies the size to use when creating the loopback file for the &quot;data&quot; device which is used for the thin pool. The default size is 100G. The file is sparse, so it will not initially take up this much space. </p>
-<p> Example use: dockerd &#8211;storage-opt dm.loopdatasize=200G</p>
+<p> Example use: dockerd --storage-opt dm.loopdatasize=200G</p>
 <h3>dm.loopmetadatasize</h3>
 <p><code>Note</code>: This option configures devicemapper loopback, which should not be used in production. </p>
 <p> Specifies the size to use when creating the loopback file for the &quot;metadata&quot; device which is used for the thin pool. The default size is 2G. The file is sparse, so it will not initially take up this much space. </p>
-<p> Example use: dockerd &#8211;storage-opt dm.loopmetadatasize=4G</p>
+<p> Example use: dockerd --storage-opt dm.loopmetadatasize=4G</p>
 <h3>dm.datadev</h3>
 <p>(Deprecated, use dm.thinpooldev) </p>
 <p> Specifies a custom blockdevice to use for data for a Docker-managed thin pool. It is better to use dm.thinpooldev &#8211; see the documentation for it above for discussion of the advantages.</p>
@@ -212,11 +212,11 @@ Isolation specifies the type of isolation technology used by containers. Note th
 <p> Specifies a custom blockdevice to use for metadata for a Docker-managed thin pool. See dm.datadev for why this is deprecated.</p>
 <h3>dm.blocksize</h3>
 <p>Specifies a custom blocksize to use for the thin pool. The default blocksize is 64K. </p>
-<p> Example use: dockerd &#8211;storage-opt dm.blocksize=512K</p>
+<p> Example use: dockerd --storage-opt dm.blocksize=512K</p>
 <h3>dm.blkdiscard</h3>
 <p>Enables or disables the use of blkdiscard when removing devicemapper devices. This is disabled by default due to the additional latency, but as a special case with loopback devices it will be enabled, in order to re-sparsify the loopback file on image/container removal. </p>
 <p> Disabling this on loopback can lead to <i>much</i> faster container removal times, but it also prevents the space used in /var/lib/docker directory from being returned to the system for other use when containers are removed. </p>
-<p> Example use: dockerd &#8211;storage-opt dm.blkdiscard=false</p>
+<p> Example use: dockerd --storage-opt dm.blkdiscard=false</p>
 <h3>dm.override_udev_sync_check</h3>
 <p>By default, the devicemapper backend attempts to synchronize with the udev device manager for the Linux kernel. This option allows disabling that synchronization, to continue even though the configuration may be buggy. </p>
 <p> To view the udev sync support of a Docker daemon that is using the devicemapper driver, run: </p>
@@ -243,7 +243,7 @@ Isolation specifies the type of isolation technology used by containers. Note th
 <p> Whenever a new a thin pool device is created (during docker pull or during container creation), the Engine checks if the minimum free space is available. If the space is unavailable, then device creation fails and any relevant docker operation fails. </p>
 <p> To recover from this error, you must create more free space in the thin pool to recover from the error. You can create free space by deleting some images and containers from tge thin pool. You can also add more storage to the thin pool. </p>
 <p> To add more space to an LVM (logical volume management) thin pool, just add more storage to the group container thin pool; this should automatically resolve any errors. If your configuration uses loop devices, then stop the Engine daemon, grow the size of loop files and restart the daemon to resolve the issue. </p>
-<p> Example use:: dockerd &#8211;storage-opt dm.min_free_space=10%</p>
+<p> Example use:: dockerd --storage-opt dm.min_free_space=10%</p>
 <h3>dm.xfs_nospace_max_retries</h3>
 <p>Specifies the maximum number of retries XFS should attempt to complete IO when ENOSPC (no space) error is returned by underlying storage device. </p>
 <p> By default XFS retries infinitely for IO to finish and this can result in unkillable process. To change this behavior one can set xfs_nospace_max_retries to say 0 and XFS will not retry IO after getting ENOSPC and will shutdown filesystem. </p>
@@ -255,11 +255,11 @@ Isolation specifies the type of isolation technology used by containers. Note th
 <h2>ZFS options</h2>
 <h3>zfs.fsname</h3>
 <p>Set zfs filesystem under which docker will create its own datasets. By default docker will pick up the zfs filesystem where docker graph (/var/lib/docker) is located. </p>
-<p> Example use: dockerd -s zfs &#8211;storage-opt zfs.fsname=zroot/docker</p>
+<p> Example use: dockerd -s zfs --storage-opt zfs.fsname=zroot/docker</p>
 <h2>Btrfs options</h2>
 <h3>btrfs.min_space</h3>
 <p>Specifies the mininum size to use when creating the subvolume which is used for containers. If user uses disk quota for btrfs when creating or running a container with <code>--storage-opt size</code> option, docker should ensure the <code>size</code> cannot be smaller than <code>btrfs.min_space</code>. </p>
-<p> Example use: docker daemon -s btrfs &#8211;storage-opt btrfs.min_space=10G</p>
+<p> Example use: docker daemon -s btrfs --storage-opt btrfs.min_space=10G</p>
 <h2>Cluster Store Options</h2>
 <p>The daemon uses libkv to advertise the node within the cluster. Some Key/Value backends support mutual TLS, and the client TLS settings used by the daemon can be configured using the <code>--cluster-store-opt</code> flag, specifying the paths to PEM encoded files.</p>
 <h3>kv.cacertfile</h3>
@@ -269,7 +269,7 @@ Isolation specifies the type of isolation technology used by containers. Note th
 <h3>kv.keyfile</h3>
 <p>Specifies the path to a local file with a PEM encoded private key. This private key is used as the client key for communication with the Key/Value store.</p>
 <h2>Access authorization</h2>
-<p>Docker&#8217;s access authorization can be extended by authorization plugins that your organization can purchase or build themselves. You can install one or more authorization plugins when you start the Docker daemon using the &#8211;authorization-plugin=PLUGIN_ID option. </p>
+<p>Docker&#8217;s access authorization can be extended by authorization plugins that your organization can purchase or build themselves. You can install one or more authorization plugins when you start the Docker daemon using the --authorization-plugin=PLUGIN_ID option. </p>
 <dl>
 <dd>
 <pre>dockerd --authorization-plugin=plugin1 --authorization-plugin=plugin2,...</pre>

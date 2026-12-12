@@ -48,8 +48,8 @@ virt - make - fs[--options] input.tar output.img virt - make - fs[--options] inp
  virt-make-fs --partition=gpt --size=+4T --format=qcow2 input disk.img
 </pre>
 <h3>EXTRA SPACE</h3>
-<p> Unlike formats such as tar and squashfs, a filesystem does not &#8220;just fit&#8221; the files that it contains, but might have extra space. Depending on how you are going to use the output, you might think this extra space is wasted and want to minimize it, or you might want to leave space so that more files can be added later. Virt-make-fs defaults to minimizing the extra space, but you can use the <i>&#8211;size</i> flag to leave space in the filesystem if you want it. </p>
-<p> An alternative way to leave extra space but not make the output image any bigger is to use an alternative disk image format (instead of the default &#8220;raw&#8221; format). Using <i>&#8211;format=qcow2</i> will use the native qemu/KVM qcow2 image format (check your hypervisor supports this before using it). This allows you to choose a large <i>&#8211;size</i> but the extra space won&#8217;t actually be allocated in the image until you try to store something in it. </p>
+<p> Unlike formats such as tar and squashfs, a filesystem does not &#8220;just fit&#8221; the files that it contains, but might have extra space. Depending on how you are going to use the output, you might think this extra space is wasted and want to minimize it, or you might want to leave space so that more files can be added later. Virt-make-fs defaults to minimizing the extra space, but you can use the <i>--size</i> flag to leave space in the filesystem if you want it. </p>
+<p> An alternative way to leave extra space but not make the output image any bigger is to use an alternative disk image format (instead of the default &#8220;raw&#8221; format). Using <i>--format=qcow2</i> will use the native qemu/KVM qcow2 image format (check your hypervisor supports this before using it). This allows you to choose a large <i>--size</i> but the extra space won&#8217;t actually be allocated in the image until you try to store something in it. </p>
 <p> Don&#8217;t forget that you can also use local commands including <i><a href="/docs/linux/man/8-resize2fs/">resize2fs</a></i>(8) and <i><a href="/docs/linux/man/1-virt-resize/">virt-resize</a></i>(1) to resize existing filesystems, or rerun virt-make-fs to build another image from scratch. </p>
 <p> <i></i><i>EXAMPLE</i><i></i> </p>
 <pre>
@@ -66,10 +66,10 @@ virt - make - fs[--options] input.tar output.img virt - make - fs[--options] inp
 <dt><code>--size=+&lt;N&gt;</code></dt>
 <dt><code>-s &lt;N&gt;</code></dt>
 <dt><code>-s +&lt;N&gt;</code></dt>
-<dd> Use the <i>&#8211;size</i> (or <i>-s</i>) option to choose the size of the output image. </dd>
+<dd> Use the <i>--size</i> (or <i>-s</i>) option to choose the size of the output image. </dd>
 <p> If this option is <i>not</i> given, then the output image will be just large enough to contain all the files, with not much wasted space. </p>
 <p> To choose a fixed size output disk, specify an absolute number followed by b/K/M/G/T/P/E to mean bytes, Kilobytes, Megabytes, Gigabytes, Terabytes, Petabytes or Exabytes. This must be large enough to contain all the input files, else you will get an error. </p>
-<p> To leave extra space, specify <tt>&quot;+&quot;</tt> (plus sign) and a number followed by b/K/M/G/T/P/E to mean bytes, Kilobytes, Megabytes, Gigabytes, Terabytes, Petabytes or Exabytes. For example: <i>&#8211;size=+200M</i> means enough space for the input files, and (approximately) an extra 200 MB free space. </p>
+<p> To leave extra space, specify <tt>&quot;+&quot;</tt> (plus sign) and a number followed by b/K/M/G/T/P/E to mean bytes, Kilobytes, Megabytes, Gigabytes, Terabytes, Petabytes or Exabytes. For example: <i>--size=+200M</i> means enough space for the input files, and (approximately) an extra 200 MB free space. </p>
 <p> Note that virt-make-fs estimates free space, and therefore will not produce filesystems containing precisely the free space requested. (It is much more expensive and time-consuming to produce a filesystem which has precisely the desired free space).</p>
 <dt><code>--format=&lt;fmt&gt;</code></dt>
 <dt><code>-F &lt;fmt&gt;</code></dt>
@@ -85,7 +85,7 @@ virt - make - fs[--options] input.tar output.img virt - make - fs[--options] inp
 <dt><code>--partition</code></dt>
 <dt><code>--partition=&lt;parttype&gt;</code></dt>
 <dd> If specified, this flag adds an MBR partition table to the output disk image. </dd>
-<p> You can change the partition table type, eg. <i>&#8211;partition=gpt</i> for large disks. </p>
+<p> You can change the partition table type, eg. <i>--partition=gpt</i> for large disks. </p>
 <p> For MBR, virt-make-fs sets the partition type byte automatically.</p>
 <dt><code>-v</code></dt>
 <dt><code>--verbose</code></dt>

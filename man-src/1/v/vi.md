@@ -63,7 +63,7 @@ description: "vim – Vi IMproved, a programmer's text editor"
  Note: You can use up to 10 &quot;+&quot; or &quot;-c&quot; commands.</dd>
 <dt>-S {file}</dt>
 <dd> {file} will be sourced after the first file has been read. This is equivalent to -c &quot;source {file}&quot;. {file} cannot start with &#8216;-&#8216;. If {file} is omitted &quot;Session.vim&quot; is used (only works when -S is the last argument).</dd>
-<dt>&#8211;cmd {command}</dt>
+<dt>--cmd {command}</dt>
 <dd> Like using &quot;-c&quot;, but the command is executed just before processing any vimrc file. You can use up to 10 of these commands, independently from &quot;-c&quot; commands.</dd>
 <dt>-A</dt>
 <dd> If <code>Vim</code> has been compiled with ARABIC support for editing right-to-left oriented files and Arabic keyboard mapping, this option starts <code>Vim</code> in Arabic mode, i.e. &#8216;arabic&#8217; is set. Otherwise an error message is given and <code>Vim</code> aborts.</dd>
@@ -83,7 +83,7 @@ description: "vim – Vi IMproved, a programmer's text editor"
 <dd> Start <code>Vim</code> in improved Ex mode, just like the executable was called &quot;exim&quot;.</dd>
 <dt>-f</dt>
 <dd> Foreground. For the GUI version, <code>Vim</code> will not fork and detach from the shell it was started in. On the Amiga, <code>Vim</code> is not restarted to open a new window. This option should be used when <code>Vim</code> is executed by a program that will wait for the edit session to finish (e.g. mail). On the Amiga the &quot;:sh&quot; and &quot;:!&quot; commands will not work.</dd>
-<dt>&#8211;nofork</dt>
+<dt>--nofork</dt>
 <dd> Foreground. For the GUI version, <code>Vim</code> will not fork and detach from the shell it was started in.</dd>
 <dt>-F</dt>
 <dd> If <code>Vim</code> has been compiled with FKMAP support for editing right-to-left oriented files and Farsi keyboard mapping, this option starts <code>Vim</code> in Farsi mode, i.e. &#8216;fkmap&#8217; and &#8216;rightleft&#8217; are set. Otherwise an error message is given and <code>Vim</code> aborts.</dd>
@@ -149,33 +149,33 @@ description: "vim – Vi IMproved, a programmer's text editor"
 <dd> Restricted mode. Works like the executable starts with &quot;r&quot;.</dd>
 <dt>&#8212;</dt>
 <dd> Denotes the end of the options. Arguments after this will be handled as a file name. This can be used to edit a filename that starts with a &#8216;-&#8216;.</dd>
-<dt>&#8211;echo-wid</dt>
+<dt>--echo-wid</dt>
 <dd> GTK GUI only: Echo the Window ID on stdout.</dd>
-<dt>&#8211;help</dt>
+<dt>--help</dt>
 <dd> Give a help message and exit, just like &quot;-h&quot;.</dd>
-<dt>&#8211;literal</dt>
+<dt>--literal</dt>
 <dd> Take file name arguments literally, do not expand wildcards. This has no effect on Unix where the shell expands wildcards.</dd>
-<dt>&#8211;noplugin</dt>
+<dt>--noplugin</dt>
 <dd> Skip loading plugins. Implied by -u NONE.</dd>
-<dt>&#8211;remote</dt>
+<dt>--remote</dt>
 <dd> Connect to a Vim server and make it edit the files given in the rest of the arguments. If no server is found a warning is given and the files are edited in the current Vim.</dd>
-<dt>&#8211;remote-expr {expr}</dt>
+<dt>--remote-expr {expr}</dt>
 <dd> Connect to a Vim server, evaluate {expr} in it and print the result on stdout.</dd>
-<dt>&#8211;remote-send {keys}</dt>
+<dt>--remote-send {keys}</dt>
 <dd> Connect to a Vim server and send {keys} to it.</dd>
-<dt>&#8211;remote-silent</dt>
-<dd> As &#8211;remote, but without the warning when no server is found.</dd>
-<dt>&#8211;remote-wait</dt>
-<dd> As &#8211;remote, but Vim does not exit until the files have been edited.</dd>
-<dt>&#8211;remote-wait-silent</dt>
-<dd> As &#8211;remote-wait, but without the warning when no server is found.</dd>
-<dt>&#8211;serverlist</dt>
+<dt>--remote-silent</dt>
+<dd> As --remote, but without the warning when no server is found.</dd>
+<dt>--remote-wait</dt>
+<dd> As --remote, but Vim does not exit until the files have been edited.</dd>
+<dt>--remote-wait-silent</dt>
+<dd> As --remote-wait, but without the warning when no server is found.</dd>
+<dt>--serverlist</dt>
 <dd> List the names of all Vim servers that can be found.</dd>
-<dt>&#8211;servername {name}</dt>
-<dd> Use {name} as the server name. Used for the current Vim, unless used with a &#8211;remote argument, then it&#8217;s the name of the server to connect to.</dd>
-<dt>&#8211;socketid {id}</dt>
+<dt>--servername {name}</dt>
+<dd> Use {name} as the server name. Used for the current Vim, unless used with a --remote argument, then it&#8217;s the name of the server to connect to.</dd>
+<dt>--socketid {id}</dt>
 <dd> GTK GUI only: Use the GtkPlug mechanism to run gvim in another window.</dd>
-<dt>&#8211;version</dt>
+<dt>--version</dt>
 <dd> Print version information and exit.</dd></dl>
 <h2>ON-LINE HELP</h2>
 <p> Type &quot;:help&quot; in <code>Vim</code> to get started. Type &quot;:help subject&quot; to get help on a specific subject. For example: &quot;:help ZZ&quot; to get help for the &quot;ZZ&quot; command. Use &lt;Tab&gt; and CTRL-D to complete subjects (&quot;:help cmdline-completion&quot;). Tags are present to jump from one place to another (sort of hypertext links, see &quot;:help&quot;). All documentation files can be viewed in this way, for example &quot;:help syntax.txt&quot;.</p>

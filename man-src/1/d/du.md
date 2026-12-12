@@ -11,7 +11,7 @@ description: "du – estimate file space usage"
 <p> du &#8211; estimate file space usage </p>
 <h2>SYNOPSIS</h2>
 <p> <code>du</code> [<i>OPTION</i>]&#8230; [<i>FILE</i>]&#8230;<br/>
- <code>du</code> [<i>OPTION</i>]&#8230; <i>&#8211;files0-from=F</i></p>
+ <code>du</code> [<i>OPTION</i>]&#8230; <i>--files0-from=F</i></p>
 <h2>DESCRIPTION</h2>
 <p> Summarize disk usage of the set of FILEs, recursively for directories. </p>
 <p> Mandatory arguments to long options are mandatory for short options too.</p>
@@ -25,7 +25,7 @@ description: "du – estimate file space usage"
 <dt><code>-B</code>, <code>--block-size</code>=<i>SIZE</i></dt>
 <dd> scale sizes by SIZE before printing them; e.g., &#8216;-BM&#8217; prints sizes in units of 1,048,576 bytes; see SIZE format below</dd>
 <dt><code>-b</code>, <code>--bytes</code></dt>
-<dd> equivalent to &#8216;&#8211;apparent-size <code>--block-size</code>=<i>1</i>&#8216;</dd>
+<dd> equivalent to &#8216;--apparent-size <code>--block-size</code>=<i>1</i>&#8216;</dd>
 <dt><code>-c</code>, <code>--total</code></dt>
 <dd> produce a grand total</dd>
 <dt><code>-D</code>, <code>--dereference-args</code></dt>

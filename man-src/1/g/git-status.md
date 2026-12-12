@@ -16,26 +16,26 @@ git status[&lt;options&gt;...][--][&lt;pathspec&gt;...]
 <h2>DESCRIPTION</h2>
 <p> Displays paths that have differences between the index file and the current HEAD commit, paths that have differences between the working tree and the index file, and paths in the working tree that are not tracked by Git (and are not ignored by <code><a href="/docs/linux/man/5-gitignore/">gitignore</a></code>(5)). The first are what you <i>would</i> commit by running <code>git commit</code>; the second and third are what you <i>could</i> commit by running <i>git add</i> before running <code>git commit</code>.</p>
 <h2>OPTIONS</h2>
-<p> -s, &#8211;short</p>
+<p> -s, --short</p>
 <dl>
 <dd> Give the output in the short-format.</dd></dl>
-<p> -b, &#8211;branch</p>
+<p> -b, --branch</p>
 <dl>
 <dd> Show the branch and tracking info even in short-format.</dd></dl>
-<p> &#8211;show-stash</p>
+<p> --show-stash</p>
 <dl>
 <dd> Show the number of entries currently stashed away.</dd></dl>
-<p> &#8211;porcelain[=&lt;version&gt;]</p>
+<p> --porcelain[=&lt;version&gt;]</p>
 <dl>
 <dd> Give the output in an easy-to-parse format for scripts. This is similar to the short output, but will remain stable across Git versions and regardless of user configuration. See below for details. </dd>
 <p> The version parameter is used to specify the format version. This is optional and defaults to the original version <i>v1</i> format.</dl>
-<p> &#8211;long</p>
+<p> --long</p>
 <dl>
 <dd> Give the output in the long-format. This is the default.</dd></dl>
-<p> -v, &#8211;verbose</p>
+<p> -v, --verbose</p>
 <dl>
 <dd> In addition to the names of files that have been changed, also show the textual changes that are staged to be committed (i.e., like the output of <code>git diff --cached</code>). If <code>-v</code> is specified twice, then also show the changes in the working tree that have not yet been staged (i.e., like the output of <code>git diff</code>).</dd></dl>
-<p> -u[&lt;mode&gt;], &#8211;untracked-files[=&lt;mode&gt;]</p>
+<p> -u[&lt;mode&gt;], --untracked-files[=&lt;mode&gt;]</p>
 <dl>
 <dd> Show untracked files. </dd>
 <p> The mode parameter is used to specify the handling of untracked files. It is optional: it defaults to <i>all</i>, and if specified, it must be stuck to the option (e.g. <code>-uno</code>, but not <code>-u no</code>). </p>
@@ -48,16 +48,16 @@ git status[&lt;options&gt;...][--][&lt;pathspec&gt;...]
 <dd> &bull; <i>all</i> &#8211; Also shows individual files in untracked directories.</dd></dl>
 <p> When <code>-u</code> option is not used, untracked files and directories are shown (i.e. the same as specifying <code>normal</code>), to help you avoid forgetting to add newly created files. Because it takes extra work to find untracked files in the filesystem, this mode may take some time in a large working tree. Consider enabling untracked cache and split index if supported (see <code>git update-index --untracked-cache</code> and <code>git update-index --split-index</code>), Otherwise you can use <code>no</code> to have <code>git status</code> return more quickly without showing untracked files. </p>
 <p> The default can be changed using the status.showUntrackedFiles configuration variable documented in <code><a href="/docs/linux/man/1-git-config/">git-config</a></code>(1).</dl>
-<p> &#8211;ignore-submodules[=&lt;when&gt;]</p>
+<p> --ignore-submodules[=&lt;when&gt;]</p>
 <dl>
 <dd> Ignore changes to submodules when looking for changes. &lt;when&gt; can be either &quot;none&quot;, &quot;untracked&quot;, &quot;dirty&quot; or &quot;all&quot;, which is the default. Using &quot;none&quot; will consider the submodule modified when it either contains untracked or modified files or its HEAD differs from the commit recorded in the superproject and can be used to override any settings of the <i>ignore</i> option in <code><a href="/docs/linux/man/1-git-config/">git-config</a></code>(1) or <code><a href="/docs/linux/man/5-gitmodules/">gitmodules</a></code>(5). When &quot;untracked&quot; is used submodules are not considered dirty when they only contain untracked content (but they are still scanned for modified content). Using &quot;dirty&quot; ignores all changes to the work tree of submodules, only changes to the commits stored in the superproject are shown (this was the behavior before 1.7.0). Using &quot;all&quot; hides all changes to submodules (and suppresses the output of submodule summaries when the config option <code>status.submoduleSummary</code> is set).</dd></dl>
-<p> &#8211;ignored[=&lt;mode&gt;]</p>
+<p> --ignored[=&lt;mode&gt;]</p>
 <dl>
 <dd> Show ignored files as well. </dd>
 <p> The mode parameter is used to specify the handling of ignored files. It is optional: it defaults to <i>traditional</i>. </p>
 <p> The possible options are: </p>
 <dl>
-<dd> &bull; <i>traditional</i> &#8211; Shows ignored files and directories, unless &#8211;untracked-files=all is specified, in which case individual files in ignored directories are displayed.</dd></dl>
+<dd> &bull; <i>traditional</i> &#8211; Shows ignored files and directories, unless --untracked-files=all is specified, in which case individual files in ignored directories are displayed.</dd></dl>
 <dl>
 <dd> &bull; <i>no</i> &#8211; Show no ignored files.</dd></dl>
 <dl>
@@ -66,16 +66,16 @@ git status[&lt;options&gt;...][--][&lt;pathspec&gt;...]
 <p> -z</p>
 <dl>
 <dd> Terminate entries with NUL, instead of LF. This implies the <code>--porcelain=v1</code> output format if no other format is given.</dd></dl>
-<p> &#8211;column[=&lt;options&gt;], &#8211;no-column</p>
+<p> --column[=&lt;options&gt;], --no-column</p>
 <dl>
 <dd> Display untracked files in columns. See configuration variable <code>column.status</code> for option syntax. <code>--column</code> and <code>--no-column</code> without options are equivalent to <i>always</i> and <i>never</i> respectively.</dd></dl>
-<p> &#8211;ahead-behind, &#8211;no-ahead-behind</p>
+<p> --ahead-behind, --no-ahead-behind</p>
 <dl>
 <dd> Display or do not display detailed ahead/behind counts for the branch relative to its upstream branch. Defaults to true.</dd></dl>
-<p> &#8211;renames, &#8211;no-renames</p>
+<p> --renames, --no-renames</p>
 <dl>
 <dd> Turn on/off rename detection regardless of user configuration. See also <code><a href="/docs/linux/man/1-git-diff/">git-diff</a></code>(1) <code>--no-renames</code>.</dd></dl>
-<p> &#8211;find-renames[=&lt;n&gt;]</p>
+<p> --find-renames[=&lt;n&gt;]</p>
 <dl>
 <dd> Turn on rename detection, optionally setting the similarity threshold. See also <code><a href="/docs/linux/man/1-git-diff/">git-diff</a></code>(1) <code>--find-renames</code>.</dd></dl>
 <p> &lt;pathspec&gt;&#8230;</p>
@@ -258,7 +258,7 @@ Field Meaning-- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -
 <h2>CONFIGURATION</h2>
 <p> The command honors <code>color.status</code> (or <code>status.color</code> &#8212; they mean the same thing and the latter is kept for backward compatibility) and <code>color.status.&lt;slot&gt;</code> configuration variables to colorize its output. </p>
 <p> If the config variable <code>status.relativePaths</code> is set to false, then all paths shown are relative to the repository root, not to the current directory. </p>
-<p> If <code>status.submoduleSummary</code> is set to a non zero number or true (identical to -1 or an unlimited number), the submodule summary will be enabled for the long format and a summary of commits for modified submodules will be shown (see &#8211;summary-limit option of <code><a href="/docs/linux/man/1-git-submodule/">git-submodule</a></code>(1)). Please note that the summary output from the status command will be suppressed for all submodules when <code>diff.ignoreSubmodules</code> is set to <i>all</i> or only for those submodules where <code>submodule.&lt;name&gt;.ignore=all</code>. To also view the summary for ignored submodules you can either use the &#8211;ignore-submodules=dirty command line option or the <i>git submodule summary</i> command, which shows a similar output but does not honor these settings.</p>
+<p> If <code>status.submoduleSummary</code> is set to a non zero number or true (identical to -1 or an unlimited number), the submodule summary will be enabled for the long format and a summary of commits for modified submodules will be shown (see --summary-limit option of <code><a href="/docs/linux/man/1-git-submodule/">git-submodule</a></code>(1)). Please note that the summary output from the status command will be suppressed for all submodules when <code>diff.ignoreSubmodules</code> is set to <i>all</i> or only for those submodules where <code>submodule.&lt;name&gt;.ignore=all</code>. To also view the summary for ignored submodules you can either use the --ignore-submodules=dirty command line option or the <i>git submodule summary</i> command, which shows a similar output but does not honor these settings.</p>
 <h2>BACKGROUND REFRESH</h2>
 <p> By default, <code>git status</code> will automatically refresh the index, updating the cached stat information from the working tree and writing out the result. Writing out the updated index is an optimization that isn&#8217;t strictly necessary (<code>status</code> computes the values for itself, but writing them out is just to save subsequent programs from repeating our computation). When <code>status</code> is run in the background, the lock held during the write may conflict with other simultaneous processes, causing them to fail. Scripts running <code>status</code> in the background should consider using <code>git --no-optional-locks status</code> (see <code><a href="/docs/linux/man/1-git/">git</a></code>(1) for details).</p>
 <h2>SEE ALSO</h2>

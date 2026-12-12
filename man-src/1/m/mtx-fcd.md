@@ -18,7 +18,7 @@ description: "mtx-fcd – Fast Directory Change"
 <dt><code>--clear</code></dt>
 <dd> clear the cache</dd>
 <dt><code>--clear</code></dt>
-<dd> &#8211;history [entry] clear the history</dd>
+<dd> --history [entry] clear the history</dd>
 <dt><code>--scan</code></dt>
 <dd> clear the cache and add given path(s)</dd>
 <dt><code>--add</code></dt>
@@ -26,13 +26,13 @@ description: "mtx-fcd – Fast Directory Change"
 <dt><code>--find</code></dt>
 <dd> find given path (can be substring)</dd>
 <dt><code>--find</code></dt>
-<dd> &#8211;nohistory find given path (can be substring) but don&amp;apos;t use history</dd>
+<dd> --nohistory find given path (can be substring) but don&amp;apos;t use history</dd>
 <dt><code>--stub</code></dt>
 <dd> print platform stub file</dd>
 <dt><code>--list</code></dt>
 <dd> show roots of cached dirs</dd>
 <dt><code>--list</code></dt>
-<dd> &#8211;history show history of chosen dirs</dd>
+<dd> --history show history of chosen dirs</dd>
 <dt><code>--help</code></dt>
 <dd> show this help</dd></dl>
 <h2>AUTHOR</h2>

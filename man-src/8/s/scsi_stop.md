@@ -9,7 +9,7 @@ description: "scsi_stop – stop (spin down) one or more SCSI disks"
 
 <p>scsi_stop &#8211; stop (spin down) one or more SCSI disks</p>
 <h2>Synopsis</h2>
-<p><code>scsi_stop</code> [<i>&#8211;help</i>] [<i>&#8211;verbose</i>] [<i>&#8211;wait</i>] <i>DEVICE</i> [<i>DEVICE</i>]*</p>
+<p><code>scsi_stop</code> [<i>--help</i>] [<i>--verbose</i>] [<i>--wait</i>] <i>DEVICE</i> [<i>DEVICE</i>]*</p>
 <h2>Description</h2>
 <p>This bash shell script calls the sg_start utility on each given <i>DEVICE</i>. The purpose is to spin down (stop) each given <i>DEVICE</i>.</p>
 <h2>Options</h2>

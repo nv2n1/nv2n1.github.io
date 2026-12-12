@@ -36,9 +36,9 @@ description: "rustdoc – generate documentation from Rust source code"
 <dt><code>-L</code>, <code>--library-path</code> <i>DIR</i></dt>
 <dd> directory to add to crate search path</dd>
 <dt><code>--cfg</code> <i>SPEC</i></dt>
-<dd> pass a <i>&#8211;cfg</i> to rustc</dd>
+<dd> pass a <i>--cfg</i> to rustc</dd>
 <dt><code>--extern</code> <i>VAL</i></dt>
-<dd> pass an <i>&#8211;extern</i> to rustc</dd>
+<dd> pass an <i>--extern</i> to rustc</dd>
 <dt><code>--test</code></dt>
 <dd> run code examples as tests</dd>
 <dt><code>--test-args</code> <i>ARGS</i></dt>
@@ -74,7 +74,7 @@ description: "rustdoc – generate documentation from Rust source code"
 <p> To generate documentation for the source in the current directory:<br/>
 &nbsp;$&nbsp;rustdoc hello.rs </p>
 <p> List all available passes that rustdoc has, along with default passes:<br/>
-&nbsp;$&nbsp;rustdoc &#8211;passes list </p>
+&nbsp;$&nbsp;rustdoc --passes list </p>
 <p> To precompile the documentation for a crate, and then use it to render html at a later date:<br/>
 &nbsp;$&nbsp;rustdoc -w json hello.rs<br/>
 &nbsp;$&nbsp;rustdoc doc.json </p>

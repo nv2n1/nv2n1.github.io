@@ -44,7 +44,7 @@ No increment, assignment, comparison, or indirection through valid instances of 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;using T = typename std::iterator_traits&lt;ForwardIt&gt;::value_type;<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ForwardIt current = first;<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;try {<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;for (; n &gt; 0 ; (void) ++current, &#8211;n) {<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;for (; n &gt; 0 ; (void) ++current, --n) {<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;::new (static_cast&lt;void*&gt;(std::addressof(*current))) T();<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;return current;<br/>

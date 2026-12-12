@@ -10,15 +10,15 @@ description: "sa-awl – examine and manipulate SpamAssassin's auto-whitelist db
 
 <p> sa-awl &#8211; examine and manipulate SpamAssassin&#8217;s auto-whitelist db </p>
 <h2>SYNOPSIS</h2>
-<p> <code>sa-awl</code> [&#8211;clean] [&#8211;min n] [dbfile]</p>
+<p> <code>sa-awl</code> [--clean] [--min n] [dbfile]</p>
 <h2>DESCRIPTION</h2>
 <p> Check or clean a SpamAssassin auto-whitelist (AWL) database file. </p>
 <p> The name of the file is specified after any options, as <tt>&quot;dbfile&quot;</tt>. The default is <tt>&quot;$HOME/.spamassassin/auto-whitelist&quot;</tt>.</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt>&#8211;clean</dt>
+<dt>--clean</dt>
 <dd> Clean out infrequently-used AWL entries. The <tt>&quot;--min&quot;</tt> switch can be used to select the threshold at which entries are kept or deleted.</dd>
-<dt>&#8211;min n</dt>
+<dt>--min n</dt>
 <dd> Select the threshold at which entries are kept or deleted when <tt>&quot;--clean&quot;</tt> is used. The default is <tt>2</tt>, so entries that have only been seen once are deleted.</dd></dl>
 <h2>OUTPUT</h2>
 <p> The output looks like this: </p>

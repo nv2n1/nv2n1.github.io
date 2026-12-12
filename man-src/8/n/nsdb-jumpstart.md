@@ -70,7 +70,7 @@ description: "nsdb-jumpstart – Administer a basic FedFS NSDB using OpenLDAP"
 <h2>Examples</h2>
 <p>Suppose you are the FedFS administrator of the <i>example.net</i> FedFS domain. After you have chosen a reliable server in the <i>example.net</i> domain to act as your NSDB, log in on that server as root, ensure that OpenLDAP is installed, and that any configuration can be discarded. To create a new NSDB with a self-signed certificate for the <i>example.net</i> domain, use:</p>
 <dl>
-<dd># ./nsdb-jumpstart install &#8211;security=tls<br/>
+<dd># ./nsdb-jumpstart install --security=tls<br/>
  This command is about to replace the OpenLDAP configuration on this system.<br/>
  Do you want to continue? [y/N] y<br/>
  Enter the name of the Fedfs domain this NSDB will server<br/>

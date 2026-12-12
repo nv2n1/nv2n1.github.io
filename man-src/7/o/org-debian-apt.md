@@ -115,7 +115,7 @@ description: "org.debian.apt – the main interface of aptdaemon"
 <dt><code>FixIncompleteInstall</code></dt>
 <dd><code>FixIncompleteInstall (out &#8216;s&#8217; </code><i>tid</i><code>)</code></dd>
 <dl>
-<dd>Return the id of a newly created transaction which will try to complete previously failed installations by calling &quot;dpkg &#8211;configure -a&quot;.</dd></dl>
+<dd>Return the id of a newly created transaction which will try to complete previously failed installations by calling &quot;dpkg --configure -a&quot;.</dd></dl>
 </dl>
 <h3>Signals</h3>
 <dl>

@@ -57,10 +57,10 @@ description: "dumpdb – The Freeze database inspector."
  Specifies the Slice type of the database key and value. If these options are not specified, and the -e option is not used, dumpdb obtains type information from the Freeze catalog. </dd>
 <dt><code>-e</code></dt>
 <dd>
- Indicates that a Freeze evictor database is being examined. As a convenience, this option automatically sets the database key and value types to those appropriate for the Freeze evictor, and therefore the &#8211;key and &#8211;value options are not necessary. Specifically, the key type of a Freeze evictor database is Ice::Identity, and the value type is Freeze::ObjectRecord. The latter is defined in the Slice file Freeze/EvictorStorage.ice, however this file does not need to be explicitly loaded. If this option is not specified, and the &#8211;key and &#8211;value options are not used, dumpdb obtains type information from the Freeze catalog. </dd>
+ Indicates that a Freeze evictor database is being examined. As a convenience, this option automatically sets the database key and value types to those appropriate for the Freeze evictor, and therefore the --key and --value options are not necessary. Specifically, the key type of a Freeze evictor database is Ice::Identity, and the value type is Freeze::ObjectRecord. The latter is defined in the Slice file Freeze/EvictorStorage.ice, however this file does not need to be explicitly loaded. If this option is not specified, and the --key and --value options are not used, dumpdb obtains type information from the Freeze catalog. </dd>
 <dt><code>-o</code> <code>FILE</code></dt>
 <dd>
- Create a file named FILE containing sample descriptors for the loaded Slice definitions. If type information is not specified, dumpdb obtains it from the Freeze catalog. If the &#8211;select option is used, its expression is included in the sample descriptors. Database traversal does not occur when the -o option is used. </dd>
+ Create a file named FILE containing sample descriptors for the loaded Slice definitions. If type information is not specified, dumpdb obtains it from the Freeze catalog. If the --select option is used, its expression is included in the sample descriptors. Database traversal does not occur when the -o option is used. </dd>
 <dt><code>-f</code> <code>FILE</code></dt>
 <dd>
  Execute the descriptors in the file named FILE. The file&#8217;s &lt;database&gt; descriptor specifies the key and value types, therefore it is not necessary to supply type information. </dd>

@@ -10,7 +10,7 @@ description: "lhapdf-getdata – Get PDF sets from the LHAPDF repository"
 
 <p> lhapdf-getdata &#8211; Get PDF sets from the LHAPDF repository</p>
 <h2>SYNOPSIS</h2>
-<p> <code>lhapdf-getdata</code> [<i>&#8211;main</i>] [<i>&#8211;all</i>] [<i>&#8211;repo=URL</i>] [<i>&#8211;dest=DEST</i>] [<i>&#8211;dryrun</i>] &lt;name|number&gt; [&lt;name|number&gt; &#8230;]</p>
+<p> <code>lhapdf-getdata</code> [<i>--main</i>] [<i>--all</i>] [<i>--repo=URL</i>] [<i>--dest=DEST</i>] [<i>--dryrun</i>] &lt;name|number&gt; [&lt;name|number&gt; &#8230;]</p>
 <h2>DESCRIPTION</h2>
 <dl>
 </dl>

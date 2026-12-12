@@ -31,17 +31,17 @@ ndctl create-namespace -f -e namespace0.0 --mode=sector
 </pre>
 </dd></dl>
 <h2>OPTIONS</h2>
-<p> -t, &#8211;type=</p>
+<p> -t, --type=</p>
 <dl>
 <dd> Create a <i>pmem</i> or <i>blk</i> namespace (subject to available capacity). A pmem namespace supports the DAX (direct access) capability to <code><a href="/docs/linux/man/2-mmap/">mmap</a></code>(2) persistent memory directly into a process address space. A blk namespace access persistent memory through a block-window-aperture. Compared to pmem it supports a traditional storage error model (EIO on error rather than a cpu exception on a bad memory access), but it does not support DAX.</dd></dl>
-<p> -m, &#8211;mode=</p>
+<p> -m, --mode=</p>
 <dl>
 <dl>
 <dd> &bull; &quot;raw&quot;: expose the namespace capacity directly with some limitations. Neither a raw pmem namepace nor raw blk namespace support sector atomicity by default (see &quot;sector&quot; mode below). A raw pmem namespace may have limited support for passing a DAX mapping to other syscalls. I.e. direct-I/O to/from a DAX buffer may fail for a pmem namespace in raw mode.</dd></dl>
 <dl>
 <dd> &bull; &quot;sector&quot; or &quot;safe&quot;: persistent memory, given that it is byte addressable, does not support sector atomicity. The problematic aspect of sector tearing is that most applications do not know they have a atomic sector update dependency. At least a disk rarely ever tears sectors and if it does it almost certainly returns a checksum error on access. Persistent memory devices will always tear and always silently. Until an application is audited to be robust in the presence of sector-tearing &quot;safe&quot; mode is recommended. This imposes some performance overhead and disables the DAX capability.</dd></dl>
 <dl>
-<dd> &bull; &quot;memory&quot;: A pmem namespace in this mode supports direct I/O to/from DAX mappings. Depending on the kernel this mode may come at the cost of allocating per-pmem-page metadata. If that allocation is required the capacity can be allocated from &quot;System RAM&quot; or from a reserved portion of pmem (see the &#8211;map= option).</dd></dl>
+<dd> &bull; &quot;memory&quot;: A pmem namespace in this mode supports direct I/O to/from DAX mappings. Depending on the kernel this mode may come at the cost of allocating per-pmem-page metadata. If that allocation is required the capacity can be allocated from &quot;System RAM&quot; or from a reserved portion of pmem (see the --map= option).</dd></dl>
 <dl>
 <dd> &bull; &quot;dax&quot;: Device DAX is the device-centric analogue of Filesystem DAX (CONFIG_FS_DAX). It allows memory ranges to be allocated and mapped without need of an intervening file system. Device DAX is strict, precise and predictable. Specifically this interface: </dd>
 <dl>
@@ -50,22 +50,22 @@ ndctl create-namespace -f -e namespace0.0 --mode=sector
 <dd> &bull; Enforces deterministic behavior by being strict about what fault scenarios are supported.</dd></dl>
 </dl>
 </dl>
-<p> -s, &#8211;size=</p>
+<p> -s, --size=</p>
 <dl>
 <dd> For NVDIMM devices that support namespace labels, set the namespace size. Otherwise it defaults to the maximum size specified by platform firmware.</dd></dl>
-<p> -e, &#8211;reconfig=</p>
+<p> -e, --reconfig=</p>
 <dl>
-<dd> Reconfigure an existing namespace (change the mode, sector size, etc&#8230;). All namespace parameters, save uuid, default to the current attributes of the specified namespace. The namespace is then re-created with the specified modifications. The uuid is refreshed to a new value by default whenever the data layout of a namespace is changed, see &#8211;uuid= to set a specific uuid.</dd></dl>
-<p> -u, &#8211;uuid=</p>
+<dd> Reconfigure an existing namespace (change the mode, sector size, etc&#8230;). All namespace parameters, save uuid, default to the current attributes of the specified namespace. The namespace is then re-created with the specified modifications. The uuid is refreshed to a new value by default whenever the data layout of a namespace is changed, see --uuid= to set a specific uuid.</dd></dl>
+<p> -u, --uuid=</p>
 <dl>
 <dd> This option is not recommended as a new uuid should be generated every time a namespace is (re-)created. For recovery scenarios however the uuid may be specified.</dd></dl>
-<p> -n, &#8211;name=</p>
+<p> -n, --name=</p>
 <dl>
 <dd> For NVDIMM devices that support namespace labels, specify a human friendly name for a namespace. This name is available as device attribute for use in udev rules or elsewhere.</dd></dl>
-<p> -l, &#8211;sector-size</p>
+<p> -l, --sector-size</p>
 <dl>
 <dd> Specify the logical sector size (LBA size) of the block storage device associated with a namespace.</dd></dl>
-<p> -M, &#8211;map=</p>
+<p> -M, --map=</p>
 <dl>
 <dd> A pmem namespace in &quot;memory&quot; mode may require allocation of per-page metadata. The allocation can be drawn from either: </dd>
 <dl>
@@ -73,16 +73,16 @@ ndctl create-namespace -f -e namespace0.0 --mode=sector
 <dl>
 <dd> &bull; &quot;dev&quot;: persistent memory reserved from the namespace</dd></dl>
 </dl>
-<p> -f, &#8211;force</p>
+<p> -f, --force</p>
 <dl>
-<dd> Unless this option is specified a <i>reconfigure namespace</i> operation will fail if the namespace is presently active. Specifying &#8211;force causes the namespace to be disabled before reconfiguring.</dd></dl>
-<p> -v, &#8211;verbose</p>
+<dd> Unless this option is specified a <i>reconfigure namespace</i> operation will fail if the namespace is presently active. Specifying --force causes the namespace to be disabled before reconfiguring.</dd></dl>
+<p> -v, --verbose</p>
 <dl>
 <dd> Emit debug messages for the namespace creation process</dd></dl>
-<p> -r, &#8211;region=</p>
+<p> -r, --region=</p>
 <dl>
-<dd> A <i>regionX</i> device name, or a region id number. The keyword <i>all</i> can be specified to carry out the operation on every region in the system, optionally filtered by bus id (see &#8211;bus= option).</dd></dl>
-<p> -b, &#8211;bus=</p>
+<dd> A <i>regionX</i> device name, or a region id number. The keyword <i>all</i> can be specified to carry out the operation on every region in the system, optionally filtered by bus id (see --bus= option).</dd></dl>
+<p> -b, --bus=</p>
 <dl>
 <dd> Enforce that the operation only be carried on devices that are attached to the given bus. Where <i>bus</i> can be a provider name or a bus id number.</dd></dl>
 <h2>SEE ALSO</h2>

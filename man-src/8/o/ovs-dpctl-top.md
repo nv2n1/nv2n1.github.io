@@ -9,7 +9,7 @@ description: "ovs-dpctl-top – Top like behavior for ovs-dpctl dump-flows"
 
 <p><code>ovs-dpctl-top</code> &#8211; Top like behavior for ovs-dpctl dump-flows</p>
 <h2>Synopsis</h2>
-<p><code>ovs-dpctl-top</code> [-h] [-v] [-f FLOWFILES] [-V] [-s] [&#8211;host HOST] [-a | &#8211;accumulate] [&#8211;accumulate-decay ACCUMULATEDECAY] [-d DELAY]</p>
+<p><code>ovs-dpctl-top</code> [-h] [-v] [-f FLOWFILES] [-V] [-s] [--host HOST] [-a | --accumulate] [--accumulate-decay ACCUMULATEDECAY] [-d DELAY]</p>
 <h2>Description</h2>
 <p>This program summarizes <code>ovs-dpctl</code> flow content by aggregating the number of packets, total bytes and occurrence of the following fields:</p>
 <dl>

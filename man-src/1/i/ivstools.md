@@ -10,11 +10,11 @@ description: "ivstools – extract IVs from a pcap file or merges several .ivs f
 
 <p> ivstools &#8211; extract IVs from a pcap file or merges several .ivs files into one </p>
 <h2>SYNOPSIS</h2>
-<p> <code>ivstools</code> &#8211;convert &lt;pcap file&gt; &lt;ivs output file&gt; <code>ivstools</code> &#8211;merge &lt;ivs file 1&gt; &lt;ivs file 2&gt; .. &lt;output file&gt;</p>
+<p> <code>ivstools</code> --convert &lt;pcap file&gt; &lt;ivs output file&gt; <code>ivstools</code> --merge &lt;ivs file 1&gt; &lt;ivs file 2&gt; .. &lt;output file&gt;</p>
 <h2>DESCRIPTION</h2>
 <p> <code>ivstools</code> is a tool designed to extract ivs (initialization vectors) from a pcap dump to an ivs file and it can also merge several ivs (initialization vectors) files into one..</p>
 <h2>EXAMPLE</h2>
-<p> <code>ivstools</code> &#8211;convert wep_dump.cap out.ivs <code>ivstools</code> &#8211;merge myivs1.ivs myivs2.ivs myivs3.ivs allivs.ivs</p>
+<p> <code>ivstools</code> --convert wep_dump.cap out.ivs <code>ivstools</code> --merge myivs1.ivs myivs2.ivs myivs3.ivs allivs.ivs</p>
 <h2>AUTHOR</h2>
 <p> This manual page was written by Adam Cecile &lt;gandalf [at] le-vert.net&gt; for the Debian system (but may be used by others). Permission is granted to copy, distribute and/or modify this document under the terms of the GNU General Public License, Version 2 or any later version published by the Free Software Foundation On Debian systems, the complete text of the GNU General Public License can be found in /usr/share/common-licenses/GPL.</p>
 <h2>SEE ALSO</h2>

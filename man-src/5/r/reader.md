@@ -30,7 +30,7 @@ description: "reader.conf – configuration file for pcscd readers' drivers"
 &nbsp;CHANNELID&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1</p>
 <h2>Debugging</h2>
 <p>In order to set up your <i>/etc/reader.conf.d/reader.conf</i> file correctly you may want to have debug messages from <code>pcscd</code>. I recommend you to start <code>pscsd</code> in the foreground and debug mode using:<br/>
-&nbsp;#&nbsp;pcscd &#8211;foreground &#8211;debug </p>
+&nbsp;#&nbsp;pcscd --foreground --debug </p>
 <p> If everything seems OK you can use the <code>pcsc_scan</code> command to print the list of correctly detected readers and try to get the ATR of your smart cards.</p>
 <h2>Author</h2>
 <p>Ludovic Rousseau &lt;ludovic.rousseau [at] free.fr&gt;</p>

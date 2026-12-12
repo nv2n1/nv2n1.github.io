@@ -30,37 +30,37 @@ description: "mysqluserclone – Clone Existing User to Create New User"
 <p>OPTIONS </p>
 <p> <code>mysqluserclone</code> accepts the following command-line options: </p>
 <dl>
-<dd> &bull; &#8211;help </dd>
+<dd> &bull; --help </dd>
 <p> Display a help message and exit.</dl>
 <dl>
-<dd> &bull; &#8211;destination=&lt;destination&gt; </dd>
+<dd> &bull; --destination=&lt;destination&gt; </dd>
 <p> Connection information for the destination server in the format: &lt;<i>user</i>&gt;[:&lt;<i>passwd</i>&gt;]@&lt;<i>host</i>&gt;[:&lt;<i>port</i>&gt;][:&lt;<i>socket</i>&gt;] or &lt;<i>login-path</i>&gt;[:&lt;<i>port</i>&gt;][:&lt;<i>socket</i>&gt;].</dl>
 <dl>
-<dd> &bull; &#8211;dump, -d </dd>
+<dd> &bull; --dump, -d </dd>
 <p> Display the <code>GRANT</code> statements to create the account rather than executing them. In this case, the utility does not connect to the destination server and no <code>--destination</code> option is needed.</dl>
 <dl>
-<dd> &bull; &#8211;format=&lt;list_format&gt;, -f&lt;list_format&gt; </dd>
+<dd> &bull; --format=&lt;list_format&gt;, -f&lt;list_format&gt; </dd>
 <p> Specify the user display format. Permitted format values are <code>grid</code>, <code>csv</code>, <code>tab</code>, and <code>vertical</code>. The default is <code>grid</code>. This option is valid only if <code>--list</code> is given.</dl>
 <dl>
-<dd> &bull; &#8211;force </dd>
+<dd> &bull; --force </dd>
 <p> Drop the new user account if it exists before creating the new account. Without this option, it is an error to try to create an account that already exists.</dl>
 <dl>
-<dd> &bull; &#8211;include-global-privileges </dd>
+<dd> &bull; --include-global-privileges </dd>
 <p> Include privileges that match base_user@% as well as base_user [at] host.</dl>
 <dl>
-<dd> &bull; &#8211;list </dd>
+<dd> &bull; --list </dd>
 <p> List all users on the source server. With this option, a destination server need not be specified.</dl>
 <dl>
-<dd> &bull; &#8211;quiet, -q </dd>
+<dd> &bull; --quiet, -q </dd>
 <p> Turn off all messages for quiet execution.</dl>
 <dl>
-<dd> &bull; &#8211;source=&lt;source&gt; </dd>
+<dd> &bull; --source=&lt;source&gt; </dd>
 <p> Connection information for the source server in the format: &lt;<i>user</i>&gt;[:&lt;<i>passwd</i>&gt;]@&lt;<i>host</i>&gt;[:&lt;<i>port</i>&gt;][:&lt;<i>socket</i>&gt;]or &lt;<i>login-path</i>&gt;[:&lt;<i>port</i>&gt;][:&lt;<i>socket</i>&gt;].</dl>
 <dl>
-<dd> &bull; &#8211;verbose, -v </dd>
+<dd> &bull; --verbose, -v </dd>
 <p> Specify how much information to display. Use this option multiple times to increase the amount of information. For example, <code>-v</code> = verbose, <code>-vv</code> = more verbose, <code>-vvv</code> = debug.</dl>
 <dl>
-<dd> &bull; &#8211;version </dd>
+<dd> &bull; --version </dd>
 <p> Display version information and exit.</dl>
 <p>NOTES </p>
 <p> You must provide connection parameters (user, host, password, and so forth) for an account that has the appropriate privileges to access all objects in the operation. </p>

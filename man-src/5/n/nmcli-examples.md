@@ -38,7 +38,7 @@ description: "nmcli-examples – usage examples of nmcli"
  alfa Infra 1 54 Mbit/s 67 ▂▄▆_ WPA2
  bertnet Infra 5 54 Mbit/s 20 ▂___ WPA1 WPA2</pre>
 </dd></dl>
-<p> This command shows how to list available Wi-Fi networks (APs). You can also use <i>&#8211;fields</i> option for displaying different columns. <code>nmcli -f all dev wifi list</code> will show all of them. </p>
+<p> This command shows how to list available Wi-Fi networks (APs). You can also use <i>--fields</i> option for displaying different columns. <code>nmcli -f all dev wifi list</code> will show all of them. </p>
 <p> <code>Example 2. Showing general information and properties for a Wi-Fi interface</code> </p>
 <dl>
 <dd>

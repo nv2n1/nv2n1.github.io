@@ -16,7 +16,7 @@ stg hide[options][--]&lt;patch - range&gt;
 <h2>DESCRIPTION</h2>
 <p> Hide a range of unapplied patches so that they are no longer shown in the plain <i>series</i> command output.</p>
 <h2>OPTIONS</h2>
-<p> -b BRANCH, &#8211;branch BRANCH</p>
+<p> -b BRANCH, --branch BRANCH</p>
 <dl>
 <dd> Use BRANCH instead of the default branch.</dd></dl>
 <h2>STGIT</h2>

@@ -18,7 +18,7 @@ description: "fence_ilo3 – Fence agent for IPMI fence_ilo3 – Fence agent for
 <dt><code>-u, --ipport=[port]</code></dt>
 <dd>TCP/UDP port to use for connection with device (Default Value: 623) <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt></dd>
 <dt><code>-n, --plug=[ip]</code></dt>
-<dd>IP address or hostname of fencing device (together with &#8211;port-as-ip) <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt></dd>
+<dd>IP address or hostname of fencing device (together with --port-as-ip) <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt></dd>
 <dt><code>-6, --inet6-only</code></dt>
 <dd>Forces agent to use IPv6 addresses only <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt></dd>
 <dt><code>-a, --ip=[ip]</code></dt>
@@ -100,7 +100,7 @@ description: "fence_ilo3 – Fence agent for IPMI fence_ilo3 – Fence agent for
 <dt><code>ipport</code></dt>
 <dd>TCP/UDP port to use for connection with device (Default Value: 623) <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt></dd>
 <dt><code>port</code></dt>
-<dd>IP address or hostname of fencing device (together with &#8211;port-as-ip) <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt></dd>
+<dd>IP address or hostname of fencing device (together with --port-as-ip) <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt></dd>
 <dt><code>inet6_only</code></dt>
 <dd>Forces agent to use IPv6 addresses only <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt></dd>
 <dt><code>ipaddr</code></dt>

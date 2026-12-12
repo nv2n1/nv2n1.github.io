@@ -36,7 +36,7 @@ description: "cppcheck – Tool for static C/C++ code analysis"
 <dd> Enable additional checks. The available ids are: </dd>
 <p> all</p>
 <dl>
-<dd> Enable all checks. It is recommended to only use &#8211;enable=all when the whole program is scanned, because this enables unusedFunction.</dd></dl>
+<dd> Enable all checks. It is recommended to only use --enable=all when the whole program is scanned, because this enables unusedFunction.</dd></dl>
 <p> warning</p>
 <dl>
 <dd> Enable warning messages</dd></dl>
@@ -57,8 +57,8 @@ description: "cppcheck – Tool for static C/C++ code analysis"
 <dd> Check for unused functions. It is recommend to only enable this when the whole program is scanned</dd></dl>
 <p> missingInclude</p>
 <dl>
-<dd> Warn if there are missing includes. For detailed information use &#8211;check-config</dd></dl>
-<p> By default none of the additional checks are enabled. Several ids can be given if you separate them with commas, e.g. &#8211;enable=style,unusedFunction. See also &#8211;std</dl>
+<dd> Warn if there are missing includes. For detailed information use --check-config</dd></dl>
+<p> By default none of the additional checks are enabled. Several ids can be given if you separate them with commas, e.g. --enable=style,unusedFunction. See also --std</dl>
 <p> <code>--error-exitcode=&lt;n&gt;</code></p>
 <dl>
 <dd> If errors are found, integer &lt;n&gt; is returned instead of default 0. EXIT_FAILURE is returned if arguments are not valid or if no input files are provided. Note that your operating system can modify this value, e.g. 256 can become 0.</dd></dl>
@@ -73,7 +73,7 @@ description: "cppcheck – Tool for static C/C++ code analysis"
 <dd> Specify the files to check in a text file. One filename per line. When file is -, the file list will be read from standard input.</dd></dl>
 <p> <code>-f</code>, <code>--force</code></p>
 <dl>
-<dd> Force checking of files that have a lot of configurations. Error is printed if such a file is found so there is no reason to use this by default. If used together with &#8211;max-configs=, the last option is the one that is effective.</dd></dl>
+<dd> Force checking of files that have a lot of configurations. Error is printed if such a file is found so there is no reason to use this by default. If used together with --max-configs=, the last option is the one that is effective.</dd></dl>
 <p> <code>-h</code>, <code>--help</code></p>
 <dl>
 <dd> Print help text.</dd></dl>
@@ -115,7 +115,7 @@ description: "cppcheck – Tool for static C/C++ code analysis"
 <dd> Use library configuration.</dd></dl>
 <p> <code>--max-configs=&lt;limit&gt;</code></p>
 <dl>
-<dd> Maximum number of configurations to check in a file before skipping it. Default is 12. If used together with &#8211;force, the last option is the one that is effective.</dd></dl>
+<dd> Maximum number of configurations to check in a file before skipping it. Default is 12. If used together with --force, the last option is the one that is effective.</dd></dl>
 <p> <code>--platform=&lt;type&gt;</code></p>
 <dl>
 <dd> Specifies platform specific types and sizes.The available platforms are: </dd>
@@ -171,7 +171,7 @@ description: "cppcheck – Tool for static C/C++ code analysis"
 <p> c++11</p>
 <dl>
 <dd> C++ code is C++11 compatible (default)</dd></dl>
-<p> Example to set more than one standards: &#8216;cppcheck &#8211;std=c99 &#8211;std=posix file.cpp&#8217;</dl>
+<p> Example to set more than one standards: &#8216;cppcheck --std=c99 --std=posix file.cpp&#8217;</dl>
 <p> <code>--suppress=&lt;spec&gt;</code></p>
 <dl>
 <dd> Suppress a specific warning. The format of &lt;spec&gt; is: [error id]:[filename]:[line]. The [filename] and [line] are optional. [error id] may be * to suppress all warnings (for a specified file or files). [filename] may contain the wildcard characters * or ?.</dd></dl>

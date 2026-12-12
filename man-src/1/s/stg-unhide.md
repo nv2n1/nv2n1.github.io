@@ -16,7 +16,7 @@ stg unhide[options][--]&lt;patch - range&gt;
 <h2>DESCRIPTION</h2>
 <p> Unhide a hidden range of patches so that they are shown in the plain <i>stg series</i> command output.</p>
 <h2>OPTIONS</h2>
-<p> -b BRANCH, &#8211;branch BRANCH</p>
+<p> -b BRANCH, --branch BRANCH</p>
 <dl>
 <dd> Use BRANCH instead of the default branch.</dd></dl>
 <h2>STGIT</h2>

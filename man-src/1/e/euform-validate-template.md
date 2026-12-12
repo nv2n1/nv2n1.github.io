@@ -12,8 +12,8 @@ description: "euform-validate-template – Validate a template"
 <h2>SYNOPSIS</h2>
 <p> euform-validate-template (<code>--template-file</code> FILE | <code>--template-url</code> URL)</p>
 <dl>
-<dt>[&#8211;show-empty-fields] [-U URL]</dt>
-<dd> [&#8211;region USER [at] REGION] [-I KEY_ID] [-S KEY] [&#8211;security-token TOKEN] [&#8211;debug] [&#8211;debugger] [&#8211;version] [-h]</dd></dl>
+<dt>[--show-empty-fields] [-U URL]</dt>
+<dd> [--region USER [at] REGION] [-I KEY_ID] [-S KEY] [--security-token TOKEN] [--debug] [--debugger] [--version] [-h]</dd></dl>
 <h2>DESCRIPTION</h2>
 <p> Validate a template</p>
 <h3>optional arguments:</h3>

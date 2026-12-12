@@ -22,7 +22,7 @@ description: "clatd – a CLAT / SIIT-DC Edge Relay implementation for Linux"
 <dd>Enable debugging output. This is the same as setting <code>debug=1</code>. Repeat for even more debugging output, which is the equivalent of setting <code>debug=2</code>.</dd>
 <dt>-c conf-file</dt>
 <dd>Read configuration settings from <code>conf-file</code>. See section <code>CONFIGURATION</code> below for more info.</dd>
-<dt>-h, &#8211;help</dt>
+<dt>-h, --help</dt>
 <dd>Print a brief usage help and exit.</dd>
 <dt>key=value</dt>
 <dd>Set configuration <code>key</code> to <i>value</i>, overriding any setting found in the configuration file. Refer to the section <code>CONFIGURATION</code> below for more info.</dd></dl>

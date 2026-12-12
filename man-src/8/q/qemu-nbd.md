@@ -14,7 +14,7 @@ description: "qemu-nbd – QEMU Disk Network Block Device Server"
 <h2>Description</h2>
 <p>Export a QEMU disk image using the NBD protocol.</p>
 <h2>Options</h2>
-<p><i>filename</i> is a disk image filename, or a set of block driver options if <i>&#8211;image-opts</i> is specified. </p>
+<p><i>filename</i> is a disk image filename, or a set of block driver options if <i>--image-opts</i> is specified. </p>
 <p> <i>dev</i> is an NBD device.</p>
 <dl>
 <dt><code>--object type,id=</code><i>id</i><code>,&#8230;props&#8230;</code></dt>
@@ -61,7 +61,7 @@ description: "qemu-nbd – QEMU Disk Network Block Device Server"
 <dt><code>-D, --description=</code><i>description</i></dt>
 <dd>Set the NBD volume export description, as a human-readable string. Requires the use of <code>-x</code></dd>
 <dt><code>--tls-creds=ID</code></dt>
-<dd>Enable mandatory TLS encryption for the server by setting the ID of the TLS credentials object previously created with the &#8211;object option.</dd>
+<dd>Enable mandatory TLS encryption for the server by setting the ID of the TLS credentials object previously created with the --object option.</dd>
 <dt><code>--fork</code></dt>
 <dd>Fork off the server process and exit the parent once the server is running.</dd>
 <dt><code>-v, --verbose</code></dt>

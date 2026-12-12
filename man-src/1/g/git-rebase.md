@@ -18,7 +18,7 @@ git rebase[-i | --interactive][&lt;options&gt;][--exec&lt;cmd&gt;]
 <p> If &lt;branch&gt; is specified, <i>git rebase</i> will perform an automatic <code>git switch &lt;branch&gt;</code> before doing anything else. Otherwise it remains on the current branch. </p>
 <p> If &lt;upstream&gt; is not specified, the upstream configured in branch.&lt;name&gt;.remote and branch.&lt;name&gt;.merge options will be used (see <code><a href="/docs/linux/man/1-git-config/">git-config</a></code>(1) for details) and the <code>--fork-point</code> option is assumed. If you are currently not on any branch or if the current branch does not have a configured upstream, the rebase will abort. </p>
 <p> All changes made by commits in the current branch but that are not in &lt;upstream&gt; are saved to a temporary area. This is the same set of commits that would be shown by <code>git log &lt;upstream&gt;..HEAD</code>; or by <code>git log &#8216;fork_point&#8217;..HEAD</code>, if <code>--fork-point</code> is active (see the description on <code>--fork-point</code> below); or by <code>git log HEAD</code>, if the <code>--root</code> option is specified. </p>
-<p> The current branch is reset to &lt;upstream&gt;, or &lt;newbase&gt; if the &#8211;onto option was supplied. This has the exact same effect as <code>git reset --hard &lt;upstream&gt;</code> (or &lt;newbase&gt;). ORIG_HEAD is set to point at the tip of the branch before the reset. </p>
+<p> The current branch is reset to &lt;upstream&gt;, or &lt;newbase&gt; if the --onto option was supplied. This has the exact same effect as <code>git reset --hard &lt;upstream&gt;</code> (or &lt;newbase&gt;). ORIG_HEAD is set to point at the tip of the branch before the reset. </p>
 <p> The commits that were previously saved into the temporary area are then reapplied to the current branch, one by one, in order. Note that any commits in HEAD which introduce the same textual changes as a commit in HEAD..&lt;upstream&gt; are omitted (i.e., a patch already accepted upstream with a different commit message or timestamp will be skipped). </p>
 <p> It is possible that a merge failure will prevent this process from being completely automatic. You will have to resolve any such merge failure and run <code>git rebase --continue</code>. Another option is to bypass the commit that caused the merge failure with <code>git rebase --skip</code>. To check out the original &lt;branch&gt; and remove the .git/rebase-apply working files, use the command <code>git rebase --abort</code> instead. </p>
 <p> Assume the following history exists and the current branch is &quot;topic&quot;: </p>
@@ -37,7 +37,7 @@ git rebase master topic
 <p> would be: </p>
 <dl>
 <dd>
-A &#8216;&#8211;B&#8217; &#8211;C&#8217; topic /<br/>
+A &#8216;--B&#8217; --C&#8217; topic /<br/>
         D&#8211; &#8211;<br/>
     E&#8211; &#8211; F&#8211; &#8211; G master
 </dd></dl>
@@ -68,7 +68,7 @@ o&#8211; &#8211; o&#8211; &#8211; o&#8211; &#8211; o&#8211; &#8211; o master</dd
 <dl>
 <dd>
 o&#8211; &#8211; o&#8211; &#8211; o&#8211; &#8211; o&#8211; &#8211; o master |<br/>
-    | o &#8216;&#8211;o&#8217; &#8211;o&#8217;  topic</dd>
+    | o &#8216;--o&#8217; --o&#8217;  topic</dd>
 <p>          o&#8211; &#8211;<br/>
           o&#8211; &#8211; o&#8211; &#8211; o&#8211; &#8211; o next
 </dl>
@@ -79,7 +79,7 @@ o&#8211; &#8211; o&#8211; &#8211; o&#8211; &#8211; o&#8211; &#8211; o master |<b
 git rebase --onto master next topic
 </pre>
 </dd></dl>
-<p> Another example of &#8211;onto option is to rebase part of a branch. If we have the following situation: </p>
+<p> Another example of --onto option is to rebase part of a branch. If we have the following situation: </p>
 <dl>
 <dd>
 H&#8211; &#8211; I&#8211; &#8211; J topicB / E&#8211; &#8211; F&#8211; &#8211; G topicA / A&#8211; &#8211; B&#8211; &#8211; C&#8211; &#8211; D master
@@ -94,7 +94,7 @@ git rebase --onto master topicA topicB
 <p> would result in: </p>
 <dl>
 <dd>
-H &#8216;&#8211;I&#8217; &#8211;J&#8217;  topicB /<br/>
+H &#8216;--I&#8217; --J&#8217;  topicB /<br/>
     | E&#8211; &#8211; F&#8211; &#8211; G topicA | /<br/>
                                      A&#8211; &#8211;<br/>
                                  B&#8211; &#8211; C&#8211; &#8211; D master
@@ -119,7 +119,7 @@ git rebase --onto topicA~5 topicA~3 topicA
     E---H'---I'---J'  topicA
 </pre>
 </dd></dl>
-<p> This is useful if F and G were flawed in some way, or should not be part of topicA. Note that the argument to &#8211;onto and the &lt;upstream&gt; parameter can be any valid commit-ish. </p>
+<p> This is useful if F and G were flawed in some way, or should not be part of topicA. Note that the argument to --onto and the &lt;upstream&gt; parameter can be any valid commit-ish. </p>
 <p> In case of conflict, <i>git rebase</i> will stop at the first problematic commit and leave conflict markers in the tree. You can use <i>git diff</i> to locate the markers (&lt;&lt;&lt;&lt;&lt;&lt;) and make edits to resolve the conflict. For each file you edit, you need to tell Git that the conflict has been resolved, typically this would be done with </p>
 <dl>
 <dd>
@@ -142,15 +142,15 @@ git rebase --abort
 </pre>
 </dd></dl>
 <h2>OPTIONS</h2>
-<p> &#8211;onto &lt;newbase&gt;</p>
+<p> --onto &lt;newbase&gt;</p>
 <dl>
-<dd> Starting point at which to create the new commits. If the &#8211;onto option is not specified, the starting point is &lt;upstream&gt;. May be any valid commit, and not just an existing branch name. </dd>
+<dd> Starting point at which to create the new commits. If the --onto option is not specified, the starting point is &lt;upstream&gt;. May be any valid commit, and not just an existing branch name. </dd>
 <p> As a special case, you may use &quot;A&#8230;B&quot; as a shortcut for the merge base of A and B if there is exactly one merge base. You can leave out at most one of A and B, in which case it defaults to HEAD.</dl>
-<p> &#8211;keep-base</p>
+<p> --keep-base</p>
 <dl>
-<dd> Set the starting point at which to create the new commits to the merge base of &lt;upstream&gt; &lt;branch&gt;. Running <i>git rebase &#8211;keep-base &lt;upstream&gt; &lt;branch&gt;</i> is equivalent to running <i>git rebase &#8211;onto &lt;upstream&gt;&#8230; &lt;upstream&gt;</i>. </dd>
+<dd> Set the starting point at which to create the new commits to the merge base of &lt;upstream&gt; &lt;branch&gt;. Running <i>git rebase --keep-base &lt;upstream&gt; &lt;branch&gt;</i> is equivalent to running <i>git rebase --onto &lt;upstream&gt;&#8230; &lt;upstream&gt;</i>. </dd>
 <p> This option is useful in the case where one is developing a feature on top of an upstream branch. While the feature is being worked on, the upstream branch may advance and it may not be the best idea to keep rebasing on top of the upstream but to keep the base commit as-is. </p>
-<p> Although both this option and &#8211;fork-point find the merge base between &lt;upstream&gt; and &lt;branch&gt;, this option uses the merge base as the <i>starting point</i> on which new commits will be created, whereas &#8211;fork-point uses the merge base to determine the <i>set of commits</i> which will be rebased. </p>
+<p> Although both this option and --fork-point find the merge base between &lt;upstream&gt; and &lt;branch&gt;, this option uses the merge base as the <i>starting point</i> on which new commits will be created, whereas --fork-point uses the merge base to determine the <i>set of commits</i> which will be rebased. </p>
 <p> See also INCOMPATIBLE OPTIONS below.</dl>
 <p> &lt;upstream&gt;</p>
 <dl>
@@ -158,134 +158,134 @@ git rebase --abort
 <p> &lt;branch&gt;</p>
 <dl>
 <dd> Working branch; defaults to HEAD.</dd></dl>
-<p> &#8211;continue</p>
+<p> --continue</p>
 <dl>
 <dd> Restart the rebasing process after having resolved a merge conflict.</dd></dl>
-<p> &#8211;abort</p>
+<p> --abort</p>
 <dl>
 <dd> Abort the rebase operation and reset HEAD to the original branch. If &lt;branch&gt; was provided when the rebase operation was started, then HEAD will be reset to &lt;branch&gt;. Otherwise HEAD will be reset to where it was when the rebase operation was started.</dd></dl>
-<p> &#8211;quit</p>
+<p> --quit</p>
 <dl>
-<dd> Abort the rebase operation but HEAD is not reset back to the original branch. The index and working tree are also left unchanged as a result. If a temporary stash entry was created using &#8211;autostash, it will be saved to the stash list.</dd></dl>
-<p> &#8211;apply</p>
+<dd> Abort the rebase operation but HEAD is not reset back to the original branch. The index and working tree are also left unchanged as a result. If a temporary stash entry was created using --autostash, it will be saved to the stash list.</dd></dl>
+<p> --apply</p>
 <dl>
 <dd> Use applying strategies to rebase (calling <code>git-am</code> internally). This option may become a no-op in the future once the merge backend handles everything the apply one does. </dd>
 <p> See also INCOMPATIBLE OPTIONS below.</dl>
-<p> &#8211;empty={drop,keep,ask}</p>
+<p> --empty={drop,keep,ask}</p>
 <dl>
-<dd> How to handle commits that are not empty to start and are not clean cherry-picks of any upstream commit, but which become empty after rebasing (because they contain a subset of already upstream changes). With drop (the default), commits that become empty are dropped. With keep, such commits are kept. With ask (implied by &#8211;interactive), the rebase will halt when an empty commit is applied allowing you to choose whether to drop it, edit files more, or just commit the empty changes. Other options, like &#8211;exec, will use the default of drop unless -i/&#8211;interactive is explicitly specified. </dd>
-<p> Note that commits which start empty are kept (unless &#8211;no-keep-empty is specified), and commits which are clean cherry-picks (as determined by <code>git log --cherry-mark &#8230;</code>) are detected and dropped as a preliminary step (unless &#8211;reapply-cherry-picks is passed). </p>
+<dd> How to handle commits that are not empty to start and are not clean cherry-picks of any upstream commit, but which become empty after rebasing (because they contain a subset of already upstream changes). With drop (the default), commits that become empty are dropped. With keep, such commits are kept. With ask (implied by --interactive), the rebase will halt when an empty commit is applied allowing you to choose whether to drop it, edit files more, or just commit the empty changes. Other options, like --exec, will use the default of drop unless -i/&#8211;interactive is explicitly specified. </dd>
+<p> Note that commits which start empty are kept (unless --no-keep-empty is specified), and commits which are clean cherry-picks (as determined by <code>git log --cherry-mark &#8230;</code>) are detected and dropped as a preliminary step (unless --reapply-cherry-picks is passed). </p>
 <p> See also INCOMPATIBLE OPTIONS below.</dl>
-<p> &#8211;no-keep-empty, &#8211;keep-empty</p>
+<p> --no-keep-empty, --keep-empty</p>
 <dl>
-<dd> Do not keep commits that start empty before the rebase (i.e. that do not change anything from its parent) in the result. The default is to keep commits which start empty, since creating such commits requires passing the &#8211;allow-empty override flag to <code>git commit</code>, signifying that a user is very intentionally creating such a commit and thus wants to keep it. </dd>
+<dd> Do not keep commits that start empty before the rebase (i.e. that do not change anything from its parent) in the result. The default is to keep commits which start empty, since creating such commits requires passing the --allow-empty override flag to <code>git commit</code>, signifying that a user is very intentionally creating such a commit and thus wants to keep it. </dd>
 <p> Usage of this flag will probably be rare, since you can get rid of commits that start empty by just firing up an interactive rebase and removing the lines corresponding to the commits you don&#8217;t want. This flag exists as a convenient shortcut, such as for cases where external tools generate many empty commits and you want them all removed. </p>
-<p> For commits which do not start empty but become empty after rebasing, see the &#8211;empty flag. </p>
+<p> For commits which do not start empty but become empty after rebasing, see the --empty flag. </p>
 <p> See also INCOMPATIBLE OPTIONS below.</dl>
-<p> &#8211;reapply-cherry-picks, &#8211;no-reapply-cherry-picks</p>
+<p> --reapply-cherry-picks, --no-reapply-cherry-picks</p>
 <dl>
 <dd> Reapply all clean cherry-picks of any upstream commit instead of preemptively dropping them. (If these commits then become empty after rebasing, because they contain a subset of already upstream changes, the behavior towards them is controlled by the <code>--empty</code> flag.) </dd>
 <p> By default (or if <code>--no-reapply-cherry-picks</code> is given), these commits will be automatically dropped. Because this necessitates reading all upstream commits, this can be expensive in repos with a large number of upstream commits that need to be read. When using the <code>merge</code> backend, warnings will be issued for each dropped commit (unless <code>--quiet</code> is given). Advice will also be issued unless <code>advice.skippedCherryPicks</code> is set to false (see <code><a href="/docs/linux/man/1-git-config/">git-config</a></code>(1)). </p>
 <p> <code>--reapply-cherry-picks</code> allows rebase to forgo reading all upstream commits, potentially improving performance. </p>
 <p> See also INCOMPATIBLE OPTIONS below.</dl>
-<p> &#8211;allow-empty-message</p>
+<p> --allow-empty-message</p>
 <dl>
 <dd> No-op. Rebasing commits with an empty message used to fail and this option would override that behavior, allowing commits with empty messages to be rebased. Now commits with an empty message do not cause rebasing to halt. </dd>
 <p> See also INCOMPATIBLE OPTIONS below.</dl>
-<p> &#8211;skip</p>
+<p> --skip</p>
 <dl>
 <dd> Restart the rebasing process by skipping the current patch.</dd></dl>
-<p> &#8211;edit-todo</p>
+<p> --edit-todo</p>
 <dl>
 <dd> Edit the todo list during an interactive rebase.</dd></dl>
-<p> &#8211;show-current-patch</p>
+<p> --show-current-patch</p>
 <dl>
 <dd> Show the current patch in an interactive rebase or when rebase is stopped because of conflicts. This is the equivalent of <code>git show REBASE_HEAD</code>.</dd></dl>
-<p> -m, &#8211;merge</p>
+<p> -m, --merge</p>
 <dl>
 <dd> Using merging strategies to rebase (default). </dd>
 <p> Note that a rebase merge works by replaying each commit from the working branch on top of the &lt;upstream&gt; branch. Because of this, when a merge conflict happens, the side reported as <i>ours</i> is the so-far rebased series, starting with &lt;upstream&gt;, and <i>theirs</i> is the working branch. In other words, the sides are swapped. </p>
 <p> See also INCOMPATIBLE OPTIONS below.</dl>
-<p> -s &lt;strategy&gt;, &#8211;strategy=&lt;strategy&gt;</p>
+<p> -s &lt;strategy&gt;, --strategy=&lt;strategy&gt;</p>
 <dl>
 <dd> Use the given merge strategy, instead of the default <code>ort</code>. This implies <code>--merge</code>. </dd>
 <p> Because <i>git rebase</i> replays each commit from the working branch on top of the &lt;upstream&gt; branch using the given strategy, using the <i>ours</i> strategy simply empties all patches from the &lt;branch&gt;, which makes little sense. </p>
 <p> See also INCOMPATIBLE OPTIONS below.</dl>
-<p> -X &lt;strategy-option&gt;, &#8211;strategy-option=&lt;strategy-option&gt;</p>
+<p> -X &lt;strategy-option&gt;, --strategy-option=&lt;strategy-option&gt;</p>
 <dl>
 <dd> Pass the &lt;strategy-option&gt; through to the merge strategy. This implies <code>--merge</code> and, if no strategy has been specified, <code>-s ort</code>. Note the reversal of <i>ours</i> and <i>theirs</i> as noted above for the <code>-m</code> option. </dd>
 <p> See also INCOMPATIBLE OPTIONS below.</dl>
-<p> &#8211;rerere-autoupdate, &#8211;no-rerere-autoupdate</p>
+<p> --rerere-autoupdate, --no-rerere-autoupdate</p>
 <dl>
 <dd> Allow the rerere mechanism to update the index with the result of auto-conflict resolution if possible.</dd></dl>
-<p> -S[&lt;keyid&gt;], &#8211;gpg-sign[=&lt;keyid&gt;], &#8211;no-gpg-sign</p>
+<p> -S[&lt;keyid&gt;], --gpg-sign[=&lt;keyid&gt;], --no-gpg-sign</p>
 <dl>
 <dd> GPG-sign commits. The <code>keyid</code> argument is optional and defaults to the committer identity; if specified, it must be stuck to the option without a space. <code>--no-gpg-sign</code> is useful to countermand both <code>commit.gpgSign</code> configuration variable, and earlier <code>--gpg-sign</code>.</dd></dl>
-<p> -q, &#8211;quiet</p>
+<p> -q, --quiet</p>
 <dl>
-<dd> Be quiet. Implies &#8211;no-stat.</dd></dl>
-<p> -v, &#8211;verbose</p>
+<dd> Be quiet. Implies --no-stat.</dd></dl>
+<p> -v, --verbose</p>
 <dl>
-<dd> Be verbose. Implies &#8211;stat.</dd></dl>
-<p> &#8211;stat</p>
+<dd> Be verbose. Implies --stat.</dd></dl>
+<p> --stat</p>
 <dl>
 <dd> Show a diffstat of what changed upstream since the last rebase. The diffstat is also controlled by the configuration option rebase.stat.</dd></dl>
-<p> -n, &#8211;no-stat</p>
+<p> -n, --no-stat</p>
 <dl>
 <dd> Do not show a diffstat as part of the rebase process.</dd></dl>
-<p> &#8211;no-verify</p>
+<p> --no-verify</p>
 <dl>
 <dd> This option bypasses the pre-rebase hook. See also <code><a href="/docs/linux/man/5-githooks/">githooks</a></code>(5).</dd></dl>
-<p> &#8211;verify</p>
+<p> --verify</p>
 <dl>
-<dd> Allows the pre-rebase hook to run, which is the default. This option can be used to override &#8211;no-verify. See also <code><a href="/docs/linux/man/5-githooks/">githooks</a></code>(5).</dd></dl>
+<dd> Allows the pre-rebase hook to run, which is the default. This option can be used to override --no-verify. See also <code><a href="/docs/linux/man/5-githooks/">githooks</a></code>(5).</dd></dl>
 <p> -C&lt;n&gt;</p>
 <dl>
-<dd> Ensure at least &lt;n&gt; lines of surrounding context match before and after each change. When fewer lines of surrounding context exist they all must match. By default no context is ever ignored. Implies &#8211;apply. </dd>
+<dd> Ensure at least &lt;n&gt; lines of surrounding context match before and after each change. When fewer lines of surrounding context exist they all must match. By default no context is ever ignored. Implies --apply. </dd>
 <p> See also INCOMPATIBLE OPTIONS below.</dl>
-<p> &#8211;no-ff, &#8211;force-rebase, -f</p>
+<p> --no-ff, --force-rebase, -f</p>
 <dl>
 <dd> Individually replay all rebased commits instead of fast-forwarding over the unchanged ones. This ensures that the entire history of the rebased branch is composed of new commits. </dd>
 <p> You may find this helpful after reverting a topic branch merge, as this option recreates the topic branch with fresh commits so it can be remerged successfully without needing to &quot;revert the reversion&quot; (see the m[blue]<code>revert-a-faulty-merge How-To</code>m[][1] for details).</dl>
-<p> &#8211;fork-point, &#8211;no-fork-point</p>
+<p> --fork-point, --no-fork-point</p>
 <dl>
 <dd> Use reflog to find a better common ancestor between &lt;upstream&gt; and &lt;branch&gt; when calculating which commits have been introduced by &lt;branch&gt;. </dd>
-<p> When &#8211;fork-point is active, <i>fork_point</i> will be used instead of &lt;upstream&gt; to calculate the set of commits to rebase, where <i>fork_point</i> is the result of <code>git merge-base --fork-point &lt;upstream&gt; &lt;branch&gt;</code> command (see <code><a href="/docs/linux/man/1-git-merge-base/">git-merge-base</a></code>(1)). If <i>fork_point</i> ends up being empty, the &lt;upstream&gt; will be used as a fallback. </p>
+<p> When --fork-point is active, <i>fork_point</i> will be used instead of &lt;upstream&gt; to calculate the set of commits to rebase, where <i>fork_point</i> is the result of <code>git merge-base --fork-point &lt;upstream&gt; &lt;branch&gt;</code> command (see <code><a href="/docs/linux/man/1-git-merge-base/">git-merge-base</a></code>(1)). If <i>fork_point</i> ends up being empty, the &lt;upstream&gt; will be used as a fallback. </p>
 <p> If &lt;upstream&gt; is given on the command line, then the default is <code>--no-fork-point</code>, otherwise the default is <code>--fork-point</code>. See also <code>rebase.forkpoint</code> in <code><a href="/docs/linux/man/1-git-config/">git-config</a></code>(1). </p>
 <p> If your branch was based on &lt;upstream&gt; but &lt;upstream&gt; was rewound and your branch contains commits which were dropped, this option can be used with <code>--keep-base</code> in order to drop those commits from your branch. </p>
 <p> See also INCOMPATIBLE OPTIONS below.</dl>
-<p> &#8211;ignore-whitespace</p>
+<p> --ignore-whitespace</p>
 <dl>
 <dd> Ignore whitespace differences when trying to reconcile differences. Currently, each backend implements an approximation of this behavior: </dd>
 <p> apply backend: When applying a patch, ignore changes in whitespace in context lines. Unfortunately, this means that if the &quot;old&quot; lines being replaced by the patch differ only in whitespace from the existing file, you will get a merge conflict instead of a successful patch application. </p>
 <p> merge backend: Treat lines with only whitespace changes as unchanged when merging. Unfortunately, this means that any patch hunks that were intended to modify whitespace and nothing else will be dropped, even if the other side had no changes that conflicted.</dl>
-<p> &#8211;whitespace=&lt;option&gt;</p>
+<p> --whitespace=&lt;option&gt;</p>
 <dl>
-<dd> This flag is passed to the <i>git apply</i> program (see <code><a href="/docs/linux/man/1-git-apply/">git-apply</a></code>(1)) that applies the patch. Implies &#8211;apply. </dd>
+<dd> This flag is passed to the <i>git apply</i> program (see <code><a href="/docs/linux/man/1-git-apply/">git-apply</a></code>(1)) that applies the patch. Implies --apply. </dd>
 <p> See also INCOMPATIBLE OPTIONS below.</dl>
-<p> &#8211;committer-date-is-author-date</p>
+<p> --committer-date-is-author-date</p>
 <dl>
 <dd> Instead of using the current time as the committer date, use the author date of the commit being rebased as the committer date. This option implies <code>--force-rebase</code>.</dd></dl>
-<p> &#8211;ignore-date, &#8211;reset-author-date</p>
+<p> --ignore-date, --reset-author-date</p>
 <dl>
 <dd> Instead of using the author date of the original commit, use the current time as the author date of the rebased commit. This option implies <code>--force-rebase</code>. </dd>
 <p> See also INCOMPATIBLE OPTIONS below.</dl>
-<p> &#8211;signoff</p>
+<p> --signoff</p>
 <dl>
 <dd> Add a <code>Signed-off-by</code> trailer to all the rebased commits. Note that if <code>--interactive</code> is given then only commits marked to be picked, edited or reworded will have the trailer added. </dd>
 <p> See also INCOMPATIBLE OPTIONS below.</dl>
-<p> -i, &#8211;interactive</p>
+<p> -i, --interactive</p>
 <dl>
 <dd> Make a list of the commits which are about to be rebased. Let the user edit that list before rebasing. This mode can also be used to split commits (see SPLITTING COMMITS below). </dd>
 <p> The commit list format can be changed by setting the configuration option rebase.instructionFormat. A customized instruction format will automatically have the long commit hash prepended to the format. </p>
 <p> See also INCOMPATIBLE OPTIONS below.</dl>
-<p> -r, &#8211;rebase-merges[=(rebase-cousins|no-rebase-cousins)]</p>
+<p> -r, --rebase-merges[=(rebase-cousins|no-rebase-cousins)]</p>
 <dl>
 <dd> By default, a rebase will simply drop merge commits from the todo list, and put the rebased commits into a single, linear branch. With <code>--rebase-merges</code>, the rebase will instead try to preserve the branching structure within the commits that are to be rebased, by recreating the merge commits. Any resolved merge conflicts or manual amendments in these merge commits will have to be resolved/re-applied manually. </dd>
 <p> By default, or when <code>no-rebase-cousins</code> was specified, commits which do not have <code>&lt;upstream&gt;</code> as direct ancestor will keep their original branch point, i.e. commits that would be excluded by <code><a href="/docs/linux/man/1-git-log/">git-log</a></code>(1)&#8217;s <code>--ancestry-path</code> option will keep their original ancestry by default. If the <code>rebase-cousins</code> mode is turned on, such commits are instead rebased onto <code>&lt;upstream&gt;</code> (or <code>&lt;onto&gt;</code>, if specified). </p>
 <p> It is currently only possible to recreate the merge commits using the <code>ort</code> merge strategy; different merge strategies can be used only via explicit <code>exec git merge -s &lt;strategy&gt; [&#8230;]</code> commands. </p>
 <p> See also REBASING MERGES and INCOMPATIBLE OPTIONS below.</dl>
-<p> -x &lt;cmd&gt;, &#8211;exec &lt;cmd&gt;</p>
+<p> -x &lt;cmd&gt;, --exec &lt;cmd&gt;</p>
 <dl>
 <dd> Append &quot;exec &lt;cmd&gt;&quot; after each line creating a commit in the final history. &lt;cmd&gt; will be interpreted as one or more shell commands. Any command that fails will interrupt the rebase, with exit code 1. </dd>
 <p> You may execute several commands by either using one instance of <code>--exec</code> with several commands: </p>
@@ -305,70 +305,70 @@ git rebase -i --exec &quot;cmd1&quot; --exec &quot;cmd2&quot; --exec ...
 <p> If <code>--autosquash</code> is used, &quot;exec&quot; lines will not be appended for the intermediate commits, and will only appear at the end of each squash/fixup series. </p>
 <p> This uses the <code>--interactive</code> machinery internally, but it can be run without an explicit <code>--interactive</code>. </p>
 <p> See also INCOMPATIBLE OPTIONS below.</dl>
-<p> &#8211;root</p>
+<p> --root</p>
 <dl>
-<dd> Rebase all commits reachable from &lt;branch&gt;, instead of limiting them with an &lt;upstream&gt;. This allows you to rebase the root commit(s) on a branch. When used with &#8211;onto, it will skip changes already contained in &lt;newbase&gt; (instead of &lt;upstream&gt;) whereas without &#8211;onto it will operate on every change. </dd>
+<dd> Rebase all commits reachable from &lt;branch&gt;, instead of limiting them with an &lt;upstream&gt;. This allows you to rebase the root commit(s) on a branch. When used with --onto, it will skip changes already contained in &lt;newbase&gt; (instead of &lt;upstream&gt;) whereas without --onto it will operate on every change. </dd>
 <p> See also INCOMPATIBLE OPTIONS below.</dl>
-<p> &#8211;autosquash, &#8211;no-autosquash</p>
+<p> --autosquash, --no-autosquash</p>
 <dl>
 <dd> When the commit log message begins with &quot;squash! &#8230;&quot; or &quot;fixup! &#8230;&quot; or &quot;amend! &#8230;&quot;, and there is already a commit in the todo list that matches the same <code>&#8230;</code>, automatically modify the todo list of <code>rebase -i</code>, so that the commit marked for squashing comes right after the commit to be modified, and change the action of the moved commit from <code>pick</code> to <code>squash</code> or <code>fixup</code> or <code>fixup -C</code> respectively. A commit matches the <code>&#8230;</code> if the commit subject matches, or if the <code>&#8230;</code> refers to the commit&#8217;s hash. As a fall-back, partial matches of the commit subject work, too. The recommended way to create fixup/amend/squash commits is by using the <code>--fixup</code>, <code>--fixup=amend:</code> or <code>--fixup=reword:</code> and <code>--squash</code> options respectively of <code><a href="/docs/linux/man/1-git-commit/">git-commit</a></code>(1). </dd>
 <p> If the <code>--autosquash</code> option is enabled by default using the configuration variable <code>rebase.autoSquash</code>, this option can be used to override and disable this setting. </p>
 <p> See also INCOMPATIBLE OPTIONS below.</dl>
-<p> &#8211;autostash, &#8211;no-autostash</p>
+<p> --autostash, --no-autostash</p>
 <dl>
 <dd> Automatically create a temporary stash entry before the operation begins, and apply it after the operation ends. This means that you can run rebase on a dirty worktree. However, use with care: the final stash application after a successful rebase might result in non-trivial conflicts.</dd></dl>
-<p> &#8211;reschedule-failed-exec, &#8211;no-reschedule-failed-exec</p>
+<p> --reschedule-failed-exec, --no-reschedule-failed-exec</p>
 <dl>
 <dd> Automatically reschedule <code>exec</code> commands that failed. This only makes sense in interactive mode (or when an <code>--exec</code> option was provided). </dd>
 <p> Even though this option applies once a rebase is started, it&#8217;s set for the whole rebase at the start based on either the <code>rebase.rescheduleFailedExec</code> configuration (see <code><a href="/docs/linux/man/1-git-config/">git-config</a></code>(1) or &quot;CONFIGURATION&quot; below) or whether this option is provided. Otherwise an explicit <code>--no-reschedule-failed-exec</code> at the start would be overridden by the presence of <code>rebase.rescheduleFailedExec=true</code> configuration.</dl>
 <h2>INCOMPATIBLE OPTIONS</h2>
 <p> The following options: </p>
 <dl>
-<dd> &bull; &#8211;apply</dd></dl>
+<dd> &bull; --apply</dd></dl>
 <dl>
-<dd> &bull; &#8211;whitespace</dd></dl>
+<dd> &bull; --whitespace</dd></dl>
 <dl>
 <dd> &bull; -C</dd></dl>
 <p> are incompatible with the following options: </p>
 <dl>
-<dd> &bull; &#8211;merge</dd></dl>
+<dd> &bull; --merge</dd></dl>
 <dl>
-<dd> &bull; &#8211;strategy</dd></dl>
+<dd> &bull; --strategy</dd></dl>
 <dl>
-<dd> &bull; &#8211;strategy-option</dd></dl>
+<dd> &bull; --strategy-option</dd></dl>
 <dl>
-<dd> &bull; &#8211;allow-empty-message</dd></dl>
+<dd> &bull; --allow-empty-message</dd></dl>
 <dl>
 <dd> &bull; &#8211;[no-]autosquash</dd></dl>
 <dl>
-<dd> &bull; &#8211;rebase-merges</dd></dl>
+<dd> &bull; --rebase-merges</dd></dl>
 <dl>
-<dd> &bull; &#8211;interactive</dd></dl>
+<dd> &bull; --interactive</dd></dl>
 <dl>
-<dd> &bull; &#8211;exec</dd></dl>
+<dd> &bull; --exec</dd></dl>
 <dl>
-<dd> &bull; &#8211;no-keep-empty</dd></dl>
+<dd> &bull; --no-keep-empty</dd></dl>
 <dl>
-<dd> &bull; &#8211;empty=</dd></dl>
+<dd> &bull; --empty=</dd></dl>
 <dl>
-<dd> &bull; &#8211;reapply-cherry-picks</dd></dl>
+<dd> &bull; --reapply-cherry-picks</dd></dl>
 <dl>
-<dd> &bull; &#8211;edit-todo</dd></dl>
+<dd> &bull; --edit-todo</dd></dl>
 <dl>
-<dd> &bull; &#8211;root when used in combination with &#8211;onto</dd></dl>
+<dd> &bull; --root when used in combination with --onto</dd></dl>
 <p> In addition, the following pairs of options are incompatible: </p>
 <dl>
-<dd> &bull; &#8211;keep-base and &#8211;onto</dd></dl>
+<dd> &bull; --keep-base and --onto</dd></dl>
 <dl>
-<dd> &bull; &#8211;keep-base and &#8211;root</dd></dl>
+<dd> &bull; --keep-base and --root</dd></dl>
 <dl>
-<dd> &bull; &#8211;fork-point and &#8211;root</dd></dl>
+<dd> &bull; --fork-point and --root</dd></dl>
 <h2>BEHAVIORAL DIFFERENCES</h2>
 <p> git rebase has two primary backends: apply and merge. (The apply backend used to be known as the <i>am</i> backend, but the name led to confusion as it looks like a verb instead of a noun. Also, the merge backend used to be known as the interactive backend, but it is now used for non-interactive cases as well. Both were renamed based on lower-level functionality that underpinned each.) There are some subtle differences in how these two backends behave:</p>
 <h3>Empty commits</h3>
 <p> The apply backend unfortunately drops intentionally empty commits, i.e. commits that started empty, though these are rare in practice. It also drops commits that become empty and has no option for controlling this behavior. </p>
-<p> The merge backend keeps intentionally empty commits by default (though with -i they are marked as empty in the todo list editor, or they can be dropped automatically with &#8211;no-keep-empty). </p>
-<p> Similar to the apply backend, by default the merge backend drops commits that become empty unless -i/&#8211;interactive is specified (in which case it stops and asks the user what to do). The merge backend also has an &#8211;empty={drop,keep,ask} option for changing the behavior of handling commits that become empty.</p>
+<p> The merge backend keeps intentionally empty commits by default (though with -i they are marked as empty in the todo list editor, or they can be dropped automatically with --no-keep-empty). </p>
+<p> Similar to the apply backend, by default the merge backend drops commits that become empty unless -i/&#8211;interactive is specified (in which case it stops and asks the user what to do). The merge backend also has an --empty={drop,keep,ask} option for changing the behavior of handling commits that become empty.</p>
 <h3>Directory rename detection</h3>
 <p> Due to the lack of accurate tree information (arising from constructing fake ancestors with the limited information available in patches), directory rename detection is disabled in the apply backend. Disabled directory rename detection means that if one side of history renames a directory and the other adds new files to the old directory, then the new files will be left behind in the old directory without any warning at the time of rebasing that you may want to move these files into the new directory. </p>
 <p> Directory rename detection works with the merge backend to provide you warnings in such cases.</p>
@@ -598,14 +598,14 @@ o&#8211; &#8211; o&#8211; &#8211; o&#8211; &#8211; o&#8211; &#8211; o&#8211; &#8
 <dl>
 <dd>
 o&#8211; &#8211; o&#8211; &#8211; o&#8211; &#8211; o&#8211; &#8211; o&#8211; &#8211; o&#8211; &#8211; o&#8211; &#8211; o master<br/>
-         \ o&#8211; &#8211; o&#8211; &#8211; o&#8211; &#8211; o&#8211; &#8211; o o &#8216;&#8211;o&#8217; &#8211;o &#8216;&#8211;o&#8217; &#8211;o&#8217;  subsystem</dd>
+         \ o&#8211; &#8211; o&#8211; &#8211; o&#8211; &#8211; o&#8211; &#8211; o o &#8216;--o&#8217; --o &#8216;--o&#8217; --o&#8217;  subsystem</dd>
 <p>                                        * &#8212; -*&#8211; -*topic
 </dl>
 <p> If you now continue development as usual, and eventually merge <i>topic</i> to <i>subsystem</i>, the commits from <i>subsystem</i> will remain duplicated forever: </p>
 <dl>
 <dd>
 o&#8211; &#8211; o&#8211; &#8211; o&#8211; &#8211; o&#8211; &#8211; o&#8211; &#8211; o&#8211; &#8211; o&#8211; &#8211; o master<br/>
-         \ o&#8211; &#8211; o&#8211; &#8211; o&#8211; &#8211; o&#8211; &#8211; o o &#8216;&#8211;o&#8217; &#8211;o &#8216;&#8211;o&#8217; &#8211;o&#8217;&#8211;M  subsystem<br/>
+         \ o&#8211; &#8211; o&#8211; &#8211; o&#8211; &#8211; o&#8211; &#8211; o o &#8216;--o&#8217; --o &#8216;--o&#8217; --o&#8217;&#8211;M  subsystem<br/>
                            \ / *&#8211; -*&#8211; -*-&#8230;&#8230;&#8230;.- *&#8211;*topic
 </dd></dl>
 <p> Such duplicates are generally frowned upon because they clutter up history, making it harder to follow. To clean things up, you need to transplant the commits on <i>topic</i> to the new <i>subsystem</i> tip, i.e., rebase <i>topic</i>. This becomes a ripple effect: anyone downstream from <i>topic</i> is forced to rebase too, and so on! </p>
@@ -742,7 +742,7 @@ merge cmake
 <dd> When set to true, automatically create a temporary stash entry before the operation begins, and apply it after the operation ends. This means that you can run rebase on a dirty worktree. However, use with care: the final stash application after a successful rebase might result in non-trivial conflicts. This option can be overridden by the <code>--no-autostash</code> and <code>--autostash</code> options of <code><a href="/docs/linux/man/1-git-rebase/">git-rebase</a></code>(1). Defaults to false.</dd></dl>
 <p> rebase.missingCommitsCheck</p>
 <dl>
-<dd> If set to &quot;warn&quot;, git rebase -i will print a warning if some commits are removed (e.g. a line was deleted), however the rebase will still proceed. If set to &quot;error&quot;, it will print the previous warning and stop the rebase, <i>git rebase &#8211;edit-todo</i> can then be used to correct the error. If set to &quot;ignore&quot;, no checking is done. To drop a commit without warning or error, use the <code>drop</code> command in the todo list. Defaults to &quot;ignore&quot;.</dd></dl>
+<dd> If set to &quot;warn&quot;, git rebase -i will print a warning if some commits are removed (e.g. a line was deleted), however the rebase will still proceed. If set to &quot;error&quot;, it will print the previous warning and stop the rebase, <i>git rebase --edit-todo</i> can then be used to correct the error. If set to &quot;ignore&quot;, no checking is done. To drop a commit without warning or error, use the <code>drop</code> command in the todo list. Defaults to &quot;ignore&quot;.</dd></dl>
 <p> rebase.instructionFormat</p>
 <dl>
 <dd> A format string, as specified in <code><a href="/docs/linux/man/1-git-log/">git-log</a></code>(1), to be used for the todo list during an interactive rebase. The format will automatically have the long commit hash prepended to the format.</dd></dl>

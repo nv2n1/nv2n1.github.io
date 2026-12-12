@@ -44,7 +44,7 @@ description: "onnode – run commands on CTDB cluster nodes"
 <p> -v</p>
 <dl>
 <dd> Print node addresses even if only one node is specified. Normally, onnode prints informational node addresses when more than one node is specified.</dd></dl>
-<p> -h, &#8211;help</p>
+<p> -h, --help</p>
 <dl>
 <dd> Show a short usage guide.</dd></dl>
 <h2>NODES SPECIFICATION</h2>

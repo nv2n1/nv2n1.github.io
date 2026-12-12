@@ -11,8 +11,8 @@ description: "oggz-merge — Merge Ogg files together, interleaving pages in ord
 <p> oggz-merge &#8212; Merge Ogg files together, interleaving pages in order of presentation time.<br/>
 &nbsp;</p>
 <h2>SYNOPSIS</h2>
-<p> <code>oggz-merge</code> [-o <code>filename</code> | &#8211;output <code>filename</code> ] filename &#8230; </p>
-<p> <code>oggz-merge</code> [-h | &#8211;help ] [-v | &#8211;version ]</p>
+<p> <code>oggz-merge</code> [-o <code>filename</code> | --output <code>filename</code> ] filename &#8230; </p>
+<p> <code>oggz-merge</code> [-h | --help ] [-v | --version ]</p>
 <h2>Description</h2>
 <p> <code>oggz-merge</code> merges Ogg files together, interleaving pages in order of presentation time. It correctly interprets the granulepos timestamps of Ogg CELT, CMML, Dirac, FLAC, Kate, PCM, Speex, Theora and Vorbis bitstreams. Run <code><a href="/docs/linux/man/1-oggz-known-codecs/">oggz-known-codecs</a></code><code>(1)</code> for a full list of codecs known by the installed version of oggz.<br/>
 &nbsp; </p>
@@ -27,12 +27,12 @@ description: "oggz-merge — Merge Ogg files together, interleaving pages in ord
 &nbsp;</p>
 <h3>Miscellaneous options</h3>
 <dl>
-<dt>-o <code>filename</code>, &#8211;output <code>filename</code></dt>
+<dt>-o <code>filename</code>, --output <code>filename</code></dt>
 <dd> Write output to the specified <code>filename</code> instead of printing it to standard output.<br/>
 &nbsp;</dd>
-<dt>-h, &#8211;help</dt>
+<dt>-h, --help</dt>
 <dd> Display usage information and exit.</dd>
-<dt>-v, &#8211;version</dt>
+<dt>-v, --version</dt>
 <dd> Output version information and exit. </dd>
 </dl>
 <h2>EXAMPLES</h2>

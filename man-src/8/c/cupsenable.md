@@ -29,7 +29,7 @@ description: "cupsdisable, cupsenable – stop/start printers and classes"
 <dt><code>-r &quot;</code><i>reason</i><code>&quot;</code></dt>
 <dd>Sets the message associated with the stopped state. If no reason is specified then the message is set to &quot;Reason Unknown&quot;.</dd>
 <dt><code>--release</code></dt>
-<dd>Releases pending jobs for printing. Use after running <code>cupsdisable</code> with the <i>&#8211;hold</i> option to resume printing.</dd></dl>
+<dd>Releases pending jobs for printing. Use after running <code>cupsdisable</code> with the <i>--hold</i> option to resume printing.</dd></dl>
 <h2>Conforming To</h2>
 <p>Unlike the System V printing system, CUPS allows printer names to contain any printable character except SPACE, TAB, &quot;/&quot;, or &quot;#&quot;. Also, printer and class names are <i>not</i> case-sensitive. </p>
 <p> The System V versions of these commands are <code>disable</code> and <code>enable</code>, respectively. They have been renamed to avoid conflicts with the <code><a href="/docs/linux/man/1-bash/">bash</a></code>(1) build-in commands of the same names. </p>

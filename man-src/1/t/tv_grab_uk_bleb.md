@@ -10,10 +10,10 @@ description: "tv_grab_uk_bleb – Grab TV listings for the United Kingdom, from 
 
 <p> tv_grab_uk_bleb &#8211; Grab TV listings for the United Kingdom, from bleb.org </p>
 <h2>SYNOPSIS</h2>
-<p> tv_grab_uk_bleb &#8211;help </p>
-<p> tv_grab_uk_bleb [&#8211;config-file FILE] &#8211;configure [&#8211;gui OPTION] </p>
-<p> tv_grab_uk_bleb [&#8211;config-file FILE] [&#8211;output FILE] [&#8211;quiet]<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[&#8211;days N]&nbsp;[&#8211;offset N]</p>
+<p> tv_grab_uk_bleb --help </p>
+<p> tv_grab_uk_bleb [--config-file FILE] --configure [--gui OPTION] </p>
+<p> tv_grab_uk_bleb [--config-file FILE] [--output FILE] [--quiet]<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[--days N]&nbsp;[--offset N]</p>
 <h2>DESCRIPTION</h2>
 <p> Output TV and radio listings in XMLTV format for many stations available in Britain. The data comes from the bleb.org web site.</p>
 <h2>USAGE</h2>

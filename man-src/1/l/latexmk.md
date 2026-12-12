@@ -25,7 +25,7 @@ description: "latexmk – generate LaTeX document"
 <h2>LATEXMK OPTIONS AND ARGUMENTS ON COMMAND LINE</h2>
 <p> In general the command line to invoke <i>latexmk</i> has the form </p>
 <p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>latexmk [options] [file]</p>
-<p> All options can be introduced by single or double &quot;-&quot; characters, e.g., &quot;latexmk -help&quot; or &quot;latexmk &#8211;help&quot;. </p>
+<p> All options can be introduced by single or double &quot;-&quot; characters, e.g., &quot;latexmk -help&quot; or &quot;latexmk --help&quot;. </p>
 <p> <code>Note 1</code>: In the documentation, &#8216;<i>*latex</i>&#8216; means any of the supported engines, i.e., currently <i>latex</i>, <i>lualatex</i>, <i>pdflatex</i>, <i>xelatex</i>. Mention of a specific one of these normally refers that specific engines. Earlier versions of this documentation weren&#8217;t so consistent. Which of these is used to compile a document, depends on the configuration and the command line arguments. </p>
 <p> <code>Note 2</code>: <code>In addition to the options in the list below, </code><i>latexmk</i> recognizes almost all the options recognized by the <i>*latex</i> programs in their current TeXLive and MiKTeX implementations. Some of the options for these programs trigger special action or behavior by <i>latexmk</i>, in which case they have specific explanations in this document; in this case they may or may not be passed to *latex as well. </p>
 <p> Run <i>latexmk</i> with the <code>-showextraoptions</code> to get a list of the options that <i>latexmk</i> accepts and that are simply passed through to <i>*latex</i>. See also the explanation of the <code>-showextraoptions</code> option for more information. </p>
@@ -176,7 +176,7 @@ description: "latexmk – generate LaTeX document"
 <p> <i>Note: to set the </i>command<i> used when latex is specified, see the </i><code>-latex=&quot;COMMAND&quot;</code><i> option.</i> </p>
 <dt><code>-latex=COMMAND</code></dt>
 <dd> This sets the string specifying the command to run latex, and is typically used to add desired options. Since the string normally contains spaces, it should be quoted, e.g., </dd>
-<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;latexmk -latex=&quot;latex &#8211;shell-escape&nbsp;%O&nbsp;%S&quot;&nbsp;&nbsp;foo.tex </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;latexmk -latex=&quot;latex --shell-escape&nbsp;%O&nbsp;%S&quot;&nbsp;&nbsp;foo.tex </p>
 <p> The specification of the contents of the string are the same as for the <i>$latex</i> configuration variable. Depending on your operating system and the command-line shell you are using, you may need to change the single quotes to double quotes (or something else). </p>
 <p> <i>Note: This option when provided with the COMMAND argument only sets the command for invoking latex; it does not turn on the use of latex. That is done by other options or in an initialization file.</i> </p>
 <p> To set the command for running <i>pdflatex</i> (rather than the command for <i>latex</i>) see the <code>-pdflatex</code> option. </p>
@@ -258,7 +258,7 @@ description: "latexmk – generate LaTeX document"
 <p> <i>Note: to set the </i>command<i> used when pdflatex is specified, see the </i><code>-pdflatex=&quot;COMMAND&quot;</code><i> option.</i> </p>
 <dt><code>-pdflatex=COMMAND</code></dt>
 <dd> This sets the string specifying the command to run <i>pdflatex</i>, and is typically used to add desired options. Since the string normally contains spaces, it should be quoted, e.g., </dd>
-<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;latexmk -pdf -pdflatex=&quot;pdflatex &#8211;shell-escape&nbsp;%O&nbsp;%S&quot;&nbsp;&nbsp;foo.tex </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;latexmk -pdf -pdflatex=&quot;pdflatex --shell-escape&nbsp;%O&nbsp;%S&quot;&nbsp;&nbsp;foo.tex </p>
 <p> The specification of the contents of the string are the same as for the <i>$pdflatex</i> configuration variable. (The option <code>-pdflatex</code> in fact sets the variable <i>$pdflatex</i>.) Depending on your operating system and the command-line shell you are using, you may need to change the single quotes to double quotes (or something else). </p>
 <p> <i>Note: This option when provided with the COMMAND argument only sets the command for invoking pdflatex; it does not turn on the use of pdflatex. That is done by other options or in an initialization file.</i> </p>
 <p> To set the command for running <i>latex</i> (rather than the command for <i>pdflatex</i>) see the <code>-latex</code> option. </p>
@@ -375,7 +375,7 @@ description: "latexmk – generate LaTeX document"
 <dd> This sets the string specifying the command to run <i>xelatex</i>. It sets the variable <i>$xelatex</i>. </dd>
 <p> <i>Warning</i>: It is important to ensure that the <code>-no-pdf</code> is used when <i>xelatex</i> is invoked, since <i>latexmk</i> expects <i>xelatex</i> to produce an .xdv file, not a .pdf file. If you provide %O in the command specification, this will be done automatically. See the documentation for the <code>-pdfxe</code> option for why <i>latexmk</i> makes a .xdv file rather than a .pdf file when <i>xelatex</i> is used. </p>
 <p> An example of the use of the <code>-pdfxelatex</code> option: </p>
-<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;latexmk -pdfxe -pdfxelatex=&quot;xelatex &#8211;shell-escape&nbsp;%O&nbsp;%S&quot;&nbsp;&nbsp;foo.tex </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;latexmk -pdfxe -pdfxelatex=&quot;xelatex --shell-escape&nbsp;%O&nbsp;%S&quot;&nbsp;&nbsp;foo.tex </p>
 <p> <i>Note: This option when provided with the COMMAND argument only sets the command for invoking lualatex; it does not turn on the use of lualatex. That is done by other options or in an initialization file.</i> </p>
 </dl>
 <p> <code>Compatibility between options</code> </p>
@@ -467,7 +467,7 @@ description: "latexmk – generate LaTeX document"
 <h2>FORMAT OF COMMAND SPECIFICATIONS</h2>
 <p> Some of the variables set the commands that <i>latexmk</i> uses for carrying out its work, for example to generate a .dvi file from a .tex file or to view a postscript file. This section describes some important features of how the commands are specified. (Note that some of the possibilities listed here do not apply to the <i>$kpsewhich</i> variable; see its documentation.) </p>
 <p> <code>Placeholders</code>: Supposed you wanted <i>latexmk</i> to use the command elatex in place of the regular latex command, and suppose moreover that you wanted to give it the option &quot;&#8211;shell-escape&quot;. You could do this by the following setting: </p>
-<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;$latex&nbsp;=&nbsp;&#8216;elatex &#8211;shell-escape&nbsp;%O&nbsp;%S&#8217;; </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;$latex&nbsp;=&nbsp;&#8216;elatex --shell-escape&nbsp;%O&nbsp;%S&#8217;; </p>
 <p> The two items starting with the % character are placeholders. These are substituted by appropriate values before the command is run. Thus %S will be replaced by the source file that elatex will be applied to, and %O will be replaced by any options that <i>latexmk</i> has decided to use for this command. (E.g., if you used the <code>-silent</code> option in the invocation of <i>latexmk</i>, it results in the replacement of %O by &quot;-interaction=batchmode&quot;.) </p>
 <p> The available placeholders are:</p>
 <dl>
@@ -516,7 +516,7 @@ description: "latexmk – generate LaTeX document"
 <p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;$lpr&nbsp;&nbsp;=&nbsp;&#8216;NONE lpr&#8217;; </p>
 <p> This typically is used when an appropriate command does not exist on your system. The string after the &quot;NONE&quot; is effectively a comment. </p>
 <p> <code>Options to commands</code>: Setting the name of a command can be used not only for changing the name of the command called, but also to add options to command. Suppose you want <i>latexmk</i> to use latex with source specials enabled. Then you might use the following line in an initialization file: </p>
-<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;$latex&nbsp;=&nbsp;&#8216;latex &#8211;src-specials&nbsp;%O&nbsp;%S&#8217;; </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;$latex&nbsp;=&nbsp;&#8216;latex --src-specials&nbsp;%O&nbsp;%S&#8217;; </p>
 <p> <code>Running a subroutine instead of an external command</code>: Use a specification starting with &quot;internal&quot;, as in </p>
 <p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;$latex&nbsp;=&nbsp;&#8216;internal mylatex&nbsp;%O&nbsp;%S&#8217;;<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;sub mylatex&nbsp;{<br/>
@@ -528,10 +528,10 @@ description: "latexmk – generate LaTeX document"
 <p> <code>Advanced tricks</code>: Normally one specifies a single command for the commands invoked by <i>latexmk</i>. Naturally, if there is some complicated additional processing you need to do in your special situation, you can write a script (or batch file) to do the processing, and then configure <i>latexmk</i> to use your script in place of the standard program. </p>
 <p> You can also use a Perl subroutine instead of a script &#8212; see above. This is generally the most flexible and portable solution. </p>
 <p> It is also possible to configure <i>latexmk</i> to run multiple commands. For example, if when running <i>pdflatex</i> to generate a pdf file from a tex file you need to run another program after <i>pdflatex</i> to perform some extra processing, you could do something like: </p>
-<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;$pdflatex&nbsp;=&nbsp;&#8216;pdflatex &#8211;shell-escape&nbsp;%O&nbsp;%S;&nbsp;pst2pdf_for_latexmk&nbsp;%B&#8217;; </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;$pdflatex&nbsp;=&nbsp;&#8216;pdflatex --shell-escape&nbsp;%O&nbsp;%S;&nbsp;pst2pdf_for_latexmk&nbsp;%B&#8217;; </p>
 <p> This definition assumes you are using a UNIX-like system (which includes Linux and OS-X), so that the two commands to be run are separated by the semicolon in the middle of the string. </p>
 <p> If you are using MS-Windows, you would replace the above line by </p>
-<p>&nbsp;&nbsp;&nbsp;$pdflatex&nbsp;=&nbsp;&#8216;cmd&nbsp;/c pdflatex &#8211;shell-escape&nbsp;%O&nbsp;%S&#8217;<br/>
+<p>&nbsp;&nbsp;&nbsp;$pdflatex&nbsp;=&nbsp;&#8216;cmd&nbsp;/c pdflatex --shell-escape&nbsp;%O&nbsp;%S&#8217;<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;.&nbsp;&#8216;&amp;&amp;&nbsp;pst2pdf_for_latexmk&nbsp;%B&#8217;; </p>
 <p> Here, the UNIX command separator ; is replaced by &amp;&amp;. In addition, there is a problem that some versions of <i>Perl</i> on MS-Windows do not obey the command separator; this problem is overcome by explicitly invoking the MS-Windows command-line processor <i>cmd.exe</i>. </p>
 <h2>LIST OF CONFIGURATION VARIABLES USABLE IN INITIALIZATION FILES</h2>
@@ -631,11 +631,11 @@ description: "latexmk – generate LaTeX document"
 <p> The commands are executed at the following points: <i>$compiling_cmd</i> at the start of compilation, <i>$success_cmd</i> at the end of a completely successful compilation, <i>$failure_cmd</i> at the end of an unsuccessful compilation, <i>$warning_cmd</i> at the of an otherwise successful compilation that gives warnings about undefined citations or references or about multiply defined references. If any of above variables is undefined or blank (the default situation), then the corresponding command is not executed. </p>
 <p> However, when <i>$warning_cmd</i> is not set, then in the case of a compilation with warnings about references or citations, but with no other error, one or other of <i>$success_cmd</i> or <i>$failure_cmd</i> is used (if it is set) according to the setting of <i>$warnings_as_errors</i>. </p>
 <p> An example of a simple setting of these variables is as follows </p>
-<p>&nbsp;&nbsp;&nbsp;&nbsp;$compiling_cmd&nbsp;=&nbsp;&quot;xdotool search &#8211;name&nbsp;\&quot;%D\&quot;&nbsp;set_window &#8211;name&nbsp;\&quot;%D compiling\&quot;&quot;;<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;$success_cmd&nbsp;&nbsp;&nbsp;=&nbsp;&quot;xdotool search &#8211;name&nbsp;\&quot;%D\&quot;&nbsp;set_window &#8211;name&nbsp;\&quot;%D OK\&quot;&quot;;<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;$warning_cmd&nbsp;&nbsp;&nbsp;=&nbsp;&quot;xdotool search &#8211;name&nbsp;\&quot;%D\&quot;&nbsp;&quot;.<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;set_window &#8211;name&nbsp;\&quot;%D CITE/REF ISSUE\&quot;&quot;;<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;$failure_cmd&nbsp;&nbsp;&nbsp;=&nbsp;&quot;xdotool search &#8211;name&nbsp;\&quot;%D\&quot;&nbsp;set_window &#8211;name&nbsp;\&quot;%D FAILURE\&quot;&quot;; </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;$compiling_cmd&nbsp;=&nbsp;&quot;xdotool search --name&nbsp;\&quot;%D\&quot;&nbsp;set_window --name&nbsp;\&quot;%D compiling\&quot;&quot;;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;$success_cmd&nbsp;&nbsp;&nbsp;=&nbsp;&quot;xdotool search --name&nbsp;\&quot;%D\&quot;&nbsp;set_window --name&nbsp;\&quot;%D OK\&quot;&quot;;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;$warning_cmd&nbsp;&nbsp;&nbsp;=&nbsp;&quot;xdotool search --name&nbsp;\&quot;%D\&quot;&nbsp;&quot;.<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;set_window --name&nbsp;\&quot;%D CITE/REF ISSUE\&quot;&quot;;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;$failure_cmd&nbsp;&nbsp;&nbsp;=&nbsp;&quot;xdotool search --name&nbsp;\&quot;%D\&quot;&nbsp;set_window --name&nbsp;\&quot;%D FAILURE\&quot;&quot;; </p>
 <p> These assume that the program <i>xdotool</i> is installed, that the previewer is using an X-Window system for display, and that the title of the window contains the name of the displayed file, as it normally does. When the commands are executed, the placeholder string %D is replaced by the name of the destination file, which is the previewed file. The above commands result in an appropriate string being appended to the filename in the window title: &quot; compiling&quot;, &quot; OK&quot;, or &quot; FAILURE&quot;. </p>
 <p> Other placeholders that can be used are %S, %T, and %R, with %S and %T normally being identical. These can be useful for a command changing the title of the edit window. The visual indication in a window title can useful, since the user does not have to keep shifting attention to the (possibly hidden) compilation window to know the status of the compilation. </p>
 <p> More complicated situations can best be handled by defining a Perl subroutine to invoke the necessary commands, and using the &quot;internal&quot; keyword in the definitions to get the subroutine to be invoked. (See the section &quot;Format of Command Specifications&quot; for how to do this.) </p>
@@ -759,7 +759,7 @@ description: "latexmk – generate LaTeX document"
 <dd> If nonzero, run in landscape mode, using the landscape mode previewers and dvi to postscript converters. Equivalent to the <code>-l</code> option. Normally not needed with current previewers.</dd>
 <dt><code>$latex [latex %O %S]</code></dt>
 <dd> Specifies the command line for the LaTeX processing program. Note that as with other programs, you can use this variable not just to change the name of the program used, but also specify options to the program. E.g., </dd>
-<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>$latex = &quot;latex &#8211;src-specials %O %S&quot;;</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>$latex = &quot;latex --src-specials %O %S&quot;;</p>
 <p> To do a coordinated setting of all of <i>$latex</i>, <i>$pdflatex</i>, <i>$lualatex</i>, and <i>$xelatex</i>, see the section &quot;Advanced Configuration&quot;. </p>
 <dt><code>%latex_input_extensions</code></dt>
 <dd> This variable specifies the extensions tried by <i>latexmk</i> when it finds that a LaTeX run resulted in an error that a file has not been found, and the file is given without an extension. This typically happens when LaTeX commands of the form \input{file} or \includegraphics{figure}, when the relevant source file does not exist. </dd>
@@ -823,7 +823,7 @@ description: "latexmk – generate LaTeX document"
 <dt><code>$pdflatex [pdflatex %O %S]</code></dt>
 <dd> Specifies the command line for the LaTeX processing program in a version that makes a pdf file instead of a dvi file. </dd>
 <p> An example use of this variable is to add certain options to the command line for the program, e.g., </p>
-<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;$pdflatex&nbsp;=&nbsp;&quot;pdflatex &#8211;shell-escape&nbsp;%O&nbsp;%S&quot;; </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;$pdflatex&nbsp;=&nbsp;&quot;pdflatex --shell-escape&nbsp;%O&nbsp;%S&quot;; </p>
 <p> (In some earlier versions of <i>latexmk</i>, you needed to use an assignment to <i>$pdflatex</i> to allow the use of <i>lualatex</i> or <i>xelatex</i> instead of <i>pdflatex</i>. There are now separate configuration variables for the use of <i>lualatex</i> or <i>xelatex</i>. See <i>$lualatex</i> and <i>$xelatex</i>.) </p>
 <p> To do a coordinated setting of all of <i>$latex</i>, <i>$pdflatex</i>, <i>$lualatex</i>, and <i>$xelatex</i>, see the section &quot;Advanced Configuration&quot;.</p>
 <dt><code>%pdflatex_input_extensions</code></dt>
@@ -1092,7 +1092,7 @@ ewindex{special}{ndx}{nnd}{Special index}&quot; you will need to get <i>latexmk<
 <p> This results in <i>$latex = &#8216;latex %O %P&#8217;</i>, and similarly for <i>$pdflatex</i>, <i>$lualatex</i>, and <i>$xelatex</i>. Note the ampersand in the invocation; this indicates to Perl that a subroutine is being called. </p>
 <p>&nbsp;&nbsp;set_tex_cmds(&nbsp;CMD_SPEC&nbsp;); </p>
 <p> Here CMD_SPEC is the command line without the program name. This results in <i>$latex = &#8216;CMD_SPEC&#8217;</i>, and similarly for <i>$pdflatex</i>, <i>$lualatex</i>, and <i>$xelatex</i>. An example would be </p>
-<p>&nbsp;&nbsp;set_tex_cmds(&nbsp;&#8216;&#8211;interaction=batchmode&nbsp;%O&nbsp;%S&#8217;&nbsp;); </p>
+<p>&nbsp;&nbsp;set_tex_cmds(&nbsp;&#8216;--interaction=batchmode&nbsp;%O&nbsp;%S&#8217;&nbsp;); </p>
 <h3>Advanced configuration: Using <i>latexmk</i><code> with </code><i>make</i></h3>
 <p> This section is targeted only at advanced users who use the <i>make</i> program for complex projects, as for software development, with the dependencies specified by a Makefile. </p>
 <p> Now the basic task of <i>latexmk</i> is to run the appropriate programs to make a viewable version of a LaTeX document. However, the usual <i>make</i> program is not suited to this purpose for at least two reasons. First is that the use of LaTeX involves circular dependencies (e.g., via .aux files), and these cannot be handled by the standard <i>make</i> program. Second is that in a large document the set of source files can change quite frequently, particularly with included graphics files; in this situation keeping a Makefile manually updated is inappropriate and error-prone, especially when the dependencies can be determined automatically. <i>Latexmk</i> solves both of these problems robustly. </p>

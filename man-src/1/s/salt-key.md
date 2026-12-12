@@ -78,11 +78,11 @@ salt-key [ options ]
 <dt><code>-L, --list-all</code></dt>
 <dd> List all public keys. (Deprecated: use <code>--list all</code>)</dd>
 <dt><code>-a ACCEPT, --accept=ACCEPT</code></dt>
-<dd> Accept the specified public key (use &#8211;include-all to match rejected keys in addition to pending keys). Globs are supported.</dd>
+<dd> Accept the specified public key (use --include-all to match rejected keys in addition to pending keys). Globs are supported.</dd>
 <dt><code>-A, --accept-all</code></dt>
 <dd> Accepts all pending keys.</dd>
 <dt><code>-r REJECT, --reject=REJECT</code></dt>
-<dd> Reject the specified public key (use &#8211;include-all to match accepted keys in addition to pending keys). Globs are supported.</dd>
+<dd> Reject the specified public key (use --include-all to match accepted keys in addition to pending keys). Globs are supported.</dd>
 <dt><code>-R, --reject-all</code></dt>
 <dd> Rejects all pending keys.</dd>
 <dt><code>--include-all</code></dt>
@@ -106,9 +106,9 @@ salt-key [ options ]
 <dt><code>--gen-keys-dir=GEN_KEYS_DIR</code></dt>
 <dd> Set the directory to save the generated keypair. Only works with &#8216;gen_keys_dir&#8217; option; default is the current directory.</dd>
 <dt><code>--keysize=KEYSIZE</code></dt>
-<dd> Set the keysize for the generated key, only works with the &#8216;&#8211;gen-keys&#8217; option, the key size must be 2048 or higher, otherwise it will be rounded up to 2048. The default is 2048.</dd>
+<dd> Set the keysize for the generated key, only works with the &#8216;--gen-keys&#8217; option, the key size must be 2048 or higher, otherwise it will be rounded up to 2048. The default is 2048.</dd>
 <dt><code>--gen-signature</code></dt>
-<dd> Create a signature file of the masters public-key named master_pubkey_signature. The signature can be send to a minion in the masters auth-reply and enables the minion to verify the masters public-key cryptographically. This requires a new signing-key- pair which can be auto-created with the &#8211;auto-create parameter.</dd>
+<dd> Create a signature file of the masters public-key named master_pubkey_signature. The signature can be send to a minion in the masters auth-reply and enables the minion to verify the masters public-key cryptographically. This requires a new signing-key- pair which can be auto-created with the --auto-create parameter.</dd>
 <dt><code>--priv=PRIV</code></dt>
 <dd> The private-key file to create a signature with</dd>
 <dt><code>--signature-path=SIGNATURE_PATH</code></dt>

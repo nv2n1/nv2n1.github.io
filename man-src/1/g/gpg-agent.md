@@ -55,7 +55,7 @@ export GPG_TTY
 <p> As an alternative you may create a new process as a child of gpg-agent: <code>gpg-agent --daemon /bin/sh</code>. This way you get a new shell with the environment setup properly; after you exit from this shell, gpg-agent terminates within a few seconds. </p>
 <dt><code>--supervised</code></dt>
 <dd> Run in the foreground, sending logs by default to stderr, and listening on provided file descriptors, which must already be bound to listening sockets. This command is useful when running under systemd or other similar process supervision schemes. This option is not supported on Windows. </dd>
-<p> In &#8211;supervised mode, different file descriptors can be provided for use as different socket types (e.g. ssh, extra) as long as they are identified in the environment variable <code>LISTEN_FDNAMES</code> (see <a href="/docs/linux/man/3-sd_listen_fds/">sd_listen_fds</a>(3) on some Linux distributions for more information on this convention).</dl>
+<p> In --supervised mode, different file descriptors can be provided for use as different socket types (e.g. ssh, extra) as long as they are identified in the environment variable <code>LISTEN_FDNAMES</code> (see <a href="/docs/linux/man/3-sd_listen_fds/">sd_listen_fds</a>(3) on some Linux distributions for more information on this convention).</dl>
 <h2>OPTIONS</h2>
 <p> Options may either be used on the command line or, after stripping off the two leading dashes, in the configuration file. </p>
 <dl>
@@ -259,7 +259,7 @@ then export SSH_AUTH_SOCK = "$(gpgconf --list-dirs agent-ssh-socket)" fi
 </code></pre>
 </dd></dl>
 <h2>FILES</h2>
-<p> There are a few configuration files needed for the operation of the agent. By default they may all be found in the current home directory (see: [option &#8211;homedir]). </p>
+<p> There are a few configuration files needed for the operation of the agent. By default they may all be found in the current home directory (see: [option --homedir]). </p>
 <dl>
 <dt><code>gpg-agent.conf</code></dt>
 <dd>
@@ -268,7 +268,7 @@ then export SSH_AUTH_SOCK = "$(gpgconf --list-dirs agent-ssh-socket)" fi
 &nbsp;&nbsp;two dashes may not be entered and the option may not be abbreviated.<br/>
 &nbsp;&nbsp;This file is also read after a&nbsp;<code>SIGHUP</code>&nbsp;however only a few<br/>
 &nbsp;&nbsp;options will actually have an effect.&nbsp;&nbsp;This default name may be<br/>
-&nbsp;&nbsp;changed on the command line&nbsp;(see:&nbsp;[option &#8211;options]).<br/>
+&nbsp;&nbsp;changed on the command line&nbsp;(see:&nbsp;[option --options]).<br/>
 &nbsp;&nbsp;You should backup this file. </dd>
 <dt><code>trustlist.txt</code></dt>
 <dd>

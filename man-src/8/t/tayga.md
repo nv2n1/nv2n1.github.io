@@ -15,7 +15,7 @@ description: "tayga – stateless NAT64 daemon"
 <h2>Invocation</h2>
 <p>Without the <code>--mktun</code> or <code>--rmtun</code> options, the `tayga` executable runs as a daemon, translating packets as described above. </p>
 <p> The <code>--mktun</code> and <code>--rmtun</code> options instruct TAYGA to create or destroy, respectively, its configured TUN device as a &quot;persistent&quot; interface and then immediately exit. </p>
-<p> Persistent TUN devices remain present on the host system even when TAYGA is not running. This allows host-side network parameters and firewall rules to be configured prior to commencement of packet translation. This may simplify network configuration on the host; for example, systems which use a Debian-style /etc/network/interfaces file may configure TAYGA&#8217;s TUN device at boot by running `tayga &#8211;mktun` as a &quot;pre-up&quot; command and then configuring the TUN device as any other network interface.</p>
+<p> Persistent TUN devices remain present on the host system even when TAYGA is not running. This allows host-side network parameters and firewall rules to be configured prior to commencement of packet translation. This may simplify network configuration on the host; for example, systems which use a Debian-style /etc/network/interfaces file may configure TAYGA&#8217;s TUN device at boot by running `tayga --mktun` as a &quot;pre-up&quot; command and then configuring the TUN device as any other network interface.</p>
 <h2>Options</h2>
 <dl>
 <dt><code>-c </code><i>configfile</i><code> | --config </code><i>configfile</i></dt>

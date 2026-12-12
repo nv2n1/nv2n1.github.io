@@ -28,7 +28,7 @@ description: "ibus-table-createdb – create ibus-table database from table sour
 <dt><code>-o --no-create-index </code></dt>
 <dd> Do not create an index for a database (Only for distribution purposes, a normal user should not use this flag!)</dd>
 <dt><code>-i --create-index-only </code></dt>
-<dd> Only create an index for an existing database. Specifying the file name of the binary database with the -n or &#8211;name option is required when this option is used.</dd>
+<dd> Only create an index for an existing database. Specifying the file name of the binary database with the -n or --name option is required when this option is used.</dd>
 <dt><code>-d --debug </code></dt>
 <dd> Print extra debug messages.</dd></dl>
 <h2>EXAMPLES</h2>

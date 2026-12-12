@@ -10,7 +10,7 @@ description: "tv_split – Split XMLTV listings into separate files by date and 
 
 <p> tv_split &#8211; Split XMLTV listings into separate files by date and channel. </p>
 <h2>SYNOPSIS</h2>
-<p> tv_split &#8211;output TEMPLATE [FILE&#8230;]</p>
+<p> tv_split --output TEMPLATE [FILE&#8230;]</p>
 <h2>DESCRIPTION</h2>
 <p> Read XMLTV listings and split them into some number of output files. The output file chosen for each programme is given by substitutions on the filename template supplied. You can split listings by time and by channel. </p>
 <p> The TEMPLATE is a filename but substitutions are applied: first <tt>%channel</tt> is replaced with the id of a programme&#8217;s channel, and then Date::Manip substitutions (which broadly follow <i><a href="/docs/linux/man/1-date/">date</a></i>(1)) are applied based on the start time of each programme. In this way each programme is written to a particular output file. When an output file is created it will also contain all the channel elements from the input. </p>

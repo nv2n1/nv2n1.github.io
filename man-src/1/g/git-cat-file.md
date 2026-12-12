@@ -35,34 +35,34 @@ git cat - file(-t[--allow - unknown - type] | -s[--allow - unknown - type] | -e 
 <p> &lt;type&gt;</p>
 <dl>
 <dd> Typically this matches the real type of <code>&lt;object&gt;</code> but asking for a type that can trivially be dereferenced from the given <code>&lt;object&gt;</code> is also permitted. An example is to ask for a &quot;tree&quot; with <code>&lt;object&gt;</code> being a commit object that contains it, or to ask for a &quot;blob&quot; with <code>&lt;object&gt;</code> being a tag object that points at it.</dd></dl>
-<p> &#8211;textconv</p>
+<p> --textconv</p>
 <dl>
 <dd> Show the content as transformed by a textconv filter. In this case, <code>&lt;object&gt;</code> has to be of the form <code>&lt;tree-ish&gt;:&lt;path&gt;</code>, or <code>:&lt;path&gt;</code> in order to apply the filter to the content recorded in the index at <code>&lt;path&gt;</code>.</dd></dl>
-<p> &#8211;filters</p>
+<p> --filters</p>
 <dl>
 <dd> Show the content as converted by the filters configured in the current working tree for the given <code>&lt;path&gt;</code> (i.e. smudge filters, end-of-line conversion, etc). In this case, <code>&lt;object&gt;</code> has to be of the form <code>&lt;tree-ish&gt;:&lt;path&gt;</code>, or <code>:&lt;path&gt;</code>.</dd></dl>
-<p> &#8211;path=&lt;path&gt;</p>
+<p> --path=&lt;path&gt;</p>
 <dl>
 <dd> For use with <code>--textconv</code> or <code>--filters</code>, to allow specifying an object name and a path separately, e.g. when it is difficult to figure out the revision from which the blob came.</dd></dl>
-<p> &#8211;batch, &#8211;batch=&lt;format&gt;</p>
+<p> --batch, --batch=&lt;format&gt;</p>
 <dl>
 <dd> Print object information and contents for each object provided on stdin. May not be combined with any other options or arguments except <code>--textconv</code> or <code>--filters</code>, in which case the input lines also need to specify the path, separated by whitespace. See the section <code>BATCH OUTPUT</code> below for details.</dd></dl>
-<p> &#8211;batch-check, &#8211;batch-check=&lt;format&gt;</p>
+<p> --batch-check, --batch-check=&lt;format&gt;</p>
 <dl>
 <dd> Print object information for each object provided on stdin. May not be combined with any other options or arguments except <code>--textconv</code> or <code>--filters</code>, in which case the input lines also need to specify the path, separated by whitespace. See the section <code>BATCH OUTPUT</code> below for details.</dd></dl>
-<p> &#8211;batch-all-objects</p>
+<p> --batch-all-objects</p>
 <dl>
 <dd> Instead of reading a list of objects on stdin, perform the requested batch operation on all objects in the repository and any alternate object stores (not just reachable objects). Requires <code>--batch</code> or <code>--batch-check</code> be specified. By default, the objects are visited in order sorted by their hashes; see also <code>--unordered</code> below. Objects are presented as-is, without respecting the &quot;replace&quot; mechanism of <code><a href="/docs/linux/man/1-git-replace/">git-replace</a></code>(1).</dd></dl>
-<p> &#8211;buffer</p>
+<p> --buffer</p>
 <dl>
 <dd> Normally batch output is flushed after each object is output, so that a process can interactively read and write from <code>cat-file</code>. With this option, the output uses normal stdio buffering; this is much more efficient when invoking <code>--batch-check</code> on a large number of objects.</dd></dl>
-<p> &#8211;unordered</p>
+<p> --unordered</p>
 <dl>
 <dd> When <code>--batch-all-objects</code> is in use, visit objects in an order which may be more efficient for accessing the object contents than hash order. The exact details of the order are unspecified, but if you do not require a specific order, this should generally result in faster output, especially with <code>--batch</code>. Note that <code>cat-file</code> will still show each object only once, even if it is stored multiple times in the repository.</dd></dl>
-<p> &#8211;allow-unknown-type</p>
+<p> --allow-unknown-type</p>
 <dl>
 <dd> Allow <code>-s</code> or <code>-t</code> to query broken/corrupt objects of unknown type.</dd></dl>
-<p> &#8211;follow-symlinks</p>
+<p> --follow-symlinks</p>
 <dl>
 <dd> With <code>--batch</code> or <code>--batch-check</code>, follow symlinks inside the repository when requesting objects with extended SHA-1 expressions of the form tree-ish:path-in-tree. Instead of providing output about the link itself, provide output about the linked-to object. If a symlink points outside the tree-ish (e.g. a link to <code>/foo</code> or a root-level link to <code>../foo</code>), the portion of the link which is outside the tree will be printed. </dd>
 <p> This option does not (currently) work correctly when an object in the index is specified (e.g. <code>:link</code> instead of <code>HEAD:link</code>) rather than one in the tree. </p>

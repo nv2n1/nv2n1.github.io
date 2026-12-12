@@ -77,7 +77,7 @@ description: "gdal_utilities – GDAL Utilities The following utility programs a
 <dl>
 <dt><code>-co</code> <i>NAME=VALUE</i></dt>
 <dd> Many formats have one or more optional creation options that can be used to control particulars about the file created. For instance, the GeoTIFF driver supports creation options to control compression, and whether the file should be tiled.</dd></dl>
-<p> The creation options available vary by format driver, and some simple formats have no creation options at all. A list of options supported for a format can be listed with the &#8216;&#8211;format &lt;format&gt;&#8217; commandline option but the web page for the format is the definitive source of information on driver creation options. </p>
+<p> The creation options available vary by format driver, and some simple formats have no creation options at all. A list of options supported for a format can be listed with the &#8216;--format &lt;format&gt;&#8217; commandline option but the web page for the format is the definitive source of information on driver creation options. </p>
 <dl>
 <dt><code>-a_srs</code> <i>SRS</i></dt>
 <dd> Several utilities, (gdal_translate and gdalwarp) include the ability to specify coordinate systems with commandline options like <code>-a_srs</code> (assign SRS to output), <code>-s_srs</code> (source SRS) and <code>-t_srs</code> (target SRS).</dd></dl>

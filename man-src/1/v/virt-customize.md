@@ -29,7 +29,7 @@ virt - customize[-a disk.img[-a disk.img...] | -d domname][--attach ISOFILE][--a
 <dt><code>-a</code> file</dt>
 <dt><code>--add</code> file</dt>
 <dd> Add <i>file</i> which should be a disk image from a virtual machine. </dd>
-<p> The format of the disk image is auto-detected. To override this and force a particular format use the <i>&#8211;format</i> option.</p>
+<p> The format of the disk image is auto-detected. To override this and force a particular format use the <i>--format</i> option.</p>
 <dt><code>-a</code> URI</dt>
 <dt><code>--add</code> URI</dt>
 <dd> Add a remote disk. The URI format is compatible with guestfish. See &#8220;ADDING REMOTE STORAGE&#8221; in <i><a href="/docs/linux/man/1-guestfish/">guestfish</a></i>(1).</dd>
@@ -40,9 +40,9 @@ virt - customize[-a disk.img[-a disk.img...] | -d domname][--attach ISOFILE][--a
  mkdir /tmp/mount
  mount LABEL=EXTRA /tmp/mount
 </pre>
-<p> You can have multiple <i>&#8211;attach</i> options, and the format can be any disk format (not just an ISO).</p>
+<p> You can have multiple <i>--attach</i> options, and the format can be any disk format (not just an ISO).</p>
 <dt><code>--attach-format</code> FORMAT</dt>
-<dd> Specify the disk format for the next <i>&#8211;attach</i> option. The <tt>&quot;FORMAT&quot;</tt> is usually <tt>&quot;raw&quot;</tt> or <tt>&quot;qcow2&quot;</tt>. Use <tt>&quot;raw&quot;</tt> for ISOs.</dd>
+<dd> Specify the disk format for the next <i>--attach</i> option. The <tt>&quot;FORMAT&quot;</tt> is usually <tt>&quot;raw&quot;</tt> or <tt>&quot;qcow2&quot;</tt>. Use <tt>&quot;raw&quot;</tt> for ISOs.</dd>
 <dt><code>--colors</code></dt>
 <dt><code>--colours</code></dt>
 <dd> Use ANSI colour sequences to colourize messages. This is the default when the output is a tty. If the output of the program is redirected to a file, ANSI colour sequences are disabled unless you use this option.</dd>
@@ -58,7 +58,7 @@ virt - customize[-a disk.img[-a disk.img...] | -d domname][--attach ISOFILE][--a
 <dd> Perform a read-only &#8220;dry run&#8221; on the guest. This runs the sysprep operation, but throws away any changes to the disk at the end.</dd>
 <dt><code>--format</code> raw|qcow2|..</dt>
 <dt><code>--format</code> auto</dt>
-<dd> The default for the <i>-a</i> option is to auto-detect the format of the disk image. Using this forces the disk format for <i>-a</i> options which follow on the command line. Using <i>&#8211;format auto</i> switches back to auto-detection for subsequent <i>-a</i> options. </dd>
+<dd> The default for the <i>-a</i> option is to auto-detect the format of the disk image. Using this forces the disk format for <i>-a</i> options which follow on the command line. Using <i>--format auto</i> switches back to auto-detection for subsequent <i>-a</i> options. </dd>
 <p> For example: </p>
 <pre>
  virt-customize --format raw -a disk.img
@@ -71,7 +71,7 @@ virt - customize[-a disk.img[-a disk.img...] | -d domname][--attach ISOFILE][--a
 <p> If you have untrusted raw-format guest disk images, you should use this option to specify the disk format. This avoids a possible security problem with malicious guests (CVE-2010-3851).</p>
 <dt><code>-m</code> MB</dt>
 <dt><code>--memsize</code> MB</dt>
-<dd> Change the amount of memory allocated to <i>&#8211;run</i> scripts. Increase this if you find that <i>&#8211;run</i> scripts or the <i>&#8211;install</i> option are running out of memory. </dd>
+<dd> Change the amount of memory allocated to <i>--run</i> scripts. Increase this if you find that <i>--run</i> scripts or the <i>--install</i> option are running out of memory. </dd>
 <p> The default can be found with this command: </p>
 <pre>
  guestfish get-memsize
@@ -79,11 +79,11 @@ virt - customize[-a disk.img[-a disk.img...] | -d domname][--attach ISOFILE][--a
 <dt><code>--network</code></dt>
 <dt><code>--no-network</code></dt>
 <dd> Enable or disable network access from the guest during the installation. </dd>
-<p> Enabled is the default. Use <i>&#8211;no-network</i> to disable access. </p>
+<p> Enabled is the default. Use <i>--no-network</i> to disable access. </p>
 <p> The network only allows outgoing connections and has other minor limitations. See &#8220;NETWORK&#8221; in <i><a href="/docs/linux/man/1-virt-rescue/">virt-rescue</a></i>(1). </p>
-<p> If you use <i>&#8211;no-network</i> then certain other options such as <i>&#8211;install</i> will not work. </p>
+<p> If you use <i>--no-network</i> then certain other options such as <i>--install</i> will not work. </p>
 <p> This does not affect whether the guest can access the network once it has been booted, because that is controlled by your hypervisor or cloud environment and has nothing to do with virt-customize. </p>
-<p> Generally speaking you should <i>not</i> use <i>&#8211;no-network</i>. But here are some reasons why you might want to:</p>
+<p> Generally speaking you should <i>not</i> use <i>--no-network</i>. But here are some reasons why you might want to:</p>
 <dl>
 <dl>
 <dt>1.</dt>
@@ -102,7 +102,7 @@ virt - customize[-a disk.img[-a disk.img...] | -d domname][--attach ISOFILE][--a
 <dd> Don&#8217;t print log messages. </dd>
 <p> To enable detailed logging of individual file operations, use <i>-x</i>.</p>
 <dt><code>--smp</code> N</dt>
-<dd> Enable N ≥ 2 virtual CPUs for <i>&#8211;run</i> scripts to use.</dd>
+<dd> Enable N ≥ 2 virtual CPUs for <i>--run</i> scripts to use.</dd>
 <dt><code>-v</code></dt>
 <dt><code>--verbose</code></dt>
 <dd> Enable verbose messages for debugging.</dd>
@@ -129,7 +129,7 @@ virt - customize[-a disk.img[-a disk.img...] | -d domname][--attach ISOFILE][--a
  edit /some/file:\
    s/^OPT=.*/OPT=ok/
 </pre>
-<p> The commands are handled in the same order as they are in the file, as if they were specified as <i>&#8211;delete /some/file</i> on the command line.</p>
+<p> The commands are handled in the same order as they are in the file, as if they were specified as <i>--delete /some/file</i> on the command line.</p>
 <dt><code>--copy</code> SOURCE:DEST</dt>
 <dd> Copy files or directories recursively inside the guest. </dd>
 <p> Wildcards cannot be used.</p>
@@ -142,7 +142,7 @@ virt - customize[-a disk.img[-a disk.img...] | -d domname][--attach ISOFILE][--a
 <pre>
  virt-customize --delete '/var/log/*.log'.
 </pre>
-<p> See also: <i>&#8211;upload</i>, <i>&#8211;scrub</i>.</p>
+<p> See also: <i>--upload</i>, <i>--scrub</i>.</p>
 <dt><code>--edit</code> FILE:EXPR</dt>
 <dd> Edit <tt>&quot;FILE&quot;</tt> using the Perl expression <tt>&quot;EXPR&quot;</tt>. </dd>
 <p> Be careful to properly quote the expression to prevent it from being altered by the shell. </p>
@@ -151,15 +151,15 @@ virt - customize[-a disk.img[-a disk.img...] | -d domname][--attach ISOFILE][--a
 <dt><code>--firstboot</code> SCRIPT</dt>
 <dd> Install <tt>&quot;SCRIPT&quot;</tt> inside the guest, so that when the guest first boots up, the script runs (as root, late in the boot process). </dd>
 <p> The script is automatically chmod +x after installation in the guest. </p>
-<p> The alternative version <i>&#8211;firstboot-command</i> is the same, but it conveniently wraps the command up in a single line script for you. </p>
-<p> You can have multiple <i>&#8211;firstboot</i> options. They run in the same order that they appear on the command line. </p>
+<p> The alternative version <i>--firstboot-command</i> is the same, but it conveniently wraps the command up in a single line script for you. </p>
+<p> You can have multiple <i>--firstboot</i> options. They run in the same order that they appear on the command line. </p>
 <p> Please take a look at &#8220;FIRST BOOT SCRIPTS&#8221; in <i><a href="/docs/linux/man/1-virt-builder/">virt-builder</a></i>(1) for more information and caveats about the first boot scripts. </p>
-<p> See also <i>&#8211;run</i>.</p>
+<p> See also <i>--run</i>.</p>
 <dt><code>--firstboot-command</code> &#8216;CMD+ARGS&#8216;</dt>
 <dd> Run command (and arguments) inside the guest when the guest first boots up (as root, late in the boot process). </dd>
-<p> You can have multiple <i>&#8211;firstboot</i> options. They run in the same order that they appear on the command line. </p>
+<p> You can have multiple <i>--firstboot</i> options. They run in the same order that they appear on the command line. </p>
 <p> Please take a look at &#8220;FIRST BOOT SCRIPTS&#8221; in <i><a href="/docs/linux/man/1-virt-builder/">virt-builder</a></i>(1) for more information and caveats about the first boot scripts. </p>
-<p> See also <i>&#8211;run</i>.</p>
+<p> See also <i>--run</i>.</p>
 <dt><code>--firstboot-install</code> PKG,PKG..</dt>
 <dd> Install the named packages (a comma-separated list). These are installed when the guest first boots using the guest&#8217;s package manager (eg. apt, yum, etc.) and the guest&#8217;s network connection. </dd>
 <p> For an overview on the different ways to install packages, see &#8220;INSTALLING PACKAGES&#8221; in <i><a href="/docs/linux/man/1-virt-builder/">virt-builder</a></i>(1).</p>
@@ -168,7 +168,7 @@ virt - customize[-a disk.img[-a disk.img...] | -d domname][--attach ISOFILE][--a
 <dt><code>--install</code> PKG,PKG..</dt>
 <dd> Install the named packages (a comma-separated list). These are installed during the image build using the guest&#8217;s package manager (eg. apt, yum, etc.) and the host&#8217;s network connection. </dd>
 <p> For an overview on the different ways to install packages, see &#8220;INSTALLING PACKAGES&#8221; in <i><a href="/docs/linux/man/1-virt-builder/">virt-builder</a></i>(1). </p>
-<p> See also <i>&#8211;update</i>, <i>&#8211;uninstall</i>.</p>
+<p> See also <i>--update</i>, <i>--uninstall</i>.</p>
 <dt><code>--link</code> TARGET:LINK[:LINK..]</dt>
 <dd> Create symbolic link(s) in the guest, starting at <tt>&quot;LINK&quot;</tt> and pointing at <tt>&quot;TARGET&quot;</tt>.</dd>
 <dt><code>--mkdir</code> DIR</dt>
@@ -188,24 +188,24 @@ virt - customize[-a disk.img[-a disk.img...] | -d domname][--attach ISOFILE][--a
 <p> <tt>&quot;sha256&quot;</tt> and <tt>&quot;sha512&quot;</tt> require glibc ≥ 2.7 (check <i><a href="/docs/linux/man/3-crypt/">crypt</a></i>(3) inside the guest). </p>
 <p> <tt>&quot;md5&quot;</tt> will work with relatively old Linux guests (eg. RHEL 3), but is not secure against modern attacks. </p>
 <p> The default is <tt>&quot;sha512&quot;</tt> unless libguestfs detects an old guest that didn&#8217;t have support for SHA-512, in which case it will use <tt>&quot;md5&quot;</tt>. You can override libguestfs by specifying this option. </p>
-<p> Note this does not change the default password encryption used by the guest when you create new user accounts inside the guest. If you want to do that, then you should use the <i>&#8211;edit</i> option to modify <tt>&quot;/etc/sysconfig/authconfig&quot;</tt> (Fedora, RHEL) or <tt>&quot;/etc/pam.d/common-password&quot;</tt> (Debian, Ubuntu).</p>
+<p> Note this does not change the default password encryption used by the guest when you create new user accounts inside the guest. If you want to do that, then you should use the <i>--edit</i> option to modify <tt>&quot;/etc/sysconfig/authconfig&quot;</tt> (Fedora, RHEL) or <tt>&quot;/etc/pam.d/common-password&quot;</tt> (Debian, Ubuntu).</p>
 <dt><code>--root-password</code> SELECTOR</dt>
 <dd> Set the root password. </dd>
 <p> See &#8220;USERS AND PASSWORDS&#8221; in <i><a href="/docs/linux/man/1-virt-builder/">virt-builder</a></i>(1) for the format of the <tt>&quot;SELECTOR&quot;</tt> field, and also how to set up user accounts. </p>
-<p> Note: In virt-builder, if you <i>don&#8217;t</i> set <i>&#8211;root-password</i> then the guest is given a <i>random</i> root password.</p>
+<p> Note: In virt-builder, if you <i>don&#8217;t</i> set <i>--root-password</i> then the guest is given a <i>random</i> root password.</p>
 <dt><code>--run</code> SCRIPT</dt>
 <dd> Run the shell script (or any program) called <tt>&quot;SCRIPT&quot;</tt> on the disk image. The script runs virtualized inside a small appliance, chrooted into the guest filesystem. </dd>
 <p> The script is automatically chmod +x. </p>
-<p> If libguestfs supports it then a limited network connection is available but it only allows outgoing network connections. You can also attach data disks (eg. ISO files) as another way to provide data (eg. software packages) to the script without needing a network connection (<i>&#8211;attach</i>). You can also upload data files (<i>&#8211;upload</i>). </p>
-<p> You can have multiple <i>&#8211;run</i> options. They run in the same order that they appear on the command line. </p>
-<p> See also: <i>&#8211;firstboot</i>, <i>&#8211;attach</i>, <i>&#8211;upload</i>.</p>
+<p> If libguestfs supports it then a limited network connection is available but it only allows outgoing network connections. You can also attach data disks (eg. ISO files) as another way to provide data (eg. software packages) to the script without needing a network connection (<i>--attach</i>). You can also upload data files (<i>--upload</i>). </p>
+<p> You can have multiple <i>--run</i> options. They run in the same order that they appear on the command line. </p>
+<p> See also: <i>--firstboot</i>, <i>--attach</i>, <i>--upload</i>.</p>
 <dt><code>--run-command</code> &#8216;CMD+ARGS&#8216;</dt>
 <dd> Run the command and arguments on the disk image. The command runs virtualized inside a small appliance, chrooted into the guest filesystem. </dd>
-<p> If libguestfs supports it then a limited network connection is available but it only allows outgoing network connections. You can also attach data disks (eg. ISO files) as another way to provide data (eg. software packages) to the script without needing a network connection (<i>&#8211;attach</i>). You can also upload data files (<i>&#8211;upload</i>). </p>
-<p> You can have multiple <i>&#8211;run-command</i> options. They run in the same order that they appear on the command line. </p>
-<p> See also: <i>&#8211;firstboot</i>, <i>&#8211;attach</i>, <i>&#8211;upload</i>.</p>
+<p> If libguestfs supports it then a limited network connection is available but it only allows outgoing network connections. You can also attach data disks (eg. ISO files) as another way to provide data (eg. software packages) to the script without needing a network connection (<i>--attach</i>). You can also upload data files (<i>--upload</i>). </p>
+<p> You can have multiple <i>--run-command</i> options. They run in the same order that they appear on the command line. </p>
+<p> See also: <i>--firstboot</i>, <i>--attach</i>, <i>--upload</i>.</p>
 <dt><code>--scrub</code> FILE</dt>
-<dd> Scrub a file from the guest. This is like <i>&#8211;delete</i> except that:</dd>
+<dd> Scrub a file from the guest. This is like <i>--delete</i> except that:</dd>
 <dl>
 <dl>
 <dt>&bull;</dt>
@@ -227,7 +227,7 @@ virt - customize[-a disk.img[-a disk.img...] | -d domname][--attach ISOFILE][--a
 <p> See &#8220;SUBSCRIPTION-MANAGER&#8221; in <i><a href="/docs/linux/man/1-virt-builder/">virt-builder</a></i>(1) for the format of the <tt>&quot;SELECTOR&quot;</tt> field.</p>
 <dt><code>--sm-register</code></dt>
 <dd> Register the guest using <tt>&quot;subscription-manager&quot;</tt>. </dd>
-<p> This requires credentials being set using <i>&#8211;sm-credentials</i>.</p>
+<p> This requires credentials being set using <i>--sm-credentials</i>.</p>
 <dt><code>--sm-remove</code></dt>
 <dd> Remove all the subscriptions from the guest using <tt>&quot;subscription-manager&quot;</tt>.</dd>
 <dt><code>--sm-unregister</code></dt>
@@ -235,7 +235,7 @@ virt - customize[-a disk.img[-a disk.img...] | -d domname][--attach ISOFILE][--a
 <dt><code>--ssh-inject</code> USER[:SELECTOR]</dt>
 <dd> Inject an ssh key so the given <tt>&quot;USER&quot;</tt> will be able to log in over ssh without supplying a password. The <tt>&quot;USER&quot;</tt> must exist already in the guest. </dd>
 <p> See &#8220;SSH KEYS&#8221; in <i><a href="/docs/linux/man/1-virt-builder/">virt-builder</a></i>(1) for the format of the <tt>&quot;SELECTOR&quot;</tt> field. </p>
-<p> You can have multiple <i>&#8211;ssh-inject</i> options, for different users and also for more keys for each user.</p>
+<p> You can have multiple <i>--ssh-inject</i> options, for different users and also for more keys for each user.</p>
 <dt><code>--timezone</code> TIMEZONE</dt>
 <dd> Set the default timezone of the guest to <tt>&quot;TIMEZONE&quot;</tt>. Use a location string like <tt>&quot;Europe/London&quot;</tt></dd>
 <dt><code>--touch</code> FILE</dt>
@@ -246,15 +246,15 @@ virt - customize[-a disk.img[-a disk.img...] | -d domname][--attach ISOFILE][--a
 <dd> This command recursively truncates all files under <tt>&quot;PATH&quot;</tt> to zero-length.</dd>
 <dt><code>--uninstall</code> PKG,PKG..</dt>
 <dd> Uninstall the named packages (a comma-separated list). These are removed during the image build using the guest&#8217;s package manager (eg. apt, yum, etc.). Dependent packages may also need to be uninstalled to satisfy the request. </dd>
-<p> See also <i>&#8211;install</i>, <i>&#8211;update</i>.</p>
+<p> See also <i>--install</i>, <i>--update</i>.</p>
 <dt><code>--update</code></dt>
 <dd> Do the equivalent of <tt>&quot;yum update&quot;</tt>, <tt>&quot;apt-get upgrade&quot;</tt>, or whatever command is required to update the packages already installed in the template to their latest versions. </dd>
-<p> See also <i>&#8211;install</i>, <i>&#8211;uninstall</i>.</p>
+<p> See also <i>--install</i>, <i>--uninstall</i>.</p>
 <dt><code>--upload</code> FILE:DEST</dt>
 <dd> Upload local file <tt>&quot;FILE&quot;</tt> to destination <tt>&quot;DEST&quot;</tt> in the disk image. File owner and permissions from the original are preserved, so you should set them to what you want them to be in the disk image. </dd>
 <p> <tt>&quot;DEST&quot;</tt> could be the final filename. This can be used to rename the file on upload. </p>
 <p> If <tt>&quot;DEST&quot;</tt> is a directory name (which must already exist in the guest) then the file is uploaded into that directory, and it keeps the same name as on the local filesystem. </p>
-<p> See also: <i>&#8211;mkdir</i>, <i>&#8211;delete</i>, <i>&#8211;scrub</i>.</p>
+<p> See also: <i>--mkdir</i>, <i>--delete</i>, <i>--scrub</i>.</p>
 <dt><code>--write</code> FILE:CONTENT</dt>
 <dd> Write <tt>&quot;CONTENT&quot;</tt> to <tt>&quot;FILE&quot;</tt>.</dd></dl>
 <h2>SELINUX</h2>
@@ -271,7 +271,7 @@ virt - customize[-a disk.img[-a disk.img...] | -d domname][--attach ISOFILE][--a
 <dl>
 <dl>
 <dt><i>rhsrvany.exe</i></dt>
-<dd> This is the RHSrvAny Windows binary, used to install a &#8220;firstboot&#8221; script in Windows guests. It is required if you intend to use the <i>&#8211;firstboot</i> or <i>&#8211;firstboot-command</i> options with Windows guests. </dd>
+<dd> This is the RHSrvAny Windows binary, used to install a &#8220;firstboot&#8221; script in Windows guests. It is required if you intend to use the <i>--firstboot</i> or <i>--firstboot-command</i> options with Windows guests. </dd>
 <p> See also: <tt>&quot;<a rel="nofollow" href="https://github.com/rwmjones/rhsrvany">https://github.com/rwmjones/rhsrvany</a>&quot;</tt></dl>
 </dl>
 <dl>

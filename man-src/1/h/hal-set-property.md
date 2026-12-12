@@ -16,31 +16,31 @@ description: "hal-set-property – set a property on a device object"
 <h2>OPTIONS</h2>
 <p> The following options are supported:</p>
 <dl>
-<dt><i>&#8211;udi</i></dt>
+<dt><i>--udi</i></dt>
 <dd> The UDI (<i>Unique Device Identifier</i>) of the device object.</dd>
-<dt><i>&#8211;key</i></dt>
+<dt><i>--key</i></dt>
 <dd> The name of the property.</dd>
-<dt><i>&#8211;int</i></dt>
+<dt><i>--int</i></dt>
 <dd> Set value property of the property to a 32-bit signed integer. The value passed is assumed to be decimal unless it&#8217;s prefixed with <code>0x</code> or <code>x</code> for hexadecimal values.</dd>
-<dt><i>&#8211;uint64</i></dt>
+<dt><i>--uint64</i></dt>
 <dd> Set value property of the property to a 64-bit unsigned integer. The value passed is assumed to be decimal unless it&#8217;s prefixed with <code>0x</code> or <code>x</code> for hexadecimal values.</dd>
-<dt><i>&#8211;string</i></dt>
+<dt><i>--string</i></dt>
 <dd> Set value property of the property to a string.</dd>
-<dt><i>&#8211;double</i></dt>
+<dt><i>--double</i></dt>
 <dd> Set value property of the property to a floating point number.</dd>
-<dt><i>&#8211;bool</i></dt>
+<dt><i>--bool</i></dt>
 <dd> Set value property of the property to boolean, e.g. <code>true </code> or <code>false.</code></dd>
-<dt><i>&#8211;strlist-pre</i></dt>
+<dt><i>--strlist-pre</i></dt>
 <dd> Prepend an item to a string list.</dd>
-<dt><i>&#8211;strlist-post</i></dt>
+<dt><i>--strlist-post</i></dt>
 <dd> Append an item to a string list.</dd>
-<dt><i>&#8211;strlist-rem</i></dt>
+<dt><i>--strlist-rem</i></dt>
 <dd> Remove an item from a string list.</dd>
-<dt><i>&#8211;remove</i></dt>
+<dt><i>--remove</i></dt>
 <dd> Remove a property.</dd>
-<dt><i>&#8211;help</i></dt>
+<dt><i>--help</i></dt>
 <dd> Print out usage.</dd>
-<dt><i>&#8211;version</i></dt>
+<dt><i>--version</i></dt>
 <dd> Print the version. </dd>
 </dl>
 <h2>RETURN VALUE</h2>

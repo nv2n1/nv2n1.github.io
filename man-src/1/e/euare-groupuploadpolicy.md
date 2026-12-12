@@ -12,8 +12,8 @@ description: "euare-groupuploadpolicy – Attach a policy to a group"
 <h2>SYNOPSIS</h2>
 <p> euare-groupuploadpolicy <code>-p</code> POLICY (<code>-o</code> POLICY_CONTENT | <code>-f</code> FILE)</p>
 <dl>
-<dt>[&#8211;as-account ACCOUNT] [-U URL]</dt>
-<dd> [&#8211;region USER [at] REGION] [-I KEY_ID] [-S KEY] [&#8211;security-token TOKEN] [&#8211;debug] [&#8211;debugger] [&#8211;version] [-h] GROUP</dd></dl>
+<dt>[--as-account ACCOUNT] [-U URL]</dt>
+<dd> [--region USER [at] REGION] [-I KEY_ID] [-S KEY] [--security-token TOKEN] [--debug] [--debugger] [--version] [-h] GROUP</dd></dl>
 <h2>DESCRIPTION</h2>
 <p> Attach a policy to a group</p>
 <h3>positional arguments:</h3>

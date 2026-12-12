@@ -25,90 +25,90 @@ git clone[--template = &lt;template_directory&gt;]
 <p> After the clone, a plain <code>git fetch</code> without arguments will update all the remote-tracking branches, and a <code>git pull</code> without arguments will in addition merge the remote master branch into the current master branch, if any (this is untrue when &quot;&#8211;single-branch&quot; is given; see below). </p>
 <p> This default configuration is achieved by creating references to the remote branch heads under <code>refs/remotes/origin</code> and by initializing <code>remote.origin.url</code> and <code>remote.origin.fetch</code> configuration variables.</p>
 <h2>OPTIONS</h2>
-<p> -l, &#8211;local</p>
+<p> -l, --local</p>
 <dl>
 <dd> When the repository to clone from is on a local machine, this flag bypasses the normal &quot;Git aware&quot; transport mechanism and clones the repository by making a copy of HEAD and everything under objects and refs directories. The files under <code>.git/objects/</code> directory are hardlinked to save space when possible. </dd>
-<p> If the repository is specified as a local path (e.g., <code>/path/to/repo</code>), this is the default, and &#8211;local is essentially a no-op. If the repository is specified as a URL, then this flag is ignored (and we never use the local optimizations). Specifying <code>--no-local</code> will override the default when <code>/path/to/repo</code> is given, using the regular Git transport instead. </p>
+<p> If the repository is specified as a local path (e.g., <code>/path/to/repo</code>), this is the default, and --local is essentially a no-op. If the repository is specified as a URL, then this flag is ignored (and we never use the local optimizations). Specifying <code>--no-local</code> will override the default when <code>/path/to/repo</code> is given, using the regular Git transport instead. </p>
 <p> <code>NOTE</code>: this operation can race with concurrent modification to the source repository, similar to running <code>cp -r src dst</code> while modifying <code>src</code>.</dl>
-<p> &#8211;no-hardlinks</p>
+<p> --no-hardlinks</p>
 <dl>
 <dd> Force the cloning process from a repository on a local filesystem to copy the files under the <code>.git/objects</code> directory instead of using hardlinks. This may be desirable if you are trying to make a back-up of your repository.</dd></dl>
-<p> -s, &#8211;shared</p>
+<p> -s, --shared</p>
 <dl>
 <dd> When the repository to clone is on the local machine, instead of using hard links, automatically setup <code>.git/objects/info/alternates</code> to share the objects with the source repository. The resulting repository starts out without any object of its own. </dd>
 <p> <code>NOTE</code>: this is a possibly dangerous operation; do <code>not</code> use it unless you understand what it does. If you clone your repository using this option and then delete branches (or use any other Git command that makes any existing commit unreferenced) in the source repository, some objects may become unreferenced (or dangling). These objects may be removed by normal Git operations (such as <code>git commit</code>) which automatically call <code>git maintenance run --auto</code>. (See <code><a href="/docs/linux/man/1-git-maintenance/">git-maintenance</a></code>(1).) If these objects are removed and were referenced by the cloned repository, then the cloned repository will become corrupt. </p>
 <p> Note that running <code>git repack</code> without the <code>--local</code> option in a repository cloned with <code>--shared</code> will copy objects from the source repository into a pack in the cloned repository, removing the disk space savings of <code>clone --shared</code>. It is safe, however, to run <code>git gc</code>, which uses the <code>--local</code> option by default. </p>
 <p> If you want to break the dependency of a repository cloned with <code>--shared</code> on its source repository, you can simply run <code>git repack -a</code> to copy all objects from the source repository into a pack in the cloned repository.</dl>
-<p> &#8211;reference[-if-able] &lt;repository&gt;</p>
+<p> --reference[-if-able] &lt;repository&gt;</p>
 <dl>
 <dd> If the reference repository is on the local machine, automatically setup <code>.git/objects/info/alternates</code> to obtain objects from the reference repository. Using an already existing repository as an alternate will require fewer objects to be copied from the repository being cloned, reducing network and local storage costs. When using the <code>--reference-if-able</code>, a non existing directory is skipped with a warning instead of aborting the clone. </dd>
 <p> <code>NOTE</code>: see the NOTE for the <code>--shared</code> option, and also the <code>--dissociate</code> option.</dl>
-<p> &#8211;dissociate</p>
+<p> --dissociate</p>
 <dl>
 <dd> Borrow the objects from reference repositories specified with the <code>--reference</code> options only to reduce network transfer, and stop borrowing from them after a clone is made by making necessary local copies of borrowed objects. This option can also be used when cloning locally from a repository that already borrows objects from another repository&#8212;the new repository will borrow objects from the same repository, and this option can be used to stop the borrowing.</dd></dl>
-<p> -q, &#8211;quiet</p>
+<p> -q, --quiet</p>
 <dl>
 <dd> Operate quietly. Progress is not reported to the standard error stream.</dd></dl>
-<p> -v, &#8211;verbose</p>
+<p> -v, --verbose</p>
 <dl>
 <dd> Run verbosely. Does not affect the reporting of progress status to the standard error stream.</dd></dl>
-<p> &#8211;progress</p>
+<p> --progress</p>
 <dl>
 <dd> Progress status is reported on the standard error stream by default when it is attached to a terminal, unless <code>--quiet</code> is specified. This flag forces progress status even if the standard error stream is not directed to a terminal.</dd></dl>
-<p> &#8211;server-option=&lt;option&gt;</p>
+<p> --server-option=&lt;option&gt;</p>
 <dl>
 <dd> Transmit the given string to the server when communicating using protocol version 2. The given string must not contain a NUL or LF character. The server&#8217;s handling of server options, including unknown ones, is server-specific. When multiple <code>--server-option=&lt;option&gt;</code> are given, they are all sent to the other side in the order listed on the command line.</dd></dl>
-<p> -n, &#8211;no-checkout</p>
+<p> -n, --no-checkout</p>
 <dl>
 <dd> No checkout of HEAD is performed after the clone is complete.</dd></dl>
 <p> &#8211;[no-]reject-shallow</p>
 <dl>
 <dd> Fail if the source repository is a shallow repository. The <i>clone.rejectShallow</i> configuration variable can be used to specify the default.</dd></dl>
-<p> &#8211;bare</p>
+<p> --bare</p>
 <dl>
 <dd> Make a <i>bare</i> Git repository. That is, instead of creating <code>&lt;directory&gt;</code> and placing the administrative files in <code>&lt;directory&gt;/.git</code>, make the <code>&lt;directory&gt;</code> itself the <code>$GIT_DIR</code>. This obviously implies the <code>--no-checkout</code> because there is nowhere to check out the working tree. Also the branch heads at the remote are copied directly to corresponding local branch heads, without mapping them to <code>refs/remotes/origin/</code>. When this option is used, neither remote-tracking branches nor the related configuration variables are created.</dd></dl>
-<p> &#8211;sparse</p>
+<p> --sparse</p>
 <dl>
 <dd> Initialize the sparse-checkout file so the working directory starts with only the files in the root of the repository. The sparse-checkout file can be modified to grow the working directory as needed.</dd></dl>
-<p> &#8211;filter=&lt;filter-spec&gt;</p>
+<p> --filter=&lt;filter-spec&gt;</p>
 <dl>
 <dd> Use the partial clone feature and request that the server sends a subset of reachable objects according to a given object filter. When using <code>--filter</code>, the supplied <code>&lt;filter-spec&gt;</code> is used for the partial clone filter. For example, <code>--filter=blob:none</code> will filter out all blobs (file contents) until needed by Git. Also, <code>--filter=blob:limit=&lt;size&gt;</code> will filter out all blobs of size at least <code>&lt;size&gt;</code>. For more details on filter specifications, see the <code>--filter</code> option in <code><a href="/docs/linux/man/1-git-rev-list/">git-rev-list</a></code>(1).</dd></dl>
-<p> &#8211;mirror</p>
+<p> --mirror</p>
 <dl>
 <dd> Set up a mirror of the source repository. This implies <code>--bare</code>. Compared to <code>--bare</code>, <code>--mirror</code> not only maps local branches of the source to local branches of the target, it maps all refs (including remote-tracking branches, notes etc.) and sets up a refspec configuration such that all these refs are overwritten by a <code>git remote update</code> in the target repository.</dd></dl>
-<p> -o &lt;name&gt;, &#8211;origin &lt;name&gt;</p>
+<p> -o &lt;name&gt;, --origin &lt;name&gt;</p>
 <dl>
 <dd> Instead of using the remote name <code>origin</code> to keep track of the upstream repository, use <code>&lt;name&gt;</code>. Overrides <code>clone.defaultRemoteName</code> from the config.</dd></dl>
-<p> -b &lt;name&gt;, &#8211;branch &lt;name&gt;</p>
+<p> -b &lt;name&gt;, --branch &lt;name&gt;</p>
 <dl>
 <dd> Instead of pointing the newly created HEAD to the branch pointed to by the cloned repository&#8217;s HEAD, point to <code>&lt;name&gt;</code> branch instead. In a non-bare repository, this is the branch that will be checked out. <code>--branch</code> can also take tags and detaches the HEAD at that commit in the resulting repository.</dd></dl>
-<p> -u &lt;upload-pack&gt;, &#8211;upload-pack &lt;upload-pack&gt;</p>
+<p> -u &lt;upload-pack&gt;, --upload-pack &lt;upload-pack&gt;</p>
 <dl>
 <dd> When given, and the repository to clone from is accessed via ssh, this specifies a non-default path for the command run on the other end.</dd></dl>
-<p> &#8211;template=&lt;template_directory&gt;</p>
+<p> --template=&lt;template_directory&gt;</p>
 <dl>
 <dd> Specify the directory from which templates will be used; (See the &quot;TEMPLATE DIRECTORY&quot; section of <code><a href="/docs/linux/man/1-git-init/">git-init</a></code>(1).)</dd></dl>
-<p> -c &lt;key&gt;=&lt;value&gt;, &#8211;config &lt;key&gt;=&lt;value&gt;</p>
+<p> -c &lt;key&gt;=&lt;value&gt;, --config &lt;key&gt;=&lt;value&gt;</p>
 <dl>
 <dd> Set a configuration variable in the newly-created repository; this takes effect immediately after the repository is initialized, but before the remote history is fetched or any files checked out. The key is in the same format as expected by <code><a href="/docs/linux/man/1-git-config/">git-config</a></code>(1) (e.g., <code>core.eol=true</code>). If multiple values are given for the same key, each value will be written to the config file. This makes it safe, for example, to add additional fetch refspecs to the origin remote. </dd>
 <p> Due to limitations of the current implementation, some configuration variables do not take effect until after the initial fetch and checkout. Configuration variables known to not take effect are: <code>remote.&lt;name&gt;.mirror</code> and <code>remote.&lt;name&gt;.tagOpt</code>. Use the corresponding <code>--mirror</code> and <code>--no-tags</code> options instead.</dl>
-<p> &#8211;depth &lt;depth&gt;</p>
+<p> --depth &lt;depth&gt;</p>
 <dl>
 <dd> Create a <i>shallow</i> clone with a history truncated to the specified number of commits. Implies <code>--single-branch</code> unless <code>--no-single-branch</code> is given to fetch the histories near the tips of all branches. If you want to clone submodules shallowly, also pass <code>--shallow-submodules</code>.</dd></dl>
-<p> &#8211;shallow-since=&lt;date&gt;</p>
+<p> --shallow-since=&lt;date&gt;</p>
 <dl>
 <dd> Create a shallow clone with a history after the specified time.</dd></dl>
-<p> &#8211;shallow-exclude=&lt;revision&gt;</p>
+<p> --shallow-exclude=&lt;revision&gt;</p>
 <dl>
 <dd> Create a shallow clone with a history, excluding commits reachable from a specified remote branch or tag. This option can be specified multiple times.</dd></dl>
 <p> &#8211;[no-]single-branch</p>
 <dl>
 <dd> Clone only the history leading to the tip of a single branch, either specified by the <code>--branch</code> option or the primary branch remote&#8217;s <code>HEAD</code> points at. Further fetches into the resulting repository will only update the remote-tracking branch for the branch this option was used for the initial cloning. If the HEAD at the remote did not point at any branch when <code>--single-branch</code> clone was made, no remote-tracking branch is created.</dd></dl>
-<p> &#8211;no-tags</p>
+<p> --no-tags</p>
 <dl>
 <dd> Don&#8217;t clone any tags, and set <code>remote.&lt;remote&gt;.tagOpt=--no-tags</code> in the config, ensuring that future <code>git pull</code> and <code>git fetch</code> operations won&#8217;t follow any tags. Subsequent explicit tag fetches will still work, (see <code><a href="/docs/linux/man/1-git-fetch/">git-fetch</a></code>(1)). </dd>
 <p> Can be used in conjunction with <code>--single-branch</code> to clone and maintain a branch with no references other than a single cloned branch. This is useful e.g. to maintain minimal clones of the default branch of some repository for search indexing.</dl>
-<p> &#8211;recurse-submodules[=&lt;pathspec&gt;]</p>
+<p> --recurse-submodules[=&lt;pathspec&gt;]</p>
 <dl>
 <dd> After the clone is created, initialize and clone submodules within based on the provided pathspec. If no pathspec is provided, all submodules are initialized and cloned. This option can be given multiple times for pathspecs consisting of multiple entries. The resulting clone has <code>submodule.active</code> set to the provided pathspec, or &quot;.&quot; (meaning all submodules) if no pathspec is provided. </dd>
 <p> Submodules are initialized and cloned using their default settings. This is equivalent to running <code>git submodule update --init --recursive &lt;pathspec&gt;</code> immediately after the clone is finished. This option is ignored if the cloned repository does not have a worktree/checkout (i.e. if any of <code>--no-checkout</code>/<code>-n</code>, <code>--bare</code>, or <code>--mirror</code> is given)</dl>
@@ -118,10 +118,10 @@ git clone[--template = &lt;template_directory&gt;]
 <p> &#8211;[no-]remote-submodules</p>
 <dl>
 <dd> All submodules which are cloned will use the status of the submodule&#8217;s remote-tracking branch to update the submodule, rather than the superproject&#8217;s recorded SHA-1. Equivalent to passing <code>--remote</code> to <code>git submodule update</code>.</dd></dl>
-<p> &#8211;separate-git-dir=&lt;git dir&gt;</p>
+<p> --separate-git-dir=&lt;git dir&gt;</p>
 <dl>
 <dd> Instead of placing the cloned repository where it is supposed to be, place the cloned repository at the specified directory, then make a filesystem-agnostic Git symbolic link to there. The result is Git repository can be separated from working tree.</dd></dl>
-<p> -j &lt;n&gt;, &#8211;jobs &lt;n&gt;</p>
+<p> -j &lt;n&gt;, --jobs &lt;n&gt;</p>
 <dl>
 <dd> The number of submodules fetched at the same time. Defaults to the <code>submodule.fetchJobs</code> option.</dd></dl>
 <p> &lt;repository&gt;</p>
@@ -159,7 +159,7 @@ git clone[--template = &lt;template_directory&gt;]
 <dd> &bull; /path/to/repo.git/</dd></dl>
 <dl>
 <dd> &bull; file:///path/to/repo.git/</dd></dl>
-<p> These two syntaxes are mostly equivalent, except the former implies &#8211;local option. </p>
+<p> These two syntaxes are mostly equivalent, except the former implies --local option. </p>
 <p> <i>git clone</i>, <i>git fetch</i> and <i>git pull</i>, but not <i>git push</i>, will also accept a suitable bundle file. See <code><a href="/docs/linux/man/1-git-bundle/">git-bundle</a></code>(1). </p>
 <p> When Git doesn&#8217;t know how to handle a certain transport protocol, it attempts to use the <i>remote-&lt;transport&gt;</i> remote helper, if one exists. To explicitly request a remote helper, the following syntax may be used: </p>
 <dl>

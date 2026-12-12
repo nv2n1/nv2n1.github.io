@@ -8,7 +8,7 @@ url: "/docs/linux/man/1-gcc-ranlib-12/"
 description: "gcc-ranlib – a wrapper around ranlib adding the –plugin option"
 ---
 
-<p> gcc-ranlib &#8211; a wrapper around ranlib adding the &#8211;plugin option</p>
+<p> gcc-ranlib &#8211; a wrapper around ranlib adding the --plugin option</p>
 <h2>SYNOPSIS</h2>
 <p> gcc-ranlib [<code>OPTION</code>] &#8230; [<i></i><i>ARGS</i><i></i>&#8230;] </p>
 <h2>DESCRIPTION</h2>

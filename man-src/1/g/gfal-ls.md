@@ -38,7 +38,7 @@ description: "gfal-ls – list directory contents or file information"
 <dt><code>--time-style</code></dt>
 <dd> time style. supports locale, iso, long-iso and full-iso (partially)</dd>
 <dt><code>--full-time</code></dt>
-<dd> equivalent to &#8211;time-style=full-iso</dd>
+<dd> equivalent to --time-style=full-iso</dd>
 <dt><code>--color</code></dt>
 <dd> enable or disable color output. supports always, never, auto. </dd>
 </dl>

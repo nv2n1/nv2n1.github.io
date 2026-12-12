@@ -42,59 +42,59 @@ description: "cssh, crsh, ctel, ccon – Cluster administration tool"
 <h2>OPTIONS</h2>
 <p> Some of these options may also be defined within the configuration file. Default options are shown as appropriate.</p>
 <dl>
-<dt>&#8211;action,-a &#8216;&lt;command&gt;&#8217;</dt>
+<dt>--action,-a &#8216;&lt;command&gt;&#8217;</dt>
 <dd> Run the command in each session, i.e. <tt>&quot;-a 'vi /etc/hosts'&quot;</tt> to drop straight into a vi session. NOTE: not all communications methods support this (ssh and rsh should, telnet and console will not).</dd>
-<dt>&#8211;autoclose,-A &lt;seconds&gt;</dt>
+<dt>--autoclose,-A &lt;seconds&gt;</dt>
 <dd> Number of seconds to wait before closing finished terminal windows.</dd>
-<dt>&#8211;autoquit,-q|&#8211;no-autoquit,-Q</dt>
+<dt>--autoquit,-q|&#8211;no-autoquit,-Q</dt>
 <dd> Enable|Disable automatically quiting after the last client window has closed (overriding the config file)</dd>
-<dt>&#8211;cluster-file,-c &lt;file&gt;</dt>
+<dt>--cluster-file,-c &lt;file&gt;</dt>
 <dd> Use supplied file as additional cluster file (see also &#8220;FILES&#8221;)</dd>
-<dt>&#8211;config-file,-C &lt;file&gt;</dt>
+<dt>--config-file,-C &lt;file&gt;</dt>
 <dd> Use supplied file as additional configuration file (see also &#8220;FILES&#8221;)</dd>
 <dt>-d</dt>
-<dd> DEPRECATED.  See &#8216;&#8211;debug&#8217;.</dd>
+<dd> DEPRECATED.  See &#8216;--debug&#8217;.</dd>
 <dt>-D</dt>
-<dd> DEPRECATED.  See &#8216;&#8211;debug&#8217;.</dd>
-<dt>&#8211;debug [number].</dt>
+<dd> DEPRECATED.  See &#8216;--debug&#8217;.</dd>
+<dt>--debug [number].</dt>
 <dd> Enable debugging. Either a level can be provided or the option can be repeated multiple times. Maximum level is 4.</dd>
-<dt>&#8211;evaluate,-e [user@]&lt;hostname&gt;[:port]</dt>
+<dt>--evaluate,-e [user@]&lt;hostname&gt;[:port]</dt>
 <dd> Display and evaluate the terminal and connection arguments so display any potential errors. The &lt;hostname&gt; is required to aid the evaluation.</dd>
-<dt>&#8211;font,-f &quot;5&#215;8&quot;</dt>
+<dt>--font,-f &quot;5&#215;8&quot;</dt>
 <dd> Specify the font to use in the terminal windows. Use standard X font notation.</dd>
-<dt>&#8211;help,-h|-?</dt>
+<dt>--help,-h|-?</dt>
 <dd> Show basic help text, and exit</dd>
-<dt>&#8211;list, -L</dt>
+<dt>--list, -L</dt>
 <dd> List available cluster tags.</dd>
-<dt>&#8211;man,-H</dt>
+<dt>--man,-H</dt>
 <dd> Show full help test (the man page), and exit</dd>
-<dt>&#8211;master,-M &lt;master&gt;</dt>
+<dt>--master,-M &lt;master&gt;</dt>
 <dd> The console client program polls master as the primary server, rather than the default set at compile time (typically &#8220;console&#8221;).</dd>
-<dt>&#8211;options,-o &quot;-x -o ConnectTimeout=10&quot; &#8211; for ssh connections</dt>
-<dt>&#8211;options,-o &quot;&quot; &#8211; for rsh connections</dt>
+<dt>--options,-o &quot;-x -o ConnectTimeout=10&quot; &#8211; for ssh connections</dt>
+<dt>--options,-o &quot;&quot; &#8211; for rsh connections</dt>
 <dd> Specify arguments to be passed to ssh or rsh when making the connection. </dd>
 <p> <code>NOTE:</code> any &#8220;generic&#8221; change to the method (i.e. specifying the ssh port to use) should be done in the medium&#8217;s own config file (see <tt>&quot;ssh_config&quot;</tt> and <i></i>$HOME<i>/.ssh/config</i>).</p>
-<dt>&#8211;output-config,-u</dt>
+<dt>--output-config,-u</dt>
 <dd> Output the current configuration in the same format used by the <i></i>$HOME<i>/.clusterssh/config</i> file.</dd>
-<dt>&#8211;port,-p &lt;port&gt;</dt>
+<dt>--port,-p &lt;port&gt;</dt>
 <dd> Specify an alternate port for connections.</dd>
-<dt>&#8211;show-history,-s</dt>
+<dt>--show-history,-s</dt>
 <dd> IN BETA: Show history within console window. This code is still being worked upon, but may help some users.</dd>
-<dt>&#8211;tag-file,-r &lt;file&gt;</dt>
+<dt>--tag-file,-r &lt;file&gt;</dt>
 <dd> Use supplied file as additional tag file (see also &#8220;FILES&#8221;)</dd>
-<dt>&#8211;term-args,-t &quot;&quot;</dt>
+<dt>--term-args,-t &quot;&quot;</dt>
 <dd> Specify arguments to be passed to terminals being used</dd>
-<dt>&#8211;tile,-g|&#8211;no-tile,-G</dt>
+<dt>--tile,-g|&#8211;no-tile,-G</dt>
 <dd> Enable|Disable window tiling (overriding the config file)</dd>
-<dt>&#8211;title,-T &quot;CSSH&quot;</dt>
+<dt>--title,-T &quot;CSSH&quot;</dt>
 <dd> Specify the initial part of the title used in the console and client windows</dd>
-<dt>&#8211;unique-servers,-m</dt>
+<dt>--unique-servers,-m</dt>
 <dd> Connect to each host only once</dd>
-<dt>&#8211;use_all_a_records,-A</dt>
+<dt>--use_all_a_records,-A</dt>
 <dd> If a hostname resolves to multiple IP addresses, toggle whether or not to connect to all of them, or just the first one (see also config file entry)</dd>
-<dt>&#8211;username,-l $LOGNAME</dt>
+<dt>--username,-l $LOGNAME</dt>
 <dd> Specify the default username to use for connections (if different from the currently logged in user). <code>NOTE:</code> will be overridden by &lt;user&gt;@&lt;host&gt;</dd>
-<dt>&#8211;version,-v</dt>
+<dt>--version,-v</dt>
 <dd> Show version information and exit</dd></dl>
 <h2>ARGUMENTS</h2>
 <p> The following arguments are support:</p>

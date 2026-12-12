@@ -9,11 +9,11 @@ description: "rkhunter – RootKit Hunter"
 
 <p>rkhunter &#8211; RootKit Hunter</p>
 <h2>Synopsis</h2>
-<p><code>rkhunter</code> {&#8211;check | &#8211;unlock | &#8211;update | &#8211;versioncheck |<br/>
+<p><code>rkhunter</code> {&#8211;check | --unlock | --update | --versioncheck |<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&#8211;propupd&nbsp;[{filename | directory | package name},&#8230;]&nbsp;|<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&#8211;list&nbsp;[tests |&nbsp;{lang | languages}&nbsp;| rootkits | perl |<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;propfiles]&nbsp;|<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&#8211;config-check | &#8211;version | &#8211;help}&nbsp;[options] </p>
+&nbsp;&nbsp;&nbsp;&nbsp;&#8211;config-check | --version | --help}&nbsp;[options] </p>
 <h2>Description</h2>
 <p><code>rkhunter</code> is a shell script which carries out various checks on the local system to try and detect known rootkits and malware. It also performs checks to see if commands have been modified, if the system startup files have been modified, and various checks on the network interfaces, including checks for listening applications. <code>rkhunter</code> has been written to be as generic as possible, and so should run on most Linux and UNIX systems. It is provided with some support scripts should certain commands be missing from the system, and some of these are perl scripts. <code>rkhunter</code> does require certain commands to be present for it to be able to execute. Additionally, some tests require specific commands, but if these are not present then the test will be skipped. <code>rkhunter</code> needs to be run under a Bourne-type shell, typically <code>bash</code> or <code>ksh</code>. <code>rkhunter</code> can be run as a cron job or from the command-line. </p>
 <h2>Command Options</h2>

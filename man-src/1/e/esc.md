@@ -18,7 +18,7 @@ description: "esc – Minimal Command-Line Interface for Smart Card Manager."
 <dl>
 <dt>NO Options.</dt>
 <dd> Will start the esc daemon if not running. Will start the esc UI if daemon is running.</dd>
-<dt>&#8211;version</dt>
+<dt>--version</dt>
 <dd> Displays the version number of esc.</dd>
 </dl>
 <h2>FILES</h2>

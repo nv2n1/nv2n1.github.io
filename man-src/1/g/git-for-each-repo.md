@@ -25,7 +25,7 @@ git for-each-repo --config=maintenance.repo maintenance run
 </dd></dl>
 <p> This will run <code>git -C &lt;repo&gt; maintenance run</code> for each value <code>&lt;repo&gt;</code> in the multi-valued config variable <code>maintenance.repo</code>.</p>
 <h2>OPTIONS</h2>
-<p> &#8211;config=&lt;config&gt;</p>
+<p> --config=&lt;config&gt;</p>
 <dl>
 <dd> Use the given config variable as a multi-valued list storing absolute path names. Iterate on that list of paths to run the given arguments. </dd>
 <p> These config values are loaded from system, global, and local Git config, as available. If <code>git for-each-repo</code> is run in a directory that is not a Git repository, then only the system and global config is used.</dl>

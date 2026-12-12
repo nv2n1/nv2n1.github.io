@@ -10,7 +10,7 @@ description: "kbuildsycoca4 – Rebuilds the system configuration cache."
 <p>kbuildsycoca4 &#8211; Rebuilds the system configuration cache.</p>
 <h2>Synopsis</h2>
 <dl>
-<dt> <code>kbuildsycoca4</code> [[&#8211;nosignal] | [&#8211;noincremental] | [&#8211;checkstamps] | [&#8211;nocheckfiles] | [&#8211;global] | [&#8211;menutest] | [&#8211;track&nbsp;<i>menu-id</i>] | [&#8211;help] | [&#8211;help-qt] | [&#8211;help-kde] | [&#8211;help-all] | [&#8211;author] | [-v, &#8211;version] | [&#8211;license]]</dt></dl>
+<dt> <code>kbuildsycoca4</code> [[--nosignal] | [--noincremental] | [--checkstamps] | [--nocheckfiles] | [--global] | [--menutest] | [--track&nbsp;<i>menu-id</i>] | [--help] | [--help-qt] | [--help-kde] | [--help-all] | [--author] | [-v, --version] | [--license]]</dt></dl>
 <h2>Description</h2>
 <p><code>kbuildsycoca4</code>, as part of the</p>
 <dd>KDE command line tools ensures the proper operation of KDE by reading in all the .desktop, .xml, and .protocol files to construct a binary database. </dd>

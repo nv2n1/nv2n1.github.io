@@ -25,23 +25,23 @@ description: "cpants_lint.pl – commandline frontend to Module::CPANTS::Analyse
 <p> For more information on Kwalitee, and the whole of CPANTS, see <tt>&quot;<a rel="nofollow" href="http://cpants.perl.org">http://cpants.perl.org</a>&quot;</tt> and / or <tt>&quot;Module::CPANTS::Analyse&quot;</tt>.</p>
 <h2>Options</h2>
 <p>If neither <tt>&quot;--dump&quot;</tt> nor <tt>&quot;--yaml&quot;</tt> are used, a short text describing the Kwalitee of the distribution and hints on how to raise Kwalitee will be displayed. The format of this text can change anytime, so don&#8217;t use it for any automated processing! </p>
-<p> <i>&#8211;help</i> </p>
+<p> <i>--help</i> </p>
 <p> Print a brief help message. </p>
-<p> <i>&#8211;man</i> </p>
+<p> <i>--man</i> </p>
 <p> Print manpage. </p>
-<p> <i>&#8211;verbose</i> </p>
+<p> <i>--verbose</i> </p>
 <p> Print some informative messages during testing of dists. </p>
-<p> <i>&#8211;no_capture</i> </p>
+<p> <i>--no_capture</i> </p>
 <p> Turn off capturing of STDOUT and STDERR. Mostly usefull during debugging / development of new features. </p>
 <p> If <tt>&quot;--no_capture&quot;</tt> is used, the value of <tt>&quot;cpants_error&quot;</tt> might be wrong. </p>
-<p> <i>&#8211;dump</i> </p>
+<p> <i>--dump</i> </p>
 <p> Dump the result using Data::Dumper </p>
-<p> <i>&#8211;yaml</i> </p>
+<p> <i>--yaml</i> </p>
 <p> Dump the result as YAML. </p>
-<p> <i>&#8211;to_file</i> </p>
+<p> <i>--to_file</i> </p>
 <p> Output the result into a file instead of STDOUT. </p>
 <p> The name of the file will be <i>Foo-Dist.yaml</i> (well, the extension depends on the dump format and can be <tt>&quot;.yaml&quot;</tt>, <tt>&quot;.dump&quot;</tt> or <tt>&quot;.txt&quot;</tt>) </p>
-<p> <i>&#8211;dir</i> </p>
+<p> <i>--dir</i> </p>
 <p> Directory to dump files to. Defaults to the current working directory.</p>
 <h2>Author</h2>
 <p>Thomas Klausner &lt;<a rel="nofollow" href="https://metacpan.org/author/domm">https://metacpan.org/author/domm</a>&gt;</p>

@@ -29,7 +29,7 @@ description: "pkcs11-tool – utility for managing and using PKCS #11 security t
 <dd> Initializes a token: set the token label as well as a Security Officer PIN (the label must be specified using <code>--label</code>).</dd></dl>
 <p> <code>--init-pin</code></p>
 <dl>
-<dd> Initializes the user PIN. This option differs from &#8211;change-pin in that it sets the user PIN for the first time. Once set, the user PIN can be changed using <code>--change-pin</code>.</dd></dl>
+<dd> Initializes the user PIN. This option differs from --change-pin in that it sets the user PIN for the first time. Once set, the user PIN can be changed using <code>--change-pin</code>.</dd></dl>
 <p> <code>--change-pin, -c</code></p>
 <dl>
 <dd> Change the user PIN on the token</dd></dl>

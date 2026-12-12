@@ -48,7 +48,7 @@ description: "_______taskjuggler ____ – translates project descriptions into H
 <h2>SEE ALSO</h2>
 <p> /usr/share/doc/taskjuggler/index.html , <a href="/docs/linux/man/1-taskjugglerui/">TaskjugglerUI</a>(1)</p>
 <h2>AUTHOR</h2>
-<p> This manual page was written by Fathi Boudra &lt; &lt;fboudra [at] free.fr&gt; &gt; based on the output of taskjuggler &#8211;help for the Debian(TM) system (but may be used by others). </p>
+<p> This manual page was written by Fathi Boudra &lt; &lt;fboudra [at] free.fr&gt; &gt; based on the output of taskjuggler --help for the Debian(TM) system (but may be used by others). </p>
 <p> Permission is granted to copy, distribute and/or modify this document under the terms of the GNU General Public License, Version 2 any later version published by the Free Software Foundation. </p>
 <p> On Debian systems, the complete text of the GNU General Public License can be found in /usr/share/common-licenses/GPL .</p>
 <h2>AUTHOR</h2>

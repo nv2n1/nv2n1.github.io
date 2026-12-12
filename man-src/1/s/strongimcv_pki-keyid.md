@@ -7,7 +7,7 @@ url: "/docs/linux/man/1-strongimcv_pki-keyid/"
 description: "pki –keyid – Calculate key identifiers of a key or certificate"
 ---
 
-<p>pki &#8211;keyid &#8211; Calculate key identifiers of a key or certificate</p>
+<p>pki --keyid &#8211; Calculate key identifiers of a key or certificate</p>
 <h2>Synopsis</h2>
 <p>[ <code>--in </code><i>file</i> ] [ <code>--type </code><i>type</i> ] [ <code>--debug </code><i>level</i> ] <code>--options~</code><i>file</i> <code>-h</code> | <code>--help</code></p>
 <h2>Description</h2>
@@ -26,11 +26,11 @@ description: "pki –keyid – Calculate key identifiers of a key or certificate
 <dd>Type of input. One of <i>rsa-priv</i> (RSA private key), <i>ecdsa-priv</i> (ECDSA private key), <i>pub</i> (public key), <i>pkcs10</i> (PKCS#10 certificate request), <i>x509</i> (X.509 certificate), defaults to <i>rsa-priv</i>.</dd></dl>
 <h2>Examples</h2>
 <p>Calculate key identifiers of an RSA private key: </p>
-<p>&nbsp;&nbsp;pki &#8211;keyid &#8211;in key.der<br/>
+<p>&nbsp;&nbsp;pki --keyid --in key.der<br/>
 &nbsp;&nbsp;subjectKeyIdentifier:&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;6a:9c:74:d1:f8:89:79:89:f6:5a:94:e9:89:f1&#8230;<br/>
 &nbsp;&nbsp;subjectPublicKeyInfo hash: 6e:55:dc:7e:9c:a5:58:d9:5b:e3:c7:13:14:e1&#8230; </p>
 <p> Calculate key identifiers of an X.509 certificate: </p>
-<p>&nbsp;&nbsp;pki &#8211;keyid &#8211;in cert.der &#8211;type x509<br/>
+<p>&nbsp;&nbsp;pki --keyid --in cert.der --type x509<br/>
 &nbsp;&nbsp;subjectKeyIdentifier:&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;6a:9c:74:d1:f8:89:79:89:f6:5a:94:e9:89:f1&#8230;<br/>
 &nbsp;&nbsp;subjectPublicKeyInfo hash: 6e:55:dc:7e:9c:a5:58:d9:5b:e3:c7:13:14:e1&#8230; </p>
 <h2>See Also</h2>

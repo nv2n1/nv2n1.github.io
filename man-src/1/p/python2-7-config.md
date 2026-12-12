@@ -19,9 +19,9 @@ description: "python-config – output build options for python C/C++ extensions
 <dt><code>--ldflags</code></dt>
 <dd>print the flags that should be passed to the linker.</dd>
 <dt><code>--includes</code></dt>
-<dd>similar to <i>&#8211;cflags</i> but only with -I options (path to python header files).</dd>
+<dd>similar to <i>--cflags</i> but only with -I options (path to python header files).</dd>
 <dt><code>--libs</code></dt>
-<dd>similar to <i>&#8211;ldflags</i> but only with -l options (used libraries).</dd>
+<dd>similar to <i>--ldflags</i> but only with -l options (used libraries).</dd>
 <dt><code>--prefix</code></dt>
 <dd>prints the prefix (base directory) under which python can be found.</dd>
 <dt><code>--exec-prefix</code></dt>
@@ -35,17 +35,17 @@ description: "python-config – output build options for python C/C++ extensions
 <h2>Examples</h2>
 <p>To build the singe-file c program <i>prog</i> against the python library, use </p>
 <dl COMPACT>
-<dd>gcc $(python-config &#8211;cflags &#8211;ldflags) progr.cpp -o progr.cpp</dd></dl>
+<dd>gcc $(python-config --cflags --ldflags) progr.cpp -o progr.cpp</dd></dl>
 <p> The same in a makefile: </p>
 <dl COMPACT>
-<dd>CFLAGS+=$(shell python-config &#8211;cflags)</dd></dl>
+<dd>CFLAGS+=$(shell python-config --cflags)</dd></dl>
 <dl COMPACT>
-<dd>LDFLAGS+=$(shell python-config &#8211;ldflags)</dd></dl>
+<dd>LDFLAGS+=$(shell python-config --ldflags)</dd></dl>
 <dl COMPACT>
 <dd>all: progr</dd></dl>
 <p> To build a dynamically loadable python module, use </p>
 <dl COMPACT>
-<dd>gcc $(python-config &#8211;cflags &#8211;ldflags) -shared -fPIC progr.cpp -o progr.so</dd></dl>
+<dd>gcc $(python-config --cflags --ldflags) -shared -fPIC progr.cpp -o progr.so</dd></dl>
 <h2>See Also</h2>
 <p>python (1)<br/>
  <a rel="nofollow" href="http://docs.python.org/extending/extending.html">http://docs.python.org/extending/extending.html</a><br/>

@@ -62,14 +62,14 @@ description: "fedfs-domainroot – set up FedFS domain root infrastructure"
 <p>Suppose you are the FedFS administrator of the <i>example.net</i> FedFS domain. After you have chosen a reliable NFS fileserver to serve your FedFS domain root directory, log in on that fileserver as root and ensure that NFSD is running. </p>
 <p> To create a new FedFS domain root for the <i>example.net</i> domain, use:</p>
 <dl>
-<dd># fedfs-domainroot &#8211;silent add example.net<br/>
+<dd># fedfs-domainroot --silent add example.net<br/>
  Added domain root for FedFS domain &quot;example.net&quot;<br/>
  # </dd>
 </dl>
 <p> To populate the new domain root, change your current directory to <i>/.domainroot/example.net</i>, then add junctions with the <code><a href="/docs/linux/man/8-nfsref/">nfsref</a></code>(8) command on the fileserver. </p>
 <p> You can list the domain roots that are currently exported by your fileserver with:</p>
 <dl>
-<dd># fedfs-domainroot &#8211;silent status<br/>
+<dd># fedfs-domainroot --silent status<br/>
  FedFS domain roots: </dd>
 <p>&nbsp;&nbsp;example.net is exported with options<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*(ro,subtree_check,mp,insecure,sec=sys:none)<br/>

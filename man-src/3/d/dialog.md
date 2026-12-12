@@ -1152,7 +1152,7 @@ description: "dialog – widgets and utilities for the dialog program"
 <dd> is a list of (pointers to) button labels terminated by a null pointer.</dd></dl>
 </dl>
 <dt><code>dlg_checklist</code></dt>
-<dd> This entrypoint provides the <code>--checklist</code> or &#8211;radiolist functionality without the limitations of <code>dialog</code>&#8216;s command-line syntax (compare to <code>dialog_checklist</code>).</dd>
+<dd> This entrypoint provides the <code>--checklist</code> or --radiolist functionality without the limitations of <code>dialog</code>&#8216;s command-line syntax (compare to <code>dialog_checklist</code>).</dd>
 <dl>
 <dl>
 <dt><code>const char * </code><i>title</i></dt>

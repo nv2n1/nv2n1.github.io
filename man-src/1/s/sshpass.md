@@ -53,9 +53,9 @@ description: "sshpass – noninteractive ssh password provider"
 <p> In addition, ssh might be complaining about a man in the middle attack. This complaint does not go to the tty. In other words, even with sshpass, the error message from ssh is printed to standard error. In such a case ssh&#8217;s return code is reported back. This is typically an unimaginative (and non-informative) &quot;255&quot; for all error cases.</p>
 <h2>EXAMPLES</h2>
 <p> Run rsync over SSH using password authentication, passing the password on the command line: </p>
-<p> rsync &#8211;rsh=&#8217;sshpass -p 12345 ssh -l test&#8217; host.example.com:path . </p>
+<p> rsync --rsh=&#8217;sshpass -p 12345 ssh -l test&#8217; host.example.com:path . </p>
 <p> To do the same from a bourne shell script in a marginally less exposed way: </p>
-<p> SSHPASS=12345 rsync &#8211;rsh=&#8217;sshpass -e ssh -l test&#8217; host.example.com:path .</p>
+<p> SSHPASS=12345 rsync --rsh=&#8217;sshpass -e ssh -l test&#8217; host.example.com:path .</p>
 <h2>BUGS</h2>
 <p> Sshpass is in its infancy at the moment. As such, bugs are highly possible. In particular, if the password is read from stdin (no password option at all), it is possible that some of the input aimed to be passed to ssh will be read by sshpass and lost. </p>
 <p> Sshpass utilizes the <code><a href="/docs/linux/man/7-pty/">pty</a></code>(7) interface to control the TTY for ssh. This interface, at least on Linux, has a misfeature where if no slave file descriptors are open, the master pty returns <code>EIO</code>. This is the normal behavior, except a slave pty may be born at any point by a program opening <code>/dev/tty</code>. This makes it impossible to reliably wait for events without consuming 100% of the CPU. </p>

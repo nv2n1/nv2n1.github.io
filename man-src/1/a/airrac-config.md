@@ -13,7 +13,7 @@ description: "airrac-config –"
     Configuration Script for the C++ Simulated Revenue Accounting (RAC) System Library
 </pre>
 <h2>SYNOPSIS</h2>
-<p> <code>airrac-config</code> [&#8211;prefix] [&#8211;version] [&#8211;libs] [&#8211;cflags]</p>
+<p> <code>airrac-config</code> [--prefix] [--version] [--libs] [--cflags]</p>
 <h2>DESCRIPTION</h2>
 <p> <i>airrac-config</i> is a tool that is used by configure to determine the compiler and linker flags that should be used to compile and link programs that use <i>AirRAC</i>. It is also used internally by the .m4 macros, that are included with <i>AirRAC</i>, for GNU autoconf.</p>
 <h2>OPTIONS</h2>

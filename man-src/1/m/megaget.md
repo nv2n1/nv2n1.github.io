@@ -17,46 +17,46 @@ megaget[--no - progress][--path&lt;path&gt;]&lt;remotepaths&gt;... megaget-- pat
 <p> Downloads files from your Mega.co.nz account. </p>
 <p> <code>NOTE</code>: If you want to download entire directories, use <code><a href="/docs/linux/man/1-megasync/">megasync</a></code>(1).</p>
 <h2>OPTIONS</h2>
-<p> &#8211;path &lt;path&gt;</p>
+<p> --path &lt;path&gt;</p>
 <dl>
 <dd> Local path to download to. If this path is a directory, files are placed into the directory. If this path doesn&#8217;t exist, and it&#8217;s parent directory does, the file will be downloaded to a specified file (this only works if you specify exactly one remote path). </dd>
 <p> If &lt;path&gt; is -, remote file will be streamed to stdout.</dl>
-<p> &#8211;no-progress</p>
+<p> --no-progress</p>
 <dl>
 <dd> Disable download progress reporting. This is implied when streaming.</dd></dl>
-<p> -u &lt;email&gt;, &#8211;username &lt;email&gt;</p>
+<p> -u &lt;email&gt;, --username &lt;email&gt;</p>
 <dl>
 <dd> Account username (email)</dd></dl>
-<p> -p &lt;password&gt;, &#8211;password &lt;password&gt;</p>
+<p> -p &lt;password&gt;, --password &lt;password&gt;</p>
 <dl>
 <dd> Account password</dd></dl>
-<p> &#8211;config &lt;path&gt;</p>
+<p> --config &lt;path&gt;</p>
 <dl>
 <dd> Load configuration from a file</dd></dl>
-<p> &#8211;ignore-config-file</p>
+<p> --ignore-config-file</p>
 <dl>
 <dd> Disable loading .megarc</dd></dl>
-<p> &#8211;no-ask-password</p>
+<p> --no-ask-password</p>
 <dl>
 <dd> Never ask interactively for a password</dd></dl>
-<p> &#8211;reload</p>
+<p> --reload</p>
 <dl>
 <dd> Reload filesystem cache</dd></dl>
-<p> &#8211;debug [&lt;options&gt;]</p>
+<p> --debug [&lt;options&gt;]</p>
 <dl>
-<dd> Enable debugging of various aspects of the megatools operation. You may enable multiple debugging options separated by commas. (eg. &#8211;debug api,fs) </dd>
+<dd> Enable debugging of various aspects of the megatools operation. You may enable multiple debugging options separated by commas. (eg. --debug api,fs) </dd>
 <p> Available options are: </p>
 <dl>
 <dd> &bull; </dd>
 <p> api: Dump Mega.co.nz API calls</dl>
 <dl>
 <dd> &bull; </dd>
-<p> fs: Dump Mega.co.nz filesystem (may require &#8211;reload to actually print something)</dl>
+<p> fs: Dump Mega.co.nz filesystem (may require --reload to actually print something)</dl>
 <dl>
 <dd> &bull; </dd>
 <p> cache: Dump cache contents</dl>
 </dl>
-<p> &#8211;version</p>
+<p> --version</p>
 <dl>
 <dd> Show version information</dd></dl>
 <p> &lt;remotepaths&gt;</p>

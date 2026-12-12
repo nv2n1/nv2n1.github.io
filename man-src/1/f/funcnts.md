@@ -58,9 +58,9 @@ description: "funcnts – count photons in specified regions, with bkgd subtract
 <p>#background &#8211; subtracted results<br/>
 reg net_counts error background berror area surf_bri surf_err&#8211; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8211; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8211; &#8212; &#8212; &#8212; &#8212; &#8211; &#8212; &#8212; &#8212; &#8212; &#8211; &#8212; &#8212; &#8212; &#8212; -1 3826.403 66.465 555.597 5.972 96831.98 0.040 0.001</p>
 <p>#the following source and background components were used:<br/>
-source region(s)&#8211; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8211;circle(502, 512, 22)</p>
+source region(s)&#8211; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; --circle(502, 512, 22)</p>
 <p>reg counts pixels&#8211; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; -1 4382.000 1513</p>
-<p>background region(s)&#8211; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8211;annulus(502, 512, 50, 100)</p>
+<p>background region(s)&#8211; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; --annulus(502, 512, 50, 100)</p>
 <p>reg counts pixels&#8211; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; -all 8656.000 23572</p>
 <p> The area units for the output columns labeled &#8220;area&#8221;, &#8220;surf_bri&#8221; (surface brightness) and &#8220;surf_err&#8221; will be given either in arc-seconds (if appropriate WCS information is in the data file header(s)) or in pixels. If the data file has WCS info, but you do not want arc-second units, use the <code>-p</code> switch to force output in pixels. Also, regions having zero area are not normally included in the primary (background-subtracted) table, but are included in the secondary source and bkgd tables. If you want these regions to be included in the primary table, use the <code>-z</code> switch. </p>
 <p> Note that a simple sed command will extract the background-subtracted results for further analysis: </p>
@@ -86,9 +86,9 @@ source region(s)&#8211; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8211;c
 <p>#background &#8211; subtracted results<br/>
 reg net_counts error background berror area surf_bri surf_err&#8211; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8211; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8211; &#8212; &#8212; &#8212; &#8212; &#8211; &#8212; &#8212; &#8212; &#8212; &#8211; &#8212; &#8212; &#8212; &#8212; -1 3101.029 56.922 136.971 1.472 23872.00 0.130 0.002 2 725.375 34.121 418.625 4.500 72959.99 0.010 0.000</p>
 <p>#the following source and background components were used:<br/>
-source region(s)&#8211; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8211;annulus(502, 512, 0, 22, n = 2)</p>
+source region(s)&#8211; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; --annulus(502, 512, 0, 22, n = 2)</p>
 <p>reg counts pixels&#8211; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; -1 3238.000 373 2 1144.000 1140</p>
-<p>background region(s)&#8211; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8211;annulus(502, 512, 50, 100, n = 2)</p>
+<p>background region(s)&#8211; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; --annulus(502, 512, 50, 100, n = 2)</p>
 <p>reg counts pixels&#8211; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; -all 8656.000 23572</p>
 <p> Note that the basic region filter rule &#8220;each photon is counted once and no photon is counted more than once&#8221; still applies when using The <code>-m</code> to match background regions. That is, if two background regions overlap, the overlapping pixels will be counted in only one of them. In a worst-case scenario, if two background regions are the same region, the first will get all the counts and area and the second will get none. </p>
 <p> Using the <code>-m</code> switch causes <code>funcnts</code> to use each of the two background regions independently with each of the two source regions: </p>
@@ -107,9 +107,9 @@ source region(s)&#8211; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8211;a
 <p>#background &#8211; subtracted results<br/>
 reg net_counts error background berror area surf_bri surf_err&#8211; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8211; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8211; &#8212; &#8212; &#8212; &#8212; &#8211; &#8212; &#8212; &#8212; &#8212; &#8211; &#8212; &#8212; &#8212; &#8212; -1 3087.015 56.954 150.985 2.395 23872.00 0.129 0.002 2 755.959 34.295 388.041 5.672 72959.99 0.010 0.000</p>
 <p>#the following source and background components were used:<br/>
-source region(s)&#8211; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8211;annulus(502, 512, 0, 22, n = 2)</p>
+source region(s)&#8211; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; --annulus(502, 512, 0, 22, n = 2)</p>
 <p>reg counts pixels&#8211; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; -1 3238.000 373 2 1144.000 1140</p>
-<p>background region(s)&#8211; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8211;ann(502, 512, 50, 100, n = 2)</p>
+<p>background region(s)&#8211; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; --ann(502, 512, 50, 100, n = 2)</p>
 <p>reg counts pixels&#8211; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; -1 3975.000 9820 2 4681.000 13752</p>
 <p> Note that most floating point quantities are displayed using &#8220;f&#8221; format. You can change this to &#8220;g&#8221; format using the <code>-g</code> switch. This can be useful when the counts in each pixel is very small or very large. If you want maximum precision and don&#8217;t care about the columns lining up nicely, use <code>-G</code>, which outputs all floating values as %.14g. </p>
 <p> When counting photons using the annulus and panda (pie and annuli) shapes, it often is useful to have access to the radii (and panda angles) for each separate region. The <code>-r</code> switch will add radii and angle columns to the output table: </p>
@@ -130,9 +130,9 @@ source region(s)&#8211; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8211;a
 <p>#background &#8211; subtracted results<br/>
 reg net_counts error background berror area surf_bri surf_err radius1 radius2 angle1 angle2&#8211; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8211; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8211; &#8212; &#8212; &#8212; &#8212; &#8211; &#8212; &#8212; &#8212; &#8212; &#8211; &#8212; &#8212; &#8212; &#8212; &#8211; &#8212; &#8212; &#8212; &#8212; &#8211; &#8212; &#8212; &#8212; &#8212; &#8211; &#8212; &#8212; &#8212; &#8212; &#8211; &#8212; &#8212; &#8212; &#8212; -1 3101.029 56.922 136.971 1.472 23872.00 0.130 0.002 0.00 88.00 NA NA 2 725.375 34.121 418.625 4.500 72959.99 0.010 0.000 88.00 176.00 NA NA</p>
 <p>#the following source and background components were used:<br/>
-source region(s)&#8211; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8211;annulus(502, 512, 0, 22, n = 2)</p>
+source region(s)&#8211; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; --annulus(502, 512, 0, 22, n = 2)</p>
 <p>reg counts pixels&#8211; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; -1 3238.000 373 2 1144.000 1140</p>
-<p>background region(s)&#8211; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8211;ann(502, 512, 50, 100, n = 2)</p>
+<p>background region(s)&#8211; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; --ann(502, 512, 50, 100, n = 2)</p>
 <p>reg counts pixels&#8211; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; -all 8656.000 23572</p>
 <p> Radii are given in units of pixels or arc-seconds (depending on the presence of WCS info), while the angle values (when present) are in degrees. These columns can be used to plot radial profiles. For example, the script <code>funcnts.plot</code> in the funtools distribution) will plot a radial profile using gnuplot (version 3.7 or above). A simplified version of this script is shown below: </p>
 <pre>
@@ -230,9 +230,9 @@ upto net_counts error background berror area surf_bri surf_err&#8211; &#8212; &#
 <p>#background &#8211; subtracted results<br/>
 reg counts error background berror area surf_bri surf_err&#8211; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8211; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8211; &#8212; &#8212; &#8212; &#8212; &#8211; &#8212; &#8212; &#8212; &#8212; &#8211; &#8212; &#8212; &#8212; &#8212; -1 2880.999 54.722 112.001 1.204 19520.00 0.148 0.003 2 895.818 35.423 345.182 3.710 60159.99 0.015 0.001 3 248.675 29.345 574.325 6.173 100095.98 0.002 0.000 4 159.657 32.321 809.343 8.699 141055.97 0.001 0.000 5 230.390 37.231 1032.610 11.099 179967.96 0.001 0.000</p>
 <p>#the following source and background components were used:<br/>
-source region(s)&#8211; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8211;annulus(502, 512, 0, 50, n = 5)</p>
+source region(s)&#8211; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; --annulus(502, 512, 0, 50, n = 5)</p>
 <p>reg counts pixels sumcnts sumpix&#8211; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8211; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; -1 2993.000 305 2993.000 305 2 1241.000 940 4234.000 1245 3 823.000 1564 5057.000 2809 4 969.000 2204 6026.000 5013 5 1263.000 2812 7289.000 7825</p>
-<p>background region(s)&#8211; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8211;annulus(502, 512, 50, 100)</p>
+<p>background region(s)&#8211; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; --annulus(502, 512, 50, 100)</p>
 <p>reg counts pixels&#8211; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; -all 8656.000 23572</p>
 <p> The <code>-t</code> and <code>-e</code> switches can be used to apply timing and exposure corrections, respectively, to the data. Please note that these corrections are meant to be used qualitatively, since application of more accurate correction factors is a complex and mission-dependent effort. The algorithm for applying these simple corrections is as follows: </p>
 <pre>

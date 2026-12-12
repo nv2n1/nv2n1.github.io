@@ -12,12 +12,12 @@ description: "flatpak-update – Update an application or runtime"
 <h2>SYNOPSIS</h2>
 <dl>
 <dt> <code>flatpak update</code> [OPTION&#8230;] [REF&#8230;]</dt>
-<dt> <code>flatpak update</code> [OPTION&#8230;] &#8211;appstream [REMOTE]</dt></dl>
+<dt> <code>flatpak update</code> [OPTION&#8230;] --appstream [REMOTE]</dt></dl>
 <h2>DESCRIPTION</h2>
 <dd>Updates applications and runtimes. REF is a reference to the application or runtime to update. If no REF is given, everything is updated, as well as appstream info for all remotes. </dd>
 <p> Each REF argument is a full or partial identifier in the flatpak ref format, which looks like &quot;(app|runtime)/ID/ARCH/BRANCH&quot;. All elements except ID are optional and can be left out, including the slashes, so most of the time you need only specify ID. Any part left out will be matched against what is installed, and if there are multiple matches an error message will list the alternatives. </p>
 <p> By default this looks for both apps and runtimes with the given REF, but you can limit this by using the <code>--app</code> or <code>--runtime</code> option, or by supplying the initial element in the REF. </p>
-<p> Normally, this command updates the application to the tip of its branch. But it is possible to check out another commit, with the &#8211;commit option. </p>
+<p> Normally, this command updates the application to the tip of its branch. But it is possible to check out another commit, with the --commit option. </p>
 <p> If the configured remote for a ref being updated has a collection ID configured on it, flatpak will search mounted filesystems such as USB drives as well as Avahi services advertised on the local network for the needed refs, in order to support offline updates. See <code>ostree-find-remotes</code>(1) for more information. </p>
 <p> Note that updating a runtime is different from installing a different branch, and runtime updates are expected to keep strict compatibility. If an application update does cause a problem, it is possible to go back to the previous version, with the <code>--commit</code> option. </p>
 <p> Unless overridden with the <code>--user</code>, <code>--system</code> or <code>--installation</code> option, this command updates any matching refs in the standard system-wide installation and the per-user one.</p>

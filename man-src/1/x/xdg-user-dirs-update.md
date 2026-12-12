@@ -11,7 +11,7 @@ description: "xdg-user-dirs-update – Update XDG user dir configuration"
 <p> xdg-user-dirs-update &#8211; Update XDG user dir configuration </p>
 <h2>SYNOPSIS</h2>
 <dl>
-<dt> <code>xdg-user-dirs-update</code> [OPTION&#8230;] [&#8211;set&nbsp;<i>NAME</i>&nbsp;<i>PATH</i>&#8230;]</dt></dl>
+<dt> <code>xdg-user-dirs-update</code> [OPTION&#8230;] [--set&nbsp;<i>NAME</i>&nbsp;<i>PATH</i>&#8230;]</dt></dl>
 <h2>DESCRIPTION</h2>
 <p> <code>xdg-user-dirs-update</code></p>
 <dd>updates the current state of the users user-dirs.dir. If none existed before then one is created based on the system default values, or falling back to the old non-translated filenames if such directories exists. The list of old directories used are: ~/Desktop, ~/Templates and ~/Public. </dd>

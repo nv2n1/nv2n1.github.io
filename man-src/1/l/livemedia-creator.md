@@ -11,31 +11,31 @@ description: "livemedia-creator – Create live install media"
 <p> livemedia-creator &#8211; Create live install media </p>
 <h2>SYNOPSIS</h2>
 <p> livemedia-creator [-h]<br/>
-&nbsp;(&#8211;make-iso | &#8211;make-disk | &#8211;make-fsimage | &#8211;make-appliance | &#8211;make-ami | &#8211;make-tar | &#8211;make-pxe-live | &#8211;make-ostree-live)<br/>
-&nbsp;[&#8211;iso ISO]&nbsp;[&#8211;disk-image DISK_IMAGE]<br/>
-&nbsp;[&#8211;fs-image FS_IMAGE]&nbsp;[&#8211;ks KS]<br/>
-&nbsp;[&#8211;image-name IMAGE_NAME]&nbsp;[&#8211;image-only]<br/>
-&nbsp;[&#8211;fs-label FS_LABEL]<br/>
-&nbsp;[&#8211;compression]&nbsp;[&#8211;compress-arg]<br/>
-&nbsp;[&#8211;live-rootfs-size LIVE_ROOTFS_SIZE]<br/>
-&nbsp;[&#8211;live-rootfs-keep-size LIVE_ROOTFS_KEEP_SIZE]<br/>
-&nbsp;[&#8211;keep-image]&nbsp;[&#8211;no-virt]&nbsp;[&#8211;proxy PROXY]<br/>
-&nbsp;[&#8211;anaconda-arg ANACONDA_ARGS]<br/>
-&nbsp;[&#8211;armplatform ARMPLATFORM]&nbsp;[&#8211;location LOCATION]<br/>
-&nbsp;[&#8211;logfile LOGFILE]<br/>
-&nbsp;[&#8211;lorax-templates LORAX_TEMPLATES]&nbsp;[&#8211;tmp TMP]<br/>
-&nbsp;[&#8211;resultdir RESULT_DIR]&nbsp;[&#8211;app-name APP_NAME]<br/>
-&nbsp;[&#8211;app-template APP_TEMPLATE]&nbsp;[&#8211;app-file APP_FILE]<br/>
-&nbsp;[&#8211;ram MEMORY]&nbsp;[&#8211;vcpus VCPUS]&nbsp;[&#8211;vnc VNC]<br/>
-&nbsp;[&#8211;arch ARCH]&nbsp;[&#8211;kernel-args KERNEL_ARGS]<br/>
-&nbsp;[&#8211;dracut-arg DRACUT_ARGS]&nbsp;[&#8211;title TITLE]<br/>
-&nbsp;[&#8211;project PROJECT]&nbsp;[&#8211;releasever RELEASEVER]<br/>
-&nbsp;[&#8211;volid VOLID]&nbsp;[&#8211;squashfs_args SQUASHFS_ARGS] </p>
+&nbsp;(--make-iso | --make-disk | --make-fsimage | --make-appliance | --make-ami | --make-tar | --make-pxe-live | --make-ostree-live)<br/>
+&nbsp;[--iso ISO]&nbsp;[--disk-image DISK_IMAGE]<br/>
+&nbsp;[--fs-image FS_IMAGE]&nbsp;[--ks KS]<br/>
+&nbsp;[--image-name IMAGE_NAME]&nbsp;[--image-only]<br/>
+&nbsp;[--fs-label FS_LABEL]<br/>
+&nbsp;[--compression]&nbsp;[--compress-arg]<br/>
+&nbsp;[--live-rootfs-size LIVE_ROOTFS_SIZE]<br/>
+&nbsp;[--live-rootfs-keep-size LIVE_ROOTFS_KEEP_SIZE]<br/>
+&nbsp;[--keep-image]&nbsp;[--no-virt]&nbsp;[--proxy PROXY]<br/>
+&nbsp;[--anaconda-arg ANACONDA_ARGS]<br/>
+&nbsp;[--armplatform ARMPLATFORM]&nbsp;[--location LOCATION]<br/>
+&nbsp;[--logfile LOGFILE]<br/>
+&nbsp;[--lorax-templates LORAX_TEMPLATES]&nbsp;[--tmp TMP]<br/>
+&nbsp;[--resultdir RESULT_DIR]&nbsp;[--app-name APP_NAME]<br/>
+&nbsp;[--app-template APP_TEMPLATE]&nbsp;[--app-file APP_FILE]<br/>
+&nbsp;[--ram MEMORY]&nbsp;[--vcpus VCPUS]&nbsp;[--vnc VNC]<br/>
+&nbsp;[--arch ARCH]&nbsp;[--kernel-args KERNEL_ARGS]<br/>
+&nbsp;[--dracut-arg DRACUT_ARGS]&nbsp;[--title TITLE]<br/>
+&nbsp;[--project PROJECT]&nbsp;[--releasever RELEASEVER]<br/>
+&nbsp;[--volid VOLID]&nbsp;[--squashfs_args SQUASHFS_ARGS] </p>
 <h2>DESCRIPTION</h2>
 <p> livemedia-creator uses Anaconda, kickstart and Lorax to create bootable media that use the same install path as a normal system install. It can be used to make live isos, bootable (partitioned) disk images and filesystem images for use with virtualization. </p>
 <p> The general idea is to use virt-install to install into a disk image and then use the disk image to create the bootable media. </p>
-<p> livemedia-creator &#8211;help will describe all of the options available. At the minimum you need: </p>
-<p> &#8211;make-iso to create a final bootable .iso &#8211;iso to specify the Anaconda install media to use with virt-install &#8211;ks is the kickstart to use to install the system </p>
+<p> livemedia-creator --help will describe all of the options available. At the minimum you need: </p>
+<p> --make-iso to create a final bootable .iso --iso to specify the Anaconda install media to use with virt-install --ks is the kickstart to use to install the system </p>
 <h2>OPTIONAL ARGUMENTS:</h2>
 <dl>
 <dt><code>-h, --help</code></dt>
@@ -128,11 +128,11 @@ description: "livemedia-creator – Create live install media"
 <dt><code>--ram MEMORY</code></dt>
 <dd> Memory to allocate for installer in megabytes. </dd>
 <dt><code>--vcpus VCPUS</code></dt>
-<dd> Passed to &#8211;vcpus command </dd>
+<dd> Passed to --vcpus command </dd>
 <dt><code>--vnc VNC</code></dt>
-<dd> Passed to &#8211;graphics command </dd>
+<dd> Passed to --graphics command </dd>
 <dt><code>--arch ARCH</code></dt>
-<dd> Passed to &#8211;arch command </dd>
+<dd> Passed to --arch command </dd>
 <dt><code>--kernel-args KERNEL_ARGS</code></dt>
 <dd> Additional argument to pass to the installation kernel </dd>
 </dl>

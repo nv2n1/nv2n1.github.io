@@ -19,19 +19,19 @@ git prune[-n][-v][--progress][--expire&lt;time&gt;][--][&lt;head&gt;...]
   <code>Note</code>  </dd>
 <p> In most cases, users should run <i>git gc</i>, which calls <i>git prune</i>. See the section &quot;NOTES&quot;, below. </p>
 </dl>
-<p> This runs <i>git fsck &#8211;unreachable</i> using all the refs available in <code>refs/</code>, optionally with additional set of objects specified on the command line, and prunes all unpacked objects unreachable from any of these head objects from the object database. In addition, it prunes the unpacked objects that are also found in packs by running <i>git prune-packed</i>. It also removes entries from .git/shallow that are not reachable by any ref. </p>
+<p> This runs <i>git fsck --unreachable</i> using all the refs available in <code>refs/</code>, optionally with additional set of objects specified on the command line, and prunes all unpacked objects unreachable from any of these head objects from the object database. In addition, it prunes the unpacked objects that are also found in packs by running <i>git prune-packed</i>. It also removes entries from .git/shallow that are not reachable by any ref. </p>
 <p> Note that unreachable, packed objects will remain. If this is not desired, see <code><a href="/docs/linux/man/1-git-repack/">git-repack</a></code>(1).</p>
 <h2>OPTIONS</h2>
-<p> -n, &#8211;dry-run</p>
+<p> -n, --dry-run</p>
 <dl>
 <dd> Do not remove anything; just report what it would remove.</dd></dl>
-<p> -v, &#8211;verbose</p>
+<p> -v, --verbose</p>
 <dl>
 <dd> Report all removed objects.</dd></dl>
-<p> &#8211;progress</p>
+<p> --progress</p>
 <dl>
 <dd> Show progress.</dd></dl>
-<p> &#8211;expire &lt;time&gt;</p>
+<p> --expire &lt;time&gt;</p>
 <dl>
 <dd> Only expire loose objects older than &lt;time&gt;.</dd></dl>
 <p> &#8212;</p>
@@ -50,7 +50,7 @@ $ git prune $(cd ../another &amp;&amp; git rev-parse --all)
 </dd></dl>
 <h2>NOTES</h2>
 <p> In most cases, users will not need to call <i>git prune</i> directly, but should instead call <i>git gc</i>, which handles pruning along with many other housekeeping tasks. </p>
-<p> For a description of which objects are considered for pruning, see <i>git fsck</i>&#8216;s &#8211;unreachable option.</p>
+<p> For a description of which objects are considered for pruning, see <i>git fsck</i>&#8216;s --unreachable option.</p>
 <h2>SEE ALSO</h2>
 <p> <code><a href="/docs/linux/man/1-git-fsck/">git-fsck</a></code>(1), <code><a href="/docs/linux/man/1-git-gc/">git-gc</a></code>(1), <code><a href="/docs/linux/man/1-git-reflog/">git-reflog</a></code>(1)</p>
 <h2>GIT</h2>

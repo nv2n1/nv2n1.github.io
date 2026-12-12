@@ -10,7 +10,7 @@ description: "gsftopk – render a ghostscript font in TeX pk form"
 
 <p> gsftopk &#8211; render a ghostscript font in TeX pk form </p>
 <h2>SYNOPSIS</h2>
-<p> <code>gsftopk</code> [-i <i>path</i>] [-q] [-t] [&#8211;debug=<i>n</i>] [&#8211;dosnames] [&#8211;interpreter=<i>path</i>] [&#8211;mapline=<i>line</i>] [&#8211;mapfile=<i>file</i>] [&#8211;quiet] [&#8211;test] [&#8211;help] [&#8211;version] <i>font</i> <i>dpi</i></p>
+<p> <code>gsftopk</code> [-i <i>path</i>] [-q] [-t] [--debug=<i>n</i>] [--dosnames] [--interpreter=<i>path</i>] [--mapline=<i>line</i>] [--mapfile=<i>file</i>] [--quiet] [--test] [--help] [--version] <i>font</i> <i>dpi</i></p>
 <h2>ARGUMENTS</h2>
 <dl>
 <dt><i>font</i></dt>
@@ -28,19 +28,19 @@ description: "gsftopk – render a ghostscript font in TeX pk form"
 <dd> Set the <code>Kpathsea</code> debug flags according to the integer <i>n</i>.</dd>
 <dt><code>--dosnames</code></dt>
 <dd> Use a name of the form <i>font</i><code>.pk</code> instead of <i>font</i><code>.</code><i>dpi</i><code>pk</code>.</dd>
-<dt><code>-h</code>, &#8211;help</dt>
+<dt><code>-h</code>, --help</dt>
 <dd> Print a brief help synopsis and exit.</dd>
-<dt><code>-i </code><i>path</i>, &#8211;interpreter=<i>path</i></dt>
+<dt><code>-i </code><i>path</i>, --interpreter=<i>path</i></dt>
 <dd> Use <i>path</i> as the Ghostscript interpreter.</dd>
 <dt><code>--mapfile=</code><i>file</i></dt>
 <dd> Use <i>file</i> to look for the map information for <i>font</i>. This should be the full name of the file (in other words, no path searching algorithms are applied).</dd>
 <dt><code>--mapline=</code><i>line</i></dt>
 <dd> Use <i>line</i> instead of looking for an entry in a map file. The first word of <i>line</i> must match <i>font</i>.</dd>
-<dt><code>-q</code>, &#8211;quiet</dt>
+<dt><code>-q</code>, --quiet</dt>
 <dd> Operate quietly; i.e., without writing any messages to the standard output.</dd>
-<dt><code>-t</code>, &#8211;test</dt>
+<dt><code>-t</code>, --test</dt>
 <dd> Test run: return zero status if the font can be found in the map file(s), and nonzero status if it cannot. If this option is specified, then the <i>dpi</i> argument is optional (since the font will not be generated).</dd>
-<dt><code>-v</code>, &#8211;version</dt>
+<dt><code>-v</code>, --version</dt>
 <dd> Print the version number and exit.</dd></dl>
 <h2>ENVIRONMENT VARIABLES</h2>
 <dl>

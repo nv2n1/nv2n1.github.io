@@ -18,8 +18,8 @@ ndctl zero - labels&lt;nmem0&gt;[&lt;nmem1&gt;..&lt;nmemN&gt;][&lt;options&gt;]
 <h2>OPTIONS</h2>
 <p> &lt;memory device(s)&gt;&#8230;</p>
 <dl>
-<dd> One or more <i>nmemX</i> device names. The keyword <i>all</i> can be specified to operate on every dimm in the system, optionally filtered by bus id (see &#8211;bus= option).</dd></dl>
-<p> -b, &#8211;bus=</p>
+<dd> One or more <i>nmemX</i> device names. The keyword <i>all</i> can be specified to operate on every dimm in the system, optionally filtered by bus id (see --bus= option).</dd></dl>
+<p> -b, --bus=</p>
 <dl>
 <dd> Limit operation to memory devices (dimms) that are on the given bus. Where <i>bus</i> can be a provider name or a bus id number.</dd></dl>
 <p> -v</p>

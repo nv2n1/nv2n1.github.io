@@ -19,20 +19,20 @@ git merge - base[-a | --all]&lt;commit&gt;&lt;commit&gt;... git merge - base[-a 
 <p> As the most common special case, specifying only two commits on the command line means computing the merge base between the given two commits. </p>
 <p> More generally, among the two commits to compute the merge base from, one is specified by the first commit argument on the command line; the other commit is a (possibly hypothetical) commit that is a merge across all the remaining commits on the command line. </p>
 <p> As a consequence, the <i>merge base</i> is not necessarily contained in each of the commit arguments if more than two commits are specified. This is different from <code><a href="/docs/linux/man/1-git-show-branch/">git-show-branch</a></code>(1) when used with the <code>--merge-base</code> option. </p>
-<p> &#8211;octopus</p>
+<p> --octopus</p>
 <dl>
-<dd> Compute the best common ancestors of all supplied commits, in preparation for an n-way merge. This mimics the behavior of <i>git show-branch &#8211;merge-base</i>.</dd></dl>
-<p> &#8211;independent</p>
+<dd> Compute the best common ancestors of all supplied commits, in preparation for an n-way merge. This mimics the behavior of <i>git show-branch --merge-base</i>.</dd></dl>
+<p> --independent</p>
 <dl>
-<dd> Instead of printing merge bases, print a minimal subset of the supplied commits with the same ancestors. In other words, among the commits given, list those which cannot be reached from any other. This mimics the behavior of <i>git show-branch &#8211;independent</i>.</dd></dl>
-<p> &#8211;is-ancestor</p>
+<dd> Instead of printing merge bases, print a minimal subset of the supplied commits with the same ancestors. In other words, among the commits given, list those which cannot be reached from any other. This mimics the behavior of <i>git show-branch --independent</i>.</dd></dl>
+<p> --is-ancestor</p>
 <dl>
 <dd> Check if the first &lt;commit&gt; is an ancestor of the second &lt;commit&gt;, and exit with status 0 if true, or with status 1 if not. Errors are signaled by a non-zero status that is not 1.</dd></dl>
-<p> &#8211;fork-point</p>
+<p> --fork-point</p>
 <dl>
 <dd> Find the point at which a branch (or any history that leads to &lt;commit&gt;) forked from another branch (or any reference) &lt;ref&gt;. This does not just look for the common ancestor of the two commits, but also takes into account the reflog of &lt;ref&gt; to see if the history leading to &lt;commit&gt; forked from an earlier incarnation of the branch &lt;ref&gt; (see discussion on this mode below).</dd></dl>
 <h2>OPTIONS</h2>
-<p> -a, &#8211;all</p>
+<p> -a, --all</p>
 <dl>
 <dd> Output all merge bases for the commits, instead of just one.</dd></dl>
 <h2>DISCUSSION</h2>

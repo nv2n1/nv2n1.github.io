@@ -27,7 +27,7 @@ description: "cdargs – bookmarks and browser for cd shell built-in"
 <p> For <i>csh</i>-like shells:<br/>
  alias cv &#8216;cdargs \!* &amp;&amp; cd `cat $HOME/.cdargsresult`&#8217; </p>
 <p> Now you only have to put the <i>cdargs</i> binary somewhere into your path. </p>
-<p> Of course you can create functions and/or aliases for different purposes. You might want to add a <i>pwd</i> call to echo your current directories or put &#8211;nowrap in your functions to enable a different scrolling behavior. See section SHELL FUNCTIONS below. </p>
+<p> Of course you can create functions and/or aliases for different purposes. You might want to add a <i>pwd</i> call to echo your current directories or put --nowrap in your functions to enable a different scrolling behavior. See section SHELL FUNCTIONS below. </p>
 <p> Since version 1.19 cdargs brings a collection of bash functions (and since 1.20 tcsh aliases, too) with it. You only have to source this in your ~/.profile or ~/.bashrc (or ~/.tcsh) and you get nice kinds of magic prepared (completion&#8230;). Please read the cdargs-bash.sh or cdargs-tcsh.csh respectively for the documentation of these functions. </p>
 <h2>COMMAND-LINE OPTIONS</h2>
 <p> You can call <i>cdargs</i> with a few options, but otherwise you probably won&#8217;t call it directly but via the function you defined.</p>
@@ -62,7 +62,7 @@ description: "cdargs – bookmarks and browser for cd shell built-in"
 <p> If it <code>exactly</code> matches a description string this is the result (that means cdargs closes the curses window, exits and the changing of directories takes place).<br/>
 &nbsp; If it doesn&#8217;t match a line, that line won&#8217;t be displayed. </p>
 <p> And to make things even more complicated you can affect this behavior by using the &quot;&#8211;noresolve&quot; option. This option is used when you think you give a <i>Needle</i> which matches descriptions exactly but you don&#8217;t want it to be resolved if it does. This option is internally turned on when you delete an entry (otherwise the deletion of entries until only one entry is left would lead to resolving) or when the bookmarks file contains only one entry. </p>
-<p> Finally, if the filtered list (but not the bookmarks file) contains only one entry it is selected and the program exits successfully, unless you chose &#8211;noresolve. </p>
+<p> Finally, if the filtered list (but not the bookmarks file) contains only one entry it is selected and the program exits successfully, unless you chose --noresolve. </p>
 <p> I can only hope that you understand this nested if babble&#8230; </p>
 <p> Please note, that the existence of a <i>Needle</i> disables the saving of the list at the end of the program.<br/>
 &nbsp;</dl>

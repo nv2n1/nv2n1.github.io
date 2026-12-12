@@ -9,7 +9,7 @@ description: "bundle-binstubs – Install the binstubs of the listed gems"
 
 <p><code>bundle-binstubs</code> &#8211; Install the binstubs of the listed gems </p>
 <h2>Synopsis</h2>
-<p><code>bundle binstubs</code> <i>GEM_NAME</i> [&#8211;force] [&#8211;path PATH] [&#8211;standalone]</p>
+<p><code>bundle binstubs</code> <i>GEM_NAME</i> [--force] [--path PATH] [--standalone]</p>
 <h2>Description</h2>
 <p>Binstubs are scripts that wrap around executables. Bundler creates a small Ruby file (a binstub) that loads Bundler, runs the command, and puts it into <code>bin/</code>. Binstubs are a shortcut-or alternative- to always using <code>bundle exec</code>. This gives you a file that can be run directly, and one that will always run the correct gem version used by the application. </p>
 <p> For example, if you run <code>bundle binstubs rspec-core</code>, Bundler will create the file <code>bin/rspec</code>. That file will contain enough code to load Bundler, tell it to load the bundled gems, and then run rspec. </p>
@@ -24,5 +24,5 @@ description: "bundle-binstubs – Install the binstubs of the listed gems"
 <dd>Makes binstubs that can work without depending on Rubygems or Bundler at runtime.</dd>
 <dt><code>--shebang</code></dt>
 <dd>Specify a different shebang executable name than the default (default &#8216;ruby&#8217;)</dd></dl>
-<h2>Bundle Install &#8211;Binstubs</h2>
+<h2>Bundle Install --Binstubs</h2>
 <p>To create binstubs for all the gems in the bundle you can use the <code>--binstubs</code> flag in bundle <a href="/docs/linux/man/1-install/">install</a>(1) <i>bundle-install.1.html</i>.</p>

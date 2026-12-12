@@ -10,14 +10,14 @@ description: "tv_grab_it – Grab TV listings for Italy."
 
 <p> tv_grab_it &#8211; Grab TV listings for Italy. </p>
 <h2>SYNOPSIS</h2>
-<p> tv_grab_it &#8211;help </p>
-<p> tv_grab_it [&#8211;config-file FILE] &#8211;configure </p>
-<p> tv_grab_it [&#8211;config-file FILE] [&#8211;output FILE]<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[&#8211;days N]&nbsp;[&#8211;offset N]&nbsp;[&#8211;quiet]<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[&#8211;slow]&nbsp;[&#8211;verbose]&nbsp;[&#8211;errors-in-xml]<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[&#8211;backend SITE1[,SITE2[,SITE3]]] <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt> [&#8211;cache-slow]</p>
+<p> tv_grab_it --help </p>
+<p> tv_grab_it [--config-file FILE] --configure </p>
+<p> tv_grab_it [--config-file FILE] [--output FILE]<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[--days N]&nbsp;[--offset N]&nbsp;[--quiet]<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[--slow]&nbsp;[--verbose]&nbsp;[--errors-in-xml]<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[--backend SITE1[,SITE2[,SITE3]]] <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt> [--cache-slow]</p>
 <h2>DESCRIPTION</h2>
-<p> Output TV listings for several channels available in Italy. The grabber relies on parsing HTML so it might stop working at any time. The data comes from different backends. This is to minimize blackouts in case of site changes but also to extend the number of channels. If the grabber can&#8217;t find the data with the first backend it will try the second one, and so on. You can specify your order of preference using the &#8211;backend option. </p>
+<p> Output TV listings for several channels available in Italy. The grabber relies on parsing HTML so it might stop working at any time. The data comes from different backends. This is to minimize blackouts in case of site changes but also to extend the number of channels. If the grabber can&#8217;t find the data with the first backend it will try the second one, and so on. You can specify your order of preference using the --backend option. </p>
 <p> Currently configured backends are (in default order):</p>
 <dl>
 <dt><code>skylife</code> &#8211; grabs data from <a rel="nofollow" href="http://www.skylife.it">www.skylife.it</a></dt>
@@ -38,26 +38,26 @@ description: "tv_grab_it – Grab TV listings for Italy."
 <p> <code>--offset N</code> Start N days in the future. The default is to start from today. </p>
 <p> <code>--quiet</code> Suppress the progress messages normally written to standard error. </p>
 <p> <code>--slow</code> Downloads more details (descriptions, actors&#8230;). This means downloading a new file for each programme, so it&#8217;s off by default to save time. </p>
-<p> <code>--cache-slow</code> If you use the &#8211;cache option to speed up thing when you grab data several times a week, using this option you will cache only the &#8211;slow data, so you shouldn&#8217;t miss changes in schedules. </p>
+<p> <code>--cache-slow</code> If you use the --cache option to speed up thing when you grab data several times a week, using this option you will cache only the --slow data, so you shouldn&#8217;t miss changes in schedules. </p>
 <p> <code>--verbose</code> Prints out verbose information useful for debugging. </p>
 <p> <code>--errors-in-xml</code> Outputs warnings as programmes in the xml file, so that you can see errors in your favorite frontend in addition to the default STDERR.  </p>
 <p> <code>--backend</code> Set the backend (or backends) to use. See the examples. </p>
 <p> <code>--version</code> Show the version of the grabber. </p>
 <p> <code>--help</code> Print a help message and exit.</p>
 <h2>CAVEATS</h2>
-<p> If you use &#8211;quiet you should also use &#8211;errors-in-xml or you won&#8217;t be warned about errors. Note also that, as opposed to previous versions, this grabber doesn&#8217;t die if it cannot find any data, but returns an empty (or optionally containing just warnings) xml file instead. </p>
-<p> The backends&#8217; data quality differs a lot. For example, mytv was very basic, yet complete and uses the least amount of bandwith. Skytv has a lot of channels, but unless you use it with the &#8211;slow option the data is not very good (and in this case i would be VERY slow). wfactory is a good overall site if you don&#8217;t need the whole sky package.</p>
+<p> If you use --quiet you should also use --errors-in-xml or you won&#8217;t be warned about errors. Note also that, as opposed to previous versions, this grabber doesn&#8217;t die if it cannot find any data, but returns an empty (or optionally containing just warnings) xml file instead. </p>
+<p> The backends&#8217; data quality differs a lot. For example, mytv was very basic, yet complete and uses the least amount of bandwith. Skytv has a lot of channels, but unless you use it with the --slow option the data is not very good (and in this case i would be VERY slow). wfactory is a good overall site if you don&#8217;t need the whole sky package.</p>
 <h2>EXAMPLES</h2>
 <dl>
-<dt>tv_grab_it &#8211;backend mtvit &#8211;configure</dt>
+<dt>tv_grab_it --backend mtvit --configure</dt>
 <dd> configures tv_grab_it using only the backend mtvit</dd>
-<dt>tv_grab_it &#8211;backend skylife,wfactory &#8211;days 1</dt>
-<dd> grabs one day of data overiding the default order (could also be &#8211;backend skylife &#8211;backend wfactory)</dd>
-<dt>tv_grab_it &#8211;cache &#8211;slow &#8211;days 3</dt>
+<dt>tv_grab_it --backend skylife,wfactory --days 1</dt>
+<dd> grabs one day of data overiding the default order (could also be --backend skylife --backend wfactory)</dd>
+<dt>tv_grab_it --cache --slow --days 3</dt>
 <dd> grabs the full data for the next three days using the default backend order and using a disk cache.</dd></dl>
 <h2>RECOMMENDED USAGE</h2>
 <dl>
-<dt>tv_grab_it &#8211;cache &#8211;slow &#8211;cache-slow &#8211;errors-in-xml</dt>
+<dt>tv_grab_it --cache --slow --cache-slow --errors-in-xml</dt>
 </dl>
 <h2>SEE ALSO</h2>
 <p> xmltv.</p>

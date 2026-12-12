@@ -11,8 +11,8 @@ description: "oggz-scan — Scan an Ogg file and output characteristic landmarks
 <p> oggz-scan &#8212; Scan an Ogg file and output characteristic landmarks<br/>
 &nbsp;</p>
 <h2>SYNOPSIS</h2>
-<p> <code>oggz-scan</code> [-k | &#8211;keyframe ] [-o <code>filename</code> | &#8211;output <code>filename</code> ] [-f <code>format</code> | &#8211;format <code>format</code> ] filename </p>
-<p> <code>oggz-scan</code> [-h | &#8211;help ] [-v | &#8211;version ]</p>
+<p> <code>oggz-scan</code> [-k | --keyframe ] [-o <code>filename</code> | --output <code>filename</code> ] [-f <code>format</code> | --format <code>format</code> ] filename </p>
+<p> <code>oggz-scan</code> [-h | --help ] [-v | --version ]</p>
 <h2>Description</h2>
 <p> <code>oggz-scan</code> scans the content of an Ogg file and outputs timestamps of characteristic features.</p>
 <h2>Options</h2>
@@ -20,19 +20,19 @@ description: "oggz-scan — Scan an Ogg file and output characteristic landmarks
 &nbsp;</p>
 <h3>Output options</h3>
 <dl>
-<dt>-o <code>filename</code>, &#8211;output <code>filename</code></dt>
+<dt>-o <code>filename</code>, --output <code>filename</code></dt>
 <dd> Write output to the specified <code>filename</code> instead of printing it to standard output.</dd>
-<dt>-f <code>format</code>, &#8211;format <code>format</code></dt>
+<dt>-f <code>format</code>, --format <code>format</code></dt>
 <dd> Write output in the specified <code>format</code>. Supported formats are plain, cmml, html. (Default: plain)</dd></dl>
 <h3>Feature options</h3>
 <dl>
-<dt>-k, &#8211;keyframe</dt>
+<dt>-k, --keyframe</dt>
 <dd> Display timestamps of unforced Theora keyframes.</dd></dl>
 <h3>Miscellaneous options</h3>
 <dl>
-<dt>-h, &#8211;help</dt>
+<dt>-h, --help</dt>
 <dd> Display usage information and exit.</dd>
-<dt>-v, &#8211;version</dt>
+<dt>-v, --version</dt>
 <dd> Output version information and exit.</dd></dl>
 <h2>AUTHOR</h2>
 <p> Silvia Pfeiffer October 7, 2005;</p>

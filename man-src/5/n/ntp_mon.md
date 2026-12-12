@@ -437,7 +437,7 @@ description: "ntp_mon – Monitoring Options"
 </tr>
 </table>
 <dt><code>timingstats</code></dt>
-<dd>(Only available when the deamon is compiled with process time debugging support (&#8211;enable-debug-timing &#8211; costs performance). Record processing time statistics for various selected code paths. <code>53876 36.920 10.0.3.5 1 0.000014592 input processing delay</code> </dd>
+<dd>(Only available when the deamon is compiled with process time debugging support (--enable-debug-timing &#8211; costs performance). Record processing time statistics for various selected code paths. <code>53876 36.920 10.0.3.5 1 0.000014592 input processing delay</code> </dd>
 <table BORDER WIDTH=100%>
 <tr VALIGN=top>
 <td>Item </td>

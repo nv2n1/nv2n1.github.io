@@ -14,7 +14,7 @@ description: "fakechroot – gives a fake chroot environment"
 <h2>DESCRIPTION</h2>
 <p> fakechroot runs a command in an environment were is additional possibility to use <i><a href="/docs/linux/man/8-chroot/">chroot</a></i>(8) command without root privileges. This is useful for allowing users to create own chrooted environment with possibility to install another packages without need for root privileges. </p>
 <p> fakechroot replaces more library functions (<i><a href="/docs/linux/man/2-chroot/">chroot</a></i>(2), <i><a href="/docs/linux/man/2-open/">open</a></i>(2), etc.) by ones that simulate the effect the real library functions would have had, had the user really been in chroot. These wrapper functions are in a shared library <i>/usr/lib/fakechroot/libfakechroot.so</i> which is loaded through the <code>LD_PRELOAD</code> mechanism of the dynamic loader. (See <i><a href="/docs/linux/man/8-ld-so/">ld.so</a></i>(8)) </p>
-<p> In fake chroot you can install Debian bootstrap with `debootstrap &#8211;variant=fakechroot&#8217; command. In this environment you can use i.e. <i><a href="/docs/linux/man/8-apt-get/">apt-get</a></i>(8) command to install another packages from common user&#8217;s account. </p>
+<p> In fake chroot you can install Debian bootstrap with `debootstrap --variant=fakechroot&#8217; command. In this environment you can use i.e. <i><a href="/docs/linux/man/8-apt-get/">apt-get</a></i>(8) command to install another packages from common user&#8217;s account. </p>
 <p> In the current version, the fakechroot does not provide the <i><a href="/docs/linux/man/1-fakeroot/">fakeroot</a></i>(1) functionality! You might to call fakechroot with fakeroot command, if you want to emulate root environment, i.e.: </p>
 <pre>
  $ fakeroot fakechroot /usr/sbin/chroot /tmp/debian /bin/sh
@@ -111,9 +111,9 @@ description: "fakechroot – gives a fake chroot environment"
 <dt>o</dt>
 <dd> <i>lckpwdf()</i> and <i>ulckpwdf()</i> are ignored so <i><a href="/docs/linux/man/1-passwd/">passwd</a></i>(1) command should work</dd>
 <dt>o</dt>
-<dd> Your real uid should exist in <i>/etc/passwd</i>. Create it with adduser &#8211;uid <i>realuid</i> <i>realuser</i>.</dd>
+<dd> Your real uid should exist in <i>/etc/passwd</i>. Create it with adduser --uid <i>realuid</i> <i>realuser</i>.</dd>
 <dt>o</dt>
-<dd> <i>debuild</i>(1) cleans environment. Use &#8211;preserve-env option to prevent this behaviour.</dd></dl>
+<dd> <i>debuild</i>(1) cleans environment. Use --preserve-env option to prevent this behaviour.</dd></dl>
 <h2>COPYING</h2>
 <p> fakechroot is distributed under the GNU Lesser General Public License (LGPL 2.1 or greater).</p>
 <h2>AUTHORS</h2>

@@ -10,11 +10,11 @@ description: "virtdetect — Detect if this system is running as a virtual machi
 
 <p> virtdetect &#8212; Detect if this system is running as a virtual machine </p>
 <h2>SYNOPSIS</h2>
-<p> virtdetect [ &#8211;verbose ] [ &#8211;detect-host ]</p>
+<p> virtdetect [ --verbose ] [ --detect-host ]</p>
 <h2>DESCRIPTION</h2>
 <p> Attempts to determine if this system is running under some form of virtualization. </p>
-<p> If &#8211;verbose is enabled, each check will be output. Otherwise, only the result will be output. </p>
-<p> if &#8211;detect-host is enabled, try and detect virtualization host (as opposed to guest) platforms</p>
+<p> If --verbose is enabled, each check will be output. Otherwise, only the result will be output. </p>
+<p> if --detect-host is enabled, try and detect virtualization host (as opposed to guest) platforms</p>
 <h2>OPTIONS</h2>
 <dl>
 <dt><code>--verbose</code></dt>

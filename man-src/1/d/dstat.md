@@ -20,226 +20,226 @@ description: "dstat – versatile tool for generating system resource statistics
 <p> <code>Note</code> Users of Sleuthkit might find Sleuthkit&#8217;s dstat being renamed to datastat to avoid a name conflict. See Debian bug #283709 for more information. </p>
 <h2>OPTIONS</h2>
 <dl>
-<dt>-c, &#8211;cpu</dt>
+<dt>-c, --cpu</dt>
 <dd> enable cpu stats (system, user, idle, wait, hardware interrupt, software interrupt)</dd>
 <dt>-C 0,3,total</dt>
 <dd> include cpu0, cpu3 and total (when using -c/&#8211;cpu)</dd>
-<dt>-d, &#8211;disk</dt>
+<dt>-d, --disk</dt>
 <dd> enable disk stats (read, write)</dd>
 <dt>-D total,hda</dt>
 <dd> include total and hda (when using -d/&#8211;disk)</dd>
-<dt>-g, &#8211;page</dt>
+<dt>-g, --page</dt>
 <dd> enable page stats (page in, page out)</dd>
-<dt>-i, &#8211;int</dt>
+<dt>-i, --int</dt>
 <dd> enable interrupt stats</dd>
 <dt>-I 5,10</dt>
 <dd> include interrupt 5 and 10 (when using -i/&#8211;int)</dd>
-<dt>-l, &#8211;load</dt>
+<dt>-l, --load</dt>
 <dd> enable load average stats (1 min, 5 mins, 15mins)</dd>
-<dt>-m, &#8211;mem</dt>
+<dt>-m, --mem</dt>
 <dd> enable memory stats (used, buffers, cache, free)</dd>
-<dt>-n, &#8211;net</dt>
+<dt>-n, --net</dt>
 <dd> enable network stats (receive, send)</dd>
 <dt>-N eth1,total</dt>
 <dd> include eth1 and total (when using -n/&#8211;net)</dd>
-<dt>-p, &#8211;proc</dt>
+<dt>-p, --proc</dt>
 <dd> enable process stats (runnable, uninterruptible, new)</dd>
-<dt>-r, &#8211;io</dt>
+<dt>-r, --io</dt>
 <dd> enable I/O request stats (read, write requests)</dd>
-<dt>-s, &#8211;swap</dt>
+<dt>-s, --swap</dt>
 <dd> enable swap stats (used, free)</dd>
 <dt>-S swap1,total</dt>
 <dd> include swap1 and total (when using -s/&#8211;swap)</dd>
-<dt>-t, &#8211;time</dt>
+<dt>-t, --time</dt>
 <dd> enable time/date output</dd>
-<dt>-T, &#8211;epoch</dt>
+<dt>-T, --epoch</dt>
 <dd> enable time counter (seconds since epoch)</dd>
-<dt>-y, &#8211;sys</dt>
+<dt>-y, --sys</dt>
 <dd> enable system stats (interrupts, context switches)</dd>
-<dt>&#8211;aio</dt>
+<dt>--aio</dt>
 <dd> enable aio stats (asynchronous I/O)</dd>
-<dt>&#8211;fs, &#8211;filesystem</dt>
+<dt>--fs, --filesystem</dt>
 <dd> enable filesystem stats (open files, inodes)</dd>
-<dt>&#8211;ipc</dt>
+<dt>--ipc</dt>
 <dd> enable ipc stats (message queue, semaphores, shared memory)</dd>
-<dt>&#8211;lock</dt>
+<dt>--lock</dt>
 <dd> enable file lock stats (posix, flock, read, write)</dd>
-<dt>&#8211;raw</dt>
+<dt>--raw</dt>
 <dd> enable raw stats (raw sockets)</dd>
-<dt>&#8211;socket</dt>
+<dt>--socket</dt>
 <dd> enable socket stats (total, tcp, udp, raw, ip-fragments)</dd>
-<dt>&#8211;tcp</dt>
+<dt>--tcp</dt>
 <dd> enable tcp stats (listen, established, syn, time_wait, close)</dd>
-<dt>&#8211;udp</dt>
+<dt>--udp</dt>
 <dd> enable udp stats (listen, active)</dd>
-<dt>&#8211;unix</dt>
+<dt>--unix</dt>
 <dd> enable unix stats (datagram, stream, listen, active)</dd>
-<dt>&#8211;vm</dt>
+<dt>--vm</dt>
 <dd> enable vm stats (hard pagefaults, soft pagefaults, allocated, free)</dd>
-<dt>&#8211;plugin-name</dt>
+<dt>--plugin-name</dt>
 <dd> enable (external) plugins by plugin name, see <code>PLUGINS</code> for options</dd>
 <dt>Possible internal stats are</dt>
 <dd> aio, cpu, cpu24, disk, disk24, disk24old, epoch, fs, int, int24, io, ipc, load, lock, mem, net, page, page24, proc, raw, socket, swap, swapold, sys, tcp, time, udp, unix, vm</dd>
-<dt>&#8211;list</dt>
+<dt>--list</dt>
 <dd> list the internal and external plugin names</dd>
-<dt>-a, &#8211;all</dt>
+<dt>-a, --all</dt>
 <dd> equals -cdngy (default)</dd>
-<dt>-f, &#8211;full</dt>
+<dt>-f, --full</dt>
 <dd> expand -C, -D, -I, -N and -S discovery lists</dd>
-<dt>-v, &#8211;vmstat</dt>
+<dt>-v, --vmstat</dt>
 <dd> equals -pmgdsc -D total</dd>
-<dt>&#8211;bits</dt>
+<dt>--bits</dt>
 <dd> force bits for values expressed in bytes</dd>
-<dt>&#8211;float</dt>
+<dt>--float</dt>
 <dd> force float values on screen (mutual exclusive with <code>--integer</code>)</dd>
-<dt>&#8211;integer</dt>
+<dt>--integer</dt>
 <dd> force integer values on screen (mutual exclusive with <code>--float</code>)</dd>
-<dt>&#8211;bw, &#8211;blackonwhite</dt>
+<dt>--bw, --blackonwhite</dt>
 <dd> change colors for white background terminal</dd>
-<dt>&#8211;nocolor</dt>
+<dt>--nocolor</dt>
 <dd> disable colors (implies <code>--noupdate</code>)</dd>
-<dt>&#8211;noheaders</dt>
+<dt>--noheaders</dt>
 <dd> disable repetitive headers</dd>
-<dt>&#8211;noupdate</dt>
+<dt>--noupdate</dt>
 <dd> disable intermediate updates when delay &gt; 1</dd>
-<dt>&#8211;output file</dt>
+<dt>--output file</dt>
 <dd> write CSV output to file</dd>
-<dt>&#8211;profile</dt>
+<dt>--profile</dt>
 <dd> show profiling statistics when exiting dstat</dd></dl>
 <h2>PLUGINS</h2>
 <p> While anyone can create their own dstat plugins (and contribute them) dstat ships with a number of plugins already that extend its capabilities greatly. Here is an overview of the plugins dstat ships with: </p>
 <dl>
-<dt>&#8211;battery</dt>
+<dt>--battery</dt>
 <dd> battery in percentage (needs ACPI)</dd>
-<dt>&#8211;battery-remain</dt>
+<dt>--battery-remain</dt>
 <dd> battery remaining in hours, minutes (needs ACPI)</dd>
-<dt>&#8211;cpufreq</dt>
+<dt>--cpufreq</dt>
 <dd> CPU frequency in percentage (needs ACPI)</dd>
-<dt>&#8211;dbus</dt>
+<dt>--dbus</dt>
 <dd> number of dbus connections (needs python-dbus)</dd>
-<dt>&#8211;disk-tps</dt>
+<dt>--disk-tps</dt>
 <dd> per disk transactions per second (tps) stats</dd>
-<dt>&#8211;disk-util</dt>
+<dt>--disk-util</dt>
 <dd> per disk utilization in percentage</dd>
-<dt>&#8211;dstat</dt>
+<dt>--dstat</dt>
 <dd> show dstat cputime consumption and latency</dd>
-<dt>&#8211;dstat-cpu</dt>
+<dt>--dstat-cpu</dt>
 <dd> show dstat advanced cpu usage</dd>
-<dt>&#8211;dstat-ctxt</dt>
+<dt>--dstat-ctxt</dt>
 <dd> show dstat context switches</dd>
-<dt>&#8211;dstat-mem</dt>
+<dt>--dstat-mem</dt>
 <dd> show dstat advanced memory usage</dd>
-<dt>&#8211;fan</dt>
+<dt>--fan</dt>
 <dd> fan speed (needs ACPI)</dd>
-<dt>&#8211;freespace</dt>
+<dt>--freespace</dt>
 <dd> per filesystem disk usage</dd>
-<dt>&#8211;gpfs</dt>
+<dt>--gpfs</dt>
 <dd> GPFS read/write I/O (needs mmpmon)</dd>
-<dt>&#8211;gpfs-ops</dt>
+<dt>--gpfs-ops</dt>
 <dd> GPFS filesystem operations (needs mmpmon)</dd>
-<dt>&#8211;helloworld</dt>
+<dt>--helloworld</dt>
 <dd> Hello world example dstat plugin</dd>
-<dt>&#8211;innodb-buffer</dt>
+<dt>--innodb-buffer</dt>
 <dd> show innodb buffer stats</dd>
-<dt>&#8211;innodb-io</dt>
+<dt>--innodb-io</dt>
 <dd> show innodb I/O stats</dd>
-<dt>&#8211;innodb-ops</dt>
+<dt>--innodb-ops</dt>
 <dd> show innodb operations counters</dd>
-<dt>&#8211;lustre</dt>
+<dt>--lustre</dt>
 <dd> show lustre I/O throughput</dd>
-<dt>&#8211;memcache-hits</dt>
+<dt>--memcache-hits</dt>
 <dd> show the number of hits and misses from memcache</dd>
-<dt>&#8211;mysql5-cmds</dt>
+<dt>--mysql5-cmds</dt>
 <dd> show the MySQL5 command stats</dd>
-<dt>&#8211;mysql5-conn</dt>
+<dt>--mysql5-conn</dt>
 <dd> show the MySQL5 connection stats</dd>
-<dt>&#8211;mysql5-io</dt>
+<dt>--mysql5-io</dt>
 <dd> show the MySQL5 I/O stats</dd>
-<dt>&#8211;mysql5-keys</dt>
+<dt>--mysql5-keys</dt>
 <dd> show the MySQL5 keys stats</dd>
-<dt>&#8211;mysql-io</dt>
+<dt>--mysql-io</dt>
 <dd> show the MySQL I/O stats</dd>
-<dt>&#8211;mysql-keys</dt>
+<dt>--mysql-keys</dt>
 <dd> show the MySQL keys stats</dd>
-<dt>&#8211;net-packets</dt>
+<dt>--net-packets</dt>
 <dd> show the number of packets received and transmitted</dd>
-<dt>&#8211;nfs3</dt>
+<dt>--nfs3</dt>
 <dd> show NFS v3 client operations</dd>
-<dt>&#8211;nfs3-ops</dt>
+<dt>--nfs3-ops</dt>
 <dd> show extended NFS v3 client operations</dd>
-<dt>&#8211;nfsd3</dt>
+<dt>--nfsd3</dt>
 <dd> show NFS v3 server operations</dd>
-<dt>&#8211;nfsd3-ops</dt>
+<dt>--nfsd3-ops</dt>
 <dd> show extended NFS v3 server operations</dd>
-<dt>&#8211;ntp</dt>
+<dt>--ntp</dt>
 <dd> show NTP time from an NTP server</dd>
-<dt>&#8211;postfix</dt>
+<dt>--postfix</dt>
 <dd> show postfix queue sizes (needs postfix)</dd>
-<dt>&#8211;power</dt>
+<dt>--power</dt>
 <dd> show power usage</dd>
-<dt>&#8211;proc-count</dt>
+<dt>--proc-count</dt>
 <dd> show total number of processes</dd>
-<dt>&#8211;qmail</dt>
+<dt>--qmail</dt>
 <dd> show qmail queue sizes (needs qmail)</dd>
-<dt>&#8211;rpc</dt>
+<dt>--rpc</dt>
 <dd> show RPC client calls stats</dd>
-<dt>&#8211;rpcd</dt>
+<dt>--rpcd</dt>
 <dd> show RPC server calls stats</dd>
-<dt>&#8211;sendmail</dt>
+<dt>--sendmail</dt>
 <dd> show sendmail queue size (needs sendmail)</dd>
-<dt>&#8211;snooze</dt>
+<dt>--snooze</dt>
 <dd> show number of ticks per second</dd>
-<dt>&#8211;squid</dt>
+<dt>--squid</dt>
 <dd> show squid usage statistics</dd>
-<dt>&#8211;test</dt>
+<dt>--test</dt>
 <dd> show test plugin output</dd>
-<dt>&#8211;thermal</dt>
+<dt>--thermal</dt>
 <dd> system temperature sensors</dd>
-<dt>&#8211;top-bio</dt>
+<dt>--top-bio</dt>
 <dd> show most expensive block I/O process</dd>
-<dt>&#8211;top-bio-adv</dt>
+<dt>--top-bio-adv</dt>
 <dd> show most expensive block I/O process (incl. pid and other stats)</dd>
-<dt>&#8211;top-childwait</dt>
+<dt>--top-childwait</dt>
 <dd> show process waiting for child the most</dd>
-<dt>&#8211;top-cpu</dt>
+<dt>--top-cpu</dt>
 <dd> show most expensive CPU process</dd>
-<dt>&#8211;top-cpu-adv</dt>
+<dt>--top-cpu-adv</dt>
 <dd> show most expensive CPU process (incl. pid and other stats)</dd>
-<dt>&#8211;top-cputime</dt>
+<dt>--top-cputime</dt>
 <dd> show process using the most CPU time (in ms)</dd>
-<dt>&#8211;top-cputime-avg</dt>
+<dt>--top-cputime-avg</dt>
 <dd> show process with the highest average timeslice (in ms)</dd>
-<dt>&#8211;top-int</dt>
+<dt>--top-int</dt>
 <dd> show most frequent interrupt</dd>
-<dt>&#8211;top-io</dt>
+<dt>--top-io</dt>
 <dd> show most expensive I/O process</dd>
-<dt>&#8211;top-io-adv</dt>
+<dt>--top-io-adv</dt>
 <dd> show most expensive I/O process (incl. pid and other stats)</dd>
-<dt>&#8211;top-latency</dt>
+<dt>--top-latency</dt>
 <dd> show process with highest total latency (in ms)</dd>
-<dt>&#8211;top-latency-avg</dt>
+<dt>--top-latency-avg</dt>
 <dd> show process with the highest average latency (in ms)</dd>
-<dt>&#8211;top-mem</dt>
+<dt>--top-mem</dt>
 <dd> show process using the most memory</dd>
-<dt>&#8211;top-oom</dt>
+<dt>--top-oom</dt>
 <dd> show process that will be killed by OOM the first</dd>
-<dt>&#8211;utmp</dt>
+<dt>--utmp</dt>
 <dd> show number of utmp connections (needs python-utmp)</dd>
-<dt>&#8211;vmk-hba</dt>
+<dt>--vmk-hba</dt>
 <dd> show VMware ESX kernel vmhba stats</dd>
-<dt>&#8211;vmk-int</dt>
+<dt>--vmk-int</dt>
 <dd> show VMware ESX kernel interrupt stats</dd>
-<dt>&#8211;vmk-nic</dt>
+<dt>--vmk-nic</dt>
 <dd> show VMware ESX kernel port stats</dd>
-<dt>&#8211;vm-memctl</dt>
+<dt>--vm-memctl</dt>
 <dd> show ballooning status inside VMware guests</dd>
-<dt>&#8211;vz-cpu</dt>
+<dt>--vz-cpu</dt>
 <dd> show CPU usage per OpenVZ guest</dd>
-<dt>&#8211;vz-io</dt>
+<dt>--vz-io</dt>
 <dd> show I/O usage per OpenVZ guest</dd>
-<dt>&#8211;vz-ubc</dt>
+<dt>--vz-ubc</dt>
 <dd> show OpenVZ user beancounters</dd>
-<dt>&#8211;wifi</dt>
+<dt>--wifi</dt>
 <dd> wireless link quality and signal to noise ratio</dd></dl>
 <h2>ARGUMENTS</h2>
 <p> <code>delay</code> is the delay in seconds between each update </p>

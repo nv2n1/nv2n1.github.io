@@ -16,44 +16,44 @@ description: "audacious – an advanced audio player."
 <h2>OPTIONS</h2>
 <p> <code>Getting help:</code> </p>
 <dl>
-<dt><i>-h, &#8211;help</i></dt>
+<dt><i>-h, --help</i></dt>
 <dd> Show a brief list of options. </dd>
 </dl>
 <p> <code>Opening files:</code> </p>
 <dl>
-<dt><i>-e, &#8211;enqueue</i></dt>
+<dt><i>-e, --enqueue</i></dt>
 <dd> Add the files on the command line to the current playlist but do not start playback. </dd>
-<dt><i>-E, &#8211;enqueue-to-temp</i></dt>
+<dt><i>-E, --enqueue-to-temp</i></dt>
 <dd> Add the files on the command line to a temporary playlist and start playback. </dd>
 </dl>
 <p> <code>Controlling playback:</code> </p>
 <dl>
-<dt><i>-p, &#8211;play</i></dt>
+<dt><i>-p, --play</i></dt>
 <dd> If currently playing, go to the beginning of the song; otherwise, begin playing. </dd>
-<dt><i>-u, &#8211;pause</i></dt>
+<dt><i>-u, --pause</i></dt>
 <dd> If currently playing, pause; if paused, resume playing. </dd>
-<dt><i>-t, &#8211;play-pause</i></dt>
+<dt><i>-t, --play-pause</i></dt>
 <dd> If currently playing, pause; otherwise, begin playing. </dd>
-<dt><i>-s, &#8211;stop</i></dt>
+<dt><i>-s, --stop</i></dt>
 <dd> Stop playing and go to the beginning of the song. </dd>
-<dt><i>-r, &#8211;rew</i></dt>
+<dt><i>-r, --rew</i></dt>
 <dd> Go to the previous song in the playlist. </dd>
-<dt><i>-f, &#8211;fwd</i></dt>
+<dt><i>-f, --fwd</i></dt>
 <dd> Go to the next song in the playlist. </dd>
 </dl>
 <p> <code>Miscellaneous:</code> </p>
 <dl>
-<dt><i>-m, &#8211;show-main-window</i></dt>
+<dt><i>-m, --show-main-window</i></dt>
 <dd> Show the Audacious window if it is hidden and bring it to the top. </dd>
-<dt><i>-j, &#8211;show-jump-box</i></dt>
+<dt><i>-j, --show-jump-box</i></dt>
 <dd> Show the Jump to Song window. </dd>
-<dt><i>-H, &#8211;headless</i></dt>
+<dt><i>-H, --headless</i></dt>
 <dd> Start in command-line mode; i.e., without any graphical user interface. </dd>
-<dt><i>-q, &#8211;quit-after-play</i></dt>
+<dt><i>-q, --quit-after-play</i></dt>
 <dd> Exit as soon as playback stops, or immediately if there is nothing to play. </dd>
-<dt><i>-v, &#8211;version</i></dt>
+<dt><i>-v, --version</i></dt>
 <dd> Print version information and exit. </dd>
-<dt><i>-V, &#8211;verbose</i></dt>
+<dt><i>-V, --verbose</i></dt>
 <dd> Print debugging output while running. </dd>
 </dl>
 <h2>KEYBINDINGS</h2>

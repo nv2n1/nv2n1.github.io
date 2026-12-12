@@ -16,7 +16,7 @@ description: "agrep – print lines approximately matching a pattern"
 <h2>OPTIONS</h2>
 <h3>Regexp selection and interpretation:</h3>
 <dl>
-<dt><code>-e</code><i> PATTERN</i>, &#8211;regexp=<i>PATTERN</i></dt>
+<dt><code>-e</code><i> PATTERN</i>, --regexp=<i>PATTERN</i></dt>
 <dd> Use <i>PATTERN</i> as a regular expression; useful to protect patterns beginning with <code>--</code>.</dd>
 <dt><code>-i</code>, <code>--ignore-case</code></dt>
 <dd> Ignore case distinctions (as defined by the current locale) in <i>PATTERN</i> and input files.</dd>
@@ -26,19 +26,19 @@ description: "agrep – print lines approximately matching a pattern"
 <dd> Force <i>PATTERN</i> to match only whole words. A &quot;whole word&quot; is a substring which either starts at the beginning or the record or is preceded by a non-word constituent character. Similarly, the substring must either end at the end of the record or be followed by a non-word constituent character. Word-constituent characters are alphanumerics (as defined by the current locale) and the underscore character. Note that the non-word constituent characters <code>must</code> surround the match; they cannot be counted as errors.</dd></dl>
 <h3>Approximate matching settings:</h3>
 <dl>
-<dt><code>-D</code><i> NUM</i>, &#8211;delete-cost=<i>NUM</i></dt>
+<dt><code>-D</code><i> NUM</i>, --delete-cost=<i>NUM</i></dt>
 <dd> Set cost of missing characters to <i>NUM</i>.</dd>
-<dt><code>-I</code><i> NUM</i>, &#8211;insert-cost=<i>NUM</i></dt>
+<dt><code>-I</code><i> NUM</i>, --insert-cost=<i>NUM</i></dt>
 <dd> Set cost of extra characters to <i>NUM</i>.</dd>
-<dt><code>-S</code><i> NUM</i>, &#8211;substitute-cost=<i>NUM</i></dt>
+<dt><code>-S</code><i> NUM</i>, --substitute-cost=<i>NUM</i></dt>
 <dd> Set cost of incorrect characters to <i>NUM</i>. Note that a deletion (a missing character) and an insertion (an extra character) together constitute a substituted character, but the cost will be the that of a deletion and an insertion added together. Thus, if the const of a substitution is set to be larger than the sum of the costs of deletion and insertion, direct substitutions will never be done.</dd>
-<dt><code>-E</code><i> NUM</i>, &#8211;max-errors=<i>NUM</i></dt>
+<dt><code>-E</code><i> NUM</i>, --max-errors=<i>NUM</i></dt>
 <dd> Select records that have at most <i>NUM</i> errors.</dd>
 <dt>&#8211;<i>#</i></dt>
 <dd> Select records that have at most <i>#</i> errors (<i>#</i> is a digit between 0 and 9).</dd></dl>
 <h3>Miscellaneous:</h3>
 <dl>
-<dt><code>-d</code><i> PATTERN</i>, &#8211;delimiter=<i>PATTERN</i></dt>
+<dt><code>-d</code><i> PATTERN</i>, --delimiter=<i>PATTERN</i></dt>
 <dd> Set the record delimiter regular expression to <i>PATTERN</i>. The text between two delimiters, before the first delimiter, and after the last delimiter is considered to be a record. The default record delimiter is the regexp &quot;
 &quot;, so by default a record is a line. <i>PATTERN</i> can be any regular expression that does not match the empty string. For example, using <code>-d</code> &quot;^From &quot; defines mail messages as records in a Mailbox format file.</dd>
 <dt><code>-v</code>, <code>--invert-match</code></dt>

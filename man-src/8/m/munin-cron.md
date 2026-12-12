@@ -9,13 +9,13 @@ description: "munin-cron – A program to batch other Munin master programs"
 
 <p>munin-cron &#8211; A program to batch other Munin master programs</p>
 <h2>Synopsis</h2>
-<p>munin-cron [&#8211;options]</p>
+<p>munin-cron [--options]</p>
 <h2>Options</h2>
 <dl>
 <dt><code>--service &lt;service&gt;</code></dt>
-<dd>Limit services to &lt;service&gt;. Multiple &#8211;service options may be supplied. [unset]</dd>
+<dd>Limit services to &lt;service&gt;. Multiple --service options may be supplied. [unset]</dd>
 <dt><code>--host &lt;host&gt;</code></dt>
-<dd>Limit hosts to &lt;host&gt;. Multiple &#8211;host options may be supplied. [unset]</dd>
+<dd>Limit hosts to &lt;host&gt;. Multiple --host options may be supplied. [unset]</dd>
 <dt><code>--config &lt;file&gt;</code></dt>
 <dd>Use &lt;file&gt; as configuration file. [<i>/etc/munin/munin.conf</i>]</dd></dl>
 <h2>Description</h2>

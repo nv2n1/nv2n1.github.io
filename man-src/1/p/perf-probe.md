@@ -21,55 +21,55 @@ perf probe[options]-- add = PROBE[...] or
 <h2>DESCRIPTION</h2>
 <p> This command defines dynamic tracepoint events, by symbol and registers without debuginfo, or by C expressions (C line numbers, C function names, and C local variables) with debuginfo.</p>
 <h2>OPTIONS</h2>
-<p> -k, &#8211;vmlinux=PATH</p>
+<p> -k, --vmlinux=PATH</p>
 <dl>
 <dd> Specify vmlinux path which has debuginfo (Dwarf binary).</dd></dl>
-<p> -m, &#8211;module=MODNAME|PATH</p>
+<p> -m, --module=MODNAME|PATH</p>
 <dl>
 <dd> Specify module name in which perf-probe searches probe points or lines. If a path of module file is passed, perf-probe treat it as an offline module (this means you can add a probe on a module which has not been loaded yet).</dd></dl>
-<p> -s, &#8211;source=PATH</p>
+<p> -s, --source=PATH</p>
 <dl>
 <dd> Specify path to kernel source.</dd></dl>
-<p> -v, &#8211;verbose</p>
+<p> -v, --verbose</p>
 <dl>
 <dd> Be more verbose (show parsed arguments, etc).</dd></dl>
-<p> -a, &#8211;add=</p>
+<p> -a, --add=</p>
 <dl>
 <dd> Define a probe event (see PROBE SYNTAX for detail).</dd></dl>
-<p> -d, &#8211;del=</p>
+<p> -d, --del=</p>
 <dl>
 <dd> Delete probe events. This accepts glob wildcards(<i>*</i>, <i>?</i>) and character classes(e.g. [a-z], [!A-Z]).</dd></dl>
-<p> -l, &#8211;list</p>
+<p> -l, --list</p>
 <dl>
 <dd> List up current probe events.</dd></dl>
-<p> -L, &#8211;line=</p>
+<p> -L, --line=</p>
 <dl>
 <dd> Show source code lines which can be probed. This needs an argument which specifies a range of the source code. (see LINE SYNTAX for detail)</dd></dl>
-<p> -V, &#8211;vars=</p>
+<p> -V, --vars=</p>
 <dl>
 <dd> Show available local variables at given probe point. The argument syntax is same as PROBE SYNTAX, but NO ARGs.</dd></dl>
-<p> &#8211;externs</p>
+<p> --externs</p>
 <dl>
-<dd> (Only for &#8211;vars) Show external defined variables in addition to local variables.</dd></dl>
-<p> -F, &#8211;funcs</p>
+<dd> (Only for --vars) Show external defined variables in addition to local variables.</dd></dl>
+<p> -F, --funcs</p>
 <dl>
 <dd> Show available functions in given module or kernel. With -x/&#8211;exec, can also list functions in a user space executable / shared library.</dd></dl>
-<p> &#8211;filter=FILTER</p>
+<p> --filter=FILTER</p>
 <dl>
-<dd> (Only for &#8211;vars and &#8211;funcs) Set filter. FILTER is a combination of glob pattern, see FILTER PATTERN for detail. Default FILTER is &quot;!<i>k???tab_* &amp; !</i>crc_*&quot; for &#8211;vars, and &quot;!_*&quot; for &#8211;funcs. If several filters are specified, only the last filter is used.</dd></dl>
-<p> -f, &#8211;force</p>
+<dd> (Only for --vars and --funcs) Set filter. FILTER is a combination of glob pattern, see FILTER PATTERN for detail. Default FILTER is &quot;!<i>k???tab_* &amp; !</i>crc_*&quot; for --vars, and &quot;!_*&quot; for --funcs. If several filters are specified, only the last filter is used.</dd></dl>
+<p> -f, --force</p>
 <dl>
 <dd> Forcibly add events with existing name.</dd></dl>
-<p> -n, &#8211;dry-run</p>
+<p> -n, --dry-run</p>
 <dl>
-<dd> Dry run. With this option, &#8211;add and &#8211;del doesn&#8217;t execute actual adding and removal operations.</dd></dl>
-<p> &#8211;max-probes</p>
+<dd> Dry run. With this option, --add and --del doesn&#8217;t execute actual adding and removal operations.</dd></dl>
+<p> --max-probes</p>
 <dl>
 <dd> Set the maximum number of probe points for an event. Default is 128.</dd></dl>
-<p> -x, &#8211;exec=PATH</p>
+<p> -x, --exec=PATH</p>
 <dl>
-<dd> Specify path to the executable or shared library file for user space tracing. Can also be used with &#8211;funcs option.</dd></dl>
-<p> &#8211;demangle-kernel</p>
+<dd> Specify path to the executable or shared library file for user space tracing. Can also be used with --funcs option.</dd></dl>
+<p> --demangle-kernel</p>
 <dl>
 <dd> Demangle kernel symbols.</dd></dl>
 <p> In absence of -m/-x options, perf probe checks if the first argument after the options is an absolute path name. If its an absolute path, perf probe uses it as a target module/target user space binary to probe.</p>
@@ -126,7 +126,7 @@ The filter pattern is a glob matching pattern(s) to filter variables.
 In addition, you can use &quot;!&quot; for specifying filter-out rule. You also can give several rules combined with &quot;&amp;&quot; or &quot;|&quot;, and fold those rules as one rule by using &quot;(&quot; &quot;)&quot;.
 </pre>
 </dd></dl>
-<p> e.g. With &#8211;filter &quot;foo* | bar*&quot;, perf probe -V shows variables which start with &quot;foo&quot; or &quot;bar&quot;. With &#8211;filter &quot;!foo* &amp; *bar&quot;, perf probe -V shows variables which don&#8217;t start with &quot;foo&quot; and end with &quot;bar&quot;, like &quot;fizzbar&quot;. But &quot;foobar&quot; is filtered out.</p>
+<p> e.g. With --filter &quot;foo* | bar*&quot;, perf probe -V shows variables which start with &quot;foo&quot; or &quot;bar&quot;. With --filter &quot;!foo* &amp; *bar&quot;, perf probe -V shows variables which don&#8217;t start with &quot;foo&quot; and end with &quot;bar&quot;, like &quot;fizzbar&quot;. But &quot;foobar&quot; is filtered out.</p>
 <h2>EXAMPLES</h2>
 <p> Display which lines in schedule() can be probed: </p>
 <dl>

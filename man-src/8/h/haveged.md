@@ -14,33 +14,33 @@ description: "haveged – Generate random numbers and feed linux random device."
 <p><code>haveged</code> generates an unpredictable stream of random numbers harvested from the indirect effects of hardware events on hidden processor state (caches, branch predictors, memory translation tables, etc) using the HAVEGE (HArdware Volatile Entropy Gathering and Expansion) algorithm. The algorithm operates in user space, no special privilege is required for file system access to the output stream. Linux pools randomness for distribution by the /dev/random and /dev/urandom device interfaces. The standard mechanisms of filling the /dev/random pool may not be sufficient to meet demand on systems with high needs or limited user interaction. In those circumstances, <code>haveged</code> may be run as a privileged daemon to fill the /dev/random pool whenever the supply of random bits in /dev/random falls below the low water mark of the device. <code>haveged</code> tunes itself to its environment and provides the same built-in test suite for the output stream as used on certified hardware security devices. See <code>NOTES</code> below for further information. </p>
 <h2>Options</h2>
 <dl>
-<dt>-b nnn, &#8211;buffer=nnn</dt>
+<dt>-b nnn, --buffer=nnn</dt>
 <dd>Set collection buffer size to nnn KW. Default is 128KW (or 512KB).</dd>
-<dt>-d nnn, &#8211;data=nnn</dt>
+<dt>-d nnn, --data=nnn</dt>
 <dd>Set data cache size to nnn KB. Default is 16 or as determined dynamically.</dd>
-<dt>-f file, &#8211;file=file</dt>
+<dt>-f file, --file=file</dt>
 <dd>Set output file path for non-daemon use. Default is &quot;sample&quot;, use &quot;-&quot; for stdout.</dd>
-<dt>-F , &#8211;Foreground</dt>
+<dt>-F , --Foreground</dt>
 <dd>Run daemon in foreground. Do not fork and detach.</dd>
-<dt>-i nnn, &#8211;inst=nnn</dt>
+<dt>-i nnn, --inst=nnn</dt>
 <dd>Set instruction cache size to nnn KB. Default is 16 or as determined dynamically.</dd>
-<dt>-n nnn, &#8211;number=nnn</dt>
-<dd>Set number of bytes written to the output file. The value may be specified using one of the suffixes k, m, g, or t. The upper bound of this value is &quot;16t&quot; (2^44 Bytes = 16TB). A value of 0 indicates unbounded output and forces output to stdout. This argument is required if the daemon interface is not present. If the daemon interface is present, this setting takes precedence over any &#8211;run value.</dd>
-<dt>-o &lt;spec&gt;, &#8211;onlinetest=&lt;spec&gt;</dt>
+<dt>-n nnn, --number=nnn</dt>
+<dd>Set number of bytes written to the output file. The value may be specified using one of the suffixes k, m, g, or t. The upper bound of this value is &quot;16t&quot; (2^44 Bytes = 16TB). A value of 0 indicates unbounded output and forces output to stdout. This argument is required if the daemon interface is not present. If the daemon interface is present, this setting takes precedence over any --run value.</dd>
+<dt>-o &lt;spec&gt;, --onlinetest=&lt;spec&gt;</dt>
 <dd>Specify online tests to run. The &lt;spec&gt; consists of optional &quot;t&quot;ot and &quot;c&quot;ontinuous groups, each group indicates the procedures to be run, using &quot;a&lt;n&gt;&quot; to indicate a AIS-31 procedure A variant, and &quot;b&quot; to indicate AIS procedure B. The specifications are order independent (procedure B always runs first in each group) and case insensitive. The a&lt;n&gt; variations exist to mitigate the a slow autocorrelation test (test5). Normally all procedure A tests, except the first are iterated 257 times. An a&lt;n&gt; option indicates test5 should only be executed every modulo &lt;n&gt; times during the procedure&#8217;s 257 repetitions. The effect is so noticable that A8 is the usual choice. </dd>
 <p> The &quot;tot&quot; tests run only at initialization &#8211; there are no negative performance consequences except for a slight increase in the time required to initialize. The &quot;tot&quot; tests guarantee haveged has initialized properly. The use of both test procedures in the &quot;tot&quot; test is highly recommended because the two test emphasize different aspects of RNG quality. </p>
 <p> In continuous testing, the test sequence is cycled repeatedly. For example, the string &quot;tbca8b&quot; (suitable for an AIS NTG.1 device) would run procedure B for the &quot;tot&quot; test, then cycle between procedure A8 and procedure B continuously for all further output. Continuous testing does not come for free, impacting both throughput and resource consumption. Continual testing also opens up the possibility of a test failure. A strict retry procedure recovers from spurious failure in all but the most extreme circumstances. When the retry fails, operation will terminate unless a &quot;w&quot; has been appended to the test token to make the test advisory only. In our example above, the string &quot;tbca8wbw&quot; would make all continuous tests advisory. For more detailed information on AIS retries see <code>NOTES</code> below. </p>
 <p> Complete control over the test configuration is provided for flexibility. The defaults (ta8bcb&quot; if run as a daemon and &quot;ta8b&quot; otherwise) are suitable for most circumstances. </p>
-<dt>-p file, &#8211;pidfile=file</dt>
+<dt>-p file, --pidfile=file</dt>
 <dd>Set file path for the daemon pid file. Default is &quot;/var/run/haveged.pid&quot;,</dd>
-<dt>-r n, &#8211;run=n</dt>
+<dt>-r n, --run=n</dt>
 <dd>Set run level for daemon interface: </dd>
 <p> n = 0 Run as daemon &#8211; must be root. Fills /dev/random when the supply of random bits<br/>
 &nbsp;falls below the low water mark of the device.&nbsp; </p>
 <p> n = 1 Display configuration info and terminate. </p>
-<p> n &gt; 1 Write &lt;n&gt; kb of output. Deprecated (use &#8211;number instead), only provided for backward compatibility. </p>
-<p> If &#8211;number is specified, values other than 0,1 are ignored. Default is 0.</p>
-<dt>-v n, &#8211;verbose=n</dt>
+<p> n &gt; 1 Write &lt;n&gt; kb of output. Deprecated (use --number instead), only provided for backward compatibility. </p>
+<p> If --number is specified, values other than 0,1 are ignored. Default is 0.</p>
+<dt>-v n, --verbose=n</dt>
 <dd>Set diagnostic bitmap as sum of following options: </dd>
 <p> 1=Show build/tuning summary on termination, summary for online test retries. </p>
 <p> 2=Show online test retry details </p>
@@ -49,9 +49,9 @@ description: "haveged – Generate random numbers and feed linux random device."
 <p> 16=Show collection loop code offsets </p>
 <p> 32=Show all online test completion detail </p>
 <p> Default is 0. Use -1 for all diagnostics.</p>
-<dt>-w nnn, &#8211;write=nnn</dt>
+<dt>-w nnn, --write=nnn</dt>
 <dd>Set write_wakeup_threshold of daemon interface to nnn bits. Applies only to run level 0.</dd>
-<dt>-?, &#8211;help</dt>
+<dt>-?, --help</dt>
 <dd>This summary of program options. </dd>
 </dl>
 <h2>Notes</h2>

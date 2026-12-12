@@ -17,53 +17,53 @@ description: "monotone – a distributed version control system"
 <p> The complete documentation, including a tutorial for a quick start with the system, can be found online on <code><a rel="nofollow" href="http://www.monotone.ca/docs">http://www.monotone.ca/docs</a></code>.</p>
 <h2>GLOBAL OPTIONS</h2>
 <dl>
-<dt>&#8211;confdir &lt;arg&gt;</dt>
+<dt>--confdir &lt;arg&gt;</dt>
 <dd> set location of configuration directory</dd>
-<dt>&#8211;date-format &lt;arg&gt;</dt>
+<dt>--date-format &lt;arg&gt;</dt>
 <dd> <a href="/docs/linux/man/3-strftime/">strftime</a>(3) format specification for printing dates</dd>
-<dt>&#8211;db [ -d ] &lt;arg&gt;</dt>
+<dt>--db [ -d ] &lt;arg&gt;</dt>
 <dd> set name of database</dd>
-<dt>&#8211;dump &lt;arg&gt;</dt>
+<dt>--dump &lt;arg&gt;</dt>
 <dd> file to dump debugging log to, on failure</dd>
-<dt>&#8211;help [ -h ]</dt>
+<dt>--help [ -h ]</dt>
 <dd> display help message</dd>
-<dt>&#8211;ignore-suspend-certs / &#8211;no-ignore-suspend-certs</dt>
+<dt>--ignore-suspend-certs / --no-ignore-suspend-certs</dt>
 <dd> do not ignore revisions marked as suspended</dd>
-<dt>&#8211;key [ -k ] &lt;arg&gt; / &#8211;use-default-key</dt>
+<dt>--key [ -k ] &lt;arg&gt; / --use-default-key</dt>
 <dd> sets the key for signatures, using either the key name or the key hash</dd>
-<dt>&#8211;keydir &lt;arg&gt;</dt>
+<dt>--keydir &lt;arg&gt;</dt>
 <dd> set location of key store</dd>
-<dt>&#8211;log &lt;arg&gt;</dt>
+<dt>--log &lt;arg&gt;</dt>
 <dd> file to write the log to</dd>
-<dt>&#8211;no-builtin-rcfile / &#8211;builtin-rcfile</dt>
+<dt>--no-builtin-rcfile / --builtin-rcfile</dt>
 <dd> do not load the built-in lua file with the default hooks</dd>
-<dt>&#8211;no-default-confdir / &#8211;allow-default-confdir</dt>
+<dt>--no-default-confdir / --allow-default-confdir</dt>
 <dd> forbid use of the default confdir</dd>
-<dt>&#8211;no-format-dates</dt>
+<dt>--no-format-dates</dt>
 <dd> print date certs exactly as stored in the database</dd>
-<dt>&#8211;no-standard-rcfiles / &#8211;standard-rcfiles</dt>
+<dt>--no-standard-rcfiles / --standard-rcfiles</dt>
 <dd> do not load &#8216;~/.monotone/monotonerc&#8217; or &#8216;_MTN/monotonerc&#8217; lua files</dd>
-<dt>&#8211;no-workspace / &#8211;allow-workspace</dt>
+<dt>--no-workspace / --allow-workspace</dt>
 <dd> don&#8217;t look for a workspace</dd>
-<dt>&#8211;non-interactive / &#8211;interactive</dt>
+<dt>--non-interactive / --interactive</dt>
 <dd> do not prompt the user for input</dd>
-<dt>&#8211;quiet [ -q ]</dt>
+<dt>--quiet [ -q ]</dt>
 <dd> decrease verbosity (undo previous &#8216;-v&#8217;, then disable informational output, then disable warnings)</dd>
-<dt>&#8211;rcfile &lt;arg&gt; / &#8211;clear-rcfiles</dt>
+<dt>--rcfile &lt;arg&gt; / --clear-rcfiles</dt>
 <dd> load extra lua file</dd>
-<dt>&#8211;root &lt;arg&gt;</dt>
+<dt>--root &lt;arg&gt;</dt>
 <dd> limit search for workspace to specified root</dd>
-<dt>&#8211;ssh-sign &lt;arg&gt;</dt>
+<dt>--ssh-sign &lt;arg&gt;</dt>
 <dd> controls use of ssh-agent. valid arguments are: &#8216;yes&#8217; to use ssh-agent to make signatures if possible, &#8216;no&#8217; to force use of monotone&#8217;s internal code, &#8216;only&#8217; to force use of ssh-agent, &#8216;check&#8217; to sign with both and compare</dd>
-<dt>&#8211;ticker &lt;arg&gt;</dt>
+<dt>--ticker &lt;arg&gt;</dt>
 <dd> set ticker style (count|dot|none)</dd>
-<dt>&#8211;timestamps</dt>
+<dt>--timestamps</dt>
 <dd> show timestamps in front of errors, warnings and progress messages</dd>
-<dt>&#8211;verbose [ -v ]</dt>
+<dt>--verbose [ -v ]</dt>
 <dd> increase verbosity (undo previous &#8216;-q&#8217;, and then enable debug output)</dd>
-<dt>&#8211;version</dt>
+<dt>--version</dt>
 <dd> print version number, then exit</dd>
-<dt>&#8211;xargs [ -@ ] &lt;arg&gt;</dt>
+<dt>--xargs [ -@ ] &lt;arg&gt;</dt>
 <dd> insert command line arguments taken from the given file </dd>
 </dl>
 <h2>COMMANDS</h2>
@@ -84,11 +84,11 @@ description: "monotone – a distributed version control system"
 <dd> Checks out a revision from the database into a directory. If a revision is given, that&#8217;s the one that will be checked out. Otherwise, it will be the head of the branch (given or implicit). If no directory is given, the branch name will be used as directory.</dd>
 <dl>
 <dl>
-<dt>&#8211;branch [ -b ] &lt;arg&gt;</dt>
+<dt>--branch [ -b ] &lt;arg&gt;</dt>
 <dd> select branch cert for operation</dd>
-<dt>&#8211;move-conflicting-paths / &#8211;no-move-conflicting-paths</dt>
+<dt>--move-conflicting-paths / --no-move-conflicting-paths</dt>
 <dd> move conflicting, unversioned paths into &#8216;_MTN/resolutions&#8217; before proceeding with any workspace change</dd>
-<dt>&#8211;revision [ -r ] &lt;arg&gt;</dt>
+<dt>--revision [ -r ] &lt;arg&gt;</dt>
 <dd> select revision id for operation</dd></dl>
 </dl>
 <dt><code>automate children </code> REV</dt>
@@ -99,15 +99,15 @@ description: "monotone – a distributed version control system"
 <dd> Calculates diffs of files.</dd>
 <dl>
 <dl>
-<dt>&#8211;depth &lt;arg&gt;</dt>
+<dt>--depth &lt;arg&gt;</dt>
 <dd> limit the number of levels of directories to descend</dd>
-<dt>&#8211;exclude &lt;arg&gt;</dt>
+<dt>--exclude &lt;arg&gt;</dt>
 <dd> leave out anything described by its argument</dd>
-<dt>&#8211;reverse</dt>
+<dt>--reverse</dt>
 <dd> reverse order of diff</dd>
-<dt>&#8211;revision [ -r ] &lt;arg&gt;</dt>
+<dt>--revision [ -r ] &lt;arg&gt;</dt>
 <dd> select revision id for operation</dd>
-<dt>&#8211;with-header / &#8211;without-header</dt>
+<dt>--with-header / --without-header</dt>
 <dd> show the matching cset in the diff header</dd></dl>
 </dl>
 <dt><code>automate descendents </code> REV1 [REV2 [REV3 [&#8230;]]]</dt>
@@ -128,14 +128,14 @@ description: "monotone – a distributed version control system"
 <dd> Generates an RSA key-pair.</dd>
 <dl>
 <dl>
-<dt>&#8211;force-duplicate-key</dt>
+<dt>--force-duplicate-key</dt>
 <dd> force genkey to not error out when the named key already exists</dd></dl>
 </dl>
 <dt><code>automate get_attributes </code> PATH</dt>
 <dd> Prints all attributes for the specified path. If an explicit revision is given, the file&#8217;s attributes at this specific revision are returned.</dd>
 <dl>
 <dl>
-<dt>&#8211;revision [ -r ] &lt;arg&gt;</dt>
+<dt>--revision [ -r ] &lt;arg&gt;</dt>
 <dd> select revision id for operation</dd></dl>
 </dl>
 <dt><code>automate get_base_revision_id </code></dt>
@@ -148,9 +148,9 @@ description: "monotone – a distributed version control system"
 <dd> Shows change information for a workspace.</dd>
 <dl>
 <dl>
-<dt>&#8211;depth &lt;arg&gt;</dt>
+<dt>--depth &lt;arg&gt;</dt>
 <dd> limit the number of levels of directories to descend</dd>
-<dt>&#8211;exclude &lt;arg&gt;</dt>
+<dt>--exclude &lt;arg&gt;</dt>
 <dd> leave out anything described by its argument</dd></dl>
 </dl>
 <dt><code>automate get_current_revision_id </code></dt>
@@ -165,7 +165,7 @@ description: "monotone – a distributed version control system"
 <dd> Prints the contents of a file (given a name).</dd>
 <dl>
 <dl>
-<dt>&#8211;revision [ -r ] &lt;arg&gt;</dt>
+<dt>--revision [ -r ] &lt;arg&gt;</dt>
 <dd> select revision id for operation</dd></dl>
 </dl>
 <dt><code>automate get_file_size </code> FILEID</dt>
@@ -192,17 +192,17 @@ description: "monotone – a distributed version control system"
 <dd> Prints a summary of files found in the workspace.</dd>
 <dl>
 <dl>
-<dt>&#8211;depth &lt;arg&gt;</dt>
+<dt>--depth &lt;arg&gt;</dt>
 <dd> limit the number of levels of directories to descend</dd>
-<dt>&#8211;exclude &lt;arg&gt;</dt>
+<dt>--exclude &lt;arg&gt;</dt>
 <dd> leave out anything described by its argument</dd>
-<dt>&#8211;no-corresponding-renames / &#8211;corresponding-renames</dt>
+<dt>--no-corresponding-renames / --corresponding-renames</dt>
 <dd> don&#8217;t output corresponding renames if restricted on such nodes</dd>
-<dt>&#8211;no-ignored / &#8211;ignored</dt>
+<dt>--no-ignored / --ignored</dt>
 <dd> don&#8217;t output ignored files</dd>
-<dt>&#8211;no-unchanged / &#8211;unchanged</dt>
+<dt>--no-unchanged / --unchanged</dt>
 <dd> don&#8217;t output unchanged files</dd>
-<dt>&#8211;no-unknown / &#8211;unknown</dt>
+<dt>--no-unknown / --unknown</dt>
 <dd> don&#8217;t output unknown files</dd></dl>
 </dl>
 <dt><code>automate keys </code></dt>
@@ -213,19 +213,19 @@ description: "monotone – a distributed version control system"
 <dd> Lists the selected revision history.</dd>
 <dl>
 <dl>
-<dt>&#8211;depth &lt;arg&gt;</dt>
+<dt>--depth &lt;arg&gt;</dt>
 <dd> limit the number of levels of directories to descend</dd>
-<dt>&#8211;exclude &lt;arg&gt;</dt>
+<dt>--exclude &lt;arg&gt;</dt>
 <dd> leave out anything described by its argument</dd>
-<dt>&#8211;from &lt;arg&gt; / &#8211;clear-from</dt>
+<dt>--from &lt;arg&gt; / --clear-from</dt>
 <dd> revision(s) to start logging at</dd>
-<dt>&#8211;last &lt;arg&gt;</dt>
+<dt>--last &lt;arg&gt;</dt>
 <dd> limit log output to the last number of entries</dd>
-<dt>&#8211;next &lt;arg&gt;</dt>
+<dt>--next &lt;arg&gt;</dt>
 <dd> limit log output to the next number of entries</dd>
-<dt>&#8211;no-merges / &#8211;merges</dt>
+<dt>--no-merges / --merges</dt>
 <dd> exclude merges when printing logs</dd>
-<dt>&#8211;to &lt;arg&gt; / &#8211;clear-to</dt>
+<dt>--to &lt;arg&gt; / --clear-to</dt>
 <dd> revision(s) to stop logging at</dd></dl>
 </dl>
 <dt><code>automate lua </code> LUA_FUNCTION [ARG1 [ARG2 [&#8230;]]]</dt>
@@ -245,11 +245,11 @@ description: "monotone – a distributed version control system"
 <dd> Pulls branches from a netsync server.</dd>
 <dl>
 <dl>
-<dt>&#8211;dry-run / &#8211;no-dry-run</dt>
+<dt>--dry-run / --no-dry-run</dt>
 <dd> don&#8217;t perform the operation, just show what would have happened</dd>
-<dt>&#8211;exclude &lt;arg&gt;</dt>
+<dt>--exclude &lt;arg&gt;</dt>
 <dd> leave out anything described by its argument</dd>
-<dt>&#8211;set-default / &#8211;no-set-default</dt>
+<dt>--set-default / --no-set-default</dt>
 <dd> use the current netsync arguments and options as the future default</dd></dl>
 </dl>
 <dt><code>automate push </code> [URI]</dt>
@@ -257,13 +257,13 @@ description: "monotone – a distributed version control system"
 <dd> Pushes branches to a netsync server.</dd>
 <dl>
 <dl>
-<dt>&#8211;dry-run / &#8211;no-dry-run</dt>
+<dt>--dry-run / --no-dry-run</dt>
 <dd> don&#8217;t perform the operation, just show what would have happened</dd>
-<dt>&#8211;exclude &lt;arg&gt;</dt>
+<dt>--exclude &lt;arg&gt;</dt>
 <dd> leave out anything described by its argument</dd>
-<dt>&#8211;key-to-push &lt;arg&gt;</dt>
+<dt>--key-to-push &lt;arg&gt;</dt>
 <dd> push the specified key even if it hasn&#8217;t signed anything</dd>
-<dt>&#8211;set-default / &#8211;no-set-default</dt>
+<dt>--set-default / --no-set-default</dt>
 <dd> use the current netsync arguments and options as the future default</dd></dl>
 </dl>
 <dt><code>automate put_file </code> [FILEID] CONTENTS</dt>
@@ -278,9 +278,9 @@ description: "monotone – a distributed version control system"
 <dd> Executes COMMAND on a remote server.</dd>
 <dl>
 <dl>
-<dt>&#8211;remote-stdio-host &lt;arg&gt;</dt>
+<dt>--remote-stdio-host &lt;arg&gt;</dt>
 <dd> sets the host (and optionally the port) for a remote netsync action</dd>
-<dt>&#8211;set-default / &#8211;no-set-default</dt>
+<dt>--set-default / --no-set-default</dt>
 <dd> use the current netsync arguments and options as the future default</dd></dl>
 </dl>
 <dt><code>automate remote_stdio </code> [URI]</dt>
@@ -288,7 +288,7 @@ description: "monotone – a distributed version control system"
 <dd> Opens an &#8216;automate stdio&#8217; connection to a remote server.</dd>
 <dl>
 <dl>
-<dt>&#8211;set-default / &#8211;no-set-default</dt>
+<dt>--set-default / --no-set-default</dt>
 <dd> use the current netsync arguments and options as the future default</dd></dl>
 </dl>
 <dt><code>automate roots </code></dt>
@@ -303,16 +303,16 @@ description: "monotone – a distributed version control system"
 <dd> Shows the conflicts between two revisions. If no arguments are given, LEFT_REVID and RIGHT_REVID default to the first two heads that would be chosen by the &#8216;merge&#8217; command.</dd>
 <dl>
 <dl>
-<dt>&#8211;branch [ -b ] &lt;arg&gt;</dt>
+<dt>--branch [ -b ] &lt;arg&gt;</dt>
 <dd> select branch cert for operation</dd>
-<dt>&#8211;ignore-suspend-certs / &#8211;no-ignore-suspend-certs</dt>
+<dt>--ignore-suspend-certs / --no-ignore-suspend-certs</dt>
 <dd> do not ignore revisions marked as suspended</dd></dl>
 </dl>
 <dt><code>automate stdio </code></dt>
 <dd> Automates several commands in one run.</dd>
 <dl>
 <dl>
-<dt>&#8211;automate-stdio-size &lt;arg&gt;</dt>
+<dt>--automate-stdio-size &lt;arg&gt;</dt>
 <dd> block size in bytes for &#8216;automate stdio&#8217; output</dd></dl>
 </dl>
 <dt><code>automate sync </code> [URI]</dt>
@@ -320,13 +320,13 @@ description: "monotone – a distributed version control system"
 <dd> Synchronizes branches with a netsync server.</dd>
 <dl>
 <dl>
-<dt>&#8211;dry-run / &#8211;no-dry-run</dt>
+<dt>--dry-run / --no-dry-run</dt>
 <dd> don&#8217;t perform the operation, just show what would have happened</dd>
-<dt>&#8211;exclude &lt;arg&gt;</dt>
+<dt>--exclude &lt;arg&gt;</dt>
 <dd> leave out anything described by its argument</dd>
-<dt>&#8211;key-to-push &lt;arg&gt;</dt>
+<dt>--key-to-push &lt;arg&gt;</dt>
 <dd> push the specified key even if it hasn&#8217;t signed anything</dd>
-<dt>&#8211;set-default / &#8211;no-set-default</dt>
+<dt>--set-default / --no-set-default</dt>
 <dd> use the current netsync arguments and options as the future default</dd></dl>
 </dl>
 <dt><code>automate tags </code> [BRANCH_PATTERN]</dt>
@@ -337,11 +337,11 @@ description: "monotone – a distributed version control system"
 <dd> Updates the workspace.</dd>
 <dl>
 <dl>
-<dt>&#8211;branch [ -b ] &lt;arg&gt;</dt>
+<dt>--branch [ -b ] &lt;arg&gt;</dt>
 <dd> select branch cert for operation</dd>
-<dt>&#8211;move-conflicting-paths / &#8211;no-move-conflicting-paths</dt>
+<dt>--move-conflicting-paths / --no-move-conflicting-paths</dt>
 <dd> move conflicting, unversioned paths into &#8216;_MTN/resolutions&#8217; before proceeding with any workspace change</dd>
-<dt>&#8211;revision [ -r ] &lt;arg&gt;</dt>
+<dt>--revision [ -r ] &lt;arg&gt;</dt>
 <dd> select revision id for operation</dd></dl>
 </dl>
 </dl>
@@ -360,14 +360,14 @@ description: "monotone – a distributed version control system"
 <dd> Attempt to fix bad certs. Older monotone versions could sometimes associate certs with the wrong key. This fixes such certs if you have the correct key, and can optionally drop any certs that you don&#8217;t have the correct key for. This should only be needed if you had such certs in your db when upgrading from 0.44 or earlier, or if you loaded such certs with &#8216;mtn read&#8217;.</dd>
 <dl>
 <dl>
-<dt>&#8211;drop-bad-certs</dt>
+<dt>--drop-bad-certs</dt>
 <dd> drop certs signed by keys we don&#8217;t know about</dd></dl>
 </dl>
 <dt><code>db info </code></dt>
 <dd> Shows information about the database.</dd>
 <dl>
 <dl>
-<dt>&#8211;full / &#8211;concise</dt>
+<dt>--full / --concise</dt>
 <dd> print detailed information</dd></dl>
 </dl>
 <dt><code>db init </code></dt>
@@ -382,7 +382,7 @@ description: "monotone – a distributed version control system"
 <dd> Converts the database to the rosters format.</dd>
 <dl>
 <dl>
-<dt>&#8211;drop-attr &lt;arg&gt;</dt>
+<dt>--drop-attr &lt;arg&gt;</dt>
 <dd> when rosterifying, drop attrs entries with the given key</dd></dl>
 </dl>
 <dt><code>db set_epoch </code> BRANCH EPOCH</dt>
@@ -402,19 +402,19 @@ description: "monotone – a distributed version control system"
 <dd> Differences 2 files and outputs the result.</dd>
 <dl>
 <dl>
-<dt>&#8211;context</dt>
+<dt>--context</dt>
 <dd> use context diff format</dd>
-<dt>&#8211;diff-args &lt;arg&gt;</dt>
+<dt>--diff-args &lt;arg&gt;</dt>
 <dd> argument to pass external diff hook</dd>
-<dt>&#8211;external</dt>
+<dt>--external</dt>
 <dd> use external diff hook for generating diffs</dd>
-<dt>&#8211;no-show-encloser / &#8211;show-encloser</dt>
+<dt>--no-show-encloser / --show-encloser</dt>
 <dd> do not show the function containing each block of changes</dd>
-<dt>&#8211;reverse</dt>
+<dt>--reverse</dt>
 <dd> reverse order of diff</dd>
-<dt>&#8211;unified</dt>
+<dt>--unified</dt>
 <dd> use unified diff format</dd>
-<dt>&#8211;with-header / &#8211;without-header</dt>
+<dt>--with-header / --without-header</dt>
 <dd> show the matching cset in the diff header</dd></dl>
 </dl>
 <dt><code>fload </code></dt>
@@ -429,7 +429,7 @@ description: "monotone – a distributed version control system"
 <dd> Parses versions in RCS files. This command doesn&#8217;t reconstruct or import revisions. You probably want to use cvs_import.</dd>
 <dl>
 <dl>
-<dt>&#8211;branch [ -b ] &lt;arg&gt;</dt>
+<dt>--branch [ -b ] &lt;arg&gt;</dt>
 <dd> select branch cert for operation</dd></dl>
 </dl>
 </dl>
@@ -440,27 +440,27 @@ description: "monotone – a distributed version control system"
 <dd> Prints an annotated copy of a file. Calculates and prints an annotated copy of the given file from the specified REVISION.</dd>
 <dl>
 <dl>
-<dt>&#8211;revision [ -r ] &lt;arg&gt;</dt>
+<dt>--revision [ -r ] &lt;arg&gt;</dt>
 <dd> select revision id for operation</dd>
-<dt>&#8211;revs-only</dt>
+<dt>--revs-only</dt>
 <dd> annotate using full revision ids only</dd></dl>
 </dl>
 <dt><code>bisect bad </code></dt>
 <dd> Marks the current revision or specified revisions as bad. Known bad revisions are removed from the set being searched.</dd>
 <dl>
 <dl>
-<dt>&#8211;move-conflicting-paths / &#8211;no-move-conflicting-paths</dt>
+<dt>--move-conflicting-paths / --no-move-conflicting-paths</dt>
 <dd> move conflicting, unversioned paths into &#8216;_MTN/resolutions&#8217; before proceeding with any workspace change</dd>
-<dt>&#8211;revision [ -r ] &lt;arg&gt;</dt>
+<dt>--revision [ -r ] &lt;arg&gt;</dt>
 <dd> select revision id for operation</dd></dl>
 </dl>
 <dt><code>bisect good </code></dt>
 <dd> Marks the current revision or specified revisions as good. Known good revisions are removed from the set being searched.</dd>
 <dl>
 <dl>
-<dt>&#8211;move-conflicting-paths / &#8211;no-move-conflicting-paths</dt>
+<dt>--move-conflicting-paths / --no-move-conflicting-paths</dt>
 <dd> move conflicting, unversioned paths into &#8216;_MTN/resolutions&#8217; before proceeding with any workspace change</dd>
-<dt>&#8211;revision [ -r ] &lt;arg&gt;</dt>
+<dt>--revision [ -r ] &lt;arg&gt;</dt>
 <dd> select revision id for operation</dd></dl>
 </dl>
 <dt><code>bisect reset </code></dt>
@@ -469,9 +469,9 @@ description: "monotone – a distributed version control system"
 <dd> Excludes the current revision or specified revisions from the search. Skipped revisions are removed from the set being searched. Revisions that cannot be tested for some reason should be skipped.</dd>
 <dl>
 <dl>
-<dt>&#8211;move-conflicting-paths / &#8211;no-move-conflicting-paths</dt>
+<dt>--move-conflicting-paths / --no-move-conflicting-paths</dt>
 <dd> move conflicting, unversioned paths into &#8216;_MTN/resolutions&#8217; before proceeding with any workspace change</dd>
-<dt>&#8211;revision [ -r ] &lt;arg&gt;</dt>
+<dt>--revision [ -r ] &lt;arg&gt;</dt>
 <dd> select revision id for operation</dd></dl>
 </dl>
 <dt><code>bisect status </code></dt>
@@ -480,14 +480,14 @@ description: "monotone – a distributed version control system"
 <dd> Updates the workspace to the next revision to be tested by bisection. This command can be used if updates by good, bad or skip commands fail due to blocked paths or other problems.</dd>
 <dl>
 <dl>
-<dt>&#8211;move-conflicting-paths / &#8211;no-move-conflicting-paths</dt>
+<dt>--move-conflicting-paths / --no-move-conflicting-paths</dt>
 <dd> move conflicting, unversioned paths into &#8216;_MTN/resolutions&#8217; before proceeding with any workspace change</dd></dl>
 </dl>
 <dt><code>cat </code> FILENAME</dt>
 <dd> Prints a file from the database. Fetches the given file FILENAME from the database and prints it to the standard output.</dd>
 <dl>
 <dl>
-<dt>&#8211;revision [ -r ] &lt;arg&gt;</dt>
+<dt>--revision [ -r ] &lt;arg&gt;</dt>
 <dd> select revision id for operation</dd></dl>
 </dl>
 <dt><code>complete </code> (revision|file|key) PARTIAL-ID</dt>
@@ -497,39 +497,39 @@ description: "monotone – a distributed version control system"
 <dd> Shows current differences. Compares the current tree with the files in the repository and prints the differences on the standard output. If one revision is given, the diff between the workspace and that revision is shown. If two revisions are given, the diff between them is given. If no format is specified, unified is used by default.</dd>
 <dl>
 <dl>
-<dt>&#8211;context</dt>
+<dt>--context</dt>
 <dd> use context diff format</dd>
-<dt>&#8211;depth &lt;arg&gt;</dt>
+<dt>--depth &lt;arg&gt;</dt>
 <dd> limit the number of levels of directories to descend</dd>
-<dt>&#8211;diff-args &lt;arg&gt;</dt>
+<dt>--diff-args &lt;arg&gt;</dt>
 <dd> argument to pass external diff hook</dd>
-<dt>&#8211;exclude &lt;arg&gt;</dt>
+<dt>--exclude &lt;arg&gt;</dt>
 <dd> leave out anything described by its argument</dd>
-<dt>&#8211;external</dt>
+<dt>--external</dt>
 <dd> use external diff hook for generating diffs</dd>
-<dt>&#8211;no-show-encloser / &#8211;show-encloser</dt>
+<dt>--no-show-encloser / --show-encloser</dt>
 <dd> do not show the function containing each block of changes</dd>
-<dt>&#8211;reverse</dt>
+<dt>--reverse</dt>
 <dd> reverse order of diff</dd>
-<dt>&#8211;revision [ -r ] &lt;arg&gt;</dt>
+<dt>--revision [ -r ] &lt;arg&gt;</dt>
 <dd> select revision id for operation</dd>
-<dt>&#8211;unified</dt>
+<dt>--unified</dt>
 <dd> use unified diff format</dd>
-<dt>&#8211;with-header / &#8211;without-header</dt>
+<dt>--with-header / --without-header</dt>
 <dd> show the matching cset in the diff header</dd></dl>
 </dl>
 <dt><code>help </code> command [ARGS&#8230;]</dt>
 <dd> Displays help about commands and options.</dd>
 <dl>
 <dl>
-<dt>&#8211;hidden / &#8211;no-hidden</dt>
+<dt>--hidden / --no-hidden</dt>
 <dd> show hidden commands and options</dd></dl>
 </dl>
 <dt><code>list branches </code> [PATTERN]</dt>
 <dd> Lists branches in the database that match a pattern.</dd>
 <dl>
 <dl>
-<dt>&#8211;exclude &lt;arg&gt;</dt>
+<dt>--exclude &lt;arg&gt;</dt>
 <dd> leave out anything described by its argument</dd></dl>
 </dl>
 <dt><code>list certs </code> REVID</dt>
@@ -538,9 +538,9 @@ description: "monotone – a distributed version control system"
 <dd> Lists files that have changed with respect to the current revision.</dd>
 <dl>
 <dl>
-<dt>&#8211;depth &lt;arg&gt;</dt>
+<dt>--depth &lt;arg&gt;</dt>
 <dd> limit the number of levels of directories to descend</dd>
-<dt>&#8211;exclude &lt;arg&gt;</dt>
+<dt>--exclude &lt;arg&gt;</dt>
 <dd> leave out anything described by its argument</dd></dl>
 </dl>
 <dt><code>list databases </code></dt>
@@ -550,7 +550,7 @@ description: "monotone – a distributed version control system"
 <dd> Lists duplicate files in the specified revision. If no revision is specified, use the workspace.</dd>
 <dl>
 <dl>
-<dt>&#8211;revision [ -r ] &lt;arg&gt;</dt>
+<dt>--revision [ -r ] &lt;arg&gt;</dt>
 <dd> select revision id for operation</dd></dl>
 </dl>
 <dt><code>list epochs </code> [BRANCH [&#8230;]]</dt>
@@ -559,11 +559,11 @@ description: "monotone – a distributed version control system"
 <dd> Lists workspace files that are ignored in the current branch.</dd>
 <dl>
 <dl>
-<dt>&#8211;depth &lt;arg&gt;</dt>
+<dt>--depth &lt;arg&gt;</dt>
 <dd> limit the number of levels of directories to descend</dd>
-<dt>&#8211;exclude &lt;arg&gt;</dt>
+<dt>--exclude &lt;arg&gt;</dt>
 <dd> leave out anything described by its argument</dd>
-<dt>&#8211;recursive [ -R ] / &#8211;no-recursive</dt>
+<dt>--recursive [ -R ] / --no-recursive</dt>
 <dd> also operate on the contents of any listed directories</dd></dl>
 </dl>
 <dt><code>list keys </code> [PATTERN]</dt>
@@ -572,36 +572,36 @@ description: "monotone – a distributed version control system"
 <dd> Lists workspace files that belong to the current branch.</dd>
 <dl>
 <dl>
-<dt>&#8211;depth &lt;arg&gt;</dt>
+<dt>--depth &lt;arg&gt;</dt>
 <dd> limit the number of levels of directories to descend</dd>
-<dt>&#8211;exclude &lt;arg&gt;</dt>
+<dt>--exclude &lt;arg&gt;</dt>
 <dd> leave out anything described by its argument</dd></dl>
 </dl>
 <dt><code>list missing </code></dt>
 <dd> Lists files that belong to the branch but are not in the workspace.</dd>
 <dl>
 <dl>
-<dt>&#8211;depth &lt;arg&gt;</dt>
+<dt>--depth &lt;arg&gt;</dt>
 <dd> limit the number of levels of directories to descend</dd>
-<dt>&#8211;exclude &lt;arg&gt;</dt>
+<dt>--exclude &lt;arg&gt;</dt>
 <dd> leave out anything described by its argument</dd></dl>
 </dl>
 <dt><code>list tags </code> [PATTERN]</dt>
 <dd> Lists all tags in the database.</dd>
 <dl>
 <dl>
-<dt>&#8211;exclude &lt;arg&gt;</dt>
+<dt>--exclude &lt;arg&gt;</dt>
 <dd> leave out anything described by its argument</dd></dl>
 </dl>
 <dt><code>list unknown </code> [PATH]</dt>
 <dd> Lists workspace files that are unknown in the current branch.</dd>
 <dl>
 <dl>
-<dt>&#8211;depth &lt;arg&gt;</dt>
+<dt>--depth &lt;arg&gt;</dt>
 <dd> limit the number of levels of directories to descend</dd>
-<dt>&#8211;exclude &lt;arg&gt;</dt>
+<dt>--exclude &lt;arg&gt;</dt>
 <dd> leave out anything described by its argument</dd>
-<dt>&#8211;recursive [ -R ] / &#8211;no-recursive</dt>
+<dt>--recursive [ -R ] / --no-recursive</dt>
 <dd> also operate on the contents of any listed directories</dd></dl>
 </dl>
 <dt><code>list vars </code> [DOMAIN]</dt>
@@ -612,38 +612,38 @@ description: "monotone – a distributed version control system"
 <dd> Prints selected history in forward or reverse order. This command prints selected history in forward or reverse order, filtering it by PATH if given.</dd>
 <dl>
 <dl>
-<dt>&#8211;brief / &#8211;no-brief</dt>
+<dt>--brief / --no-brief</dt>
 <dd> print a brief version of the normal output</dd>
-<dt>&#8211;depth &lt;arg&gt;</dt>
+<dt>--depth &lt;arg&gt;</dt>
 <dd> limit the number of levels of directories to descend</dd>
-<dt>&#8211;diffs / &#8211;no-diffs</dt>
+<dt>--diffs / --no-diffs</dt>
 <dd> print diffs along with logs</dd>
-<dt>&#8211;exclude &lt;arg&gt;</dt>
+<dt>--exclude &lt;arg&gt;</dt>
 <dd> leave out anything described by its argument</dd>
-<dt>&#8211;from &lt;arg&gt; / &#8211;clear-from</dt>
+<dt>--from &lt;arg&gt; / --clear-from</dt>
 <dd> revision(s) to start logging at</dd>
-<dt>&#8211;last &lt;arg&gt;</dt>
+<dt>--last &lt;arg&gt;</dt>
 <dd> limit log output to the last number of entries</dd>
-<dt>&#8211;next &lt;arg&gt;</dt>
+<dt>--next &lt;arg&gt;</dt>
 <dd> limit log output to the next number of entries</dd>
-<dt>&#8211;no-files / &#8211;files</dt>
+<dt>--no-files / --files</dt>
 <dd> exclude files when printing logs</dd>
-<dt>&#8211;no-graph / &#8211;graph</dt>
+<dt>--no-graph / --graph</dt>
 <dd> do not use ASCII graph to display ancestry</dd>
-<dt>&#8211;no-merges / &#8211;merges</dt>
+<dt>--no-merges / --merges</dt>
 <dd> exclude merges when printing logs</dd>
-<dt>&#8211;revision [ -r ] &lt;arg&gt;</dt>
+<dt>--revision [ -r ] &lt;arg&gt;</dt>
 <dd> select revision id for operation</dd>
-<dt>&#8211;to &lt;arg&gt; / &#8211;clear-to</dt>
+<dt>--to &lt;arg&gt; / --clear-to</dt>
 <dd> revision(s) to stop logging at</dd></dl>
 </dl>
 <dt><code>manpage </code></dt>
 <dd> Generate a manual page from monotone&#8217;s command help.</dd>
 <dl>
 <dl>
-<dt>&#8211;formatted / &#8211;plain</dt>
+<dt>--formatted / --plain</dt>
 <dd> automatically run the output through nroff (default if the output is a terminal)</dd>
-<dt>&#8211;hidden / &#8211;no-hidden</dt>
+<dt>--hidden / --no-hidden</dt>
 <dd> show hidden commands and options</dd></dl>
 </dl>
 <dt><code>show_conflicts </code> REV REV</dt>
@@ -652,16 +652,16 @@ description: "monotone – a distributed version control system"
 <dd> Shows workspace&#8217;s status information.</dd>
 <dl>
 <dl>
-<dt>&#8211;depth &lt;arg&gt;</dt>
+<dt>--depth &lt;arg&gt;</dt>
 <dd> limit the number of levels of directories to descend</dd>
-<dt>&#8211;exclude &lt;arg&gt;</dt>
+<dt>--exclude &lt;arg&gt;</dt>
 <dd> leave out anything described by its argument</dd></dl>
 </dl>
 <dt><code>version </code></dt>
 <dd> Shows the program version.</dd>
 <dl>
 <dl>
-<dt>&#8211;full / &#8211;concise</dt>
+<dt>--full / --concise</dt>
 <dd> print detailed information</dd></dl>
 </dl>
 </dl>
@@ -676,7 +676,7 @@ description: "monotone – a distributed version control system"
 <dd> Generates an RSA key-pair.</dd>
 <dl>
 <dl>
-<dt>&#8211;force-duplicate-key</dt>
+<dt>--force-duplicate-key</dt>
 <dd> force genkey to not error out when the named key already exists</dd></dl>
 </dl>
 <dt><code>passphrase </code> KEY_NAME_OR_HASH</dt>
@@ -695,9 +695,9 @@ description: "monotone – a distributed version control system"
 <dd> Checks out a revision from a remote database into a directory. If a revision is given, that&#8217;s the one that will be checked out. Otherwise, it will be the head of the branch supplied. If no directory is given, the branch name will be used as directory</dd>
 <dl>
 <dl>
-<dt>&#8211;branch [ -b ] &lt;arg&gt;</dt>
+<dt>--branch [ -b ] &lt;arg&gt;</dt>
 <dd> select branch cert for operation</dd>
-<dt>&#8211;revision [ -r ] &lt;arg&gt;</dt>
+<dt>--revision [ -r ] &lt;arg&gt;</dt>
 <dd> select revision id for operation</dd></dl>
 </dl>
 <dt><code>pull </code> [URI]</dt>
@@ -705,13 +705,13 @@ description: "monotone – a distributed version control system"
 <dd> Pulls branches from a netsync server. This pulls all branches that match the pattern given in PATTERN from the netsync server at the address ADDRESS.</dd>
 <dl>
 <dl>
-<dt>&#8211;dry-run / &#8211;no-dry-run</dt>
+<dt>--dry-run / --no-dry-run</dt>
 <dd> don&#8217;t perform the operation, just show what would have happened</dd>
-<dt>&#8211;exclude &lt;arg&gt;</dt>
+<dt>--exclude &lt;arg&gt;</dt>
 <dd> leave out anything described by its argument</dd>
-<dt>&#8211;set-default / &#8211;no-set-default</dt>
+<dt>--set-default / --no-set-default</dt>
 <dd> use the current netsync arguments and options as the future default</dd>
-<dt>&#8211;update / &#8211;no-update</dt>
+<dt>--update / --no-update</dt>
 <dd> automatically update the workspace, if it was at a head and the command creates a new head</dd></dl>
 </dl>
 <dt><code>push </code> [URI]</dt>
@@ -719,22 +719,22 @@ description: "monotone – a distributed version control system"
 <dd> Pushes branches to a netsync server. This will push all branches that match the pattern given in PATTERN to the netsync server at the address ADDRESS.</dd>
 <dl>
 <dl>
-<dt>&#8211;dry-run / &#8211;no-dry-run</dt>
+<dt>--dry-run / --no-dry-run</dt>
 <dd> don&#8217;t perform the operation, just show what would have happened</dd>
-<dt>&#8211;exclude &lt;arg&gt;</dt>
+<dt>--exclude &lt;arg&gt;</dt>
 <dd> leave out anything described by its argument</dd>
-<dt>&#8211;key-to-push &lt;arg&gt;</dt>
+<dt>--key-to-push &lt;arg&gt;</dt>
 <dd> push the specified key even if it hasn&#8217;t signed anything</dd>
-<dt>&#8211;set-default / &#8211;no-set-default</dt>
+<dt>--set-default / --no-set-default</dt>
 <dd> use the current netsync arguments and options as the future default</dd></dl>
 </dl>
 <dt><code>serve </code></dt>
 <dd> Serves the database to connecting clients.</dd>
 <dl>
 <dl>
-<dt>&#8211;bind &lt;arg&gt;</dt>
+<dt>--bind &lt;arg&gt;</dt>
 <dd> address:port to listen on (default :4691)</dd>
-<dt>&#8211;pid-file &lt;arg&gt; / &#8211;no-pid-file</dt>
+<dt>--pid-file &lt;arg&gt; / --no-pid-file</dt>
 <dd> record process id of server</dd></dl>
 </dl>
 <dt><code>sync </code> [URI]</dt>
@@ -742,15 +742,15 @@ description: "monotone – a distributed version control system"
 <dd> Synchronizes branches with a netsync server. This synchronizes branches that match the pattern given in PATTERN with the netsync server at the address ADDRESS.</dd>
 <dl>
 <dl>
-<dt>&#8211;dry-run / &#8211;no-dry-run</dt>
+<dt>--dry-run / --no-dry-run</dt>
 <dd> don&#8217;t perform the operation, just show what would have happened</dd>
-<dt>&#8211;exclude &lt;arg&gt;</dt>
+<dt>--exclude &lt;arg&gt;</dt>
 <dd> leave out anything described by its argument</dd>
-<dt>&#8211;key-to-push &lt;arg&gt;</dt>
+<dt>--key-to-push &lt;arg&gt;</dt>
 <dd> push the specified key even if it hasn&#8217;t signed anything</dd>
-<dt>&#8211;set-default / &#8211;no-set-default</dt>
+<dt>--set-default / --no-set-default</dt>
 <dd> use the current netsync arguments and options as the future default</dd>
-<dt>&#8211;update / &#8211;no-update</dt>
+<dt>--update / --no-update</dt>
 <dd> automatically update the workspace, if it was at a head and the command creates a new head</dd></dl>
 </dl>
 </dl>
@@ -770,9 +770,9 @@ description: "monotone – a distributed version control system"
 <dd> Approves a particular revision.</dd>
 <dl>
 <dl>
-<dt>&#8211;branch [ -b ] &lt;arg&gt;</dt>
+<dt>--branch [ -b ] &lt;arg&gt;</dt>
 <dd> select branch cert for operation</dd>
-<dt>&#8211;update / &#8211;no-update</dt>
+<dt>--update / --no-update</dt>
 <dd> automatically update the workspace, if it was at a head and the command creates a new head</dd></dl>
 </dl>
 <dt><code>comment </code> REVISION [COMMENT]</dt>
@@ -781,26 +781,26 @@ description: "monotone – a distributed version control system"
 <dd> Disapproves a particular revision or revision range.</dd>
 <dl>
 <dl>
-<dt>&#8211;author &lt;arg&gt;</dt>
+<dt>--author &lt;arg&gt;</dt>
 <dd> override author for commit</dd>
-<dt>&#8211;branch [ -b ] &lt;arg&gt;</dt>
+<dt>--branch [ -b ] &lt;arg&gt;</dt>
 <dd> select branch cert for operation</dd>
-<dt>&#8211;date &lt;arg&gt;</dt>
+<dt>--date &lt;arg&gt;</dt>
 <dd> override date/time for commit</dd>
-<dt>&#8211;message [ -m ] &lt;arg&gt;</dt>
+<dt>--message [ -m ] &lt;arg&gt;</dt>
 <dd> set commit changelog message</dd>
-<dt>&#8211;message-file &lt;arg&gt;</dt>
+<dt>--message-file &lt;arg&gt;</dt>
 <dd> set filename containing commit changelog message</dd>
-<dt>&#8211;update / &#8211;no-update</dt>
+<dt>--update / --no-update</dt>
 <dd> automatically update the workspace, if it was at a head and the command creates a new head</dd></dl>
 </dl>
 <dt><code>suspend </code> REVISION</dt>
 <dd> Suspends a particular revision.</dd>
 <dl>
 <dl>
-<dt>&#8211;branch [ -b ] &lt;arg&gt;</dt>
+<dt>--branch [ -b ] &lt;arg&gt;</dt>
 <dd> select branch cert for operation</dd>
-<dt>&#8211;update / &#8211;no-update</dt>
+<dt>--update / --no-update</dt>
 <dd> automatically update the workspace, if it was at a head and the command creates a new head</dd></dl>
 </dl>
 <dt><code>tag </code> REVISION TAGNAME</dt>
@@ -815,11 +815,11 @@ description: "monotone – a distributed version control system"
 <dd> Checks out a revision from the database into a directory. If a revision is given, that&#8217;s the one that will be checked out. Otherwise, it will be the head of the branch (given or implicit). If no directory is given, the branch name will be used as directory.</dd>
 <dl>
 <dl>
-<dt>&#8211;branch [ -b ] &lt;arg&gt;</dt>
+<dt>--branch [ -b ] &lt;arg&gt;</dt>
 <dd> select branch cert for operation</dd>
-<dt>&#8211;move-conflicting-paths / &#8211;no-move-conflicting-paths</dt>
+<dt>--move-conflicting-paths / --no-move-conflicting-paths</dt>
 <dd> move conflicting, unversioned paths into &#8216;_MTN/resolutions&#8217; before proceeding with any workspace change</dd>
-<dt>&#8211;revision [ -r ] &lt;arg&gt;</dt>
+<dt>--revision [ -r ] &lt;arg&gt;</dt>
 <dd> select revision id for operation</dd></dl>
 </dl>
 <dt><code>conflicts clean </code></dt>
@@ -828,140 +828,140 @@ description: "monotone – a distributed version control system"
 <dd> Set the resolution for the first unresolved single-file conflict.. Use &#8216;mtn conflicts show_first&#8217; to see possible resolutions.</dd>
 <dl>
 <dl>
-<dt>&#8211;conflicts-file &lt;arg&gt;</dt>
+<dt>--conflicts-file &lt;arg&gt;</dt>
 <dd> file in which to store conflicts</dd></dl>
 </dl>
 <dt><code>conflicts resolve_first_left </code> RESOLUTION</dt>
 <dd> Set the left resolution for the first unresolved two-file conflict.</dd>
 <dl>
 <dl>
-<dt>&#8211;conflicts-file &lt;arg&gt;</dt>
+<dt>--conflicts-file &lt;arg&gt;</dt>
 <dd> file in which to store conflicts</dd></dl>
 </dl>
 <dt><code>conflicts resolve_first_right </code> RESOLUTION</dt>
 <dd> Set the right resolution for the first unresolved two-file conflict.</dd>
 <dl>
 <dl>
-<dt>&#8211;conflicts-file &lt;arg&gt;</dt>
+<dt>--conflicts-file &lt;arg&gt;</dt>
 <dd> file in which to store conflicts</dd></dl>
 </dl>
 <dt><code>conflicts show_first </code></dt>
 <dd> Show the first unresolved conflict in the conflicts file, and possible resolutions.</dd>
 <dl>
 <dl>
-<dt>&#8211;conflicts-file &lt;arg&gt;</dt>
+<dt>--conflicts-file &lt;arg&gt;</dt>
 <dd> file in which to store conflicts</dd></dl>
 </dl>
 <dt><code>conflicts show_remaining </code></dt>
 <dd> Show the remaining unresolved conflicts in the conflicts file.</dd>
 <dl>
 <dl>
-<dt>&#8211;conflicts-file &lt;arg&gt;</dt>
+<dt>--conflicts-file &lt;arg&gt;</dt>
 <dd> file in which to store conflicts</dd></dl>
 </dl>
 <dt><code>conflicts store </code> [LEFT_REVID RIGHT_REVID]</dt>
-<dd> Store the conflicts from merging two revisions. If no arguments are given, LEFT_REVID and RIGHT_REVID default to the first two heads that would be chosen by the &#8216;merge&#8217; command. If &#8216;&#8211;conflicts-file&#8217; is not given, &#8216;_MTN/conflicts&#8217; is used.</dd>
+<dd> Store the conflicts from merging two revisions. If no arguments are given, LEFT_REVID and RIGHT_REVID default to the first two heads that would be chosen by the &#8216;merge&#8217; command. If &#8216;--conflicts-file&#8217; is not given, &#8216;_MTN/conflicts&#8217; is used.</dd>
 <dl>
 <dl>
-<dt>&#8211;branch [ -b ] &lt;arg&gt;</dt>
+<dt>--branch [ -b ] &lt;arg&gt;</dt>
 <dd> select branch cert for operation</dd>
-<dt>&#8211;conflicts-file &lt;arg&gt;</dt>
+<dt>--conflicts-file &lt;arg&gt;</dt>
 <dd> file in which to store conflicts</dd></dl>
 </dl>
 <dt><code>explicit_merge </code> LEFT-REVISION RIGHT-REVISION DEST-BRANCH</dt>
 <dd> Merges two explicitly given revisions. The results of the merge are placed on the branch specified by DEST-BRANCH.</dd>
 <dl>
 <dl>
-<dt>&#8211;author &lt;arg&gt;</dt>
+<dt>--author &lt;arg&gt;</dt>
 <dd> override author for commit</dd>
-<dt>&#8211;date &lt;arg&gt;</dt>
+<dt>--date &lt;arg&gt;</dt>
 <dd> override date/time for commit</dd>
-<dt>&#8211;message [ -m ] &lt;arg&gt;</dt>
+<dt>--message [ -m ] &lt;arg&gt;</dt>
 <dd> set commit changelog message</dd>
-<dt>&#8211;message-file &lt;arg&gt;</dt>
+<dt>--message-file &lt;arg&gt;</dt>
 <dd> set filename containing commit changelog message</dd>
-<dt>&#8211;resolve-conflicts / &#8211;no-resolve-conflicts</dt>
+<dt>--resolve-conflicts / --no-resolve-conflicts</dt>
 <dd> specify conflict resolutions in a file, instead of interactively</dd>
-<dt>&#8211;resolve-conflicts-file &lt;arg&gt;</dt>
+<dt>--resolve-conflicts-file &lt;arg&gt;</dt>
 <dd> use file to resolve conflicts</dd>
-<dt>&#8211;update / &#8211;no-update</dt>
+<dt>--update / --no-update</dt>
 <dd> automatically update the workspace, if it was at a head and the command creates a new head</dd></dl>
 </dl>
 <dt><code>heads </code></dt>
 <dd> Shows unmerged head revisions of a branch.</dd>
 <dl>
 <dl>
-<dt>&#8211;branch [ -b ] &lt;arg&gt;</dt>
+<dt>--branch [ -b ] &lt;arg&gt;</dt>
 <dd> select branch cert for operation</dd></dl>
 </dl>
 <dt><code>import </code> DIRECTORY</dt>
 <dd> Imports the contents of a directory into a branch.</dd>
 <dl>
 <dl>
-<dt>&#8211;author &lt;arg&gt;</dt>
+<dt>--author &lt;arg&gt;</dt>
 <dd> override author for commit</dd>
-<dt>&#8211;branch [ -b ] &lt;arg&gt;</dt>
+<dt>--branch [ -b ] &lt;arg&gt;</dt>
 <dd> select branch cert for operation</dd>
-<dt>&#8211;date &lt;arg&gt;</dt>
+<dt>--date &lt;arg&gt;</dt>
 <dd> override date/time for commit</dd>
-<dt>&#8211;dry-run / &#8211;no-dry-run</dt>
+<dt>--dry-run / --no-dry-run</dt>
 <dd> don&#8217;t perform the operation, just show what would have happened</dd>
-<dt>&#8211;exclude &lt;arg&gt;</dt>
+<dt>--exclude &lt;arg&gt;</dt>
 <dd> leave out anything described by its argument</dd>
-<dt>&#8211;message [ -m ] &lt;arg&gt;</dt>
+<dt>--message [ -m ] &lt;arg&gt;</dt>
 <dd> set commit changelog message</dd>
-<dt>&#8211;message-file &lt;arg&gt;</dt>
+<dt>--message-file &lt;arg&gt;</dt>
 <dd> set filename containing commit changelog message</dd>
-<dt>&#8211;no-respect-ignore / &#8211;respect-ignore</dt>
+<dt>--no-respect-ignore / --respect-ignore</dt>
 <dd> do not ignore any files</dd>
-<dt>&#8211;revision [ -r ] &lt;arg&gt;</dt>
+<dt>--revision [ -r ] &lt;arg&gt;</dt>
 <dd> select revision id for operation</dd></dl>
 </dl>
 <dt><code>merge </code></dt>
 <dd> Merges unmerged heads of a branch.</dd>
 <dl>
 <dl>
-<dt>&#8211;author &lt;arg&gt;</dt>
+<dt>--author &lt;arg&gt;</dt>
 <dd> override author for commit</dd>
-<dt>&#8211;branch [ -b ] &lt;arg&gt;</dt>
+<dt>--branch [ -b ] &lt;arg&gt;</dt>
 <dd> select branch cert for operation</dd>
-<dt>&#8211;date &lt;arg&gt;</dt>
+<dt>--date &lt;arg&gt;</dt>
 <dd> override date/time for commit</dd>
-<dt>&#8211;message [ -m ] &lt;arg&gt;</dt>
+<dt>--message [ -m ] &lt;arg&gt;</dt>
 <dd> set commit changelog message</dd>
-<dt>&#8211;message-file &lt;arg&gt;</dt>
+<dt>--message-file &lt;arg&gt;</dt>
 <dd> set filename containing commit changelog message</dd>
-<dt>&#8211;resolve-conflicts / &#8211;no-resolve-conflicts</dt>
+<dt>--resolve-conflicts / --no-resolve-conflicts</dt>
 <dd> specify conflict resolutions in a file, instead of interactively</dd>
-<dt>&#8211;resolve-conflicts-file &lt;arg&gt;</dt>
+<dt>--resolve-conflicts-file &lt;arg&gt;</dt>
 <dd> use file to resolve conflicts</dd>
-<dt>&#8211;update / &#8211;no-update</dt>
+<dt>--update / --no-update</dt>
 <dd> automatically update the workspace, if it was at a head and the command creates a new head</dd></dl>
 </dl>
 <dt><code>merge_into_dir </code> SOURCE-BRANCH DEST-BRANCH DIR</dt>
 <dd> Merges one branch into a subdirectory in another branch.</dd>
 <dl>
 <dl>
-<dt>&#8211;author &lt;arg&gt;</dt>
+<dt>--author &lt;arg&gt;</dt>
 <dd> override author for commit</dd>
-<dt>&#8211;date &lt;arg&gt;</dt>
+<dt>--date &lt;arg&gt;</dt>
 <dd> override date/time for commit</dd>
-<dt>&#8211;message [ -m ] &lt;arg&gt;</dt>
+<dt>--message [ -m ] &lt;arg&gt;</dt>
 <dd> set commit changelog message</dd>
-<dt>&#8211;message-file &lt;arg&gt;</dt>
+<dt>--message-file &lt;arg&gt;</dt>
 <dd> set filename containing commit changelog message</dd>
-<dt>&#8211;resolve-conflicts / &#8211;no-resolve-conflicts</dt>
+<dt>--resolve-conflicts / --no-resolve-conflicts</dt>
 <dd> specify conflict resolutions in a file, instead of interactively</dd>
-<dt>&#8211;resolve-conflicts-file &lt;arg&gt;</dt>
+<dt>--resolve-conflicts-file &lt;arg&gt;</dt>
 <dd> use file to resolve conflicts</dd>
-<dt>&#8211;update / &#8211;no-update</dt>
+<dt>--update / --no-update</dt>
 <dd> automatically update the workspace, if it was at a head and the command creates a new head</dd></dl>
 </dl>
 <dt><code>merge_into_workspace </code> OTHER-REVISION</dt>
 <dd> Merges a revision into the current workspace&#8217;s base revision. Merges OTHER-REVISION into the current workspace&#8217;s base revision, and update the current workspace with the result. There can be no pending changes in the current workspace. Both OTHER-REVISION and the workspace&#8217;s base revision will be recorded as parents on commit. The workspace&#8217;s selected branch is not changed.</dd>
 <dl>
 <dl>
-<dt>&#8211;move-conflicting-paths / &#8211;no-move-conflicting-paths</dt>
+<dt>--move-conflicting-paths / --no-move-conflicting-paths</dt>
 <dd> move conflicting, unversioned paths into &#8216;_MTN/resolutions&#8217; before proceeding with any workspace change</dd></dl>
 </dl>
 <dt><code>migrate_workspace </code> [DIRECTORY]</dt>
@@ -970,17 +970,17 @@ description: "monotone – a distributed version control system"
 <dd> Merges from one branch to another asymmetrically.</dd>
 <dl>
 <dl>
-<dt>&#8211;author &lt;arg&gt;</dt>
+<dt>--author &lt;arg&gt;</dt>
 <dd> override author for commit</dd>
-<dt>&#8211;date &lt;arg&gt;</dt>
+<dt>--date &lt;arg&gt;</dt>
 <dd> override date/time for commit</dd>
-<dt>&#8211;message [ -m ] &lt;arg&gt;</dt>
+<dt>--message [ -m ] &lt;arg&gt;</dt>
 <dd> set commit changelog message</dd>
-<dt>&#8211;message-file &lt;arg&gt;</dt>
+<dt>--message-file &lt;arg&gt;</dt>
 <dd> set filename containing commit changelog message</dd>
-<dt>&#8211;resolve-conflicts / &#8211;no-resolve-conflicts</dt>
+<dt>--resolve-conflicts / --no-resolve-conflicts</dt>
 <dd> specify conflict resolutions in a file, instead of interactively</dd>
-<dt>&#8211;resolve-conflicts-file &lt;arg&gt;</dt>
+<dt>--resolve-conflicts-file &lt;arg&gt;</dt>
 <dd> use file to resolve conflicts</dd></dl>
 </dl>
 <dt><code>refresh_inodeprints </code></dt>
@@ -989,7 +989,7 @@ description: "monotone – a distributed version control system"
 <dd> Sets up a new workspace directory. If no directory is specified, uses the current directory.</dd>
 <dl>
 <dl>
-<dt>&#8211;branch [ -b ] &lt;arg&gt;</dt>
+<dt>--branch [ -b ] &lt;arg&gt;</dt>
 <dd> select branch cert for operation</dd></dl>
 </dl>
 </dl>
@@ -1013,28 +1013,28 @@ description: "monotone – a distributed version control system"
 <dd> Imports all versions in a CVS repository.</dd>
 <dl>
 <dl>
-<dt>&#8211;branch [ -b ] &lt;arg&gt;</dt>
+<dt>--branch [ -b ] &lt;arg&gt;</dt>
 <dd> select branch cert for operation</dd></dl>
 </dl>
 <dt><code>git_export </code></dt>
 <dd> Produces a git fast-export data stream on stdout.</dd>
 <dl>
 <dl>
-<dt>&#8211;authors-file &lt;arg&gt;</dt>
+<dt>--authors-file &lt;arg&gt;</dt>
 <dd> file mapping author names from original to new values</dd>
-<dt>&#8211;branches-file &lt;arg&gt;</dt>
+<dt>--branches-file &lt;arg&gt;</dt>
 <dd> file mapping branch names from original to new values</dd>
-<dt>&#8211;export-marks &lt;arg&gt;</dt>
+<dt>--export-marks &lt;arg&gt;</dt>
 <dd> save the internal marks table after exporting revisions</dd>
-<dt>&#8211;import-marks &lt;arg&gt;</dt>
+<dt>--import-marks &lt;arg&gt;</dt>
 <dd> load the internal marks table before exporting revisions</dd>
-<dt>&#8211;log-certs / &#8211;no-log-certs</dt>
+<dt>--log-certs / --no-log-certs</dt>
 <dd> include standard cert values in commit logs</dd>
-<dt>&#8211;log-revids / &#8211;no-log-revids</dt>
+<dt>--log-revids / --no-log-revids</dt>
 <dd> include revision ids in commit logs</dd>
-<dt>&#8211;refs &lt;arg&gt;</dt>
+<dt>--refs &lt;arg&gt;</dt>
 <dd> include git refs for &#8216;revs&#8217;, &#8216;roots&#8217; or &#8216;leaves&#8217;</dd>
-<dt>&#8211;use-one-changelog</dt>
+<dt>--use-one-changelog</dt>
 <dd> use only one changelog cert for the git commit message</dd></dl>
 </dl>
 </dl>
@@ -1045,11 +1045,11 @@ description: "monotone – a distributed version control system"
 <dd> Adds files to the workspace.</dd>
 <dl>
 <dl>
-<dt>&#8211;no-respect-ignore / &#8211;respect-ignore</dt>
+<dt>--no-respect-ignore / --respect-ignore</dt>
 <dd> do not ignore any files</dd>
-<dt>&#8211;recursive [ -R ] / &#8211;no-recursive</dt>
+<dt>--recursive [ -R ] / --no-recursive</dt>
 <dd> also operate on the contents of any listed directories</dd>
-<dt>&#8211;unknown / &#8211;no-unknown</dt>
+<dt>--unknown / --no-unknown</dt>
 <dd> perform the operations for unknown files from workspace</dd></dl>
 </dl>
 <dt><code>attr drop </code> PATH [ATTR]</dt>
@@ -1063,19 +1063,19 @@ description: "monotone – a distributed version control system"
 <dd> Commits workspace changes to the database.</dd>
 <dl>
 <dl>
-<dt>&#8211;author &lt;arg&gt;</dt>
+<dt>--author &lt;arg&gt;</dt>
 <dd> override author for commit</dd>
-<dt>&#8211;branch [ -b ] &lt;arg&gt;</dt>
+<dt>--branch [ -b ] &lt;arg&gt;</dt>
 <dd> select branch cert for operation</dd>
-<dt>&#8211;date &lt;arg&gt;</dt>
+<dt>--date &lt;arg&gt;</dt>
 <dd> override date/time for commit</dd>
-<dt>&#8211;depth &lt;arg&gt;</dt>
+<dt>--depth &lt;arg&gt;</dt>
 <dd> limit the number of levels of directories to descend</dd>
-<dt>&#8211;exclude &lt;arg&gt;</dt>
+<dt>--exclude &lt;arg&gt;</dt>
 <dd> leave out anything described by its argument</dd>
-<dt>&#8211;message [ -m ] &lt;arg&gt;</dt>
+<dt>--message [ -m ] &lt;arg&gt;</dt>
 <dd> set commit changelog message</dd>
-<dt>&#8211;message-file &lt;arg&gt;</dt>
+<dt>--message-file &lt;arg&gt;</dt>
 <dd> set filename containing commit changelog message</dd></dl>
 </dl>
 <dt><code>drop </code> [PATH]&#8230;</dt>
@@ -1083,40 +1083,40 @@ description: "monotone – a distributed version control system"
 <dd> Drops files from the workspace.</dd>
 <dl>
 <dl>
-<dt>&#8211;bookkeep-only</dt>
+<dt>--bookkeep-only</dt>
 <dd> only update monotone&#8217;s internal bookkeeping, not the filesystem</dd>
-<dt>&#8211;missing</dt>
+<dt>--missing</dt>
 <dd> perform the operations for files missing from workspace</dd>
-<dt>&#8211;recursive [ -R ] / &#8211;no-recursive</dt>
+<dt>--recursive [ -R ] / --no-recursive</dt>
 <dd> also operate on the contents of any listed directories</dd></dl>
 </dl>
 <dt><code>mkdir </code> [DIRECTORY&#8230;]</dt>
 <dd> Creates directories and adds them to the workspace.</dd>
 <dl>
 <dl>
-<dt>&#8211;no-respect-ignore / &#8211;respect-ignore</dt>
+<dt>--no-respect-ignore / --respect-ignore</dt>
 <dd> do not ignore any files</dd></dl>
 </dl>
 <dt><code>pivot_root </code> NEW_ROOT PUT_OLD</dt>
-<dd> Renames the root directory. After this command, the directory that currently has the name NEW_ROOT will be the root directory, and the directory that is currently the root directory will have name PUT_OLD. Use of &#8216;&#8211;bookkeep-only&#8217; is NOT recommended.</dd>
+<dd> Renames the root directory. After this command, the directory that currently has the name NEW_ROOT will be the root directory, and the directory that is currently the root directory will have name PUT_OLD. Use of &#8216;--bookkeep-only&#8217; is NOT recommended.</dd>
 <dl>
 <dl>
-<dt>&#8211;bookkeep-only</dt>
+<dt>--bookkeep-only</dt>
 <dd> only update monotone&#8217;s internal bookkeeping, not the filesystem</dd>
-<dt>&#8211;move-conflicting-paths / &#8211;no-move-conflicting-paths</dt>
+<dt>--move-conflicting-paths / --no-move-conflicting-paths</dt>
 <dd> move conflicting, unversioned paths into &#8216;_MTN/resolutions&#8217; before proceeding with any workspace change</dd></dl>
 </dl>
 <dt><code>pluck </code> [PATH&#8230;]</dt>
 <dd> Applies changes made at arbitrary places in history. This command takes changes made at any point in history, and edits your current workspace to include those changes. The end result is identical to &#8216;mtn diff -r FROM -r TO | patch -p0&#8217;, except that this command uses monotone&#8217;s merger, and thus intelligently handles renames, conflicts, and so on. If one revision is given, applies the changes made in that revision compared to its parent. If two revisions are given, applies the changes made to get from the first revision to the second.</dd>
 <dl>
 <dl>
-<dt>&#8211;depth &lt;arg&gt;</dt>
+<dt>--depth &lt;arg&gt;</dt>
 <dd> limit the number of levels of directories to descend</dd>
-<dt>&#8211;exclude &lt;arg&gt;</dt>
+<dt>--exclude &lt;arg&gt;</dt>
 <dd> leave out anything described by its argument</dd>
-<dt>&#8211;move-conflicting-paths / &#8211;no-move-conflicting-paths</dt>
+<dt>--move-conflicting-paths / --no-move-conflicting-paths</dt>
 <dd> move conflicting, unversioned paths into &#8216;_MTN/resolutions&#8217; before proceeding with any workspace change</dd>
-<dt>&#8211;revision [ -r ] &lt;arg&gt;</dt>
+<dt>--revision [ -r ] &lt;arg&gt;</dt>
 <dd> select revision id for operation</dd></dl>
 </dl>
 <dt><code>mv </code> SRC DEST</dt>
@@ -1126,18 +1126,18 @@ description: "monotone – a distributed version control system"
 <dd> Renames entries in the workspace.</dd>
 <dl>
 <dl>
-<dt>&#8211;bookkeep-only</dt>
+<dt>--bookkeep-only</dt>
 <dd> only update monotone&#8217;s internal bookkeeping, not the filesystem</dd></dl>
 </dl>
 <dt><code>revert </code> [PATH]&#8230;</dt>
 <dd> Reverts files and/or directories. In order to revert the entire workspace, specify &#8216;.&#8217; as the file name.</dd>
 <dl>
 <dl>
-<dt>&#8211;depth &lt;arg&gt;</dt>
+<dt>--depth &lt;arg&gt;</dt>
 <dd> limit the number of levels of directories to descend</dd>
-<dt>&#8211;exclude &lt;arg&gt;</dt>
+<dt>--exclude &lt;arg&gt;</dt>
 <dd> leave out anything described by its argument</dd>
-<dt>&#8211;missing</dt>
+<dt>--missing</dt>
 <dd> perform the operations for files missing from workspace</dd></dl>
 </dl>
 <dt><code>undrop </code> PATH&#8230;</dt>
@@ -1146,11 +1146,11 @@ description: "monotone – a distributed version control system"
 <dd> Updates the workspace. This command modifies your workspace to be based off of a different revision, preserving uncommitted changes as it does so. If a revision is given, update the workspace to that revision. If not, update the workspace to the head of the branch.</dd>
 <dl>
 <dl>
-<dt>&#8211;branch [ -b ] &lt;arg&gt;</dt>
+<dt>--branch [ -b ] &lt;arg&gt;</dt>
 <dd> select branch cert for operation</dd>
-<dt>&#8211;move-conflicting-paths / &#8211;no-move-conflicting-paths</dt>
+<dt>--move-conflicting-paths / --no-move-conflicting-paths</dt>
 <dd> move conflicting, unversioned paths into &#8216;_MTN/resolutions&#8217; before proceeding with any workspace change</dd>
-<dt>&#8211;revision [ -r ] &lt;arg&gt;</dt>
+<dt>--revision [ -r ] &lt;arg&gt;</dt>
 <dd> select revision id for operation</dd></dl>
 </dl>
 </dl>

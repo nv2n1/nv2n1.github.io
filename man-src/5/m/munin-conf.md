@@ -15,7 +15,7 @@ description: "munin.conf – Munin configuration file"
 <p> The format of the file is simple. A minimal configuration looks something like: </p>
 <pre> [machine1.your.dom]
  address localhost</pre>
-<p>The default location of <i>munin.conf</i> is <i>/etc/munin/munin.conf</i>. If your placement deviates from this norm, use the &#8220;&#8211;config &lt;file&gt;&#8221;-option when running the munin-* programs. </p>
+<p>The default location of <i>munin.conf</i> is <i>/etc/munin/munin.conf</i>. If your placement deviates from this norm, use the &#8220;--config &lt;file&gt;&#8221;-option when running the munin-* programs. </p>
 <p> Munin-update will expand all node-entries in this file, and save them to <i>/var/lib/munin/datafile</i>, which is used by all programs in the package together with this file. </p>
 <p> Any directives in this file will override directives of the same name in <i>datafile</i>. E.g., if you want to change the title of the &#8220;load&#8221;-graph in the above minimum configuration, you would modify the two bottom lines to: </p>
 <pre> [machine1.your.dom]

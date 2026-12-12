@@ -24,7 +24,7 @@ description: "atool – A script for managing file archives of various types"
 <p> <code>als</code> lists files in an archive. </p>
 <p> <code>acat</code> extracts files in an archive to standard out. </p>
 <p> <code>adiff</code> generates a diff between two archives using <a href="/docs/linux/man/1-diff/">diff</a>(1). </p>
-<p> <code>arepack</code> repacks archives to a different format. It does this by first extracting all files of the old archive into a temporary directory, then packing all files extracted to that directory to the new archive. Use the &#8211;each (-e) option in combination with &#8211;format (-F) to repack multiple archives using a single invocation of atool. Note that arepack will not remove the old archive. </p>
+<p> <code>arepack</code> repacks archives to a different format. It does this by first extracting all files of the old archive into a temporary directory, then packing all files extracted to that directory to the new archive. Use the --each (-e) option in combination with --format (-F) to repack multiple archives using a single invocation of atool. Note that arepack will not remove the old archive. </p>
 <p> Unless the <code>--format</code> (<code>-F</code>) option is provided, the archive format is determined by the archive file extension. I.e. an extension &quot;.tar.gz&quot; or &quot;.tgz&quot; means tar+gzip format. Note that the extensions are checked in the order listed in the section <code>ARCHIVE TYPES</code> below, which is why a file with extension &quot;.tar.gz&quot; is considered to a be tar+gzip archive, not a gzip compressed file.</p>
 <h2>OPTIONS</h2>
 <p> These programs follow the usual GNU command line syntax, with long options starting with two dashes (`-&#8216;). A summary of options is included below.</p>
@@ -80,7 +80,7 @@ description: "atool – A script for managing file archives of various types"
 <dt><code>--version</code></dt>
 <dd> Output version information and exit.</dd></dl>
 <h2>ARCHIVE TYPES</h2>
-<p> Unless the -f (&#8211;format) option is provided, the archive format is determined by the archive file extension. I.e. an extension &quot;.tar.gz&quot; or &quot;.tgz&quot; means tar+gzip format. Note that the extensions are checked in the other listed above, which is why a file with extension &quot;.tar.gz&quot; is considered to a tar+gzip archive, not a gzip archive. </p>
+<p> Unless the -f (--format) option is provided, the archive format is determined by the archive file extension. I.e. an extension &quot;.tar.gz&quot; or &quot;.tgz&quot; means tar+gzip format. Note that the extensions are checked in the other listed above, which is why a file with extension &quot;.tar.gz&quot; is considered to a tar+gzip archive, not a gzip archive. </p>
 <p> The diff command is supported whenever the extract command is supported. </p>
 <p> The supported archive types are:</p>
 <dl>
@@ -164,7 +164,7 @@ description: "atool – A script for managing file archives of various types"
 <dl>
 <dt><code>use_tar_bzip2_option </code>(default: 1)</dt>
 <dd> Enable this if you use GNU tar and it supports the <code>--bzip2</code> option for filtering bzip2&#8217;ed files through bzip2. Versions 1.13.6 or later of GNU tar support <code>--bzip2</code>. Therefore, if you use GNU tar earlier than 1.13.6, you will need to disable this option. </dd>
-<p> This used to be <code>use_tar_j_option</code> but using &#8211;bzip2 is more portable.</p>
+<p> This used to be <code>use_tar_j_option</code> but using --bzip2 is more portable.</p>
 <dt><code>use_tar_lzip_option </code>(default: 0)</dt>
 <dd> Enable this if you use GNU tar and it supports the <code>--lzip</code> option for filtering lzip&#8217;ed files through lzip. Versions 1.23 or later of GNU tar support <code>--lzip</code>. Therefore, if you use GNU tar earlier than 1.23, you will need to disable this option.</dd>
 <dt><code>use_tar_z_option </code>(default: 1)</dt>

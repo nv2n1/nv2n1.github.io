@@ -9,7 +9,7 @@ description: "rct – Displays information (headers) about or size and statistic
 
 <p>rct &#8211; Displays information (headers) about or size and statistics of a entitlement, product, or identity certificate used by Red Hat Subscription Manager. </p>
 <h2>Synopsis</h2>
-<p>rct cat-cert [&#8211;no-content] [&#8211;no-products] /path/to/certificate.pem rct stat-cert /path/to/certificate.pem rct cat-manifest [&#8211;no-content] /path/to/consumer_export.zip rct dump-manifest [&#8211;destination /path] [&#8211;force] /path/to/consumer_export.zip </p>
+<p>rct cat-cert [--no-content] [--no-products] /path/to/certificate.pem rct stat-cert /path/to/certificate.pem rct cat-manifest [--no-content] /path/to/consumer_export.zip rct dump-manifest [--destination /path] [--force] /path/to/consumer_export.zip </p>
 <h2>Description</h2>
 <p>Red Hat Subscription Manager uses X.509 certificates to identify a registered system (identity certificate), the products installed on that system (product certificates), and the subscriptions attached to the system (entitlement certificates), including available content repositories, products, and support levels. All of the information that Subscription Manager requires is contained in the body of the certificate. </p>
 <h2>Commands</h2>

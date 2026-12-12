@@ -12,19 +12,19 @@ description: "luaotfload-tool – generate and query the Luaotfload font names d
 <h2>SYNOPSIS</h2>
 <p> <code>luaotfload-tool</code> [ -bcDfFiIlLnpqRSuvVhw ]</p>
 <dl>
-<dt><code>luaotfload-tool</code> &#8211;update [ &#8211;force ] [ &#8211;quiet ] [ &#8211;verbose ]</dt>
-<dd> [ &#8211;prefer-texmf ] [ &#8211;dry-run ] [ &#8211;formats=[+|-]EXTENSIONS ] [ &#8211;no-compress ] [ &#8211;no-strip ] [ &#8211;local ] [ &#8211;max-fonts=N ]</dd>
-<dt><code>luaotfload-tool</code> &#8211;find=FONTNAME [ &#8211;fuzzy ] [ &#8211;info ] [ &#8211;inspect ]</dt>
-<dd> [ &#8211;no-reload ] </dd>
-<p> <code>luaotfload-tool</code> &#8211;flush-lookups </p>
-<p> <code>luaotfload-tool</code> &#8211;cache=DIRECTIVE </p>
-<p> <code>luaotfload-tool</code> &#8211;list=CRITERION[:VALUE] [ &#8211;fields=F1,F2,&#8230;,Fn ] </p>
-<p> <code>luaotfload-tool</code> &#8211;bisect=DIRECTIVE </p>
-<p> <code>luaotfload-tool</code> &#8211;help </p>
-<p> <code>luaotfload-tool</code> &#8211;version </p>
-<p> <code>luaotfload-tool</code> &#8211;show-blacklist </p>
-<p> <code>luaotfload-tool</code> &#8211;diagnose=CHECK </p>
-<p> <code>luaotfload-tool</code> &#8211;conf=FILE &#8211;dumpconf</dl>
+<dt><code>luaotfload-tool</code> --update [ --force ] [ --quiet ] [ --verbose ]</dt>
+<dd> [ --prefer-texmf ] [ --dry-run ] [ --formats=[+|-]EXTENSIONS ] [ --no-compress ] [ --no-strip ] [ --local ] [ --max-fonts=N ]</dd>
+<dt><code>luaotfload-tool</code> --find=FONTNAME [ --fuzzy ] [ --info ] [ --inspect ]</dt>
+<dd> [ --no-reload ] </dd>
+<p> <code>luaotfload-tool</code> --flush-lookups </p>
+<p> <code>luaotfload-tool</code> --cache=DIRECTIVE </p>
+<p> <code>luaotfload-tool</code> --list=CRITERION[:VALUE] [ --fields=F1,F2,&#8230;,Fn ] </p>
+<p> <code>luaotfload-tool</code> --bisect=DIRECTIVE </p>
+<p> <code>luaotfload-tool</code> --help </p>
+<p> <code>luaotfload-tool</code> --version </p>
+<p> <code>luaotfload-tool</code> --show-blacklist </p>
+<p> <code>luaotfload-tool</code> --diagnose=CHECK </p>
+<p> <code>luaotfload-tool</code> --conf=FILE --dumpconf</dl>
 <h2>DESCRIPTION</h2>
 <p> luaotfload-tool accesses the font names database that is required by the <i>Luaotfload</i> package. There are two general modes: <code>update</code> and <code>query</code>.</p>
 <dl>

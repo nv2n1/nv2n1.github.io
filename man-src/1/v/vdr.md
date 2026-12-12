@@ -25,7 +25,7 @@ description: "vdr – the Video Disk Recorder"
 <dt><code>-c&nbsp;</code><i>dir</i><code>, --config=</code><i>dir</i></dt>
 <dd> Read config files from directory <i>dir</i> (default is to read them from /etc/vdr).</dd>
 <dt><code>-d, --daemon</code></dt>
-<dd> Run in daemon mode (implies &#8211;no-kbd).</dd>
+<dd> Run in daemon mode (implies --no-kbd).</dd>
 <dt><code>-D&nbsp;</code><i>num</i><code>, --device=</code><i>num</i></dt>
 <dd> Use only the given DVB device (<i>num</i> = 0, 1, 2&#8230;). There may be several <code>-D</code> options (by default all DVB devices will be used).</dd>
 <dt><code>--dirnames=</code><i>path</i><code>[,</code><i>name</i><code>[,</code><i>enc</i><code>]]</code></dt>
@@ -35,7 +35,7 @@ description: "vdr – the Video Disk Recorder"
 <dt><code>-E&nbsp;</code><i>file</i><code>, --epgfile=</code><i>file</i></dt>
 <dd> Write the EPG data into the given <i>file</i> (default is <i>epg.data</i> in the cache directory). Use <code>-E-</code> to disable this. If <i>file</i> is a directory, the file <i>epg.data</i> will be created in that directory.</dd>
 <dt><code>--filesize=</code><i>size</i></dt>
-<dd> Limit video files to <i>size</i> bytes (default is 2000M). This option is only useful in conjunction with &#8211;edit, and must precede that option to have an effect. <i>size</i> is an integer number and may be followed by one of the letters K, M, G or T to abbreviate Kilo-, Mega-, Giga- or Terabyte, respectively. The given value is silently limited to the program&#8217;s internal minimum and maximum values.</dd>
+<dd> Limit video files to <i>size</i> bytes (default is 2000M). This option is only useful in conjunction with --edit, and must precede that option to have an effect. <i>size</i> is an integer number and may be followed by one of the letters K, M, G or T to abbreviate Kilo-, Mega-, Giga- or Terabyte, respectively. The given value is silently limited to the program&#8217;s internal minimum and maximum values.</dd>
 <dt><code>--genindex=</code><i>rec</i></dt>
 <dd> Generate the index file for the given recording. <i>rec</i> must be the full path name of an existing recording. The recording must be in TS format. If the recording already has an index file, it will be deleted before creating the new one. The program will return immediately after generating the index. Note that using this option while another instance of VDR is currently replaying the given recording, or if the recording has not been finished yet, may lead to unexpected results.</dd>
 <dt><code>-g, --grab=</code><i>dir</i></dt>
@@ -71,7 +71,7 @@ description: "vdr – the Video Disk Recorder"
 <dt><code>-s&nbsp;</code><i>cmd</i><code>, --shutdown=</code><i>cmd</i></dt>
 <dd> Call <i>cmd</i> to shutdown the computer. See the file <i>INSTALL</i> for more information.</dd>
 <dt><code>--split</code></dt>
-<dd> Split edited files at the editing marks. This option is only useful in conjunction with &#8211;edit, and must precede that option to have an effect.</dd>
+<dd> Split edited files at the editing marks. This option is only useful in conjunction with --edit, and must precede that option to have an effect.</dd>
 <dt><code>-t&nbsp;</code><i>tty</i><code>, --terminal=</code><i>tty</i></dt>
 <dd> Set the controlling terminal.</dd>
 <dt><code>-u&nbsp;</code><i>user</i><code>, --user=</code><i>user</i></dt>
@@ -79,7 +79,7 @@ description: "vdr – the Video Disk Recorder"
 <dt><code>--userdump</code></dt>
 <dd> Allow coredumps if -u is given (only for debugging).</dd>
 <dt><code>--vfat</code></dt>
-<dd> For backwards compatibility (same as &#8211;dirnames= 250,40,1).</dd>
+<dd> For backwards compatibility (same as --dirnames= 250,40,1).</dd>
 <dt><code>-v&nbsp;</code><i>dir</i><code>, --video=</code><i>dir</i></dt>
 <dd> Use <i>dir</i> as video directory. The default is <i>/var/lib/vdr/video</i>.</dd>
 <dt><code>-V, --version</code></dt>

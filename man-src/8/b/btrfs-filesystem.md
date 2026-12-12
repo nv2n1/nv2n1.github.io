@@ -51,24 +51,24 @@ GlobalReserve, single: total=512.00MiB, used=0.00B</pre>
 <p> -H</p>
 <dl>
 <dd>print human friendly numbers, base 1000</dd></dl>
-<p> &#8211;iec</p>
+<p> --iec</p>
 <dl>
 <dd>select the 1024 base for the following options, according to the IEC standard</dd></dl>
-<p> &#8211;si</p>
+<p> --si</p>
 <dl>
 <dd>select the 1000 base for the following options, according to the SI standard</dd></dl>
 <p> -k|&#8211;kbytes</p>
 <dl>
-<dd>show sizes in KiB, or kB with &#8211;si</dd></dl>
+<dd>show sizes in KiB, or kB with --si</dd></dl>
 <p> -m|&#8211;mbytes</p>
 <dl>
-<dd>show sizes in MiB, or MB with &#8211;si</dd></dl>
+<dd>show sizes in MiB, or MB with --si</dd></dl>
 <p> -g|&#8211;gbytes</p>
 <dl>
-<dd>show sizes in GiB, or GB with &#8211;si</dd></dl>
+<dd>show sizes in GiB, or GB with --si</dd></dl>
 <p> -t|&#8211;tbytes</p>
 <dl>
-<dd>show sizes in TiB, or TB with &#8211;si </dd>
+<dd>show sizes in TiB, or TB with --si </dd>
 <p> If conflicting options are passed, the last one takes precedence.</dl>
 </dl>
 <p> <code>defragment</code> [options] <i>&lt;file&gt;</i>|<i>&lt;dir&gt;</i> [<i>&lt;file&gt;</i>|<i>&lt;dir&gt;</i>&#8230;]</p>
@@ -118,30 +118,30 @@ GlobalReserve, single: total=512.00MiB, used=0.00B</pre>
 <p> -s|&#8211;summarize</p>
 <dl>
 <dd>display only a total for each argument</dd></dl>
-<p> &#8211;raw</p>
+<p> --raw</p>
 <dl>
 <dd>raw numbers in bytes, without the <i>B</i> suffix.</dd></dl>
-<p> &#8211;human-readable</p>
+<p> --human-readable</p>
 <dl>
 <dd>print human friendly numbers, base 1024, this is the default</dd></dl>
-<p> &#8211;iec</p>
+<p> --iec</p>
 <dl>
 <dd>select the 1024 base for the following options, according to the IEC standard.</dd></dl>
-<p> &#8211;si</p>
+<p> --si</p>
 <dl>
 <dd>select the 1000 base for the following options, according to the SI standard.</dd></dl>
-<p> &#8211;kbytes</p>
+<p> --kbytes</p>
 <dl>
-<dd>show sizes in KiB, or kB with &#8211;si.</dd></dl>
-<p> &#8211;mbytes</p>
+<dd>show sizes in KiB, or kB with --si.</dd></dl>
+<p> --mbytes</p>
 <dl>
-<dd>show sizes in MiB, or MB with &#8211;si.</dd></dl>
-<p> &#8211;gbytes</p>
+<dd>show sizes in MiB, or MB with --si.</dd></dl>
+<p> --gbytes</p>
 <dl>
-<dd>show sizes in GiB, or GB with &#8211;si.</dd></dl>
-<p> &#8211;tbytes</p>
+<dd>show sizes in GiB, or GB with --si.</dd></dl>
+<p> --tbytes</p>
 <dl>
-<dd>show sizes in TiB, or TB with &#8211;si.</dd></dl>
+<dd>show sizes in TiB, or TB with --si.</dd></dl>
 </dl>
 <p> <code>label</code> [<i>&lt;device&gt;</i>|<i>&lt;mountpoint&gt;</i>] [<i>&lt;newlabel&gt;</i>]</p>
 <dl>
@@ -175,30 +175,30 @@ GlobalReserve, single: total=512.00MiB, used=0.00B</pre>
 <p> -d|&#8211;all-devices</p>
 <dl>
 <dd>scan all devices under /dev, otherwise the devices list is extracted from the /proc/partitions file. This is a fallback option if there&#8217;s no device node manager (like udev) available in the system.</dd></dl>
-<p> &#8211;raw</p>
+<p> --raw</p>
 <dl>
 <dd>raw numbers in bytes, without the <i>B</i> suffix</dd></dl>
-<p> &#8211;human-readable</p>
+<p> --human-readable</p>
 <dl>
 <dd>print human friendly numbers, base 1024, this is the default</dd></dl>
-<p> &#8211;iec</p>
+<p> --iec</p>
 <dl>
 <dd>select the 1024 base for the following options, according to the IEC standard</dd></dl>
-<p> &#8211;si</p>
+<p> --si</p>
 <dl>
 <dd>select the 1000 base for the following options, according to the SI standard</dd></dl>
-<p> &#8211;kbytes</p>
+<p> --kbytes</p>
 <dl>
-<dd>show sizes in KiB, or kB with &#8211;si</dd></dl>
-<p> &#8211;mbytes</p>
+<dd>show sizes in KiB, or kB with --si</dd></dl>
+<p> --mbytes</p>
 <dl>
-<dd>show sizes in MiB, or MB with &#8211;si</dd></dl>
-<p> &#8211;gbytes</p>
+<dd>show sizes in MiB, or MB with --si</dd></dl>
+<p> --gbytes</p>
 <dl>
-<dd>show sizes in GiB, or GB with &#8211;si</dd></dl>
-<p> &#8211;tbytes</p>
+<dd>show sizes in GiB, or GB with --si</dd></dl>
+<p> --tbytes</p>
 <dl>
-<dd>show sizes in TiB, or TB with &#8211;si</dd></dl>
+<dd>show sizes in TiB, or TB with --si</dd></dl>
 </dl>
 <p> <code>sync</code> <i>&lt;path&gt;</i></p>
 <dl>
@@ -244,24 +244,24 @@ Unallocated:
 <p> -H</p>
 <dl>
 <dd>print human friendly numbers, base 1000</dd></dl>
-<p> &#8211;iec</p>
+<p> --iec</p>
 <dl>
 <dd>select the 1024 base for the following options, according to the IEC standard</dd></dl>
-<p> &#8211;si</p>
+<p> --si</p>
 <dl>
 <dd>select the 1000 base for the following options, according to the SI standard</dd></dl>
 <p> -k|&#8211;kbytes</p>
 <dl>
-<dd>show sizes in KiB, or kB with &#8211;si</dd></dl>
+<dd>show sizes in KiB, or kB with --si</dd></dl>
 <p> -m|&#8211;mbytes</p>
 <dl>
-<dd>show sizes in MiB, or MB with &#8211;si</dd></dl>
+<dd>show sizes in MiB, or MB with --si</dd></dl>
 <p> -g|&#8211;gbytes</p>
 <dl>
-<dd>show sizes in GiB, or GB with &#8211;si</dd></dl>
+<dd>show sizes in GiB, or GB with --si</dd></dl>
 <p> -t|&#8211;tbytes</p>
 <dl>
-<dd>show sizes in TiB, or TB with &#8211;si</dd></dl>
+<dd>show sizes in TiB, or TB with --si</dd></dl>
 <p> -T</p>
 <dl>
 <dd>show data in tabular format </dd>

@@ -9,7 +9,7 @@ description: "ptpd2.conf – Precision Time Protocol daemon config file"
 
 <p>ptpd2.conf &#8211; Precision Time Protocol daemon config file </p>
 <h2>Configuration File Format</h2>
-<p>Settings in the PTPd configuration file are grouped into sections and take the form of <i>section:key=&quot;value&quot;</i> variables. The configuration file can either be formatted that way (preferred) or in .ini file style where a series of <i>key=&quot;value&quot;</i> variables is grouped into sections using <code>[</code><i>section</i><code>]</code> headers. Every setting listed here can also be specified as a command line parameter <code>(</code><i>&#8211;section:key=value</i><code>)</code>. Quotation marks are optional. <code>NOTE:</code> the configuration file must end with a newline.</p>
+<p>Settings in the PTPd configuration file are grouped into sections and take the form of <i>section:key=&quot;value&quot;</i> variables. The configuration file can either be formatted that way (preferred) or in .ini file style where a series of <i>key=&quot;value&quot;</i> variables is grouped into sections using <code>[</code><i>section</i><code>]</code> headers. Every setting listed here can also be specified as a command line parameter <code>(</code><i>--section:key=value</i><code>)</code>. Quotation marks are optional. <code>NOTE:</code> the configuration file must end with a newline.</p>
 <h2>Reloading Configuration</h2>
 <p>Only a small number of configuration file settings (SNMP, lock file configuration) requires a restart of the PTPd process to take effect. All other settings can be changed while ptpd is running &#8211; configuration file is reloaded and checked for changes when PTPd receives the SIGHUP signal. When reloading configuration, PTPd will always attempt to test settings before applying them and once running, will never exit as a result of configuration errors. If it does exit during config refresh, this is most likely a bug.</p>
 <h2>Priority</h2>
@@ -78,7 +78,7 @@ description: "ptpd2.conf – Precision Time Protocol daemon config file"
 <dt><code>default</code></dt>
 <dd><i>slaveonly</i></dd>
 <dt><code>NOTE:</code></dt>
-<dd>Presets affect the following settings: <i>ptpengine:slave_only</i>, <i>clock_no_adjust</i> and <i>ptpengine:clock_class</i> (range and default value). To see all preset settings, run ptpd2 <i>-H</i> (<i>&#8211;long-help</i>) </dd>
+<dd>Presets affect the following settings: <i>ptpengine:slave_only</i>, <i>clock_no_adjust</i> and <i>ptpengine:clock_class</i> (range and default value). To see all preset settings, run ptpd2 <i>-H</i> (<i>--long-help</i>) </dd>
 </dl>
 </dl>
 </dl>

@@ -187,7 +187,7 @@ include(CMakeDetermineVSServicePack)<br/>
 <dd> helper module to find OSX frameworks </dd>
 <dt><code>CMakeFindPackageMode</code></dt>
 <dd>
-<p> This file is executed by cmake when invoked with &#8211;find-package. It expects that the following variables are set using -D: </p>
+<p> This file is executed by cmake when invoked with --find-package. It expects that the following variables are set using -D: </p>
 <p>   NAME = name of the package<br/>
    COMPILER_ID = the CMake compiler ID for which the result is, i.e. GNU/Intel/Clang/MSVC, etc.<br/>
    LANGUAGE = language for which the result will be used, i.e. C/CXX/Fortan/ASM<br/>
@@ -222,7 +222,7 @@ include(CMakeDetermineVSServicePack)<br/>
 </pre>
 </dd><dt><code>CMakeGraphVizOptions</code></dt>
 <dd> The builtin graphviz support of CMake. </dd>
-<p> CMake can generate graphviz files, showing the dependencies between the targets in a project and also external libraries which are linked against. When CMake is run with the &#8211;graphiz=foo option, it will produce </p>
+<p> CMake can generate graphviz files, showing the dependencies between the targets in a project and also external libraries which are linked against. When CMake is run with the --graphiz=foo option, it will produce </p>
 <pre>
     * a foo.dot file showing all dependencies in the project
     * a foo.dot.&lt;target&gt; file for each target, file showing on which other targets the respective target depends
@@ -1052,7 +1052,7 @@ include(CMakeDetermineVSServicePack)<br/>
      for example:<br/>
      set(CPACK_RPM_PACKAGE_REQUIRES &#8220;python &gt;= 2.5.0, cmake &gt;= 2.8&#8221;)<br/>
      The required package list of an RPM file could be printed with<br/>
-     rpm -qp &#8211;requires file.rpm<br/>
+     rpm -qp --requires file.rpm<br/>
   CPACK_RPM_PACKAGE_SUGGESTS &#8211; RPM spec suggest field.<br/>
      Mandatory : NO<br/>
      Default   : &#8211;<br/>
@@ -1063,7 +1063,7 @@ include(CMakeDetermineVSServicePack)<br/>
      Default   : &#8211;<br/>
      May be used to set RPM dependencies (provides).<br/>
      The provided package list of an RPM file could be printed with<br/>
-     rpm -qp &#8211;provides file.rpm<br/>
+     rpm -qp --provides file.rpm<br/>
   CPACK_RPM_PACKAGE_OBSOLETES &#8211; RPM spec obsoletes field.<br/>
      Mandatory : NO<br/>
      Default   : &#8211;<br/>
@@ -1073,7 +1073,7 @@ include(CMakeDetermineVSServicePack)<br/>
      Default   : CPACK_PACKAGE_RELOCATABLE<br/>
      If this variable is set to TRUE or ON CPackRPM will try<br/>
      to build a relocatable RPM package. A relocatable RPM may<br/>
-     be installed using rpm &#8211;prefix or &#8211;relocate in order to<br/>
+     be installed using rpm --prefix or --relocate in order to<br/>
      install it at an alternate place see rpm(8).<br/>
      Note that currently this may fail if CPACK_SET_DESTDIR is set to ON.<br/>
      If CPACK_SET_DESTDIR is set then you will get a warning message<br/>
@@ -1129,7 +1129,7 @@ include(CMakeDetermineVSServicePack)<br/>
      CPACK_RPM_&lt;COMPONENT&gt;_PRE_INSTALL_SCRIPT_FILE and<br/>
      CPACK_RPM_&lt;COMPONENT&gt;_PRE_UNINSTALL_SCRIPT_FILE<br/>
      One may verify which scriptlet has been included with<br/>
-      rpm -qp &#8211;scripts  package.rpm<br/>
+      rpm -qp --scripts  package.rpm<br/>
   CPACK_RPM_POST_INSTALL_SCRIPT_FILE<br/>
   CPACK_RPM_POST_UNINSTALL_SCRIPT_FILE<br/>
      Mandatory : NO<br/>
@@ -1146,7 +1146,7 @@ include(CMakeDetermineVSServicePack)<br/>
      CPACK_RPM_&lt;COMPONENT&gt;_POST_INSTALL_SCRIPT_FILE and<br/>
      CPACK_RPM_&lt;COMPONENT&gt;_POST_UNINSTALL_SCRIPT_FILE<br/>
      One may verify which scriptlet has been included with<br/>
-      rpm -qp &#8211;scripts  package.rpm<br/>
+      rpm -qp --scripts  package.rpm<br/>
   CPACK_RPM_USER_FILELIST<br/>
   CPACK_RPM_&lt;COMPONENT&gt;_USER_FILELIST<br/>
      Mandatory : NO<br/>
@@ -2171,8 +2171,8 @@ include(CMakeDetermineVSServicePack)<br/>
   -- Set to OFF for C compilation of host code.
 </pre>
 <p>  CUDA_HOST_COMPILER (Default CMAKE_C_COMPILER, $(VCInstallDir)/bin for VS)<br/>
-  &#8211;Set the host compiler to be used by nvcc.Ignored if &#8211; ccbin or<br/>
-      &#8211;compiler &#8211; bindir is already present in the CUDA_NVCC_FLAGS or<br/>
+  --Set the host compiler to be used by nvcc.Ignored if &#8211; ccbin or<br/>
+      --compiler &#8211; bindir is already present in the CUDA_NVCC_FLAGS or<br/>
       CUDA_NVCC_FLAGS_&lt;CONFIG&gt; variables.For Visual Studio targets<br/>
           $(VCInstallDir) /<br/>
           bin is a special value that expands out to the path when<br/>
@@ -2221,7 +2221,7 @@ include(CMakeDetermineVSServicePack)<br/>
 </pre>
 <p>CUDA_ADD_EXECUTABLE(cuda_target file0 file1&#8230;<br/>
                         [WIN32][MACOSX_BUNDLE][EXCLUDE_FROM_ALL][OPTIONS&#8230;])<br/>
-&#8211;Creates an executable &#8220;cuda_target&#8221; which is made up of the files<br/>
+--Creates an executable &#8220;cuda_target&#8221; which is made up of the files<br/>
       specified.All of the non CUDA C files are compiled using the standard<br/>
           build rules specified by CMAKE and the cuda files are compiled to object<br/>
               files using nvcc and the host compiler.In addition CUDA_INCLUDE_DIRS is<br/>
@@ -2235,7 +2235,7 @@ include(CMakeDetermineVSServicePack)<br/>
     CUDA_ADD_LIBRARY or CUDA_WRAP_SRCS.</p>
 <p>CUDA_ADD_LIBRARY(cuda_target file0 file1&#8230;<br/>
                      [STATIC | SHARED | MODULE][EXCLUDE_FROM_ALL][OPTIONS&#8230;])<br/>
-&#8211;Same as CUDA_ADD_EXECUTABLE except that a library is created.</p>
+--Same as CUDA_ADD_EXECUTABLE except that a library is created.</p>
 <pre>
   CUDA_BUILD_CLEAN_TARGET()
   -- Creates a convience target that deletes all the dependency files
@@ -2244,7 +2244,7 @@ include(CMakeDetermineVSServicePack)<br/>
 </pre>
 <p>CUDA_COMPILE(generated_files file0 file1&#8230;[STATIC | SHARED | MODULE]<br/>
                                            [OPTIONS&#8230;])<br/>
-&#8211;Returns a list of generated files from the input source files to be used<br/>
+--Returns a list of generated files from the input source files to be used<br/>
         with ADD_LIBRARY or<br/>
     ADD_EXECUTABLE.</p>
 <pre>
@@ -2286,7 +2286,7 @@ include(CMakeDetermineVSServicePack)<br/>
 </pre>
 <p>CUDA_WRAP_SRCS(cuda_target format generated_files file0 file1&#8230;<br/>
                    [STATIC | SHARED | MODULE][OPTIONS&#8230;])<br/>
-&#8211;This is where all the magic happens.CUDA_ADD_EXECUTABLE,<br/>
+--This is where all the magic happens.CUDA_ADD_EXECUTABLE,<br/>
     CUDA_ADD_LIBRARY, CUDA_COMPILE, and CUDA_COMPILE_PTX all call this function under the hood.</p>
 <pre>
      Given the list of files (file0 file1 ... fileN) this macro generates
@@ -2695,7 +2695,7 @@ ADD_FLEX_BISON_DEPENDENCY(MyScanner MyParser)</p>
   FREETYPE_INCLUDE_DIR_ft2build
   FREETYPE_INCLUDE_DIR_freetype2
 </pre>
-<p> $FREETYPE_DIR is an environment variable that would correspond to the ./configure &#8211;prefix=$FREETYPE_DIR used in building FREETYPE. </p>
+<p> $FREETYPE_DIR is an environment variable that would correspond to the ./configure --prefix=$FREETYPE_DIR used in building FREETYPE. </p>
 <dt><code>FindGCCXML</code></dt>
 <dd> Find the GCC-XML front-end executable. </dd>
 <p> This module will define the following variables: </p>
@@ -2719,7 +2719,7 @@ ADD_FLEX_BISON_DEPENDENCY(MyScanner MyParser)</p>
 <dd>
 <p> This module searches giflib and defines GIF_LIBRARIES &#8211; libraries to link to in order to use GIF GIF_FOUND, if false, do not try to link GIF_INCLUDE_DIR, where to find the headers GIF_VERSION, reports either version 4 or 3 (for everything before version 4) </p>
 <p> The minimum required version of giflib can be specified using the standard syntax, e.g. find_package(GIF 4) </p>
-<p> $GIF_DIR is an environment variable that would correspond to the ./configure &#8211;prefix=$GIF_DIR </p>
+<p> $GIF_DIR is an environment variable that would correspond to the ./configure --prefix=$GIF_DIR </p>
 </dd><dt><code>FindGLEW</code></dt>
 <dd> Find the OpenGL Extension Wrangler Library (GLEW) </dd>
 <p> This module defines the following variables: </p>
@@ -2849,7 +2849,7 @@ include_directories(${GTK2_INCLUDE_DIRS})<br/>
     ARGN =       A list of source files to search for tests &amp; test
                  fixtures.
 </pre>
-<p>Example : set(FooTestArgs&#8211; foo 1 &#8211;bar 2)<br/>
+<p>Example : set(FooTestArgs&#8211; foo 1 --bar 2)<br/>
               add_executable(FooTest FooUnitTest.cc)<br/>
                   GTEST_ADD_TESTS(FooTest &#8220;${FooTestArgs}&#8221; FooUnitTest.cc)</p>
 <dt><code>FindGettext</code></dt>
@@ -3363,7 +3363,7 @@ include_directories(${GTK2_INCLUDE_DIRS})<br/>
 <dt><code>FindOpenAL</code></dt>
 <dd>
 <p> Locate OpenAL This module defines OPENAL_LIBRARY OPENAL_FOUND, if false, do not try to link to OpenAL OPENAL_INCLUDE_DIR, where to find the headers </p>
-<p> $OPENALDIR is an environment variable that would correspond to the ./configure &#8211;prefix=$OPENALDIR used in building OpenAL. </p>
+<p> $OPENALDIR is an environment variable that would correspond to the ./configure --prefix=$OPENALDIR used in building OpenAL. </p>
 <p> Created by Eric Wing. This was influenced by the FindSDL.cmake module. </p>
 </dd><dt><code>FindOpenGL</code></dt>
 <dd> Try to find OpenGL </dd>
@@ -3455,7 +3455,7 @@ include_directories(${GTK2_INCLUDE_DIRS})<br/>
 <dd>
 <p> OpenThreads is a C++ based threading library. Its largest userbase seems to OpenSceneGraph so you might notice I accept OSGDIR as an environment path. I consider this part of the Findosg* suite used to find OpenSceneGraph components. Each component is separate and you must opt in to each module. </p>
 <p> Locate OpenThreads This module defines OPENTHREADS_LIBRARY OPENTHREADS_FOUND, if false, do not try to link to OpenThreads OPENTHREADS_INCLUDE_DIR, where to find the headers </p>
-<p> $OPENTHREADS_DIR is an environment variable that would correspond to the ./configure &#8211;prefix=$OPENTHREADS_DIR used in building osg. </p>
+<p> $OPENTHREADS_DIR is an environment variable that would correspond to the ./configure --prefix=$OPENTHREADS_DIR used in building osg. </p>
 <p> [CMake 2.8.10]: The CMake variables OPENTHREADS_DIR or OSG_DIR can now be used as well to influence detection, instead of needing to specify an environment variable. </p>
 <p> Created by Eric Wing. </p>
 </dd><dt><code>FindPHP4</code></dt>
@@ -3563,7 +3563,7 @@ else<br/>
 <dt><code>FindPhysFS</code></dt>
 <dd>
 <p> Locate PhysFS library This module defines PHYSFS_LIBRARY, the name of the library to link against PHYSFS_FOUND, if false, do not try to link to PHYSFS PHYSFS_INCLUDE_DIR, where to find physfs.h </p>
-<p> $PHYSFSDIR is an environment variable that would correspond to the ./configure &#8211;prefix=$PHYSFSDIR used in building PHYSFS. </p>
+<p> $PHYSFSDIR is an environment variable that would correspond to the ./configure --prefix=$PHYSFSDIR used in building PHYSFS. </p>
 <p> Created by Eric Wing. </p>
 </dd><dt><code>FindPike</code></dt>
 <dd> Find Pike </dd>
@@ -3588,7 +3588,7 @@ else<br/>
    PKG_CONFIG_VERSION_STRING ... the version of the pkg-config program found
                                  (since CMake 2.8.8)
 </pre>
-<p> For the following variables two sets of values exist; first one is the common one and has the given PREFIX. The second set contains flags which are given out when pkgconfig was called with the &#8216;&#8211;static&#8217; option. </p>
+<p> For the following variables two sets of values exist; first one is the common one and has the given PREFIX. The second set contains flags which are given out when pkgconfig was called with the &#8216;--static&#8217; option. </p>
 <pre>
    &lt;XPREFIX&gt;_FOUND          ... set to 1 if module(s) exist
    &lt;XPREFIX&gt;_LIBRARIES      ... only the libraries (w/o the '-l')
@@ -3654,7 +3654,7 @@ Xdmcp</p>
 <p> Though Producer isn&#8217;t directly part of OpenSceneGraph, its primary user is OSG so I consider this part of the Findosg* suite used to find OpenSceneGraph components. You&#8217;ll notice that I accept OSGDIR as an environment path. </p>
 <p> Each component is separate and you must opt in to each module. You must also opt into OpenGL (and OpenThreads?) as these modules won&#8217;t do it for you. This is to allow you control over your own system piece by piece in case you need to opt out of certain components or change the Find behavior for a particular module (perhaps because the default FindOpenGL.cmake module doesn&#8217;t work with your system as an example). If you want to use a more convenient module that includes everything, use the FindOpenSceneGraph.cmake instead of the Findosg*.cmake modules. </p>
 <p> Locate Producer This module defines PRODUCER_LIBRARY PRODUCER_FOUND, if false, do not try to link to Producer PRODUCER_INCLUDE_DIR, where to find the headers </p>
-<p> $PRODUCER_DIR is an environment variable that would correspond to the ./configure &#8211;prefix=$PRODUCER_DIR used in building osg. </p>
+<p> $PRODUCER_DIR is an environment variable that would correspond to the ./configure --prefix=$PRODUCER_DIR used in building osg. </p>
 <p> Created by Eric Wing. </p>
 </dd><dt><code>FindProtobuf</code></dt>
 <dd>
@@ -4091,7 +4091,7 @@ Xdmcp</p>
 <dt><code>FindQuickTime</code></dt>
 <dd>
 <p> Locate QuickTime This module defines QUICKTIME_LIBRARY QUICKTIME_FOUND, if false, do not try to link to gdal QUICKTIME_INCLUDE_DIR, where to find the headers </p>
-<p> $QUICKTIME_DIR is an environment variable that would correspond to the ./configure &#8211;prefix=$QUICKTIME_DIR </p>
+<p> $QUICKTIME_DIR is an environment variable that would correspond to the ./configure --prefix=$QUICKTIME_DIR </p>
 <p> Created by Eric Wing. </p>
 </dd><dt><code>FindRTI</code></dt>
 <dd> Try to find M&amp;S HLA RTI libraries </dd>
@@ -4143,7 +4143,7 @@ Xdmcp</p>
 </pre>
 <p> Don&#8217;t forget to include SDLmain.h and SDLmain.m your project for the OS X framework based version. (Other versions link to -lSDLmain which this module will try to find on your behalf.) Also for OS X, this module will automatically add the -framework Cocoa on your behalf. </p>
 <p> Additional Note: If you see an empty SDL_LIBRARY_TEMP in your configuration and no SDL_LIBRARY, it means CMake did not find your SDL library (SDL.dll, libsdl.so, SDL.framework, etc). Set SDL_LIBRARY_TEMP to point to your SDL library, and configure again. Similarly, if you see an empty SDLMAIN_LIBRARY, you should set this value as appropriate. These values are used to generate the final SDL_LIBRARY variable, but when these values are unset, SDL_LIBRARY does not get created. </p>
-<p> $SDLDIR is an environment variable that would correspond to the ./configure &#8211;prefix=$SDLDIR used in building SDL. l.e.galup 9-20-02 </p>
+<p> $SDLDIR is an environment variable that would correspond to the ./configure --prefix=$SDLDIR used in building SDL. l.e.galup 9-20-02 </p>
 <p> Modified by Eric Wing. Added code to assist with automated building by using environmental variables and providing a more controlled/consistent search behavior. Added new modifications to recognize OS X frameworks and additional Unix paths (FreeBSD, etc). Also corrected the header search path to follow &quot;proper&quot; SDL guidelines. Added a search for SDLmain which is needed by some platforms. Added a search for threads which is needed by some platforms. Added needed compile switches for MinGW. </p>
 <p> On OSX, this will prefer the Framework version (if found) over others. People will have to manually change the cache values of SDL_LIBRARY to override this selection or set the CMake environment CMAKE_INCLUDE_PATH to modify the search paths. </p>
 <p> Note that the header path has changed from SDL/SDL.h to just SDL.h This needed to change because &quot;proper&quot; SDL convention is #include &quot;SDL.h&quot;, not &lt;SDL/SDL.h&gt;. This is done for portability reasons because not all systems place things in SDL/ (see FreeBSD). </p>
@@ -4162,7 +4162,7 @@ Xdmcp</p>
   SDLIMAGE_INCLUDE_DIR (same value as SDL_IMAGE_INCLUDE_DIRS)
   SDLIMAGE_FOUND (same value as SDL_IMAGE_FOUND)
 </pre>
-<p> $SDLDIR is an environment variable that would correspond to the ./configure &#8211;prefix=$SDLDIR used in building SDL. </p>
+<p> $SDLDIR is an environment variable that would correspond to the ./configure --prefix=$SDLDIR used in building SDL. </p>
 <p> Created by Eric Wing. This was influenced by the FindSDL.cmake module, but with modifications to recognize OS X frameworks and additional Unix paths (FreeBSD, etc). </p>
 <dt><code>FindSDL_mixer</code></dt>
 <dd> Locate SDL_mixer library </dd>
@@ -4179,7 +4179,7 @@ Xdmcp</p>
   SDLMIXER_INCLUDE_DIR (same value as SDL_MIXER_INCLUDE_DIRS)
   SDLMIXER_FOUND (same value as SDL_MIXER_FOUND)
 </pre>
-<p> $SDLDIR is an environment variable that would correspond to the ./configure &#8211;prefix=$SDLDIR used in building SDL. </p>
+<p> $SDLDIR is an environment variable that would correspond to the ./configure --prefix=$SDLDIR used in building SDL. </p>
 <p> Created by Eric Wing. This was influenced by the FindSDL.cmake module, but with modifications to recognize OS X frameworks and additional Unix paths (FreeBSD, etc). </p>
 <dt><code>FindSDL_net</code></dt>
 <dd> Locate SDL_net library </dd>
@@ -4196,7 +4196,7 @@ Xdmcp</p>
   SDLNET_INCLUDE_DIR (same value as SDL_NET_INCLUDE_DIRS)
   SDLNET_FOUND (same value as SDL_NET_FOUND)
 </pre>
-<p> $SDLDIR is an environment variable that would correspond to the ./configure &#8211;prefix=$SDLDIR used in building SDL. </p>
+<p> $SDLDIR is an environment variable that would correspond to the ./configure --prefix=$SDLDIR used in building SDL. </p>
 <p> Created by Eric Wing. This was influenced by the FindSDL.cmake module, but with modifications to recognize OS X frameworks and additional Unix paths (FreeBSD, etc). </p>
 <dt><code>FindSDL_sound</code></dt>
 <dd> Locates the SDL_sound library </dd>
@@ -4230,7 +4230,7 @@ Xdmcp</p>
 </pre>
 <p> Typically, you should not use these variables directly, and you should use SDL_SOUND_LIBRARIES which contains SDL_SOUND_LIBRARY and the other audio libraries (if needed) to successfully compile on your system. </p>
 <p> Created by Eric Wing. This module is a bit more complicated than the other FindSDL* family modules. The reason is that SDL_sound can be compiled in a large variety of different ways which are independent of platform. SDL_sound may dynamically link against other 3rd party libraries to get additional codec support, such as Ogg Vorbis, SMPEG, ModPlug, MikMod, FLAC, Speex, and potentially others. Under some circumstances which I don&#8217;t fully understand, there seems to be a requirement that dependent libraries of libraries you use must also be explicitly linked against in order to successfully compile. SDL_sound does not currently have any system in place to know how it was compiled. So this CMake module does the hard work in trying to discover which 3rd party libraries are required for building (if any). This module uses a brute force approach to create a test program that uses SDL_sound, and then tries to build it. If the build fails, it parses the error output for known symbol names to figure out which libraries are needed. </p>
-<p> Responds to the $SDLDIR and $SDLSOUNDDIR environmental variable that would correspond to the ./configure &#8211;prefix=$SDLDIR used in building SDL. </p>
+<p> Responds to the $SDLDIR and $SDLSOUNDDIR environmental variable that would correspond to the ./configure --prefix=$SDLDIR used in building SDL. </p>
 <p> On OSX, this will prefer the Framework version (if found) over others. People will have to manually change the cache values of SDL_LIBRARY to override this selectionor set the CMake environment CMAKE_INCLUDE_PATH to modify the search paths. </p>
 <dt><code>FindSDL_ttf</code></dt>
 <dd> Locate SDL_ttf library </dd>
@@ -4247,7 +4247,7 @@ Xdmcp</p>
   SDLTTF_INCLUDE_DIR (same value as SDL_TTF_INCLUDE_DIRS)
   SDLTTF_FOUND (same value as SDL_TTF_FOUND)
 </pre>
-<p> $SDLDIR is an environment variable that would correspond to the ./configure &#8211;prefix=$SDLDIR used in building SDL. </p>
+<p> $SDLDIR is an environment variable that would correspond to the ./configure --prefix=$SDLDIR used in building SDL. </p>
 <p> Created by Eric Wing. This was influenced by the FindSDL.cmake module, but with modifications to recognize OS X frameworks and additional Unix paths (FreeBSD, etc). </p>
 <dt><code>FindSWIG</code></dt>
 <dd> Find SWIG </dd>
@@ -4590,7 +4590,7 @@ Xdmcp</p>
 <p> Locate osg This module defines </p>
 <p> OSG_FOUND &#8211; Was the Osg found? OSG_INCLUDE_DIR &#8211; Where to find the headers OSG_LIBRARIES &#8211; The libraries to link against for the OSG (use this) </p>
 <p> OSG_LIBRARY &#8211; The OSG library OSG_LIBRARY_DEBUG &#8211; The OSG debug library </p>
-<p> $OSGDIR is an environment variable that would correspond to the ./configure &#8211;prefix=$OSGDIR used in building osg. </p>
+<p> $OSGDIR is an environment variable that would correspond to the ./configure --prefix=$OSGDIR used in building osg. </p>
 <p> Created by Eric Wing. </p>
 </dd><dt><code>FindosgAnimation</code></dt>
 <dd>
@@ -4598,7 +4598,7 @@ Xdmcp</p>
 <p> Locate osgAnimation This module defines </p>
 <p> OSGANIMATION_FOUND &#8211; Was osgAnimation found? OSGANIMATION_INCLUDE_DIR &#8211; Where to find the headers OSGANIMATION_LIBRARIES &#8211; The libraries to link against for the OSG (use this) </p>
 <p> OSGANIMATION_LIBRARY &#8211; The OSG library OSGANIMATION_LIBRARY_DEBUG &#8211; The OSG debug library </p>
-<p> $OSGDIR is an environment variable that would correspond to the ./configure &#8211;prefix=$OSGDIR used in building osg. </p>
+<p> $OSGDIR is an environment variable that would correspond to the ./configure --prefix=$OSGDIR used in building osg. </p>
 <p> Created by Eric Wing. </p>
 </dd><dt><code>FindosgDB</code></dt>
 <dd>
@@ -4606,7 +4606,7 @@ Xdmcp</p>
 <p> Locate osgDB This module defines </p>
 <p> OSGDB_FOUND &#8211; Was osgDB found? OSGDB_INCLUDE_DIR &#8211; Where to find the headers OSGDB_LIBRARIES &#8211; The libraries to link against for the osgDB (use this) </p>
 <p> OSGDB_LIBRARY &#8211; The osgDB library OSGDB_LIBRARY_DEBUG &#8211; The osgDB debug library </p>
-<p> $OSGDIR is an environment variable that would correspond to the ./configure &#8211;prefix=$OSGDIR used in building osg. </p>
+<p> $OSGDIR is an environment variable that would correspond to the ./configure --prefix=$OSGDIR used in building osg. </p>
 <p> Created by Eric Wing. </p>
 </dd><dt><code>FindosgFX</code></dt>
 <dd>
@@ -4614,7 +4614,7 @@ Xdmcp</p>
 <p> Locate osgFX This module defines </p>
 <p> OSGFX_FOUND &#8211; Was osgFX found? OSGFX_INCLUDE_DIR &#8211; Where to find the headers OSGFX_LIBRARIES &#8211; The libraries to link against for the osgFX (use this) </p>
 <p> OSGFX_LIBRARY &#8211; The osgFX library OSGFX_LIBRARY_DEBUG &#8211; The osgFX debug library </p>
-<p> $OSGDIR is an environment variable that would correspond to the ./configure &#8211;prefix=$OSGDIR used in building osg. </p>
+<p> $OSGDIR is an environment variable that would correspond to the ./configure --prefix=$OSGDIR used in building osg. </p>
 <p> Created by Eric Wing. </p>
 </dd><dt><code>FindosgGA</code></dt>
 <dd>
@@ -4622,7 +4622,7 @@ Xdmcp</p>
 <p> Locate osgGA This module defines </p>
 <p> OSGGA_FOUND &#8211; Was osgGA found? OSGGA_INCLUDE_DIR &#8211; Where to find the headers OSGGA_LIBRARIES &#8211; The libraries to link against for the osgGA (use this) </p>
 <p> OSGGA_LIBRARY &#8211; The osgGA library OSGGA_LIBRARY_DEBUG &#8211; The osgGA debug library </p>
-<p> $OSGDIR is an environment variable that would correspond to the ./configure &#8211;prefix=$OSGDIR used in building osg. </p>
+<p> $OSGDIR is an environment variable that would correspond to the ./configure --prefix=$OSGDIR used in building osg. </p>
 <p> Created by Eric Wing. </p>
 </dd><dt><code>FindosgIntrospection</code></dt>
 <dd>
@@ -4630,7 +4630,7 @@ Xdmcp</p>
 <p> Locate osgINTROSPECTION This module defines </p>
 <p> OSGINTROSPECTION_FOUND &#8211; Was osgIntrospection found? OSGINTROSPECTION_INCLUDE_DIR &#8211; Where to find the headers OSGINTROSPECTION_LIBRARIES &#8211; The libraries to link for osgIntrospection (use this) </p>
 <p> OSGINTROSPECTION_LIBRARY &#8211; The osgIntrospection library OSGINTROSPECTION_LIBRARY_DEBUG &#8211; The osgIntrospection debug library </p>
-<p> $OSGDIR is an environment variable that would correspond to the ./configure &#8211;prefix=$OSGDIR used in building osg. </p>
+<p> $OSGDIR is an environment variable that would correspond to the ./configure --prefix=$OSGDIR used in building osg. </p>
 <p> Created by Eric Wing. </p>
 </dd><dt><code>FindosgManipulator</code></dt>
 <dd>
@@ -4638,7 +4638,7 @@ Xdmcp</p>
 <p> Locate osgManipulator This module defines </p>
 <p> OSGMANIPULATOR_FOUND &#8211; Was osgManipulator found? OSGMANIPULATOR_INCLUDE_DIR &#8211; Where to find the headers OSGMANIPULATOR_LIBRARIES &#8211; The libraries to link for osgManipulator (use this) </p>
 <p> OSGMANIPULATOR_LIBRARY &#8211; The osgManipulator library OSGMANIPULATOR_LIBRARY_DEBUG &#8211; The osgManipulator debug library </p>
-<p> $OSGDIR is an environment variable that would correspond to the ./configure &#8211;prefix=$OSGDIR used in building osg. </p>
+<p> $OSGDIR is an environment variable that would correspond to the ./configure --prefix=$OSGDIR used in building osg. </p>
 <p> Created by Eric Wing. </p>
 </dd><dt><code>FindosgParticle</code></dt>
 <dd>
@@ -4646,7 +4646,7 @@ Xdmcp</p>
 <p> Locate osgParticle This module defines </p>
 <p> OSGPARTICLE_FOUND &#8211; Was osgParticle found? OSGPARTICLE_INCLUDE_DIR &#8211; Where to find the headers OSGPARTICLE_LIBRARIES &#8211; The libraries to link for osgParticle (use this) </p>
 <p> OSGPARTICLE_LIBRARY &#8211; The osgParticle library OSGPARTICLE_LIBRARY_DEBUG &#8211; The osgParticle debug library </p>
-<p> $OSGDIR is an environment variable that would correspond to the ./configure &#8211;prefix=$OSGDIR used in building osg. </p>
+<p> $OSGDIR is an environment variable that would correspond to the ./configure --prefix=$OSGDIR used in building osg. </p>
 <p> Created by Eric Wing. </p>
 </dd><dt><code>FindosgPresentation</code></dt>
 <dd>
@@ -4654,7 +4654,7 @@ Xdmcp</p>
 <p> Locate osgPresentation This module defines </p>
 <p> OSGPRESENTATION_FOUND &#8211; Was osgPresentation found? OSGPRESENTATION_INCLUDE_DIR &#8211; Where to find the headers OSGPRESENTATION_LIBRARIES &#8211; The libraries to link for osgPresentation (use this) </p>
 <p> OSGPRESENTATION_LIBRARY &#8211; The osgPresentation library OSGPRESENTATION_LIBRARY_DEBUG &#8211; The osgPresentation debug library </p>
-<p> $OSGDIR is an environment variable that would correspond to the ./configure &#8211;prefix=$OSGDIR used in building osg. </p>
+<p> $OSGDIR is an environment variable that would correspond to the ./configure --prefix=$OSGDIR used in building osg. </p>
 <p> Created by Eric Wing. Modified to work with osgPresentation by Robert Osfield, January 2012. </p>
 </dd><dt><code>FindosgProducer</code></dt>
 <dd>
@@ -4662,7 +4662,7 @@ Xdmcp</p>
 <p> Locate osgProducer This module defines </p>
 <p> OSGPRODUCER_FOUND &#8211; Was osgProducer found? OSGPRODUCER_INCLUDE_DIR &#8211; Where to find the headers OSGPRODUCER_LIBRARIES &#8211; The libraries to link for osgProducer (use this) </p>
 <p> OSGPRODUCER_LIBRARY &#8211; The osgProducer library OSGPRODUCER_LIBRARY_DEBUG &#8211; The osgProducer debug library </p>
-<p> $OSGDIR is an environment variable that would correspond to the ./configure &#8211;prefix=$OSGDIR used in building osg. </p>
+<p> $OSGDIR is an environment variable that would correspond to the ./configure --prefix=$OSGDIR used in building osg. </p>
 <p> Created by Eric Wing. </p>
 </dd><dt><code>FindosgQt</code></dt>
 <dd>
@@ -4670,7 +4670,7 @@ Xdmcp</p>
 <p> Locate osgQt This module defines </p>
 <p> OSGQT_FOUND &#8211; Was osgQt found? OSGQT_INCLUDE_DIR &#8211; Where to find the headers OSGQT_LIBRARIES &#8211; The libraries to link for osgQt (use this) </p>
 <p> OSGQT_LIBRARY &#8211; The osgQt library OSGQT_LIBRARY_DEBUG &#8211; The osgQt debug library </p>
-<p> $OSGDIR is an environment variable that would correspond to the ./configure &#8211;prefix=$OSGDIR used in building osg. </p>
+<p> $OSGDIR is an environment variable that would correspond to the ./configure --prefix=$OSGDIR used in building osg. </p>
 <p> Created by Eric Wing. Modified to work with osgQt by Robert Osfield, January 2012. </p>
 </dd><dt><code>FindosgShadow</code></dt>
 <dd>
@@ -4678,7 +4678,7 @@ Xdmcp</p>
 <p> Locate osgShadow This module defines </p>
 <p> OSGSHADOW_FOUND &#8211; Was osgShadow found? OSGSHADOW_INCLUDE_DIR &#8211; Where to find the headers OSGSHADOW_LIBRARIES &#8211; The libraries to link for osgShadow (use this) </p>
 <p> OSGSHADOW_LIBRARY &#8211; The osgShadow library OSGSHADOW_LIBRARY_DEBUG &#8211; The osgShadow debug library </p>
-<p> $OSGDIR is an environment variable that would correspond to the ./configure &#8211;prefix=$OSGDIR used in building osg. </p>
+<p> $OSGDIR is an environment variable that would correspond to the ./configure --prefix=$OSGDIR used in building osg. </p>
 <p> Created by Eric Wing. </p>
 </dd><dt><code>FindosgSim</code></dt>
 <dd>
@@ -4686,7 +4686,7 @@ Xdmcp</p>
 <p> Locate osgSim This module defines </p>
 <p> OSGSIM_FOUND &#8211; Was osgSim found? OSGSIM_INCLUDE_DIR &#8211; Where to find the headers OSGSIM_LIBRARIES &#8211; The libraries to link for osgSim (use this) </p>
 <p> OSGSIM_LIBRARY &#8211; The osgSim library OSGSIM_LIBRARY_DEBUG &#8211; The osgSim debug library </p>
-<p> $OSGDIR is an environment variable that would correspond to the ./configure &#8211;prefix=$OSGDIR used in building osg. </p>
+<p> $OSGDIR is an environment variable that would correspond to the ./configure --prefix=$OSGDIR used in building osg. </p>
 <p> Created by Eric Wing. </p>
 </dd><dt><code>FindosgTerrain</code></dt>
 <dd>
@@ -4694,7 +4694,7 @@ Xdmcp</p>
 <p> Locate osgTerrain This module defines </p>
 <p> OSGTERRAIN_FOUND &#8211; Was osgTerrain found? OSGTERRAIN_INCLUDE_DIR &#8211; Where to find the headers OSGTERRAIN_LIBRARIES &#8211; The libraries to link for osgTerrain (use this) </p>
 <p> OSGTERRAIN_LIBRARY &#8211; The osgTerrain library OSGTERRAIN_LIBRARY_DEBUG &#8211; The osgTerrain debug library </p>
-<p> $OSGDIR is an environment variable that would correspond to the ./configure &#8211;prefix=$OSGDIR used in building osg. </p>
+<p> $OSGDIR is an environment variable that would correspond to the ./configure --prefix=$OSGDIR used in building osg. </p>
 <p> Created by Eric Wing. </p>
 </dd><dt><code>FindosgText</code></dt>
 <dd>
@@ -4702,7 +4702,7 @@ Xdmcp</p>
 <p> Locate osgText This module defines </p>
 <p> OSGTEXT_FOUND &#8211; Was osgText found? OSGTEXT_INCLUDE_DIR &#8211; Where to find the headers OSGTEXT_LIBRARIES &#8211; The libraries to link for osgText (use this) </p>
 <p> OSGTEXT_LIBRARY &#8211; The osgText library OSGTEXT_LIBRARY_DEBUG &#8211; The osgText debug library </p>
-<p> $OSGDIR is an environment variable that would correspond to the ./configure &#8211;prefix=$OSGDIR used in building osg. </p>
+<p> $OSGDIR is an environment variable that would correspond to the ./configure --prefix=$OSGDIR used in building osg. </p>
 <p> Created by Eric Wing. </p>
 </dd><dt><code>FindosgUtil</code></dt>
 <dd>
@@ -4710,7 +4710,7 @@ Xdmcp</p>
 <p> Locate osgUtil This module defines </p>
 <p> OSGUTIL_FOUND &#8211; Was osgUtil found? OSGUTIL_INCLUDE_DIR &#8211; Where to find the headers OSGUTIL_LIBRARIES &#8211; The libraries to link for osgUtil (use this) </p>
 <p> OSGUTIL_LIBRARY &#8211; The osgUtil library OSGUTIL_LIBRARY_DEBUG &#8211; The osgUtil debug library </p>
-<p> $OSGDIR is an environment variable that would correspond to the ./configure &#8211;prefix=$OSGDIR used in building osg. </p>
+<p> $OSGDIR is an environment variable that would correspond to the ./configure --prefix=$OSGDIR used in building osg. </p>
 <p> Created by Eric Wing. </p>
 </dd><dt><code>FindosgViewer</code></dt>
 <dd>
@@ -4718,7 +4718,7 @@ Xdmcp</p>
 <p> Locate osgViewer This module defines </p>
 <p> OSGVIEWER_FOUND &#8211; Was osgViewer found? OSGVIEWER_INCLUDE_DIR &#8211; Where to find the headers OSGVIEWER_LIBRARIES &#8211; The libraries to link for osgViewer (use this) </p>
 <p> OSGVIEWER_LIBRARY &#8211; The osgViewer library OSGVIEWER_LIBRARY_DEBUG &#8211; The osgViewer debug library </p>
-<p> $OSGDIR is an environment variable that would correspond to the ./configure &#8211;prefix=$OSGDIR used in building osg. </p>
+<p> $OSGDIR is an environment variable that would correspond to the ./configure --prefix=$OSGDIR used in building osg. </p>
 <p> Created by Eric Wing. </p>
 </dd><dt><code>FindosgVolume</code></dt>
 <dd>
@@ -4726,7 +4726,7 @@ Xdmcp</p>
 <p> Locate osgVolume This module defines </p>
 <p> OSGVOLUME_FOUND &#8211; Was osgVolume found? OSGVOLUME_INCLUDE_DIR &#8211; Where to find the headers OSGVOLUME_LIBRARIES &#8211; The libraries to link for osgVolume (use this) </p>
 <p> OSGVOLUME_LIBRARY &#8211; The osgVolume library OSGVOLUME_LIBRARY_DEBUG &#8211; The osgVolume debug library </p>
-<p> $OSGDIR is an environment variable that would correspond to the ./configure &#8211;prefix=$OSGDIR used in building osg. </p>
+<p> $OSGDIR is an environment variable that would correspond to the ./configure --prefix=$OSGDIR used in building osg. </p>
 <p> Created by Eric Wing. </p>
 </dd><dt><code>FindosgWidget</code></dt>
 <dd>
@@ -4734,7 +4734,7 @@ Xdmcp</p>
 <p> Locate osgWidget This module defines </p>
 <p> OSGWIDGET_FOUND &#8211; Was osgWidget found? OSGWIDGET_INCLUDE_DIR &#8211; Where to find the headers OSGWIDGET_LIBRARIES &#8211; The libraries to link for osgWidget (use this) </p>
 <p> OSGWIDGET_LIBRARY &#8211; The osgWidget library OSGWIDGET_LIBRARY_DEBUG &#8211; The osgWidget debug library </p>
-<p> $OSGDIR is an environment variable that would correspond to the ./configure &#8211;prefix=$OSGDIR used in building osg. </p>
+<p> $OSGDIR is an environment variable that would correspond to the ./configure --prefix=$OSGDIR used in building osg. </p>
 <p> FindosgWidget.cmake tweaked from Findosg* suite as created by Eric Wing. </p>
 </dd><dt><code>Findosg_functions</code></dt>
 <dd>
@@ -4782,7 +4782,7 @@ Xdmcp</p>
                                against WX debug builds, e.g. __WXDEBUG__<br/>
   wxWidgets_CXX_FLAGS        &#8211; Include dirs and compiler flags for<br/>
                                unices, empty on WIN32. Essentially<br/>
-                               &#8220;`wx-config &#8211;cxxflags`&#8221;.<br/>
+                               &#8220;`wx-config --cxxflags`&#8221;.<br/>
   wxWidgets_USE_FILE         &#8211; Convenience include file.</p>
 <p> Sample usage: </p>
 <p>#Note that for MinGW users the order of libs is important !<br/>
@@ -4803,9 +4803,9 @@ find_package(wxWidgets COMPONENTS net gl core base) if (wxWidgets_FOUND)<br/>
   WXWINDOWS_LIBRARIES = path to the wxWindows libraries<br/>
                         on Unix/Linux with additional<br/>
                         linker flags from<br/>
-                        &#8220;wx-config &#8211;libs&#8221;<br/>
+                        &#8220;wx-config --libs&#8221;<br/>
   CMAKE_WXWINDOWS_CXX_FLAGS  = Compiler flags for wxWindows,<br/>
-                               essentially &#8220;`wx-config &#8211;cxxflags`&#8221;<br/>
+                               essentially &#8220;`wx-config --cxxflags`&#8221;<br/>
                                on Linux<br/>
   WXWINDOWS_INCLUDE_DIR      = where to find &#8220;wx/wx.h&#8221; and &#8220;wx/setup.h&#8221;<br/>
   WXWINDOWS_LINK_DIRECTORIES = link directories, useful for rpath on<br/>

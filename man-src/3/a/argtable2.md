@@ -62,23 +62,23 @@ void arg_freetable(void **argtable, size_t n)
 <p>struct arg_int *arg_int0(&#8220;f&#8221;, &#8220;foo&#8221;, &#8220;&lt;int&gt;&#8221;, &#8220;the foo factor&#8221;) struct arg_int *arg_int1(&#8220;f&#8221;, &#8220;foo&#8221;, &#8220;&lt;int&gt;&#8221;, &#8220;the foo factor&#8221;) struct arg_int *arg_intn(&#8220;f&#8221;, &#8220;foo&#8221;, &#8220;&lt;int&gt;&#8221;, 2, 4, &#8220;the foo factor&#8221;)</p>
 <p> where arg_int0() and arg_int1() are merely abbreviated forms of arg_intn(). They are provided for convenience when defining command line options that have either zero-or-one occurrences (mincount=0,maxcount=1) or exactly one occurrence (mincount=1,maxcount=1) respectively. </p>
 <p> The shortopts=&quot;f&quot; parameter defines the option&#8217;s short form tag (eg -f). Multiple alternative tags may be defined by concatenating them (eg shortopts=&quot;abc&quot; defines options -a, -b and -c as equivalent). Specify shortopts=NULL when no short option is required. </p>
-<p> The longopts=&quot;foo&quot; parameter defines the option&#8217;s long form tag (eg &#8211;foo). Multiple alternative long form tags may be separated by commas (eg longopts=&quot;size,limit&quot; defines &#8211;size and &#8211;limit). Do not include any whitespace in the longopts string. Specify longopts=NULL when no long option is required. </p>
+<p> The longopts=&quot;foo&quot; parameter defines the option&#8217;s long form tag (eg --foo). Multiple alternative long form tags may be separated by commas (eg longopts=&quot;size,limit&quot; defines --size and --limit). Do not include any whitespace in the longopts string. Specify longopts=NULL when no long option is required. </p>
 <p> If both shortopts and longopts are NULL then the option is an untagged argument. </p>
-<p> The datatype=&quot;&lt;int&gt;&quot; parameter is a descriptive string that denotes the argument data type in error messages, as in &#8211;foo=&lt;int&gt;. Specifying datatype=NULL indicates the default datatype should be used. Specifying datatype=&quot;&quot; effectively disables the datatype display. </p>
+<p> The datatype=&quot;&lt;int&gt;&quot; parameter is a descriptive string that denotes the argument data type in error messages, as in --foo=&lt;int&gt;. Specifying datatype=NULL indicates the default datatype should be used. Specifying datatype=&quot;&quot; effectively disables the datatype display. </p>
 <p> The mincount=2 and maxcount=3 parameters specify the minimum and maximum number of occurrences of the option on the command line. If the command line option does not appear the required number of times then the parser reports a syntax error. </p>
 <p> The glossary=&quot;the foo factor&quot; parameter is another descriptive string. It appears only in the glossary table that is generated automatically by the <code>arg_print_glossary</code> function (described later).</p>
 <dl>
-<dd> -f, &#8211;foo=&lt;int&gt; the foo factor</dd></dl>
+<dd> -f, --foo=&lt;int&gt; the foo factor</dd></dl>
 <p> Specifying a NULL glossary string causes that option to be omitted from the glossary table.</p>
 <h3>LITERAL COMMAND LINE OPTIONS</h3>
-<p> -x, -y, -z, &#8211;help, &#8211;verbose </p>
+<p> -x, -y, -z, --help, --verbose </p>
 <p>struct arg_lit {<br/>
     struct arg_hdr hdr; /* internal argtable header */<br/>
     int count;          /* number of matching command line options */<br/>
 };</p>
 <p> Literal options take no argument values. Upon a successful parse, <i>count</i> is guaranteed to be within the <i>mincount</i> and <i>maxcount</i> limits specified at construction.</p>
 <h3>INTEGER COMMAND LINE OPTIONS</h3>
-<p> -x2, -z 32MB, &#8211;size=734kb, &#8211;hex 0x7, &#8211;binary 0b10011010, &#8211;octal 0o123 </p>
+<p> -x2, -z 32MB, --size=734kb, --hex 0x7, --binary 0b10011010, --octal 0o123 </p>
 <p> Argtable accepts command line integers in decimal (eg 123), hexadecimal (eg 0xFF12), octal (eg 0o123) and binary (eg 0b0101110) formats. It also accepts integers that are suffixed by &quot;KB&quot; (x1024), &quot;MB&quot; (x1048576) or &quot;GB&quot; (x1073741824). All characters are case insensitive </p>
 <p>struct arg_int {<br/>
     struct arg_hdr hdr; /* internal argtable header */<br/>
@@ -87,9 +87,9 @@ void arg_freetable(void **argtable, size_t n)
 };</p>
 <p> Upon a successful parse, <i>count</i> is guaranteed to be within the <i>mincount</i> and <i>maxcount</i> limits set for the option at construction with the appropriate values store in the <i>ival</i> array. The parser will not accept any values beyond that limit. </p>
 <p> Hint: It is legal to set default values in the <i>ival</i> array prior to calling the <code>arg_parse</code> function. Argtable will not alter <i>ival</i> entries for which no command line argument is received. </p>
-<p> Hint: <i>Untagged</i> numeric arguments are not recommended because GNU getopt mistakes negative values (eg -123) for tagged options (eg -1 -2 -3). <i>Tagged</i> arguments (eg -x -123, &#8211;tag=-123) do not suffer this problem.</p>
+<p> Hint: <i>Untagged</i> numeric arguments are not recommended because GNU getopt mistakes negative values (eg -123) for tagged options (eg -1 -2 -3). <i>Tagged</i> arguments (eg -x -123, --tag=-123) do not suffer this problem.</p>
 <h3>REAL/DOUBLE COMMAND LINE OPTIONS</h3>
-<p> -x2.234, -y 7e-03, -z-3.3E+6, &#8211;pi=3.1415, &#8211;tolerance 1.0E-6 </p>
+<p> -x2.234, -y 7e-03, -z-3.3E+6, --pi=3.1415, --tolerance 1.0E-6 </p>
 <p>struct arg_dbl {<br/>
     struct arg_hdr hdr; /* internal argtable header */<br/>
     int count;          /* number of values returned in dval[] */<br/>
@@ -97,7 +97,7 @@ void arg_freetable(void **argtable, size_t n)
 };</p>
 <p> Same as <code>arg_int</code> except the parsed values are stored in <i>dval</i> as doubles.</p>
 <h3>STRING COMMAND LINE OPTIONS</h3>
-<p> -Dmacro, -t mytitle, -m &quot;my message string&quot;, &#8211;title=&quot;hello world&quot; </p>
+<p> -Dmacro, -t mytitle, -m &quot;my message string&quot;, --title=&quot;hello world&quot; </p>
 <p>struct arg_str {<br/>
     struct arg_hdr hdr; /* internal argtable header */<br/>
     int count;          /* number of strings returned in sval[] */<br/>
@@ -105,7 +105,7 @@ void arg_freetable(void **argtable, size_t n)
 };</p>
 <p> Same as <code>arg_int</code> except pointers to the parsed strings are returned in <i>sval</i> rather than a separate copy of the string. Indeed, these pointers actually reference the original string buffers stored in argv[], so their contents should not be altered. However, it is legal to initialise the string pointers in the <i>sval</i> array to reference user-supplied default strings prior to calling arg_parse. Argtable will only alter the contents of <i>sval</i> when matching command line arguments are detected.</p>
 <h3>REGULAR EXPRESSION COMMAND LINE OPTIONS</h3>
-<p> commit, update, &#8211;command=commit, &#8211;command=update </p>
+<p> commit, update, --command=commit, --command=update </p>
 <p>struct arg_rex {<br/>
     struct arg_hdr hdr; /* internal argtable header */<br/>
     int count;          /* number of strings returned in sval[] */<br/>
@@ -114,7 +114,7 @@ void arg_freetable(void **argtable, size_t n)
 <p> Similar to <code>arg_str</code> except the string argument values are only accepted if they match a predefined regular expression. Regular expressions are useful for matching command line keywords, particularly if case insensitive strings or pattern matching is required. The regular expression is defined by the <i>pattern</i> parameter passed to the <i>arg_rex</i> constructor and evaluated using regex. Its behaviour can be controlled via standard regex bit flags. These are passed to argtable via the <i>flags</i> parameter in the <i>arg_rex</i> constructor. However the only two of the standard regex flags are relevant to argtable, namely REG_EXTENDED (use extended regular expressions rather than basic ones) and REG_ICASE (ignore case). These flags may be logically ORed if desired. See <code><a href="/docs/linux/man/3-regex/">regex</a>(3)</code> for more details of regular expression matching. </p>
 <p> Restrictions: Argtable does not support <code>arg_rex</code> functionality under Microsoft Windows platforms because the Microsoft compilers do include the necessary <code>regex</code> support as standard.</p>
 <h3>FILENAME COMMAND LINE OPTIONS</h3>
-<p> -o myfile, -Ihome/foo/bar, &#8211;input=~/doc/letter.txt, &#8211;name a.out </p>
+<p> -o myfile, -Ihome/foo/bar, --input=~/doc/letter.txt, --name a.out </p>
 <p>struct arg_file {<br/>
     struct arg_hdr hdr;     /* internal argtable header */<br/>
     int count;              /* number of filename strings returned */<br/>
@@ -128,7 +128,7 @@ filename[i] = &#8220;/home/heitmann/mydir/foo.txt&#8221; basename[i] = &#8220;fo
 <p> If the filename has no leading path then the basename is the same as the filename. If no extension could be identified then it is given as NULL. Extensions are considered as all text from the last dot in the filename. </p>
 <p> Hint: Argtable only ever treats the filenames as strings and never attempts to open them as files or perform any directory lookups on them.</p>
 <h3>DATE/TIME COMMAND LINE OPTIONS</h3>
-<p> 12/31/04, -d 1982-11-28, &#8211;time 23:59 </p>
+<p> 12/31/04, -d 1982-11-28, --time 23:59 </p>
 <p>struct arg_date {<br/>
     struct arg_hdr hdr; /* internal argtable header */<br/>
     const char *format; /* user-supplied date format string that was passed to constructor */<br/>
@@ -166,10 +166,10 @@ Every argument table must have an arg_end structure as its last entry.It marks t
 <h3>void arg_print_option (FILE *fp, const char *shortopts, const char *longopts, const char *datatype, const char *suffix)</h3>
 <p> This function prints an option&#8217;s syntax, as in <code>-K|--scalar=&lt;int&gt;</code>, where the short options, long options, and datatype are all given as parameters of this function. It is primarily used within the <code>arg_xxx</code> structures&#8217; <i>errorfn</i> functions as a way of displaying an option&#8217;s syntax inside of error messages. However, it can also be used in user code if desired. The <i>suffix</i> string is provided as a convenience for appending newlines and so forth to the end of the display and can be given as NULL if not required.</p>
 <h3>void arg_print_syntax (FILE *fp, void **argtable, const char *suffix)</h3>
-<p> Prints the GNU style command line syntax for the given argument table, as in: [-abcv] [&#8211;scalar=&lt;n&gt;] [-o myfile] &lt;file&gt; [&lt;file&gt;]<br/>
+<p> Prints the GNU style command line syntax for the given argument table, as in: [-abcv] [--scalar=&lt;n&gt;] [-o myfile] &lt;file&gt; [&lt;file&gt;]<br/>
  The <i>suffix</i> string is provided as a convenience for appending newlines and so forth to the end of the display and can be given as NULL if not required.</p>
 <h3>void arg_print_syntaxv (FILE *fp, void **argtable, const char *suffix)</h3>
-<p> Prints the verbose form of the command line syntax for the given argument table, as in: [-a] [-b] [-c] [&#8211;scalar=&lt;n&gt;] [-o myfile] [-v|&#8211;verbose] &lt;file&gt; [&lt;file&gt;]<br/>
+<p> Prints the verbose form of the command line syntax for the given argument table, as in: [-a] [-b] [-c] [--scalar=&lt;n&gt;] [-o myfile] [-v|&#8211;verbose] &lt;file&gt; [&lt;file&gt;]<br/>
  The <i>suffix</i> string is provided as a convenience for appending newlines and so forth to the end of the display and can be given as NULL if not required.</p>
 <h3>void arg_print_glossary (FILE *fp, void **argtable, const char *format)</h3>
 <p> Prints a glossary table describing each option in the given argument table. The <i>format</i> string is passed to printf to control the formatting of each entry in the the glossary. It must have exactly two &quot;%s&quot; format parameters as in &quot;%-25s %s

@@ -11,7 +11,7 @@ description: "axfer-transfer – transferrer of audio data frame for sound devic
 <p> axfer-transfer &#8211; transferrer of audio data frame for sound devices and nodes.</p>
 <h2>SYNOPSIS</h2>
 <p> <code>axfer transfer</code> <i>direction</i> [ <i>common-options</i> ] [ <i>backend-options</i> ] [ <i>filepath</i> ] </p>
-<p> <code>axfer transfer</code> <i>direction</i> [ <i>common-options</i> ] [ <i>backend-options</i> ] <i>-I</i> | <i>&#8211;separate-channels filepath &#8230;</i> </p>
+<p> <code>axfer transfer</code> <i>direction</i> [ <i>common-options</i> ] [ <i>backend-options</i> ] <i>-I</i> | <i>--separate-channels filepath &#8230;</i> </p>
 <p> direction = <code>capture</code> | <code>playback</code> </p>
 <p> common-options = ( read <i>OPTIONS</i> section ) </p>
 <p> backend-options = ( read <i>OPTIONS</i> section ) </p>
@@ -30,7 +30,7 @@ description: "axfer-transfer – transferrer of audio data frame for sound devic
 <p> Filepath is handled as a path relative to current working directory of run time if it&#8217;s not full path from root directory. </p>
 <p> The standard input or output is used if filepath is not specified or given as <i>&#8216;-&#8216;</i> . </p>
 <p> For playback transmission, container format of given <i>filepath</i> is detected automatically and metadata is used for parameters of sample format, channels, rate, duration. If nothing detected, content of given file path is handled as raw data. In this case, the parameters should be indicated as options. </p>
-<p> Multiple <i>filepaths</i> are allowed with <i>-I</i> | <i>&#8211;separate-channels</i> option. In this case, standard input and output is not available. The same <i>filepath</i> is not allowed except for paths listed below:<br/>
+<p> Multiple <i>filepaths</i> are allowed with <i>-I</i> | <i>--separate-channels</i> option. In this case, standard input and output is not available. The same <i>filepath</i> is not allowed except for paths listed below:<br/>
 &nbsp;&#8211;&nbsp;/dev/null<br/>
 &nbsp;&#8211;&nbsp;/dev/zero<br/>
 &nbsp;&#8211;&nbsp;/dev/full<br/>
@@ -106,28 +106,28 @@ description: "axfer-transfer – transferrer of audio data frame for sound devic
 <p> This option is used to select PCM node in libasound configuration space. Available nodes are listed by <i>pcm</i> operation of <i>list</i> subcommand. </p>
 </dd><dt><code>-N, --nonblock</code></dt>
 <dd>
-<p> With this option, PCM substream is opened in non-blocking mode. When audio data frame is not available in buffer of the PCM substream, I/O operation immediately returns without blocking process. This option implicitly uses <i>&#8211;waiter-type</i> option as well to prevent heavy consumption of CPU time. </p>
+<p> With this option, PCM substream is opened in non-blocking mode. When audio data frame is not available in buffer of the PCM substream, I/O operation immediately returns without blocking process. This option implicitly uses <i>--waiter-type</i> option as well to prevent heavy consumption of CPU time. </p>
 </dd><dt><code>-M, --mmap</code></dt>
 <dd>
-<p> With this option, audio data frame is processed directly in buffer of PCM substream if selected node supports this operation. Without the option, temporary buffers are used to copy audio data frame for buffer of PCM substream. This option implicitly uses <i>&#8211;waiter-type</i> option as well to prevent heavy consumption of CPU time. </p>
+<p> With this option, audio data frame is processed directly in buffer of PCM substream if selected node supports this operation. Without the option, temporary buffers are used to copy audio data frame for buffer of PCM substream. This option implicitly uses <i>--waiter-type</i> option as well to prevent heavy consumption of CPU time. </p>
 </dd><dt><code>-F, --period-size=#</code></dt>
 <dd>
 <p> This option configures given value to <i>period_size</i> hardware parameter of PCM substream. The parameter indicates the number of audio data frame per period in buffer of the PCM substream. Actual number is decided as a result of interaction between each implementation of PCM plugin chained from the selected PCM node, and in-kernel driver or PCM I/O plugins. </p>
 <p> Ideally, the same amount of audio data frame as the value should be handled in one I/O operation. Actually, it is not, depending on implementation of the PCM plugins, in-kernel driver, PCM I/O plugins and scheduling model. For &#8216;hw&#8217; PCM plugin in &#8216;irq&#8217; scheduling model, the value is used to decide intervals of hardware interrupt, thus the same amount of audio data frame as the value is expected to be available for one I/O operation. </p>
 </dd><dt><code>--period-time=#</code></dt>
 <dd>
-<p> This option configures given value to <i>period_time</i> hardware parameter of PCM substream. This option is similar to <i>&#8211;period-size</i> option, however its unit is micro-second. </p>
+<p> This option configures given value to <i>period_time</i> hardware parameter of PCM substream. This option is similar to <i>--period-size</i> option, however its unit is micro-second. </p>
 </dd><dt><code>-B, --buffer-size=#</code></dt>
 <dd>
 <p> This option configures given value to <i>buffer_size</i> hardware parameter of PCM substream. The parameter indicates the number of audio data frame in buffer of PCM substream. Actual number is decided as a result of interaction between each implementation of PCM plugin chained from the selected PCM node, and in-kernel driver or PCM I/O plugins. </p>
 <p> Ideally, this is multiples of the number of audio data frame per period, thus the size of period. Actually, it is not, depending on implementation of the PCM plugins, in-kernel driver and PCM I/O plugins. </p>
 </dd><dt><code>--buffer-time=#</code></dt>
 <dd>
-<p> This option configures given value to <i>buffer_time</i> hardware parameter of PCM substream. This option is similar to <i>&#8211;buffer-size</i> option, however its unit is micro-second. </p>
+<p> This option configures given value to <i>buffer_time</i> hardware parameter of PCM substream. This option is similar to <i>--buffer-size</i> option, however its unit is micro-second. </p>
 </dd><dt><code>--waiter-type=TYPE</code></dt>
 <dd>
 <p> This option indicates the type of waiter for event notification. At present, four types are available; <i>default</i> , <i>select</i> , <i>poll</i> and <i>epoll</i> . With <i>default</i> type, &#8216;snd_pcm_wait()&#8217; is used. With <i>select</i> type, &#8216;<a href="/docs/linux/man/2-select/">select</a>(2)&#8217; system call is used. With <i>poll</i> type, &#8216;<a href="/docs/linux/man/2-poll/">poll</a>(2)&#8217; system call is used. With <i>epoll</i> type, Linux-specific &#8216;<a href="/docs/linux/man/7-epoll/">epoll</a>(7)&#8217; system call is used. </p>
-<p> This option should correspond to one of <i>&#8211;nonblock</i> or <i>&#8211;mmap</i> options, or <i>timer</i> value of <i>&#8211;sched-model</i> option. Neither this option nor <i>&#8211;test-nowait</i> is available at the same time. </p>
+<p> This option should correspond to one of <i>--nonblock</i> or <i>--mmap</i> options, or <i>timer</i> value of <i>--sched-model</i> option. Neither this option nor <i>--test-nowait</i> is available at the same time. </p>
 </dd><dt><code>--sched-model=MODEL</code></dt>
 <dd>
 <p> This option selects scheduling model for process of this program. One of <i>irq</i> or <i>timer</i> is available. In detail, please read &#8216;SCHEDULING MODEL&#8217; section. </p>
@@ -135,19 +135,19 @@ description: "axfer-transfer – transferrer of audio data frame for sound devic
 </dd><dt><code>-A, --avail-min=#</code></dt>
 <dd>
 <p> This option configures given value to <i>avail-min</i> software parameter of PCM substream. In blocking mode, the value is used as threshold of the number of available audio data frames in buffer of PCM substream to wake up process blocked by I/O operation. In non-blocking mode, any I/O operation returns -EAGAIN until the available number of audio data frame reaches the threshold. </p>
-<p> This option has an effect in cases neither <i>&#8211;mmap</i> nor <i>timer</i> value of <i>&#8211;sched-model</i> option is used. </p>
+<p> This option has an effect in cases neither <i>--mmap</i> nor <i>timer</i> value of <i>--sched-model</i> option is used. </p>
 </dd><dt><code>-R, --start-delay=#</code></dt>
 <dd>
-<p> This option configures given value to <i>start_threshold</i> software parameter of PCM substream. The value is used as threshold to start PCM substream automatically. At present, this option has an effect in cases neither <i>&#8211;mmap</i> nor <i>timer</i> value of <i>&#8211;sched-model</i> option is used. </p>
+<p> This option configures given value to <i>start_threshold</i> software parameter of PCM substream. The value is used as threshold to start PCM substream automatically. At present, this option has an effect in cases neither <i>--mmap</i> nor <i>timer</i> value of <i>--sched-model</i> option is used. </p>
 <p> For playback transmission, when the number of accumulated audio data frame in buffer of PCM substream to which this program writes out reaches the threshold, the PCM substream starts automatically without an explicit call of <i>snd_pcm_start()</i> to the PCM substream. </p>
 <p> For capture transmission, this option is useless. The number of accumulated audio data frame is not increased without an explicit call of <i>snd_pcm_start()</i> to the PCM substream. </p>
-<p> This option has an effect in cases neither <i>&#8211;mmap</i> nor <i>timer</i> value of <i>&#8211;sched-model</i> option is used. </p>
+<p> This option has an effect in cases neither <i>--mmap</i> nor <i>timer</i> value of <i>--sched-model</i> option is used. </p>
 </dd><dt><code>-T, --stop-delay=#</code></dt>
 <dd>
-<p> This option configures given value to <i>stop_threshold</i> software parameter of PCM substream. The value is used as threshold to stop PCM substream automatically. At present, this option has an effect in cases neither <i>&#8211;mmap</i> nor <i>timer</i> value of <i>&#8211;sched-model</i> option is used. </p>
+<p> This option configures given value to <i>stop_threshold</i> software parameter of PCM substream. The value is used as threshold to stop PCM substream automatically. At present, this option has an effect in cases neither <i>--mmap</i> nor <i>timer</i> value of <i>--sched-model</i> option is used. </p>
 <p> For capture transmission, when the number of accumulated audio data frame in buffer of PCM substream to which a driver or alsa-lib PCM plugins write reaches the threshold, the PCM substream stops automatically without an explicit call of <i>snd_pcm_stop()</i> to the PCM substream. This is a case that this program leaves the audio data frames without reading for a while. </p>
 <p> For playback transmission, when the number available audio data frame in buffer of PCM substream from which a driver or alsa-lib PCM plugins read reaches the threshold, the PCM substream stops automatically without an explicit call of <i>snd_pcm_stop()</i> to the PCM substream. This is a case that this program leaves the audio data frames without writing for a while. </p>
-<p> This option has an effect in cases neither <i>&#8211;mmap</i> nor <i>timer</i> value of <i>&#8211;sched-model</i> option is used. </p>
+<p> This option has an effect in cases neither <i>--mmap</i> nor <i>timer</i> value of <i>--sched-model</i> option is used. </p>
 </dd><dt><code>--disable-resample</code></dt>
 <dd>
 <p> This option has an effect for &#8216;plug&#8217; plugin in alsa-lib to suppress conversion of sampling rate for audio data frame. </p>
@@ -215,11 +215,11 @@ description: "axfer-transfer – transferrer of audio data frame for sound devic
 <p> In a handler assigned to the notification, a helper function of ALSA PCM core is called to update a position to head of hardware transmission, then compare it with a position to head of application operation to judge overrun/underrun (XRUN) and to wake up blocked processes. </p>
 <p> For this purpose, hardware IRQ of controller for serial audio bus such as Inter-IC sound is typically used. In this case, the controller generates the IRQ according to transmission on the serial audio bus. In the handler assigned to the IRQ, direct media access (DMA) transmission is requested between dedicated host memory and device memory. </p>
 <p> If target hardware doesn&#8217;t support this kind of mechanism, the periodical notification should be emulated by any timer; e.g. hrtimer, kernel timer. External PCM plugins generated by PCM plugin SDK in alsa-lib should also emulate the above behaviour. </p>
-<p> In this mode, PCM applications are programmed according to typical way of I/O operations. They execute blocking system calls to read/write audio data frame in buffer of PCM substream, or blocking system calls to wait until any audio data frame is available. In <i>axfer</i> , this is called <i>IRQ-based</i> scheduling model and a default behaviour. Users can explicitly configure this mode by usage of <i>&#8211;sched-model</i> option with <i>irq</i> value. </p>
+<p> In this mode, PCM applications are programmed according to typical way of I/O operations. They execute blocking system calls to read/write audio data frame in buffer of PCM substream, or blocking system calls to wait until any audio data frame is available. In <i>axfer</i> , this is called <i>IRQ-based</i> scheduling model and a default behaviour. Users can explicitly configure this mode by usage of <i>--sched-model</i> option with <i>irq</i> value. </p>
 <h3>Timer-based scheduling model</h3>
 <p> The <i>no-period-wakeup</i> mode is an optional mode of runtime of PCM substream. The mode assumes a specific feature of hardware and assist of in-kernel driver and PCM applications. In this mode, in-kernel drivers don&#8217;t operate hardware to generate periodical notification for transmission of audio data frame. The hardware should automatically continue transmission of audio data frame without periodical operation of the drivers; e.g. according to auto-triggered DMA transmission, a chain of registered descriptors. </p>
 <p> In this mode, nothing wakes up blocked processes, therefore PCM applications should be programmed without any blocking operation. For this reason, this mode is enabled when the PCM applications explicitly configure hardware parameter to runtime of PCM substream, to prevent disorder of existing applications. Additionally, nothing maintains timing for transmission of audio data frame, therefore the PCM applications should voluntarily handle any timer to queue audio data frame in buffer of the PCM substream for lapse of time. Furthermore, instead of driver, the PCM application should call a helper function of ALSA PCM core to update a position to head of hardware transmission and to check XRUN. </p>
-<p> In <i>axfer</i> , this is called <i>timer-based</i> scheduling model and available as long as hardware/driver assists <i>no-period-wakeup</i> runtime. Users should explicitly set this mode by usage of <i>&#8211;sched-model</i> option with <i>timer</i> value. </p>
+<p> In <i>axfer</i> , this is called <i>timer-based</i> scheduling model and available as long as hardware/driver assists <i>no-period-wakeup</i> runtime. Users should explicitly set this mode by usage of <i>--sched-model</i> option with <i>timer</i> value. </p>
 <p> In the scheduling model, PCM applications need to care of available space on PCM buffer by lapse of time, typically by yielding CPU and wait for rescheduling. For the yielding, timeout is calculated for preferable amount of PCM frames to process. This is convenient to a kind of applications, like sound servers. when an I/O thread of the server wait for the timeout, the other threads can process audio data frames for server clients. Furthermore, with usage of rewinding/forwarding, applications can achieve low latency between transmission position and handling position even if they uses large size of PCM buffers. </p>
 <h3>Advantages and issues</h3>
 <p> Ideally, timer-based scheduling model has some advantages than IRQ-based scheduling model. At first, no interrupt context runs for PCM substream. The PCM substream is handled in any process context only. No need to care of race conditions between IRQ and process contexts. This reduces some concerns for some developers of drivers and applications. Secondary, CPU time is not used for handlers on the interrupt context. The CPU time can be dedicated for the other tasks. This is good in a point of Time Sharing System. Thirdly, hardware is not configured to generate interrupts. This is good in a point of reduction of overall power consumption possibly. </p>
@@ -227,30 +227,30 @@ description: "axfer-transfer – transferrer of audio data frame for sound devic
 <h2>COMPATIBILITY TO APLAY</h2>
 <p> The <code>transfer</code> subcommand of <code>axfer</code> is designed to keep compatibility to <a href="/docs/linux/man/1-aplay/">aplay</a>(1). However some options below are not compatible due to several technical reasons. </p>
 <dl>
-<dt><i>-I, &#8211;separate-channels</i></dt>
+<dt><i>-I, --separate-channels</i></dt>
 <dd> This option is supported just for files to store audio data frames corresponding to each channel. In <a href="/docs/linux/man/1-aplay/">aplay</a>(1) implementation, this option has an additional effect to use PCM buffer aligned to non-interleaved order if a target device supports. As of 2018, PCM buffer of non-interleaved order is hardly used by sound devices. </dd>
-<dt><i>-A, &#8211;avail-min=#</i></dt>
-<dd> This option indicates threshold to wake up blocked process in a unit of audio data frame. Against <a href="/docs/linux/man/1-aplay/">aplay</a>(1) implementation, this option has no effect with <i>&#8211;mmap</i> option as well as <i>timer</i> of <i>&#8211;sched-model</i> option. </dd>
-<dt><i>-R, &#8211;start-delay=#</i></dt>
-<dd> This option indicates threshold to start prepared PCM substream in a unit of audio data frame. Against <a href="/docs/linux/man/1-aplay/">aplay</a>(1) implementation, this option has no effect with <i>&#8211;mmap</i> option as well as <i>timer</i> of <i>&#8211;sched-model</i> option. </dd>
-<dt><i>-T, &#8211;stop-delay=#</i></dt>
-<dd> This option indicates threshold to stop running PCM substream in a unit of audio data frame. Against <a href="/docs/linux/man/1-aplay/">aplay</a>(1) implementation, this option has no effect with <i>&#8211;mmap</i> option as well as <i>timer</i> of <i>&#8211;sched-model</i> option. </dd>
-<dt><i>&#8211;max-file-time=#</i></dt>
+<dt><i>-A, --avail-min=#</i></dt>
+<dd> This option indicates threshold to wake up blocked process in a unit of audio data frame. Against <a href="/docs/linux/man/1-aplay/">aplay</a>(1) implementation, this option has no effect with <i>--mmap</i> option as well as <i>timer</i> of <i>--sched-model</i> option. </dd>
+<dt><i>-R, --start-delay=#</i></dt>
+<dd> This option indicates threshold to start prepared PCM substream in a unit of audio data frame. Against <a href="/docs/linux/man/1-aplay/">aplay</a>(1) implementation, this option has no effect with <i>--mmap</i> option as well as <i>timer</i> of <i>--sched-model</i> option. </dd>
+<dt><i>-T, --stop-delay=#</i></dt>
+<dd> This option indicates threshold to stop running PCM substream in a unit of audio data frame. Against <a href="/docs/linux/man/1-aplay/">aplay</a>(1) implementation, this option has no effect with <i>--mmap</i> option as well as <i>timer</i> of <i>--sched-model</i> option. </dd>
+<dt><i>--max-file-time=#</i></dt>
 <dd> This option is unsupported. In <a href="/docs/linux/man/1-aplay/">aplay</a>(1) implementation, the option has an effect for capture transmission to save files up to the same number of data frames as the given value by second unit, or the maximum number of data frames supported by used file format. When reaching to the limitation, used file is closed, then new file is opened and audio data frames are written. However, this option requires extra handling of files and shall increase complexity of main loop of axfer. </dd>
-<dt><i>&#8211;use-strftime=FORMAT</i></dt>
+<dt><i>--use-strftime=FORMAT</i></dt>
 <dd> This option is unsupported. In <a href="/docs/linux/man/1-aplay/">aplay</a>(1) implementation, the option has an effect for capture transmission to generate file paths according to given format in which some extra formats are available as well as formats supported by <a href="/docs/linux/man/3-strftime/">strftime</a>(3). However, this option requires extra string processing for file paths and it&#8217;s bothersome if written in C language. </dd>
-<dt><i>&#8211;process-id-file=FILEPATH</i></dt>
+<dt><i>--process-id-file=FILEPATH</i></dt>
 <dd> This option is unsupported. In <a href="/docs/linux/man/1-aplay/">aplay</a>(1) implementation, the option has an effect to create a file for given value and write out process ID to it. This file allows users to get process ID and send any POSIX signal to aplay process. However, this idea has some troubles for file locking when multiple aplay processes run with the same file. </dd>
-<dt><i>-V, &#8211;vumeter=TYPE</i></dt>
+<dt><i>-V, --vumeter=TYPE</i></dt>
 <dd> This option is not supported at present. In <a href="/docs/linux/man/1-aplay/">aplay</a>(1) implementation, this option has an effect to occupy stdout with some terminal control characters and display vumeter for monaural and stereo channels. However, some problems lay; this feature is just for audio data frames with PCM format, this feature brings disorder of terminal after aborting, stdout is not available for pipeline. </dd>
-<dt><i>-i, &#8211;interactive</i></dt>
+<dt><i>-i, --interactive</i></dt>
 <dd> This option is not supported at present. In <a href="/docs/linux/man/1-aplay/">aplay</a>(1) implementation, this option has an effect to occupy stdin for key input and suspend/resume PCM substream according to pushed enter key. However, this feature requires an additional input handling in main loop and leave bothersome operation to maintain PCM substream. </dd>
-<dt><i>-m, &#8211;chmap=CH1,CH2,&#8230;</i></dt>
+<dt><i>-m, --chmap=CH1,CH2,&#8230;</i></dt>
 <dd> ALSA PCM core and control core doesn&#8217;t support this feature, therefore remapping should be done in userspace. This brings overhead to align audio data frames, especially for mmap operation. Furthermore, as of alsa-lib v1.1.8, some plugins don&#8217;t support this feature expectedly, thus this option is a lack of transparent operation. At present, this option is not supported yet not to confuse users. </dd>
 <dt><i>SIGTSTP, SIGCONT</i></dt>
 <dd> This performs suspend/resume of PCM substream. In <a href="/docs/linux/man/1-aplay/">aplay</a>(1) implementation, these operations bring XRUN state to the substream, and suspend/resume is done in interactive mode in the above. Some developers use the signal for recovery test from XRUN. At present, no alternative is supported for the test. </dd>
 <dt><i>SIGUSR1</i></dt>
-<dd> This is not supported. In <a href="/docs/linux/man/1-aplay/">aplay</a>(1) implementation, this signal is assigned to a handler to close a current file to store audio data frame and open a new file to continue processing. However, as well as <i>&#8211;max-file-time</i> option, this option should increase complexity of main loop of axfer. </dd>
+<dd> This is not supported. In <a href="/docs/linux/man/1-aplay/">aplay</a>(1) implementation, this signal is assigned to a handler to close a current file to store audio data frame and open a new file to continue processing. However, as well as <i>--max-file-time</i> option, this option should increase complexity of main loop of axfer. </dd>
 </dl>
 <h2>DESIGN</h2>
 <h3>Modular structure</h3>

@@ -47,7 +47,7 @@ description: "apt_preferences – Preference control file for APT"
 <dl>
 <dd>&bull; If two or more versions have the same priority, install the most recent one (that is, the one with the higher version number).</dd></dl>
 <dl>
-<dd>&bull; If two or more versions have the same priority and version number but either the packages differ in some of their metadata or the &#8211;reinstall option is given, install the uninstalled one.</dd></dl>
+<dd>&bull; If two or more versions have the same priority and version number but either the packages differ in some of their metadata or the --reinstall option is given, install the uninstalled one.</dd></dl>
 <p> In a typical situation, the installed version of a package (priority 100) is not as recent as one of the versions available from the sources listed in the <code><a href="/docs/linux/man/5-sources-list/">sources.list</a></code>(5) file (priority 500 or 990). Then the package will be upgraded when <code>apt-get install </code><i>some-package</i> or <code>apt-get upgrade</code> is executed. </p>
 <p> More rarely, the installed version of a package is <i>more</i> recent than any of the other available versions. The package will not be downgraded when <code>apt-get install </code><i>some-package</i> or <code>apt-get upgrade</code> is executed. </p>
 <p> Sometimes the installed version of a package is more recent than the version belonging to the target release, but not as recent as a version belonging to some other distribution. Such a package will indeed be upgraded when <code>apt-get install </code><i>some-package</i> or <code>apt-get upgrade</code> is executed, because at least <i>one</i> of the available versions has a higher priority than the installed version.</p>

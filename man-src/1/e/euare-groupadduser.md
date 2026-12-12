@@ -10,10 +10,10 @@ description: "euare-groupadduser – Add a user to a group"
 
 <p> euare-groupadduser &#8211; Add a user to a group</p>
 <h2>SYNOPSIS</h2>
-<p> euare-groupadduser <code>-u</code> USERNAME [&#8211;as-account ACCOUNT] [-U URL]</p>
+<p> euare-groupadduser <code>-u</code> USERNAME [--as-account ACCOUNT] [-U URL]</p>
 <dl>
-<dt>[&#8211;region USER [at] REGION] [-I KEY_ID] [-S KEY]</dt>
-<dd> [&#8211;security-token TOKEN] [&#8211;debug] [&#8211;debugger] [&#8211;version] [-h] GROUP</dd></dl>
+<dt>[--region USER [at] REGION] [-I KEY_ID] [-S KEY]</dt>
+<dd> [--security-token TOKEN] [--debug] [--debugger] [--version] [-h] GROUP</dd></dl>
 <h2>DESCRIPTION</h2>
 <p> Add a user to a group</p>
 <h3>positional arguments:</h3>

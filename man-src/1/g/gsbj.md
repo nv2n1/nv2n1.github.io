@@ -41,27 +41,27 @@ description: "gslp – Format and print text using ghostscript gsbj – Format a
 <dt>Switches added:</dt>
 <dl>
 <dl>
-<dt>&#8211;add-to-space &lt;units&gt;</dt>
+<dt>--add-to-space &lt;units&gt;</dt>
 <dd> add the given number of 1/72&quot; units to the width of each space (may be negative)</dd>
-<dt>&#8211;add-to-width &lt;units&gt;</dt>
+<dt>--add-to-width &lt;units&gt;</dt>
 <dd> add the given number of 1/72&quot; units to the width of each character (may be negative)</dd>
-<dt>&#8211;columns &lt;n&gt;</dt>
+<dt>--columns &lt;n&gt;</dt>
 <dd> print in &lt;n&gt; columns</dd>
-<dt>&#8211;detect</dt>
+<dt>--detect</dt>
 <dd> treat the file as PostScript if it starts with %!</dd>
-<dt>&#8211;first-page &lt;n&gt;</dt>
+<dt>--first-page &lt;n&gt;</dt>
 <dd> start printing at page &lt;n&gt;</dd>
-<dt>&#8211;kern &lt;file.afm&gt;</dt>
+<dt>--kern &lt;file.afm&gt;</dt>
 <dd> kern using information from the given .AFM file</dd>
-<dt>&#8211;last-page &lt;n&gt;</dt>
+<dt>--last-page &lt;n&gt;</dt>
 <dd> stop printing after page &lt;n&gt;</dd>
 <dt>&#8211;(heading|footing)-(left|center|right) &lt;string&gt;</dt>
 <dd> set the heading/footing fields; use -B first to clear</dd>
-<dt>&#8211;margin-(top|bottom|left|right) &lt;inches&gt;</dt>
+<dt>--margin-(top|bottom|left|right) &lt;inches&gt;</dt>
 <dd> set a margin</dd>
-<dt>&#8211;no-eject-(file|formfeed)</dt>
+<dt>--no-eject-(file|formfeed)</dt>
 <dd> end-of-file/FF only starts a new column, not a new sheet</dd>
-<dt>&#8211;spacing &lt;n&gt;</dt>
+<dt>--spacing &lt;n&gt;</dt>
 <dd> use double (n=2), triple (n=3), etc. spacing</dd></dl>
 </dl>
 <p> Also, the string %# in a heading or footing is replaced with the page #.</dl>

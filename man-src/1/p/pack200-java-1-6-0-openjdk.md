@@ -31,15 +31,15 @@ description: "pack200 – JAR Packing tool"
 <dl COMPACT>
 <dd>Produces a JAR file by packing the file <i>myarchive.jar</i> and unpacking it. The resulting file can be used as an input to the <i><a href="/docs/linux/man/1-jarsigner/">jarsigner</a>(1)</i> tool. </dd>
 <dl COMPACT>
-<dd><i>% pack200 &#8211;repack myarchive-packer.jar myarchive.jar</i> </dd>
-<p> <i>% pack200 &#8211;repack myarchive.jar</i> </p>
+<dd><i>% pack200 --repack myarchive-packer.jar myarchive.jar</i> </dd>
+<p> <i>% pack200 --repack myarchive.jar</i> </p>
 </dl>
 </dl>
 <p> <tt>-g --no-gzip</tt> </p>
 <dl COMPACT>
 <dd>Produces a <i>pack200</i> file. With this option a suitable compressor must be used, and the target system must use a corresponding decompresser. </dd>
 <dl COMPACT>
-<dd><i>% pack200 &#8211;no-gzip myarchive.pack myarchive.jar</i> </dd>
+<dd><i>% pack200 --no-gzip myarchive.pack myarchive.jar</i> </dd>
 </dl>
 </dl>
 <p> <tt>-G --strip-debug</tt> </p>
@@ -107,13 +107,13 @@ description: "pack200 – JAR Packing tool"
 <dl COMPACT>
 <dt>some-layout-string</dt>
 <dd>The layout language is defined in the JSR 200 specification.</dd></dl>
-<p> Example: <i>&#8211;class-attribute=SourceFile=RUH</i></p>
+<p> Example: <i>--class-attribute=SourceFile=RUH</i></p>
 <dl COMPACT>
 <dt>error</dt>
 <dd>Upon encountering this attribute, the pack200 operation will fail with a suitable explanation.</dd>
 <dt>strip</dt>
 <dd>Upon encountering this attribute, the attribute will be removed from the output. Note: removing VM-required attributes may cause Class Loader failures.</dd></dl>
-<p> Example: <i>&#8211;class-attribute=CompilationID=pass</i> will cause the class file containing this attribute to be passed through without further action by the packer. </p>
+<p> Example: <i>--class-attribute=CompilationID=pass</i> will cause the class file containing this attribute to be passed through without further action by the packer. </p>
 </dl>
 <p> <tt>-f</tt><i> </i><i>pack.properties</i> <code>--config-file=</code><i>pack.properties</i> </p>
 <dl COMPACT>

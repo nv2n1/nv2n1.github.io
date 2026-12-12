@@ -59,19 +59,19 @@ operon[--version][--help][-v | --verbose]&lt;command&gt;[&lt;argument&gt;...] op
 <dd> operon add artist &#8216;The Beatles&#8217; song1.ogg song2.ogg</dd></dl>
 <h3>remove</h3>
 <p> Remove all values from the tag <code>&lt;tag&gt;</code> that match either <code>&lt;value&gt;</code> or the regular expression <code>&lt;pattern&gt;</code> from all files. </p>
-<p> operon remove [-h] [&#8211;dry-run] &lt;tag&gt; (-e &lt;pattern&gt; | &lt;value&gt;) &lt;file&gt;&#8230;</p>
+<p> operon remove [-h] [--dry-run] &lt;tag&gt; (-e &lt;pattern&gt; | &lt;value&gt;) &lt;file&gt;&#8230;</p>
 <dl>
 <dt><code>-h</code>,<code> --help</code></dt>
 <dd> Display help and exit</dd>
 <dt><code>--dry-run</code></dt>
 <dd> Print the results without changing any files</dd>
-<dt><code>-e</code>,<i>&#8211;regexp</i><code>&nbsp;&lt;regexp&gt;</code></dt>
+<dt><code>-e</code>,<i>--regexp</i><code>&nbsp;&lt;regexp&gt;</code></dt>
 <dd> Remove all tag values that match the given regular expression</dd>
 <dt><code>Example:</code></dt>
 <dd> operon remove artist &#8216;The Beatles&#8217; song.ogg</dd></dl>
 <h3>set</h3>
 <p> Replace all values of the tag <code>&lt;tag&gt;</code> by <code>&lt;value&gt;</code> in all files. </p>
-<p> operon set [-h] [&#8211;dry-run] &lt;tag&gt; &lt;value&gt; &lt;file&gt;&#8230;</p>
+<p> operon set [-h] [--dry-run] &lt;tag&gt; &lt;value&gt; &lt;file&gt;&#8230;</p>
 <dl>
 <dt><code>-h</code>,<code> --help</code></dt>
 <dd> Display help and exit</dd>
@@ -80,8 +80,8 @@ operon[--version][--help][-v | --verbose]&lt;command&gt;[&lt;argument&gt;...] op
 <dt><code>Example:</code></dt>
 <dd> operon set artist &#8216;The Beatles&#8217; song.ogg</dd></dl>
 <h3>clear</h3>
-<p> Remove all tags that match <code>&lt;tag&gt;</code> or the regular expression <code>&lt;pattern&gt;</code> from all files. If <i>&#8211;all</i> is specified, all known tags will be removed. </p>
-<p> operon clear [-h] [&#8211;dry-run] (-a | -e &lt;pattern&gt; | &lt;tag&gt;) &lt;file&gt;&#8230;</p>
+<p> Remove all tags that match <code>&lt;tag&gt;</code> or the regular expression <code>&lt;pattern&gt;</code> from all files. If <i>--all</i> is specified, all known tags will be removed. </p>
+<p> operon clear [-h] [--dry-run] (-a | -e &lt;pattern&gt; | &lt;tag&gt;) &lt;file&gt;&#8230;</p>
 <dl>
 <dt><code>-h</code>,<code> --help</code></dt>
 <dd> Display help and exit</dd>
@@ -89,15 +89,15 @@ operon[--version][--help][-v | --verbose]&lt;command&gt;[&lt;argument&gt;...] op
 <dd> Print the results without changing any files</dd>
 <dt><code>-a</code>,<code> --all</code></dt>
 <dd> Remove all tags</dd>
-<dt><code>-e</code>,<i>&#8211;regexp</i><code>&nbsp;&lt;regexp&gt;</code></dt>
+<dt><code>-e</code>,<i>--regexp</i><code>&nbsp;&lt;regexp&gt;</code></dt>
 <dd> Remove all tags that match the given regular expression</dd>
 <dt><code>Example:</code></dt>
 <dd> operon clear -a song.ogg </dd>
 <p> operon clear -e &#8216;musicbrainz_.*&#8217; song.ogg </p>
 <p> operon clear date song.ogg</dl>
 <h3>copy</h3>
-<p> Copy all tags from the file <i>&lt;source&gt;</i> to <i>&lt;dest&gt;</i>. All tags in <code>&lt;dest&gt;</code> will be preserved. In case the destination format doesn&#8217;t support setting a tag from source, no tags will be copied. To ignore tags that aren&#8217;t supported by the destination format pass <i>&#8211;ignore-errors</i>. </p>
-<p> operon copy [-h] [&#8211;dry-run] [&#8211;ignore-errors] &lt;source&gt; &lt;dest&gt;</p>
+<p> Copy all tags from the file <i>&lt;source&gt;</i> to <i>&lt;dest&gt;</i>. All tags in <code>&lt;dest&gt;</code> will be preserved. In case the destination format doesn&#8217;t support setting a tag from source, no tags will be copied. To ignore tags that aren&#8217;t supported by the destination format pass <i>--ignore-errors</i>. </p>
+<p> operon copy [-h] [--dry-run] [--ignore-errors] &lt;source&gt; &lt;dest&gt;</p>
 <dl>
 <dt><code>-h</code>,<code> --help</code></dt>
 <dd> Display help and exit</dd>
@@ -149,14 +149,14 @@ operon[--version][--help][-v | --verbose]&lt;command&gt;[&lt;argument&gt;...] op
 <dl>
 <dt><code>-h</code>,<code> --help</code></dt>
 <dd> Display help and exit</dd>
-<dt><code>-p</code>,<i>&#8211;pattern</i><code>&nbsp;&lt;pattern&gt;</code></dt>
+<dt><code>-p</code>,<i>--pattern</i><code>&nbsp;&lt;pattern&gt;</code></dt>
 <dd> Use a custom pattern</dd>
 <dt><code>Example:</code></dt>
 <dd> operon print -p &quot;&lt;album&gt; &#8211; &lt;artist&gt;&quot; a.ogg</dd></dl>
 <h2>EDIT EMBEDDED IMAGES</h2>
 <h3>image-extract</h3>
 <p> Extract all embedded images to the current working directory or the specified destination directory. </p>
-<p> operon image-extract [-h] [&#8211;dry-run] [&#8211;primary] [-d &lt;destination&gt;] &lt;file&gt;&#8230;</p>
+<p> operon image-extract [-h] [--dry-run] [--primary] [-d &lt;destination&gt;] &lt;file&gt;&#8230;</p>
 <dl>
 <dt><code>-h</code>,<code> --help</code></dt>
 <dd> Display help and exit</dd>
@@ -164,7 +164,7 @@ operon[--version][--help][-v | --verbose]&lt;command&gt;[&lt;argument&gt;...] op
 <dd> Print the found images and resulting file paths but don&#8217;t save them</dd>
 <dt><code>--primary</code></dt>
 <dd> Only extract the primary images for each file</dd>
-<dt><code>-d</code>,<i>&#8211;destination</i><code>&nbsp;&lt;destination&gt;</code></dt>
+<dt><code>-d</code>,<i>--destination</i><code>&nbsp;&lt;destination&gt;</code></dt>
 <dd> Save all images to the specified destination</dd>
 <dt><code>Example:</code></dt>
 <dd> operon image-extract asong.mp3 anotherone.ogg</dd></dl>

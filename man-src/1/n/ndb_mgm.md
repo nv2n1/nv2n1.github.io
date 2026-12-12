@@ -35,7 +35,7 @@ shell&gt; <code>ndb_mgm ndb_mgmd.mysql.com 1186</code>
 <table BORDER>
 <tr VALIGN=top>
 <td> <code>Command-Line Format</code> </td>
-<td COLSPAN=2> &#8211;try-reconnect=#
+<td COLSPAN=2> --try-reconnect=#
 </td>
 </tr>
 <tr VALIGN=top>

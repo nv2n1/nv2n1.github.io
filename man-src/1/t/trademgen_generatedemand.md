@@ -10,7 +10,7 @@ description: "trademgen_generateDemand –"
 <p>trademgen_generateDemand &#8211; </p>
 <pre> Command-line utility for the C++ Simulated Travel Demand Generation Library</pre>
 <h2>Synopsis</h2>
-<p><code>trademgen_generateDemand</code> [&#8211;prefix] [-v|&#8211;version] [-h|&#8211;help] [-b|&#8211;builtin] [-i|&#8211;input &lt;path-to-input&gt;] [-l|&#8211;log &lt;path-to-output-log-file&gt;]</p>
+<p><code>trademgen_generateDemand</code> [--prefix] [-v|&#8211;version] [-h|&#8211;help] [-b|&#8211;builtin] [-i|&#8211;input &lt;path-to-input&gt;] [-l|&#8211;log &lt;path-to-output-log-file&gt;]</p>
 <h2>Description</h2>
 <p><i>trademgen_generateDemand</i> is a small program showing how to use the TraDemGen library. </p>
 <p> <i>trademgen_generateDemand</i> accepts the following options: </p>
@@ -32,7 +32,7 @@ description: "trademgen_generateDemand –"
 <p>&nbsp;Path&nbsp;(absolute or relative)&nbsp;of the&nbsp;(CSV)&nbsp;output file for the generated booking requests. </p>
 <p> <code>-l</code>, <code>--log</code> &lt;path-to-output-log-file&gt; </p>
 <p>&nbsp;Path&nbsp;(absolute or relative)&nbsp;of the output log file. </p>
-<p> See the output of the `trademgen_generateDemand &#8211;help&#8217; command for default options.</p>
+<p> See the output of the `trademgen_generateDemand --help&#8217; command for default options.</p>
 <h2>See Also</h2>
 <p><code><a href="/docs/linux/man/1-trademgen/">trademgen</a>(1)</code>, <code><a href="/docs/linux/man/1-trademgen_with_db/">trademgen_with_db</a>(1)</code>, <code><a href="/docs/linux/man/1-pytrademgen/">pytrademgen</a>(1)</code>, <code><a href="/docs/linux/man/1-trademgen-config/">trademgen-config</a></code>(1), <code><a href="/docs/linux/man/3-trademgen-library/">trademgen-library</a></code>(3)</p>
 <h2>Support</h2>

@@ -9,7 +9,7 @@ description: "sg_sync – send SCSI SYNCHRONIZE CACHE command"
 
 <p>sg_sync &#8211; send SCSI SYNCHRONIZE CACHE command</p>
 <h2>Synopsis</h2>
-<p><code>sg_sync</code> [<i>&#8211;16</i>] [<i>&#8211;count=COUNT</i>] [<i>&#8211;group=GN</i>] [<i>&#8211;help</i>] [<i>&#8211;immed</i>] [<i>&#8211;lba=LBA</i>] [<i>&#8211;sync-nv</i>] [<i>&#8211;timeout=SECS</i>] [<i>&#8211;verbose</i>] [<i>&#8211;version</i>] <i>DEVICE</i></p>
+<p><code>sg_sync</code> [<i>&#8211;16</i>] [<i>--count=COUNT</i>] [<i>--group=GN</i>] [<i>--help</i>] [<i>--immed</i>] [<i>--lba=LBA</i>] [<i>--sync-nv</i>] [<i>--timeout=SECS</i>] [<i>--verbose</i>] [<i>--version</i>] <i>DEVICE</i></p>
 <h2>Description</h2>
 <p>Send SYNCHRONIZE CACHE(10) or SYNCHRONIZE CACHE(16) command to <i>DEVICE</i>. These commands are defined for SCSI block devices (see SBC-3). If successful these commands make sure that any blocks whose latest versions are held in cache are written to (also termed as &quot;synchronized with&quot;) the medium. </p>
 <p> If the <i>LBA</i> and <i>COUNT</i> arguments are both zero (their defaults) then all blocks in the cache are synchronized. If <i>LBA</i> is greater than zero while <i>COUNT</i> is zero then blocks in the cache whose addresses are from and including <i>LBA</i> to the highest lba on the device are synchronized. If both <i>LBA</i> and <i>COUNT</i> are non zero then blocks in the cache whose addresses lie in the range <i>LBA</i> to <i>LBA</i>+<i>COUNT</i>-1 inclusive are synchronized with the medium.</p>
@@ -31,7 +31,7 @@ description: "sg_sync – send SCSI SYNCHRONIZE CACHE command"
 <dt><code>-s</code>, <code>--sync-nv</code></dt>
 <dd>synchronize the (volatile) cache with the non-volatile cache. Without this option (or if there is no non-volatile cache in the device) the synchronization is with the medium. The SYNC_NV bit was made obsolete in SBC-3 revision 35d.</dd>
 <dt><code>-t</code>, <code>--timeout</code>=<i>SECS</i></dt>
-<dd>where <i>SECS</i> is the number of seconds the OS allows the SYNCHRONIZE CACHE(16) to complete before it tries to cancel the command. Cancelling commands (typically with the task management function &quot;abort task&quot;) is best avoided. Note this option is only active together with the <i>&#8211;16</i> option. The default timeout is 60 seconds for both SYNCHRONIZE CACHE(10) and SYNCHRONIZE CACHE(16). Note that timeout issues can be avoided with the <i>&#8211;immed</i> option.</dd>
+<dd>where <i>SECS</i> is the number of seconds the OS allows the SYNCHRONIZE CACHE(16) to complete before it tries to cancel the command. Cancelling commands (typically with the task management function &quot;abort task&quot;) is best avoided. Note this option is only active together with the <i>&#8211;16</i> option. The default timeout is 60 seconds for both SYNCHRONIZE CACHE(10) and SYNCHRONIZE CACHE(16). Note that timeout issues can be avoided with the <i>--immed</i> option.</dd>
 <dt><code>-v</code>, <code>--verbose</code></dt>
 <dd>increase the level of verbosity, (i.e. debug output).</dd>
 <dt><code>-V</code>, <code>--version</code></dt>

@@ -23,7 +23,7 @@ description: "RunSimTest – Run a test over the IB management simulator"
 <dt>-c checker-file</dt>
 <dd>A tcl file defining when osm completed and what checks are requierd to validate it&#8217;s outputs. The procedure named &#8216;checker&#8217; is invoked by the test flow to start the checking flow. The default flow waits for OpenSM to complete setup the fabric and run ibdmchk.</dd>
 <dt>-o osm-path</dt>
-<dd>Full path to OpenSM (/usr/local/ofed/osm-sim/bin/opensm). NOTE OpenSM should be compiled with &#8211;with-osmv=sim to be able to connect to the simulator.</dd>
+<dd>Full path to OpenSM (/usr/local/ofed/osm-sim/bin/opensm). NOTE OpenSM should be compiled with --with-osmv=sim to be able to connect to the simulator.</dd>
 <dt>-n osm-node</dt>
 <dd>Topology file node name the SM runs on (default H-1/U1)</dd>
 <dt>-p port-num</dt>

@@ -50,7 +50,7 @@ Provide filter values&nbsp;(i.e.,&nbsp;&#8216;event=stop&#8217;) </p>
 Show all events created since timestamp </p>
 <p> <code>--until</code>=&quot;&quot;<br/>
 Stream events until this timestamp </p>
-<p> The &#8211;since and &#8211;until parameters can be Unix timestamps, date formatted timestamps, or Go duration strings (e.g. 10m, 1h30m) computed relative to the client machine&#8217;s time. If you do not provide the &#8211;since option, the command returns only new and/or live events. Supported formats for date formatted time stamps include RFC3339Nano, RFC3339, 2006-01-02T15:04:05, 2006-01-02T15:04:05.999999999, 2006-01-02Z07:00, and 2006-01-02. The local timezone on the client will be used if you do not provide either a Z or a +-00:00 timezone offset at the end of the timestamp. When providing Unix timestamps enter seconds[.nanoseconds], where seconds is the number of seconds that have elapsed since January 1, 1970 (midnight UTC/GMT), not counting leap seconds (aka Unix epoch or Unix time), and the optional .nanoseconds field is a fraction of a second no more than nine digits long. </p>
+<p> The --since and --until parameters can be Unix timestamps, date formatted timestamps, or Go duration strings (e.g. 10m, 1h30m) computed relative to the client machine&#8217;s time. If you do not provide the --since option, the command returns only new and/or live events. Supported formats for date formatted time stamps include RFC3339Nano, RFC3339, 2006-01-02T15:04:05, 2006-01-02T15:04:05.999999999, 2006-01-02Z07:00, and 2006-01-02. The local timezone on the client will be used if you do not provide either a Z or a +-00:00 timezone offset at the end of the timestamp. When providing Unix timestamps enter seconds[.nanoseconds], where seconds is the number of seconds that have elapsed since January 1, 1970 (midnight UTC/GMT), not counting leap seconds (aka Unix epoch or Unix time), and the optional .nanoseconds field is a fraction of a second no more than nine digits long. </p>
 <h2>EXAMPLES</h2>
 <h2>Listening for Docker events</h2>
 <p> After running docker events a container 786d698004576 is started and stopped (The container name has been shortened in the output below): </p>
@@ -91,6 +91,6 @@ Stream events until this timestamp </p>
 2015-05-12T15:54:03.999999999Z07:00  7805c1d35632: (from redis:2.8) stop
 </pre>
 </dd></dl>
-<p> If you do not provide the &#8211;since option, the command returns only new and/or live events. </p>
+<p> If you do not provide the --since option, the command returns only new and/or live events. </p>
 <h2>HISTORY</h2>
 <p> April 2014, Originally compiled by William Henry (whenry at redhat dot com) based on docker.com source material and internal work. June 2014, updated by Sven Dowideit &lt;SvenDowideit [at] home.org.au&gt; June 2015, updated by Brian Goff &lt;cpuguy83 [at] gmail.com&gt; October 2015, updated by Mike Brown &lt;mikebrow [at] gmail.com&gt; </p>

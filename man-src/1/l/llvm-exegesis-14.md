@@ -109,7 +109,7 @@ cluster_id,opcode_name,config,sched_class
 <dd> Specify the custom code snippet to measure. See example 2 for details. Either <i>opcode-index</i>, <i>opcode-name</i> or <i>snippets-file</i> must be set.</dd>
 <dt><code>-mode=[latency|uops|inverse_throughput|analysis]</code></dt>
 <dd> Specify the run mode. Note that some modes have additional requirements and options. </dd>
-<p> <i>latency</i> mode can be make use of either RDTSC or LBR. <i>latency[LBR]</i> is only available on X86 (at least <i>Skylake</i>). To run in <i>latency</i> mode, a positive value must be specified for <i>x86-lbr-sample-period</i> and <i>–repetition-mode=loop</i>. </p>
+<p> <i>latency</i> mode can be make use of either RDTSC or LBR. <i>latency[LBR]</i> is only available on X86 (at least <i>Skylake</i>). To run in <i>latency</i> mode, a positive value must be specified for <i>x86-lbr-sample-period</i> and <i>--repetition-mode=loop</i>. </p>
 <p> In <i>analysis</i> mode, you also need to specify at least one of the <i>-analysis-clusters-output-file=</i> and <i>-analysis-inconsistencies-output-file=</i>.</p>
 <dt><code>-x86-lbr-sample-period=&lt;nBranches/sample&gt;</code></dt>
 <dd> Specify the LBR sampling period &#8211; how many branches before we take a sample. When a positive value is specified for this option and when the mode is <i>latency</i>, we will use LBRs for measuring. On choosing the "right" sampling period, a small value is preferred, but throttling could occur if the sampling is too frequent. A prime number should be used to avoid consistently skipping certain blocks.</dd>

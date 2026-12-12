@@ -16,10 +16,10 @@ description: "stg-undo – Undo the last operation"
 <h2>DESCRIPTION</h2>
 <p> Reset the patch stack to the previous state. Consecutive invocations of &quot;stg undo&quot; will take you ever further into the past.</p>
 <h2>OPTIONS</h2>
-<p> -n N, &#8211;number N</p>
+<p> -n N, --number N</p>
 <dl>
 <dd> Undo the last N commands.</dd></dl>
-<p> &#8211;hard</p>
+<p> --hard</p>
 <dl>
 <dd> Discard changes in your index/worktree.</dd></dl>
 <h2>STGIT</h2>

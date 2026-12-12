@@ -45,7 +45,7 @@ description: "llvm-readelf – GNU-style LLVM Object Reader"
 <dt><code>--section-groups, -g</code></dt>
 <dd> Display section groups.</dd>
 <dt><code>--expand-relocs</code></dt>
-<dd> When used with <i>&#8211;relocations</i>, display each relocation in an expanded multi-line format.</dd>
+<dd> When used with <i>--relocations</i>, display each relocation in an expanded multi-line format.</dd>
 <dt><code>--file-header, -h</code></dt>
 <dd> Display file headers.</dd>
 <dt><code>--gnu-hash-table</code></dt>
@@ -55,7 +55,7 @@ description: "llvm-readelf – GNU-style LLVM Object Reader"
 <dt><code>--hash-table</code></dt>
 <dd> Display the hash table for dynamic symbols.</dd>
 <dt><code>--headers, -e</code></dt>
-<dd> Equivalent to setting: <i>&#8211;file-header</i>, <i>&#8211;program-headers</i>, and <i>&#8211;sections</i>.</dd>
+<dd> Equivalent to setting: <i>--file-header</i>, <i>--program-headers</i>, and <i>--sections</i>.</dd>
 <dt><code>--help</code></dt>
 <dd> Display a summary of command line options.</dd>
 <dt><code>--hex-dump=&lt;section[,section,&#8230;]&gt;, -x</code></dt>
@@ -67,7 +67,7 @@ description: "llvm-readelf – GNU-style LLVM Object Reader"
 <dt><code>--notes, -n</code></dt>
 <dd> Display all notes.</dd>
 <dt><code>--pretty-print</code></dt>
-<dd> When used with <i>&#8211;elf-output-style</i>, JSON output will be formatted in a more readable format.</dd>
+<dd> When used with <i>--elf-output-style</i>, JSON output will be formatted in a more readable format.</dd>
 <dt><code>--program-headers, --segments, -l</code></dt>
 <dd> Display the program headers.</dd>
 <dt><code>--raw-relr</code></dt>
@@ -77,15 +77,15 @@ description: "llvm-readelf – GNU-style LLVM Object Reader"
 <dt><code>--sections, --section-headers, -S</code></dt>
 <dd> Display all sections.</dd>
 <dt><code>--section-data</code></dt>
-<dd> When used with <i>&#8211;sections</i>, display section data for each section shown. This option has no effect for GNU style output.</dd>
+<dd> When used with <i>--sections</i>, display section data for each section shown. This option has no effect for GNU style output.</dd>
 <dt><code>--section-details, -t</code></dt>
-<dd> Display all section details. Used as an alternative to <i>&#8211;sections</i>.</dd>
+<dd> Display all section details. Used as an alternative to <i>--sections</i>.</dd>
 <dt><code>--section-mapping</code></dt>
 <dd> Display the section to segment mapping.</dd>
 <dt><code>--section-relocations</code></dt>
-<dd> When used with <i>&#8211;sections</i>, display relocations for each section shown. This option has no effect for GNU style output.</dd>
+<dd> When used with <i>--sections</i>, display relocations for each section shown. This option has no effect for GNU style output.</dd>
 <dt><code>--section-symbols</code></dt>
-<dd> When used with <i>&#8211;sections</i>, display symbols for each section shown. This option has no effect for GNU style output.</dd>
+<dd> When used with <i>--sections</i>, display symbols for each section shown. This option has no effect for GNU style output.</dd>
 <dt><code>--stackmap</code></dt>
 <dd> Display contents of the stackmap section.</dd>
 <dt><code>--stack-sizes</code></dt>

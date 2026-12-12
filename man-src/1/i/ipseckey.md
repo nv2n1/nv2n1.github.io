@@ -13,7 +13,7 @@ description: "ipseckey – Generate IPSECKEY records on libreswan IPsec servers"
 <p> ipseckey</p>
 <h2>DESCRIPTION</h2>
 <p> ipseckey generates RFC-4025 IPSECKEY DNS records based on the public key of the IPsec server. Supported IPsec software is libreswan and some versions of openswan (depending on its implementation of showhostkey). The record is displayed will have the label of the hostname. This can be manually changed. </p>
-<p> (TODO: allow specifying &#8211;hostname and allow &#8211;reverse for creating in-addr.arpa. entries)</p>
+<p> (TODO: allow specifying --hostname and allow --reverse for creating in-addr.arpa. entries)</p>
 <h2>OPTIONS</h2>
 <p> <code>-h / --help</code></p>
 <dl>

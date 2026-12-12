@@ -11,7 +11,7 @@ description: "dbus-send – Send a message to a message bus"
 <p> dbus-send &#8211; Send a message to a message bus </p>
 <h2>SYNOPSIS</h2>
 <dl>
-<dt> <code>dbus-send</code> [&#8211;system | &#8211;session | &#8211;bus=<i>ADDRESS</i> | &#8211;peer=<i>ADDRESS</i>] [&#8211;dest=<i>NAME</i>] [&#8211;print-reply&nbsp;[<i>=literal</i>]] [&#8211;reply-timeout=<i>MSEC</i>] [&#8211;type=<i>TYPE</i>] <i>OBJECT_PATH</i> <i>INTERFACE.MEMBER</i> [<i>CONTENTS</i>&#8230;]</dt>
+<dt> <code>dbus-send</code> [--system | --session | --bus=<i>ADDRESS</i> | --peer=<i>ADDRESS</i>] [--dest=<i>NAME</i>] [--print-reply&nbsp;[<i>=literal</i>]] [--reply-timeout=<i>MSEC</i>] [--type=<i>TYPE</i>] <i>OBJECT_PATH</i> <i>INTERFACE.MEMBER</i> [<i>CONTENTS</i>&#8230;]</dt>
 </dl>
 <h2>DESCRIPTION</h2>
 <dd>The <code>dbus-send</code> command is used to send a message to a D-Bus message bus. See m[blue]<code><a rel="nofollow" href="http://www.freedesktop.org/software/dbus/">http://www.freedesktop.org/software/dbus/</a></code>m[] for more information about the big picture. </dd>

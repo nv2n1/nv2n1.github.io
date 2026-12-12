@@ -52,7 +52,7 @@ pki[CLI options] client
 <p> To request a certificate: </p>
 <p> <code>pki -d &lt;security database location&gt; -c &lt;security database password&gt; client-cert-request [subject DN]</code> </p>
 <p> The subject DN requirement depends on the certificate profile being requested. Some profiles may require the user to provide a subject DN in a certain format. Some other profiles may generate their own subject DN. </p>
-<p> Certain profiles may also require additional authentication. To authenticate, a username and a password can be specified using the &#8211;username and &#8211;password options, respectively. If the subject DN is not specififed the CLI may use the username to generate a default subject DN &quot;UID=&lt;username&gt;&quot;. </p>
+<p> Certain profiles may also require additional authentication. To authenticate, a username and a password can be specified using the --username and --password options, respectively. If the subject DN is not specififed the CLI may use the username to generate a default subject DN &quot;UID=&lt;username&gt;&quot;. </p>
 <p> To import a certificate from a file into the security database: </p>
 <p> <code>pki -d &lt;security database location&gt; -c &lt;security database password&gt; client-cert-import &lt;nickname&gt; --cert &lt;path&gt;</code> </p>
 <p> To import a CA certificate from a file into the security database: </p>

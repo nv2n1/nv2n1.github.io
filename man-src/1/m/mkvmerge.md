@@ -116,19 +116,19 @@ description: "mkvmerge – Merge multimedia streams into a Matroska(TM) file"
 <dl>
 <dd> 1. Splitting by size. </dd>
 <p> Syntax: <code>--split</code>[size:]<i>d</i>[k|m|g] </p>
-<p> Examples: &#8211;split size:700m or &#8211;split 150000000 </p>
+<p> Examples: --split size:700m or --split 150000000 </p>
 <p> The parameter <i>d</i> may end with &#8216;k&#8217;, &#8216;m&#8217; or &#8216;g&#8217; to indicate that the size is in KB, MB or GB respectively. Otherwise a size in bytes is assumed. After the current output file has reached this size limit a new one will be started. </p>
 <p> The &#8216;size:&#8217; prefix may be omitted for compatibility reasons.</dl>
 <dl>
 <dd> 2. Splitting after a duration. </dd>
 <p> Syntax: <code>--split</code>[duration:]<i>HH:MM:SS.nnnnnnnnn</i>|<i>d</i>s </p>
-<p> Examples: &#8211;split duration:00:60:00.000 or &#8211;split 3600s </p>
+<p> Examples: --split duration:00:60:00.000 or --split 3600s </p>
 <p> The parameter must either have the form <i>HH:MM:SS.nnnnnnnnn</i> for specifying the duration in up to nano-second precision or be a number <i>d</i> followed by the letter &#8216;s&#8217; for the duration in seconds. <i>HH</i> is the number of hours, <i>MM</i> the number of minutes, <i>SS</i> the number of seconds and <i>nnnnnnnnn</i> the number of nanoseconds. Both the number of hours and the number of nanoseconds can be omitted. There can be up to nine digits after the decimal point. After the duration of the contents in the current output has reached this limit a new output file will be started. </p>
 <p> The &#8216;duration:&#8217; prefix may be omitted for compatibility reasons.</dl>
 <dl>
 <dd> 3. Splitting after specific timecodes. </dd>
 <p> Syntax: <code>--split</code>timecodes:<i>A</i>[,<i>B</i>[,<i>C</i>&#8230;]] </p>
-<p> Example: &#8211;split timecodes:00:45:00.000,01:20:00.250,6300s </p>
+<p> Example: --split timecodes:00:45:00.000,01:20:00.250,6300s </p>
 <p> The parameters <i>A</i>, <i>B</i>, <i>C</i> etc must all have the same format as the ones used for the duration (see above). The list of timecodes is separated by commas. After the input stream has reached the current split point&#8217;s timecode a new file is created. Then the next split point given in this list is used. </p>
 <p> The &#8216;timecodes:&#8217; prefix must not be omitted.</dl>
 <dl>
@@ -136,12 +136,12 @@ description: "mkvmerge – Merge multimedia streams into a Matroska(TM) file"
 <p> Syntax: <code>--split</code>parts:<i>start1</i>&#8211;<i>end1</i>[,[+]<i>start2</i>&#8211;<i>end2</i>[,[+]<i>start3</i>&#8211;<i>end3</i>&#8230;]] </p>
 <p> Examples: </p>
 <dl>
-<dd> 1. &#8211;split parts:00:01:20-00:02:45,00:05:50-00:10:30</dd></dl>
+<dd> 1. --split parts:00:01:20-00:02:45,00:05:50-00:10:30</dd></dl>
 <dl>
-<dd> 2. &#8211;split parts:00:01:20-00:02:45,+00:05:50-00:10:30</dd></dl>
+<dd> 2. --split parts:00:01:20-00:02:45,+00:05:50-00:10:30</dd></dl>
 <dl>
-<dd> 3. &#8211;split parts:-00:02:45,00:05:50-</dd></dl>
-<p> The parts mode tells <code><a href="/docs/linux/man/1-mkvmerge/">mkvmerge</a></code>(1) to keep certain ranges of timecodes while discarding others. The ranges to keep have to be listed after the parts: keyword and be separated by commas. A range itself consists of a start and an end timecode in the same format the other variations of <i>&#8211;split</i> accept (e.g. both 00:01:20 and 80s refer to the same timecode). </p>
+<dd> 3. --split parts:-00:02:45,00:05:50-</dd></dl>
+<p> The parts mode tells <code><a href="/docs/linux/man/1-mkvmerge/">mkvmerge</a></code>(1) to keep certain ranges of timecodes while discarding others. The ranges to keep have to be listed after the parts: keyword and be separated by commas. A range itself consists of a start and an end timecode in the same format the other variations of <i>--split</i> accept (e.g. both 00:01:20 and 80s refer to the same timecode). </p>
 <p> If a start timecode is left out then it defaults to the previous range&#8217;s end timecode. If there was no previous range then it defaults to the start of the file (see example 3). </p>
 <p> If an end timecode is left out then it defaults to the end of the source files which basically tells <code><a href="/docs/linux/man/1-mkvmerge/">mkvmerge</a></code>(1) to keep the rest (see example 3). </p>
 <p> Normally each range will be written to a new file. This can be changed so that consecutive ranges are written to the same file. For that the user has to prefix the start timecode with a +. This tells <code><a href="/docs/linux/man/1-mkvmerge/">mkvmerge</a></code>(1) not to create a new file and instead append the range to the same file the previous range was written to. Timecodes will be adjusted so that there will be no gap in the output file even if there was a gap in the two ranges in the input file. </p>
@@ -159,11 +159,11 @@ description: "mkvmerge – Merge multimedia streams into a Matroska(TM) file"
 <p> Syntax: <code>--split</code>parts-frames:<i>start1</i>&#8211;<i>end1</i>[,[+]<i>start2</i>&#8211;<i>end2</i>[,[+]<i>start3</i>&#8211;<i>end3</i>&#8230;]] </p>
 <p> Examples: </p>
 <dl>
-<dd> 1. &#8211;split parts-frames:137-258,548-1211</dd></dl>
+<dd> 1. --split parts-frames:137-258,548-1211</dd></dl>
 <dl>
-<dd> 2. &#8211;split parts-frames:733-912,+1592-2730</dd></dl>
+<dd> 2. --split parts-frames:733-912,+1592-2730</dd></dl>
 <dl>
-<dd> 3. &#8211;split parts-frames:-430,2512-</dd></dl>
+<dd> 3. --split parts-frames:-430,2512-</dd></dl>
 <p> The parts-frames mode tells <code><a href="/docs/linux/man/1-mkvmerge/">mkvmerge</a></code>(1) to keep certain ranges of frame/field numbers while discarding others. The ranges to keep have to be listed after the parts-frames: keyword and be separated by commas. A range itself consists of a start and an end frame/field number. Numbering starts at 1. </p>
 <p> If a start number is left out then it defaults to the previous range&#8217;s end number. If there was no previous range then it defaults to the start of the file (see example 3). </p>
 <p> If an end number is left out then it defaults to the end of the source files which basically tells <code><a href="/docs/linux/man/1-mkvmerge/">mkvmerge</a></code>(1) to keep the rest (see example 3). </p>
@@ -186,7 +186,7 @@ description: "mkvmerge – Merge multimedia streams into a Matroska(TM) file"
 <dl>
 <dd> 6. Splitting after specific frames/fields. </dd>
 <p> Syntax: <code>--split</code>frames:<i>A</i>[,<i>B</i>[,<i>C</i>&#8230;]] </p>
-<p> Example: &#8211;split frames:120,237,891 </p>
+<p> Example: --split frames:120,237,891 </p>
 <p> The parameters <i>A</i>, <i>B</i>, <i>C</i> etc must all be positive integers. Numbering starts at 1. The list of frame/field numbers is separated by commas. After the input stream has reached the current split point&#8217;s frame/field number a new file is created. Then the next split point given in this list is used. </p>
 <p> The &#8216;frames:&#8217; prefix must not be omitted. </p>
 <p> This mode considers only the first video track that is output. If no video track is output no splitting will occur. </p>
@@ -199,7 +199,7 @@ description: "mkvmerge – Merge multimedia streams into a Matroska(TM) file"
 <dl>
 <dd> 7. Splitting before specific chapters. </dd>
 <p> Syntax: <code>--split</code>chapters:all or <code>--split</code>chapters:<i>A</i>[,<i>B</i>[,<i>C</i>&#8230;]] </p>
-<p> Example: &#8211;split chapters:5,8 </p>
+<p> Example: --split chapters:5,8 </p>
 <p> The parameters <i>A</i>, <i>B</i>, <i>C</i> etc must all be positive integers. Numbering starts at 1. The list of chapter numbers is separated by commas. Splitting will occur right before the first key frame whose timecode is equal to or bigger than the start timecode for the chapters whose numbers are listed. A chapter starting at 0s is never considered for splitting and discarded silently. </p>
 <p> The keyword all can be used instead of listing all chapter numbers manually. </p>
 <p> The &#8216;chapters:&#8217; prefix must not be omitted. </p>
@@ -671,7 +671,7 @@ Track ID 1: audio (A_MPEG/L3)
 </pre>
 </dd></dl>
 <p> Do not confuse the track IDs that are assigned to the tracks that are placed in the output MKV file with the track IDs of the input files. Only the input file track IDs are used for options needing these values. </p>
-<p> Also note that each input file has its own set of track IDs. Therefore the track IDs for file &#8216;file1.ext&#8217; as reported by &#8216;mkvmerge &#8211;identify&#8217; do not change no matter how many other input files are there or in which position &#8216;file1.ext&#8217; is used. </p>
+<p> Also note that each input file has its own set of track IDs. Therefore the track IDs for file &#8216;file1.ext&#8217; as reported by &#8216;mkvmerge --identify&#8217; do not change no matter how many other input files are there or in which position &#8216;file1.ext&#8217; is used. </p>
 <p> Track IDs are assigned like this: </p>
 <dl>
 <dd> &bull; AVI files: The video track has the ID 0. The audio tracks get IDs in ascending order starting at 1.</dd></dl>

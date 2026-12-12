@@ -12,7 +12,7 @@ description: "httpie – CLI, cURL-like tool for humans"
 <h2>SYNOPSIS</h2>
 <dl>
 <dt><code>http</code></dt>
-<dd> [&#8211;json] [&#8211;form] [&#8211;pretty {all,colors,format,none}] [&#8211;style STYLE] [&#8211;print WHAT] [&#8211;verbose] [&#8211;headers] [&#8211;body] [&#8211;stream] [&#8211;output FILE] [&#8211;download] [&#8211;continue] [&#8211;session SESSION_NAME_OR_PATH | &#8211;session-read-only SESSION_NAME_OR_PATH] [&#8211;auth USER[:PASS]] [&#8211;auth-type {basic,digest}] [&#8211;proxy PROTOCOL:PROXY_URL] [&#8211;follow] [&#8211;verify VERIFY] [&#8211;cert CERT] [&#8211;cert-key CERT_KEY] [&#8211;timeout SECONDS] [&#8211;check-status] [&#8211;ignore-stdin] [&#8211;help] [&#8211;version] [&#8211;traceback] [&#8211;debug]<br/>
+<dd> [--json] [--form] [--pretty {all,colors,format,none}] [--style STYLE] [--print WHAT] [--verbose] [--headers] [--body] [--stream] [--output FILE] [--download] [--continue] [--session SESSION_NAME_OR_PATH | --session-read-only SESSION_NAME_OR_PATH] [--auth USER[:PASS]] [--auth-type {basic,digest}] [--proxy PROTOCOL:PROXY_URL] [--follow] [--verify VERIFY] [--cert CERT] [--cert-key CERT_KEY] [--timeout SECONDS] [--check-status] [--ignore-stdin] [--help] [--version] [--traceback] [--debug]<br/>
  [METHOD] <i>URL</i> [REQUEST_ITEM [REQUEST_ITEM &#8230;]] </dd>
 </dl>
 <h2>DESCRIPTION</h2>

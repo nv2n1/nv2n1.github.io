@@ -10,7 +10,7 @@ description: "kdeinit4 – KDE process launcher."
 <p>kdeinit4 &#8211; KDE process launcher.</p>
 <h2>Synopsis</h2>
 <dl>
-<dt> <code>kdeinit4</code> [&#8211;help] [[&#8211;no-fork] | [&#8211;no-kded] | [&#8211;suicide]] [[+programs] | [programs]]</dt></dl>
+<dt> <code>kdeinit4</code> [--help] [[--no-fork] | [--no-kded] | [--suicide]] [[+programs] | [programs]]</dt></dl>
 <h2>Description</h2>
 <dd>kdeinit4 is a process launcher somewhat similar to the famous <code>init</code> used for booting UNIX. It executes KDE programs and kdeinit loadable modules (KLMs) starting them more efficiently. </dd>
 <p> Using kdeinit4 to launch KDE applications makes starting a typical KDE application a couple times faster and reduces memory consumption by a substantial amount. </p>

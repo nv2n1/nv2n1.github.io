@@ -159,6 +159,6 @@ delete --recursive /Users/Me/Documents/Junk
 </dd></dl>
 </dl>
 <dl>
-<dd> $ wimlib-imagex update boot.wim 2 &#8211;check &lt; update_commands.txt</dd></dl>
+<dd> $ wimlib-imagex update boot.wim 2 --check &lt; update_commands.txt</dd></dl>
 <h2>SEE ALSO</h2>
 <p> <code><a href="/docs/linux/man/1-wimlib-imagex/">wimlib-imagex</a></code>(1) <code><a href="/docs/linux/man/1-wimlib-imagex-capture/">wimlib-imagex-capture</a></code>(1) <code><a href="/docs/linux/man/1-wimlib-imagex-info/">wimlib-imagex-info</a></code>(1) <code><a href="/docs/linux/man/1-wimlib-imagex-mountrw/">wimlib-imagex-mountrw</a></code>(1) <code><a href="/docs/linux/man/1-wimlib-imagex-optimize/">wimlib-imagex-optimize</a></code>(1) </p>

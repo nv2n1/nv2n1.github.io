@@ -12,9 +12,9 @@ description: "errno – look up errno names and descriptions"
 <h2>SYNOPSIS</h2>
 <dl>
 <dt> <code>errno</code> {<i>name-or-code</i>}</dt>
-<dt> <code>errno</code> [-ls] [&#8211;list]</dt>
-<dt> <code>errno</code> [-s] [&#8211;search] {<i>word</i>}</dt>
-<dt> <code>errno</code> [-S] [&#8211;search-all-locales] {<i>word</i>}</dt></dl>
+<dt> <code>errno</code> [-ls] [--list]</dt>
+<dt> <code>errno</code> [-s] [--search] {<i>word</i>}</dt>
+<dt> <code>errno</code> [-S] [--search-all-locales] {<i>word</i>}</dt></dl>
 <h2>DESCRIPTION</h2>
 <p> <code>errno</code></p>
 <dd>looks up errno macro names, errno codes, and the corresponding descriptions. For example, if given ENOENT on a Linux system, it prints out the code 2 and the description &quot;No such file or directory&quot;. If given the code 2, it prints ENOENT and the same description.</dd>

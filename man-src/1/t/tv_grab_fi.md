@@ -10,26 +10,26 @@ description: "tv_grab_fi – Grab TV listings for Finland"
 
 <p> tv_grab_fi &#8211; Grab TV listings for Finland </p>
 <h2>SYNOPSIS</h2>
-<p> tv_grab_fi [&#8211;cache &lt;FILE&gt;]<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[&#8211;config-file&nbsp;&lt;FILE&gt;]<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[&#8211;days&nbsp;&lt;N&gt;]<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[&#8211;gui&nbsp;[&lt;OPTION&gt;]]<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[&#8211;offset&nbsp;&lt;N&gt;]<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[&#8211;output&nbsp;&lt;FILE&gt;]<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[&#8211;quiet] </p>
-<p> tv_grab_fi &#8211;capabilities </p>
-<p> tv_grab_fi &#8211;configure<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[&#8211;cache&nbsp;&lt;FILE&gt;]<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[&#8211;config-file&nbsp;&lt;FILE&gt;]<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[&#8211;gui&nbsp;[&lt;OPTION&gt;]]<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[&#8211;quiet] </p>
-<p> tv_grab_fi &#8211;description </p>
-<p> tv_grab_fi &#8211;help|-h|-? </p>
-<p> tv_grab_fi &#8211;list-channels<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[&#8211;cache&nbsp;&lt;FILE&gt;]<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[&#8211;gui&nbsp;[&lt;OPTION&gt;]]<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[&#8211;quiet] </p>
-<p> tv_grab_fi &#8211;version</p>
+<p> tv_grab_fi [--cache &lt;FILE&gt;]<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[--config-file&nbsp;&lt;FILE&gt;]<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[--days&nbsp;&lt;N&gt;]<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[--gui&nbsp;[&lt;OPTION&gt;]]<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[--offset&nbsp;&lt;N&gt;]<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[--output&nbsp;&lt;FILE&gt;]<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[--quiet] </p>
+<p> tv_grab_fi --capabilities </p>
+<p> tv_grab_fi --configure<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[--cache&nbsp;&lt;FILE&gt;]<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[--config-file&nbsp;&lt;FILE&gt;]<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[--gui&nbsp;[&lt;OPTION&gt;]]<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[--quiet] </p>
+<p> tv_grab_fi --description </p>
+<p> tv_grab_fi --help|-h|-? </p>
+<p> tv_grab_fi --list-channels<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[--cache&nbsp;&lt;FILE&gt;]<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[--gui&nbsp;[&lt;OPTION&gt;]]<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[--quiet] </p>
+<p> tv_grab_fi --version</p>
 <h2>DESCRIPTION</h2>
 <p> Grab TV listings for several channels available in Finland. The data comes from various sources, e.g. <a rel="nofollow" href="http://www.telkku.com">www.telkku.com</a>. The grabber relies on parsing HTML, so it might stop working when the web page layout is changed. </p>
 <p> You need to run <tt>&quot;tv_grab_fi --configure&quot;</tt> first to create the channel configuration for your setup. Subsequently runs of <tt>&quot;tv_grab_fi&quot;</tt> will grab the latest data, process them and produce XML data on the standard output.</p>

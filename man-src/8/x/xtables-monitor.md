@@ -46,10 +46,10 @@ description: "xtables-monitor — show changes to rule set and trace-events"
 &nbsp;&nbsp;3 EVENT:&nbsp;#&nbsp;nft: ip filter FORWARD use 0 type filter hook forward prio 0 policy accept packets 0 bytes 0<br/>
 &nbsp;&nbsp;4 EVENT:&nbsp;#&nbsp;nft: ip filter OUTPUT use 0 type filter hook output prio 0 policy accept packets 0 bytes 0<br/>
 &nbsp;&nbsp;5 EVENT: -4 -t filter -N TCP<br/>
-&nbsp;&nbsp;6 EVENT: -4 -t filter -A TCP -s 192.168.0.0/16 -p tcp -m tcp &#8211;dport 22 -j ACCEPT<br/>
-&nbsp;&nbsp;7 EVENT: -4 -t filter -A TCP -p tcp -m multiport &#8211;dports 80,443 -j ACCEPT<br/>
+&nbsp;&nbsp;6 EVENT: -4 -t filter -A TCP -s 192.168.0.0/16 -p tcp -m tcp --dport 22 -j ACCEPT<br/>
+&nbsp;&nbsp;7 EVENT: -4 -t filter -A TCP -p tcp -m multiport --dports 80,443 -j ACCEPT<br/>
 &nbsp;&nbsp;8 EVENT: -4 -t filter -A INPUT -p tcp -j TCP<br/>
-&nbsp;&nbsp;9 EVENT: -4 -t filter -A INPUT -m conntrack &#8211;ctstate RELATED,ESTABLISHED -j ACCEPT<br/>
+&nbsp;&nbsp;9 EVENT: -4 -t filter -A INPUT -m conntrack --ctstate RELATED,ESTABLISHED -j ACCEPT<br/>
 &nbsp;10 NEWGEN: GENID=13904 PID=25167 NAME=iptables-nftables-restore</dd></dl>
 <p> This example shows event monitoring. Line one shows creation of a table (filter in this case), followed by three base hooks INPUT, FORWARD and OUTPUT. The iptables-nftables tools all create tables and base chains automatically when needed, so this is expected when a table was not yet initialized or when it is re-created from scratch by iptables-nftables-restore. Line five shows a new user-defined chain (TCP) being added, followed by addition a few rules. the last line shows that a new ruleset generation has become active, i.e., the rule set changes are now active. This also lists the process id and the programs name.</p>
 <h2>Limitations</h2>

@@ -51,13 +51,13 @@ description: "gst-package – create and install GNU Smalltalk .star package fil
 <dd> use the specified kernel directory</dd>
 <dt><code>-v</code>, <code>--verbose</code></dt>
 <dd> print extra information while processing</dd></dl>
-<h3>&#8211;install suboptions:</h3>
+<h3>--install suboptions:</h3>
 <dl>
 <dt><code>--test</code></dt>
 <dd> run unit tests after merging</dd>
 <dt><code>--load</code></dt>
 <dd> also load the Smalltalk files in the image</dd></dl>
-<h3>&#8211;list-files suboptions:</h3>
+<h3>--list-files suboptions:</h3>
 <dl>
 <dt><code>--load</code></dt>
 <dd> only list files that are filed in when loading</dd>
@@ -65,7 +65,7 @@ description: "gst-package – create and install GNU Smalltalk .star package fil
 <dd> with <code>--load</code>, also include unit test files</dd>
 <dt><code>--vpath</code></dt>
 <dd> Omit path to srcdir for files that are there</dd></dl>
-<h3>&#8211;dist suboptions:</h3>
+<h3>--dist suboptions:</h3>
 <dl>
 <dt><code>--all-files</code></dt>
 <dd> Process all files, not just non-built ones</dd>

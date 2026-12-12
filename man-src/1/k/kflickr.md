@@ -15,19 +15,19 @@ description: "kflickr – stand-alone flickr.com photo uploader for KDE"
 <p> <code>kflickr</code> Provides a GUI which may be used to modify photo attributes before sending loaded photo files to the users flickr.com photo stream. Allows editing of the most common attributes as well as sending photos directory to a specified photo stream associated with the users account.</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt>&#8211;help</dt>
+<dt>--help</dt>
 <dd> Display command line options.</dd>
-<dt>&#8211;help-qt</dt>
+<dt>--help-qt</dt>
 <dd> Display QT specific command line options.</dd>
-<dt>&#8211;help-kde</dt>
+<dt>--help-kde</dt>
 <dd> Display KDE specific command line options.</dd>
-<dt>&#8211;help-all</dt>
+<dt>--help-all</dt>
 <dd> Display help on all command line options.</dd>
-<dt>&#8211;author</dt>
+<dt>--author</dt>
 <dd> Display information on the application author.</dd>
 <dt>-v</dt>
 <dd> Display application version</dd>
-<dt>&#8211;license</dt>
+<dt>--license</dt>
 <dd> Display license information.</dd>
 <dt>URL(s)</dt>
 <dd> List of photos to load.</dd></dl>

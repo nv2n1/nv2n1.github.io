@@ -56,7 +56,7 @@ description: "thermald – start Linux thermal daemon"
 <dt><code>--test-mode</code></dt>
 <dd>Force use adaptive mode and exit if not supported, instead of restarting in non adaptive mode. This option is primarily for developers.</dd>
 <dt><code>--systemd</code></dt>
-<dd>Assume that thermald is started by systemd. This will prevent running as daemon irrespective of &#8211;no-daemon option.</dd>
+<dd>Assume that thermald is started by systemd. This will prevent running as daemon irrespective of --no-daemon option.</dd>
 <dt><code>--ignore-critical-trip</code></dt>
 <dd>If the configuration defined a critical temperature point, which is too low, this option will avoid shutting down the system on reaching this temperature limit.</dd></dl>
 <h2>See Also</h2>

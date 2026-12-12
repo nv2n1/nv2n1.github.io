@@ -26,7 +26,7 @@ description: "gfal-copy – Copy files"
 <dt><code>-C, --client-info</code></dt>
 <dd> provide custom client-side information</dd>
 <dt><code>-t, --timeout </code><i>TIMEOUT</i></dt>
-<dd> maximum time for the operation to terminate &#8211; default is 1800 seconds. This timeout is enforced by gfal2-util, so it applies to the overall operation. It should be greater or equal than &#8211;transfer-timeout.</dd>
+<dd> maximum time for the operation to terminate &#8211; default is 1800 seconds. This timeout is enforced by gfal2-util, so it applies to the overall operation. It should be greater or equal than --transfer-timeout.</dd>
 <dt><code>-E, --cert </code><i>CERT</i></dt>
 <dd> user certificate</dd>
 <dt><code>--key </code><i>KEY</i></dt>

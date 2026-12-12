@@ -27,9 +27,9 @@ description: "apol – SELinux policy analysis tool"
 <p> If a policy is not given on the command line then <code>apol</code> will begin with none loaded.</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt>-h, &#8211;help</dt>
+<dt>-h, --help</dt>
 <dd> Print help information and exit.</dd>
-<dt>-V, &#8211;version</dt>
+<dt>-V, --version</dt>
 <dd> Print version information and exit.</dd></dl>
 <h2>AUTHOR</h2>
 <p> This manual page was written by Jeremy A. Mowery &lt;jmowery [at] tresys.com&gt;.</p>

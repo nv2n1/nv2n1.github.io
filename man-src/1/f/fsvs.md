@@ -72,7 +72,7 @@ description: "FSVS – fast versioning tool"
 <h3>-V &#8212; show version</h3>
 <p> -V makes fsvs print the version and a copyright notice, and exit. </p>
 <h3>-d and -D &#8212; debugging</h3>
-<p> If fsvs was compiled using &#8211;enable-debug you can enable printing of debug messages (to STDOUT) with -d. Per default all messages are printed; if you&#8217;re only interested in a subset, you can use -D <i>start-of-function-name</i>. </p>
+<p> If fsvs was compiled using --enable-debug you can enable printing of debug messages (to STDOUT) with -d. Per default all messages are printed; if you&#8217;re only interested in a subset, you can use -D <i>start-of-function-name</i>. </p>
 <pre>
       fsvs -d -D waa_ status
 </pre>
@@ -418,7 +418,7 @@ fsvs checkout[path] URL[URLs...]
 <p> TODOs:</p>
 <dl>
 <dt>*</dt>
-<dd> &#8211;stop-on-copy</dd>
+<dd> --stop-on-copy</dd>
 <dt>*</dt>
 <dd> Show revision for <code>all</code> URLs associated with a working copy? In which order?</dd>
 <dt>*</dt>
@@ -451,7 +451,7 @@ fsvs checkout[path] URL[URLs...]
  fsvs prop-list [-v] PATH...
 </pre>
 <p> Lists the names of all properties for the given entry. With -v, the value is printed as well; special characters will be translated, to not mess with your terminal. </p>
-<p> If you need raw output, post a patch for &#8211;raw, or loop with <code>prop-get</code>. </p>
+<p> If you need raw output, post a patch for --raw, or loop with <code>prop-get</code>. </p>
 <h2>remote-status</h2>
 <pre>
  fsvs remote-status PATH [-r rev]
@@ -493,7 +493,7 @@ fsvs checkout[path] URL[URLs...]
 <dt>*</dt>
 <dd> and you cannot commit the old version with changes, as later changes will create conflicts in the repository.</dd></dl>
 <h3>Currently only known entries are handled.</h3>
-<p> If you need a switch (like &#8211;delete in <a href="/docs/linux/man/1-rsync/">rsync</a>(1) ) to remove unknown (new, not yet versioned) entries, to get the directory in the exact state it is in the repository, say so. </p>
+<p> If you need a switch (like --delete in <a href="/docs/linux/man/1-rsync/">rsync</a>(1) ) to remove unknown (new, not yet versioned) entries, to get the directory in the exact state it is in the repository, say so. </p>
 <h3>If a path is specified whose parent is missing, 
  \c</h3>
 <p> fsvs complains. We plan to provide a switch (probably -p), which would create (a sparse) tree up to this entry. </p>

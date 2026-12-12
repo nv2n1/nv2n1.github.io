@@ -16,7 +16,7 @@ description: "pilot-nredir – Accept connection and redirect via Network Hotsyn
 <h2>DESCRIPTION</h2>
 <p> This will bind your locally connected device to a network port, and redirect them through the network device to a listening server as specified in the LANSync Preferences panel on your Palm. </p>
 <h2>PILOT-NREDIR COMMAND</h2>
-<p> -n, &#8211;net </p>
+<p> -n, --net </p>
 <p> Redirect to the network port set in the LANSync Preferences panel on the Palm. </p>
 <h2>OPTIONS</h2>
 <p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<code>-n</code>,&nbsp;<code>--net</code><br/>

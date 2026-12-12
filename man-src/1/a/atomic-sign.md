@@ -44,7 +44,7 @@ atomic sign -d /tmp/signatures privateregistry.example.com
 </pre>
 </dd></dl>
 <p> Sign the busybox image with the identify of foo [at] bar.com with a user&#8217;s keyring </p>
-<p> sudo atomic sign &#8211;sign-by foo [at] bar.com &#8211;gnupghome=~/.gnupg privateregistry.example.com </p>
+<p> sudo atomic sign --sign-by foo [at] bar.com --gnupghome=~/.gnupg privateregistry.example.com </p>
 <h2>RELATED CONFIGURATION</h2>
 <p> The write (and read) location for signatures is defined in YAML-based configuration files in /etc/containers/registries.d/. When you sign an image, atomic will use those configuration files to determine where to write the signature based on the the name of the originating registry or a default storage value unless overriden with the -d option. For example, consider the following configuration file. </p>
 <p> docker:<br/>
@@ -56,7 +56,7 @@ atomic sign -d /tmp/signatures privateregistry.example.com
 &nbsp;sigstore-staging: file:///mnt/export/signatures<br/>
 &nbsp;sigstore:&nbsp; &lt;<a rel="nofollow" href="https://www.example.com/signatures/">https://www.example.com/signatures/</a>&gt; </p>
 <p> Now any image from the john repository will use the sigstore-staging location of means that signatures should be written to that location but read should occur from the http URL provided. </p>
-<p> The user&#8217;s keyring will be used during signing. When running as root user this may not be desired. Another keyring may be specified using environment variable GNUPGHOME, passed in via argument &#8211;gnupghome or set in configuration file atomic.conf. For example: </p>
+<p> The user&#8217;s keyring will be used during signing. When running as root user this may not be desired. Another keyring may be specified using environment variable GNUPGHOME, passed in via argument --gnupghome or set in configuration file atomic.conf. For example: </p>
 <p> gnupg_homedir: /home/USER/.gnupg </p>
 <h2>HISTORY</h2>
 <p> Initial revision by Brent Baude (bbaude at redhat dot com) August 2016 Updated by Brent Baude (bbaude at redhat dot com) September 2016 Updated by Aaron Weitekamp (aweiteka at redhat dot com) September 2016 </p>

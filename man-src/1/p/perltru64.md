@@ -58,6 +58,6 @@ cc : Warning : const - c.inc, line 2007 : In this statement, floating - point ov
 <p> you need to either recompile your Perl in Tru64 4.0D or upgrade your Tru64 4.0D to at least 4.0F: the <code>sockatmark()</code> system call was added in Tru64 4.0F, and the IO extension refers that symbol.</p>
 <h2>read_cur_obj_info: bad file magic number</h2>
 <p> You may be mixing the Tru64 cc/ar/ld with the GNU gcc/ar/ld. That may work, but sometimes it doesn&#8217;t (your gcc or GNU utils may have been compiled for an incompatible OS release). </p>
-<p> Try &#8216;which ld&#8217; and &#8216;which ld&#8217; (or try &#8216;ar &#8211;version&#8217; and &#8216;ld &#8211;version&#8217;, which work only for the GNU tools, and will announce themselves to be such), and adjust your PATH so that you are consistently using either the native tools or the GNU tools. After fixing your PATH, you should do &#8216;make distclean&#8217; and start all the way from running the Configure since you may have quite a confused situation.</p>
+<p> Try &#8216;which ld&#8217; and &#8216;which ld&#8217; (or try &#8216;ar --version&#8217; and &#8216;ld --version&#8217;, which work only for the GNU tools, and will announce themselves to be such), and adjust your PATH so that you are consistently using either the native tools or the GNU tools. After fixing your PATH, you should do &#8216;make distclean&#8217; and start all the way from running the Configure since you may have quite a confused situation.</p>
 <h2>AUTHOR</h2>
 <p> Jarkko Hietaniemi &lt;jhi [at] iki.fi&gt; </p>

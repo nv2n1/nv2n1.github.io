@@ -21,4 +21,4 @@ description: "pydoc3.8 – the Python documentation tool"
 <p> <code>pydoc3.8 -g</code> Pop up a graphical interface for finding and serving documentation. </p>
 <p> <code>pydoc3.8 -w</code> <i>name [&#8230;]</i> Write out the HTML documentation for a module to a file in the current directory. If <i>name</i> contains a &#8216;/&#8217;, it is treated as a filename; if it names a directory, documentation is written for all the contents.</p>
 <h2>Author</h2>
-<p>Moshe Zadka, based on &quot;pydoc &#8211;help&quot;</p>
+<p>Moshe Zadka, based on &quot;pydoc --help&quot;</p>

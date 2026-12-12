@@ -48,7 +48,7 @@ description: "vhostmd – A metrics gathering daemon."
 &lt;/metric&gt;<br/>
 &lt;metric type=&quot;string&quot;&nbsp;context=&quot;host&quot;&gt;<br/>
 &nbsp;&nbsp;&lt;name&gt;VirtualizationVendor&lt;/name&gt;<br/>
-&nbsp;&nbsp;&lt;action&gt;/bin/rpm -q &#8211;info xen | grep Vendor: |<br/>
+&nbsp;&nbsp;&lt;action&gt;/bin/rpm -q --info xen | grep Vendor: |<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;awk&nbsp;&#8216;{print substr($0, index($0,$5))&nbsp;}'&lt;/action&gt;<br/>
 &lt;/metric&gt;<br/>
 &lt;metric type=&quot;uint32&quot;&nbsp;context=&quot;host&quot;&gt;<br/>

@@ -40,7 +40,7 @@ description: "upsd – UPS information server"
 <p> You must coordinate this with your drivers, as upsd must be able to find the state path within <i>directory</i>. See <code><a href="/docs/linux/man/8-upsdrvctl/">upsdrvctl</a></code>(8) and <code><a href="/docs/linux/man/8-nutupsdrv/">nutupsdrv</a></code>(8).</dl>
 <p> <code>-u</code> <i>user</i></p>
 <dl>
-<dd>Switch to user <i>user</i> after startup if started as root. This overrides whatever you may have compiled in with configure &#8211;with-user.</dd></dl>
+<dd>Switch to user <i>user</i> after startup if started as root. This overrides whatever you may have compiled in with configure --with-user.</dd></dl>
 <p> <code>-V</code></p>
 <dl>
 <dd>Display the version of the program.</dd></dl>

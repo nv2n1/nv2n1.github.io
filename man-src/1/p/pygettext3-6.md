@@ -66,4 +66,4 @@ description: "pygettext – Python equivalent of"
 <p>pygettext attempts to be option and feature compatible with GNU xgettext where ever possible. However some options are still missing or are not fully implemented. Also, xgettext&#8217;s use of command line switches with option arguments is broken, and in these cases, pygettext just defines additional switches.</p>
 <h2>Author</h2>
 <p>pygettext is written by Barry Warsaw &lt;barry [at] zope.com&gt;. </p>
-<p> Joonas Paalasmaa &lt;joonas.paalasmaa [at] iki.fi&gt; put this manual page together based on &quot;pygettext &#8211;help&quot;.</p>
+<p> Joonas Paalasmaa &lt;joonas.paalasmaa [at] iki.fi&gt; put this manual page together based on &quot;pygettext --help&quot;.</p>

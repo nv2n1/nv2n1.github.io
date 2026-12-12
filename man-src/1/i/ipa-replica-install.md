@@ -24,7 +24,7 @@ description: "ipa-replica-install – Create an IPA replica"
 <p> To create a replica in a domain at domain level 1, you don&#8217;t have to provide a replica file, the machine only needs to be enrolled in the FreeIPA domain first. This process of turning the IPA client into a replica is also referred to as replica promotion. </p>
 <p> If you&#8217;re starting with an existing IPA client, simply run ipa-replica-install to have it promoted into a replica. </p>
 <p> To promote a blank machine into a replica, you have two options, you can either run ipa-client-install in a separate step, or pass the enrollment related options to the ipa-replica-install (see DOMAIN LEVEL 1 CLIENT ENROLLMENT OPTIONS). In the latter case, ipa-replica-install will join the machine to the IPA realm automatically and will proceed with the promotion step. </p>
-<p> If the installation fails you may need to run ipa-server-install &#8211;uninstall and ipa-client-install before running ipa-replica-install again. </p>
+<p> If the installation fails you may need to run ipa-server-install --uninstall and ipa-client-install before running ipa-replica-install again. </p>
 <p> The installation will fail if the host you are installing the replica on exists as a host in IPA or an existing replication agreement exists (for example, from a previously failed installation). </p>
 <p> A replica should only be installed on the same or higher version of IPA on the remote system.</p>
 <h2>OPTIONS</h2>
@@ -37,7 +37,7 @@ description: "ipa-replica-install – Create an IPA replica"
 </dl>
 <h3>DOMAIN LEVEL 1 CLIENT ENROLLMENT OPTIONS</h3>
 <p> To install client and promote it to replica using a host keytab or One Time Password, the host needs to be a member of ipaservers group. This requires to create a host entry and add it to the host group prior replica installation. </p>
-<p> &#8211;server, &#8211;domain, &#8211;realm options are autodiscovered via DNS records by default. </p>
+<p> --server, --domain, --realm options are autodiscovered via DNS records by default. </p>
 <dl>
 <dt><code>-p</code> <i>PASSWORD</i>, <code>--password</code>=<i>PASSWORD</i></dt>
 <dd> One Time Password for joining a machine to the IPA realm.</dd>
@@ -62,7 +62,7 @@ description: "ipa-replica-install – Create an IPA replica"
 <h3>BASIC OPTIONS</h3>
 <dl>
 <dt><code>--ip-address</code>=<i>IP_ADDRESS</i></dt>
-<dd> The IP address of this server. If this address does not match the address the host resolves to and &#8211;setup-dns is not selected the installation will fail. If the server hostname is not resolvable, a record for the hostname and IP_ADDRESS is added to /etc/hosts. This this option can be used multiple times to specify more IP addresses of the server (e.g. multihomed and/or dualstacked server).</dd>
+<dd> The IP address of this server. If this address does not match the address the host resolves to and --setup-dns is not selected the installation will fail. If the server hostname is not resolvable, a record for the hostname and IP_ADDRESS is added to /etc/hosts. This this option can be used multiple times to specify more IP addresses of the server (e.g. multihomed and/or dualstacked server).</dd>
 <dt><code>--mkhomedir</code></dt>
 <dd> Create home directories for users on their first login</dd>
 <dt><code>-N</code>, <code>--no-ntp</code></dt>

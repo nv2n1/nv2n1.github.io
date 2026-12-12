@@ -30,10 +30,10 @@ description: "cpufreq-set – A small tool which allows to modify cpufreq settin
 <dt><code>-h</code> <code>--help</code></dt>
 <dd> Prints out the help screen.</dd></dl>
 <h2>REMARKS</h2>
-<p> Omitting the -c or &#8211;cpu argument is equivalent to setting it to zero. </p>
-<p> The -f FREQ, &#8211;freq FREQ parameter cannot be combined with any other parameter except the -c CPU, &#8211;cpu CPU parameter. </p>
+<p> Omitting the -c or --cpu argument is equivalent to setting it to zero. </p>
+<p> The -f FREQ, --freq FREQ parameter cannot be combined with any other parameter except the -c CPU, --cpu CPU parameter. </p>
 <p> FREQuencies can be passed in Hz, kHz (default), MHz, GHz, or THz by postfixing the value with the wanted unit name, without any space (frequency in kHz =^ Hz * 0.001 =^ MHz * 1000 =^ GHz * 1000000). </p>
-<p> On Linux kernels up to 2.6.29, the -r or &#8211;related parameter is ignored.</p>
+<p> On Linux kernels up to 2.6.29, the -r or --related parameter is ignored.</p>
 <h2>FILES</h2>
 <pre>
 <i>/sys/devices/system/cpu/cpu*/cpufreq/</i>  

@@ -12,12 +12,12 @@ description: "bt-adapter – a bluetooth adapter manager"
 <h2>SYNOPSIS</h2>
 <p> bt-adapter [OPTION&#8230;] </p>
 <p> Help Options:<br/>
-&nbsp;&nbsp;-h, &#8211;help </p>
+&nbsp;&nbsp;-h, --help </p>
 <p> Application Options:<br/>
-&nbsp;&nbsp;-l, &#8211;list<br/>
-&nbsp;&nbsp;-a, &#8211;adapter=&lt;name|mac&gt;<br/>
-&nbsp;&nbsp;-i, &#8211;info<br/>
-&nbsp;&nbsp;-d, &#8211;discover<br/>
+&nbsp;&nbsp;-l, --list<br/>
+&nbsp;&nbsp;-a, --adapter=&lt;name|mac&gt;<br/>
+&nbsp;&nbsp;-i, --info<br/>
+&nbsp;&nbsp;-d, --discover<br/>
 &nbsp;&nbsp;&#8211;set&nbsp;&lt;property&gt;&nbsp;&lt;value&gt;</p>
 <h2>DESCRIPTION</h2>
 <p> This utility is used to manage Bluetooth adapters. You can list all available adapters, show information about adapter, change adapter properties or discover remote devices.</p>

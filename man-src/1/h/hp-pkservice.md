@@ -16,19 +16,19 @@ description: "hp-pkservice – Policy Kit Service"
 <h2>MODE</h2>
 <dl>
 <dt>Run in interactive mode:</dt>
-<dd> -i or &#8211;interactive</dd></dl>
+<dd> -i or --interactive</dd></dl>
 <h2>OPTIONS</h2>
 <dl>
 <dt>Set the logging level:</dt>
-<dd> -l&lt;level&gt; or &#8211;logging=&lt;level&gt; &lt;level&gt;: none, info*, error, warn, debug (*default)</dd>
+<dd> -l&lt;level&gt; or --logging=&lt;level&gt; &lt;level&gt;: none, info*, error, warn, debug (*default)</dd>
 <dt>Run in debug mode:</dt>
 <dd> -g (same as option: -ldebug)</dd>
 <dt>This help information:</dt>
-<dd> -h or &#8211;help</dd></dl>
+<dd> -h or --help</dd></dl>
 <h2>OPTIONS (GENERAL)</h2>
 <dl>
 <dt>PolicyKit version:</dt>
-<dd> -v&lt;version&gt; or &#8211;version=&lt;version&gt;</dd></dl>
+<dd> -v&lt;version&gt; or --version=&lt;version&gt;</dd></dl>
 <h2>AUTHOR</h2>
 <p> HPLIP (HP Linux Imaging and Printing) is an HP developed solution for printing, scanning, and faxing with HP inkjet and laser based printers in Linux.</p>
 <h2>REPORTING BUGS</h2>

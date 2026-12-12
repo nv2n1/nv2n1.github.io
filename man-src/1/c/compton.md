@@ -194,7 +194,7 @@ description: "compton – a compositor for X11"
 WIDTH,HEIGHT,ELE1,ELE2,ELE3,ELE4,ELE5...
 </pre>
 </dd></dl>
-<p> The element in the center must not be included, it will be forever 1.0 or changing based on opacity, depending on whether you have &#8211;blur-background-fixed. Yet the automatic adjustment of blur factor may not work well with a custom blur kernel. </p>
+<p> The element in the center must not be included, it will be forever 1.0 or changing based on opacity, depending on whether you have --blur-background-fixed. Yet the automatic adjustment of blur factor may not work well with a custom blur kernel. </p>
 <p> A 7&#215;7 Guassian blur kernel (sigma = 0.84089642) looks like: </p>
 <dl>
 <dd>
@@ -208,7 +208,7 @@ WIDTH,HEIGHT,ELE1,ELE2,ELE3,ELE4,ELE5...
 <dd> Exclude conditions for background blur.</dd></dl>
 <p> <code>--resize-damage</code> <i>INTEGER</i></p>
 <dl>
-<dd> Resize damaged region by a specific number of pixels. A positive value enlarges it while a negative one shrinks it. If the value is positive, those additional pixels will not be actually painted to screen, only used in blur calculation, and such. (Due to technical limitations, with <code>--dbe</code> or <code>--glx-swap-method</code>, those pixels will still be incorrectly painted to screen.) Primarily used to fix the line corruption issues of blur, in which case you should use the blur radius value here (e.g. with a 3&#215;3 kernel, you should use <code>--resize-damage</code> 1, with a 5&#215;5 one you use <code>--resize-damage</code> 2, and so on). May or may not work with &#8211;glx-no-stencil. Shrinking doesn&#8217;t function correctly.</dd></dl>
+<dd> Resize damaged region by a specific number of pixels. A positive value enlarges it while a negative one shrinks it. If the value is positive, those additional pixels will not be actually painted to screen, only used in blur calculation, and such. (Due to technical limitations, with <code>--dbe</code> or <code>--glx-swap-method</code>, those pixels will still be incorrectly painted to screen.) Primarily used to fix the line corruption issues of blur, in which case you should use the blur radius value here (e.g. with a 3&#215;3 kernel, you should use <code>--resize-damage</code> 1, with a 5&#215;5 one you use <code>--resize-damage</code> 2, and so on). May or may not work with --glx-no-stencil. Shrinking doesn&#8217;t function correctly.</dd></dl>
 <p> <code>--invert-color-include</code> <i>CONDITION</i></p>
 <dl>
 <dd> Specify a list of conditions of windows that should be painted with inverted color. Resource-hogging, and is not well tested.</dd></dl>
@@ -217,7 +217,7 @@ WIDTH,HEIGHT,ELE1,ELE2,ELE3,ELE4,ELE5...
 <dd> Specify a list of opacity rules, in the format PERCENT:PATTERN, like 50:name *= &quot;Firefox&quot;. compton-trans is recommended over this. Note we do not distinguish 100% and unset, and we don&#8217;t make any guarantee about possible conflicts with other programs that set <i>_NET_WM_WINDOW_OPACITY</i> on frame or client windows.</dd></dl>
 <p> <code>--shadow-exclude-reg</code> <i>GEOMETRY</i></p>
 <dl>
-<dd> Specify a X geometry that describes the region in which shadow should not be painted in, such as a dock window region. Use &#8211;shadow-exclude-reg x10+0-0, for example, if the 10 pixels on the bottom of the screen should not have shadows painted on.</dd></dl>
+<dd> Specify a X geometry that describes the region in which shadow should not be painted in, such as a dock window region. Use --shadow-exclude-reg x10+0-0, for example, if the 10 pixels on the bottom of the screen should not have shadows painted on.</dd></dl>
 <p> <code>--backend</code> <i>BACKEND</i></p>
 <dl>
 <dd> Specify the backend to use: xrender or glx. GLX (OpenGL) backend generally has much superior performance as far as you have a graphic card/chip and driver.</dd></dl>
@@ -226,7 +226,7 @@ WIDTH,HEIGHT,ELE1,ELE2,ELE3,ELE4,ELE5...
 <dd> GLX backend: Avoid using stencil buffer, useful if you don&#8217;t have a stencil buffer. Might cause incorrect opacity when rendering transparent content (but never practically happened) and may not work with <code>--blur-background</code>. My tests show a 15% performance boost. Recommended.</dd></dl>
 <p> <code>--glx-copy-from-front</code></p>
 <dl>
-<dd> GLX backend: Copy unmodified regions from front buffer instead of redrawing them all. My tests with nvidia-drivers show a 10% decrease in performance when the whole screen is modified, but a 20% increase when only 1/4 is. My tests on nouveau show terrible slowdown. Useful with &#8211;glx-swap-method, as well.</dd></dl>
+<dd> GLX backend: Copy unmodified regions from front buffer instead of redrawing them all. My tests with nvidia-drivers show a 10% decrease in performance when the whole screen is modified, but a 20% increase when only 1/4 is. My tests on nouveau show terrible slowdown. Useful with --glx-swap-method, as well.</dd></dl>
 <p> <code>--glx-use-copysubbuffermesa</code></p>
 <dl>
 <dd> GLX backend: Use <i>MESA_copy_sub_buffer</i> to do partial screen update. My tests on nouveau shows a 200% performance boost when only 1/4 of the screen is updated. May break VSync and is not available on some drivers. Overrides <code>--glx-copy-from-front</code>.</dd></dl>
@@ -235,7 +235,7 @@ WIDTH,HEIGHT,ELE1,ELE2,ELE3,ELE4,ELE5...
 <dd> GLX backend: Avoid rebinding pixmap on window damage. Probably could improve performance on rapid window content changes, but is known to break things on some drivers (LLVMpipe). Recommended if it works.</dd></dl>
 <p> <code>--glx-swap-method</code> undefined/exchange/copy/3/4/5/6/buffer-age</p>
 <dl>
-<dd> GLX backend: GLX buffer swap method we assume. Could be undefined (0), copy (1), exchange (2), 3-6, or buffer-age (-1). undefined is the slowest and the safest, and the default value. copy is fastest, but may fail on some drivers, 2-6 are gradually slower but safer (6 is still faster than 0). Usually, double buffer means 2, triple buffer means 3. buffer-age means auto-detect using <i>GLX_EXT_buffer_age</i>, supported by some drivers. Useless with <code>--glx-use-copysubbuffermesa</code>. Partially breaks &#8211;resize-damage. Defaults to undefined.</dd></dl>
+<dd> GLX backend: GLX buffer swap method we assume. Could be undefined (0), copy (1), exchange (2), 3-6, or buffer-age (-1). undefined is the slowest and the safest, and the default value. copy is fastest, but may fail on some drivers, 2-6 are gradually slower but safer (6 is still faster than 0). Usually, double buffer means 2, triple buffer means 3. buffer-age means auto-detect using <i>GLX_EXT_buffer_age</i>, supported by some drivers. Useless with <code>--glx-use-copysubbuffermesa</code>. Partially breaks --resize-damage. Defaults to undefined.</dd></dl>
 <p> <code>--glx-use-gpushader4</code></p>
 <dl>
 <dd> GLX backend: Use <i>GL_EXT_gpu_shader4</i> for some optimization on blur GLSL code. My tests on GTX 670 show no noticeable effect.</dd></dl>

@@ -35,9 +35,9 @@ description: "vcd2lxt2 – Converts VCD files to LXT2 files"
 <h2>EXAMPLES</h2>
 <p> Note that you should specify dumpfile.vcd directly or use &quot;-&quot; for stdin.</p>
 <dl>
-<dt>vcd2lxt dumpfile.vcd dumpfile.lxt &#8211;depth 9 &#8211;break 1073741824</dt>
+<dt>vcd2lxt dumpfile.vcd dumpfile.lxt --depth 9 --break 1073741824</dt>
 <dd> This sets the compression level to 9 and sets the break size to 1GB.</dd>
-<dt>vcd2lxt dumpfile.vcd dumpfile.lxt &#8211;depth 9 &#8211;maxgranule 256</dt>
+<dt>vcd2lxt dumpfile.vcd dumpfile.lxt --depth 9 --maxgranule 256</dt>
 <dd> Allows more granules per section which allows for greater compression.</dd></dl>
 <h2>LIMITATIONS</h2>
 <p> <i>vcd2lxt2</i> does not store glitches as these are coalesced together into one value change during the writing of the LXT2 file. </p>

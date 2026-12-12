@@ -50,43 +50,43 @@ git push[--all | --mirror | --tags][--follow - tags][--atomic][-n | --dry - run]
 <p> Pushing an empty &lt;src&gt; allows you to delete the &lt;dst&gt; ref from the remote repository. Deletions are always accepted without a leading <code>+</code> in the refspec (or <code>--force</code>), except when forbidden by configuration or hooks. See <code>receive.denyDeletes</code> in <code><a href="/docs/linux/man/1-git-config/">git-config</a></code>(1) and <code>pre-receive</code> and <code>update</code> in <code><a href="/docs/linux/man/5-githooks/">githooks</a></code>(5). </p>
 <p> The special refspec <code>:</code> (or <code>+:</code> to allow non-fast-forward updates) directs Git to push &quot;matching&quot; branches: for every branch that exists on the local side, the remote side is updated if a branch of the same name already exists on the remote side. </p>
 <p> <code>tag &lt;tag&gt;</code> means the same as <code>refs/tags/&lt;tag&gt;:refs/tags/&lt;tag&gt;</code>.</dl>
-<p> &#8211;all</p>
+<p> --all</p>
 <dl>
 <dd> Push all branches (i.e. refs under <code>refs/heads/</code>); cannot be used with other &lt;refspec&gt;.</dd></dl>
-<p> &#8211;prune</p>
+<p> --prune</p>
 <dl>
 <dd> Remove remote branches that don&#8217;t have a local counterpart. For example a remote branch <code>tmp</code> will be removed if a local branch with the same name doesn&#8217;t exist any more. This also respects refspecs, e.g. <code>git push --prune remote refs/heads/*:refs/tmp/*</code> would make sure that remote <code>refs/tmp/foo</code> will be removed if <code>refs/heads/foo</code> doesn&#8217;t exist.</dd></dl>
-<p> &#8211;mirror</p>
+<p> --mirror</p>
 <dl>
 <dd> Instead of naming each ref to push, specifies that all refs under <code>refs/</code> (which includes but is not limited to <code>refs/heads/</code>, <code>refs/remotes/</code>, and <code>refs/tags/</code>) be mirrored to the remote repository. Newly created local refs will be pushed to the remote end, locally updated refs will be force updated on the remote end, and deleted refs will be removed from the remote end. This is the default if the configuration option <code>remote.&lt;remote&gt;.mirror</code> is set.</dd></dl>
-<p> -n, &#8211;dry-run</p>
+<p> -n, --dry-run</p>
 <dl>
 <dd> Do everything except actually send the updates.</dd></dl>
-<p> &#8211;porcelain</p>
+<p> --porcelain</p>
 <dl>
 <dd> Produce machine-readable output. The output status line for each ref will be tab-separated and sent to stdout instead of stderr. The full symbolic names of the refs will be given.</dd></dl>
-<p> -d, &#8211;delete</p>
+<p> -d, --delete</p>
 <dl>
 <dd> All listed refs are deleted from the remote repository. This is the same as prefixing all refs with a colon.</dd></dl>
-<p> &#8211;tags</p>
+<p> --tags</p>
 <dl>
 <dd> All refs under <code>refs/tags</code> are pushed, in addition to refspecs explicitly listed on the command line.</dd></dl>
-<p> &#8211;follow-tags</p>
+<p> --follow-tags</p>
 <dl>
 <dd> Push all the refs that would be pushed without this option, and also push annotated tags in <code>refs/tags</code> that are missing from the remote but are pointing at commit-ish that are reachable from the refs being pushed. This can also be specified with configuration variable <code>push.followTags</code>. For more information, see <code>push.followTags</code> in <code><a href="/docs/linux/man/1-git-config/">git-config</a></code>(1).</dd></dl>
-<p> &#8211;[no-]signed, &#8211;signed=(true|false|if-asked)</p>
+<p> &#8211;[no-]signed, --signed=(true|false|if-asked)</p>
 <dl>
 <dd> GPG-sign the push request to update refs on the receiving side, to allow it to be checked by the hooks and/or be logged. If <code>false</code> or <code>--no-signed</code>, no signing will be attempted. If <code>true</code> or <code>--signed</code>, the push will fail if the server does not support signed pushes. If set to <code>if-asked</code>, sign if and only if the server supports signed pushes. The push will also fail if the actual call to <code>gpg --sign</code> fails. See <code><a href="/docs/linux/man/1-git-receive-pack/">git-receive-pack</a></code>(1) for the details on the receiving end.</dd></dl>
 <p> &#8211;[no-]atomic</p>
 <dl>
 <dd> Use an atomic transaction on the remote side if available. Either all refs are updated, or on error, no refs are updated. If the server does not support atomic pushes the push will fail.</dd></dl>
-<p> -o &lt;option&gt;, &#8211;push-option=&lt;option&gt;</p>
+<p> -o &lt;option&gt;, --push-option=&lt;option&gt;</p>
 <dl>
 <dd> Transmit the given string to the server, which passes them to the pre-receive as well as the post-receive hook. The given string must not contain a NUL or LF character. When multiple <code>--push-option=&lt;option&gt;</code> are given, they are all sent to the other side in the order listed on the command line. When no <code>--push-option=&lt;option&gt;</code> is given from the command line, the values of configuration variable <code>push.pushOption</code> are used instead.</dd></dl>
-<p> &#8211;receive-pack=&lt;git-receive-pack&gt;, &#8211;exec=&lt;git-receive-pack&gt;</p>
+<p> --receive-pack=&lt;git-receive-pack&gt;, --exec=&lt;git-receive-pack&gt;</p>
 <dl>
 <dd> Path to the <i>git-receive-pack</i> program on the remote end. Sometimes useful when pushing to a remote repository over ssh, and you do not have the program in a directory on the default $PATH.</dd></dl>
-<p> &#8211;[no-]force-with-lease, &#8211;force-with-lease=&lt;refname&gt;, &#8211;force-with-lease=&lt;refname&gt;:&lt;expect&gt;</p>
+<p> &#8211;[no-]force-with-lease, --force-with-lease=&lt;refname&gt;, --force-with-lease=&lt;refname&gt;:&lt;expect&gt;</p>
 <dl>
 <dd> Usually, &quot;git push&quot; refuses to update a remote ref that is not an ancestor of the local ref used to overwrite it. </dd>
 <p> This option overrides this restriction if the current value of the remote ref is the expected value. &quot;git push&quot; fails otherwise. </p>
@@ -96,7 +96,7 @@ git push[--all | --mirror | --tags][--follow - tags][--atomic][-n | --dry - run]
 <p> <code>--force-with-lease=&lt;refname&gt;</code>, without specifying the expected value, will protect the named ref (alone), if it is going to be updated, by requiring its current value to be the same as the remote-tracking branch we have for it. </p>
 <p> <code>--force-with-lease=&lt;refname&gt;:&lt;expect&gt;</code> will protect the named ref (alone), if it is going to be updated, by requiring its current value to be the same as the specified value <code>&lt;expect&gt;</code> (which is allowed to be different from the remote-tracking branch we have for the refname, or we do not even have to have such a remote-tracking branch when this form is used). If <code>&lt;expect&gt;</code> is the empty string, then the named ref must not already exist. </p>
 <p> Note that all forms other than <code>--force-with-lease=&lt;refname&gt;:&lt;expect&gt;</code> that specifies the expected current value of the ref explicitly are still experimental and their semantics may change as we gain experience with this feature. </p>
-<p> &quot;&#8211;no-force-with-lease&quot; will cancel all the previous &#8211;force-with-lease on the command line. </p>
+<p> &quot;&#8211;no-force-with-lease&quot; will cancel all the previous --force-with-lease on the command line. </p>
 <p> A general note on safety: supplying this option without an expected value, i.e. as <code>--force-with-lease</code> or <code>--force-with-lease=&lt;refname&gt;</code> interacts very badly with anything that implicitly runs <code>git fetch</code> on the remote to be pushed to in the background, e.g. <code>git fetch origin</code> on your repository in a cronjob. </p>
 <p> The protection it offers over <code>--force</code> is ensuring that subsequent changes your work wasn&#8217;t based on aren&#8217;t clobbered, but this is trivially defeated if some background process is updating refs in the background. We don&#8217;t have anything except the remote tracking info to go by as a heuristic for refs you&#8217;re expected to have seen &amp; are willing to clobber. </p>
 <p> If your editor or some other system is running <code>git fetch</code> in the background for you a way to mitigate this is to simply set up another remote: </p>
@@ -126,7 +126,7 @@ git push --force-with-lease=master:base master:master
 </dd></dl>
 <p> I.e. create a <code>base</code> tag for versions of the upstream code that you&#8217;ve seen and are willing to overwrite, then rewrite history, and finally force push changes to <code>master</code> if the remote version is still at <code>base</code>, regardless of what your local <code>remotes/origin/master</code> has been updated to in the background. </p>
 <p> Alternatively, specifying <code>--force-if-includes</code> as an ancillary option along with <code>--force-with-lease[=&lt;refname&gt;]</code> (i.e., without saying what exact commit the ref on the remote side must be pointing at, or which refs on the remote side are being protected) at the time of &quot;push&quot; will verify if updates from the remote-tracking refs that may have been implicitly updated in the background are integrated locally before allowing a forced update.</dl>
-<p> -f, &#8211;force</p>
+<p> -f, --force</p>
 <dl>
 <dd> Usually, the command refuses to update a remote ref that is not an ancestor of the local ref used to overwrite it. Also, when <code>--force-with-lease</code> option is used, the command refuses to update a remote ref whose current value does not match what is expected. </dd>
 <p> This flag disables these checks, and can cause the remote repository to lose commits; use it with care. </p>
@@ -137,34 +137,34 @@ git push --force-with-lease=master:base master:master
 <p> This option enables a check that verifies if the tip of the remote-tracking ref is reachable from one of the &quot;reflog&quot; entries of the local branch based in it for a rewrite. The check ensures that any updates from the remote have been incorporated locally by rejecting the forced update if that is not the case. </p>
 <p> If the option is passed without specifying <code>--force-with-lease</code>, or specified along with <code>--force-with-lease=&lt;refname&gt;:&lt;expect&gt;</code>, it is a &quot;no-op&quot;. </p>
 <p> Specifying <code>--no-force-if-includes</code> disables this behavior.</dl>
-<p> &#8211;repo=&lt;repository&gt;</p>
+<p> --repo=&lt;repository&gt;</p>
 <dl>
 <dd> This option is equivalent to the &lt;repository&gt; argument. If both are specified, the command-line argument takes precedence.</dd></dl>
-<p> -u, &#8211;set-upstream</p>
+<p> -u, --set-upstream</p>
 <dl>
 <dd> For every branch that is up to date or successfully pushed, add upstream (tracking) reference, used by argument-less <code><a href="/docs/linux/man/1-git-pull/">git-pull</a></code>(1) and other commands. For more information, see <code>branch.&lt;name&gt;.merge</code> in <code><a href="/docs/linux/man/1-git-config/">git-config</a></code>(1).</dd></dl>
 <p> &#8211;[no-]thin</p>
 <dl>
 <dd> These options are passed to <code><a href="/docs/linux/man/1-git-send-pack/">git-send-pack</a></code>(1). A thin transfer significantly reduces the amount of sent data when the sender and receiver share many of the same objects in common. The default is <code>--thin</code>.</dd></dl>
-<p> -q, &#8211;quiet</p>
+<p> -q, --quiet</p>
 <dl>
 <dd> Suppress all output, including the listing of updated refs, unless an error occurs. Progress is not reported to the standard error stream.</dd></dl>
-<p> -v, &#8211;verbose</p>
+<p> -v, --verbose</p>
 <dl>
 <dd> Run verbosely.</dd></dl>
-<p> &#8211;progress</p>
+<p> --progress</p>
 <dl>
 <dd> Progress status is reported on the standard error stream by default when it is attached to a terminal, unless -q is specified. This flag forces progress status even if the standard error stream is not directed to a terminal.</dd></dl>
-<p> &#8211;no-recurse-submodules, &#8211;recurse-submodules=check|on-demand|only|no</p>
+<p> --no-recurse-submodules, --recurse-submodules=check|on-demand|only|no</p>
 <dl>
 <dd> May be used to make sure all submodule commits used by the revisions to be pushed are available on a remote-tracking branch. If <i>check</i> is used Git will verify that all submodule commits that changed in the revisions to be pushed are available on at least one remote of the submodule. If any commits are missing the push will be aborted and exit with non-zero status. If <i>on-demand</i> is used all submodules that changed in the revisions to be pushed will be pushed. If on-demand was not able to push all necessary revisions it will also be aborted and exit with non-zero status. If <i>only</i> is used all submodules will be recursively pushed while the superproject is left unpushed. A value of <i>no</i> or using <code>--no-recurse-submodules</code> can be used to override the push.recurseSubmodules configuration variable when no submodule recursion is required.</dd></dl>
 <p> &#8211;[no-]verify</p>
 <dl>
-<dd> Toggle the pre-push hook (see <code><a href="/docs/linux/man/5-githooks/">githooks</a></code>(5)). The default is &#8211;verify, giving the hook a chance to prevent the push. With &#8211;no-verify, the hook is bypassed completely.</dd></dl>
-<p> -4, &#8211;ipv4</p>
+<dd> Toggle the pre-push hook (see <code><a href="/docs/linux/man/5-githooks/">githooks</a></code>(5)). The default is --verify, giving the hook a chance to prevent the push. With --no-verify, the hook is bypassed completely.</dd></dl>
+<p> -4, --ipv4</p>
 <dl>
 <dd> Use IPv4 addresses only, ignoring IPv6 addresses.</dd></dl>
-<p> -6, &#8211;ipv6</p>
+<p> -6, --ipv6</p>
 <dl>
 <dd> Use IPv6 addresses only, ignoring IPv4 addresses.</dd></dl>
 <h2>GIT URLS</h2>
@@ -196,7 +196,7 @@ git push --force-with-lease=master:base master:master
 <dd> &bull; /path/to/repo.git/</dd></dl>
 <dl>
 <dd> &bull; file:///path/to/repo.git/</dd></dl>
-<p> These two syntaxes are mostly equivalent, except when cloning, when the former implies &#8211;local option. See <code><a href="/docs/linux/man/1-git-clone/">git-clone</a></code>(1) for details. </p>
+<p> These two syntaxes are mostly equivalent, except when cloning, when the former implies --local option. See <code><a href="/docs/linux/man/1-git-clone/">git-clone</a></code>(1) for details. </p>
 <p> <i>git clone</i>, <i>git fetch</i> and <i>git pull</i>, but not <i>git push</i>, will also accept a suitable bundle file. See <code><a href="/docs/linux/man/1-git-bundle/">git-bundle</a></code>(1). </p>
 <p> When Git doesn&#8217;t know how to handle a certain transport protocol, it attempts to use the <i>remote-&lt;transport&gt;</i> remote helper, if one exists. To explicitly request a remote helper, the following syntax may be used: </p>
 <dl>
@@ -303,14 +303,14 @@ git push --force-with-lease=master:base master:master
  &lt;flag&gt; &lt;summary&gt; &lt;from&gt; -&gt; &lt;to&gt; (&lt;reason&gt;)
 </pre>
 </dd></dl>
-<p> If &#8211;porcelain is used, then each line of the output is of the form: </p>
+<p> If --porcelain is used, then each line of the output is of the form: </p>
 <dl>
 <dd>
 <pre>
  &lt;flag&gt; 	 &lt;from&gt;:&lt;to&gt; 	 &lt;summary&gt; (&lt;reason&gt;)
 </pre>
 </dd></dl>
-<p> The status of up-to-date refs is shown only if &#8211;porcelain or &#8211;verbose option is used. </p>
+<p> The status of up-to-date refs is shown only if --porcelain or --verbose option is used. </p>
 <p> flag</p>
 <dl>
 <dd> A single character indicating the status of the ref: </dd>
@@ -383,7 +383,7 @@ git push --force-with-lease=master:base master:master
 </pre>
 </dd></dl>
 <p> Updating A with the resulting merge commit will fast-forward and your push will be accepted. </p>
-<p> Alternatively, you can rebase your change between X and B on top of A, with &quot;git pull &#8211;rebase&quot;, and push the result back. The rebase will create a new commit D that builds the change between X and B on top of A. </p>
+<p> Alternatively, you can rebase your change between X and B on top of A, with &quot;git pull --rebase&quot;, and push the result back. The rebase will create a new commit D that builds the change between X and B on top of A. </p>
 <dl>
 <dd>
 <pre>
@@ -393,7 +393,7 @@ git push --force-with-lease=master:base master:master
 </pre>
 </dd></dl>
 <p> Again, updating A with this commit will fast-forward and your push will be accepted. </p>
-<p> There is another common situation where you may encounter non-fast-forward rejection when you try to push, and it is possible even when you are pushing into a repository nobody else pushes into. After you push commit A yourself (in the first picture in this section), replace it with &quot;git commit &#8211;amend&quot; to produce commit B, and you try to push it out, because forgot that you have pushed A out already. In such a case, and only if you are certain that nobody in the meantime fetched your earlier commit A (and started building on top of it), you can run &quot;git push &#8211;force&quot; to overwrite it. In other words, &quot;git push &#8211;force&quot; is a method reserved for a case where you do mean to lose history.</p>
+<p> There is another common situation where you may encounter non-fast-forward rejection when you try to push, and it is possible even when you are pushing into a repository nobody else pushes into. After you push commit A yourself (in the first picture in this section), replace it with &quot;git commit --amend&quot; to produce commit B, and you try to push it out, because forgot that you have pushed A out already. In such a case, and only if you are certain that nobody in the meantime fetched your earlier commit A (and started building on top of it), you can run &quot;git push --force&quot; to overwrite it. In other words, &quot;git push --force&quot; is a method reserved for a case where you do mean to lose history.</p>
 <h2>EXAMPLES</h2>
 <p> <code>git push</code></p>
 <dl>

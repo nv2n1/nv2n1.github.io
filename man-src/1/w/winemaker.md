@@ -10,7 +10,7 @@ description: "winemaker – generate a build infrastructure for compiling Window
 
 <p> winemaker &#8211; generate a build infrastructure for compiling Windows programs on Unix</p>
 <h2>SYNOPSIS</h2>
-<p> <code>winemaker </code> [ <code>--nobanner </code>] [ <code>--backup </code>| <code>--nobackup </code>] [ &#8211;nosource-fix ] </p>
+<p> <code>winemaker </code> [ <code>--nobanner </code>] [ <code>--backup </code>| <code>--nobackup </code>] [ --nosource-fix ] </p>
 <p>&nbsp;&nbsp;[ <code>--lower-none </code>| <code>--lower-all </code>| <code>--lower-uppercase </code> ] </p>
 <p>&nbsp;&nbsp;[ <code>--lower-include </code>| <code>--nolower-include </code>]&nbsp;[<code> --mfc </code>| <code>--nomfc </code> ] </p>
 <p>&nbsp;&nbsp;[ <code>--guiexe </code>| <code>--windows </code>| <code>--cuiexe </code>| <code>--console </code>| <code>--dll </code>| <code>--lib </code> ] </p>
@@ -92,13 +92,13 @@ description: "winemaker – generate a build infrastructure for compiling Window
 </dl>
 <h2>EXAMPLES</h2>
 <p> Here is a typical <code>winemaker</code> use: </p>
-<p> $ winemaker &#8211;lower-uppercase -DSTRICT . </p>
+<p> $ winemaker --lower-uppercase -DSTRICT . </p>
 <p> The above tells <code>winemaker</code> to scan the current directory and its subdirectories for source files. Whenever if finds a file or directory which name is all uppercase, it should rename it to lowercase. It should then fix all these source files for compilation with Winelib and generate <i>Makefile</i>s. The <code>-DSTRICT</code> specifies that the <code>STRICT</code> macro must be set when compiling these sources. Finally a <i>Makefile</i> will be created. </p>
 <p> The next step would be: </p>
 <p> $ make </p>
 <p> If at this point you get compilation errors (which is quite likely for a reasonably sized project) then you should consult the Winelib User Guide to find tips on how to resolve them. </p>
 <p> For an MFC-based project you would have to run the following commands instead: </p>
-<p> $ winemaker &#8211;lower-uppercase &#8211;mfc .<br/>
+<p> $ winemaker --lower-uppercase --mfc .<br/>
  $ make </p>
 <p> For an existing project-file you would have to run the following commands: </p>
 <p> $ winemaker myproject.dsp<br/>

@@ -33,7 +33,7 @@ description: "tracker-control – Manage Tracker processes and data"
 <dt><code>-k, --kill=[all|store|miners]</code></dt>
 <dd> This uses SIGKILL to stop all Tracker processes found matching the parameter, if no extra parameter is passed, <code>all</code> will be assumed. This is not advised unless you are having problems stopping Tracker in the first place. This <code>GUARANTEES</code> death.</dd>
 <dt><code>-t, --terminate=[all|store|miners]</code></dt>
-<dd> This uses SIGTERM to stop all Tracker processes found matching the parameter, if no extra parameter is passed, <code>all</code> will be assumed. This is recommended over &#8211;kill because it gives the processes time to shutdown cleanly.</dd>
+<dd> This uses SIGTERM to stop all Tracker processes found matching the parameter, if no extra parameter is passed, <code>all</code> will be assumed. This is recommended over --kill because it gives the processes time to shutdown cleanly.</dd>
 <dt><code>-r, --hard-reset</code></dt>
 <dd> This kills all processes in the same way that <code>--kill</code> does but it also removes all databases. Restarting <code>tracker-store</code> re-creates the databases.</dd>
 <dt><code>-e, --soft-reset</code></dt>

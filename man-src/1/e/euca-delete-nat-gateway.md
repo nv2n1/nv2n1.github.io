@@ -10,7 +10,7 @@ description: "euca-delete-nat-gateway – Delete a VPC NAT gateway"
 
 <p> euca-delete-nat-gateway &#8211; Delete a VPC NAT gateway</p>
 <h2>SYNOPSIS</h2>
-<p> euca-delete-nat-gateway [&#8211;show-empty-fields] [-U URL] [&#8211;region USER [at] REGION] [-I KEY_ID] [-S KEY] [&#8211;security-token TOKEN] [&#8211;debug] [&#8211;debugger] [&#8211;version] [-h] NGATEWAY</p>
+<p> euca-delete-nat-gateway [--show-empty-fields] [-U URL] [--region USER [at] REGION] [-I KEY_ID] [-S KEY] [--security-token TOKEN] [--debug] [--debugger] [--version] [-h] NGATEWAY</p>
 <h2>DESCRIPTION</h2>
 <p> Delete a VPC NAT gateway</p>
 <h3>positional arguments:</h3>

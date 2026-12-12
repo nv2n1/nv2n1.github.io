@@ -10,9 +10,9 @@ description: "grub-glue-efi — Create an Apple fat EFI binary."
 
 <p> <code>grub-glue-efi</code> &#8212; Create an Apple fat EFI binary. </p>
 <h2>SYNOPSIS</h2>
-<p> <code>grub-glue-efi</code> &lt;-3 | &#8211;input32=<i>FILE</i>&gt; &lt;-6 | &#8211;input64=<i>FILE</i>&gt;</p>
+<p> <code>grub-glue-efi</code> &lt;-3 | --input32=<i>FILE</i>&gt; &lt;-6 | --input64=<i>FILE</i>&gt;</p>
 <dl>
-<dd> &lt;-o | &#8211;output=<i>FILE</i>&gt; [-v | &#8211;verbose] </dd>
+<dd> &lt;-o | --output=<i>FILE</i>&gt; [-v | --verbose] </dd>
 </dl>
 <h2>DESCRIPTION</h2>
 <p> <code>grub-glue-efi</code> creates an Apple fat EFI binary from two EFI binaries. </p>

@@ -607,7 +607,7 @@ description: "AS – the portable GNU assembler."
 <dl>
 <dt><code>--32 | --x32 | --64</code></dt>
 <dd> Select the word size, either 32 bits or 64 bits. <code>--32</code> implies Intel i386 architecture, while <code>--x32</code> and <code>--64</code> imply AMD x86-64 architecture with 32-bit or 64-bit word-size respectively. </dd>
-<p> These options are only available with the ELF object file format, and require that the necessary BFD support has been included (on a 32-bit platform you have to add &#8211;enable-64-bit-bfd to configure enable 64-bit usage and use x86-64 as target platform).</p>
+<p> These options are only available with the ELF object file format, and require that the necessary BFD support has been included (on a 32-bit platform you have to add --enable-64-bit-bfd to configure enable 64-bit usage and use x86-64 as target platform).</p>
 <dt><code>-n</code></dt>
 <dd> By default, x86 GAS replaces multiple nop instructions used for alignment within code sections with multi-byte nop instructions such as leal 0(%esi,1),%esi. This switch disables the optimization if a single byte nop (0x90) is explicitly specified as the fill byte for alignment.</dd>
 <dt><code>--divide</code></dt>
@@ -1090,11 +1090,11 @@ description: "AS – the portable GNU assembler."
 <dt><code>-fno-pic</code></dt>
 <dd> Don&#8217;t generate position-independent code (default)</dd>
 <dt><code>-march=ISA</code></dt>
-<dd> Select the base isa, as specified by ISA. For example -march=rv32ima. If this option and the architecture attributes aren&#8217;t set, then assembler will check the default configure setting &#8211;with-arch=ISA.</dd>
+<dd> Select the base isa, as specified by ISA. For example -march=rv32ima. If this option and the architecture attributes aren&#8217;t set, then assembler will check the default configure setting --with-arch=ISA.</dd>
 <dt><code>-misa-spec=ISAspec</code></dt>
-<dd> Select the default isa spec version. If the version of ISA isn&#8217;t set by -march, then assembler helps to set the version according to the default chosen spec. If this option isn&#8217;t set, then assembler will check the default configure setting &#8211;with-isa-spec=ISAspec.</dd>
+<dd> Select the default isa spec version. If the version of ISA isn&#8217;t set by -march, then assembler helps to set the version according to the default chosen spec. If this option isn&#8217;t set, then assembler will check the default configure setting --with-isa-spec=ISAspec.</dd>
 <dt><code>-mpriv-spec=PRIVspec</code></dt>
-<dd> Select the privileged spec version. We can decide whether the CSR is valid or not according to the chosen spec. If this option and the privilege attributes aren&#8217;t set, then assembler will check the default configure setting &#8211;with-priv-spec=PRIVspec.</dd>
+<dd> Select the privileged spec version. We can decide whether the CSR is valid or not according to the chosen spec. If this option and the privilege attributes aren&#8217;t set, then assembler will check the default configure setting --with-priv-spec=PRIVspec.</dd>
 <dt><code>-mabi=ABI</code></dt>
 <dd> Selects the ABI, which is either &#8220;ilp32&#8221; or &#8220;lp64&#8221;, optionally followed by &#8220;f&#8221;, &#8220;d&#8221;, or &#8220;q&#8221; to indicate single-precision, double-precision, or quad-precision floating-point calling convention, or none to indicate the soft-float calling convention. Also, &#8220;ilp32&#8221; can optionally be followed by &#8220;e&#8221; to indicate the RVE ABI, which is always soft-float.</dd>
 <dt><code>-mrelax</code></dt>

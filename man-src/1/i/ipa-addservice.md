@@ -18,7 +18,7 @@ description: "ipa-addservice – Add a service principal"
 <p> The list of possible services is too extensive to list here but a short list is: </p>
 <p> cifs dns host HTTP ldap nfs </p>
 <p> The IPA server automatically appends the Kerberos realm for which it is configured. You cannot specify a different realm. </p>
-<p> The hostname must resolve to a DNS A record in order to ensure that it will work with Kerberos. Use the &#8211;force flag to force the creation of a principal.</p>
+<p> The hostname must resolve to a DNS A record in order to ensure that it will work with Kerberos. Use the --force flag to force the creation of a principal.</p>
 <h2>OPTIONS</h2>
 <dl>
 <dt><code>--force</code></dt>

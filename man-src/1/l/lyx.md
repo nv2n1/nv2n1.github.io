@@ -35,7 +35,7 @@ description: "LyX – A Document Processor"
 <dt></i><code> -e [--export]</code> <i>fmt</dt>
 <dd> where fmt is the export format of choice (latex, pdflatex, luatex, xetex, xhtml, text, lyx, ps, pdf, &#8230;). Note that the order of -e and -x switches matters.</dd>
 <dt></i><code> -E [--export-to]</code> <i>fmt filename</dt>
-<dd> where fmt is the export format of choice (see &#8211;export), and filename is the destination filename. Note that any additional external file needed by filename (such as image files) will be exported as well to the folder containing filename (preserving the relative path embedded within the original LyX document, if any).</dd>
+<dd> where fmt is the export format of choice (see --export), and filename is the destination filename. Note that any additional external file needed by filename (such as image files) will be exported as well to the folder containing filename (preserving the relative path embedded within the original LyX document, if any).</dd>
 <dt></i><code> -i [--import]</code> <i>fmt file.xxx</dt>
 <dd> where fmt is the import format of choice and file.xxx is the file to be imported.</dd>
 <dt></i><code> -f [--force-overwrite]</code> <i>what</dt>

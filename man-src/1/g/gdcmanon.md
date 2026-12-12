@@ -21,8 +21,8 @@ gdcmanon[options] file - in file - out gdcmanon[options] dir - in dir - out
 <dt>*</dt>
 <dd> An implementation of PS 3.15, see -e and -d flags</dd>
 <dt>*</dt>
-<dd> A dumb mode, see &#8211;dumb</dd></dl>
-<p> Dumb mode and PS 3.15 do not work well together, you should really only use one type of anonymization. In case of doubt, avoid using &#8211;dumb. </p>
+<dd> A dumb mode, see --dumb</dd></dl>
+<p> Dumb mode and PS 3.15 do not work well together, you should really only use one type of anonymization. In case of doubt, avoid using --dumb. </p>
 <p> In order to use the PS 3.15 implementation (-d &amp; -e flag), you&#8217;ll need a certificate to do de-identification operations, and the associated private key to do the re-identification operation. If you are only doing a one-shot anonymization and do not need to properly re-identify the DICOM file, you can safely discard the private key and only keep the certificate. See OpenSSL section below for an example on how to generate the private key/certificate pair. </p>
 <p> gdcmanon will exit early if OpenSSL was not configured/build properly into the library (see GDCM_USE_SYSTEM_OPENSSL in cmake).</p>
 <h2>PARAMETERS</h2>
@@ -47,7 +47,7 @@ file-out  DICOM output directory
 <h3>OPTIONS</h3>
 <p>&#8211; i&#8211; input DICOM filename / directory &#8211; o&#8211; output DICOM filename / directory &#8211; r&#8211; recursive recursively process(sub -)directories.&#8211;continue Do not stop when file found is not DICOM.&#8211;root &#8211; uid Root UID.&#8211;resources &#8211; path Resources path.- k&#8211; key Path to RSA Private Key.- c&#8211; certificate Path to Certificate.</p>
 <h3>encryption options</h3>
-<p>&#8211;des DES.&#8211;des3 Triple DES.&#8211;aes128 AES 128. &#8211;aes192 AES 192. &#8211;aes256 AES 256.</p>
+<p>--des DES.&#8211;des3 Triple DES.&#8211;aes128 AES 128. --aes192 AES 192. --aes256 AES 256.</p>
 <h3>dumb mode options</h3>
 <pre>
      --empty   %d,%d           DICOM tag(s) to empty
@@ -106,8 +106,8 @@ $ gdcmanon --key privatekey.pem -d original_anonymized.dcm original_copy.dcm
 <dt>*</dt>
 <dd> Replace the tag (0010,1030) Patient&#8217;s Weight with the value &#8217;10&#8217;</dd></dl>
 <p> You are required to check which DICOM attribute is Type 1 and Type 1C, before trying to &#8216;Empty&#8217; or &#8216;Remove&#8217; a particular DICOM attribute. For the same reason, you are required to check what are valid value in a replace operation. </p>
-<p>$ gdcmanon&#8211; dumb&#8211; empty 10, 10 &#8211;empty 10, 20 &#8211;remove 10, 40 &#8211;remove 10, 1010 &#8211;replace 10, 1030, 10 012345.002.050.dcm out.dcm</p>
-<p> Multiple operation of &#8211;dumb mode can take place, just reuse the output of the previous operation. Always use gdcmdump on the input and output file to check what was actually achieved. You can use a diff program to check only what changed (see <code><a href="/docs/linux/man/1-diff/">diff</a></code>(1) for example).</p>
+<p>$ gdcmanon&#8211; dumb&#8211; empty 10, 10 --empty 10, 20 --remove 10, 40 --remove 10, 1010 --replace 10, 1030, 10 012345.002.050.dcm out.dcm</p>
+<p> Multiple operation of --dumb mode can take place, just reuse the output of the previous operation. Always use gdcmdump on the input and output file to check what was actually achieved. You can use a diff program to check only what changed (see <code><a href="/docs/linux/man/1-diff/">diff</a></code>(1) for example).</p>
 <h3>Irreversible Anonymization</h3>
 <p> In some very case, one would want to anonymize using the PS 3.15 mode so as to take benefit of the automatic conversion of all content that could contain Patient related information. </p>
 <p> In the end all Patient related information has been removed and has been secretely stored in the 0400,0500 DICOM attribute. However to make sure that no-one ever try to break that security using brute-force algorithm, one want want to remove completely this DICOM attribute. This will make the DICOM: </p>

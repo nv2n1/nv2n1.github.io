@@ -81,7 +81,7 @@ softhsm2 - util-- import key1.pem-- slot 1 --label "My key"
 &amp;nbsp;
 --id A1B2-- pin 123456
 </code></pre>
-<p> (Add, &#8211;file-pin <i>PIN</i>, if the key file is encrypted.)</dd></dl>
+<p> (Add, --file-pin <i>PIN</i>, if the key file is encrypted.)</dd></dl>
 <h2>AUTHORS</h2>
 <p> Written by Rickard Bellgrim, Francis Dupont, René Post, and Roland van Rijswijk. </p>
 <h2>SEE ALSO</h2>

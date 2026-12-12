@@ -10,13 +10,13 @@ description: "tv_check – Check TV guide listings"
 
 <p> tv_check &#8211; Check TV guide listings </p>
 <h2>SYNOPSIS</h2>
-<p> tv_check &#8211;configure|&#8211;scan [other options]</p>
+<p> tv_check --configure|&#8211;scan [other options]</p>
 <h2>DESCRIPTIONS</h2>
 <p> tv_check is a Perl script that reads in a file with show information and checks it against a TV guide listing, reporting on upcoming episodes and alerting you to unexpected episodes or schedule changes.</p>
 <h2>OPTIONS</h2>
-<p> <code>--configure</code> Run configuration GUI.  Either this option or &#8211;scan must be provided. </p>
-<p> <code>--season-reset</code> special &#8211;configure option to remove everything but the title to help new season setup. The idea is to keep everything a &#8220;title-only&#8221; search until seasons begin. Then you update the details including record device. *expirimental* </p>
-<p> <code>--scan</code> Scan TV listings. Either this option or &#8211;configure must be provided. </p>
+<p> <code>--configure</code> Run configuration GUI.  Either this option or --scan must be provided. </p>
+<p> <code>--season-reset</code> special --configure option to remove everything but the title to help new season setup. The idea is to keep everything a &#8220;title-only&#8221; search until seasons begin. Then you update the details including record device. *expirimental* </p>
+<p> <code>--scan</code> Scan TV listings. Either this option or --configure must be provided. </p>
 <p> <code>--myreplaytv=UNIT,USERNAME,PASSWORD</code> ** Feature removed ** This option used to auto-populate a config file based on myreplaytv.com. </p>
 <p> <code>--shows=FILE</code> Specify the name of XML shows file (default: shows.xml). </p>
 <p> <code>--guide=FILE</code>, <code>--listings=FILE</code> Specify the name of XML guide file (default: guide.xml). </p>

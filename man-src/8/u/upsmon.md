@@ -46,7 +46,7 @@ description: "upsmon – UPS monitor and shutdown controller"
 <p> <code>-u</code> <i>user</i></p>
 <dl>
 <dd>Set the user for the unprivileged monitoring process. This has no effect when using -p. </dd>
-<p> The default user is set at configure time with <i>configure &#8211;with-user=&#8230;</i>. Typically this is <i>nobody</i>, but other distributions will probably have a specific <i>nut</i> user for this task. If your notification scripts need to run as a specific user, set it here. </p>
+<p> The default user is set at configure time with <i>configure --with-user=&#8230;</i>. Typically this is <i>nobody</i>, but other distributions will probably have a specific <i>nut</i> user for this task. If your notification scripts need to run as a specific user, set it here. </p>
 <p> You can also set this in the <code><a href="/docs/linux/man/5-upsmon-conf/">upsmon.conf</a></code>(5) file with the RUN_AS_USER directive.</dl>
 <h2>Ups Definitions</h2>
 <p>In the <code><a href="/docs/linux/man/5-upsmon-conf/">upsmon.conf</a></code>(5), you must specify at least one UPS that will be monitored. Use the MONITOR directive. </p>

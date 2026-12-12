@@ -33,7 +33,7 @@ git commit - tree&lt;tree&gt;[(-p&lt;parent&gt;)...] git commit - tree[(-p&lt;pa
 <p> -F &lt;file&gt;</p>
 <dl>
 <dd> Read the commit log message from the given file. Use <code>--</code> to read from the standard input. This can be given more than once and the content of each file becomes its own paragraph.</dd></dl>
-<p> -S[&lt;keyid&gt;], &#8211;gpg-sign[=&lt;keyid&gt;], &#8211;no-gpg-sign</p>
+<p> -S[&lt;keyid&gt;], --gpg-sign[=&lt;keyid&gt;], --no-gpg-sign</p>
 <dl>
 <dd> GPG-sign commits. The <code>keyid</code> argument is optional and defaults to the committer identity; if specified, it must be stuck to the option without a space. <code>--no-gpg-sign</code> is useful to countermand a <code>--gpg-sign</code> option given earlier on the command line.</dd></dl>
 <h2>COMMIT INFORMATION</h2>

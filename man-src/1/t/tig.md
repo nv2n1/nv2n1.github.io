@@ -47,10 +47,10 @@ tig[options][revisions][--][paths] tig log[options][revisions][--][paths] tig sh
 <p> +&lt;number&gt;</p>
 <dl>
 <dd> Show the first view with line &lt;number&gt; visible and selected.</dd></dl>
-<p> -v, &#8211;version</p>
+<p> -v, --version</p>
 <dl>
 <dd> Show version and exit.</dd></dl>
-<p> -h, &#8211;help</p>
+<p> -h, --help</p>
 <dl>
 <dd> Show help message and exit.</dd></dl>
 <p> -C&lt;path&gt;</p>
@@ -59,7 +59,7 @@ tig[options][revisions][--][paths] tig log[options][revisions][--][paths] tig sh
 <h2>PAGER MODE</h2>
 <p> Tig enters pager mode when input is provided via stdin and supports the following subcommands and options: </p>
 <dl>
-<dd> &bull; When the <i>show</i> subcommand is specified and the <i>&#8211;stdin</i> option is given, stdin is assumed to be a list of commit IDs and will be forwarded to the diff view&#8217;s underlying <a href="/docs/linux/man/1-git-show/">git-show</a>(1) command. For example:</dd></dl>
+<dd> &bull; When the <i>show</i> subcommand is specified and the <i>--stdin</i> option is given, stdin is assumed to be a list of commit IDs and will be forwarded to the diff view&#8217;s underlying <a href="/docs/linux/man/1-git-show/">git-show</a>(1) command. For example:</dd></dl>
 <dl>
 <dd>
 <pre>
@@ -67,7 +67,7 @@ $ git rev-list --author=vivien HEAD | tig show --stdin
 </pre>
 </dd></dl>
 <dl>
-<dd> &bull; When <i>&#8211;stdin</i> is given, stdin is assumed to be a list of commit IDs and will be forwarded to the main view&#8217;s underlying <a href="/docs/linux/man/1-git-log/">git-log</a>(1) command. For example:</dd></dl>
+<dd> &bull; When <i>--stdin</i> is given, stdin is assumed to be a list of commit IDs and will be forwarded to the main view&#8217;s underlying <a href="/docs/linux/man/1-git-log/">git-log</a>(1) command. For example:</dd></dl>
 <dl>
 <dd>
 <pre>
@@ -75,7 +75,7 @@ $ tig --no-walk --stdin &lt; cherry-picks.txt
 </pre>
 </dd></dl>
 <dl>
-<dd> &bull; When <i>&#8211;pretty=raw</i> is given, stdin is assumed to be a &quot;pretty=raw&quot; formatted output similar to that of <a href="/docs/linux/man/1-git-log/">git-log</a>(1). For example:</dd></dl>
+<dd> &bull; When <i>--pretty=raw</i> is given, stdin is assumed to be a &quot;pretty=raw&quot; formatted output similar to that of <a href="/docs/linux/man/1-git-log/">git-log</a>(1). For example:</dd></dl>
 <dl>
 <dd>
 <pre>
@@ -194,7 +194,7 @@ $ tig --word-diff=plain
 <dd> Command for retrieving all repository references. The command should output data in the same format as <a href="/docs/linux/man/1-git-ls-remote/">git-ls-remote</a>(1).</dd></dl>
 <p> TIG_DIFF_OPTS</p>
 <dl>
-<dd> The diff options to use in the diff view. The diff view uses <a href="/docs/linux/man/1-git-show/">git-show</a>(1) for formatting and always passes &#8211;patch-with-stat. You may also set the diff-options setting in the configuration file.</dd></dl>
+<dd> The diff options to use in the diff view. The diff view uses <a href="/docs/linux/man/1-git-show/">git-show</a>(1) for formatting and always passes --patch-with-stat. You may also set the diff-options setting in the configuration file.</dd></dl>
 <p> TIG_TRACE</p>
 <dl>
 <dd> Path for trace file where information about Git commands are logged.</dd></dl>

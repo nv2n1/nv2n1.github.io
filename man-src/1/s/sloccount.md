@@ -23,7 +23,7 @@ description: "sloccount – count source lines of code (SLOC)"
 <dt><code>--version</code></dt>
 <dd> Report the version number of SLOCCount and immediately exit. This option can&#8217;t be usefully combined with any other option. </dd>
 <dt><code>--cached</code></dt>
-<dd> Do not recalculate; instead, use cached results from a previous execution. Without the &#8211;cached or &#8211;append option, sloccount automatically removes the data directory and recreates it. </dd>
+<dd> Do not recalculate; instead, use cached results from a previous execution. Without the --cached or --append option, sloccount automatically removes the data directory and recreates it. </dd>
 <dt><code>--append</code></dt>
 <dd> Do not remove previous calculations from the data directory; instead, add the analysis to the current contents of the data directory. </dd>
 <dt><code>--datadir</code><i> directory</i></dt>
@@ -53,7 +53,7 @@ description: "sloccount – count source lines of code (SLOC)"
 <dt><code>--overhead</code><i> overhead</i></dt>
 <dd> Change the overhead value to <i>overhead</i>. Estimated cost is computed as effort * personcost * overhead. </dd>
 <dt><code>--addlang</code><i> language</i></dt>
-<dd> Add a language not considered by default to be a &#8220;language&#8221; to be reported. Currently the only legal values for language are &quot;makefile&quot;, &quot;sql&quot;, and &quot;html&quot;. These files are not normally included in the SLOC counts, although their SLOCs are internally calculated and they are shown in the file counts. If you want to include more than one such language, do it by passing &#8211;addlang more than once, e.g., &#8211;addlang makefile &#8211;addlang sql. </dd>
+<dd> Add a language not considered by default to be a &#8220;language&#8221; to be reported. Currently the only legal values for language are &quot;makefile&quot;, &quot;sql&quot;, and &quot;html&quot;. These files are not normally included in the SLOC counts, although their SLOCs are internally calculated and they are shown in the file counts. If you want to include more than one such language, do it by passing --addlang more than once, e.g., --addlang makefile --addlang sql. </dd>
 <dt><code>--addlangall</code></dt>
 <dd> Add all languages not normally included in final reports. </dd>
 </dl>

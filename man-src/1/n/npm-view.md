@@ -91,7 +91,7 @@ npm view connect versions
 </dd></dl>
 <h3>Output</h3>
 <p> If only a single string field for a single version is output, then it will not be colorized or quoted, so as to enable piping the output to another command. If the field is an object, it will be output as a JavaScript object literal. </p>
-<p> If the &#8211;json flag is given, the outputted fields will be JSON. </p>
+<p> If the --json flag is given, the outputted fields will be JSON. </p>
 <p> If the version range matches multiple versions, than each printed value will be prefixed with the version it applies to. </p>
 <p> If multiple fields are requested, than each of them are prefixed with the field name.</p>
 <h3>See Also</h3>

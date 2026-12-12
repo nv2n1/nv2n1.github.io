@@ -27,9 +27,9 @@ description: "xine – a free video player"
 <dd> Select the given audio channel. <i>&lt;num&gt;</i> is the audio channel number, default is <code>0</code>.<br/>
  xine 0.5 and newer tries its best to collect all valid audio channels (ac3, mpeg audio, avi audio, &#8230;) from the stream and maps them to &quot;virtual channels&quot; with channel numbers starting at <code>0</code>.</dd>
 <dt><code>-V, --video-driver&nbsp;</code><i>&lt;drv&gt;</i></dt>
-<dd> Select video driver. Check out <i>xine &#8211;help</i> for a list of available video output plugins on your system. This selection is stored automatically in your <i>~/.xine/config</i> so you&#8217;ll have to specify the video driver only once.</dd>
+<dd> Select video driver. Check out <i>xine --help</i> for a list of available video output plugins on your system. This selection is stored automatically in your <i>~/.xine/config</i> so you&#8217;ll have to specify the video driver only once.</dd>
 <dt><code>-A, --audio-driver&nbsp;</code><i>&lt;drv&gt;</i></dt>
-<dd> Select audio driver. Check out <i>xine &#8211;help</i> for a list of available audio output plugins on your system. This selection is stored automatically in your <i>~/.xine/config</i> so you&#8217;ll have to specify the audio driver only once.</dd>
+<dd> Select audio driver. Check out <i>xine --help</i> for a list of available audio output plugins on your system. This selection is stored automatically in your <i>~/.xine/config</i> so you&#8217;ll have to specify the audio driver only once.</dd>
 <dt><code>-u, --spu-channel&nbsp;</code><i>&lt;num&gt;</i></dt>
 <dd> Select subpicture (subtitle) channel. <i>&lt;num&gt;</i> is the subpicture channel id, default is no subtitle (<code>-1</code>).</dd>
 <dt><code>-p, --auto-play=</code><i>[f][F][h][w][q][d][v]</i></dt>
@@ -39,7 +39,7 @@ description: "xine – a free video player"
  `<i>h</i>&#8216; hide GUI (main panel, etc&#8230;),<br/>
  `<i>w</i>&#8216; hide video output window,<br/>
  `<i>q</i>&#8216; for quitting after playback,<br/>
- It is also possible to request the playlist from DVD `<i>d</i>&#8216;, or VCD `<i>v</i>&#8216;. There is now a more generic option, <i>&#8211;auto-scan</i>, for that (see below).</dd>
+ It is also possible to request the playlist from DVD `<i>d</i>&#8216;, or VCD `<i>v</i>&#8216;. There is now a more generic option, <i>--auto-scan</i>, for that (see below).</dd>
 <dt><code>-s, --auto-scan&nbsp;</code><i>&lt;plugin&gt;</i></dt>
 <dd> Auto-scan playlist from named input plugin. Many plugins allow to read a default playlist, in order to play <code>everything</code>. This works fine for DVDs or VCDs, for example. Giving this option has the same effect as pressing the according button on xine&#8217;s main panel. </dd>
 <p> This option is especially useful in combination with auto-play. You could start <i>xine~&#8211;auto-play~&#8211;auto-scan~dvd</i> in order to play a whole DVD without having to press any additional buttons. This also works for plugins that are not supplied with xine, just give the name of the button that the desired plugin adds to the xine panel!</p>
@@ -55,7 +55,7 @@ description: "xine – a free video player"
 <dd> Turn off LIRC support. This option is <i>only~available</i> if xine has been compiled with LIRC support.</dd>
 <dt><code>--visual&nbsp;</code><i>&lt;visual-class-or-id&gt;</i></dt>
 <dd> Try to use a specific X11 server visual for xine windows. The <i>&lt;visual-class-or-id&gt;</i> parameter is either the name of an X11 visual class (<code>StaticGray</code>, <code>GrayScale</code>, <code>StaticColor</code>, <code>PseudoColor</code>, <code>TrueColor</code> or <code>DirectColor</code>) or the <code>hexadecimal</code> value for a specific X11 visual. </dd>
-<p> When used with a visual class name, xine tries to find such a visual with depth <code>15</code> or <code>16</code>, <code>24</code>, <code>32</code> or <code>8</code> (in that order). The default visual class used by xine in absence of a <i>&#8211;visual</i> option is <code>TrueColor</code>. </p>
+<p> When used with a visual class name, xine tries to find such a visual with depth <code>15</code> or <code>16</code>, <code>24</code>, <code>32</code> or <code>8</code> (in that order). The default visual class used by xine in absence of a <i>--visual</i> option is <code>TrueColor</code>. </p>
 <p> If no usable visual is found, xine falls back to the default visual used on the X11 server&#8217;s root window.</p>
 <dt><code>--install</code></dt>
 <dd> When using an X11 visual with changeable colors (colormaps), install a private colormap for xine. With a private colormap, xine can allocate more colors so that video output may look better.</dd>
@@ -151,7 +151,7 @@ xinectl    7890/tcp        # xine control
 <dt><code>-Z</code></dt>
 <dd> Don&#8217;t automatically start playback, affect only auto-start when smart mode is used.</dd>
 <dt><code>-D, --deinterlace&nbsp;</code><i>[post[:..][;]]</i></dt>
-<dd> Deinterlace video output. You can override configuration option of post(s) used to deinterlace the output picture. See <i>&#8211;post</i> for syntax.</dd>
+<dd> Deinterlace video output. You can override configuration option of post(s) used to deinterlace the output picture. See <i>--post</i> for syntax.</dd>
 <dt><code>-r, --aspect-ratio&nbsp;</code><i>&lt;mode&gt;</i></dt>
 <dd> Set aspect ratio of video output. &lt;<i>mode</i>&gt; can be: <code>auto</code>, <code>square</code>, <code>4:3</code>, <code>anamorphic</code>, <code>dvb</code>.</dd>
 <dt><code>--broadcast-port&nbsp;</code><i>&lt;port&gt;</i></dt>
@@ -163,7 +163,7 @@ xinectl    7890/tcp        # xine control
 <dt><code>--post&nbsp;</code><i>&lt;plugin&gt;[:parameter=value][,&#8230;][;&#8230;]</i></dt>
 <dd> Load one or more post plugin(s). Parameters are comma separated. This option can be used more than one time to chain two or more video postprocess plugins. You can specify two or more plugin, which may be separated by a semi-colon &#8216;;&#8217;.</dd>
 <dt><code>--disable-post</code></dt>
-<dd> Don&#8217;t enable post plugin(s). This way, you can specify one more plugin to use, using the &#8211;post command line option, but don&#8217;t enable those effects.</dd>
+<dd> Don&#8217;t enable post plugin(s). This way, you can specify one more plugin to use, using the --post command line option, but don&#8217;t enable those effects.</dd>
 <dt><code>--no-splash</code></dt>
 <dd> Don&#8217;t display the splash screen.</dd>
 <dt><code>--stdctl</code></dt>

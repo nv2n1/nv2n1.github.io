@@ -42,10 +42,10 @@ description: "yum verify plugin"
 <dd> yum verify &#8216;yum*&#8217;</dd></dl>
 <p> To verify the binaries that are in a bin directory, use:</p>
 <dl>
-<dd> yum verify &#8211;verify-filenames=&#8217;*bin/*&#8217;</dd></dl>
+<dd> yum verify --verify-filenames=&#8217;*bin/*&#8217;</dd></dl>
 <p> To verify all include files, Eg. for multilib problems, use:</p>
 <dl>
-<dd> yum verify-all &#8211;verify-filenames=&#8217;/usr/include/*&#8217; </dd>
+<dd> yum verify-all --verify-filenames=&#8217;/usr/include/*&#8217; </dd>
 </dl>
 <h2>SEE ALSO</h2>
 <pre>

@@ -16,23 +16,23 @@ description: "hp-probe – Printer Discovery Utility"
 <h2>OPTIONS</h2>
 <dl>
 <dt>Bus to probe:</dt>
-<dd> -b&lt;bus&gt; or &#8211;bus=&lt;bus&gt; &lt;bus&gt;: cups, usb*, net, bt, fw, par (*default) (Note: bt and fw not supported in this release.)</dd>
+<dd> -b&lt;bus&gt; or --bus=&lt;bus&gt; &lt;bus&gt;: cups, usb*, net, bt, fw, par (*default) (Note: bt and fw not supported in this release.)</dd>
 <dt>Set Time to Live (TTL):</dt>
-<dd> -t&lt;ttl&gt; or &#8211;ttl=&lt;ttl&gt; (Default is 4).</dd>
+<dd> -t&lt;ttl&gt; or --ttl=&lt;ttl&gt; (Default is 4).</dd>
 <dt>Set timeout:</dt>
-<dd> -o&lt;timeout in secs.&gt; or &#8211;timeout=&lt;timeout is secs.&gt;</dd>
+<dd> -o&lt;timeout in secs.&gt; or --timeout=&lt;timeout is secs.&gt;</dd>
 <dt>Filter by functionality:</dt>
-<dd> -e&lt;filter list&gt; or &#8211;filter=&lt;filter list&gt; &lt;filter list&gt;: comma separated list of one or more of: scan, pcard, fax, copy, or none*. (*none is the default)</dd>
+<dd> -e&lt;filter list&gt; or --filter=&lt;filter list&gt; &lt;filter list&gt;: comma separated list of one or more of: scan, pcard, fax, copy, or none*. (*none is the default)</dd>
 <dt>Search:</dt>
-<dd> -s&lt;search re&gt; or &#8211;search=&lt;search re&gt; &lt;search re&gt; must be a valid regular expression (not case sensitive)</dd>
+<dd> -s&lt;search re&gt; or --search=&lt;search re&gt; &lt;search re&gt; must be a valid regular expression (not case sensitive)</dd>
 <dt>Network discovery method:</dt>
-<dd> -m&lt;method&gt; or &#8211;method=&lt;method&gt;: &lt;method&gt; is &#8216;slp&#8217;* or &#8216;mdns&#8217;.</dd>
+<dd> -m&lt;method&gt; or --method=&lt;method&gt;: &lt;method&gt; is &#8216;slp&#8217;* or &#8216;mdns&#8217;.</dd>
 <dt>Set the logging level:</dt>
-<dd> -l&lt;level&gt; or &#8211;logging=&lt;level&gt; &lt;level&gt;: none, info*, error, warn, debug (*default)</dd>
+<dd> -l&lt;level&gt; or --logging=&lt;level&gt; &lt;level&gt;: none, info*, error, warn, debug (*default)</dd>
 <dt>Run in debug mode:</dt>
 <dd> -g (same as option: -ldebug)</dd>
 <dt>This help information:</dt>
-<dd> -h or &#8211;help</dd></dl>
+<dd> -h or --help</dd></dl>
 <h2>EXAMPLES</h2>
 <dl>
 <dt>Find all devices on the network:</dt>

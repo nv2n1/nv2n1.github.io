@@ -10,7 +10,7 @@ description: "tor-gencert – Generate certs and keys for Tor directory authorit
 
 <p> tor-gencert &#8211; Generate certs and keys for Tor directory authorities </p>
 <h2>SYNOPSIS</h2>
-<p> <code>tor-gencert</code> [-h|&#8211;help] [-v] [-r|&#8211;reuse] [&#8211;create-identity-key] [-i <i>id_file</i>] [-c <i>cert_file</i>] [-m <i>num</i>] [-a <i>address</i>:<i>port</i>]</p>
+<p> <code>tor-gencert</code> [-h|&#8211;help] [-v] [-r|&#8211;reuse] [--create-identity-key] [-i <i>id_file</i>] [-c <i>cert_file</i>] [-m <i>num</i>] [-a <i>address</i>:<i>port</i>]</p>
 <h2>DESCRIPTION</h2>
 <p> <code>tor-gencert</code> generates certificates and private keys for use by Tor directory authorities running the v3 Tor directory protocol, as used by Tor 0.2.0 and later. If you are not running a directory authority, you don&#8217;t need to use tor-gencert. </p>
 <p> Every directory authority has a long term authority <i>identity</i> <i>key</i> (which is distinct from the identity key it uses as a Tor server); this key should be kept offline in a secure location. It is used to certify shorter-lived <i>signing</i> <i>keys</i>, which are kept online and used by the directory authority to sign votes and consensus documents. </p>
@@ -30,7 +30,7 @@ description: "tor-gencert – Generate certs and keys for Tor directory authorit
 <dd> Generate a new identity key. You should only use this option the first time you run tor-gencert; in the future, you should use the identity key that&#8217;s already there.</dd></dl>
 <p> <code>-i</code> <i>FILENAME</i></p>
 <dl>
-<dd> Read the identity key from the specified file. If the file is not present and &#8211;create-identity-key is provided, create the identity key in the specified file. Default: &quot;./authority_identity_key&quot;</dd></dl>
+<dd> Read the identity key from the specified file. If the file is not present and --create-identity-key is provided, create the identity key in the specified file. Default: &quot;./authority_identity_key&quot;</dd></dl>
 <p> <code>-s</code> <i>FILENAME</i></p>
 <dl>
 <dd> Write the signing key to the specified file. Default: &quot;./authority_signing_key&quot;</dd></dl>

@@ -30,7 +30,7 @@ description: "fence_ilo2 – Fence agent for HP iLO fence_ilo2 – Fence agent f
 <dt><code>-a, --ip=[ip]</code></dt>
 <dd>IP Address or Hostname <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt></dd>
 <dt><code>-n, --plug=[ip]</code></dt>
-<dd>IP address or hostname of fencing device (together with &#8211;port-as-ip) <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt></dd>
+<dd>IP address or hostname of fencing device (together with --port-as-ip) <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt></dd>
 <dt><code>-4, --inet4-only</code></dt>
 <dd>Forces agent to use IPv4 addresses only <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt></dd>
 <dt><code>-S, --password-script=[script]</code></dt>
@@ -106,7 +106,7 @@ description: "fence_ilo2 – Fence agent for HP iLO fence_ilo2 – Fence agent f
 <dt><code>ipaddr</code></dt>
 <dd>IP Address or Hostname <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt></dd>
 <dt><code>port</code></dt>
-<dd>IP address or hostname of fencing device (together with &#8211;port-as-ip) <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt></dd>
+<dd>IP address or hostname of fencing device (together with --port-as-ip) <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt></dd>
 <dt><code>inet4_only</code></dt>
 <dd>Forces agent to use IPv4 addresses only <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt></dd>
 <dt><code>passwd_script</code></dt>

@@ -10,7 +10,7 @@ description: "pdbedit – manage the SAM database (Database of Samba Users)"
 <p>pdbedit &#8211; manage the SAM database (Database of Samba Users)</p>
 <h2>Synopsis</h2>
 <dl>
-<dd>pdbedit [-a] [-b passdb-backend] [-c account-control] [-C value] [-d debuglevel] [-D drive] [-e passdb-backend] [-f fullname] [&#8211;force-initialized-passwords] [-g] [-h homedir] [-i passdb-backend] [-I domain] [-K] [-L] [-m] [-M SID|RID] [-N description] [-P account-policy] [-p profile] [&#8211;policies-reset] [-r] [-s configfile] [-S script] [&#8211;set-nt-hash] [-t] [&#8211;time-format] [-u username] [-U SID|RID] [-v] [-V] [-w] [-x] [-y] [-z] [-Z]</dd></dl>
+<dd>pdbedit [-a] [-b passdb-backend] [-c account-control] [-C value] [-d debuglevel] [-D drive] [-e passdb-backend] [-f fullname] [--force-initialized-passwords] [-g] [-h homedir] [-i passdb-backend] [-I domain] [-K] [-L] [-m] [-M SID|RID] [-N description] [-P account-policy] [-p profile] [--policies-reset] [-r] [-s configfile] [-S script] [--set-nt-hash] [-t] [--time-format] [-u username] [-U SID|RID] [-v] [-V] [-w] [-x] [-y] [-z] [-Z]</dd></dl>
 <h2>Description</h2>
 <p>This tool is part of the <code><a href="/docs/linux/man/7-samba/">samba</a></code>(7) suite. </p>
 <p> The pdbedit program is used to manage the users accounts stored in the sam database and can only be run by root. </p>
@@ -87,10 +87,10 @@ samba:45:0F2B255F7B67A7A9AAD3B435B51404EE:
 <dl>
 <dd>This option can be used while adding or modifying a user account. It will specify the user&#8217;s logon script path. </dd>
 <p> Example: -S &quot;\\BERSERKER\netlogon\sorce.bat&quot;</dl>
-<p> &#8211;set-nt-hash</p>
+<p> --set-nt-hash</p>
 <dl>
 <dd>This option can be used while modifying a user account. It will set the user&#8217;s password using the nt-hash value given as hexadecimal string. Useful to synchronize passwords. </dd>
-<p> Example: &#8211;set-nt-hash 8846F7EAEE8FB117AD06BDD830B7586C</dl>
+<p> Example: --set-nt-hash 8846F7EAEE8FB117AD06BDD830B7586C</dl>
 <p> -p|&#8211;profile profile</p>
 <dl>
 <dd>This option can be used while adding or modifying a user account. It will specify the user&#8217;s profile directory. </dd>
@@ -103,9 +103,9 @@ samba:45:0F2B255F7B67A7A9AAD3B435B51404EE:
 <dl>
 <dd>This option can be used while adding or modifying a user account. It will specify the users&#8217; new SID (Security Identifier) or rid. </dd>
 <p> Example: -U S-1-5-21-2447931902-1787058256-3961074038-5004 </p>
-<p> Example: &#8216;&#8211;user SID&#8217; S-1-5-21-2447931902-1787058256-3961074038-5004 </p>
+<p> Example: &#8216;--user SID&#8217; S-1-5-21-2447931902-1787058256-3961074038-5004 </p>
 <p> Example: -U 5004 </p>
-<p> Example: &#8216;&#8211;user SID&#8217; 5004</dl>
+<p> Example: &#8216;--user SID&#8217; 5004</dl>
 <p> -c|&#8211;account-control account-control</p>
 <dl>
 <dd>This option can be used while adding or modifying a user account. It will specify the users&#8217; account control property. Possible flags are listed below. </dd>
@@ -209,7 +209,7 @@ account policy value for bad lockout attempt is now 3</pre>
 <dd>If you specify <i>-y</i>, then <i>-i in-backend -e out-backend</i> applies to the account policies instead of the user database. </dd>
 <p> This option will allow one to migrate account policies from their default tdb-store into a passdb backend, e.g. an LDAP directory server. </p>
 <p> Example: pdbedit -y -i tdbsam: -e ldapsam:<a href="ldap://my.ldap.host">ldap://my.ldap.host</a></dl>
-<p> &#8211;force-initialized-passwords</p>
+<p> --force-initialized-passwords</p>
 <dl>
 <dd>This option forces all users to change their password upon next login.</dd></dl>
 <p> -N|&#8211;account-desc description</p>
@@ -224,21 +224,21 @@ account policy value for bad lockout attempt is now 3</pre>
 <dl>
 <dd>This option can be used while adding or modifying a user account. It will reset the stored bad login counter from a specified user. </dd>
 <p> Example: -z</dl>
-<p> &#8211;policies-reset</p>
+<p> --policies-reset</p>
 <dl>
 <dd>This option can be used to reset the general password policies stored for a domain to their default values. </dd>
-<p> Example: &#8211;policies-reset</dl>
+<p> Example: --policies-reset</dl>
 <p> -I|&#8211;domain</p>
 <dl>
 <dd>This option can be used while adding or modifying a user account. It will specify the user&#8217;s domain field. </dd>
 <p> Example: -I &quot;MYDOMAIN&quot;</dl>
-<p> &#8211;time-format</p>
+<p> --time-format</p>
 <dl>
 <dd>This option is currently not being used.</dd></dl>
 <p> -?|&#8211;help</p>
 <dl>
 <dd>Print a summary of command line options.</dd></dl>
-<p> &#8211;usage</p>
+<p> --usage</p>
 <dl>
 <dd>Display brief usage message.</dd></dl>
 <p> -d|&#8211;debuglevel=level</p>
@@ -256,7 +256,7 @@ account policy value for bad lockout attempt is now 3</pre>
 <p> -l|&#8211;log-basename=logdirectory</p>
 <dl>
 <dd>Base directory name for log/debug files. The extension <code>&quot;.progname&quot;</code> will be appended (e.g. log.smbclient, log.smbd, etc&#8230;). The log file is never removed by the client.</dd></dl>
-<p> &#8211;option=&lt;name&gt;=&lt;value&gt;</p>
+<p> --option=&lt;name&gt;=&lt;value&gt;</p>
 <dl>
 <dd>Set the <code><a href="/docs/linux/man/5-smb-conf/">smb.conf</a></code>(5) option &quot;&lt;name&gt;&quot; to value &quot;&lt;value&gt;&quot; from the command line. This overrides compiled-in defaults and options read from the configuration file.</dd></dl>
 <h2>Notes</h2>

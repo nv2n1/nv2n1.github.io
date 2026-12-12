@@ -43,7 +43,7 @@ description: "gpgsm – CMS encryption and signing tool"
 <dd> Behave as a Dirmngr client issuing the request <i>command</i> with the optional list of <i>args</i>. The output of the Dirmngr is printed stdout. Please note that file names given as arguments should have an absolute file name (i.e. commencing with <code>/</code>) because they are passed verbatim to the Dirmngr and the working directory of the Dirmngr might not be the same as the one of this client. Currently it is not possible to pass data via stdin to the Dirmngr. <i>command</i> should not contain spaces. </dd>
 <p> This is command is required for certain maintaining tasks of the dirmngr where a dirmngr must be able to call back to <code>gpgsm</code>. See the Dirmngr manual for details. </p>
 <dt><code>--call-protect-tool </code><i>arguments</i></dt>
-<dd> Certain maintenance operations are done by an external program call <code>gpg-protect-tool</code>; this is usually not installed in a directory listed in the PATH variable. This command provides a simple wrapper to access this tool. <i>arguments</i> are passed verbatim to this command; use &#8216;&#8211;help&#8217; to get a list of supported operations. </dd>
+<dd> Certain maintenance operations are done by an external program call <code>gpg-protect-tool</code>; this is usually not installed in a directory listed in the PATH variable. This command provides a simple wrapper to access this tool. <i>arguments</i> are passed verbatim to this command; use &#8216;--help&#8217; to get a list of supported operations. </dd>
 </dl>
 <h3>How to manage the certificates and keys</h3>
 <p> &nbsp; </p>
@@ -73,7 +73,7 @@ description: "gpgsm – CMS encryption and signing tool"
 <dt><code>--export [</code><i>pattern</i>]</dt>
 <dd> Export all certificates stored in the Keybox or those specified by the optional <i>pattern</i>. Those pattern consist of a list of user ids (see: [how-to-specify-a-user-id]). When used along with the <code>--armor</code> option a few informational lines are prepended before each block. There is one limitation: As there is no commonly agreed upon way to pack more than one certificate into an ASN.1 structure, the binary export (i.e. without using <code>armor</code>) works only for the export of one certificate. Thus it is required to specify a <i>pattern</i> which yields exactly one certificate. Ephemeral certificate are only exported if all <i>pattern</i> are given as fingerprints or keygrips. </dd>
 <dt><code>--export-secret-key-p12 </code><i>key-id</i></dt>
-<dd> Export the private key and the certificate identified by <i>key-id</i> using the PKCS#12 format. When used with the <code>--armor</code> option a few informational lines are prepended to the output. Note, that the PKCS#12 format is not very secure and proper transport security should be used to convey the exported key. (See: [option &#8211;p12-charset].) </dd>
+<dd> Export the private key and the certificate identified by <i>key-id</i> using the PKCS#12 format. When used with the <code>--armor</code> option a few informational lines are prepended to the output. Note, that the PKCS#12 format is not very secure and proper transport security should be used to convey the exported key. (See: [option --p12-charset].) </dd>
 <dt><code>--export-secret-key-p8 </code><i>key-id</i></dt>
 <dd> <code>--export-secret-key-raw </code><i>key-id</i> Export the private key of the certificate identified by <i>key-id</i> with any encryption stripped. The <code>&#8230;-raw</code> command exports in PKCS#1 format; the <code>&#8230;-p8</code> command exports in PKCS#8 format. When used with the <code>--armor</code> option a few informational lines are prepended to the output. These commands are useful to prepare a key for use on a TLS server. </dd>
 <dt><code>--import [</code><i>files</i>]</dt>
@@ -374,10 +374,10 @@ $ gpgsm -er goo [at] bar.net &lt;plaintext &gt;ciphertext
 </pre>
 </dd></dl>
 <h2>FILES</h2>
-<p> There are a few configuration files to control certain aspects of <code>gpgsm</code>&#8216;s operation. Unless noted, they are expected in the current home directory (see: [option &#8211;homedir]). </p>
+<p> There are a few configuration files to control certain aspects of <code>gpgsm</code>&#8216;s operation. Unless noted, they are expected in the current home directory (see: [option --homedir]). </p>
 <dl>
 <dt><code>gpgsm.conf</code></dt>
-<dd> This is the standard configuration file read by <code>gpgsm</code> on startup. It may contain any valid long option; the leading two dashes may not be entered and the option may not be abbreviated. This default name may be changed on the command line (see: [gpgsm-option &#8211;options]). You should backup this file. </dd>
+<dd> This is the standard configuration file read by <code>gpgsm</code> on startup. It may contain any valid long option; the leading two dashes may not be entered and the option may not be abbreviated. This default name may be changed on the command line (see: [gpgsm-option --options]). You should backup this file. </dd>
 <dt><code>policies.txt</code></dt>
 <dd> This is a list of allowed CA policies. This file should list the object identifiers of the policies line by line. Empty lines and lines starting with a hash mark are ignored. Policies missing in this file and not marked as critical in the certificate will print only a warning; certificates with policies marked as critical and not listed in this file will fail the signature verification. You should backup this file. </dd>
 <p> For example, to allow only the policy 2.289.9.9, the file should look like this: </p>
@@ -402,7 +402,7 @@ $ gpgsm -er goo [at] bar.net &lt;plaintext &gt;ciphertext
 <dd> This file is a collection of common certificates used to populated a newly created &#8216;<i>pubring.kbx</i>&#8216;. An administrator may replace this file with a custom one. The format is a concatenation of PEM encoded X.509 certificates. This global file is installed in the data directory (e.g. &#8216;<i>/usr/share/gnupg/com-certs.pem</i>&#8216;). </dd>
 </dl>
 <p> Note that on larger installations, it is useful to put predefined files into the directory &#8216;<i>/etc/skel/.gnupg/</i>&#8216; so that newly created users start up with a working configuration. For existing users a small helper script is provided to create these files (see: [addgnupghome]). </p>
-<p> For internal purposes <code>gpgsm</code> creates and maintains a few other files; they all live in the current home directory (see: [option &#8211;homedir]). Only <code>gpgsm</code> may modify these files. </p>
+<p> For internal purposes <code>gpgsm</code> creates and maintains a few other files; they all live in the current home directory (see: [option --homedir]). Only <code>gpgsm</code> may modify these files. </p>
 <dl>
 <dt><code>pubring.kbx</code></dt>
 <dd> This a database file storing the certificates as well as meta information. For debugging purposes the tool <code>kbxutil</code> may be used to show the internal structure of this file. You should backup this file. </dd>

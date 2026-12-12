@@ -49,7 +49,7 @@ description: "fedup – Fedora Upgrade tool"
 <dl>
 <dd>Online repos matching <i>VERSION</i> (a number or &quot;rawhide&quot;)</dd></dl>
 <p> Multiple sources may be used, if desired.</p>
-<h3>Additional options for &#8211;network</h3>
+<h3>Additional options for --network</h3>
 <p><code>--enablerepo</code> <i>REPOID</i></p>
 <dl>
 <dd>Enable one or more repos (wildcards allowed).</dd></dl>

@@ -10,16 +10,16 @@ description: "asciinema – terminal session recorder"
 
 <p> asciinema &#8211; terminal session recorder</p>
 <h2>SYNOPSIS</h2>
-<p> <code>asciinema</code> <i>[-h] [&#8211;version] command [&lt;args&gt;]</i></p>
+<p> <code>asciinema</code> <i>[-h] [--version] command [&lt;args&gt;]</i></p>
 <h2>DESCRIPTION</h2>
 <p> Terminal session recorder and the best companion of asciinema.org service. </p>
 <p> asciinema is composed of multiple commands, similar to git, apt-get or brew. </p>
 <p> When you run asciinema with no arguments help messages is displayed, listing all available commands with their options.</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt>-h, &#8211;help</dt>
+<dt>-h, --help</dt>
 <dd> Display help message</dd>
-<dt>&#8211;version</dt>
+<dt>--version</dt>
 <dd> Display version information</dd></dl>
 <h2>COMMANDS</h2>
 <p> <code>rec [&lt;filename&gt;]</code></p>
@@ -34,15 +34,15 @@ description: "asciinema – terminal session recorder"
 <dt>Available options:</dt>
 <dl>
 <dl>
-<dt>-c, &#8211;command</dt>
+<dt>-c, --command</dt>
 <dd> specify command to record, defaults to $SHELL</dd>
 <dt>-t</dt>
 <dd> specify the title of the asciicast</dd>
-<dt>-w, &#8211;max-wait</dt>
+<dt>-w, --max-wait</dt>
 <dd> reduce recorded terminal inactivity to max &lt;sec&gt; seconds</dd>
-<dt>-y, &#8211;yes</dt>
+<dt>-y, --yes</dt>
 <dd> answer &quot;yes&quot; to all prompts (e.g. upload confirmation)</dd>
-<dt>-q, &#8211;quiet</dt>
+<dt>-q, --quiet</dt>
 <dd> be quiet, suppress all notices/warnings (implies -y)</dd></dl>
 </dl>
 </dl>
@@ -57,7 +57,7 @@ description: "asciinema – terminal session recorder"
 <dt>Available options:</dt>
 <dl>
 <dl>
-<dt>-w, &#8211;max-wait</dt>
+<dt>-w, --max-wait</dt>
 <dd> reduce replayed terminal inactivity to max <i>sec</i> seconds</dd></dl>
 </dl>
 </dl>

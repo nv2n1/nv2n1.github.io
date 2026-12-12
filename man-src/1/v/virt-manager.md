@@ -25,13 +25,13 @@ description: "virt-manager – display the virtual machine desktop management to
 <dt><code>--connect</code>=URI</dt>
 <dd> Specify the hypervisor connection <tt>&quot;URI&quot;</tt></dd>
 <dt><code>--debug</code></dt>
-<dd> List debugging output to the console (normally this is only logged in ~/.cache/virt-manager/virt-manager.log). This function implies &#8211;no-fork.</dd>
+<dd> List debugging output to the console (normally this is only logged in ~/.cache/virt-manager/virt-manager.log). This function implies --no-fork.</dd>
 <dt><code>--no-fork</code></dt>
 <dd> Don&#8217;t fork <tt>&quot;virt-manager&quot;</tt> off into the background: run it blocking the current terminal. Useful for seeing possible errors dumped to stdout/stderr.</dd>
 <dt><code>--no-conn-autostart</code></dt>
 <dd> Don&#8217;t autostart any libvirt connections when launching <tt>&quot;virt-manager&quot;</tt>.</dd>
 <dt><code>--show-DIALOG-WINDOW</code></dt>
-<dd> Display the corresponding <tt>&quot;DIALOG-WINDOW&quot;</tt> when launching <tt>&quot;virt-manager&quot;</tt>. This function implies &#8211;no-conn-autostart and the manager window will not be shown at startup in this case. </dd>
+<dd> Display the corresponding <tt>&quot;DIALOG-WINDOW&quot;</tt> when launching <tt>&quot;virt-manager&quot;</tt>. This function implies --no-conn-autostart and the manager window will not be shown at startup in this case. </dd>
 <p> The following <tt>&quot;DIALOG-WINDOW&quot;</tt> options are currently available:</p>
 <dl>
 <dl>
@@ -50,7 +50,7 @@ description: "virt-manager – display the virtual machine desktop management to
 </dl>
 <dt><code>--spice-disable-auto-usbredir</code></dt>
 <dd> Auto USB redirection is supported by default. This option switches off it.</dd></dl>
-<p> Standard GTK options like &#8211;g-fatal-warnings are also accepted.</p>
+<p> Standard GTK options like --g-fatal-warnings are also accepted.</p>
 <h2>BUGS</h2>
 <p> Please see &lt;<a rel="nofollow" href="http://virt-manager.org/bugs/">http://virt-manager.org/bugs/</a>&gt;</p>
 <h2>COPYRIGHT</h2>

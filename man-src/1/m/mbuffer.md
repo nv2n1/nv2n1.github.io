@@ -99,7 +99,7 @@ description: "mbuffer – measuring buffer"
  <i>memlock</i>: lock buffer in memory (option -L)<br/>
  <i>showstatus</i>: print transfer status on console (option -q)<br/>
  <i>logstatus</i>: write transfer status to logfile (option -Q)<br/>
- <i>tcpbuffer</i>: TCP buffer size (option &#8211;tcpbuffer) </p>
+ <i>tcpbuffer</i>: TCP buffer size (option --tcpbuffer) </p>
 <h2>ENVIRONMENT VARIABLES</h2>
 <p> If TMPDIR is set, mbuffer allocates storage for file-based buffers in this directory. If TMPDIR is unset, <i>/var/tmp</i> will be used.</p>
 <h2>FILES</h2>

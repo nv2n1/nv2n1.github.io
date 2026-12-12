@@ -25,24 +25,24 @@ git - cvsserver[options][pserver | server][&lt;directory&gt;...]
 </code></pre>
 <h2>OPTIONS</h2>
 <p> All these options obviously only make sense if enforced by the server side. They have been implemented to resemble the <code><a href="/docs/linux/man/1-git-daemon/">git-daemon</a></code>(1) options as closely as possible. </p>
-<p> &#8211;base-path &lt;path&gt;</p>
+<p> --base-path &lt;path&gt;</p>
 <dl>
 <dd> Prepend <i>path</i> to requested CVSROOT</dd></dl>
-<p> &#8211;strict-paths</p>
+<p> --strict-paths</p>
 <dl>
 <dd> Don&#8217;t allow recursing into subdirectories</dd></dl>
-<p> &#8211;export-all</p>
+<p> --export-all</p>
 <dl>
 <dd> Don&#8217;t check for gitcvs.enabled in config. You also have to specify a list of allowed directories (see below) if you want to use this option.</dd></dl>
-<p> -V, &#8211;version</p>
+<p> -V, --version</p>
 <dl>
 <dd> Print version information and exit</dd></dl>
-<p> -h, -H, &#8211;help</p>
+<p> -h, -H, --help</p>
 <dl>
 <dd> Print usage information and exit</dd></dl>
 <p> &lt;directory&gt;</p>
 <dl>
-<dd> You can specify a list of allowed directories. If no directories are given, all are allowed. This is an additional restriction, gitcvs access still needs to be enabled by the gitcvs.enabled config option unless <i>&#8211;export-all</i> was given, too.</dd></dl>
+<dd> You can specify a list of allowed directories. If no directories are given, all are allowed. This is an additional restriction, gitcvs access still needs to be enabled by the gitcvs.enabled config option unless <i>--export-all</i> was given, too.</dd></dl>
 <h2>DESCRIPTION</h2>
 <p> This application is a CVS emulation layer for Git. </p>
 <p> It is highly functional. However, not all methods are implemented, and for those methods that are implemented, not all switches are implemented. </p>
@@ -198,7 +198,7 @@ cvs -d &quot;:ext;CVS_SERVER=git cvsserver:user [at] server/path/repo.git&quot; 
 <p> </p>
 <h2>ENVIRONMENT</h2>
 <p> These variables obviate the need for command-line options in some circumstances, allowing easier restricted usage through git-shell. </p>
-<p> GIT_CVSSERVER_BASE_PATH takes the place of the argument to &#8211;base-path. </p>
+<p> GIT_CVSSERVER_BASE_PATH takes the place of the argument to --base-path. </p>
 <p> GIT_CVSSERVER_ROOT specifies a single-directory whitelist. The repository must still be configured to allow access through git-cvsserver, as described above. </p>
 <p> When these environment variables are set, the corresponding command-line arguments may not be used.</p>
 <h2>ECLIPSE CVS CLIENT NOTES</h2>

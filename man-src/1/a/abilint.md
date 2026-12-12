@@ -22,7 +22,7 @@ abilint[options][&lt;abi - file1&gt;]
 <dd> <code>--help</code> </dd>
 <p> Display a short help message and exits.</p>
 <dt>&bull;</dt>
-<dd> <i>&#8211;version | -v</i> </dd>
+<dd> <i>--version | -v</i> </dd>
 <p> Display the version of the program and exit.</p>
 <dt>&bull;</dt>
 <dd> <code>--debug-info-dir</code> &lt;<i>path</i>&gt; </dd>

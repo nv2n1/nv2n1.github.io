@@ -98,9 +98,9 @@ $ git init
 $ git p4 sync //path/in/your/perforce/depot
 </pre>
 </dd></dl>
-<p> This imports the specified depot into <i>refs/remotes/p4/master</i> in an existing Git repository. The <i>&#8211;branch</i> option can be used to specify a different branch to be used for the p4 content. </p>
+<p> This imports the specified depot into <i>refs/remotes/p4/master</i> in an existing Git repository. The <i>--branch</i> option can be used to specify a different branch to be used for the p4 content. </p>
 <p> If a Git repository includes branches <i>refs/remotes/origin/p4</i>, these will be fetched and consulted first during a <i>git p4 sync</i>. Since importing directly from p4 is considerably slower than pulling changes from a Git remote, this can be useful in a multi-developer environment. </p>
-<p> If there are multiple branches, doing <i>git p4 sync</i> will automatically use the &quot;BRANCH DETECTION&quot; algorithm to try to partition new changes into the right branch. This can be overridden with the <i>&#8211;branch</i> option to specify just a single branch to update.</p>
+<p> If there are multiple branches, doing <i>git p4 sync</i> will automatically use the &quot;BRANCH DETECTION&quot; algorithm to try to partition new changes into the right branch. This can be overridden with the <i>--branch</i> option to specify just a single branch to update.</p>
 <h3>Rebase</h3>
 <p> A common working pattern is to fetch the latest changes from the p4 depot and merge them with local uncommitted changes. Often, the p4 repository is the ultimate location for all code, thus a rebase workflow makes sense. This command does <i>git p4 sync</i> followed by <i>git rebase</i> to move local commits on top of updated p4 changes. </p>
 <dl>
@@ -125,22 +125,22 @@ $ git p4 submit
 $ git p4 submit topicbranch
 </pre>
 </dd></dl>
-<p> The upstream reference is generally <i>refs/remotes/p4/master</i>, but can be overridden using the <i>&#8211;origin=</i> command-line option. </p>
-<p> The p4 changes will be created as the user invoking <i>git p4 submit</i>. The <i>&#8211;preserve-user</i> option will cause ownership to be modified according to the author of the Git commit. This option requires admin privileges in p4, which can be granted using <i>p4 protect</i>.</p>
+<p> The upstream reference is generally <i>refs/remotes/p4/master</i>, but can be overridden using the <i>--origin=</i> command-line option. </p>
+<p> The p4 changes will be created as the user invoking <i>git p4 submit</i>. The <i>--preserve-user</i> option will cause ownership to be modified according to the author of the Git commit. This option requires admin privileges in p4, which can be granted using <i>p4 protect</i>.</p>
 <h2>OPTIONS</h2>
 <h3>General options</h3>
 <p> All commands except clone accept these options. </p>
-<p> &#8211;git-dir &lt;dir&gt;</p>
+<p> --git-dir &lt;dir&gt;</p>
 <dl>
 <dd> Set the <i>GIT_DIR</i> environment variable. See <code><a href="/docs/linux/man/1-git/">git</a></code>(1).</dd></dl>
-<p> &#8211;verbose, -v</p>
+<p> --verbose, -v</p>
 <dl>
 <dd> Provide more progress information.</dd></dl>
 <h3>Sync options</h3>
 <p> These options can be used in the initial <i>clone</i> as well as in subsequent <i>sync</i> operations. </p>
-<p> &#8211;branch &lt;branch&gt;</p>
+<p> --branch &lt;branch&gt;</p>
 <dl>
-<dd> Import changes into given branch. If the branch starts with <i>refs/</i>, it will be used as is. Otherwise if it does not start with <i>p4/</i>, that prefix is added. The branch is assumed to name a remote tracking, but this can be modified using <i>&#8211;import-local</i>, or by giving a full ref name. The default branch is <i>master</i>. </dd>
+<dd> Import changes into given branch. If the branch starts with <i>refs/</i>, it will be used as is. Otherwise if it does not start with <i>p4/</i>, that prefix is added. The branch is assumed to name a remote tracking, but this can be modified using <i>--import-local</i>, or by giving a full ref name. The default branch is <i>master</i>. </dd>
 <p> This example imports a new remote &quot;p4/proj2&quot; into an existing Git repository: </p>
 <dl>
 <dd>
@@ -150,39 +150,39 @@ $ git p4 submit topicbranch
 </pre>
 </dd></dl>
 </dl>
-<p> &#8211;detect-branches</p>
+<p> --detect-branches</p>
 <dl>
 <dd> Use the branch detection algorithm to find new paths in p4. It is documented below in &quot;BRANCH DETECTION&quot;.</dd></dl>
-<p> &#8211;changesfile &lt;file&gt;</p>
+<p> --changesfile &lt;file&gt;</p>
 <dl>
 <dd> Import exactly the p4 change numbers listed in <i>file</i>, one per line. Normally, <i>git p4</i> inspects the current p4 repository state and detects the changes it should import.</dd></dl>
-<p> &#8211;silent</p>
+<p> --silent</p>
 <dl>
 <dd> Do not print any progress information.</dd></dl>
-<p> &#8211;detect-labels</p>
+<p> --detect-labels</p>
 <dl>
 <dd> Query p4 for labels associated with the depot paths, and add them as tags in Git. Limited usefulness as only imports labels associated with new changelists. Deprecated.</dd></dl>
-<p> &#8211;import-labels</p>
+<p> --import-labels</p>
 <dl>
 <dd> Import labels from p4 into Git.</dd></dl>
-<p> &#8211;import-local</p>
+<p> --import-local</p>
 <dl>
-<dd> By default, p4 branches are stored in <i>refs/remotes/p4/</i>, where they will be treated as remote-tracking branches by <code><a href="/docs/linux/man/1-git-branch/">git-branch</a></code>(1) and other commands. This option instead puts p4 branches in <i>refs/heads/p4/</i>. Note that future sync operations must specify <i>&#8211;import-local</i> as well so that they can find the p4 branches in refs/heads.</dd></dl>
-<p> &#8211;max-changes &lt;n&gt;</p>
+<dd> By default, p4 branches are stored in <i>refs/remotes/p4/</i>, where they will be treated as remote-tracking branches by <code><a href="/docs/linux/man/1-git-branch/">git-branch</a></code>(1) and other commands. This option instead puts p4 branches in <i>refs/heads/p4/</i>. Note that future sync operations must specify <i>--import-local</i> as well so that they can find the p4 branches in refs/heads.</dd></dl>
+<p> --max-changes &lt;n&gt;</p>
 <dl>
 <dd> Limit the number of imported changes to <i>n</i>. Useful to limit the amount of history when using the <i>@all</i> p4 revision specifier.</dd></dl>
-<p> &#8211;keep-path</p>
+<p> --keep-path</p>
 <dl>
-<dd> The mapping of file names from the p4 depot path to Git, by default, involves removing the entire depot path. With this option, the full p4 depot path is retained in Git. For example, path <i>//depot/main/foo/bar.c</i>, when imported from <i>//depot/main/</i>, becomes <i>foo/bar.c</i>. With <i>&#8211;keep-path</i>, the Git path is instead <i>depot/main/foo/bar.c</i>.</dd></dl>
-<p> &#8211;use-client-spec</p>
+<dd> The mapping of file names from the p4 depot path to Git, by default, involves removing the entire depot path. With this option, the full p4 depot path is retained in Git. For example, path <i>//depot/main/foo/bar.c</i>, when imported from <i>//depot/main/</i>, becomes <i>foo/bar.c</i>. With <i>--keep-path</i>, the Git path is instead <i>depot/main/foo/bar.c</i>.</dd></dl>
+<p> --use-client-spec</p>
 <dl>
 <dd> Use a client spec to find the list of interesting files in p4. See the &quot;CLIENT SPEC&quot; section below.</dd></dl>
 <h3>Clone options</h3>
 <p> These options can be used in an initial <i>clone</i>, along with the <i>sync</i> options described above. </p>
-<p> &#8211;destination &lt;directory&gt;</p>
+<p> --destination &lt;directory&gt;</p>
 <dl>
 <dd> Where to create the Git repository. If not provided, the last component in the p4 depot path is used to create a new directory.</dd></dl>
-<p> &#8211;bare</p>
+<p> --bare</p>
 <dl>
 <dd> Perform a bare clone. See <code><a href="/docs/linux/man/1-git-clone/">git-clone</a></code>(1).</dd></dl>
 <p> -/ &lt;path&gt;</p>
@@ -190,33 +190,33 @@ $ git p4 submit topicbranch
 <dd> Exclude selected depot paths when cloning.</dd></dl>
 <h3>Submit options</h3>
 <p> These options can be used to modify <i>git p4 submit</i> behavior. </p>
-<p> &#8211;origin &lt;commit&gt;</p>
+<p> --origin &lt;commit&gt;</p>
 <dl>
 <dd> Upstream location from which commits are identified to submit to p4. By default, this is the most recent p4 commit reachable from <i>HEAD</i>.</dd></dl>
 <p> -M</p>
 <dl>
 <dd> Detect renames. See <code><a href="/docs/linux/man/1-git-diff/">git-diff</a></code>(1). Renames will be represented in p4 using explicit <i>move</i> operations. There is no corresponding option to detect copies, but there are variables for both moves and copies.</dd></dl>
-<p> &#8211;preserve-user</p>
+<p> --preserve-user</p>
 <dl>
 <dd> Re-author p4 changes before submitting to p4. This option requires p4 admin privileges.</dd></dl>
-<p> &#8211;export-labels</p>
+<p> --export-labels</p>
 <dl>
 <dd> Export tags from Git as p4 labels. Tags found in Git are applied to the perforce working directory.</dd></dl>
-<p> &#8211;dry-run, -n</p>
+<p> --dry-run, -n</p>
 <dl>
 <dd> Show just what commits would be submitted to p4; do not change state in Git or p4.</dd></dl>
-<p> &#8211;prepare-p4-only</p>
+<p> --prepare-p4-only</p>
 <dl>
 <dd> Apply a commit to the p4 workspace, opening, adding and deleting files in p4 as for a normal submit operation. Do not issue the final &quot;p4 submit&quot;, but instead print a message about how to submit manually or revert. This option always stops after the first (oldest) commit. Git tags are not exported to p4.</dd></dl>
-<p> &#8211;conflict=(ask|skip|quit)</p>
+<p> --conflict=(ask|skip|quit)</p>
 <dl>
 <dd> Conflicts can occur when applying a commit to p4. When this happens, the default behavior (&quot;ask&quot;) is to prompt whether to skip this commit and continue, or quit. This option can be used to bypass the prompt, causing conflicting commits to be automatically skipped, or to quit trying to apply commits, without prompting.</dd></dl>
-<p> &#8211;branch &lt;branch&gt;</p>
+<p> --branch &lt;branch&gt;</p>
 <dl>
 <dd> After submitting, sync this named branch instead of the default p4/master. See the &quot;Sync options&quot; section above for more information.</dd></dl>
 <h3>Rebase options</h3>
 <p> These options can be used to modify <i>git p4 rebase</i> behavior. </p>
-<p> &#8211;import-labels</p>
+<p> --import-labels</p>
 <dl>
 <dd> Import p4 labels.</dd></dl>
 <h2>DEPOT PATH SYNTAX</h2>
@@ -232,16 +232,16 @@ $ git p4 submit topicbranch
 <dd> Import only changes 1 through 6.</dd></dl>
 <p> &quot;//depot/proj1@all //depot/proj2@all&quot;</p>
 <dl>
-<dd> Import all changes from both named depot paths into a single repository. Only files below these directories are included. There is not a subdirectory in Git for each &quot;proj1&quot; and &quot;proj2&quot;. You must use the <i>&#8211;destination</i> option when specifying more than one depot path. The revision specifier must be specified identically on each depot path. If there are files in the depot paths with the same name, the path with the most recently updated version of the file is the one that appears in Git.</dd></dl>
+<dd> Import all changes from both named depot paths into a single repository. Only files below these directories are included. There is not a subdirectory in Git for each &quot;proj1&quot; and &quot;proj2&quot;. You must use the <i>--destination</i> option when specifying more than one depot path. The revision specifier must be specified identically on each depot path. If there are files in the depot paths with the same name, the path with the most recently updated version of the file is the one that appears in Git.</dd></dl>
 <p> See <i>p4 help revisions</i> for the full syntax of p4 revision specifiers.</p>
 <h2>CLIENT SPEC</h2>
-<p> The p4 client specification is maintained with the <i>p4 client</i> command and contains among other fields, a View that specifies how the depot is mapped into the client repository. The <i>clone</i> and <i>sync</i> commands can consult the client spec when given the <i>&#8211;use-client-spec</i> option or when the useClientSpec variable is true. After <i>git p4 clone</i>, the useClientSpec variable is automatically set in the repository configuration file. This allows future <i>git p4 submit</i> commands to work properly; the submit command looks only at the variable and does not have a command-line option. </p>
+<p> The p4 client specification is maintained with the <i>p4 client</i> command and contains among other fields, a View that specifies how the depot is mapped into the client repository. The <i>clone</i> and <i>sync</i> commands can consult the client spec when given the <i>--use-client-spec</i> option or when the useClientSpec variable is true. After <i>git p4 clone</i>, the useClientSpec variable is automatically set in the repository configuration file. This allows future <i>git p4 submit</i> commands to work properly; the submit command looks only at the variable and does not have a command-line option. </p>
 <p> The full syntax for a p4 view is documented in <i>p4 help views</i>. <i>git p4</i> knows only a subset of the view syntax. It understands multi-line mappings, overlays with <i>+</i>, exclusions with <i>&#8211;</i> and double-quotes around whitespace. Of the possible wildcards, <i>git p4</i> only handles <i>&#8230;</i>, and only when it is at the end of the path. <i>git p4</i> will complain if it encounters an unhandled wildcard. </p>
 <p> Bugs in the implementation of overlap mappings exist. If multiple depot paths map through overlays to the same location in the repository, <i>git p4</i> can choose the wrong one. This is hard to solve without dedicating a client spec just for <i>git p4</i>. </p>
 <p> The name of the client can be given to <i>git p4</i> in multiple ways. The variable <i>git-p4.client</i> takes precedence if it exists. Otherwise, normal p4 mechanisms of determining the client are used: environment variable P4CLIENT, a file referenced by P4CONFIG, or the local host name.</p>
 <h2>BRANCH DETECTION</h2>
 <p> P4 does not have the same concept of a branch as Git. Instead, p4 organizes its content as a directory tree, where by convention different logical branches are in different locations in the tree. The <i>p4 branch</i> command is used to maintain mappings between different areas in the tree, and indicate related content. <i>git p4</i> can use these mappings to determine branch relationships. </p>
-<p> If you have a repository where all the branches of interest exist as subdirectories of a single depot path, you can use <i>&#8211;detect-branches</i> when cloning or syncing to have <i>git p4</i> automatically find subdirectories in p4, and to generate these as branches in Git. </p>
+<p> If you have a repository where all the branches of interest exist as subdirectories of a single depot path, you can use <i>--detect-branches</i> when cloning or syncing to have <i>git p4</i> automatically find subdirectories in p4, and to generate these as branches in Git. </p>
 <p> For example, if the P4 repository structure is: </p>
 <dl>
 <dd>
@@ -318,13 +318,13 @@ git config --add git-p4.branchList main:branchB
 <dd> List of p4 labels to ignore. This is built automatically as unimportable labels are discovered.</dd></dl>
 <p> git-p4.importLabels</p>
 <dl>
-<dd> Import p4 labels into git, as per &#8211;import-labels.</dd></dl>
+<dd> Import p4 labels into git, as per --import-labels.</dd></dl>
 <p> git-p4.labelImportRegexp</p>
 <dl>
 <dd> Only p4 labels matching this regular expression will be imported. The default value is <i>[a-zA-Z0-9_\-.]+$</i>.</dd></dl>
 <p> git-p4.useClientSpec</p>
 <dl>
-<dd> Specify that the p4 client spec should be used to identify p4 depot paths of interest. This is equivalent to specifying the option <i>&#8211;use-client-spec</i>. See the &quot;CLIENT SPEC&quot; section above. This variable is a boolean, not the name of a p4 client.</dd></dl>
+<dd> Specify that the p4 client spec should be used to identify p4 depot paths of interest. This is equivalent to specifying the option <i>--use-client-spec</i>. See the &quot;CLIENT SPEC&quot; section above. This variable is a boolean, not the name of a p4 client.</dd></dl>
 <h3>Submit variables</h3>
 <p> git-p4.detectRenames</p>
 <dl>
@@ -358,13 +358,13 @@ git config --add git-p4.branchList main:branchB
 <dd> If enabled, <i>git p4 submit</i> will attempt to cleanup RCS keywords ($Header$, etc). These would otherwise cause merge conflicts and prevent the submit going ahead. This option should be considered experimental at present.</dd></dl>
 <p> git-p4.exportLabels</p>
 <dl>
-<dd> Export Git tags to p4 labels, as per &#8211;export-labels.</dd></dl>
+<dd> Export Git tags to p4 labels, as per --export-labels.</dd></dl>
 <p> git-p4.labelExportRegexp</p>
 <dl>
 <dd> Only p4 labels matching this regular expression will be exported. The default value is <i>[a-zA-Z0-9_\-.]+$</i>.</dd></dl>
 <p> git-p4.conflict</p>
 <dl>
-<dd> Specify submit behavior when a conflict with p4 is found, as per &#8211;conflict. The default behavior is <i>ask</i>.</dd></dl>
+<dd> Specify submit behavior when a conflict with p4 is found, as per --conflict. The default behavior is <i>ask</i>.</dd></dl>
 <h2>IMPLEMENTATION DETAILS</h2>
 <dl>
 <dd> &bull; Changesets from p4 are imported using Git fast-import.</dd></dl>

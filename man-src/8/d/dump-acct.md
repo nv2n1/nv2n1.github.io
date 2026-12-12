@@ -22,9 +22,9 @@ description: "dump-acct – print an acct/pacct file in human-readable format"
 <dt><code>-n, --num NUMRECS</code></dt>
 <dd>Display only the first NUMRECS number of records.</dd>
 <dt><code>--byteswap</code></dt>
-<dd>Swap the bytes (relative to your system&#8217;s native byte order) in &#8211;raw output.</dd>
+<dd>Swap the bytes (relative to your system&#8217;s native byte order) in --raw output.</dd>
 <dt><code>--format</code></dt>
-<dd>Set output format with &#8211;raw option.</dd>
+<dd>Set output format with --raw option.</dd>
 <dt><code>--ahz FREQ</code></dt>
 <dd>Set the AHZ (platform dependent frequency in Hertz) to FREQ.</dd>
 <dt><code>-h, --help</code></dt>

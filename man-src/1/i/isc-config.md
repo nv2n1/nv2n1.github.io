@@ -17,19 +17,19 @@ description: "isc-config.sh – Get information about the installed version of I
 <dd>prints information related to the installed version of ISC BIND, such as the compiler and linker flags required to compile and link programs that use ISC BIND libraries. </dd>
 <p> The optional libraries are used to report specific details for compiling and linking for the listed libraries. The allowed choices are: <code>isc</code>, <code>isccc</code>, <code>isccfg</code>, <code>dns</code>, <code>lwres</code>, and <code>bind9</code>. Multiple libraries may be listed on the command line. (Some libraries require other libraries, so are implied.)</p>
 <h2>OPTIONS</h2>
-<p> &#8211;cflags</p>
+<p> --cflags</p>
 <dl>
 <dd> Prints the compiler command line options required to compile files that use ISC BIND. Use the <code>libraries</code> command line argument(s) to print additional specific flags to pass to the C compiler.</dd></dl>
-<p> &#8211;exec-prefix</p>
+<p> --exec-prefix</p>
 <dl>
 <dd> Prints the directory prefix used in the ISC BIND installation for architecture dependent files to standard output.</dd></dl>
-<p> &#8211;libs</p>
+<p> --libs</p>
 <dl>
 <dd> Prints the linker command line options used to link with the ISC BIND libraries. Use the <code>libraries</code> command line argument(s) to print additional specific flags.</dd></dl>
-<p> &#8211;prefix</p>
+<p> --prefix</p>
 <dl>
 <dd> Prints the directory prefix used in the ISC BIND installation for architecture independent files to standard output.</dd></dl>
-<p> &#8211;version</p>
+<p> --version</p>
 <dl>
 <dd> Prints the version of the installed ISC BIND suite.</dd></dl>
 <h2>RETURN VALUES</h2>

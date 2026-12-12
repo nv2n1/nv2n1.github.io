@@ -10,14 +10,14 @@ description: "llvm-ranlib – Generate index for LLVM archive"
 
 <p> llvm-ranlib &#8211; Generate index for LLVM archive </p>
 <h2>SYNOPSIS</h2>
-<p> <code>llvm-ranlib</code> [&#8211;version] [-help] &lt;archive-file&gt;</p>
+<p> <code>llvm-ranlib</code> [--version] [-help] &lt;archive-file&gt;</p>
 <h2>DESCRIPTION</h2>
 <p> The <code>llvm-ranlib</code> command is similar to the common Unix utility, <tt>&quot;ranlib&quot;</tt>. It adds or updates the symbol table in an LLVM archive file. Note that using the <code>llvm-ar</code> modifier <i>s</i> is usually more efficient than running <code>llvm-ranlib</code> which is only provided only for completness and compatibility. Unlike other implementations of <tt>&quot;ranlib&quot;</tt>, <code>llvm-ranlib</code> indexes LLVM bitcode files, not native object modules. You can list the contents of the symbol table with the <tt>&quot;llvm-nm -s&quot;</tt> command.</p>
 <h2>OPTIONS</h2>
 <dl>
 <dt><i>archive-file</i></dt>
 <dd> Specifies the archive-file to which the symbol table is added or updated.</dd>
-<dt><i>&#8211;version</i></dt>
+<dt><i>--version</i></dt>
 <dd> Print the version of <code>llvm-ranlib</code> and exit without building a symbol table.</dd>
 <dt><i>-help</i></dt>
 <dd> Print usage help for <code>llvm-ranlib</code> and exit without building a symbol table.</dd></dl>

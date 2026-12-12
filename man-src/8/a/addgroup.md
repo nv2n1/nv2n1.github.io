@@ -9,13 +9,13 @@ description: "adduser, addgroup – add a user or group to the system"
 
 <p>adduser, addgroup &#8211; add a user or group to the system</p>
 <h2>Synopsis</h2>
-<p><code>adduser</code> [options] [&#8211;home DIR] [&#8211;shell SHELL] [&#8211;no-create-home] [&#8211;uid ID] [&#8211;firstuid ID] [&#8211;lastuid ID] [&#8211;ingroup GROUP | &#8211;gid ID] [&#8211;disabled-password] [&#8211;disabled-login] [&#8211;gecos GECOS] [&#8211;add_extra_groups] [&#8211;encrypt-home] user </p>
-<p> <code>adduser</code> &#8211;system [options] [&#8211;home DIR] [&#8211;shell SHELL] [&#8211;no-create-home] [&#8211;uid ID] [&#8211;group | &#8211;ingroup GROUP | &#8211;gid ID] [&#8211;disabled-password] [&#8211;disabled-login] [&#8211;gecos GECOS] user </p>
-<p> <code>addgroup</code> [options] [&#8211;gid ID] group </p>
-<p> <code>addgroup</code> &#8211;system [options] [&#8211;gid ID] group </p>
+<p><code>adduser</code> [options] [--home DIR] [--shell SHELL] [--no-create-home] [--uid ID] [--firstuid ID] [--lastuid ID] [--ingroup GROUP | --gid ID] [--disabled-password] [--disabled-login] [--gecos GECOS] [--add_extra_groups] [--encrypt-home] user </p>
+<p> <code>adduser</code> --system [options] [--home DIR] [--shell SHELL] [--no-create-home] [--uid ID] [--group | --ingroup GROUP | --gid ID] [--disabled-password] [--disabled-login] [--gecos GECOS] user </p>
+<p> <code>addgroup</code> [options] [--gid ID] group </p>
+<p> <code>addgroup</code> --system [options] [--gid ID] group </p>
 <p> <code>adduser</code> [options] user group</p>
 <h3>Common Options</h3>
-<p>[&#8211;quiet] [&#8211;debug] [&#8211;force-badname] [&#8211;help|-h] [&#8211;version] [&#8211;conf FILE]</p>
+<p>[--quiet] [--debug] [--force-badname] [--help|-h] [--version] [--conf FILE]</p>
 <h2>Description</h2>
 <p><code>adduser</code> and <code>addgroup</code> add users and groups to the system according to command line options and configuration information in <i>/etc/adduser.conf</i>. They are friendlier front ends to the low level tools like <code>useradd,</code> <code>groupadd</code> and <code>usermod</code> programs, by default choosing Debian policy conformant UID and GID values, creating a home directory with skeletal configuration, running a custom script, and other features. <code>adduser</code> and <code>addgroup</code> can be run in one of five modes:</p>
 <h3>Add a normal user</h3>
@@ -59,7 +59,7 @@ description: "adduser, addgroup – add a user or group to the system"
 <dt><code>--disabled-login</code></dt>
 <dd>Do not run passwd to set the password. The user won&#8217;t be able to use her account until the password is set.</dd>
 <dt><code>--disabled-password</code></dt>
-<dd>Like &#8211;disabled-login, but logins are still possible (for example using SSH RSA keys) but not using password authentication.</dd>
+<dd>Like --disabled-login, but logins are still possible (for example using SSH RSA keys) but not using password authentication.</dd>
 <dt><code>--force-badname</code></dt>
 <dd>By default, user and group names are checked against the configurable regular expression <code>NAME_REGEX</code> (or <code>NAME_REGEX_SYSTEM</code> if <code>--system</code> is specified) specified in the configuration file. This option forces <code>adduser</code> and <code>addgroup</code> to apply only a weak check for validity of the name. <code>NAME_REGEX</code> is described in <code><a href="/docs/linux/man/5-adduser-conf/">adduser.conf</a></code>(5).</dd>
 <dt><code>--gecos GECOS</code></dt>

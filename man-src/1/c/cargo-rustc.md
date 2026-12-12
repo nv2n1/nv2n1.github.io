@@ -12,19 +12,19 @@ description: "cargo-rustc – Compile a package and all of its dependencies"
 <h2>SYNOPSIS</h2>
 <p> cargo rustc [OPTIONS] [&#8211;] [&lt;OPTS&gt;&#8230;]</p>
 <h2>DESCRIPTION</h2>
-<p> The specified target for the current package (or package specified by SPEC if provided) will be compiled along with all of its dependencies. The specified &#8230; will all be passed to the final compiler invocation, not any of the dependencies. Note that the compiler will still unconditionally receive arguments such as -L, &#8211;extern, and &#8211;crate-type, and the specified &#8230; will simply be added to the compiler invocation. </p>
-<p> This command requires that only one target is being compiled. If more than one target is available for the current package the filters of &#8211;lib, &#8211;bin, etc, must be used to select which target is compiled. To pass flags to all compiler processes spawned by Cargo, use the $RUSTFLAGS environment variable or the build.rustflags configuration option. </p>
+<p> The specified target for the current package (or package specified by SPEC if provided) will be compiled along with all of its dependencies. The specified &#8230; will all be passed to the final compiler invocation, not any of the dependencies. Note that the compiler will still unconditionally receive arguments such as -L, --extern, and --crate-type, and the specified &#8230; will simply be added to the compiler invocation. </p>
+<p> This command requires that only one target is being compiled. If more than one target is available for the current package the filters of --lib, --bin, etc, must be used to select which target is compiled. To pass flags to all compiler processes spawned by Cargo, use the $RUSTFLAGS environment variable or the build.rustflags configuration option. </p>
 <h2>OPTIONS</h2>
 <dl>
 <dt><code>-h, --help</code></dt>
 <dd> Print this message.</dd>
 <dl>
 </dl>
-<dt><code>-p </code>SPEC, &#8211;package SPEC</dt>
+<dt><code>-p </code>SPEC, --package SPEC</dt>
 <dd> The profile to compiler for.</dd>
 <dl>
 </dl>
-<dt><code>-j </code>N, &#8211;jobs N</dt>
+<dt><code>-j </code>N, --jobs N</dt>
 <dd> Number of parallel jobs, defaults to # of CPUs.</dd>
 <dl>
 </dl>

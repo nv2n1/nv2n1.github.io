@@ -1243,7 +1243,7 @@ description: "condor_submit Queue jobs for execution under HTCondor"
 <dl>
 <dd> An example of a job that uses this syntax may be one that wants to know how much memory it can use. The application cannot detect this itself, as it would potentially use all of the memory on a multi-slot machine. So the job determines the memory per slot, reducing it by 10% to account for miscellaneous overhead, and passes this as a command line argument to the application. In the submit description file will be</dd></dl>
 <p>&nbsp;<br/>
- arguments = &#8211;memory $$([TARGET.Memory * 0.9])</p>
+ arguments = --memory $$([TARGET.Memory * 0.9])</p>
 <dl>
 <dd> To insert two dollar sign characters ( $$ ) as literals into a ClassAd string, use</dd></dl>
 <p> $$(DOLLARDOLLAR)</p>

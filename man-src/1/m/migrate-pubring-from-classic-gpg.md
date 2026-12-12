@@ -10,7 +10,7 @@ description: "migrate-pubring-from-classic-gpg – Migrate a public keyring from
 
 <p> migrate-pubring-from-classic-gpg &#8211; Migrate a public keyring from &quot;classic&quot; to &quot;modern&quot; GnuPG</p>
 <h2>SYNOPSIS</h2>
-<p> <code>migrate-pubring-from-classic-gpg</code> [ <code>GPGHOMEDIR</code> | <i>&#8211;default</i> ] </p>
+<p> <code>migrate-pubring-from-classic-gpg</code> [ <code>GPGHOMEDIR</code> | <i>--default</i> ] </p>
 <h2>DESCRIPTION</h2>
 <p> <code>migrate-pubring-from-classic-gpg</code> migrates the public keyring in GnuPG home directory GPGHOMEDIR from the &quot;classic&quot; keyring format (pubring.gpg) to the &quot;modern&quot; keybox format using GnuPG versions 2.1 or 2.2 (pubring.kbx). </p>
 <p> Specifying <code>--default</code> selects the standard GnuPG home directory (looking at $GNUPGHOME first, and falling back to ~/.gnupg if unset. </p>
@@ -38,7 +38,7 @@ description: "migrate-pubring-from-classic-gpg – Migrate a public keyring from
 <dl>
 <dd> skipped PGP-2 keys: 1</dd></dl>
 <h2>ENVIRONMENT VARIABLES</h2>
-<p> <code>GNUPGHOME</code> Selects the GnuPG home directory when set and &#8211;default is given. </p>
+<p> <code>GNUPGHOME</code> Selects the GnuPG home directory when set and --default is given. </p>
 <p> <code>GPG</code> The name of the <code>gpg</code> executable (defaults to <code>gpg</code> ). </p>
 <h2>SEE ALSO</h2>
 <p> <code><a href="/docs/linux/man/1-gpg/">gpg</a></code>(1) </p>

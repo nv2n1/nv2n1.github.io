@@ -39,7 +39,7 @@ description: "eyeD3 – displays and manipulates id3-tags on mp3 files"
 <dd>Convert the file&#8217;s tag to ID3 v2.4 </dd>
 </dl>
 <h2>Tag Data</h2>
-<p>Options for manipulating tag data have the side-effect of removing a frame when the data specified is the empty string. For example, &#8211;artist=&quot;&quot; (or -a &quot;&quot;) would cause the artist frame to be removed. This is especially useful for removing comment frames. </p>
+<p>Options for manipulating tag data have the side-effect of removing a frame when the data specified is the empty string. For example, --artist=&quot;&quot; (or -a &quot;&quot;) would cause the artist frame to be removed. This is especially useful for removing comment frames. </p>
 <dl>
 <dt><code>-a </code>STRING, <code>--artist=</code>STRING</dt>
 <dd>Set artist the to STRING.</dd>
@@ -52,7 +52,7 @@ description: "eyeD3 – displays and manipulates id3-tags on mp3 files"
 <dt><code>-N </code>NUM, <code>--track-total=</code>NUM</dt>
 <dd>Set total number of tracks to NUM.</dd>
 <dt><code>-G </code>STRING, <code>--genre=</code>STRING</dt>
-<dd>Sets genre to STRING. (See &#8211;list-genres)</dd>
+<dd>Sets genre to STRING. (See --list-genres)</dd>
 <dt><code>-Y </code>YEAR, <code>--year=</code>YEAR</dt>
 <dd>Set the four digit year.</dd>
 <dt><code>-p </code>STRING, <code>--publisher=</code>STRING</dt>
@@ -68,7 +68,7 @@ description: "eyeD3 – displays and manipulates id3-tags on mp3 files"
 <dt><code>--remove-lyrics</code></dt>
 <dd>Remove all lyrics frames from the tag.</dd>
 <dt><code>--add-image=</code>IMG_PATH:TYPE[:DESCRIPTION]</dt>
-<dd>Add an image to the tag (APIC frame). The IMG_PATH is the image file to add to the tag. If the path value is empty the image frame with a value of TYPE is removed from the tag. The TYPE is one of the types listed when &#8216;eyeD3 &#8211;list-image-types&#8217; is run. The DESCRIPTION is optional and will default to &quot;&quot;. </dd>
+<dd>Add an image to the tag (APIC frame). The IMG_PATH is the image file to add to the tag. If the path value is empty the image frame with a value of TYPE is removed from the tag. The TYPE is one of the types listed when &#8216;eyeD3 --list-image-types&#8217; is run. The DESCRIPTION is optional and will default to &quot;&quot;. </dd>
 <p> A tag may not have more than one image frame with the same TYPE values.</p>
 <dt><code>--remove-images</code></dt>
 <dd>Remove all image (APIC) frames from the tag.</dd>
@@ -80,13 +80,13 @@ description: "eyeD3 – displays and manipulates id3-tags on mp3 files"
 <dt><code>-o </code>DIR, <code>--write-objects=</code>DIR</dt>
 <dd>Causes all attached objects (GEOB frames) to be written to the specified directory. The files are written with the name &quot;&lt;filename&gt;.&lt;mime-subtype&gt;&quot; in the specified directory.</dd>
 <dt><code>--set-text-frame=</code>FID:TEXT</dt>
-<dd>Set the value of a specific (i.e., FID) text frame. To remove the frame, specify an empty value. e.g., &#8211;set-text-frame=&quot;TDRC:&quot;</dd>
+<dd>Set the value of a specific (i.e., FID) text frame. To remove the frame, specify an empty value. e.g., --set-text-frame=&quot;TDRC:&quot;</dd>
 <dt><code>--set-user-text-frame=</code>DESC:TEXT</dt>
-<dd>Set the value of a TXXX text frame with a unique description. To remove the frame, specify an empty value. e.g., &#8211;set-user-text-frame=&quot;Description:&quot;</dd>
+<dd>Set the value of a TXXX text frame with a unique description. To remove the frame, specify an empty value. e.g., --set-user-text-frame=&quot;Description:&quot;</dd>
 <dt><code>--set-url-frame=</code>FID:URL</dt>
-<dd>Set the value of a specific (i.e., FID) URL frame. To remove the frame, specify an empty URL. e.g., &#8211;set-url-frame=&quot;WCOM:&quot;</dd>
+<dd>Set the value of a specific (i.e., FID) URL frame. To remove the frame, specify an empty URL. e.g., --set-url-frame=&quot;WCOM:&quot;</dd>
 <dt><code>--set-user-url-frame=</code>DESC:URL</dt>
-<dd>Set the value of a WXXX frame with unique description string. To remove the frame, specify an empty URL. e.g., &#8211;set-user-url-frame=&quot;Description:&quot;</dd>
+<dd>Set the value of a WXXX frame with unique description string. To remove the frame, specify an empty URL. e.g., --set-user-url-frame=&quot;Description:&quot;</dd>
 <dt><code>--play-count=</code>[+]N</dt>
 <dd>Set the play count (PCNT). If the argument value begins with &#8216;+&#8217; the value is incremented by N, otherwise it is set to exactly N.</dd>
 <dt><code>--bpm=</code>N</dt>
@@ -94,7 +94,7 @@ description: "eyeD3 – displays and manipulates id3-tags on mp3 files"
 <dt><code>--unique-file-id=</code>OWNER_ID:ID</dt>
 <dd>Add a UFID frame. If the ID arg is empty the UFID frame with OWNER_ID is removed. An OWNER_ID MUST be specified.</dd>
 <dt><code>--set-encoding=</code>latin1|utf8|utf16-LE|utf16-BE</dt>
-<dd>Set the encoding that is used for _all_ text frames in the tag. The encoding is applied only when the tag is updated, therefore a frame must be set or &#8211;force-update is present. Note that, unfortunately, utf8 is not supported by ID3 v2.3 tags.</dd>
+<dd>Set the encoding that is used for _all_ text frames in the tag. The encoding is applied only when the tag is updated, therefore a frame must be set or --force-update is present. Note that, unfortunately, utf8 is not supported by ID3 v2.3 tags.</dd>
 <dt><code>--remove-v1</code></dt>
 <dd>Remove ID3 v1.x tag.</dd>
 <dt><code>--remove-v2</code></dt>

@@ -9,14 +9,14 @@ description: "sg_xcopy – copy data to and from files and devices using SCSI EX
 
 <p>sg_xcopy &#8211; copy data to and from files and devices using SCSI EXTENDED COPY (XCOPY)</p>
 <h2>Synopsis</h2>
-<p><code>sg_xcopy</code> [<i>bs=BS</i>] [<i>conv=CONV</i>] [<i>count=COUNT</i>] [<i>ibs=BS</i>] [<i>if=IFILE</i>] [<i>iflag=FLAGS</i>] [<i>obs=BS</i>] [<i>of=OFILE</i>] [<i>oflag=FLAGS</i>] [<i>seek=SEEK</i>] [<i>skip=SKIP</i>] [<i>&#8211;help</i>] [<i>&#8211;version</i>] </p>
-<p> [<i>bpt=BPT</i>] [<i>cat=</i>0|1] [<i>dc=</i>0|1] [<i>id_usage=</i>{hold|discard|disable}] [<i>list_id=ID</i>] [<i>prio=PRIO</i>] [<i>time=</i>0|1] [<i>verbose=VERB</i>] [<i>&#8211;on_dst|&#8211;on_src</i>] [<i>&#8211;verbose</i>]</p>
+<p><code>sg_xcopy</code> [<i>bs=BS</i>] [<i>conv=CONV</i>] [<i>count=COUNT</i>] [<i>ibs=BS</i>] [<i>if=IFILE</i>] [<i>iflag=FLAGS</i>] [<i>obs=BS</i>] [<i>of=OFILE</i>] [<i>oflag=FLAGS</i>] [<i>seek=SEEK</i>] [<i>skip=SKIP</i>] [<i>--help</i>] [<i>--version</i>] </p>
+<p> [<i>bpt=BPT</i>] [<i>cat=</i>0|1] [<i>dc=</i>0|1] [<i>id_usage=</i>{hold|discard|disable}] [<i>list_id=ID</i>] [<i>prio=PRIO</i>] [<i>time=</i>0|1] [<i>verbose=VERB</i>] [<i>--on_dst|&#8211;on_src</i>] [<i>--verbose</i>]</p>
 <h2>Description</h2>
 <p>Copy data to and from any files. Specialized for &quot;files&quot; that are Linux SCSI devices that support the SCSI EXTENDED COPY (XCOPY) command. </p>
 <p> During the draft stages of SPC-4 the T10 committee has expanded the XCOPY command so that it now has two variants: &quot;LID1&quot; (for a List Identifier length of 1 byte) and &quot;LID4&quot; (for a List Identifier length of 4 bytes). This utility supports the older, LID1 variant which is also found in SPC-3 and earlier. While the LID1 variant in SPC-4 is command level (binary) compatible with XCOPY as defined in SPC-3, some of the command naming has changed. This utility uses the older, SPC-3 XCOPY names. </p>
 <p> This utility has similar syntax and semantics to <code><a href="/docs/linux/man/1-dd/">dd</a>(1)</code> but with no &quot;conversions&quot; is supported. </p>
 <p> The first group in the synopsis above are &quot;standard&quot; Unix <code><a href="/docs/linux/man/1-dd/">dd</a>(1)</code> operands. The second group are extra options added by this utility. Both groups are defined below in combined, alphabetical order. </p>
-<p> By default the XCOPY command is sent to <i>IFILE</i>. This can be changed with the <i>&#8211;on_dst</i> option which causes the XCOPY command to be sent to <i>OFILE</i> instead.</p>
+<p> By default the XCOPY command is sent to <i>IFILE</i>. This can be changed with the <i>--on_dst</i> option which causes the XCOPY command to be sent to <i>OFILE</i> instead.</p>
 <h2>Options</h2>
 <dl>
 <dt><code>bpt</code>=<i>BPT</i></dt>
@@ -62,7 +62,7 @@ description: "sg_xcopy – copy data to and from files and devices using SCSI EX
 <dt><code>--on_dst</code></dt>
 <dd>send the XCOPY command to the output file/device.</dd>
 <dt><code>--on_src</code></dt>
-<dd>send the XCOPY command to the input file/device. This is the default when this option and <i>&#8211;on_dst</i> are not given.</dd>
+<dd>send the XCOPY command to the input file/device. This is the default when this option and <i>--on_dst</i> are not given.</dd>
 <dt><code>-v</code>, <code>--verbose</code></dt>
 <dd>equivalent to <i>verbose=1</i>. When used twice, equivalent to <i>verbose=2</i>, etc.</dd>
 <dt><code>-V</code>, <code>--version</code></dt>
@@ -110,7 +110,7 @@ description: "sg_xcopy – copy data to and from files and devices using SCSI EX
  Start of loop, count=1024, bpt=65535, lba_in=0, lba_out=0<br/>
  sg_xcopy: 1024 blocks, 1 command </p>
 <p> Check the status of the EXTENDED COPY command: </p>
-<p> # sg_copy_results &#8211;status &#8211;list_id=2 /dev/sdp<br/>
+<p> # sg_copy_results --status --list_id=2 /dev/sdp<br/>
  Receive copy results (copy status):<br/>
 &nbsp;Held data discarded: Yes<br/>
 &nbsp;Copy manager status: Operation completed without errors<br/>

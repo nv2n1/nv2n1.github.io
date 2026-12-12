@@ -83,7 +83,7 @@ description: "make-redir – run \"make\" but automatically redirect its results
 <h2>BUGS</h2>
 <p> As noted above, only &quot;wrapped&quot; commands are redirected. Some commands that aren&#8217;t wrapped, and perhaps should be, include: install-info, ldconfig, rm, rmdir, chown, chgrp, and libtool. For permissions-related commands (like chmod, chown, and chgrp), consider also using fakeroot or make&#8217;s &quot;-k&quot; option. </p>
 <p> Options with optional arguments cannot accept arguments that begin with &quot;-&quot;, due to limitations of <a href="/docs/linux/man/1-getopt/">getopt</a>(1). </p>
-<p> cp&#8217;s &#8211;parents argument is supported, but it won&#8217;t work if the original files are being copied from a redirected location. </p>
+<p> cp&#8217;s --parents argument is supported, but it won&#8217;t work if the original files are being copied from a redirected location. </p>
 <p> When running make-redir, the makefile&#8217;s SHELL value is ignored. If you need to use the SHELL value provided by the makefile, run make-redir and provide &quot;SHELL=&#8230;&quot; with the correct shell value. If you do this, wrapped commands must never be invoked using their full pathname. </p>
 <h2>AUTHOR</h2>
 <p> David A. Wheeler </p>

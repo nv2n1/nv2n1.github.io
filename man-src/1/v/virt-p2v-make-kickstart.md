@@ -27,7 +27,7 @@ description: "virt-p2v-make-kickstart – Build the virt-p2v kickstart"
 <pre>
  virt-p2v-make-kickstart <a rel="nofollow" href="https://dl.fedoraproject.org/pub/fedora/linux/releases/21/Everything/x86_64/os/">https://dl.fedoraproject.org/pub/fedora/linux/releases/21/Everything/x86_64/os/</a>
 </pre>
-<p> To control the name of the output file, use the <i>-o</i> parameter. To tell kickstart to use a proxy server or web cache to download files, use the <i>&#8211;proxy</i> parameter.</p>
+<p> To control the name of the output file, use the <i>-o</i> parameter. To tell kickstart to use a proxy server or web cache to download files, use the <i>--proxy</i> parameter.</p>
 <h2>BUILDING A LIVE CD / ISO</h2>
 <p> Once you have the kickstart file, you can use <i><a href="/docs/linux/man/8-livecd-creator/">livecd-creator</a></i>(8) to make a live CD: </p>
 <pre>
@@ -106,12 +106,12 @@ description: "virt-p2v-make-kickstart – Build the virt-p2v kickstart"
 </pre>
 <p> Note that this requires considerably more memory because the PXE image is loaded into memory. Also that qemu&#8217;s TFTP server is very slow and the virt-p2v PXE image is very large, so it can appear to &#8220;hang&#8221; after pxelinux starts up.</dl>
 <h2>ADDING EXTRA PACKAGES</h2>
-<p> You can install extra packages using the <i>&#8211;install</i> option. This can be useful for making a more fully-featured virt-p2v disk with extra tools for debugging and troubleshooting. Give a list of packages, separated by commas. For example: </p>
+<p> You can install extra packages using the <i>--install</i> option. This can be useful for making a more fully-featured virt-p2v disk with extra tools for debugging and troubleshooting. Give a list of packages, separated by commas. For example: </p>
 <pre>
  virt-p2v-make-kickstart [...] --install tcpdump,traceroute
 </pre>
 <h2>ADDING AN SSH IDENTITY</h2>
-<p> You can inject an SSH identity (private key) file to the kickstart and hence into the ISO using the <i>&#8211;inject-ssh-identity</i> option. Note that you <i>cannot</i> inject a key once the ISO has been built. </p>
+<p> You can inject an SSH identity (private key) file to the kickstart and hence into the ISO using the <i>--inject-ssh-identity</i> option. Note that you <i>cannot</i> inject a key once the ISO has been built. </p>
 <p> First create a key pair. It must have an empty passphrase: </p>
 <pre>
  ssh-keygen -t rsa -N '' -f id_rsa

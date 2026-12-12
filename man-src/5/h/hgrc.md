@@ -458,7 +458,7 @@ my_path = <a rel="nofollow" href="http://example.com/path">http://example.com/pa
 <dt><code>tls</code></dt>
 <dd>Optional. Method to enable TLS when connecting to mail server: starttls, smtps or none. Default: none.</dd>
 <dt><code>verifycert</code></dt>
-<dd>Optional. Verification for the certificate of mail server, when <code>tls</code> is starttls or smtps. &quot;strict&quot;, &quot;loose&quot; or False. For &quot;strict&quot; or &quot;loose&quot;, the certificate is verified as same as the verification for HTTPS connections (see <code>[hostfingerprints]</code> and <code>[web] cacerts</code> also). For &quot;strict&quot;, sending email is also aborted, if there is no configuration for mail server in <code>[hostfingerprints]</code> and <code>[web] cacerts</code>. &#8211;insecure for <code>hg email</code>: overwrites this as &quot;loose&quot;. Default: &quot;strict&quot;.</dd>
+<dd>Optional. Verification for the certificate of mail server, when <code>tls</code> is starttls or smtps. &quot;strict&quot;, &quot;loose&quot; or False. For &quot;strict&quot; or &quot;loose&quot;, the certificate is verified as same as the verification for HTTPS connections (see <code>[hostfingerprints]</code> and <code>[web] cacerts</code> also). For &quot;strict&quot;, sending email is also aborted, if there is no configuration for mail server in <code>[hostfingerprints]</code> and <code>[web] cacerts</code>. --insecure for <code>hg email</code>: overwrites this as &quot;loose&quot;. Default: &quot;strict&quot;.</dd>
 <dt><code>username</code></dt>
 <dd>Optional. User name for authenticating with the SMTP server. Default: none.</dd>
 <dt><code>password</code></dt>

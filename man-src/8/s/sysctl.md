@@ -68,10 +68,10 @@ description: "sysctl – configure kernel parameters at runtime"
  /sbin/sysctl -n kernel.hostname<br/>
  /sbin/sysctl -w kernel.domainname=&quot;example.com&quot;<br/>
  /sbin/sysctl -p/etc/sysctl.conf<br/>
- /sbin/sysctl -a &#8211;pattern forward<br/>
- /sbin/sysctl -a &#8211;pattern forward$<br/>
- /sbin/sysctl -a &#8211;pattern &#8216;net.ipv4.conf.(eth|wlan)0.arp&#8217;<br/>
- /sbin/sysctl &#8211;system &#8211;pattern &#8216;^net.ipv6&#8217;</p>
+ /sbin/sysctl -a --pattern forward<br/>
+ /sbin/sysctl -a --pattern forward$<br/>
+ /sbin/sysctl -a --pattern &#8216;net.ipv4.conf.(eth|wlan)0.arp&#8217;<br/>
+ /sbin/sysctl --system --pattern &#8216;^net.ipv6&#8217;</p>
 <h2>Deprecated Parameters</h2>
 <p>The <code>base_reachable_time</code> and <code>retrans_time</code> are deprecated. The <code>sysctl</code> command does not allow changing values of these parameters. Users who insist to use deprecated kernel interfaces should push values to /proc file system by other means. For example: </p>
 <p> echo 256 &gt; /proc/sys/net/ipv6/neigh/eth0/base_reachable_time</p>

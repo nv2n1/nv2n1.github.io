@@ -588,7 +588,7 @@ zone 17.127.10.in-addr.arpa. {
 <dd><code>delayed-ack </code><i>count</i><code>;</code> <code>max-ack-delay </code><i>microseconds</i><code>;</code> </dd>
 <p> <i>Count</i> should be an integer value from zero to 2^16-1, and defaults to 28. The count represents how many DHCPv4 replies maximum will be queued pending transmission until after a database commit event. If this number is reached, a database commit event (commonly resulting in fsync() and representing a performance penalty) will be made, and the reply packets will be transmitted in a batch afterwards. This preserves the RFC2131 direction that &quot;stable storage&quot; be updated prior to replying to clients. Should the DHCPv4 sockets &quot;go dry&quot; (select() returns immediately with no read sockets), the commit is made and any queued packets are transmitted. </p>
 <p> Similarly, <i>microseconds</i> indicates how many microseconds are permitted to pass inbetween queuing a packet pending an fsync, and performing the fsync. Valid values range from 0 to 2^32-1, and defaults to 250,000 (1/4 of a second). </p>
-<p> Please note that as delayed-ack is currently experimental, the delayed-ack feature is not compiled in by default, but must be enabled at compile time with &#8216;./configure &#8211;enable-delayed-ack&#8217;.</dl>
+<p> Please note that as delayed-ack is currently experimental, the delayed-ack feature is not compiled in by default, but must be enabled at compile time with &#8216;./configure --enable-delayed-ack&#8217;.</dl>
 <p> The <i>do-forward-updates</i> statement</p>
 <dl>
 <dd><code>do-forward-updates </code><i>flag</i><code>;</code> </dd>

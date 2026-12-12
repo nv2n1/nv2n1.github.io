@@ -9,7 +9,7 @@ description: "xrdp – a Remote Desktop Protocol (RDP) server"
 
 <p><code>xrdp</code> &#8211; a Remote Desktop Protocol (RDP) server </p>
 <h2>Syntax</h2>
-<p>xrdp [ &#8211;nodaemon | &#8211;kill | &#8211;help ]</p>
+<p>xrdp [ --nodaemon | --kill | --help ]</p>
 <h2>Description</h2>
 <p><code>xrdp</code> is a Remote Desktop Protocol (RDP) Server.<br/>
  Unlike Windows NT/2000/2003 server, <code>xrdp</code> will not display a Windows desktop but an X window desktop to the user. It can also be used as a VNC-&gt;RDP bridge. </p>

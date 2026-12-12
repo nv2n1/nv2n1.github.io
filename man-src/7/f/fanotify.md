@@ -173,7 +173,7 @@ struct fanotify_event_info_fid {<br/>
 <p> As of Linux 3.17, the following bugs exist:</p>
 <dl>
 <dt>*</dt>
-<dd>On Linux, a filesystem object may be accessible through multiple paths, for example, a part of a filesystem may be remounted using the <i>&#8211;bind</i> option of <code><a href="/docs/linux/man/8-mount/">mount</a></code>(8). A listener that marked a mount will be notified only of events that were triggered for a filesystem object using the same mount. Any other event will pass unnoticed.</dd>
+<dd>On Linux, a filesystem object may be accessible through multiple paths, for example, a part of a filesystem may be remounted using the <i>--bind</i> option of <code><a href="/docs/linux/man/8-mount/">mount</a></code>(8). A listener that marked a mount will be notified only of events that were triggered for a filesystem object using the same mount. Any other event will pass unnoticed.</dd>
 <dt>*</dt>
 <dd>When an event is generated, no check is made to see whether the user ID of the receiving process has authorization to read or write the file before passing a file descriptor for that file. This poses a security risk, when the <code>CAP_SYS_ADMIN</code> capability is set for programs executed by unprivileged users.</dd>
 <dt>*</dt>

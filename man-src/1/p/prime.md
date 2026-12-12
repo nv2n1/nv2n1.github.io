@@ -21,25 +21,25 @@ description: "Prime – a file manager for GNU/Linux console/xterm"
 &nbsp;&nbsp;4-&nbsp;ِAdvanced: &#8230; And more GNU keys in<br/>
 &nbsp;&nbsp;5-&nbsp;ِExpert: Very few DOS keys, most are GNU keys<br/>
 &nbsp;&nbsp;6-&nbsp;ِVeteran: Only GNU keys, no DOS-like keys<br/>
-&nbsp;&nbsp; You start with level 1 by default. To set your level, call the mino with &#8216;&#8211;levelX&#8217; or &#8216;-lX&#8217; options, </p>
+&nbsp;&nbsp; You start with level 1 by default. To set your level, call the mino with &#8216;--levelX&#8217; or &#8216;-lX&#8217; options, </p>
 <p> Which keys are defined for which level?<br/>
  =======================================<br/>
  There is a table showing the DOS-like key combinations along with their respective GNU key bindings in the README file installed with this package. To read more about the levels of experience and the keybindings, please refer to the README file under prime&#8217;s help menu. </p>
 <h2>OPTIONS</h2>
 <dl>
-<dt>&#8211;export, -e dirname filename</dt>
+<dt>--export, -e dirname filename</dt>
 <dd> Export directory tree of &#8216;dirname&#8217; into text file named &#8216;filename&#8217; without starting the file manager </dd>
-<dt>&#8211;log, -g log-file-name</dt>
+<dt>--log, -g log-file-name</dt>
 <dd> Provide a file to use for writing log information. The program uses ~/prime.log by default </dd>
-<dt>&#8211;level X, -l X</dt>
+<dt>--level X, -l X</dt>
 <dd> The GNU DOS experience level to be used. Can be 1-6, defaults to 1. See above text for details </dd>
-<dt>&#8211;no-log, -n</dt>
+<dt>--no-log, -n</dt>
 <dd> Do not output log information </dd>
-<dt>&#8211;reset-config, -r</dt>
+<dt>--reset-config, -r</dt>
 <dd> Reset the configuration file to its defaults </dd>
-<dt>&#8211;help, -h</dt>
+<dt>--help, -h</dt>
 <dd> Print command line help, including short instructions on the command line options, without starting the program </dd>
-<dt>&#8211;version, -v</dt>
+<dt>--version, -v</dt>
 <dd> Show program version </dd>
 <dt>dirname</dt>
 <dd> Load the directory tree of &#8216;dirname&#8217; into Prime on startup </dd>

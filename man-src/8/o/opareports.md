@@ -13,7 +13,7 @@ description: "opareports"
 <p>opareports [-t <i>portsfile</i>] [-p <i>ports</i>] [-T <i>topology_input</i>] [opareport <i>arguments</i>]</p>
 <h2>Options</h2>
 <dl>
-<dt>&#8211;help</dt>
+<dt>--help</dt>
 <dd>Produces full help text.</dd>
 <dt>-t <i>portsfile</i></dt>
 <dd>File with list of local HFI ports used to access fabric for analysis. Default is /etc/sysconfig/opa/ports file.</dd>

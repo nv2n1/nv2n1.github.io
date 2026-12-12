@@ -9,7 +9,7 @@ description: "authconfig-gtk, system-config-authentication – GUI utility for c
 
 <p>authconfig-gtk, system-config-authentication &#8211; GUI utility for configuring user identity and system authentication services</p>
 <h2>Synopsis</h2>
-<p><code>authconfig-gtk</code> [&#8211;nox] [&#8211;updateall] [&#8211;firstboot]</p>
+<p><code>authconfig-gtk</code> [--nox] [--updateall] [--firstboot]</p>
 <h2>Description</h2>
 <p><code>authconfig-gtk</code> provides a simple graphical user interface for configuring user identity and system authentication services. It provides basic configuration options to handle NIS, LDAP, Kerberos 5, and Winbind client configuration. </p>
 <h2>Options</h2>

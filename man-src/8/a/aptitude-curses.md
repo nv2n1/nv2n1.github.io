@@ -17,7 +17,7 @@ description: "aptitude – high-level interface to the package manager"
 <dt> <code>aptitude</code> [&lt;<i>options</i>&gt;&#8230;] search &lt;<i>patterns</i>&gt;&#8230;</dt>
 <dt> <code>aptitude</code> [&lt;<i>options</i>&gt;&#8230;] {add-user-tag | remove-user-tag} &lt;<i>tag</i>&gt; &lt;<i>packages</i>&gt;&#8230;</dt>
 <dt> <code>aptitude</code> [&lt;<i>options</i>&gt;&#8230;] {why | why-not} [&lt;<i>patterns</i>&gt;&#8230;] &lt;<i>package</i>&gt;</dt>
-<dt> <code>aptitude</code> [-S&nbsp;&lt;<i>fname</i>&gt;] [&#8211;autoclean-on-startup | &#8211;clean-on-startup | -i | -u]</dt>
+<dt> <code>aptitude</code> [-S&nbsp;&lt;<i>fname</i>&gt;] [--autoclean-on-startup | --clean-on-startup | -i | -u]</dt>
 <dt> <code>aptitude</code> help</dt></dl>
 <h2>Description</h2>
 <p><code>aptitude</code></p>
@@ -373,7 +373,7 @@ libdbix-fulltextsearch-perl 0.73-10</pre>
 <p> <code>--show-resolver-actions</code></p>
 <dl>
 <dd>Display the actions performed by the &#8220;safe&#8221; resolver and by <code>safe-upgrade</code>. </dd>
-<p> When executing the command <code>safe-upgrade</code> or when the option &#8211;safe-resolver is present, <code>aptitude</code> will display a summary of the actions performed by the resolver before printing the installation preview. This is equivalent to the configuration option <code>Aptitude::Safe-Resolver::Show-Resolver-Actions</code>.</dl>
+<p> When executing the command <code>safe-upgrade</code> or when the option --safe-resolver is present, <code>aptitude</code> will display a summary of the actions performed by the resolver before printing the installation preview. This is equivalent to the configuration option <code>Aptitude::Safe-Resolver::Show-Resolver-Actions</code>.</dl>
 <p> <code>--show-summary</code><code>[=&lt;</code><i>MODE</i>&gt;]</p>
 <dl>
 <dd>Changes the behavior of &#8220;<code>aptitude why</code>&#8221; to summarize each dependency chain that it outputs, rather than displaying it in long form. If this option is present and &lt;<i>MODE</i>&gt; is not &#8220;<code>no-summary</code>&#8220;, chains that contain Suggests dependencies will not be displayed: combine <code>--show-summary</code> with <code>-v</code> to see a summary of all the reasons for the target package to be installed. </dd>

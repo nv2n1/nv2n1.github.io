@@ -23,7 +23,7 @@ description: "BeakerLib – libraries – mechanism for loading shared test code
     rlImport LIBRARY [LIBRARY2...]
 </pre>
 <dl>
-<dt>&#8211;all</dt>
+<dt>--all</dt>
 <dd> Read Makefile in current/original directory, pick library requirements up and import them all.</dd>
 <dt>LIBRARY</dt>
 <dd> Must have &#8216;component/library&#8217; format. Identifies the library to import.</dd></dl>

@@ -9,8 +9,8 @@ description: "bluetoothd – Bluetooth daemon"
 
 <p>bluetoothd &#8211; Bluetooth daemon</p>
 <h2>Synopsis</h2>
-<p><code>bluetoothd</code> [&#8211;version] | [&#8211;help] </p>
-<p> <code>bluetoothd</code> [&#8211;nodetach] [&#8211;compat] [&#8211;experimental] [&#8211;debug=&lt;<i>files</i>&gt;] [&#8211;plugin=&lt;<i>plugins</i>&gt;] [&#8211;noplugin=&lt;<i>plugins</i>&gt;]</p>
+<p><code>bluetoothd</code> [--version] | [--help] </p>
+<p> <code>bluetoothd</code> [--nodetach] [--compat] [--experimental] [--debug=&lt;<i>files</i>&gt;] [--plugin=&lt;<i>plugins</i>&gt;] [--noplugin=&lt;<i>plugins</i>&gt;]</p>
 <h2>Description</h2>
 <p>This manual page documents briefly the <code>bluetoothd</code> daemon, which manages all the Bluetooth devices. <code>bluetoothd</code> can also provide a number of services via the D-Bus message bus system.</p>
 <h2>Options</h2>
@@ -25,7 +25,7 @@ description: "bluetoothd – Bluetooth daemon"
 <dd>Specifies an explicit config file path instead of relying on the default path(<i>/etc/bluetooth/main.conf</i>) for the config file.</dd>
 <dt><code>-d, --debug=&lt;file1&gt;:&lt;file2&gt;:&#8230;</code></dt>
 <dd>Sets how much information bluetoothd sends to the log destination (usually syslog&#8217;s &quot;daemon&quot; facility). If the file options are omitted, then debugging information from all the source files are printed. If file options are present, then only debug prints from that source file are printed. The option can be a pattern containing &quot;*&quot; and &quot;?&quot; characters. </dd>
-<p> Example: &#8211;debug=src/adapter.c:src/agent.c</p>
+<p> Example: --debug=src/adapter.c:src/agent.c</p>
 <dt><code>-p, --plugin=&lt;plugin1&gt;,&lt;plugin2&gt;,..</code></dt>
 <dd>Load these plugins only. The option can be a pattern containing &quot;*&quot; and &quot;?&quot; characters.</dd>
 <dt><code>-P, --noplugin=&lt;plugin1&gt;,&lt;plugin2&gt;,..</code></dt>

@@ -66,7 +66,7 @@ description: "gifview – displays GIF images and animations on the X window sys
 <dt> <i></i><code>--min-delay </code><i>delay</i><i></i><i></i></dt>
 <dd> Set the minimum delay between frames to <i>delay</i>, which is measured in hundredths of a second. Default is 0. </dd>
 <dt> <i></i><code>--fallback-delay </code><i>delay</i><i></i><i></i></dt>
-<dd> Set the frame delay of GIFs that do not specify a delay value or have a delay of 0. The final value is still subject to the value of &#8211;min-delay. Like &#8211;min-delay, <i>delay</i> is measured in hundredths of a second. Default is 0. </dd>
+<dd> Set the frame delay of GIFs that do not specify a delay value or have a delay of 0. The final value is still subject to the value of --min-delay. Like --min-delay, <i>delay</i> is measured in hundredths of a second. Default is 0. </dd>
 <dt> <code>--no-interactive</code>, <code>+e</code></dt>
 <dd> Don&#8217;t pay attention to mouse buttons or keystrokes. </dd>
 <dt> <code>--memory-limit</code>lim</dt>

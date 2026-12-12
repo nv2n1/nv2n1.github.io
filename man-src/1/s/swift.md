@@ -19,35 +19,35 @@ description: "swift – OpenStack Swift client tool"
 <dd> Displays information for the account, container, or object depending on the args given (if any). In verbose mode, the Storage URL and the authentication token are displayed as well.</dd></dl>
 <p> <code>list</code> [<i>command-options</i>] [<i>container</i>]</p>
 <dl>
-<dd> Lists the containers for the account or the objects for a container. The -p or &#8211;prefix is an option that will only list items beginning with that prefix. The -d or &#8211;delimiter is option (for container listings only) that will roll up items with the given delimiter (see OpenStack Swift general documentation for what this means). </dd>
-<p> The -l and &#8211;lh options provide more detail, similar to ls -l and ls -lh, the latter providing sizes in human readable format (eg 3K, 12M, etc). These latter 2 switches use more overhead to get those details, which is directly proportional to the number of container or objects being listed.</dl>
+<dd> Lists the containers for the account or the objects for a container. The -p or --prefix is an option that will only list items beginning with that prefix. The -d or --delimiter is option (for container listings only) that will roll up items with the given delimiter (see OpenStack Swift general documentation for what this means). </dd>
+<p> The -l and --lh options provide more detail, similar to ls -l and ls -lh, the latter providing sizes in human readable format (eg 3K, 12M, etc). These latter 2 switches use more overhead to get those details, which is directly proportional to the number of container or objects being listed.</dl>
 <p> <code>upload</code> [<i>command-options</i>] container file_or_directory [<i>file_or_directory</i>] [&#8230;]</p>
 <dl>
-<dd> Uploads to the given container the files and directories specified by the remaining args. The -c or &#8211;changed is an option that will only upload files that have changed since the last upload. The &#8211;object-name &lt;object-name&gt; is an option that will upload file and name object to &lt;object-name&gt; or upload dir and use &lt;object-name&gt; as object prefix. The -S &lt;size&gt; or &#8211;segment-size &lt;size&gt; and &#8211;leave-segments are options as well (see &#8211;help for more).</dd></dl>
+<dd> Uploads to the given container the files and directories specified by the remaining args. The -c or --changed is an option that will only upload files that have changed since the last upload. The --object-name &lt;object-name&gt; is an option that will upload file and name object to &lt;object-name&gt; or upload dir and use &lt;object-name&gt; as object prefix. The -S &lt;size&gt; or --segment-size &lt;size&gt; and --leave-segments are options as well (see --help for more).</dd></dl>
 <p> <code>post</code> [<i>command-options</i>] [<i>container</i>] [<i>object</i>]</p>
 <dl>
-<dd> Updates meta information for the account, container, or object depending on the args given. If the container is not found, it will be created automatically; but this is not true for accounts and objects. Containers also allow the -r (or &#8211;read-acl) and -w (or &#8211;write-acl) options. The -m or &#8211;meta option is allowed on all and used to define the user meta data items to set in the form Name:Value. This option can be repeated. <code>Example</code>: post -m Color:Blue -m Size:Large</dd></dl>
+<dd> Updates meta information for the account, container, or object depending on the args given. If the container is not found, it will be created automatically; but this is not true for accounts and objects. Containers also allow the -r (or --read-acl) and -w (or --write-acl) options. The -m or --meta option is allowed on all and used to define the user meta data items to set in the form Name:Value. This option can be repeated. <code>Example</code>: post -m Color:Blue -m Size:Large</dd></dl>
 <p> <code>download</code> [<i>command-options</i>] [<i>container</i>] [<i>object</i>] [<i>object</i>] [&#8230;]</p>
 <dl>
-<dd> Downloads everything in the account (with &#8211;all), or everything in a container, or a list of objects depending on the args given. For a single object download, you may use the -o [&#8211;output] &lt;filename&gt; option to redirect the output to a specific file or if &quot;-&quot; then just redirect to stdout. You can specify optional headers with the repeatable cURL-like option -H [&#8211;header].</dd></dl>
+<dd> Downloads everything in the account (with --all), or everything in a container, or a list of objects depending on the args given. For a single object download, you may use the -o [--output] &lt;filename&gt; option to redirect the output to a specific file or if &quot;-&quot; then just redirect to stdout. You can specify optional headers with the repeatable cURL-like option -H [--header].</dd></dl>
 <p> <code>delete</code> [<i>command-options</i>] [<i>container</i>] [<i>object</i>] [<i>object</i>] [&#8230;]</p>
 <dl>
-<dd> Deletes everything in the account (with &#8211;all), or everything in a container, or a list of objects depending on the args given. Segments of manifest objects will be deleted as well, unless you specify the &#8211;leave-segments option.</dd></dl>
+<dd> Deletes everything in the account (with --all), or everything in a container, or a list of objects depending on the args given. Segments of manifest objects will be deleted as well, unless you specify the --leave-segments option.</dd></dl>
 <p> <code>capabilities</code> [<i>proxy-url</i>]</p>
 <dl>
 <dd> Displays cluster capabilities. The output includes the list of the activated Swift middlewares as well as relevant options for each ones. Addtionaly the command displays relevant options for the Swift core. If the proxy-url option is not provided the storage-url retrieved after authentication is used as proxy-url.</dd></dl>
 <h2>OPTIONS</h2>
 <dl>
-<dt>&#8211;version Show program&#8217;s version number and exit</dt>
-<dt>-h, &#8211;help Show this (or any subcommand) help message and exit</dt>
-<dt>-s, &#8211;snet Use SERVICENET internal network</dt>
-<dt>-v, &#8211;verbose Print more info</dt>
-<dt>-q, &#8211;quiet Suppress status output</dt>
-<dt>-A AUTH, &#8211;auth=AUTH URL for obtaining an auth token</dt>
-<dt>-U USER, &#8211;user=USER User name for obtaining an auth token</dt>
+<dt>--version Show program&#8217;s version number and exit</dt>
+<dt>-h, --help Show this (or any subcommand) help message and exit</dt>
+<dt>-s, --snet Use SERVICENET internal network</dt>
+<dt>-v, --verbose Print more info</dt>
+<dt>-q, --quiet Suppress status output</dt>
+<dt>-A AUTH, --auth=AUTH URL for obtaining an auth token</dt>
+<dt>-U USER, --user=USER User name for obtaining an auth token</dt>
 <dt>-V 1|2 Authentication protocol version</dt>
-<dt>-K KEY, &#8211;key=KEY Key for obtaining an auth token</dt>
-<dt>&#8211;os-storage-url=URL Use this instead of URL returned from auth</dt>
+<dt>-K KEY, --key=KEY Key for obtaining an auth token</dt>
+<dt>--os-storage-url=URL Use this instead of URL returned from auth</dt>
 </dl>
 <h2>EXAMPLE</h2>
 <p> swift -A <a rel="nofollow" href="https://127.0.0.1:443/auth/v1.0">https://127.0.0.1:443/auth/v1.0</a> -U swiftops:swiftops -K swiftops stat </p>

@@ -28,14 +28,14 @@ virt - filesystems[--options] - d domname virt - filesystems[--options] - a disk
  /dev/sda1
  /dev/vg_guest/lv_root
 </pre>
-<p> If you add <i>-l</i> or <i>&#8211;long</i> then the output includes extra information: </p>
+<p> If you add <i>-l</i> or <i>--long</i> then the output includes extra information: </p>
 <pre>
  $ virt-filesystems -a disk.img -l
  Name                   Type         VFS   Label  Size
  /dev/sda1              filesystem   ext4  boot   524288000
  /dev/vg_guest/lv_root  filesystem   ext4  root   10212081664
 </pre>
-<p> If you add <i>&#8211;extra</i> then non-mountable (swap, unknown) filesystems are shown as well: </p>
+<p> If you add <i>--extra</i> then non-mountable (swap, unknown) filesystems are shown as well: </p>
 <pre>
  $ virt-filesystems -a disk.img --extra
  /dev/sda1
@@ -43,22 +43,22 @@ virt - filesystems[--options] - d domname virt - filesystems[--options] - a disk
  /dev/vg_guest/lv_swap
  /dev/vg_guest/lv_data
 </pre>
-<p> If you add <i>&#8211;partitions</i> then partitions are shown instead of filesystems: </p>
+<p> If you add <i>--partitions</i> then partitions are shown instead of filesystems: </p>
 <pre>
  $ virt-filesystems -a disk.img --partitions
  /dev/sda1
  /dev/sda2
 </pre>
-<p> Similarly you can use <i>&#8211;logical-volumes</i>, <i>&#8211;volume-groups</i>, <i>&#8211;physical-volumes</i>, <i>&#8211;block-devices</i> to list those items. </p>
-<p> You can use these options in combination as well (if you want a combination including filesystems, you have to add <i>&#8211;filesystems</i>). Notice that some items fall into several categories (eg. <i>/dev/sda1</i> might be both a partition and a filesystem). These items are listed several times. To get a list which includes absolutely everything that virt-filesystems knows about, use the <i>&#8211;all</i> option. </p>
-<p> UUIDs (because they are quite long) are not shown by default. Add the <i>&#8211;uuid</i> option to display device and filesystem UUIDs in the long output. </p>
-<p> <i>&#8211;all &#8211;long &#8211;uuid</i> is a useful combination to display all possible information about everything. </p>
+<p> Similarly you can use <i>--logical-volumes</i>, <i>--volume-groups</i>, <i>--physical-volumes</i>, <i>--block-devices</i> to list those items. </p>
+<p> You can use these options in combination as well (if you want a combination including filesystems, you have to add <i>--filesystems</i>). Notice that some items fall into several categories (eg. <i>/dev/sda1</i> might be both a partition and a filesystem). These items are listed several times. To get a list which includes absolutely everything that virt-filesystems knows about, use the <i>--all</i> option. </p>
+<p> UUIDs (because they are quite long) are not shown by default. Add the <i>--uuid</i> option to display device and filesystem UUIDs in the long output. </p>
+<p> <i>--all --long --uuid</i> is a useful combination to display all possible information about everything. </p>
 <pre><code>
 $ virt - filesystems - a win.img-- all-- long --uuid - h Name Type VFS Label Size Parent UUID / dev / sda1 filesystem ntfs System Reserved 100M - F81C92571C92112C / dev / sda2 filesystem ntfs - 20G - F2E8996AE8992E3B / dev / sda1 partition - -100M / dev / sda -
     / dev / sda2 partition - -20G / dev / sda -
     / dev / sda device - -20G - -
 </code></pre>
-<p> For machine-readable output, use <i>&#8211;csv</i> to get Comma-Separated Values.</p>
+<p> For machine-readable output, use <i>--csv</i> to get Comma-Separated Values.</p>
 <h2>OPTIONS</h2>
 <dl>
 <dt><code>--help</code></dt>
@@ -66,13 +66,13 @@ $ virt - filesystems - a win.img-- all-- long --uuid - h Name Type VFS Label Siz
 <dt><code>-a</code> file</dt>
 <dt><code>--add</code> file</dt>
 <dd> Add <i>file</i> which should be a disk image from a virtual machine. If the virtual machine has multiple block devices, you must supply all of them with separate <i>-a</i> options. </dd>
-<p> The format of the disk image is auto-detected. To override this and force a particular format use the <i>&#8211;format=..</i> option.</p>
+<p> The format of the disk image is auto-detected. To override this and force a particular format use the <i>--format=..</i> option.</p>
 <dt><code>-a </code><code>URI</code></dt>
 <dt><code>--add </code><code>URI</code></dt>
 <dd> Add a remote disk. See &#8220;ADDING REMOTE STORAGE&#8221; in <i><a href="/docs/linux/man/1-guestfish/">guestfish</a></i>(1).</dd>
 <dt><code>--all</code></dt>
-<dd> Display everything. This is currently the same as specifying these options: <i>&#8211;filesystems</i>, <i>&#8211;extra</i>, <i>&#8211;partitions</i>, <i>&#8211;block-devices</i>, <i>&#8211;logical-volumes</i>, <i>&#8211;volume-groups</i>, <i>&#8211;physical-volumes</i>. (More may be added to this list in future). </dd>
-<p> See also <i>&#8211;long</i>.</p>
+<dd> Display everything. This is currently the same as specifying these options: <i>--filesystems</i>, <i>--extra</i>, <i>--partitions</i>, <i>--block-devices</i>, <i>--logical-volumes</i>, <i>--volume-groups</i>, <i>--physical-volumes</i>. (More may be added to this list in future). </dd>
+<p> See also <i>--long</i>.</p>
 <dt><code>--blkdevs</code></dt>
 <dt><code>--block-devices</code></dt>
 <dd> Display block devices.</dd>
@@ -89,13 +89,13 @@ $ virt - filesystems - a win.img-- all-- long --uuid - h Name Type VFS Label Siz
 <dd> When prompting for keys and passphrases, virt-filesystems normally turns echoing off so you cannot see what you are typing. If you are not worried about Tempest attacks and there is no one else in the room you can specify this flag to see what you are typing.</dd>
 <dt><code>--extra</code></dt>
 <dd> This causes filesystems that are not ordinary, mountable filesystems to be displayed. This category includes swapspace, and filesystems that are empty or contain unknown data. </dd>
-<p> This option implies <i>&#8211;filesystems</i>.</p>
+<p> This option implies <i>--filesystems</i>.</p>
 <dt><code>--filesystems</code></dt>
 <dd> Display mountable filesystems. If no display option was selected then this option is implied. </dd>
-<p> With <i>&#8211;extra</i>, non-mountable filesystems are shown too.</p>
+<p> With <i>--extra</i>, non-mountable filesystems are shown too.</p>
 <dt><code>--format=raw|qcow2|..</code></dt>
 <dt><code>--format</code></dt>
-<dd> The default for the <i>-a</i> option is to auto-detect the format of the disk image. Using this forces the disk format for <i>-a</i> options which follow on the command line. Using <i>&#8211;format</i> with no argument switches back to auto-detection for subsequent <i>-a</i> options. </dd>
+<dd> The default for the <i>-a</i> option is to auto-detect the format of the disk image. Using this forces the disk format for <i>-a</i> options which follow on the command line. Using <i>--format</i> with no argument switches back to auto-detection for subsequent <i>-a</i> options. </dd>
 <p> For example: </p>
 <pre>
  virt-filesystems --format=raw -a disk.img
@@ -108,22 +108,22 @@ $ virt - filesystems - a win.img-- all-- long --uuid - h Name Type VFS Label Siz
 <p> If you have untrusted raw-format guest disk images, you should use this option to specify the disk format. This avoids a possible security problem with malicious guests (CVE-2010-3851).</p>
 <dt><code>-h</code></dt>
 <dt><code>--human-readable</code></dt>
-<dd> In <i>&#8211;long</i> mode, display sizes in human-readable format.</dd>
+<dd> In <i>--long</i> mode, display sizes in human-readable format.</dd>
 <dt><code>--keys-from-stdin</code></dt>
 <dd> Read key or passphrase parameters from stdin. The default is to try to read passphrases from the user by opening <i>/dev/tty</i>.</dd>
 <dt><code>-l</code></dt>
 <dt><code>--long</code></dt>
 <dd> Display extra columns of data (&#8220;long format&#8221;). </dd>
-<p> A title row is added unless you also specify <i>&#8211;no-title</i>. </p>
-<p> The extra columns displayed depend on what output you select, and the ordering of columns may change in future versions. Use the title row, <i>&#8211;csv</i> output and/or <i>csvtool</i>(1) to match columns to data in external programs. </p>
+<p> A title row is added unless you also specify <i>--no-title</i>. </p>
+<p> The extra columns displayed depend on what output you select, and the ordering of columns may change in future versions. Use the title row, <i>--csv</i> output and/or <i>csvtool</i>(1) to match columns to data in external programs. </p>
 <p> Use <i>-h</i> if you want sizes to be displayed in human-readable format. The default is to show raw numbers of <i>bytes</i>. </p>
-<p> Use <i>&#8211;uuid</i> to display UUIDs too.</p>
+<p> Use <i>--uuid</i> to display UUIDs too.</p>
 <dt><code>--lvs</code></dt>
 <dt><code>--logvols</code></dt>
 <dt><code>--logical-volumes</code></dt>
 <dd> Display LVM logical volumes. In this mode, these are displayed irrespective of whether the LVs contain filesystems.</dd>
 <dt><code>--no-title</code></dt>
-<dd> In <i>&#8211;long</i> mode, don&#8217;t add a title row. </dd>
+<dd> In <i>--long</i> mode, don&#8217;t add a title row. </dd>
 <p> Note that the order of the columns is not fixed, and may change in future versions of virt-filesystems, so using this option may give you unexpected surprises.</p>
 <dt><code>--parts</code></dt>
 <dt><code>--partitions</code></dt>
@@ -134,7 +134,7 @@ $ virt - filesystems - a win.img-- all-- long --uuid - h Name Type VFS Label Siz
 <dd> Display LVM physical volumes.</dd>
 <dt><code>--uuid</code></dt>
 <dt><code>--uuids</code></dt>
-<dd> In <i>&#8211;long</i> mode, display UUIDs as well.</dd>
+<dd> In <i>--long</i> mode, display UUIDs as well.</dd>
 <dt><code>-v</code></dt>
 <dt><code>--verbose</code></dt>
 <dd> Enable verbose messages for debugging.</dd>
@@ -153,7 +153,7 @@ $ virt - filesystems - a win.img-- all-- long --uuid - h Name Type VFS Label Siz
 <dt><code>Name</code></dt>
 <dd> The filesystem, partition, block device or LVM name. </dd>
 <p> For device and partition names these are displayed as canonical libguestfs names, so that for example <i>/dev/sda2</i> is the second partition on the first device. </p>
-<p> If the <i>&#8211;long</i> option is <code>not</code> specified, then only the name column is shown in the output.</p>
+<p> If the <i>--long</i> option is <code>not</code> specified, then only the name column is shown in the output.</p>
 <dt><code>Type</code></dt>
 <dd> The object type, for example <tt>&quot;filesystem&quot;</tt>, <tt>&quot;lv&quot;</tt>, <tt>&quot;device&quot;</tt> etc.</dd>
 <dt><code>VFS</code></dt>
@@ -164,14 +164,14 @@ $ virt - filesystems - a win.img-- all-- long --uuid - h Name Type VFS Label Siz
 <dd> The partition type byte, displayed as a two digit hexadecimal number. A comprehensive list of partition types can be found here: <a rel="nofollow" href="http://www.win.tue.nl/~aeb/partitions/partition_types-1.html">http://www.win.tue.nl/~aeb/partitions/partition_types-1.html</a> </dd>
 <p> This is only applicable for DOS (MBR) partitions.</p>
 <dt><code>Size</code></dt>
-<dd> The size of the object in bytes. If the <i>&#8211;human</i> option is used then the size is displayed in a human-readable form.</dd>
+<dd> The size of the object in bytes. If the <i>--human</i> option is used then the size is displayed in a human-readable form.</dd>
 <dt><code>Parent</code></dt>
 <dd> The parent column records the parent relationship between objects. </dd>
 <p> For example, if the object is a partition, then this column contains the name of the containing device. If the object is a logical volume, then this column is the name of the volume group. </p>
 <p> If there is more than one parent, then this column is (internal to the column) a comma-separated list, eg. <tt>&quot;/dev/sda,/dev/sdb&quot;</tt>.</p>
 <dt><code>UUID</code></dt>
 <dd> If the object has a UUID (used for identifying and mounting filesystems and block devices) then this column contains the UUID as a string. </dd>
-<p> The UUID is only displayed if the <i>&#8211;uuid</i> option is given.</dl>
+<p> The UUID is only displayed if the <i>--uuid</i> option is given.</dl>
 <h2>NOTE ABOUT CSV FORMAT</h2>
 <p> Comma-separated values (CSV) is a deceptive format. It <i>seems</i> like it should be easy to parse, but it is definitely not easy to parse. </p>
 <p> Myth: Just split fields at commas. Reality: This does <i>not</i> work reliably. This example has two columns: </p>

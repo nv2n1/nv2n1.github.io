@@ -84,13 +84,13 @@ Other settings:
 <dd> This flag causes skipfish to ignore cookies that are being set by the site. This helps to enforce stateless tests and also prevent that cookies set with &#8216;-C&#8217; are not overwritten. </dd>
 <dt>-A/&#8211;auth &lt;username:password&gt;</dt>
 <dd> For sites requiring basic HTTP authentication, you can use this flag to specify your credentials. </dd>
-<dt>&#8211;auth-form &lt;URL&gt;</dt>
-<dd> The login form to use with form authentication. By default skipfish will use the form&#8217;s action URL to submit the credentials. If this is missing than the login data is send to the form URL. In case that is wrong, you can set the form handler URL with &#8211;auth-form-target &lt;URL&gt; . </dd>
-<dt>&#8211;auth-user &lt;username&gt;</dt>
-<dd> The username to be used during form authentication. Skipfish will try to detect the correct form field to use but if it fails to do so (and gives an error), then you can specify the form field name with &#8211;auth-user-field. </dd>
-<dt>&#8211;auth-pass &lt;password&gt;</dt>
-<dd> The password to be used during form authentication. Similar to auth-user, the form field name can (optionally) be set with &#8211;auth-pass-field. </dd>
-<dt>&#8211;auth-verify-url &lt;URL&gt;</dt>
+<dt>--auth-form &lt;URL&gt;</dt>
+<dd> The login form to use with form authentication. By default skipfish will use the form&#8217;s action URL to submit the credentials. If this is missing than the login data is send to the form URL. In case that is wrong, you can set the form handler URL with --auth-form-target &lt;URL&gt; . </dd>
+<dt>--auth-user &lt;username&gt;</dt>
+<dd> The username to be used during form authentication. Skipfish will try to detect the correct form field to use but if it fails to do so (and gives an error), then you can specify the form field name with --auth-user-field. </dd>
+<dt>--auth-pass &lt;password&gt;</dt>
+<dd> The password to be used during form authentication. Similar to auth-user, the form field name can (optionally) be set with --auth-pass-field. </dd>
+<dt>--auth-verify-url &lt;URL&gt;</dt>
 <dd> This URL allows skipfish to verify whether authentication was successful. This requires a URL where anonymous and authenticated requests are answered with a different response. </dd>
 </dl>
 <h2>CRAWLING SCOPE</h2>
@@ -127,11 +127,11 @@ Other settings:
 </dl>
 <h2>TESTING SCOPE</h2>
 <dl>
-<dt>&#8211;checks</dt>
-<dd> EXPERIMENTAL: Displays the crawler injection tests. The output shows the index number (useful for &#8211;checks-toggle), the check name and whether the check is enabled. </dd>
-<dt>&#8211;checks-toggle &lt;check1,check2,..&gt;</dt>
-<dd> EXPERIMENTAL: Every injection test can be enabled/disabled with using this flag. As value, you need to provide the check numbers which can be obtained with the &#8211;checks flag. Multiple checks can be toggled via a comma separated value (i.e. &#8211;checks-toggle 1,2 ) </dd>
-<dt>&#8211;no-injection-tests</dt>
+<dt>--checks</dt>
+<dd> EXPERIMENTAL: Displays the crawler injection tests. The output shows the index number (useful for --checks-toggle), the check name and whether the check is enabled. </dd>
+<dt>--checks-toggle &lt;check1,check2,..&gt;</dt>
+<dd> EXPERIMENTAL: Every injection test can be enabled/disabled with using this flag. As value, you need to provide the check numbers which can be obtained with the --checks flag. Multiple checks can be toggled via a comma separated value (i.e. --checks-toggle 1,2 ) </dd>
+<dt>--no-injection-tests</dt>
 <dd> EXPERIMENTAL: Disables all injection tests for this scan and limits the scan to crawling and, optionally, bruteforcing. As with all scans, the output directory will contain a pivots.txt file. This file can be used to feed future scans. </dd>
 </dl>
 <h2>REPORTING OPTIONS</h2>
@@ -190,12 +190,12 @@ Other settings:
 <dd> Sets the maximum length of a response to fetch and parse (longer responses will be truncated). </dd>
 <dt>-e/&#8211;discard-binary</dt>
 <dd> This prevents binary documents from being kept in memory for reporting purposes, and frees up a lot of RAM. </dd>
-<dt>&#8211;flush-to-disk</dt>
+<dt>--flush-to-disk</dt>
 <dd> This causes request / response data to be flushed to disk instead of being kept in memory. As a result, the memory usage for large scans will be significant lower. </dd>
 </dl>
 <h2>EXAMPLES</h2>
 <p> <code>Scan type: config</code><br/>
- skipfish &#8211;config config/example.conf <a rel="nofollow" href="http://example.com">http://example.com</a> </p>
+ skipfish --config config/example.conf <a rel="nofollow" href="http://example.com">http://example.com</a> </p>
 <p> <code>Scan type: quick</code><br/>
  skipfish -o output/dir/ <a rel="nofollow" href="http://example.com">http://example.com</a> </p>
 <p> <code>Scan type: extensive bruteforce</code><br/>

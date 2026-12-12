@@ -13,7 +13,7 @@ description: "euca-bundle-vol – Prepare this machine's filesystem for use in t
 <p> euca-bundle-vol [-p PREFIX] [-d DIR]</p>
 <dl>
 <dt>[-r {i386,x86_64,armhf,ppc,ppc64,ppc64le}]</dt>
-<dd> [-e PATH,&#8230;] [-i PATH,&#8230;] [-s MiB] [&#8211;no-filter] [&#8211;all] [&#8211;inherit | <code>--no-inherit]</code> [-v DIR] [-P {mbr,gpt,none}] [-S FILE] [&#8211;fstab FILE | <code>--generate-fstab]</code> [&#8211;grub-config FILE] [-k FILE] [-c FILE] [&#8211;ec2cert FILE] [-u ACCOUNT] [&#8211;kernel IMAGE] [&#8211;ramdisk IMAGE] [-B VIRTUAL1=DEVICE1,VIRTUAL2=DEVICE2,&#8230;] [&#8211;productcodes CODE1,CODE2,&#8230;] [&#8211;progress | <code>--no-progress]</code> [&#8211;debug] [&#8211;debugger] [&#8211;version] [-h]</dd></dl>
+<dd> [-e PATH,&#8230;] [-i PATH,&#8230;] [-s MiB] [--no-filter] [--all] [--inherit | <code>--no-inherit]</code> [-v DIR] [-P {mbr,gpt,none}] [-S FILE] [--fstab FILE | <code>--generate-fstab]</code> [--grub-config FILE] [-k FILE] [-c FILE] [--ec2cert FILE] [-u ACCOUNT] [--kernel IMAGE] [--ramdisk IMAGE] [-B VIRTUAL1=DEVICE1,VIRTUAL2=DEVICE2,&#8230;] [--productcodes CODE1,CODE2,&#8230;] [--progress | <code>--no-progress]</code> [--debug] [--debugger] [--version] [-h]</dd></dl>
 <h2>DESCRIPTION</h2>
 <p> Prepare this machine&#8217;s filesystem for use in the cloud</p>
 <h2>DESCRIPTION</h2>

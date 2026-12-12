@@ -10,10 +10,10 @@ description: "eulb-disable-zones-for-lb – Remove a load balancer from one or m
 
 <p> eulb-disable-zones-for-lb &#8211; Remove a load balancer from one or more availability zones</p>
 <h2>SYNOPSIS</h2>
-<p> eulb-disable-zones-for-lb <code>-z</code> ZONE1,ZONE2,&#8230; [&#8211;show-empty-fields]</p>
+<p> eulb-disable-zones-for-lb <code>-z</code> ZONE1,ZONE2,&#8230; [--show-empty-fields]</p>
 <dl>
-<dt>[-U URL] [&#8211;region USER [at] REGION] [-I KEY_ID]</dt>
-<dd> [-S KEY] [&#8211;security-token TOKEN] [&#8211;debug] [&#8211;debugger] [&#8211;version] [-h] ELB</dd></dl>
+<dt>[-U URL] [--region USER [at] REGION] [-I KEY_ID]</dt>
+<dd> [-S KEY] [--security-token TOKEN] [--debug] [--debugger] [--version] [-h] ELB</dd></dl>
 <h2>DESCRIPTION</h2>
 <p> Remove a load balancer from one or more availability zones</p>
 <h3>positional arguments:</h3>

@@ -40,9 +40,9 @@ description: "wkhtmltoimage – html to image converter"
 <dt><code> --custom-header</code> <i>&lt;name&gt;</i> <i>&lt;value&gt;</i></dt>
 <dd> Set an additional HTTP header (repeatable)</dd>
 <dt><code> --custom-header-propagation</code></dt>
-<dd> Add HTTP headers specified by &#8211;custom-header for each resource request.</dd>
+<dd> Add HTTP headers specified by --custom-header for each resource request.</dd>
 <dt><code> --no-custom-header-propagation</code></dt>
-<dd> Do not add HTTP headers specified by &#8211;custom-header for each resource request.</dd>
+<dd> Do not add HTTP headers specified by --custom-header for each resource request.</dd>
 <dt><code> --debug-javascript</code></dt>
 <dd> Show javascript debugging output</dd>
 <dt><code> --no-debug-javascript</code></dt>
@@ -76,7 +76,7 @@ description: "wkhtmltoimage – html to image converter"
 <dt><code> --load-media-error-handling</code> <i>&lt;handler&gt;</i></dt>
 <dd> Specify how to handle media files that fail to load: abort, ignore or skip</dd>
 <dt><code> --disable-local-file-access</code></dt>
-<dd> Do not allowed conversion of a local file to read in other local files, unless explicitly allowed with &#8211;allow</dd>
+<dd> Do not allowed conversion of a local file to read in other local files, unless explicitly allowed with --allow</dd>
 <dt><code> --enable-local-file-access</code></dt>
 <dd> Allowed conversion of a local file to read in other local files.</dd>
 <dt><code> --log-level</code> <i>&lt;level&gt;</i></dt>
@@ -102,7 +102,7 @@ description: "wkhtmltoimage – html to image converter"
 <dt><code> --quality</code> <i>&lt;int&gt;</i></dt>
 <dd> Output image quality (between 0 and 100)</dd>
 <dt><code>-q, --quiet</code></dt>
-<dd> Be less verbose, maintained for backwards compatibility; Same as using &#8211;log-level none</dd>
+<dd> Be less verbose, maintained for backwards compatibility; Same as using --log-level none</dd>
 <dt><code> --radiobutton-checked-svg</code> <i>&lt;path&gt;</i></dt>
 <dd> Use this SVG file when rendering checked radiobuttons</dd>
 <dt><code> --radiobutton-svg</code> <i>&lt;path&gt;</i></dt>
@@ -128,7 +128,7 @@ description: "wkhtmltoimage – html to image converter"
 <dt><code>-V, --version</code></dt>
 <dd> Output version information and exit</dd>
 <dt><code> --width</code> <i>&lt;int&gt;</i></dt>
-<dd> Set screen width, note that this is used only as a guide line. Use &#8211;disable-smart-width to make it strict.</dd>
+<dd> Set screen width, note that this is used only as a guide line. Use --disable-smart-width to make it strict.</dd>
 <dt><code> --window-status</code> <i>&lt;windowStatus&gt;</i></dt>
 <dd> Wait until window.status is equal to this string before rendering page</dd>
 <dt><code> --zoom</code> <i>&lt;float&gt;</i></dt>

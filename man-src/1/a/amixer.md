@@ -56,7 +56,7 @@ description: "amixer – command-line mixer for ALSA soundcard driver"
 </dd><dt><i>-D</i> device</dt>
 <dd>
 <p> Select the device name to control. The default control name is &#8216;default&#8217;. </p>
-</dd><dt><i>-s</i> | <i>&#8211;stdin</i></dt>
+</dd><dt><i>-s</i> | <i>--stdin</i></dt>
 <dd>
 <p> Read from stdin and execute the command on each line sequentially. When this option is given, the command in command-line arguments is ignored. </p>
 <p> Only sset and cset are accepted. Other commands are ignored. The commands to unmatched ids are ignored without errors too. </p>

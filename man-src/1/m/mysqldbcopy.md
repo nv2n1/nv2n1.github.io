@@ -36,59 +36,59 @@ description: "mysqldbcopy – Copy Database Objects Between Servers"
 OPTIONS </p>
 <p> <code>mysqldbcopy</code> accepts the following command-line options: </p>
 <dl>
-<dd> &bull; &#8211;help </dd>
+<dd> &bull; --help </dd>
 <p> Display a help message and exit.</dl>
 <dl>
-<dd> &bull; &#8211;default-storage-engine=&lt;def_engine&gt; </dd>
+<dd> &bull; --default-storage-engine=&lt;def_engine&gt; </dd>
 <p> The engine to use for tables if the destination server does not support the original storage engine on the source server.</dl>
 <dl>
-<dd> &bull; &#8211;destination=&lt;destination&gt; </dd>
+<dd> &bull; --destination=&lt;destination&gt; </dd>
 <p> Connection information for the destination server in the format: &lt;<i>user</i>&gt;[:&lt;<i>passwd</i>&gt;]@&lt;<i>host</i>&gt;[:&lt;<i>port</i>&gt;][:&lt;<i>socket</i>&gt;] or &lt;<i>login-path</i>&gt;[:&lt;<i>port</i>&gt;][:&lt;<i>socket</i>&gt;] (where &lt;passwd&gt; is optional and either &lt;port&gt; or &lt;socket&gt; must be provided).</dl>
 <dl>
-<dd> &bull; &#8211;exclude=&lt;exclude&gt;, -x&lt;exclude&gt; </dd>
+<dd> &bull; --exclude=&lt;exclude&gt;, -x&lt;exclude&gt; </dd>
 <p> Exclude one or more objects from the operation using either a specific name such as db1.t1 or a search pattern. Use this option multiple times to specify multiple exclusions. By default, patterns use <code>LIKE</code> matching. With the <code>--regexp</code> option, patterns use <code>REGEXP</code> matching. </p>
 <p> This option does not apply to grants.</dl>
 <dl>
-<dd> &bull; &#8211;force </dd>
+<dd> &bull; --force </dd>
 <p> Drop each database to be copied if exists before copying anything into it. Without this option, an error occurs if you attempt to copy objects into an existing database.</dl>
 <dl>
-<dd> &bull; &#8211;locking=&lt;locking&gt; </dd>
+<dd> &bull; --locking=&lt;locking&gt; </dd>
 <p> Choose the lock type for the operation. Permitted lock values are <code>no-locks</code> (do not use any table locks), <code>lock-all</code> (use table locks but no transaction and no consistent read), and <code>snapshot</code> (consistent read using a single transaction). The default is <code>snapshot</code>.</dl>
 <dl>
-<dd> &bull; &#8211;new-storage-engine=&lt;new_engine&gt; </dd>
+<dd> &bull; --new-storage-engine=&lt;new_engine&gt; </dd>
 <p> The engine to use for all tables created on the destination server.</dl>
 <dl>
-<dd> &bull; &#8211;quiet, -q </dd>
+<dd> &bull; --quiet, -q </dd>
 <p> Turn off all messages for quiet execution.</dl>
 <dl>
-<dd> &bull; &#8211;regexp, &#8211;basic-regexp, -G </dd>
+<dd> &bull; --regexp, --basic-regexp, -G </dd>
 <p> Perform pattern matches using the <code>REGEXP</code> operator. The default is to use <code>LIKE</code> for matching.</dl>
 <dl>
-<dd> &bull; &#8211;rpl=&lt;dump_option&gt;, &#8211;replication=&lt;dump_option&gt; </dd>
+<dd> &bull; --rpl=&lt;dump_option&gt;, --replication=&lt;dump_option&gt; </dd>
 <p> Include replication information. Permitted values are <code>master</code> (include the <code>CHANGE MASTER</code> statement using the source server as the master), <code>slave</code> (include the <code>CHANGE MASTER</code> statement using the destination server&#8217;s master information), and <code>both</code> (include the <code>master</code> and <code>slave</code> options where applicable).</dl>
 <dl>
-<dd> &bull; &#8211;rpl-user=&lt;replication_user&gt; </dd>
+<dd> &bull; --rpl-user=&lt;replication_user&gt; </dd>
 <p> The user and password for the replication user requirement in the form: &lt;<i>user</i>&gt;[:&lt;<i>password</i>&gt;] or &lt;<i>login-path</i>&gt;. E.g. rpl:passwd Default = None.</dl>
 <dl>
-<dd> &bull; l &#8211;skip-gtid </dd>
+<dd> &bull; l --skip-gtid </dd>
 <p> Skip creation and execution of GTID statements during the copy operation.</dl>
 <dl>
-<dd> &bull; &#8211;all </dd>
+<dd> &bull; --all </dd>
 <p> Copy all of the databases on the server.</dl>
 <dl>
-<dd> &bull; &#8211;skip=&lt;objects&gt; </dd>
+<dd> &bull; --skip=&lt;objects&gt; </dd>
 <p> Specify objects to skip in the operation as a comma-separated list (no spaces). Permitted values are <code>CREATE_DB</code>, <code>DATA</code>, <code>EVENTS</code>, <code>FUNCTIONS</code>, <code>GRANTS</code>, <code>PROCEDURES</code>, <code>TABLES</code>, <code>TRIGGERS</code>, and <code>VIEWS</code>.</dl>
 <dl>
-<dd> &bull; &#8211;source=&lt;source&gt; </dd>
+<dd> &bull; --source=&lt;source&gt; </dd>
 <p> Connection information for the destination server in the format: &lt;<i>user</i>&gt;[:&lt;<i>passwd</i>&gt;]@&lt;<i>host</i>&gt;[:&lt;<i>port</i>&gt;][:&lt;<i>socket</i>&gt;] or &lt;<i>login-path</i>&gt;[::&lt;<i>port</i>&gt;][::&lt;<i>socket</i>&gt;] (where &lt;passwd&gt; is optional and either &lt;port&gt; or &lt;socket&gt; must be provided).</dl>
 <dl>
-<dd> &bull; &#8211;threads </dd>
+<dd> &bull; --threads </dd>
 <p> Use multiple threads for cross-server copy. The default is 1.</dl>
 <dl>
-<dd> &bull; &#8211;verbose, -v </dd>
+<dd> &bull; --verbose, -v </dd>
 <p> Specify how much information to display. Use this option multiple times to increase the amount of information. For example, <code>-v</code> = verbose, <code>-vv</code> = more verbose, <code>-vvv</code> = debug.</dl>
 <dl>
-<dd> &bull; &#8211;version </dd>
+<dd> &bull; --version </dd>
 <p> Display version information and exit.</dl>
 <p>NOTES </p>
 <p> You must provide connection parameters (user, host, password, and so forth) for an account that has the appropriate privileges to access all objects in the operation. </p>
@@ -154,7 +154,7 @@ $ mysqldbcopy&#8211; source = root : pass[at] localhost : 3310 : / test123 / mys
 <p> To copy one or more databases from a master to a slave, you can use the following command to copy the databases. Use the master as the source and the slave as the destination: </p>
 <dl>
 <dd>
-$ mysqldbcopy&#8211; source = root[at] localhost : 3310 &#8211;destination = root[at] localhost : 3311 test123&#8211; rpl = master&#8211; rpl &#8211; user = rpl<br/>
+$ mysqldbcopy&#8211; source = root[at] localhost : 3310 --destination = root[at] localhost : 3311 test123&#8211; rpl = master&#8211; rpl &#8211; user = rpl<br/>
 #Source on localhost : &#8230; connected.<br/>
 #Destination on localhost : &#8230; connected.<br/>
 #Source on localhost : &#8230; connected.<br/>

@@ -11,15 +11,15 @@ description: "kgb-client – relay commits to KGB servers"
 <p> kgb-client &#8211; relay commits to KGB servers </p>
 <h2>SYNOPSIS</h2>
 <dl>
-<dt><code>kgb-client</code> &#8211;conf <i>/path/to/config</i> [<i>other-option</i> &#8230;]</dt>
-<dt><code>kgb-client</code> &#8211;uri <i><a rel="nofollow" href="http://some.server:port/service">http://some.server:port/service</a></i> &#8211;password <i>password</i> &#8211;repo-id <i>repository</i> &#8211;repository <i>svn|git|cvs</i> &#8211;timeout <i>timeout-in-seconds</i> &#8211;single-line-commits <i>off|forced|auto</i> &#8211;use-irc-notices &#8211;web-link <i>template</i> &#8211;short-url-service <i>service</i> &#8211;status-dir <i>directory</i> &#8211;[no]-use-color &#8211;message-template <i>template</i> &#8211;batch-messages</dt>
+<dt><code>kgb-client</code> --conf <i>/path/to/config</i> [<i>other-option</i> &#8230;]</dt>
+<dt><code>kgb-client</code> --uri <i><a rel="nofollow" href="http://some.server:port/service">http://some.server:port/service</a></i> --password <i>password</i> --repo-id <i>repository</i> --repository <i>svn|git|cvs</i> --timeout <i>timeout-in-seconds</i> --single-line-commits <i>off|forced|auto</i> --use-irc-notices --web-link <i>template</i> --short-url-service <i>service</i> --status-dir <i>directory</i> &#8211;[no]-use-color --message-template <i>template</i> --batch-messages</dt>
 <dt><code>kgb-client</code> <i>option</i>&#8230; <i>/svn/repo</i> <i>revision</i></dt>
 <dt><code>kgb-client</code> <i>option</i>&#8230; <i>old-rev</i> <i>new-rev</i> <i>ref-name</i></dt>
 <dt><code>kgb-client</code> <i>option</i>&#8230; $CVSROOT &quot;%p&quot;</dt>
-<dt><code>kgb-client</code> <i>option</i>&#8230; &#8211;fake</dt>
-<dt><code>kgb-client</code> <i>option</i>&#8230; &#8211;relay-msg <i>message</i>&#8230;</dt>
-<dt><code>kgb-client</code> &#8211;help</dt>
-<dt><code>kgb-client</code> &#8211;man</dt>
+<dt><code>kgb-client</code> <i>option</i>&#8230; --fake</dt>
+<dt><code>kgb-client</code> <i>option</i>&#8230; --relay-msg <i>message</i>&#8230;</dt>
+<dt><code>kgb-client</code> --help</dt>
+<dt><code>kgb-client</code> --man</dt>
 </dl>
 <h2>DESCRIPTION</h2>
 <p> <code>kgb-client</code> is the client counterpart of <i><a href="/docs/linux/man/1-kgb-bot/">kgb-bot</a></i>(1). It is intended to be used as a hook in your version control system, executed after the repository gets updated. It analyzes the commit(s) and then relays the information to the KGB server, which will show it on IRC.</p>

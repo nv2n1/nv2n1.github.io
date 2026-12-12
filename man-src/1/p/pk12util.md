@@ -47,10 +47,10 @@ description: "pk12util – Export and import keys and certificate to or from a P
 <p> -K slotPassword</p>
 <dl>
 <dd> Specify the slot&#8217;s password.</dd></dl>
-<p> -m | &#8211;key-len keyLength</p>
+<p> -m | --key-len keyLength</p>
 <dl>
 <dd> Specify the desired length of the symmetric key to be used to encrypt the private key.</dd></dl>
-<p> -n | &#8211;cert-key-len certKeyLength</p>
+<p> -n | --cert-key-len certKeyLength</p>
 <dl>
 <dd> Specify the desired length of the symmetric key to be used to encrypt the certificates and other meta-data.</dd></dl>
 <p> -n certname</p>

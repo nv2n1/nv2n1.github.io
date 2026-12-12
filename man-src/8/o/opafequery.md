@@ -13,71 +13,71 @@ description: "opafequery"
 <p>opafequery [-v] [-a <i>ipAddr</i>| -h <i>hostName</i>] [-E] [-T paramsfile] -o <i>type</i>[SA options | PA options]</p>
 <h2>General Options</h2>
 <dl>
-<dt>&#8211;help</dt>
+<dt>--help</dt>
 <dd>Produce this help text. </dd>
-<dt>-v / &#8211;verbose</dt>
+<dt>-v / --verbose</dt>
 <dd>Verbose output.</dd>
-<dt>-a / &#8211;ipAddr <i>ipAddr</i></dt>
+<dt>-a / --ipAddr <i>ipAddr</i></dt>
 <dd>IP address of node running the FE.</dd>
-<dt>-h / &#8211;hostName <i>hostName</i></dt>
+<dt>-h / --hostName <i>hostName</i></dt>
 <dd>Host name of node running the FE.</dd>
-<dt>-o / &#8211;output <i>output</i></dt>
+<dt>-o / --output <i>output</i></dt>
 <dd>Output type. See <i>SA Output Types</i> and <i>PA Output Types</i> for details.</dd>
-<dt>-E / &#8211;feEsm <i>ESMName</i></dt>
+<dt>-E / --feEsm <i>ESMName</i></dt>
 <dd>ESM FE name.</dd>
-<dt>-T / &#8211;sslParmsFile <i>filename</i></dt>
+<dt>-T / --sslParmsFile <i>filename</i></dt>
 <dd>SSL/TLS parameters XML file. Default = /etc/sysconfig/opa/opaff.xml</dd></dl>
 <h2>SA Specific Options</h2>
 <dl>
-<dt>-I / &#8211;IB</dt>
+<dt>-I / --IB</dt>
 <dd>Issues query in legacy InfiniBand* format.</dd>
-<dt>-l / &#8211;lid <i>lid</i></dt>
+<dt>-l / --lid <i>lid</i></dt>
 <dd>Queries a specific LID.</dd>
-<dt>-k / &#8211;pkey <i>pkey</i></dt>
+<dt>-k / --pkey <i>pkey</i></dt>
 <dd>Queries a specific pkey.</dd>
-<dt>-i / &#8211;vfindex <i>vfindex</i></dt>
+<dt>-i / --vfindex <i>vfindex</i></dt>
 <dd>Queries a specific vfindex.</dd>
-<dt>-S / &#8211;serviceId <i>serviceId</i></dt>
+<dt>-S / --serviceId <i>serviceId</i></dt>
 <dd>Queries a specific service ID.</dd>
-<dt>-L / &#8211;SL <i>SL</i></dt>
+<dt>-L / --SL <i>SL</i></dt>
 <dd>Queries by service level.</dd>
-<dt>-t / &#8211;type <i>type</i></dt>
+<dt>-t / --type <i>type</i></dt>
 <dd>Queries by node type.</dd>
-<dt>-s / &#8211;sysguid <i>guid</i></dt>
+<dt>-s / --sysguid <i>guid</i></dt>
 <dd>Queries by system image GUID.</dd>
-<dt>-n / &#8211;nodeguid <i>guid</i></dt>
+<dt>-n / --nodeguid <i>guid</i></dt>
 <dd>Queries by node GUID.</dd>
-<dt>-p / &#8211;portguid <i>guid</i></dt>
+<dt>-p / --portguid <i>guid</i></dt>
 <dd>Queries by port GUID.</dd>
-<dt>-u / &#8211;portgid <i>gid</i></dt>
+<dt>-u / --portgid <i>gid</i></dt>
 <dd>Queries by port GID.</dd>
-<dt>-m / &#8211;mcgid <i>gid</i></dt>
+<dt>-m / --mcgid <i>gid</i></dt>
 <dd>Queries by multicast GID.</dd>
-<dt>-d / &#8211;desc <i>name</i></dt>
+<dt>-d / --desc <i>name</i></dt>
 <dd>Queries by node name/description.</dd>
-<dt>-P / &#8211;guidpair <i>&#8216;guid guid&#8217;</i></dt>
+<dt>-P / --guidpair <i>&#8216;guid guid&#8217;</i></dt>
 <dd>Queries by a pair of port GUIDs.</dd>
-<dt>-G / &#8211;gidpair <i>&#8216;gid gid&#8217;</i></dt>
+<dt>-G / --gidpair <i>&#8216;gid gid&#8217;</i></dt>
 <dd>Queries by a pair of GIDs.</dd>
-<dt>-B / &#8211;guidlist <i>&#8216;sguid &#8230;;dguid &#8230;&#8217;</i></dt>
+<dt>-B / --guidlist <i>&#8216;sguid &#8230;;dguid &#8230;&#8217;</i></dt>
 <dd>Queries by a list of port GUIDs.</dd>
-<dt>-A / &#8211;gidlist <i>&#8216;sgid &#8230;;dgid &#8230;&#8217;</i></dt>
+<dt>-A / --gidlist <i>&#8216;sgid &#8230;;dgid &#8230;&#8217;</i></dt>
 <dd>Queries by a list of GIDs.</dd>
-<dt>-x / &#8211;sourcegid <i>gid</i></dt>
+<dt>-x / --sourcegid <i>gid</i></dt>
 <dd>Specifies a source GID for certain queries.</dd></dl>
 <h2>PA Specific Options</h2>
 <dl>
-<dt>-g / &#8211;groupName <i>groupName</i></dt>
+<dt>-g / --groupName <i>groupName</i></dt>
 <dd>Group name for groupInfo query.</dd>
-<dt>-l / &#8211;lid <i>lid</i></dt>
+<dt>-l / --lid <i>lid</i></dt>
 <dd>LID of node for portCounters query.</dd>
-<dt>-N / &#8211;portNumber</dt>
+<dt>-N / --portNumber</dt>
 <dd>Port number for portCounters query.</dd>
-<dt>-f / &#8211;delta</dt>
+<dt>-f / --delta</dt>
 <dd>Delta flag for portCounters query. Values include: 0 or 1.</dd>
-<dt>-U / &#8211;userCntrs</dt>
+<dt>-U / --userCntrs</dt>
 <dd>User-controlled counters flag for portCounters query.</dd>
-<dt>-e / &#8211;select</dt>
+<dt>-e / --select</dt>
 <dd>32-bit select flag for clearing port counters select bits. 0 is least significant (rightmost).Bit descriptions are listed below in the order &quot;mask &#8211; bit &#8211; location&quot;: </dd>
 <dl>
 <dl>
@@ -137,7 +137,7 @@ description: "opafequery"
 <dd>0x00000020 &#8211; 5 &#8211; Uncorrectable Errors </dd>
 </dl>
 </dl>
-<dt>-c / &#8211;focus <i>focus</i></dt>
+<dt>-c / --focus <i>focus</i></dt>
 <dd>Focus select value for getting focus ports. Values include:</dd>
 <dl>
 <dl>
@@ -175,19 +175,19 @@ description: "opafequery"
 <dl>
 <dd>routing Sorted by routing errors &#8211; highest first.</dd></dl>
 </dl>
-<dt>-w / &#8211;start</dt>
+<dt>-w / --start</dt>
 <dd>Start of window for focus ports &#8211; should always be 0.</dd>
-<dt>-r / &#8211;range <i>range</i></dt>
+<dt>-r / --range <i>range</i></dt>
 <dd>Size of window for focus ports list.</dd>
-<dt>-b / &#8211;imgNum</dt>
+<dt>-b / --imgNum</dt>
 <dd>64-bit image number. May be used with groupInfo, groupConfig, portCounters (delta) outputs.</dd>
-<dt>-O / &#8211;imgOff</dt>
+<dt>-O / --imgOff</dt>
 <dd>Image offset. May be used with groupInfo, groupConfig, portCounters (delta) outputs.</dd>
-<dt>-F / &#8211;moveImgNum</dt>
+<dt>-F / --moveImgNum</dt>
 <dd>64-bit image number. Used with moveFreeze output to move a freeze image.</dd>
-<dt>-M / &#8211;moveImgOff <i>ImgOff</i></dt>
+<dt>-M / --moveImgOff <i>ImgOff</i></dt>
 <dd>Image offset. May be used with moveFreeze output to move a freeze image.</dd>
-<dt>-V / &#8211;vfName</dt>
+<dt>-V / --vfName</dt>
 <dd>VF name for vfInfo query.</dd></dl>
 <h2>SA Output Types</h2>
 <p>Output types include:</p>

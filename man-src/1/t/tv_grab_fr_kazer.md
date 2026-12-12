@@ -10,13 +10,13 @@ description: "tv_grab_fr_kazer – Grab TV listings from Kazer in France."
 
 <p> tv_grab_fr_kazer &#8211; Grab TV listings from Kazer in France. </p>
 <h2>SYNOPSIS</h2>
-<p> tv_grab_fr_kazer &#8211;help </p>
-<p> tv_grab_fr_kazer &#8211;configure [&#8211;config-file FILE] [&#8211;root-url URL] </p>
-<p> tv_grab_fr_kazer [&#8211;config-file FILE] [&#8211;root-url URL]<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[&#8211;days N]&nbsp;[&#8211;offset N]&nbsp;[&#8211;channel xmltvid,xmltvid,&#8230;]<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[&#8211;output&nbsp;FILE]&nbsp;[&#8211;quiet]&nbsp;[&#8211;debug] </p>
-<p> tv_grab_fr_kazer &#8211;list-channels [&#8211;config-file FILE] [&#8211;root-url URL]<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[&#8211;output&nbsp;FILE]&nbsp;[&#8211;quiet]&nbsp;[&#8211;debug]</p>
+<p> tv_grab_fr_kazer --help </p>
+<p> tv_grab_fr_kazer --configure [--config-file FILE] [--root-url URL] </p>
+<p> tv_grab_fr_kazer [--config-file FILE] [--root-url URL]<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[--days N]&nbsp;[--offset N]&nbsp;[--channel xmltvid,xmltvid,&#8230;]<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[--output&nbsp;FILE]&nbsp;[--quiet]&nbsp;[--debug] </p>
+<p> tv_grab_fr_kazer --list-channels [--config-file FILE] [--root-url URL]<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[--output&nbsp;FILE]&nbsp;[--quiet]&nbsp;[--debug]</p>
 <h2>DESCRIPTION</h2>
 <p> Output TV and listings in XMLTV format for many stations available in France. This program consumes the EPG service offering from Kazer at &lt;<a rel="nofollow" href="http://www.kazer.org/">http://www.kazer.org/</a>&gt;. See TODO INSERTLINKHERE for their terms of service. (automatic translation suggests it&#8217;s free for personal use, verfication appreciated) </p>
 <p> First you must register an account at kazer.org and choose which stations you want to receive. </p>
@@ -30,7 +30,7 @@ description: "tv_grab_fr_kazer – Grab TV listings from Kazer in France."
 <p> <code>--output </code><code>FILE</code> When grabbing, write output to FILE rather than standard output. </p>
 <p> <code>--days N</code> When grabbing, grab N days rather than everything available. </p>
 <p> <code>--offset N</code> Start grabbing at today + N days. </p>
-<p> Note that due to the format of the source data, tv_grab_fr_kazer always downloads data for all available days and then filters for days specified with &#8211;days and &#8211;offset. Specifying &#8211;days and/or &#8211;offset in order to speed up downloads or reduce data transfer will therefore not work. </p>
+<p> Note that due to the format of the source data, tv_grab_fr_kazer always downloads data for all available days and then filters for days specified with --days and --offset. Specifying --days and/or --offset in order to speed up downloads or reduce data transfer will therefore not work. </p>
 <p> <code>--quiet</code> Only print error-messages on STDERR. </p>
 <p> <code>--debug</code> Provide more information on progress to stderr to help in debugging. </p>
 <p> <code>--list-channels</code> Output a list of all channels that data is available<br/>

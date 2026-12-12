@@ -9,8 +9,8 @@ description: "invoke-rc.d – executes System-V style init script actions"
 
 <p>invoke-rc.d &#8211; executes System-V style init script actions</p>
 <h2>Synopsis</h2>
-<p><code>invoke-rc.d</code> [<i>&#8211;quiet</i>] [<i>&#8211;force</i>] [<i>&#8211;try-anyway</i>] [<i>&#8211;disclose-deny</i>] [<i>&#8211;query</i>] [<i>&#8211;no-fallback</i>] <i>name</i> <i>action</i> [<i>init script parameters&#8230;</i>] </p>
-<p> <code>invoke-rc.d</code> [<i>&#8211;help</i>]</p>
+<p><code>invoke-rc.d</code> [<i>--quiet</i>] [<i>--force</i>] [<i>--try-anyway</i>] [<i>--disclose-deny</i>] [<i>--query</i>] [<i>--no-fallback</i>] <i>name</i> <i>action</i> [<i>init script parameters&#8230;</i>] </p>
+<p> <code>invoke-rc.d</code> [<i>--help</i>]</p>
 <h2>Description</h2>
 <p><code>invoke-rc.d</code> is a generic interface to execute System V style init script <code>/etc/init.d/</code><i>name</i> actions, obeying runlevel constraints as well as any local policies set by the system administrator. </p>
 <p> All access to the init scripts by Debian packages&#8217; maintainer scripts should be done through <code>invoke-rc.d</code>. </p>
@@ -19,24 +19,24 @@ description: "invoke-rc.d – executes System-V style init script actions"
 <p>The standard actions are: <i>start</i>, <i>stop</i>, <i>force-stop</i>, <i>restart</i>, <i>try-restart</i>, <i>reload</i>, <i>force-reload</i>, and <i>status</i>. Other actions are accepted, but they can cause problems to <code>policy-rc.d</code> (see the <code>INIT SCRIPT POLICY</code> section), so warnings are generated if the policy layer is active. </p>
 <p> Please note that not all init scripts will implement all the actions listed above, and that the policy layer may override an action to another action(s), or even deny it. </p>
 <p> Any extra parameters will be passed to the init script(s) being executed. </p>
-<p> If an action must be carried out regardless of any local policies, use the <i>&#8211;force</i> switch.</p>
+<p> If an action must be carried out regardless of any local policies, use the <i>--force</i> switch.</p>
 <h2>Options</h2>
 <dl>
-<dt><i>&#8211;help</i></dt>
+<dt><i>--help</i></dt>
 <dd>Display usage help.</dd>
-<dt><i>&#8211;quiet</i></dt>
+<dt><i>--quiet</i></dt>
 <dd>Quiet mode, no error messages are generated.</dd>
-<dt><i>&#8211;force</i></dt>
+<dt><i>--force</i></dt>
 <dd>Tries to run the init script regardless of policy and init script subsystem errors. <code>Use of this option in Debian maintainer scripts is severely discouraged.</code></dd>
-<dt><i>&#8211;try-anyway</i></dt>
+<dt><i>--try-anyway</i></dt>
 <dd>Tries to run the init script if a non-fatal error is detected.</dd>
-<dt><i>&#8211;disclose-deny</i></dt>
+<dt><i>--disclose-deny</i></dt>
 <dd>Return status code 101 instead of status code 0 if the init script action is denied by the policy layer.</dd>
-<dt><i>&#8211;query</i></dt>
-<dd>Returns one of the status codes 100-106. Does not run the init script, and implies <i>&#8211;disclose-deny</i> and <i>&#8211;no-fallback</i>.</dd>
-<dt><i>&#8211;no-fallback</i></dt>
+<dt><i>--query</i></dt>
+<dd>Returns one of the status codes 100-106. Does not run the init script, and implies <i>--disclose-deny</i> and <i>--no-fallback</i>.</dd>
+<dt><i>--no-fallback</i></dt>
 <dd>Ignores any fallback action requests by the policy layer. <code>Warning:</code> this is usually a very bad idea for any actions other than start.</dd>
-<dt><i>&#8211;skip-systemd-native</i></dt>
+<dt><i>--skip-systemd-native</i></dt>
 <dd>Exits before doing anything if a systemd environment is detected and the requested service is a native systemd unit. This is useful for maintainer scripts that want to defer systemd actions to <code>deb-systemd-invoke</code>(1p)</dd></dl>
 <h2>Status Codes</h2>
 <p>Should an init script be executed, <code>invoke-rc.d</code> always returns the status code returned by the init script. Init scripts should not return status codes in the 100+ range (which is reserved in Debian and by the LSB). The status codes returned by invoke-rc.d proper are:</p>
@@ -50,7 +50,7 @@ description: "invoke-rc.d – executes System-V style init script actions"
 <dt><code>101</code></dt>
 <dd><code>Action not allowed</code>. The requested action will not be performed because of runlevel or local policy constraints.</dd>
 <dt><code>102</code></dt>
-<dd><code>Subsystem error</code>. Init script (or policy layer) subsystem malfunction. Also, forced init script execution due to <i>&#8211;try-anyway</i> or <i>&#8211;force</i> failed.</dd>
+<dd><code>Subsystem error</code>. Init script (or policy layer) subsystem malfunction. Also, forced init script execution due to <i>--try-anyway</i> or <i>--force</i> failed.</dd>
 <dt><code>103</code></dt>
 <dd><i>Syntax error.</i></dd>
 <dt><code>104</code></dt>

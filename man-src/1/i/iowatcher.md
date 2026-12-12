@@ -30,7 +30,7 @@ description: "iowatcher – Create visualizations from blktrace results"
 <dt><code>-l, --label</code> &lt;label&gt;</dt>
 <dd> Sets a label in the graph for a trace file. The labels are added in the same order the trace files are added.</dd>
 <dt><code>-m, --movie</code> [spindle|rect]</dt>
-<dd> Create a movie. The file format depends on the extension used in the -o filename.* option. If you specify an .ogv or .ogg extension, the result will be Ogg Theora video, if png2theora is available. If you use an .mp4 extension, the result will be an mp4 video if ffmpeg is available. You can use any other extension, but the end result will be an mp4. You can use &#8211;movie=spindle or &#8211;movie=rect, which changes the style of the IO mapping.</dd>
+<dd> Create a movie. The file format depends on the extension used in the -o filename.* option. If you specify an .ogv or .ogg extension, the result will be Ogg Theora video, if png2theora is available. If you use an .mp4 extension, the result will be an mp4 video if ffmpeg is available. You can use any other extension, but the end result will be an mp4. You can use --movie=spindle or --movie=rect, which changes the style of the IO mapping.</dd>
 <dt><code>-T, --title</code> &lt;title&gt;</dt>
 <dd> Set a title to be placed at the top of the graph.</dd>
 <dt><code>-o, --output</code> &lt;file&gt;</dt>
@@ -76,4 +76,4 @@ io, tput, latency, queue_depth, iops, cpu-sys, cpu-io, cpu-irq, cpu-user, cpu-so
 <dd> iowatcher -d /dev/sda -t trace.dump -T &#8216;Fio Benchmark&#8217; -p &#8216;fio some_job_file&#8217;</dd></dl>
 <p> Make a movie from an existing trace: </p>
 <dl>
-<dd> iowatcher -t trace &#8211;movie -o trace.mp4</dd></dl>
+<dd> iowatcher -t trace --movie -o trace.mp4</dd></dl>

@@ -24,7 +24,7 @@ description: "mkbundle, mkbundle2 – Creates a bundled executable."
         $ mkbundle -c -o host.c -oo bundles.o --deps hello.exe
         $ cc host.c bundles.o /usr/lib/libmono.a -lc -lrt
 </pre>
-<p> You may also use <i>mkbundle</i> to generate a bundle you can use when embedding the Mono runtime in a native application. In that case, use both the -c and &#8211;nomain options. The resulting host.c file will not have a main() function. Call mono_mkbundle_init() before initializing the JIT in your code so that the bundled assemblies are available to the embedded runtime.</p>
+<p> You may also use <i>mkbundle</i> to generate a bundle you can use when embedding the Mono runtime in a native application. In that case, use both the -c and --nomain options. The resulting host.c file will not have a main() function. Call mono_mkbundle_init() before initializing the JIT in your code so that the bundled assemblies are available to the embedded runtime.</p>
 <h2>OPTIONS</h2>
 <dl>
 <dt><i>-c</i></dt>
@@ -37,19 +37,19 @@ description: "mkbundle, mkbundle2 – Creates a bundled executable."
 <dd> Adds the `path&#8217; do the search list for assemblies. The rules are the same as for the compiler -lib: or -L flags.</dd>
 <dt>Specifies that a machine.config file must be bundled as well.</dt>
 <dd> Typically this is $prefix/etc/mono/1.0/machine.config or $prefix/etc/mono/2.0/machine.config depending on the profile that you are using (1.0 or 2.0)</dd>
-<dt><i>&#8211;nodeps</i></dt>
+<dt><i>--nodeps</i></dt>
 <dd> This is the default: <i>mkbundle</i> will only include the assemblies that were specified on the command line to reduce the size of the resulting image created.</dd>
-<dt><i>&#8211;deps</i></dt>
+<dt><i>--deps</i></dt>
 <dd> This option will bundle all of the referenced assemblies for the assemblies listed on the command line option. This is useful to distribute a self-contained image.</dd>
-<dt><i>&#8211;keeptemp</i></dt>
+<dt><i>--keeptemp</i></dt>
 <dd> By default <i>mkbundle</i> will delete the temporary files that it uses to produce the bundle. This option keeps the file around.</dd>
-<dt><i>&#8211;machine-config FILE</i></dt>
+<dt><i>--machine-config FILE</i></dt>
 <dd> Uses the given FILE as the machine.config file for the generated application.</dd>
-<dt><i>&#8211;nomain</i></dt>
+<dt><i>--nomain</i></dt>
 <dd> With the -c option, generate the host stub without a main() function.</dd>
-<dt><i>&#8211;config-dir DIR</i></dt>
+<dt><i>--config-dir DIR</i></dt>
 <dd> When passed, DIR will be set for the MONO_CFG_DIR environment variable</dd>
-<dt><i>&#8211;static</i></dt>
+<dt><i>--static</i></dt>
 <dd> By default <i>mkbundle</i> dynamically links to mono and glib. This option causes it to statically link instead.</dd>
 <dt><code>Important:</code></dt>
 <dd> Since the Mono runtime is licensed under the LGPL, even if you use static you should transfer the component pieces of the mkbundle to your users so they are able to upgrade the Mono runtime on their own.</dd>
@@ -66,7 +66,7 @@ description: "mkbundle, mkbundle2 – Creates a bundled executable."
 <dt><i>CC</i></dt>
 <dd> C compiler command. The default is &quot;cc&quot; under Linux and &quot;gcc&quot; under Windows.</dd>
 <dt><i>MONO_BUNDLED_OPTIONS</i></dt>
-<dd> Options to be passed to the bundled Mono runtime, separated by spaces. See the <a href="/docs/linux/man/1-mono/">mono</a>(1) manual page or run mono &#8211;help.</dd></dl>
+<dd> Options to be passed to the bundled Mono runtime, separated by spaces. See the <a href="/docs/linux/man/1-mono/">mono</a>(1) manual page or run mono --help.</dd></dl>
 <h2>FILES</h2>
 <p> This program will load referenced assemblies from the Mono assembly cache.</p>
 <h2>BUGS</h2>

@@ -20,6 +20,6 @@ description: "gem3.0 – frontend to RubyGems, the Ruby package manager"
 <h2>Links</h2>
 <p><a rel="nofollow" href="http://rubygems.org/">http://rubygems.org/</a></p>
 <h2>Examples</h2>
-<p>gem3.0 install rake gem3.0 list &#8211;local gem3.0 build package.gemspec gem3.0 help install</p>
+<p>gem3.0 install rake gem3.0 list --local gem3.0 build package.gemspec gem3.0 help install</p>
 <h2>See Also</h2>
 <p>bundle(1)</p>

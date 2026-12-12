@@ -256,31 +256,31 @@ description: "zenity – display GTK+ dialogs"
 </dl>
 <p> Also the standard GTK+ options are accepted. For more information about the GTK+ options, execute following command.</p>
 <dl>
-<dd> zenity &#8211;help-gtk </dd>
+<dd> zenity --help-gtk </dd>
 </dl>
 <h2>ENVIRONMENT</h2>
 <p> Normally, zenity detects the terminal window from which it was launched and keeps itself above that window. This behavior can be disabled by unsetting the WINDOWID environment variable. </p>
 <h2>EXAMPLES</h2>
 <p> Display a file selector with the title <i>Select a file to remove</i>. The file selected is returned on standard output.</p>
 <dl>
-<dd> zenity &#8211;title=&quot;Select a file to remove&quot; &#8211;file-selection</dd></dl>
+<dd> zenity --title=&quot;Select a file to remove&quot; --file-selection</dd></dl>
 <p> Display a text entry dialog with the title <i>Select Host</i> and the text <i>Select the host you would like to flood-ping</i>. The entered text is returned on standard output.</p>
 <dl>
-<dd> zenity &#8211;title &quot;Select Host&quot; &#8211;entry &#8211;text &quot;Select the host you would like to flood-ping&quot;</dd></dl>
+<dd> zenity --title &quot;Select Host&quot; --entry --text &quot;Select the host you would like to flood-ping&quot;</dd></dl>
 <p> Display a dialog, asking <i>Microsoft Windows has been found! Would you like to remove it?</i>. The return code will be 0 (true in shell) if <i>OK</i> is selected, and 1 (false) if <i>Cancel</i> is selected.</p>
 <dl>
-<dd> zenity &#8211;question &#8211;title &quot;Alert&quot; &#8211;text &quot;Microsoft Windows has been found! Would you like to remove it?&quot;</dd></dl>
+<dd> zenity --question --title &quot;Alert&quot; --text &quot;Microsoft Windows has been found! Would you like to remove it?&quot;</dd></dl>
 <p> Show the search results in a list dialog with the title <i>Search Results</i> and the text <i>Finding all header files&#8230;</i>.</p>
 <dl>
-<dd> find . -name &#8216;*.h&#8217; | zenity &#8211;list &#8211;title &quot;Search Results&quot; &#8211;text &quot;Finding all header files..&quot; &#8211;column &quot;Files&quot;</dd></dl>
+<dd> find . -name &#8216;*.h&#8217; | zenity --list --title &quot;Search Results&quot; --text &quot;Finding all header files..&quot; --column &quot;Files&quot;</dd></dl>
 <p> Show a notification in the message tray</p>
 <dl>
-<dd> zenity &#8211;notification &#8211;window-icon=update.png &#8211;text &quot;System update necessary!&quot;</dd></dl>
+<dd> zenity --notification --window-icon=update.png --text &quot;System update necessary!&quot;</dd></dl>
 <p> Display a weekly shopping list in a check list dialog with <i>Apples</i> and <i>Oranges</i> pre selected</p>
 <dl>
-<dd> zenity &#8211;list &#8211;checklist &#8211;column &quot;Buy&quot; &#8211;column &quot;Item&quot; TRUE Apples TRUE Oranges FALSE Pears FALSE Toothpaste</dd></dl>
+<dd> zenity --list --checklist --column &quot;Buy&quot; --column &quot;Item&quot; TRUE Apples TRUE Oranges FALSE Pears FALSE Toothpaste</dd></dl>
 <p> Display a progress dialog while searching for all the postscript files in your home directory </p>
-<p> find $HOME -name &#8216;*.ps&#8217; | zenity &#8211;progress &#8211;pulsate</p>
+<p> find $HOME -name &#8216;*.ps&#8217; | zenity --progress --pulsate</p>
 <h2>AUTHOR</h2>
 <p> <code>Zenity</code> was written by Glynn Foster &lt;glynn.foster [at] sun.com&gt;. </p>
 <p> This manual page was written by Ross Burton &lt;ross [at] burtonini.com&gt;. </p>

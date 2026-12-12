@@ -12,7 +12,7 @@ description: "opaconfig"
 <p> <code>(Switch and Host)</code> Configures the Intel(R) Omni-Path Fabric Suite FastFabric.</p>
 <h2>Syntax</h2>
 <p> opaconfig [-r <i>root</i>] [-v|-vv] [-u|-s|-e <i>comp</i>] [-E#8217#160; <i>comp</i>] [-D <i>comp</i>]<br/>
- [&#8211;user_queries|&#8211;no_user_queries] [&#8211;answer <i>keyword=value</i>] </p>
+ [--user_queries|&#8211;no_user_queries] [--answer <i>keyword=value</i>] </p>
 <p> or<br/>
  opaconfig -C </p>
 <p> or<br/>
@@ -21,7 +21,7 @@ description: "opaconfig"
 <dl>
 <dt>No option</dt>
 <dd> Starts the Intel(R) OP Software TUI. </dd>
-<dt>&#8211;help</dt>
+<dt>--help</dt>
 <dd> Produces full help text. </dd>
 <dt>-r <i>root</i></dt>
 <dd> Specifies alternate root directory; default is /. </dd>
@@ -45,11 +45,11 @@ description: "opaconfig"
 <dd> Supported component name aliases include: opa ipoib mpi mpisrc opadev</dd>
 <dt>-V</dt>
 <dd> Outputs version. </dd>
-<dt>&#8211;user_queries</dt>
+<dt>--user_queries</dt>
 <dd> Permits non-root users to query the fabric (default). </dd>
-<dt>&#8211;no_user_queries</dt>
+<dt>--no_user_queries</dt>
 <dd> Prohibits non-root users from querying the fabric. </dd>
-<dt>&#8211;answer <i>keyword=value</i></dt>
+<dt>--answer <i>keyword=value</i></dt>
 <dd> Provides an answer to a question that may occur during the operation. Answers to questions not asked are ignored. Invalid answers result in prompting for interactive installs, or using default options for non-interactive installs. </dd>
 <dd>
 <p> <code>Possible Questions</code> ( <i>keyword=value</i>):</p>

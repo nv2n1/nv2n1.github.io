@@ -87,7 +87,7 @@ description: "transcode – LINUX video stream processing tool"
 <dd> apply external filter plugins [off]. The avalaible import modules and their options are documented into the <i><a href="/docs/linux/man/1-transcode_filter/">transcode_filter</a>(1)</i> manual page. <i>Note:</i> You can specify more than one -J argument. The order of filter arguments specify in which order the filters are applied. Note also, for transcode internally it makes no difference whether you do &quot;-J filter1 -J filter2&quot; or &quot;-J filter1,filter2&quot;. Use &#8216;tcmodinfo -i <i>NAME</i>&#8216; to get more information about the filter_<i>NAME</i>. Not all filters support this but most of them do. Some of the filter plugins have additional documentation in the docs/ directory.</dd></dl>
 <p> <code>-L </code> <i>n</i></p>
 <dl>
-<dd> seek to VOB stream offset <i>n</i>x2kB default [0]. This option is usually calculated automatically when giving &#8211;nav_seek and -c.</dd></dl>
+<dd> seek to VOB stream offset <i>n</i>x2kB default [0]. This option is usually calculated automatically when giving --nav_seek and -c.</dd></dl>
 <p> <code>-K </code></p>
 <dl>
 <dd> enable black/white by removing colors mode (grayscale) [off]. Please note this does not necessarily lead to a smaller image / better compression. For YUV mode, this is done by emptying the chroma planes, for RGB mode a weightend grayscale value is computed.</dd></dl>
@@ -125,7 +125,7 @@ description: "transcode – LINUX video stream processing tool"
 <dd> MPEG layer-2 aka MP2</dd></dl>
 <p> <i>0x55</i></p>
 <dl>
-<dd> MPEG layer-3 aka MP3. Also have a look at &#8211;lame_preset if you intend to do VBR audio.</dd></dl>
+<dd> MPEG layer-3 aka MP3. Also have a look at --lame_preset if you intend to do VBR audio.</dd></dl>
 <p> <i>0x2000</i></p>
 <dl>
 <dd> AC3 audio</dd></dl>
@@ -165,7 +165,7 @@ description: "transcode – LINUX video stream processing tool"
 </dl>
 <p> <code>-S </code> <i>unit[,s1-s2]</i></p>
 <dl>
-<dd> process program stream unit[,s1-s2] sequences [0,all]. This option is a bit redundant to &#8211;psu*. This option lets you specify which units you want to have decoded or skipped. At a program stream unit boundary, all (internal) mpeg timers are reset to 0. tcprobe will tell you how many units are in one file.</dd></dl>
+<dd> process program stream unit[,s1-s2] sequences [0,all]. This option is a bit redundant to --psu*. This option lets you specify which units you want to have decoded or skipped. At a program stream unit boundary, all (internal) mpeg timers are reset to 0. tcprobe will tell you how many units are in one file.</dd></dl>
 <p> <code>-T </code> <i>t[,c[,a]]</i></p>
 <dl>
 <dd> select DVD title[,chapter[,angle]] [1,1,1]. Only a single chapter is transcoded. Use <code>-T</code> 1,-1 to trancode all chapters in a row. You can even specify chapter ranges.</dd></dl>
@@ -465,13 +465,13 @@ description: "transcode – LINUX video stream processing tool"
 <p> If you set this meta option to one of the values below, transcode will adjust some internal paramaters as well as geometry and clipping. If no export modules are specified, mpeg2enc for video and mp2enc for audio are used when compiled with mjpegtools support. </p>
 <p> Valid values for <i>S</i> are e.g. vcd, vcd-pal, vcd-ntsc, svcd, svcd-pal, &#8230; </p>
 <p> xvcd profile is equal to svcd except that it allows for up to 9000 Kbps video bitrate (default is 5000) and arbitrary audio samplerate. </p>
-<p> When one of the above is used, transcode will calculate the needed clipping and resizing values for you based on the import and export aspect ratio. This is especially handy if you want to encode a 16:9 DVD into a 4:3 SVCD for example. Transcode internally then sets &#8211;pre_clip to add the black bars (&quot;letterboxing&quot;). </p>
+<p> When one of the above is used, transcode will calculate the needed clipping and resizing values for you based on the import and export aspect ratio. This is especially handy if you want to encode a 16:9 DVD into a 4:3 SVCD for example. Transcode internally then sets --pre_clip to add the black bars (&quot;letterboxing&quot;). </p>
 <p> If you use &quot;vcd&quot; instead of &quot;vcd-pal&quot; or &quot;vcd-ntsc&quot;, transcode will make an educated guess if PAL or NTSC vcd is wanted. The same is true for the other profiles. When the input file has no aspect ratio information at all, transcode guesses it based on the import frame sizes. You can set the import aspect ratio by giving <code>--import_asr</code> CODE. </p>
 <p> Examples (assume input is a 16:9 coded file at 720&#215;576 (PAL)): </p>
 <dl>
 <dd>
-&#8211;export_prof svcd clip top / bot &#8211; 96;<br/>
-resizes to 480&#215;576 &#8211;export_prof vcd &#8211; ntsc clip top / bot &#8211; 96;<br/>
+--export_prof svcd clip top / bot &#8211; 96;<br/>
+resizes to 480&#215;576 --export_prof vcd &#8211; ntsc clip top / bot &#8211; 96;<br/>
 resizes to 352&#215;240
 </dd></dl>
 <p> This enables simpilified commandlines where transcode tries to set sensible values for mpeg export. When you don&#8217;t specify an export module with -y, mpeg2enc will be used. </p>
@@ -536,7 +536,7 @@ resizes to 352&#215;240
 <dl>
 <dd>
 + &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8211;+ +&#8211; -480 &#8212; &#8212; -+ | | | black |<br/>
-    | 720&#215;306 = 2.35:1 |-&gt;- Z 480&#215;480 &#8211;keep_asr-&gt;| &#8212; &#8212; &#8212; &#8212; &#8212; -4 | | | 480&#215;204 8 + &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8211;+ | &#8212; &#8212; &#8212; &#8212; &#8212; -0 | black |<br/>
+    | 720&#215;306 = 2.35:1 |-&gt;- Z 480&#215;480 --keep_asr-&gt;| &#8212; &#8212; &#8212; &#8212; &#8212; -4 | | | 480&#215;204 8 + &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8211;+ | &#8212; &#8212; &#8212; &#8212; &#8212; -0 | black |<br/>
                      +&#8211; &#8212; &#8212; &#8212; &#8212; -+
 </dd></dl>
 <p> Consider <code>--keep_asr</code> a wrapper for calculating <code>-Y</code> options and <code>-Z</code> options.</dl>
@@ -733,7 +733,7 @@ resizes to 352&#215;240
 </dl>
 <p> <code>--nice </code> <i>N</i></p>
 <dl>
-<dd> set niceness to <i>N</i> [off]. The option &#8211;nice which renices transcode to the given positive or negative value. -10 sets a high priority; +10 a low priority. This might be useful for cluster mode.</dd></dl>
+<dd> set niceness to <i>N</i> [off]. The option --nice which renices transcode to the given positive or negative value. -10 sets a high priority; +10 a low priority. This might be useful for cluster mode.</dd></dl>
 <p> <code>--progress_meter </code> <i>N</i></p>
 <dl>
 <dd> select type of progress meter [1]. Selects the type of progress message printed by transcode: </dd>
@@ -834,7 +834,7 @@ bitrate * 1000 bpp = -- -- -- -- -- -- -- -- --width * height * fps
 <p> Option <code>-B 5,0</code> tells <code>transcode</code> to shrink the resulting image by 5*32=160 rows in height. </p>
 <p> Option <code>-Y 40,8</code> will be expanded to <code>-Y 40,8,40,8</code> and tells <code>transcode</code> to &#8230; </p>
 <p> Option <code>-s 4.47</code> tells <code>transcode</code> to increase audio volume by a factor 4.47. </p>
-<p> Option <code>-U my_movie</code> tells <code>transcode</code> to operate in chapter mode and produce output to files named <i>my_movie-ch00.avi</i>, <i>my_movie-ch01.avi</i>&#8230;. You can either merge the files afterwards with avimerge or add the option &#8211;no_split to the command line. </p>
+<p> Option <code>-U my_movie</code> tells <code>transcode</code> to operate in chapter mode and produce output to files named <i>my_movie-ch00.avi</i>, <i>my_movie-ch01.avi</i>&#8230;. You can either merge the files afterwards with avimerge or add the option --no_split to the command line. </p>
 <p> Option <code>-y xvid</code> tells <code>transcode</code> to use the export module export_xvid.so which in turn uses the XviD encoder to encode the video. </p>
 <p> Option <code>-w 1618</code> tells <code>transcode</code> to set the encoder bitrate to 1618 which is lower than the default of 1800 and results in smaller files with the loss of visual quality. </p>
 <p> Lets assume that you have an NTSC DVD (720&#215;480) and you want to make an NTSC-SVCD</p>

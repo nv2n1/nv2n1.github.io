@@ -16,7 +16,7 @@ description: "irrecord – application for recording IR-codes for usage with LIR
  <code>irrecord --help | --version</code></p>
 <h2>DESCRIPTION</h2>
 <p> This program will record the signals from your remote control and create a config file for lircd. A proper config file for lircd is maybe the most vital part of this package, so you should invest some time to create a working config file. Although I put a good deal of effort in this program it is often not possible to automatically recognize all features of a remote control. </p>
-<p> If the program fails to recognize the protocol of the remote control you should use the &#8211;force option to at least create a config file in raw mode. </p>
+<p> If the program fails to recognize the protocol of the remote control you should use the --force option to at least create a config file in raw mode. </p>
 <p> If <i>file</i> is not specified it defaults to &quot;irrecord.conf&quot; </p>
 <p> If <i>file</i> already exists and contains a valid config irrecord will use the protocol description found there and will only try to record the buttons. This is very useful if you want to learn a remote where config files of the same brand are already available. Of course this will only work if the remotes use the same protocol but it&#8217;s worth a try. You will find template files for the most common protocols in the remotes/generic/ directory of this package. The name of the new file is created by appending .conf to the given filename in this case.</p>
 <h2>OPTIONS</h2>
@@ -44,7 +44,7 @@ description: "irrecord – application for recording IR-codes for usage with LIR
 <p> The path used for this is determined by (falling priority):</p>
 <dl>
 <dt>&#8211;</dt>
-<dd> The &#8211;plugindir option.</dd>
+<dd> The --plugindir option.</dd>
 <dt>&#8211;</dt>
 <dd> The &#8216;plugindir&#8217; entry in the [lircd] section of the lirc_options.conf file.</dd>
 <dt>&#8211;</dt>

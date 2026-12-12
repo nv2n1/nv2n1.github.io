@@ -10,10 +10,10 @@ description: "euca-create-internet-gateway – Create a new VPC Internet gateway
 
 <p> euca-create-internet-gateway &#8211; Create a new VPC Internet gateway</p>
 <h2>SYNOPSIS</h2>
-<p> euca-create-internet-gateway [&#8211;show-empty-fields] [-U URL]</p>
+<p> euca-create-internet-gateway [--show-empty-fields] [-U URL]</p>
 <dl>
-<dt>[&#8211;region USER [at] REGION] [-I KEY_ID]</dt>
-<dd> [-S KEY] [&#8211;security-token TOKEN] [&#8211;debug] [&#8211;debugger] [&#8211;version] [-h]</dd></dl>
+<dt>[--region USER [at] REGION] [-I KEY_ID]</dt>
+<dd> [-S KEY] [--security-token TOKEN] [--debug] [--debugger] [--version] [-h]</dd></dl>
 <h2>DESCRIPTION</h2>
 <p> Create a new VPC Internet gateway</p>
 <h3>optional arguments:</h3>

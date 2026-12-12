@@ -163,7 +163,7 @@ description: "swatch – simple watcher"
 <h2>SEE ALSO</h2>
 <p> signal<code>(3)</code>, <a href="/docs/linux/man/1-perl/">perl</a><code>(1)</code>, <a href="/docs/linux/man/1-perlre/">perlre</a><code>(1)</code></p>
 <h2>NOTES</h2>
-<p> Upon receiving an ALRM or HUP signal swatch will re-read the configuration file and restart, except when used with the <i>&#8211;daemon</i> command line option where it will simply exit. Swatch will terminate gracefully when it receives a QUIT, TERM, or INT signal.</p>
+<p> Upon receiving an ALRM or HUP signal swatch will re-read the configuration file and restart, except when used with the <i>--daemon</i> command line option where it will simply exit. Swatch will terminate gracefully when it receives a QUIT, TERM, or INT signal.</p>
 <h2>AUTHOR</h2>
 <pre>
     E. Todd Atkins

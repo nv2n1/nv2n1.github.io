@@ -44,7 +44,7 @@ description: "FvwmPerl – the fvwm perl manipulator and preprocessor"
  SendToModule FvwmPerl-JustTest eval cmd(&quot;Echo 2 + 2 = $b&quot;)
  KillModule FvwmPerl FvwmPerl-JustTest</pre>
 <h2>Preprocessing Example</h2>
-<p>One of the effective proprocessing solutions is to pass the whole fvwm configuration with embeded perl code to &#8220;FvwmPerl &#8211;preprocess&#8221;. An alternative approach is to write a perl script that produces fvwm commands and sends them for execution, this script may be loaded using &#8220;FvwmPerl &#8211;load&#8221;. There are hovewer intermediate solutions that preprocess only separate configuration lines (or alternatively, execute separate perl commands that produce fvwm commands). </p>
+<p>One of the effective proprocessing solutions is to pass the whole fvwm configuration with embeded perl code to &#8220;FvwmPerl --preprocess&#8221;. An alternative approach is to write a perl script that produces fvwm commands and sends them for execution, this script may be loaded using &#8220;FvwmPerl --load&#8221;. There are hovewer intermediate solutions that preprocess only separate configuration lines (or alternatively, execute separate perl commands that produce fvwm commands). </p>
 <p> The following code snippet adds ability of arithmetics and string scripting to certain lines that need this. To use this, you want to start FvwmPerl as your first command so that other commands may be asked to be preprosessed. </p>
 <pre> ModuleSynchronize FvwmPerl
  AddToFunc .
@@ -69,7 +69,7 @@ description: "FvwmPerl – the fvwm perl manipulator and preprocessor"
 <p> A special function <code>cmd(</code>&#8220;command&#8221;<code>)</code> may be used in perl code to send commands back to fvwm. </p>
 <p> If perl code contains an error, it is printed to the standard error stream with the <i>[FvwmPerl][load]:</i> header prepended.</p>
 <dt><code>preprocess</code> [-q|&#8211;quote char] [-c|&#8211;cmd] [<i>line</i> | <i>file</i>]</dt>
-<dd>Preprocess fvwm config <i>file</i> or (if &#8211;cmd is given) <i>line</i>. This file contains lines that are not touched (usually fvwm commands) and specially preformatted perl code that is processed and replaced. Text enclosed in <code>%{</code> &#8230; <code>}%</code> delimiters, that may start anywhere on the line and end anywhere on the same or another line, is perl code. </dd>
+<dd>Preprocess fvwm config <i>file</i> or (if --cmd is given) <i>line</i>. This file contains lines that are not touched (usually fvwm commands) and specially preformatted perl code that is processed and replaced. Text enclosed in <code>%{</code> &#8230; <code>}%</code> delimiters, that may start anywhere on the line and end anywhere on the same or another line, is perl code. </dd>
 <p> The <i>quote</i> parameter changes perl code delimiters.&nbsp; If a single char is given, like &#8216;@&#8217;, the delimiters are <code>@{</code> &#8230; <code>}@</code>. If the given quote is 2 chars, like <code>&lt;&gt;</code>, the quotes are <code>&lt;{</code> &#8230; <code>}&gt;</code> </p>
 <p> The perl code is substituted for the result of its evaluation. I.e. %{$a = &#8220;c&#8221;; ++$a}% is replaced with &#8220;d&#8221;. </p>
 <p> The evaluation is unlike <code>eval</code> and <code>load</code> is done under the package PreprocessNamespace and without <i>use strict</i>, so you are free to use any variable names without fear of conflicts. Just don&#8217;t use uninitialized variables to mean undef or empty list (they may be in fact initialized by the previous preprocess action), and do a clean-up if needed. The variables and function in the <i>main</i> package are still available, like ::<i>cmd()</i> or ::<i>skip()</i>, but it is just not a good idea to access them while preprocessing. </p>
@@ -112,7 +112,7 @@ description: "FvwmPerl – the fvwm perl manipulator and preprocessor"
  br w-2c w-2c w+1c w+1c
  %End
  %End Prefix</pre>
-<p>Additional preprocess parameters &#8211;nosend and &#8211;noremove may be given too. See their description at the top.</dl>
+<p>Additional preprocess parameters --nosend and --noremove may be given too. See their description at the top.</dl>
 <dt><code>export</code> [<i>func-names</i>]</dt>
 <dd>Send to <i>fvwm</i> the definition of shortcut functions that help to activate different actions of the module (i.e. <code>eval</code>, <code>load</code> and <code>preprocess</code>). </dd>
 <p> Function names (<i>func-names</i>) may be separated by commas or/and whitespace. By default, two functions &#8220;Eval&#8221; and &#8220;.&#8221; are assumed. </p>

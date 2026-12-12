@@ -153,7 +153,7 @@ description: "Dockerfile – automate the steps of creating a Docker image"
 &nbsp;&nbsp;functionally equivalent to prefixing the command with&nbsp;&lt;key&gt;=&lt;value&gt;.&nbsp;&nbsp;The<br/>
 &nbsp;&nbsp;environment variables that are set with&nbsp;<code>ENV</code>&nbsp;persist when a container is run<br/>
 &nbsp;&nbsp;from the resulting image. Use docker inspect to inspect these values, and<br/>
-&nbsp;&nbsp;change them using docker run &#8211;env&nbsp;&lt;key&gt;=&lt;value&gt;. </p>
+&nbsp;&nbsp;change them using docker run --env&nbsp;&lt;key&gt;=&lt;value&gt;. </p>
 <p> Note that setting &quot;ENV DEBIAN_FRONTEND noninteractive&quot; may cause<br/>
 &nbsp;&nbsp;unintended consequences, because it will persist when the container is run<br/>
 &nbsp;&nbsp;interactively, as with the following command: docker run -t -i image bash </p>
@@ -259,7 +259,7 @@ description: "Dockerfile – automate the steps of creating a Docker image"
 <p> <code>ARG</code><br/>
 &#8212; ARG&nbsp;&lt;name&gt;[=&lt;default value&gt;] </p>
 <p> The ARG instruction defines a variable that users can pass at build-time to<br/>
-&nbsp;&nbsp;the builder with the docker build command using the &#8211;build-arg<br/>
+&nbsp;&nbsp;the builder with the docker build command using the --build-arg<br/>
 &nbsp;&nbsp;&lt;varname&gt;=&lt;value&gt;&nbsp;flag. If a user specifies a build argument that was not<br/>
 &nbsp;&nbsp;defined in the Dockerfile, the build outputs an error. </p>
 <dl>
@@ -339,7 +339,7 @@ description: "Dockerfile – automate the steps of creating a Docker image"
  4 RUN echo $CONT_IMG_VER</pre>
 </dd></dl>
 <p> Unlike an ARG instruction, ENV values are always persisted in the built<br/>
-&nbsp;&nbsp;image. Consider a docker build without the &#8211;build-arg flag: </p>
+&nbsp;&nbsp;image. Consider a docker build without the --build-arg flag: </p>
 <dl>
 <dd>
 <pre> $ docker build Dockerfile</pre>
@@ -354,7 +354,7 @@ description: "Dockerfile – automate the steps of creating a Docker image"
 <dl>
 <dt>step]</dt>
 <dd>item HTTP_PROXY item http_proxy item HTTPS_PROXY item https_proxy item FTP_PROXY item ftp_proxy item NO_PROXY item no_proxy</dd></dl>
-<p> To use these, simply pass them on the command line using the &#8211;build-arg<br/>
+<p> To use these, simply pass them on the command line using the --build-arg<br/>
 &nbsp;&nbsp;&lt;varname&gt;=&lt;value&gt;&nbsp;flag. </p>
 <p> <code>ONBUILD</code><br/>
 &nbsp;&nbsp;&#8212; ONBUILD&nbsp;[INSTRUCTION]<br/>

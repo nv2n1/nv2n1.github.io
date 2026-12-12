@@ -19,23 +19,23 @@ description: "htproxyput, htproxydestroy, htproxytime, htproxyunixtime, htproxyr
 <dl>
 <dt>-v/&#8211;verbose</dt>
 <dd> Turn on debugging information. </dd>
-<dt>&#8211;delegation-id &lt;ID&gt;</dt>
+<dt>--delegation-id &lt;ID&gt;</dt>
 <dd> Explicitly specify the Delegation ID to use. </dd>
-<dt>&#8211;destroy</dt>
+<dt>--destroy</dt>
 <dd> Instead of delegating a proxy, delete the proxy from the service&#8217;s proxy cache. Calling the program as htproxydestroy has the same effect. </dd>
-<dt>&#8211;time</dt>
+<dt>--time</dt>
 <dd> Instead of delegating a proxy, report the expiration time of the proxy, in the local time of the client. Calling the program as htproxytime has the same effect. </dd>
-<dt>&#8211;unixtime</dt>
+<dt>--unixtime</dt>
 <dd> Instead of delegating a proxy, report the expiration time of the proxy, as the number of seconds since 00:00:00 1970-01-01 UTC. Calling the program as htproxyunixtime has the same effect. </dd>
-<dt>&#8211;renew</dt>
+<dt>--renew</dt>
 <dd> Delegate an updated version of an existing proxy. The Delegation ID <code>must</code> be given when using this option. Calling the program as htproxyrenew has the same effect. </dd>
-<dt>&#8211;info</dt>
+<dt>--info</dt>
 <dd> Examine a local proxy file, and output a summary of the X.509 certificates and VOMS attributes it contains. Calling the program as htproxyinfo has the same effect. </dd>
-<dt>&#8211;cert &lt;X.509 cert path&gt; and &#8211;key &lt;X.509 key path&gt;</dt>
-<dd> Path to the PEM-encoded X.509 or GSI Proxy user certificate and key to use for HTTPS connections, instead of &quot;anonymous mode.&quot; If only one of &#8211;key or &#8211;cert is given, then that will be tried for both. If neither is given, then the following order of precedence is used: the file name held by the variable X509_USER_PROXY; the file /tmp/x509up_uID (with Unix UID equal to ID); the file names held by X509_USER_CERT / X509_USER_KEY; the files ~/.globus/usercert.pem and ~/.globus/userkey.pem (where ~/ is the home directory of the user.) </dd>
-<dt>&#8211;capath &lt;X.509 CA root certs directory or file&gt;</dt>
-<dd> Path to the PEM-encoded CA root certificates to use when verifying remote servers&#8217; host certificates in HTTPS connections. Ideally this should be a directory of hash.0 files as described in the OpenSSL verify(1) man page, but a file may be used instead. If &#8211;capath is not given, the value of the environment variable X509_CERT_DIR will be tried. If this is not valid, then /etc/grid-security/certificates will be used. </dd>
-<dt>&#8211;no-verify</dt>
+<dt>--cert &lt;X.509 cert path&gt; and --key &lt;X.509 key path&gt;</dt>
+<dd> Path to the PEM-encoded X.509 or GSI Proxy user certificate and key to use for HTTPS connections, instead of &quot;anonymous mode.&quot; If only one of --key or --cert is given, then that will be tried for both. If neither is given, then the following order of precedence is used: the file name held by the variable X509_USER_PROXY; the file /tmp/x509up_uID (with Unix UID equal to ID); the file names held by X509_USER_CERT / X509_USER_KEY; the files ~/.globus/usercert.pem and ~/.globus/userkey.pem (where ~/ is the home directory of the user.) </dd>
+<dt>--capath &lt;X.509 CA root certs directory or file&gt;</dt>
+<dd> Path to the PEM-encoded CA root certificates to use when verifying remote servers&#8217; host certificates in HTTPS connections. Ideally this should be a directory of hash.0 files as described in the OpenSSL verify(1) man page, but a file may be used instead. If --capath is not given, the value of the environment variable X509_CERT_DIR will be tried. If this is not valid, then /etc/grid-security/certificates will be used. </dd>
+<dt>--no-verify</dt>
 <dd> Do not use CA root certificates to verify remote servers&#8217; host certificates. This is useful for testing sites before their certificate is set up properly, but leaves you vulnerable to &quot;man in the middle&quot; attacks by hostile servers masquerading as your target. </dd>
 </dl>
 <h2>FILES</h2>
@@ -50,9 +50,9 @@ description: "htproxyput, htproxydestroy, htproxytime, htproxyunixtime, htproxyr
 <h2>ENVIRONMENT</h2>
 <dl>
 <dt>X509_CERT_DIR</dt>
-<dd> Holds directory to search for Certification Authority root certificates when verifying server certificates. (Tried if &#8211;capath is not given on the command line.) </dd>
+<dd> Holds directory to search for Certification Authority root certificates when verifying server certificates. (Tried if --capath is not given on the command line.) </dd>
 <dt>X509_USER_PROXY</dt>
-<dd> Holds file name of a GSI Proxy to use as user certificate. (Tried if &#8211;cert or &#8211;key are not given on the command line.) </dd>
+<dd> Holds file name of a GSI Proxy to use as user certificate. (Tried if --cert or --key are not given on the command line.) </dd>
 <dt>X509_USER_CERT and X509_USER_KEY</dt>
 <dd> Holds file name of X.509 user certificate and key. (Tried if X509_USER_PROXY is not valid.) </dd>
 </dl>

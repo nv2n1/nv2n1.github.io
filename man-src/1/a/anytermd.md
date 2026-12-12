@@ -11,7 +11,7 @@ description: "anytermd – A terminal-emulating HTTP daemon"
 <p> anytermd &#8211; A terminal-emulating HTTP daemon</p>
 <h2>SYNOPSIS</h2>
 <p> anytermd [<code>--command</code> <i>arg</i>] [<code>--device</code> <i>arg</i>] [<code>--port</code> <i>arg</i>] [<code>--user</code> <i>arg</i>] [<code>--auth</code> <i>arg</i>] [<code>--charset</code> <i>arg</i>] [<code>--foreground</code>] [<code>--diff</code>] [<code>--nodiff</code>] [<code>--max-sessions</code> <i>arg</i>] [<code>--max-http-connections</code> <i>arg</i>] [<code>--local-only</code>] [<code>--name</code> <i>arg</i>] </p>
-<p> anytermd &#8211;help</p>
+<p> anytermd --help</p>
 <h2>DESCRIPTION</h2>
 <p> Anyterm provides a terminal window on a web page, so you can run command-line programs on a machine even when the only access to it is over HTTP. </p>
 <p> Anyterm consists of some Javascript on a web page, an XmlHttpRequest channel on standard ports back to the server, an HTTP proxy such as Apache&#8217;s mod_proxy and the Anyterm daemon. The daemon, anytermd, uses a pseudo-terminal to communicate with a shell or other application, and includes terminal emulation. Key presses are picked up by the Javscript which sends them to the daemon; changes to the emulated screen are sent from the daemon to the Javascript which updates its display. Performance is quite reasonable and SSL can be used to secure the connection. <i>For security reasons, it is highly recommended that anytermd NOT be exposed directly to the Internet!</i> See the section <code>SECURITY</code> below.</p>
@@ -55,10 +55,10 @@ description: "anytermd – A terminal-emulating HTTP daemon"
 <p> A more complete and up-to-date discussion of security issues in anytermd can be found at <i><a rel="nofollow" href="http://anyterm.org/security.html">http://anyterm.org/security.html</a></i>.</p>
 <h2>EXAMPLES</h2>
 <p> If you just want to test Anyterm, you can do: </p>
-<p> anytermd &#8211;local-only </p>
+<p> anytermd --local-only </p>
 <p> and then connect to <a rel="nofollow" href="http://localhost:8080">http://localhost:8080</a> with your Javascript-enabled web browser. The brower should display a terminal window containing a bash command prompt owned by the user who started anytermd. </p>
 <p> If you want to set up SSH-over-HTTP access on localhost:8022, you might run it as: </p>
-<p> anytermd &#8211;command &quot;/usr/bin/ssh -o your-username [at] localhost&quot; &#8211;port 8022 &#8211;user nobody &#8211;charset utf-8 &#8211;local-only</p>
+<p> anytermd --command &quot;/usr/bin/ssh -o your-username [at] localhost&quot; --port 8022 --user nobody --charset utf-8 --local-only</p>
 <h2>SEE ALSO</h2>
 <p> Anyterm is more fully documented on its web site, <code><a rel="nofollow" href="http://anyterm.org/">http://anyterm.org/</a></code>. The web site may be more up-to-date than this man page.</p>
 <h2>AUTHOR</h2>

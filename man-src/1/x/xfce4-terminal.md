@@ -53,7 +53,7 @@ description: "xfce4-terminal – A Terminal emulator for X"
 <p> <code>--tab</code></p>
 <dl>
 <dd> Open a new tab in the last-specified window; more than one of these options can be provided. </dd>
-<p> If you use this as the first option, without &#8211;window separators, the last window will be re-used.</dl>
+<p> If you use this as the first option, without --window separators, the last window will be re-used.</dl>
 <p> <code>--window</code></p>
 <dl>
 <dd> Open a new window containing one tab; more than one of these options can be provided.</dd></dl>
@@ -147,7 +147,7 @@ description: "xfce4-terminal – A Terminal emulator for X"
 <dl>
 <dd> Set the zoom level: the font size will be multiplied by this level. The range is from -7 to 7, default is 0. Each step multiplies the size by 1.2, i.e. level 7 is 3.5831808 (1.2^7) times larger than the default size.</dd></dl>
 <h2>EXAMPLES</h2>
-<p> xfce4-terminal &#8211;geometry 80&#215;40 &#8211;command mutt &#8211;tab &#8211;command mc</p>
+<p> xfce4-terminal --geometry 80&#215;40 --command mutt --tab --command mc</p>
 <dl>
 <dd> Opens a new terminal window with a geometry of 80 columns and 40 rows and two tabs in it, where the first tab runs <code>mutt</code> and the second tab runs <code>mc</code>.</dd></dl>
 <h2>ENVIRONMENT</h2>

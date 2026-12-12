@@ -50,7 +50,7 @@ description: "hdf – Hierarchical Data Format library"
 <p> By combining Vdatas in Vgroups it is possible to represent higher level data constructs: mesh data, multi-variate datasets, sparse matrices, finite-element data, spreadsheets, splines, non-Cartesian coordinate data, etc. </p>
 <h3>HDF and netCDF</h3>
 <p> Starting with HDF version 3.3, netCDF v.2.3.2 of Unidata is supported with the SD multifile interface. SD and netCDF interfaces can read both netCDF files and multi-dimensional arrays (SDS) stored in the HDF4 files transparently. For more information, see Chapter 3, &quot;Scientific Data Sets&quot;, of the HDF User&#8217;s Guide. </p>
-<p> To disable netCDF interfaces in the HDF library, configure the library using &#8211;disable-netcdf flag and rebuild it. </p>
+<p> To disable netCDF interfaces in the HDF library, configure the library using --disable-netcdf flag and rebuild it. </p>
 <h3>EXAMPLES</h3>
 <p> All HDF routines require the header &quot;hdf.h&quot; to be included in the C source file, unless if the SD routines are used, then the header &quot;mfhdf.h&quot; should be included instead. </p>
 <p> Fortran programs should use &quot;dffunc.inc&quot; for all interfaces, &quot;mffunc.inc&quot; for the SD interfaces, and &quot;hdf.inc&quot; for non-SD interfaces. </p>

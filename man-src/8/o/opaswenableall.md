@@ -13,7 +13,7 @@ description: "opaswenableall"
 <p>opaswenableall [-t <i>portsfile</i>] [-p <i>ports</i>] [-F <i>focus</i>] [-K <i>mkey</i>]</p>
 <h2>Options</h2>
 <dl>
-<dt>&#8211;help</dt>
+<dt>--help</dt>
 <dd>Produces full help text. </dd>
 <dt>-t <i>portsfile</i></dt>
 <dd>File with list of local HFI ports used to access fabrics for operation. Default is /etc/sysconfig/opa/ports file. </dd>

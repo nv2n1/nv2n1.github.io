@@ -22,13 +22,13 @@ description: "aircrack-ng – a 802.11 WEP / WPA-PSK key cracker"
 <dd> Force the attack mode, 1 or wep for WEP and 2 or wpa for WPA-PSK.</dd>
 <dt><i>-e &lt;essid&gt;</i></dt>
 <dd> Select the target network based on the ESSID. This option is also required for WPA cracking if the SSID is cloacked. For SSID containing special characters, see <a rel="nofollow" href="http://www.aircrack-ng.org/doku.php?id=faq#how_to_use_spaces_double_quote_and_single_quote_etc._in_ap_names">http://www.aircrack-ng.org/doku.php?id=faq#how_to_use_spaces_double_quote_and_single_quote_etc._in_ap_names</a></dd>
-<dt><i>-b &lt;bssid&gt; or &#8211;bssid &lt;bssid&gt;</i></dt>
+<dt><i>-b &lt;bssid&gt; or --bssid &lt;bssid&gt;</i></dt>
 <dd> Select the target network based on the access point MAC address.</dd>
 <dt><i>-p &lt;nbcpu&gt;</i></dt>
 <dd> Set this option to the number of CPUs to use (only available on SMP systems). By default, it uses all available CPUs</dd>
 <dt><i>-q</i></dt>
 <dd> If set, no status information is displayed.</dd>
-<dt><i>-C &lt;macs&gt; or &#8211;combine &lt;macs&gt;</i></dt>
+<dt><i>-C &lt;macs&gt; or --combine &lt;macs&gt;</i></dt>
 <dd> Merges all those APs MAC (separated by a comma) into a virtual one.</dd>
 <dt><i>-l &lt;file&gt;</i></dt>
 <dd> Write the key into a file.</dd>
@@ -42,7 +42,7 @@ description: "aircrack-ng – a 802.11 WEP / WPA-PSK key cracker"
 <dd> Search binary coded decimal characters only.</dd>
 <dt><i>-h </i></dt>
 <dd> Search the numeric key for Fritz!BOX</dd>
-<dt><i>-d &lt;mask&gt; or &#8211;debug &lt;mask&gt;</i></dt>
+<dt><i>-d &lt;mask&gt; or --debug &lt;mask&gt;</i></dt>
 <dd> Specify mask of the key. For example: A1:XX:CF</dd>
 <dt><i>-m &lt;maddr&gt;</i></dt>
 <dd> Only keep the IVs coming from packets that match this MAC address. Alternatively, use -m ff:ff:ff:ff:ff:ff to use all and every IVs, regardless of the network (this disables ESSID and BSSID filtering).</dd>
@@ -68,13 +68,13 @@ description: "aircrack-ng – a 802.11 WEP / WPA-PSK key cracker"
 <dd> This is an experimental single brute-force attack which should only be used when the standard attack mode fails with more than one million IVs.</dd>
 <dt><i>-z </i></dt>
 <dd> Uses PTW (Andrei Pyshkin, Erik Tews and Ralf-Philipp Weinmann) attack (default attack).</dd>
-<dt><i>-P &lt;num&gt; or &#8211;ptw-debug &lt;num&gt;</i></dt>
+<dt><i>-P &lt;num&gt; or --ptw-debug &lt;num&gt;</i></dt>
 <dd> PTW debug: 1 Disable klein, 2 PTW.</dd>
 <dt><i>-K</i></dt>
 <dd> Use KoreK attacks instead of PTW.</dd>
-<dt><i>-D or &#8211;wep-decloak</i></dt>
+<dt><i>-D or --wep-decloak</i></dt>
 <dd> WEP decloak mode.</dd>
-<dt><i>-1 or &#8211;oneshot</i></dt>
+<dt><i>-1 or --oneshot</i></dt>
 <dd> Run only 1 try to crack key with PTW.</dd>
 <dt><i>-M &lt;num&gt;</i></dt>
 <dd> Specify maximum number of IVs to use.</dd></dl>
@@ -90,9 +90,9 @@ description: "aircrack-ng – a 802.11 WEP / WPA-PSK key cracker"
 <dd> Path to the airolib-ng database. Cannot be used with &#8216;-w&#8217;.</dd></dl>
 <dl>
 <dt><code>Other options:</code></dt>
-<dt><i>-H or &#8211;help</i></dt>
+<dt><i>-H or --help</i></dt>
 <dd> Show help screen</dd>
-<dt><i>-u or &#8211;cpu-detect</i></dt>
+<dt><i>-u or --cpu-detect</i></dt>
 <dd> Provide information on the number of CPUs and MMX/SSE support</dd></dl>
 <h2>AUTHOR</h2>
 <p> This manual page was written by Adam Cecile &lt;gandalf [at] le-vert.net&gt; for the Debian system (but may be used by others). Permission is granted to copy, distribute and/or modify this document under the terms of the GNU General Public License, Version 2 or any later version published by the Free Software Foundation On Debian systems, the complete text of the GNU General Public License can be found in /usr/share/common-licenses/GPL.</p>

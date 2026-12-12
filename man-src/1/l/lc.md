@@ -28,7 +28,7 @@ description: "lc – Mono License Compiler"
 <dt><code>--help</code>, <code>-h</code></dt>
 <dd> Displays usage instructions.</dd>
 <dt><code>--outdir=path</code>, <code>-o path</code></dt>
-<dd> Target path file the licenses resource. By default the license compiler emits the resource in the current directory. The filename will always match the target assembly passed to &#8211;target with .licenses added.</dd>
+<dd> Target path file the licenses resource. By default the license compiler emits the resource in the current directory. The filename will always match the target assembly passed to --target with .licenses added.</dd>
 <dt><code>--nologo</code></dt>
 <dd> Do not emit the &quot;Mono License Compiler&quot; logo on stdout while compilng. </dd>
 </dl>
@@ -39,7 +39,7 @@ description: "lc – Mono License Compiler"
         namespace.type, assemblyname
         namespace.type, full-assemblyname
 </pre>
-<p> All lines starting with a # are ignored. the first form requires that the assembly was loaded through the &#8211;load,-i option but does not require the full assembly name, only the first part. </p>
+<p> All lines starting with a # are ignored. the first form requires that the assembly was loaded through the --load,-i option but does not require the full assembly name, only the first part. </p>
 <p> The second form requires the full assembly name including locale, version and publickeytoken. </p>
 <h2>MAILING LISTS</h2>
 <p> Mailing lists are listed at the <a rel="nofollow" href="http://www.mono-project.com/community/help/mailing-lists/">http://www.mono-project.com/community/help/mailing-lists/</a></p>

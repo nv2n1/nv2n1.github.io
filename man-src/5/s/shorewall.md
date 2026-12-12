@@ -243,7 +243,7 @@ net all DROP info</pre>
 <dd>This parameter tells the /sbin/shorewall program where to look for Shorewall messages when processing the <code>dump</code>, <code>logwatch</code>, <code>show log</code>, and <code>hits</code> commands. If not assigned or if assigned an empty value, /var/log/messages is assumed. For further information, see <i><a rel="nofollow" href="http://www.shorewall.net/shorewall_logging.html">http://www.shorewall.net/shorewall_logging.html</a></i>.</dd></dl>
 <p> <code>LOGFORMAT=</code>[<code>&quot;</code><i>formattemplate</i><code>&quot;</code>]</p>
 <dl>
-<dd>The value of this variable generate the &#8211;log-prefix setting for Shorewall logging rules. It contains a lqprintfrq formatting template which accepts three arguments (the chain name, logging rule number (optional) and the disposition). To use LOGFORMAT with fireparse, set it as: </dd>
+<dd>The value of this variable generate the --log-prefix setting for Shorewall logging rules. It contains a lqprintfrq formatting template which accepts three arguments (the chain name, logging rule number (optional) and the disposition). To use LOGFORMAT with fireparse, set it as: </dd>
 <dl>
 <dd>
 <pre> LOGFORMAT=&quot;fp=%s:%d a=%s &quot;</pre>
@@ -254,7 +254,7 @@ net all DROP info</pre>
 </dl>
 <p> <code>LOGRATE=</code>[<i>rate</i>/{<code>minute</code>|<code>second</code>}]</p>
 <dl>
-<dd>These parameters set the match rate and initial burst size for logged packets. Please see <a href="/docs/linux/man/8-iptables/">iptables</a>(8) for a description of the behavior of these parameters (the iptables option &#8211;limit is set by LOGRATE and &#8211;limit-burst is set by LOGBURST). If both parameters are set empty, no rate-limiting will occur. If you supply one of these, then you should also supply the other. </dd>
+<dd>These parameters set the match rate and initial burst size for logged packets. Please see <a href="/docs/linux/man/8-iptables/">iptables</a>(8) for a description of the behavior of these parameters (the iptables option --limit is set by LOGRATE and --limit-burst is set by LOGBURST). If both parameters are set empty, no rate-limiting will occur. If you supply one of these, then you should also supply the other. </dd>
 <p> Example: </p>
 <dl>
 <dd>

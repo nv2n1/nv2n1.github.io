@@ -21,11 +21,11 @@ description: "supybot – A robust and user friendly Python IRC bot"
 <dd> Show summary of options.</dd>
 <dt><code>-P</code>, <code>--profile</code></dt>
 <dd> Enable profiling.</dd>
-<dt><code>-n</code><i> NICK</i>, &#8211;nick=<i>NICK</i></dt>
+<dt><code>-n</code><i> NICK</i>, --nick=<i>NICK</i></dt>
 <dd> Nick the bot should use.</dd>
-<dt><code>-u</code><i> USER</i>, &#8211;user=<i>USER</i></dt>
+<dt><code>-u</code><i> USER</i>, --user=<i>USER</i></dt>
 <dd> Full username the bot should use.</dd>
-<dt><code>-i</code><i> IDENT</i>, &#8211;ident=<i>IDENT</i></dt>
+<dt><code>-i</code><i> IDENT</i>, --ident=<i>IDENT</i></dt>
 <dd> Ident the bot should use.</dd>
 <dt><code>-d</code>, <code>--daemon</code></dt>
 <dd> Determines whether the bot will daemonize. This is a no-op on non-POSIX systems.</dd>

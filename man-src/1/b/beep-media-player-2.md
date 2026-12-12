@@ -36,9 +36,9 @@ description: "BMP – Media Player"
 <h2>FILES/PATHS</h2>
 <dl>
 <dt>~/.config/bmpx/logs/</dt>
-<dd> Log directory, to which all log files are written to unless &#8211;no-log is used.</dd>
+<dd> Log directory, to which all log files are written to unless --no-log is used.</dd>
 <dt>~/.config/bmpx/config.xml</dt>
-<dd> Configuration file (please run beep-media-player-2 &#8211;version for a full list of paths and files used by BMP)</dd>
+<dd> Configuration file (please run beep-media-player-2 --version for a full list of paths and files used by BMP)</dd>
 <dt>~/.config/bmpx/feedlist.opml</dt>
 <dd> Podcast feedlist in OPML format (adding a feed there while BMP isn&#8217;t running will make it load the feed when started up the next time)</dd>
 <dt>~/.local/share/bmpx/library-N-N-N.mlib</dt>

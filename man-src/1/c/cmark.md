@@ -24,7 +24,7 @@ description: "cmark – convert CommonMark formatted text to HTML"
 <dt><code>--sourcepos</code></dt>
 <dd> Include source position attribute.</dd>
 <dt><code>--hardbreaks</code></dt>
-<dd> Treat newlines as hard line breaks. If this option is specified, hard wrapping is disabled, regardless of the value given with &#8211;width.</dd>
+<dd> Treat newlines as hard line breaks. If this option is specified, hard wrapping is disabled, regardless of the value given with --width.</dd>
 <dt><code>--normalize</code></dt>
 <dd> Consolidate adjacent text nodes.</dd>
 <dt><code>--validate-utf8</code></dt>

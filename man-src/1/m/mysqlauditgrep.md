@@ -114,44 +114,44 @@ REGEXP Pattern Matching&nbsp;(POSIX) </p>
 OPTIONS </p>
 <p> <code>mysqlauditgrep</code> accepts the following command-line options: </p>
 <dl>
-<dd> &bull; &#8211;end-date=&lt;END_DATE&gt; </dd>
+<dd> &bull; --end-date=&lt;END_DATE&gt; </dd>
 <p> End date/time to retrieve log entries until the specified date/time range. If not specified or the value is 0, all entries to the end of the log are displayed. Accepted formats: &quot;yyyy-mm-ddThh:mm:ss&quot; or &quot;yyyy-mm-dd&quot;.</dl>
 <dl>
-<dd> &bull; &#8211;event-type=&lt;EVENT_TYPE&gt; </dd>
+<dd> &bull; --event-type=&lt;EVENT_TYPE&gt; </dd>
 <p> Comma-separated list of event types to search in all audit log records matching the specified types. Supported values are: Audit, Binlog Dump, Change user, Close stmt, Connect Out, Connect, Create DB, Daemon, Debug, Delayed insert, Drop DB, Execute, Fetch, Field List, Init DB, Kill, Long Data, NoAudit, Ping, Prepare, Processlist, Query, Quit, Refresh, Register Slave, Reset stmt, Set option, Shutdown, Sleep, Statistics, Table Dump, Time.</dl>
 <dl>
-<dd> &bull; &#8211;file-stats </dd>
+<dd> &bull; --file-stats </dd>
 <p> Display the audit log file statistics.</dl>
 <dl>
-<dd> &bull; &#8211;format=FORMAT, -f FORMAT </dd>
+<dd> &bull; --format=FORMAT, -f FORMAT </dd>
 <p> Output format to display the resulting data. Supported format values: GRID (default), TAB, CSV, VERTICAL and RAW.</dl>
 <dl>
-<dd> &bull; &#8211;help </dd>
+<dd> &bull; --help </dd>
 <p> Display a help message and exit.</dl>
 <dl>
-<dd> &bull; &#8211;pattern=&lt;PATTERN&gt;, -e &lt;PATTERN&gt; </dd>
+<dd> &bull; --pattern=&lt;PATTERN&gt;, -e &lt;PATTERN&gt; </dd>
 <p> Search pattern to retrieve all entries with at least one attribute value matching the specified pattern. By default the standard SQL <i>LIKE</i> patterns are used for matching. If the <code>--regexp</code> option is set, then <i>REGEXP</i> patterns must be specified for matching.</dl>
 <dl>
-<dd> &bull; &#8211;query-type=&lt;QUERY_TYPE&gt; </dd>
+<dd> &bull; --query-type=&lt;QUERY_TYPE&gt; </dd>
 <p> Comma-separated list of SQL statements/commands to search for and match. Supported values: CREATE, ALTER, DROP, TRUNCATE, RENAME, GRANT, REVOKE, SELECT, INSERT, UPDATE, DELETE, COMMIT, SHOW, SET, CALL, PREPARE, EXECUTE, DEALLOCATE.</dl>
 <dl>
-<dd> &bull; &#8211;regexp, &#8211;basic-regexp, -G </dd>
+<dd> &bull; --regexp, --basic-regexp, -G </dd>
 <p> Indicates that pattern matching will be performed using a regular expression <i>REGEXP</i> (from the Python re module). By default, the simple standard SQL <i>LIKE</i> patterns are used for matching. This affects how the value specified by the <code>--pattern</code> option is interpreted.</dl>
 <dl>
-<dd> &bull; &#8211;start-date=&lt;START_DATE&gt; </dd>
+<dd> &bull; --start-date=&lt;START_DATE&gt; </dd>
 <p> Starting date/time to retrieve log entries from the specified date/time range. If not specified or the value is 0, all entries from the start of the log are displayed. Accepted formats: yyyy-mm-ddThh:mm:ss or yyyy-mm-dd.</dl>
 <dl>
-<dd> &bull; &#8211;status=&lt;STATUS&gt; </dd>
+<dd> &bull; --status=&lt;STATUS&gt; </dd>
 <p> Comma-separated list of status values or intervals to search for all audit log records with a matching status. Status values are non-negative integers (corresponding to MySQL error codes). Status intervals are closed (i.e., include both endpoints) and defined simply using a dash between its endpoints. For Example: 1051,1068-1075,1109,1146. </p>
-<p> The &#8211;status option is available as of MySQL Utilities 1.2.4 / 1.3.3.</dl>
+<p> The --status option is available as of MySQL Utilities 1.2.4 / 1.3.3.</dl>
 <dl>
-<dd> &bull; &#8211;users=&lt;USERS&gt;, -u &lt;USERS&gt; </dd>
+<dd> &bull; --users=&lt;USERS&gt;, -u &lt;USERS&gt; </dd>
 <p> Comma-separated list of user names, to search for their associated log entries. For example: &quot;dan,jon,john,paul,philip,stefan&quot;.</dl>
 <dl>
-<dd> &bull; &#8211;verbose, -v </dd>
+<dd> &bull; --verbose, -v </dd>
 <p> Specify how much information to display. Use this option multiple times to increase the amount of information. For example, <code>-v</code> = verbose, <code>-vv</code> = more verbose, <code>-vvv</code> = debug.</dl>
 <dl>
-<dd> &bull; &#8211;version </dd>
+<dd> &bull; --version </dd>
 <p> Display version information and exit.</dl>
 <p>NOTES </p>
 <p> This utility is available as of μ 1.2.0. </p>
@@ -212,7 +212,7 @@ shell &gt; mysqlauditgrep-- users = tester1, tester2 / SERVER / data / audit.log
 <p> To display the audit log entries for a specific date/time range, use the following command: </p>
 <dl>
 <dd>
-shell &gt; mysqlauditgrep&#8211; start &#8211; date = 2012 &#8211; 09 &#8211; 27T13 : 33 : 47 &#8211;end &#8211; date = 2012 &#8211; 09 &#8211; 28 / SERVER / data / audit.log + &#8212; &#8212; &#8212; &#8212; -+&#8211; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8211;+&#8211; &#8212; &#8212; &#8211;+&#8211; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8211;+&#8211; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; -+ | STATUS | TIMESTAMP | NAME | CONNECTION_ID | SQLTEXT |<br/>
+shell &gt; mysqlauditgrep&#8211; start &#8211; date = 2012 &#8211; 09 &#8211; 27T13 : 33 : 47 --end &#8211; date = 2012 &#8211; 09 &#8211; 28 / SERVER / data / audit.log + &#8212; &#8212; &#8212; &#8212; -+&#8211; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8211;+&#8211; &#8212; &#8212; &#8211;+&#8211; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8211;+&#8211; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; -+ | STATUS | TIMESTAMP | NAME | CONNECTION_ID | SQLTEXT |<br/>
                                                                                    +&#8211; &#8212; &#8212; &#8212; -+&#8211; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8211;+&#8211; &#8212; &#8212; &#8211;+&#8211; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8211;+&#8211; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; -+ | 0 | 2012 &#8211; 09 &#8211; 27T13 : 33 : 47 | Ping | 7 | None |<br/>
                                                                                    | 0 | 2012 &#8211; 09 &#8211; 27T13 : 33 : 47 | Query | 7 | SELECT * FROM INFORMATION_SCHEMA.PLUGINS WHERE PLUGIN_NAME LIKE &#8216;audit%&#8217; |<br/>
                                                                                    | 0 | 2012 &#8211; 09 &#8211; 27T13 : 33 : 47 | Query | 7 | COMMIT |<br/>
@@ -234,7 +234,7 @@ shell &gt; mysqlauditgrep&#8211; pattern = &#8220;% = ___&#8221;;<br/>
 <p> To display the audit log entries matching a specific <i>REGEXP </i> pattern, use the following command: </p>
 <dl>
 <dd>
-shell &gt; mysqlauditgrep&#8211; pattern = &#8220;.* = &#8230;&#8221; &#8211;regexp / SERVER / data / audit.log + &#8212; &#8212; &#8212; &#8212; -+&#8211; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8211;+&#8211; &#8212; &#8212; &#8211;+&#8211; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; -+&#8211; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8211;+ | STATUS | TIMESTAMP | NAME | SQLTEXT | CONNECTION_ID |<br/>
+shell &gt; mysqlauditgrep&#8211; pattern = &#8220;.* = &#8230;&#8221; --regexp / SERVER / data / audit.log + &#8212; &#8212; &#8212; &#8212; -+&#8211; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8211;+&#8211; &#8212; &#8212; &#8211;+&#8211; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; -+&#8211; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8211;+ | STATUS | TIMESTAMP | NAME | SQLTEXT | CONNECTION_ID |<br/>
                                    +&#8211; &#8212; &#8212; &#8212; -+&#8211; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8211;+&#8211; &#8212; &#8212; &#8211;+&#8211; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; -+&#8211; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8211;+ | 0 | 2012 &#8211; 09 &#8211; 27T13 : 33 : 39 | Query | SET @ @session.autocommit = OFF | 7 |<br/>
                                                                                                                                                                                                                                                   | 0 | 2012 &#8211; 09 &#8211; 27T13 : 33 : 39 | Query | SET @ @session.autocommit = OFF | 8 |<br/>
                                                                                                                                                                                                                                                                                                                           | 0 | 2012 &#8211; 09 &#8211; 28T11 : 26 : 50 | Query | SET @ @session.autocommit = OFF | 9 |<br/>

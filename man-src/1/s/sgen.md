@@ -15,31 +15,31 @@ description: "sgen – Mono XML Serializer GENerator"
 <p> Generates pre-compilable custom XML serializer classes for specific types.</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><i>&#8211;assembly[:filename], -a</i></dt>
+<dt><i>--assembly[:filename], -a</i></dt>
 <dd> Specifies the assembly filename to process.</dd>
-<dt><i>&#8211;type[:typefullname], -t</i></dt>
+<dt><i>--type[:typefullname], -t</i></dt>
 <dd> Explicitly specifies the runtime type to process.</dd>
-<dt><i>&#8211;reference:[filename], -r</i></dt>
+<dt><i>--reference:[filename], -r</i></dt>
 <dd> Specifies an assembly filename, which is referenced by the target assembly and thus required to process it.</dd>
-<dt><i>&#8211;compiler:[options], -c</i></dt>
+<dt><i>--compiler:[options], -c</i></dt>
 <dd> Specifies compiler options.</dd>
-<dt><i>&#8211;proxytypes, -p</i></dt>
+<dt><i>--proxytypes, -p</i></dt>
 <dd> (Not supported yet.)</dd>
-<dt><i>&#8211;debug, -d</i></dt>
+<dt><i>--debug, -d</i></dt>
 <dd> Indicates the compiler to generate debug information.</dd>
-<dt><i>&#8211;keep, -k</i></dt>
+<dt><i>--keep, -k</i></dt>
 <dd> Indicates the compiler to keep generated temporary source files.</dd>
-<dt><i>&#8211;force, -f</i></dt>
+<dt><i>--force, -f</i></dt>
 <dd> Indicates the generator to force overwriting existing assembly.</dd>
-<dt><i>&#8211;out:[output-directory], -o</i></dt>
+<dt><i>--out:[output-directory], -o</i></dt>
 <dd> Specifies the output directory for resulting files. By default, it is current directory.</dd>
-<dt><i>&#8211;nologo, -n</i></dt>
+<dt><i>--nologo, -n</i></dt>
 <dd> Indicates to not print the logo for this tool.</dd>
-<dt><i>&#8211;silent, -s</i></dt>
+<dt><i>--silent, -s</i></dt>
 <dd> Indicates the tool to run silently.</dd>
-<dt><i>&#8211;verbose, -v</i></dt>
+<dt><i>--verbose, -v</i></dt>
 <dd> Indicates the tool to be more verbose on its progress.</dd>
-<dt><i>&#8211;help, -?</i></dt>
+<dt><i>--help, -?</i></dt>
 <dd> Display command line help.</dd></dl>
 <h2>FEATURES</h2>
 <dl>

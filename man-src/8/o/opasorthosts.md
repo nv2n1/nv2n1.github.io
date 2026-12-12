@@ -15,7 +15,7 @@ description: "opasorthosts"
 <p>opasorthosts #8217lt; <i>hostlist</i>&gt; <i>output_file</i></p>
 <h2>Options</h2>
 <dl>
-<dt>&#8211;help</dt>
+<dt>--help</dt>
 <dd>Produces full help text. </dd>
 <dt>
 &nbsp;<i>hostlist</i>&nbsp;</dt>

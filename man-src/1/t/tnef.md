@@ -36,11 +36,11 @@ tnef - decode Microsoft's Transport Neutral Encapsulation Format
 <dt><code>--use-paths</code></dt>
 <dd> honor file pathnames specified in the TNEF attachment. For security reasons, paths to attached files are ignored by default.</dd>
 <dt><code>--save-body FILE</code></dt>
-<dd> Save message body data found in the TNEF data. There can be up to three message bodies in the file, plain text, HTML encoded, and RTF encoded. Which are saved is specified by the &#8211;body-pref option. By default the message bodies are written to a file named message with an extension based upon the type (txt, html, rtf).</dd>
+<dd> Save message body data found in the TNEF data. There can be up to three message bodies in the file, plain text, HTML encoded, and RTF encoded. Which are saved is specified by the --body-pref option. By default the message bodies are written to a file named message with an extension based upon the type (txt, html, rtf).</dd>
 <dt><code>--body-pref PREF</code></dt>
 <dd> Specifies which of the possibly three message body formats will be saved. PREF can be up to three characters long and each character must be one of &#8216;r&#8217;, &#8216;h&#8217;, or &#8216;t&#8217; specifying RTF, HTML or text. The order is the order that the data will be checked, the first type found will be saved. If PREF is the special value of &#8216;all&#8217; then any and all message body data found will be saved. The default is &#8216;rht&#8217;.</dd>
 <dt><code>--save-rtf FILE</code></dt>
-<dd> DEPRECATED. Equivalent to &#8211;save-body=FILE &#8211;body-pref=r</dd>
+<dd> DEPRECATED. Equivalent to --save-body=FILE --body-pref=r</dd>
 <dt><code>-h, --help</code></dt>
 <dd> show usage message.</dd>
 <dt><code>-V, --version</code></dt>

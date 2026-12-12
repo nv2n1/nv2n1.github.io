@@ -31,9 +31,9 @@ description: "MultiTail – browse through several files at once"
 <dt><code>-J</code></dt>
 <dd> Same as <code>-j</code> but add the output to the previous window (so the output is merged).</dd>
 <dt><code>--mergeall</code></dt>
-<dd> Merge all of the following files into the same window (see &#8216;&#8211;no-mergeall&#8217;).</dd>
+<dd> Merge all of the following files into the same window (see &#8216;--no-mergeall&#8217;).</dd>
 <dt><code>--no-mergeall</code></dt>
-<dd> Stop merging all files into one window (see &#8216;&#8211;mergeall&#8217;);</dd>
+<dd> Stop merging all files into one window (see &#8216;--mergeall&#8217;);</dd>
 <dt><code>--no-repeat</code></dt>
 <dd> When the same line is repeated, it will be suppressed while printing a &quot;Last message repeated x times&quot; message.</dd>
 <dt><code>--mark-interval x</code></dt>
@@ -181,7 +181,7 @@ description: "MultiTail – browse through several files at once"
 <dt><code>--retry</code></dt>
 <dd> Keep trying to open the following file if it is inaccessible.</dd>
 <dt><code>--retry-all</code></dt>
-<dd> Like &#8211;retry but for all following files.</dd>
+<dd> Like --retry but for all following files.</dd>
 <dt><code>-cv x</code></dt>
 <dd> Use conversion scheme &#8216;x&#8217; (see multitail.conf).</dd>
 <dt><code>--basename</code></dt>
@@ -193,7 +193,7 @@ description: "MultiTail – browse through several files at once"
 <dt><code>--beep-interval x</code></dt>
 <dd> Let the terminal beep for every x-th line processed. Press &#8216;i&#8217; in the main menu to see how many times it beeped.</dd>
 <dt><code>--bi x</code></dt>
-<dd> Like &#8216;&#8211;beep-interval&#8217; but only for current (sub-)window. Statistics on the number of beeps can be found in the statistics for this (sub-)window. Press &#8216;t&#8217; in the main menu.</dd>
+<dd> Like &#8216;--beep-interval&#8217; but only for current (sub-)window. Statistics on the number of beeps can be found in the statistics for this (sub-)window. Press &#8216;t&#8217; in the main menu.</dd>
 <dt><code>-H</code></dt>
 <dd> Show heartbeat (to keep your sessions alive).</dd>
 <dt><code>-V</code></dt>

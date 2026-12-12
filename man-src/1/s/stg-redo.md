@@ -17,10 +17,10 @@ description: "stg-redo – Undo the last undo operation"
 <p> If the last command was an undo, reset the patch stack to the state it had before the undo. Consecutive invocations of &quot;stg redo&quot; will undo the effects of consecutive invocations of &quot;stg undo&quot;. </p>
 <p> It is an error to run &quot;stg redo&quot; if the last command was not an undo.</p>
 <h2>OPTIONS</h2>
-<p> -n N, &#8211;number N</p>
+<p> -n N, --number N</p>
 <dl>
 <dd> Undo the last N undos.</dd></dl>
-<p> &#8211;hard</p>
+<p> --hard</p>
 <dl>
 <dd> Discard changes in your index/worktree.</dd></dl>
 <h2>STGIT</h2>

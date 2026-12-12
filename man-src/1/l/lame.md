@@ -53,7 +53,7 @@ description: "lame – create mp3 audio files"
 <dt><code>--nogap</code><i> file1 file2 &#8230;</i></dt>
 <dd> gapless encoding for a set of contiguous files</dd>
 <dt><code>--nogapout</code><i> dir</i></dt>
-<dd> output dir for gapless encoding (must precede &#8211;nogap) </dd>
+<dd> output dir for gapless encoding (must precede --nogap) </dd>
 </dl>
 <p> Operational options:</p>
 <dl>
@@ -354,7 +354,7 @@ description: "lame – create mp3 audio files"
 <dt><code>--space-id3v1</code></dt>
 <dd> pad version 1 tag with spaces instead of nulls</dd>
 <dt><code>--pad-id3v2</code></dt>
-<dd> same as &#8211;pad-id3v2-size 128</dd>
+<dd> same as --pad-id3v2-size 128</dd>
 <dt><code>--pad-id3v2-size num</code></dt>
 <dd> adds version 2 tag, pad with extra &quot;num&quot; bytes</dd>
 <dt><code>--genre-list</code></dt>

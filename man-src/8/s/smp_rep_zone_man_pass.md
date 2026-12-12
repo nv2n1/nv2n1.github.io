@@ -9,9 +9,9 @@ description: "smp_rep_zone_man_pass – invoke REPORT ZONE MANAGER PASSWORD func
 
 <p>smp_rep_zone_man_pass &#8211; invoke REPORT ZONE MANAGER PASSWORD function</p>
 <h2>Synopsis</h2>
-<p><code>smp_rep_zone_man_pass</code> [<i>&#8211;fpass=FP</i>] [<i>&#8211;help</i>] [<i>&#8211;hex</i>] [<i>&#8211;interface=PARAMS</i>] [<i>&#8211;phex</i>] [<i>&#8211;raw</i>] [<i>&#8211;report=RT</i>] [<i>&#8211;sa=SAS_ADDR</i>] [<i>&#8211;verbose</i>] [<i>&#8211;version</i>] <i>SMP_DEVICE[,N]</i></p>
+<p><code>smp_rep_zone_man_pass</code> [<i>--fpass=FP</i>] [<i>--help</i>] [<i>--hex</i>] [<i>--interface=PARAMS</i>] [<i>--phex</i>] [<i>--raw</i>] [<i>--report=RT</i>] [<i>--sa=SAS_ADDR</i>] [<i>--verbose</i>] [<i>--version</i>] <i>SMP_DEVICE[,N]</i></p>
 <h2>Description</h2>
-<p>Sends a SAS Serial Management Protocol (SMP) REPORT ZONE MANAGER PASSWORD function requests to an SMP target. The SMP target is identified by the <i>SMP_DEVICE</i> and the <i>&#8211;sa=SAS_ADDR</i>. Depending on the interface, the <i>SAS_ADDR</i> may be deduced from the <i>SMP_DEVICE</i>. The mpt interface uses <i>SMP_DEVICE</i> to identify a HBA (an SMP initiator) and needs the additional <i>,N</i> to differentiate between HBAs if there are multiple present.</p>
+<p>Sends a SAS Serial Management Protocol (SMP) REPORT ZONE MANAGER PASSWORD function requests to an SMP target. The SMP target is identified by the <i>SMP_DEVICE</i> and the <i>--sa=SAS_ADDR</i>. Depending on the interface, the <i>SAS_ADDR</i> may be deduced from the <i>SMP_DEVICE</i>. The mpt interface uses <i>SMP_DEVICE</i> to identify a HBA (an SMP initiator) and needs the additional <i>,N</i> to differentiate between HBAs if there are multiple present.</p>
 <h2>Options</h2>
 <p>Mandatory arguments to long options are mandatory for short options as well.</p>
 <dl>
@@ -20,7 +20,7 @@ description: "smp_rep_zone_man_pass – invoke REPORT ZONE MANAGER PASSWORD func
 <dt><code>-h</code>, <code>--help</code></dt>
 <dd>output the usage message then exit.</dd>
 <dt><code>-H</code>, <code>--hex</code></dt>
-<dd>output the response (less the CRC field) in hexadecimal. To only see the password in hexadecimal use the <i>&#8211;phex</i> option.</dd>
+<dd>output the response (less the CRC field) in hexadecimal. To only see the password in hexadecimal use the <i>--phex</i> option.</dd>
 <dt><code>-I</code>, <code>--interface</code>=<i>PARAMS</i></dt>
 <dd>interface specific parameters. In this case &quot;interface&quot; refers to the path through the operating system to the SMP initiator. See the smp_utils man page for more information.</dd>
 <dt><code>-p</code>, <code>--phex</code></dt>

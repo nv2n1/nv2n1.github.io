@@ -36,9 +36,9 @@ description: "apport-cli, apport-gtk, apport-kde – Apport user interfaces for 
 <dt><code>-c </code><i>report</i>, <code>--crash-file</code>=<i>report</i></dt>
 <dd> Upload a previously processed stored report in an arbitrary file location. This is useful for copying a crash report to a machine with internet connection and reporting it from there. Files must end in <code>.crash</code> or <code>.apport</code>. </dd>
 <dt><code>-u </code><i>report-number</i>, <code>--update-report </code><i>report-number</i></dt>
-<dd> Run apport information collection on an already existing problem report. The affected package is taken from the report by default, but you can explicitly specify one with &#8211;package to collect information for a different package (this is useful if the report is assigned to the wrong package). </dd>
+<dd> Run apport information collection on an already existing problem report. The affected package is taken from the report by default, but you can explicitly specify one with --package to collect information for a different package (this is useful if the report is assigned to the wrong package). </dd>
 <dt><code>--save </code><i>filename</i></dt>
-<dd> In &#8211;file-bug mode, save the collected information into a file instead of reporting it. This file can then be reported with &#8211;crash-file later on. </dd>
+<dd> In --file-bug mode, save the collected information into a file instead of reporting it. This file can then be reported with --crash-file later on. </dd>
 <dt><code>-w, --window</code></dt>
 <dd> Point and click at the application window against which you wish to report the bug. Apport will automatically find the package name and generate a report for you. This option can be specially useful in situations when you do not know the name of the package, or if the application window has stopped responding and you cannot report the problem from the &quot;Help&quot; menu of the application. </dd>
 <p> This option is not supported on Wayland. Users running Wayland should use another option such as <code>-P</code> to specify the application. </p>

@@ -12,8 +12,8 @@ description: "euca-replace-network-acl-entry – Replace an entry in a VPC netwo
 <h2>SYNOPSIS</h2>
 <p> euca-replace-network-acl-entry <code>-n</code> INT (<code>--allow</code> | <code>--deny</code>) <code>-r</code> CIDR</p>
 <dl>
-<dt>[-P PROTOCOL] [&#8211;egress] [-p RANGE]</dt>
-<dd> [-t TYPE:CODE] [&#8211;show-empty-fields] [-U URL] [&#8211;region USER [at] REGION] [-I KEY_ID] [-S KEY] [&#8211;security-token TOKEN] [&#8211;debug] [&#8211;debugger] [&#8211;version] [-h] NACL</dd></dl>
+<dt>[-P PROTOCOL] [--egress] [-p RANGE]</dt>
+<dd> [-t TYPE:CODE] [--show-empty-fields] [-U URL] [--region USER [at] REGION] [-I KEY_ID] [-S KEY] [--security-token TOKEN] [--debug] [--debugger] [--version] [-h] NACL</dd></dl>
 <h2>DESCRIPTION</h2>
 <p> Replace an entry in a VPC network ACL</p>
 <h3>positional arguments:</h3>

@@ -229,7 +229,7 @@ with input sections :.data .1 : size 8
         -Wl,--push-state,--as-needed -libone -libtwo -Wl,--pop-state
 </pre>
 <dt><code>--pop-state</code></dt>
-<dd> Undoes the effect of &#8211;push-state, restores the previous values of the flags governing input file handling.</dd>
+<dd> Undoes the effect of --push-state, restores the previous values of the flags governing input file handling.</dd>
 <dt><code>-q</code></dt>
 <dt><code>--emit-relocs</code></dt>
 <dd> Leave relocation sections and contents in fully linked executables. Post link analysis and optimization tools may need this information in order to perform correct modifications of executables. This results in larger executables. </dd>
@@ -524,7 +524,7 @@ with input sections :.data .1 : size 8
 <dt><code>--embedded-relocs</code></dt>
 <dd> This option is similar to the <code>--emit-relocs</code> option except that the relocs are stored in a target-specific section. This option is only supported by the <code>BFIN</code>, <code>CR16</code> and <i>M68K</i> targets.</dd>
 <dt><code>--disable-multiple-abs-defs</code></dt>
-<dd> Do not allow multiple definitions with symbols included in filename invoked by -R or &#8211;just-symbols</dd>
+<dd> Do not allow multiple definitions with symbols included in filename invoked by -R or --just-symbols</dd>
 <dt><code>--fatal-warnings</code></dt>
 <dt><code>--no-fatal-warnings</code></dt>
 <dd> Treat all warnings as errors. The default behaviour can be restored with the option <code>--no-fatal-warnings</code>.</dd>
@@ -933,7 +933,7 @@ __wrap_malloc(size_t c)<br/>
 <p> &quot;variable &#8216;&lt;var&gt;&#8217; can&#8217;t be auto-imported. Please read the documentation for ld&#8217;s <tt>&quot;--enable-auto-import&quot;</tt> for details.&quot; </p>
 <p> This message occurs when some (sub)expression accesses an address ultimately given by the sum of two constants (Win32 import tables only allow one). Instances where this may occur include accesses to member fields of struct variables imported from a DLL, as well as using a constant index into an array variable imported from a DLL. Any multiword variable (arrays, structs, long long, etc) may trigger this error condition. However, regardless of the exact data type of the offending exported variable, ld will always detect it, issue the warning, and exit. </p>
 <p> There are several ways to address this difficulty, regardless of the data type of the exported variable: </p>
-<p> One way is to use &#8211;enable-runtime-pseudo-reloc switch. This leaves the task of adjusting references in your client code for runtime environment, so this method works only when runtime environment supports this feature. </p>
+<p> One way is to use --enable-runtime-pseudo-reloc switch. This leaves the task of adjusting references in your client code for runtime environment, so this method works only when runtime environment supports this feature. </p>
 <p> A second solution is to force one of the &#8216;constants&#8217; to be a variable &#8212; that is, unknown and un-optimizable at compile time. For arrays, there are two possibilities: a) make the indexee (the array&#8217;s address) a variable, or b) make the &#8216;constant&#8217; index a variable. Thus: </p>
 <p>extern type extern_array[];<br/>
 extern_array[1]&#8211; &gt;<br/>
@@ -964,8 +964,8 @@ extern_ll&#8211; &gt;<br/>
 }</p>
 <p> A third method of dealing with this difficulty is to abandon &#8216;auto-import&#8217; for the offending symbol and mark it with <tt>&quot;__declspec(dllimport)&quot;</tt>. However, in practice that requires using compile-time #defines to indicate whether you are building a DLL, building client code that will link to the DLL, or merely building/linking to a static library. In making the choice between the various methods of resolving the &#8216;direct address with constant offset&#8217; problem, you should consider typical real-world usage: </p>
 <p> Original: </p>
-<p>&#8211;foo.h extern int arr[];<br/>
-&#8211;foo.c<br/>
+<p>--foo.h extern int arr[];<br/>
+--foo.c<br/>
 #include &#8220;foo.h&#8221;<br/>
   void<br/>
   main(int argc, char **argv)<br/>
@@ -974,8 +974,8 @@ extern_ll&#8211; &gt;<br/>
 &#8221;, arr[1]);<br/>
 }</p>
 <p> Solution 1: </p>
-<p>&#8211;foo.h extern int arr[];<br/>
-&#8211;foo.c<br/>
+<p>--foo.h extern int arr[];<br/>
+--foo.c<br/>
 #include &#8220;foo.h&#8221;<br/>
   void<br/>
   main(int argc, char **argv)<br/>
@@ -1009,7 +1009,7 @@ extern_ll&#8211; &gt;<br/>
 <dt><code>--disable-auto-import</code></dt>
 <dd> Do not attempt to do sophisticated linking of <tt>&quot;_symbol&quot;</tt> to <tt>&quot;__imp__symbol&quot;</tt> for DATA imports from DLLs. [This option is specific to the i386 PE targeted port of the linker]</dd>
 <dt><code>--enable-runtime-pseudo-reloc</code></dt>
-<dd> If your code contains expressions described in &#8211;enable-auto-import section, that is, DATA imports from DLL with non-zero offset, this switch will create a vector of &#8216;runtime pseudo relocations&#8217; which can be used by runtime environment to adjust references to such data in your client code. [This option is specific to the i386 PE targeted port of the linker]</dd>
+<dd> If your code contains expressions described in --enable-auto-import section, that is, DATA imports from DLL with non-zero offset, this switch will create a vector of &#8216;runtime pseudo relocations&#8217; which can be used by runtime environment to adjust references to such data in your client code. [This option is specific to the i386 PE targeted port of the linker]</dd>
 <dt><code>--disable-runtime-pseudo-reloc</code></dt>
 <dd> Do not create pseudo relocations for non-zero offset DATA imports from DLLs. [This option is specific to the i386 PE targeted port of the linker]</dd>
 <dt><code>--enable-extra-pe-debug</code></dt>

@@ -24,7 +24,7 @@ Console.WriteLine (&quot;Hello, World&quot;);
 <h2>OPTIONS</h2>
 <p> The commands accept all of the commands that are available to the <i>mcs</i> command, so you can reference assemblies, specify paths, language level and so on from the command line. In addition, the following command line options are supported:</p>
 <dl>
-<dt><i>&#8211;attach</i></dt>
+<dt><i>--attach</i></dt>
 <dd> This is an advanced option and should only be used if you have a deep understanding of multi-threading. This option is availble on the <i>csharp</i> command and allows the compiler to be injected into other processes. This is done by injecting the C# shell in a separate thread that runs concurrently with your application. This means that you must take special measures to avoid crashing the target application while using it. For example, you might have to take the proper locks before issuing any commands that might affect the target process state, or sending commands through a method dispatcher.</dd>
 <dt><i>-e EXPRESSION</i></dt>
 <dd> This will evaluate the specified C# EXPRESSION and exit</dd></dl>

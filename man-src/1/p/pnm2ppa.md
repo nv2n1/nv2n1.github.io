@@ -35,7 +35,7 @@ description: "pnm2ppa – convert portable anymap (PNM) images to HP's PPA print
 <dt><code>-F </code><i>GammaFile</i></dt>
 <dd> Overrides reading the color-correction table (Gamma curve) from the default file /etc/pnm2ppa.gamma, and uses <i>GammaFile</i> instead. </dd>
 <dt><code>--fd</code></dt>
-<dd> Enable fast ordered dithering instead of using the slower, but beautiful, Floyd-Steinberg dithering. (Has no effect in &#8211;bw mode.) </dd>
+<dd> Enable fast ordered dithering instead of using the slower, but beautiful, Floyd-Steinberg dithering. (Has no effect in --bw mode.) </dd>
 <dt><code>-g</code></dt>
 <dd> Prints a page of color intensity samples (for comparison with gamma.ppm data produced by calibrate_ppa). This is part of a <code>color-correction</code> procedure; see COLOR.txt for more details. </dd>
 <dt><code>-h, --help</code></dt>

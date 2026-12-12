@@ -19,36 +19,36 @@ git archive[--format = &lt;fmt&gt;][--list][--prefix = &lt;prefix&gt; / ][&lt;ex
 <p> Creates an archive of the specified format containing the tree structure for the named tree, and writes it out to the standard output. If &lt;prefix&gt; is specified it is prepended to the filenames in the archive. </p>
 <p> <i>git archive</i> behaves differently when given a tree ID versus when given a commit ID or tag ID. In the first case the current time is used as the modification time of each file in the archive. In the latter case the commit time as recorded in the referenced commit object is used instead. Additionally the commit ID is stored in a global extended pax header if the tar format is used; it can be extracted using <i>git get-tar-commit-id</i>. In ZIP files it is stored as a file comment.</p>
 <h2>OPTIONS</h2>
-<p> &#8211;format=&lt;fmt&gt;</p>
+<p> --format=&lt;fmt&gt;</p>
 <dl>
 <dd> Format of the resulting archive: <i>tar</i> or <i>zip</i>. If this option is not given, and the output file is specified, the format is inferred from the filename if possible (e.g. writing to &quot;foo.zip&quot; makes the output to be in the zip format). Otherwise the output format is <code>tar</code>.</dd></dl>
-<p> -l, &#8211;list</p>
+<p> -l, --list</p>
 <dl>
 <dd> Show all available formats.</dd></dl>
-<p> -v, &#8211;verbose</p>
+<p> -v, --verbose</p>
 <dl>
 <dd> Report progress to stderr.</dd></dl>
-<p> &#8211;prefix=&lt;prefix&gt;/</p>
+<p> --prefix=&lt;prefix&gt;/</p>
 <dl>
 <dd> Prepend &lt;prefix&gt;/ to each filename in the archive.</dd></dl>
-<p> -o &lt;file&gt;, &#8211;output=&lt;file&gt;</p>
+<p> -o &lt;file&gt;, --output=&lt;file&gt;</p>
 <dl>
 <dd> Write the archive to &lt;file&gt; instead of stdout.</dd></dl>
-<p> &#8211;add-file=&lt;file&gt;</p>
+<p> --add-file=&lt;file&gt;</p>
 <dl>
 <dd> Add a non-tracked file to the archive. Can be repeated to add multiple files. The path of the file in the archive is built by concatenating the value for <code>--prefix</code> (if any) and the basename of &lt;file&gt;.</dd></dl>
-<p> &#8211;worktree-attributes</p>
+<p> --worktree-attributes</p>
 <dl>
 <dd> Look for attributes in .gitattributes files in the working tree as well (see the section called &#8220;ATTRIBUTES&#8221;).</dd></dl>
 <p> &lt;extra&gt;</p>
 <dl>
 <dd> This can be any options that the archiver backend understands. See next section.</dd></dl>
-<p> &#8211;remote=&lt;repo&gt;</p>
+<p> --remote=&lt;repo&gt;</p>
 <dl>
 <dd> Instead of making a tar archive from the local repository, retrieve a tar archive from a remote repository. Note that the remote repository may place restrictions on which sha1 expressions may be allowed in <code>&lt;tree-ish&gt;</code>. See <code><a href="/docs/linux/man/1-git-upload-archive/">git-upload-archive</a></code>(1) for details.</dd></dl>
-<p> &#8211;exec=&lt;git-upload-archive&gt;</p>
+<p> --exec=&lt;git-upload-archive&gt;</p>
 <dl>
-<dd> Used with &#8211;remote to specify the path to the <i>git-upload-archive</i> on the remote side.</dd></dl>
+<dd> Used with --remote to specify the path to the <i>git-upload-archive</i> on the remote side.</dd></dl>
 <p> &lt;tree-ish&gt;</p>
 <dl>
 <dd> The tree or commit to produce an archive for.</dd></dl>

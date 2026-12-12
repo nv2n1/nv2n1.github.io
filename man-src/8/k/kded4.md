@@ -10,7 +10,7 @@ description: "kded4 – KDE daemon – triggers Sycoca database updates when nee
 <p>kded4 &#8211; KDE daemon &#8211; triggers Sycoca database updates when needed.</p>
 <h2>Synopsis</h2>
 <dl>
-<dt> <code>kded4</code> [&#8211;help] [Generic options] [Qt-options] [KDE-options] [&#8211;check]</dt></dl>
+<dt> <code>kded4</code> [--help] [Generic options] [Qt-options] [KDE-options] [--check]</dt></dl>
 <h2>Description</h2>
 <p><code>kded4</code></p>
 <dd>is responsible for creating the sycoca file, i.e. the binary cache of servicetypes, mimetypes, and services for a particular user. </dd>

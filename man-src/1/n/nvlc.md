@@ -14,8 +14,8 @@ description: "vlc, qvlc, svlc, nvlc, rvlc, cvlc – the VLC media player"
 <h2>DESCRIPTION</h2>
 <p> This manual page documents briefly the <code>VLC</code> multimedia player and server. </p>
 <h2>OPTIONS</h2>
-<p> <code>VLC</code> follows the usual GNU command line syntax, with long options starting with two dashes (`-&#8216;). For a precise description of options, please use &quot;vlc &#8211;help&quot;. </p>
-<p> The complete list of <code>VLC</code> options depends on what plugins are installed because they automatically add their own options. Please use &quot;vlc &#8211;longhelp &#8211;advanced&quot; for a complete list of available options. </p>
+<p> <code>VLC</code> follows the usual GNU command line syntax, with long options starting with two dashes (`-&#8216;). For a precise description of options, please use &quot;vlc --help&quot;. </p>
+<p> The complete list of <code>VLC</code> options depends on what plugins are installed because they automatically add their own options. Please use &quot;vlc --longhelp --advanced&quot; for a complete list of available options. </p>
 <h2>ITEMS</h2>
 <p> <code>VLC</code> recognizes several URL-style items:</p>
 <dl>

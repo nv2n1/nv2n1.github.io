@@ -35,8 +35,8 @@ description: "scl – Setup and run software from Software Collection environmen
 <dd> <i>&lt;collection&gt;</i> will no longer be considered SCL. If the <i>&lt;collection&gt;</i> was installed locally, then the use of <code>--force</code> is needed.i</dd></dl>
 <h2>EXAMPLES</h2>
 <dl>
-<dt>scl enable example &#8216;less &#8211;version&#8217;</dt>
-<dd> runs command &#8216;less &#8211;version&#8217; in the environment with collection &#8216;example&#8217; enabled</dd>
+<dt>scl enable example &#8216;less --version&#8217;</dt>
+<dd> runs command &#8216;less --version&#8217; in the environment with collection &#8216;example&#8217; enabled</dd>
 <dt>scl enable foo bar bash</dt>
 <dd> runs bash instance with foo and bar Software Collections enabled</dd>
 <dt>cat my_command | scl enable baz &#8211;</dt>
@@ -45,7 +45,7 @@ description: "scl – Setup and run software from Software Collection environmen
 <dd> list all installed collections</dd>
 <dt>scl -l example</dt>
 <dd> list all packages within example collection scl register /foo/bar registers new collection with a name bar</dd>
-<dt>scl deregister bar &#8211;force</dt>
+<dt>scl deregister bar --force</dt>
 <dd> forces the deregistration of collection bar</dd>
 </dl>
 <h2>AUTHOR</h2>

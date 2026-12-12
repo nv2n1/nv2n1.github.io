@@ -29,7 +29,7 @@ description: "rredtool – merge or apply a very restricted subset of ed patches
 <dd> The arguments are treated as ed patches, which are merged into a single one.</dd>
 <dt><code>--reprepro-hook</code> (or no other mode flag)</dt>
 <dd> Act as reprepro index hook to manage a <code>Packages.diff/index</code> file. That means it expects to get exactly 4 arguments and writes the names of files to place into filedescriptor 3. </dd>
-<p> If neither &#8211;patch nor &#8211;merge is given, this mode is used, so you can just put </p>
+<p> If neither --patch nor --merge is given, this mode is used, so you can just put </p>
 <p>&nbsp;<code>DebIndices: Packages Release . .gz&nbsp;/usr/bin/rredtool</code> </p>
 <p> into reprepro&#8217;s <code>conf/distributions</code> file to have a Packages.diff directory generated. (Note that you have to generate an uncompressed file (the single dot). You will need to have patch, gzip and gunzip available in your path.) </p>
 </dl>

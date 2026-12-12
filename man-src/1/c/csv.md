@@ -51,7 +51,7 @@ description: "csv – process CSV files from the command line"
 <dd> Column numbers may be specified using this option.</dd>
 <dt><code>--fields</code>, <code>-f</code></dt>
 <dd> When this option is specified, the first line of the input file is considered as a header line. This option takes a comma-separated list of column-names from the first line. </dd>
-<p> For convenience, this option also accepts a comma-separated list of column numbers as well. Multiple &#8211;fields options are allowed, and both column names and numbers can be mixed together.</p>
+<p> For convenience, this option also accepts a comma-separated list of column numbers as well. Multiple --fields options are allowed, and both column names and numbers can be mixed together.</p>
 <dt><code>--from_tsv</code>, <code>--from-tsv</code></dt>
 <dt><code>--to_tsv</code>, <code>--to-tsv</code></dt>
 <dd> Use tabs instead of commas as the delimiter. When <code>csv</code> has the input or output filenames available, this is inferred when they end with <tt>&quot;.tsv&quot;</tt>. To disable this dwimmery, you may say <tt>&quot;--to_tsv=0&quot;</tt> and <tt>&quot;--from_tsv=0&quot;</tt>.</dd></dl>

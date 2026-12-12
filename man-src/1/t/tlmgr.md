@@ -24,9 +24,9 @@ description: "tlmgr – the native TeX Live Manager"
 <dt>&quot;tlmgr option repository <a rel="nofollow" href="https://mirror.ctan.org/systems/texlive/tlnet">https://mirror.ctan.org/systems/texlive/tlnet</a>&quot;</dt>
 <dd> Tell <tt>&quot;tlmgr&quot;</tt> to use a nearby CTAN mirror for future updates; useful if you installed TeX Live from the DVD image and want to have continuing updates. The two commands are equivalent; <tt>&quot;ctan&quot;</tt> is just an alias for the given url. </dd>
 <p> Caveat: <tt>&quot;mirror.ctan.org&quot;</tt> resolves to many different hosts, and they are not perfectly synchronized; we recommend updating only daily (at most), and not more often. You can choose a particular mirror if problems; the list of all CTAN mirrors with the status of each is at &lt;<a rel="nofollow" href="https://ctan.org/mirrors/mirmon">https://ctan.org/mirrors/mirmon</a>&gt;.</p>
-<dt>&quot;tlmgr update &#8211;list&quot;</dt>
+<dt>&quot;tlmgr update --list&quot;</dt>
 <dd> Report what would be updated without actually updating anything.</dd>
-<dt>&quot;tlmgr update &#8211;all&quot;</dt>
+<dt>&quot;tlmgr update --all&quot;</dt>
 <dd> Make your local TeX installation correspond to what is in the package repository (typically useful when updating from CTAN).</dd>
 <dt>&quot;tlmgr info&quot; <i>what</i></dt>
 <dd> Display detailed information about a package <i>what</i>, such as the installation status and description, of searches for <i>what</i> in all packages.</dd></dl>
@@ -171,7 +171,7 @@ description: "tlmgr – the native TeX Live Manager"
 <dt><code>conf auxtrees [--conffile </code>file<code>] [show|add|remove] [</code>value<code>]</code></dt>
 <dd> With only <tt>&quot;conf&quot;</tt>, show general configuration information for TeX Live, including active configuration files, path settings, and more. This is like running <tt>&quot;texconfig conf&quot;</tt>, but works on all supported platforms. </dd>
 <p> With one of <tt>&quot;conf texmf&quot;</tt>, <tt>&quot;conf tlmgr&quot;</tt>, or <tt>&quot;conf updmap&quot;</tt>, shows all key/value pairs (i.e., all settings) as saved in <tt>&quot;ROOT/texmf.cnf&quot;</tt>, the user-specific <tt>&quot;tlmgr&quot;</tt> configuration file (see below), or the first found (via <tt>&quot;kpsewhich&quot;</tt>) <tt>&quot;updmap.cfg&quot;</tt> file, respectively. </p>
-<p> If <i>key</i> is given in addition, shows the value of only that <i>key</i> in the respective file. If option <i>&#8211;delete</i> is also given, the value in the given configuration file is entirely removed (not just commented out). </p>
+<p> If <i>key</i> is given in addition, shows the value of only that <i>key</i> in the respective file. If option <i>--delete</i> is also given, the value in the given configuration file is entirely removed (not just commented out). </p>
 <p> If <i>value</i> is given in addition, <i>key</i> is set to <i>value</i> in the respective file. <i>No error checking is done!</i> </p>
 <p> The <tt>&quot;PATH&quot;</tt> value shown by <tt>&quot;conf&quot;</tt> is as used by <tt>&quot;tlmgr&quot;</tt>. The directory in which the <tt>&quot;tlmgr&quot;</tt> executable is found is automatically prepended to the PATH value inherited from the environment. </p>
 <p> Here is a practical example of changing configuration values. If the execution of (some or all) system commands via <tt>&quot;\write18&quot;</tt> was left enabled during installation, you can disable it afterwards: </p>
@@ -185,7 +185,7 @@ description: "tlmgr – the native TeX Live Manager"
 </pre>
 <p> In all cases the configuration file can be explicitly specified via the option <tt>&quot;--conffile&quot;</tt> <i>file</i>, e.g., if you don&#8217;t want to change the system-wide configuration. </p>
 <p> Warning: The general facility for changing configuration values is here, but tinkering with settings in this way is strongly discouraged. Again, no error checking on either keys or values is done, so any sort of breakage is possible.</dl>
-<h3>dump-tlpdb [<i>option</i>&#8230;] [&#8211;json]</h3>
+<h3>dump-tlpdb [<i>option</i>&#8230;] [--json]</h3>
 <p> Dump complete local or remote TLPDB to standard output, as-is. The output is analogous to the <tt>&quot;--machine-readable&quot;</tt> output; see &#8220;MACHINE-READABLE OUTPUT&#8221; section. </p>
 <p> Options:</p>
 <dl>
@@ -390,7 +390,7 @@ description: "tlmgr – the native TeX Live Manager"
 <dd> Pins the packages matching the <i>pkgglob</i>(s) to the repository <i>repo</i>.</dd>
 <dt>&quot;pinning remove&quot; <i>repo</i> <i>pkgglob</i>&#8230;</dt>
 <dd> Any packages recorded in the pinning file matching the &lt;pkgglob&gt;s for the given repository <i>repo</i> are removed.</dd>
-<dt>&quot;pinning remove <i>repo</i> &#8211;all&quot;</dt>
+<dt>&quot;pinning remove <i>repo</i> --all&quot;</dt>
 <dd> Remove all pinning data for repository <i>repo</i>.</dd></dl>
 <h3>platform</h3>
 <dl>

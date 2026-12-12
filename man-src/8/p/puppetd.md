@@ -13,7 +13,7 @@ description: "Synopsis –"
 <h2>Usage</h2>
 <dl>
 <dt><code>puppetd [-D|--daemonize|--no-daemonize] [-d|--debug] [--disable] [--enable]</code></dt>
-<dd>[-h|&#8211;help] [&#8211;fqdn &lt;host name&gt;] [-l|&#8211;logdest syslog|&lt;file&gt;|console] [-o|&#8211;onetime] [&#8211;serve &lt;handler&gt;] [-t|&#8211;test] [&#8211;noop] [-V|&#8211;version] [-v|&#8211;verbose] [-w|&#8211;waitforcert &lt;seconds&gt;]</dd></dl>
+<dd>[-h|&#8211;help] [--fqdn &lt;host name&gt;] [-l|&#8211;logdest syslog|&lt;file&gt;|console] [-o|&#8211;onetime] [--serve &lt;handler&gt;] [-t|&#8211;test] [--noop] [-V|&#8211;version] [-v|&#8211;verbose] [-w|&#8211;waitforcert &lt;seconds&gt;]</dd></dl>
 <h2>Description</h2>
 <p>This is the main puppet client. Its job is to retrieve the local machineaqs configuration from a remote server and apply it. In order to successfully communicate with the remote server, the client must have a certificate signed by a certificate authority that the server trusts; the recommended method for this, at the moment, is to run a certificate authority as part of the puppet server (which is the default). The client will connect and request a signed certificate, and will continue connecting until it receives one. </p>
 <p> Once the client has a signed certificate, it will retrieve its configuration and apply it.</p>
@@ -41,9 +41,9 @@ description: "Synopsis –"
 <dt><code>logdest: Where to send messages. Choose between syslog, the</code></dt>
 <dd>console, and a log file. Defaults to sending messages to syslog, or the console if debugging or verbosity is enabled.</dd>
 <dt><code>no-client: Do not create a config client. This will cause the daemon</code></dt>
-<dd>to run without ever checking for its configuration automatically, and only makes sense when used in conjunction with &#8211;listen.</dd>
+<dd>to run without ever checking for its configuration automatically, and only makes sense when used in conjunction with --listen.</dd>
 <dt><code>onetime: Run the configuration once. Runs a single daemonized</code></dt>
-<dd>Puppet run. Useful for interactively running puppetd and hence used in conjunction with the &#8211;no-daemonize option.</dd>
+<dd>Puppet run. Useful for interactively running puppetd and hence used in conjunction with the --no-daemonize option.</dd>
 <dt><code>serve: Start another type of server. By default, +puppetd+ will</code></dt>
 <dd>start a service handler that allows authenticated and authorized remote nodes to trigger the configuration to be pulled down and applied. You can specify any handler here that does not require configuration, e.g., filebucket, ca, or resource. The handlers are in +lib/puppet/network/handler+, and the names must match exactly, both in the call to +serve+ and in +namespaceauth.conf+.</dd>
 <dt><code>test: Enable the most common options used for testing. These are</code></dt>
@@ -55,7 +55,7 @@ description: "Synopsis –"
 <dt><code>waitforcert: This option only matters for daemons that do not yet have</code></dt>
 <dd>certificates and it is enabled by default, with a value of 120 (seconds). This causes +puppetd+ to connect to the server every 2 minutes and ask it to sign a certificate request. This is useful for the initial setup of a puppet client. You can turn off waiting for certificates by specifying a time of 0.</dd></dl>
 <h2>Example</h2>
-<p>puppetd &#8211;server puppet.domain.com</p>
+<p>puppetd --server puppet.domain.com</p>
 <h2>Author</h2>
 <p>Luke Kanies</p>
 <h2>Copyright</h2>

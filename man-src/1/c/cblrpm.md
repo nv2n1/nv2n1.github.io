@@ -26,10 +26,10 @@ description: "cblrpm – a RPM packaging tool for Haskell Cabal packages"
 <dl>
 </dl>
 </dl>
-<p> -f FLAGS, &#8211;flags=FLAGS : Override one or more Cabal build configuration flags. </p>
-<p> &#8211;release=RELEASE : Override the release number in the .spec file. </p>
-<p> -v N, &#8211;verbose=N : Set verbosity to N. </p>
-<p> &#8211;version=VERSION : Override the version number in the .spec file.</p>
+<p> -f FLAGS, --flags=FLAGS : Override one or more Cabal build configuration flags. </p>
+<p> --release=RELEASE : Override the release number in the .spec file. </p>
+<p> -v N, --verbose=N : Set verbosity to N. </p>
+<p> --version=VERSION : Override the version number in the .spec file.</p>
 <h2>EXAMPLES</h2>
 <p> Below CMD can be one of: spec, srpm, prep, local, install, diff, builddep, depends, requires, missingdeps, update </p>
 <p> Do CMD for the package in current directory:</p>

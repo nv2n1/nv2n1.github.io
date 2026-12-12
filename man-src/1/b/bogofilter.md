@@ -15,7 +15,7 @@ description: "bogofilter – fast Bayesian spam filter"
 <dd>where </dd>
 <p> <code>help options</code> are:</p>
 <dl>
-<dt> [-h] [&#8211;help] [-V] [-Q]</dt></dl>
+<dt> [-h] [--help] [-V] [-Q]</dt></dl>
 <p> <code>classification options</code></p>
 <dd>are:</dd>
 <dl>
@@ -104,7 +104,7 @@ description: "bogofilter – fast Bayesian spam filter"
 <p> The <code>-x </code><i>flags</i> option allows setting of debug flags for printing debug information. See header file debug.h for the list of usable flags. </p>
 <p> CONFIG FILE OPTIONS </p>
 <p> Using GNU longopt <code>&#8212;</code> syntax, a config file&#8217;s <i>name=value</i> statement becomes a command line&#8217;s <code>&#8212;</code><i>option=value</i>. Use command <code>bogofilter --help</code> for a list of options and see bogofilter.cf.example for more info on them. For example to change the X-Bogosity header to &quot;X-Spam-Header&quot;, use: </p>
-<p> <i>&#8211;spam-header-name=X-Spam-Header</i></p>
+<p> <i>--spam-header-name=X-Spam-Header</i></p>
 <h2>ENVIRONMENT</h2>
 <p> Bogofilter uses a database directory, which can be set in the config file. If not set there, bogofilter will use the value of <code>BOGOFILTER_DIR</code>. Both can be overridden by the <code>-d </code><i>dir</i> option. If none of that is available, bogofilter will use directory $HOME/.bogofilter.</p>
 <h2>CONFIGURATION</h2>

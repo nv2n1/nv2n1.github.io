@@ -16,7 +16,7 @@ stg rename[options][--][oldpatch]&lt;newpatch&gt;
 <h2>DESCRIPTION</h2>
 <p> Rename &lt;oldpatch&gt; into &lt;newpatch&gt; in a series. If &lt;oldpatch&gt; is not given, the top-most patch will be renamed.</p>
 <h2>OPTIONS</h2>
-<p> -b BRANCH, &#8211;branch BRANCH</p>
+<p> -b BRANCH, --branch BRANCH</p>
 <dl>
 <dd> use BRANCH instead of the default one.</dd></dl>
 <h2>STGIT</h2>

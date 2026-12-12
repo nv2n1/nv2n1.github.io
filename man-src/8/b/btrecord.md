@@ -36,37 +36,37 @@ description: "btrecord – recreate IO loads recorded by blktrace"
 &nbsp;&nbsp;attempts to generate the same IOs seen during the sample workload phase. </dd>
 <h2>Options</h2>
 <p>-d &lt;<i>dir</i>&gt;<br/>
- &#8211;input-directory=&lt;<i>dir</i>&gt;</p>
+ --input-directory=&lt;<i>dir</i>&gt;</p>
 <dl>
 <dd>Set input directory. This option requires a single parameter providing the directory name for where input files are to be found. The default directory is the current directory (<i>.</i>).</dd></dl>
 <p> -D &lt;<i>dir</i>&gt;<br/>
- &#8211;output-directory=&lt;<i>dir</i>&gt;</p>
+ --output-directory=&lt;<i>dir</i>&gt;</p>
 <dl>
 <dd>Set output directory. This option requires a single parameter providing the directory name for where output files are to be found. The default directory is the current directory (<i>.</i>).</dd></dl>
 <p> -F<br/>
- &#8211;find-traces</p>
+ --find-traces</p>
 <dl>
 <dd>Find trace files automatically This option instructs <i>btreplay</i> to go find all the trace files in the directory specified (either via the <i>-d</i> option, or in the default directory (<i>.</i>).</dd></dl>
 <p> -h<br/>
- &#8211;help</p>
+ --help</p>
 <dl>
 <dd>Show help and exit.</dd></dl>
 <p> -V<br/>
- &#8211;version</p>
+ --version</p>
 <dl>
 <dd>Show version number and exit.</dd></dl>
 <p> -m &lt;<i>nanoseconds</i>&gt;<br/>
- &#8211;max-bunch-time=&lt;<i>nanoseconds</i>&gt;</p>
+ --max-bunch-time=&lt;<i>nanoseconds</i>&gt;</p>
 <dl>
 <dd>The <i>-m</i> option requires a single parameter which specifies an amount of time (in nanoseconds) to include in any one bunch of IOs that are to be processed. The smaller the value, the smaller the number of IOs processed at one time &#8212; perhaps yielding in more realistic replay. However, after a certain point the amount of overhead per bunch may result in additional real replay time, thus yielding less accurate replay times. </dd>
 <p> The default value is 10,000,000 nanoseconds (10 milliseconds).</dl>
 <p> -M &lt;<i>num</i>&gt;<br/>
- &#8211;max-pkts=&lt;<i>num</i>&gt;</p>
+ --max-pkts=&lt;<i>num</i>&gt;</p>
 <dl>
 <dd>Set maximum number of packets per bunch. The <i>-M</i> option requires a single parameter which specifies the maximum number of IOs to store in a single bunch. As with the <i>-m</i> option, smaller values may or may not yield more accurate replay times. </dd>
 <p> The default value is 8, with a maximum value of up to 512 being supported.</dl>
 <p> -o &lt;<i>basename</i>&gt;<br/>
- &#8211;output-base=&lt;<i>basename</i>&gt;</p>
+ --output-base=&lt;<i>basename</i>&gt;</p>
 <dl>
 <dd>Set base name for output files. Each output file has 3 fields:</dd>
 <dl>
@@ -80,7 +80,7 @@ description: "btrecord – recreate IO loads recorded by blktrace"
 &nbsp;<i>blktrace</i>&nbsp;output file name).</dd></dl>
 <p> This option requires a single parameter that will override the default name (replay), and replace it with the specified value.</dl>
 <p> -v<br/>
- &#8211;verbose</p>
+ --verbose</p>
 <dl>
 <dd>Enable verbose output. This option will output some simple statistics at the end of a successful run. Example output is: </dd>
 <pre>sdab:0: 580661 pkts (tot), 126030 pkts (replay), 89809 bunches, 1.4 pkts/bunch

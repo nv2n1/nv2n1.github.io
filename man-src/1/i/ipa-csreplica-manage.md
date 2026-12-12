@@ -24,9 +24,9 @@ description: "ipa-csreplica-manage – Manage an IPA CS replica"
 <dt><code>list</code> [SERVER]</dt>
 <dd> &#8211; Lists all the servers or the list of agreements of SERVER</dd>
 <dt><code>re-initialize</code></dt>
-<dd> &#8211; Forces a full re-initialization of the IPA CA server retrieving data from the server specified with the &#8211;from option</dd>
+<dd> &#8211; Forces a full re-initialization of the IPA CA server retrieving data from the server specified with the --from option</dd>
 <dt><code>force-sync</code></dt>
-<dd> &#8211; Immediately flush any data to be replicated from a server specified with the &#8211;from option</dd>
+<dd> &#8211; Immediately flush any data to be replicated from a server specified with the --from option</dd>
 <dt><code>set-renewal-master</code> [SERVER]</dt>
 <dd> &#8211; Set CA server which handles renewal of CA subsystem certificates to SERVER</dd>
 <dt>The connect and disconnect options are used to manage the replication topology. When a replica is created it is only connected with the master that created it. The connect option may be used to connect it to other existing replicas.</dt>
@@ -54,7 +54,7 @@ description: "ipa-csreplica-manage – Manage an IPA CS replica"
 &nbsp;srv3.example.com</dd>
 <dt>Re-initialize a replica:</dt>
 <dd>
-&nbsp;#&nbsp;ipa-csreplica-manage re-initialize &#8211;from srv2.example.com </dd>
+&nbsp;#&nbsp;ipa-csreplica-manage re-initialize --from srv2.example.com </dd>
 <p> This will re-initialize the data on the server where you execute the command, retrieving the data from the srv2.example.com replica</p>
 <dt>Add a new replication agreement:</dt>
 <dd>

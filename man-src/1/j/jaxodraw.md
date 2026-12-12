@@ -43,7 +43,7 @@ description: "JaxoDraw – A Program for the Interactive Generation of Feynman D
 <dt><code>--convert</code></dt>
 <dd>
  Used to convert a number of <code>JaxoDraw</code> xml files (given as parameters on the command line) to axodraw4j tex files (and vice versa) without the need of bringing up the user interface. Use like eg:</dd>
-<dd> jaxodraw &#8211;convert test1.xml test2.tex</dd>
+<dd> jaxodraw --convert test1.xml test2.tex</dd>
 <dd> This converts test1.xml to test1.tex and test2.tex to test2.xml.</dd>
 <dt><code>-verbose</code></dt>
 <dd> Turns on verbose error messaging.</dd>

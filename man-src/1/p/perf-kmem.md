@@ -29,22 +29,22 @@ of an arbitrary workload.
 </pre>
 </dd></dl>
 <h2>OPTIONS</h2>
-<p> -i &lt;file&gt;, &#8211;input=&lt;file&gt;</p>
+<p> -i &lt;file&gt;, --input=&lt;file&gt;</p>
 <dl>
 <dd> Select the input file (default: perf.data unless stdin is a fifo)</dd></dl>
-<p> &#8211;caller</p>
+<p> --caller</p>
 <dl>
 <dd> Show per-callsite statistics</dd></dl>
-<p> &#8211;alloc</p>
+<p> --alloc</p>
 <dl>
 <dd> Show per-allocation statistics</dd></dl>
-<p> -s &lt;key[,key2&#8230;]&gt;, &#8211;sort=&lt;key[,key2&#8230;]&gt;</p>
+<p> -s &lt;key[,key2&#8230;]&gt;, --sort=&lt;key[,key2&#8230;]&gt;</p>
 <dl>
 <dd> Sort the output (default: frag,hit,bytes)</dd></dl>
-<p> -l &lt;num&gt;, &#8211;line=&lt;num&gt;</p>
+<p> -l &lt;num&gt;, --line=&lt;num&gt;</p>
 <dl>
 <dd> Print n lines only</dd></dl>
-<p> &#8211;raw-ip</p>
+<p> --raw-ip</p>
 <dl>
 <dd> Print raw ip instead of symbol</dd></dl>
 <h2>SEE ALSO</h2>

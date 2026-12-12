@@ -22,7 +22,7 @@ description: "h5jam – Add a user block to a HDF5 file"
 <p> Add text in file <i>mytext.txt</i> to front of HDF5 dataset, <i>file.h5</i>. </p>
 <p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>h5jam -u mytext.txt -i file.h5 </p>
 <p> Overwrite the user block (if any) in <i>file.h5</i> with the contents of <i>mytext.txt</i>. </p>
-<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>h5jam -u mytext.txt -i file.h5 &#8211;clobber</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>h5jam -u mytext.txt -i file.h5 --clobber</p>
 <h2>RETURN VALUE</h2>
 <p> <code>h5jam</code> returns the size of the output file, or -1 if an error occurs.</p>
 <h2>CAVEATS</h2>

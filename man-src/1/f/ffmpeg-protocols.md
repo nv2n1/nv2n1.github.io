@@ -20,8 +20,8 @@ description: "ffmpeg-protocols – FFmpeg protocols"
 <dd> Set a &#8220;,&#8221;-separated list of allowed protocols. &#8220;ALL&#8221; matches all protocols. Protocols prefixed by &#8220;-&#8221; are disabled. All protocols are allowed by default but protocols used by an another protocol (nested protocols) are restricted to a per protocol subset.</dd></dl>
 <h2>PROTOCOLS</h2>
 <p> Protocols are configured elements in FFmpeg that enable access to resources that require specific protocols. </p>
-<p> When you configure your FFmpeg build, all the supported protocols are enabled by default. You can list all available ones using the configure option &#8220;&#8211;list-protocols&#8221;. </p>
-<p> You can disable all the protocols using the configure option &#8220;&#8211;disable-protocols&#8221;, and selectively enable a protocol using the option &quot;&#8211;enable-protocol=<i></i><i>PROTOCOL</i><i></i>&#8220;, or you can disable a particular protocol using the option &#8221;&#8211;disable-protocol=<i></i><i>PROTOCOL</i><i></i>&quot;. </p>
+<p> When you configure your FFmpeg build, all the supported protocols are enabled by default. You can list all available ones using the configure option &#8220;--list-protocols&#8221;. </p>
+<p> You can disable all the protocols using the configure option &#8220;--disable-protocols&#8221;, and selectively enable a protocol using the option &quot;&#8211;enable-protocol=<i></i><i>PROTOCOL</i><i></i>&#8220;, or you can disable a particular protocol using the option &#8221;&#8211;disable-protocol=<i></i><i>PROTOCOL</i><i></i>&quot;. </p>
 <p> The option &#8220;-protocols&#8221; of the ff* tools will display the list of supported protocols. </p>
 <p> All protocols accept the following options:</p>
 <dl>
@@ -30,7 +30,7 @@ description: "ffmpeg-protocols – FFmpeg protocols"
 <p> A description of the currently available protocols follows.</p>
 <h3>amqp</h3>
 <p> Advanced Message Queueing Protocol (AMQP) version 0-9-1 is a broker based publish-subscribe communication protocol. </p>
-<p> FFmpeg must be compiled with &#8211;enable-librabbitmq to support AMQP. A separate AMQP broker must also be run. An example open-source AMQP broker is RabbitMQ. </p>
+<p> FFmpeg must be compiled with --enable-librabbitmq to support AMQP. A separate AMQP broker must also be run. An example open-source AMQP broker is RabbitMQ. </p>
 <p> After starting the broker, an FFmpeg client may stream data to the broker using the command: </p>
 <pre><code>
 ffmpeg - re - i input - f mpegts amqp: //[[user]:[password]@]hostname[:port][/vhost]
@@ -495,7 +495,7 @@ ffmpeg - re - i input - f mpegts amqp: //[[user]:[password]@]hostname[:port][/vh
 </pre>
 <h3>librtmp rtmp, rtmpe, rtmps, rtmpt, rtmpte</h3>
 <p> Real-Time Messaging Protocol and its variants supported through librtmp. </p>
-<p> Requires the presence of the librtmp headers and library during configuration. You need to explicitly configure the build with &#8220;&#8211;enable-librtmp&#8221;. If enabled this will replace the native RTMP protocol. </p>
+<p> Requires the presence of the librtmp headers and library during configuration. You need to explicitly configure the build with &#8220;--enable-librtmp&#8221;. If enabled this will replace the native RTMP protocol. </p>
 <p> This protocol provides most client functions and a few server functions needed to support RTMP, RTMP tunneled in HTTP (RTMPT), encrypted RTMP (RTMPE), RTMP over SSL/TLS (RTMPS) and tunneled variants of these encrypted types (RTMPTE, RTMPTS). </p>
 <p> The required syntax is: </p>
 <p>        &lt;rtmp_proto&gt;://&lt;server&gt;[:&lt;port&gt;][/&lt;app&gt;][/&lt;playpath&gt;] &lt;options&gt;</p>
@@ -984,7 +984,7 @@ sap: //[&lt;address&gt;][:&lt;port&gt;]
         ffplay zmq:<a href="tcp://127.0.0.1:5555">tcp://127.0.0.1:5555</a>
 </pre>
 <p> Streaming to multiple clients is implemented using a ZeroMQ Pub-Sub pattern. The server side binds to a port and publishes data. Clients connect to the server (via IP address/port) and subscribe to the stream. The order in which the server and client start generally does not matter. </p>
-<p> ffmpeg must be compiled with the &#8211;enable-libzmq option to support this protocol. </p>
+<p> ffmpeg must be compiled with the --enable-libzmq option to support this protocol. </p>
 <p> Options can be set on the <code>ffmpeg</code>/<code>ffplay</code> command line. The following options are supported:</p>
 <dl>
 <dt><code>pkt_size</code></dt>

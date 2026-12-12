@@ -50,7 +50,7 @@ description: "wbox – HTTP testing tool and configuration-less HTTP server"
 <dd> Set cookie name=val, can be used multiple times.</dd>
 <dt><i>maxclients &lt;number&gt;</i></dt>
 <dd> Max concurrent clients in <code>server mode</code><i> (default 20).</dd>
-<dt>-h or &#8211;help</i></dt>
+<dt>-h or --help</i></dt>
 <dd> Show this help.</dd>
 <dt><i>-v</i></dt>
 <dd> Show version.</dd></dl>

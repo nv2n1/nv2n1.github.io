@@ -16,7 +16,7 @@ description: "events – format of event files used by the upstart init system"
 <dl>
 <dt><code>exec &lt;command&gt; &lt;arguments&gt;</code></dt>
 <dd>When the event is started by <code>init</code>, execute the following arguments. </dd>
-<p> Example: exec /bin/dbus-daemon &#8211;system </p>
+<p> Example: exec /bin/dbus-daemon --system </p>
 <dt><code>script &#8230;</code></dt>
 <dd>Like <code>exec</code> but instead of executing a single program, execute the following shell code. <code>script</code> sections are closed with a <code>end script</code> marker. </dd>
 <p> Example: </p>

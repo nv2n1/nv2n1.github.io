@@ -19,10 +19,10 @@ git pack - refs[--all][--no - prune]
 <p> Subsequent updates to branches always create new files under <code>$GIT_DIR/refs</code> directory hierarchy. </p>
 <p> A recommended practice to deal with a repository with too many refs is to pack its refs with <code>--all</code> once, and occasionally run <code>git pack-refs</code>. Tags are by definition stationary and are not expected to change. Branch heads will be packed with the initial <code>pack-refs --all</code>, but only the currently active branch heads will become unpacked, and the next <code>pack-refs</code> (without <code>--all</code>) will leave them unpacked.</p>
 <h2>OPTIONS</h2>
-<p> &#8211;all</p>
+<p> --all</p>
 <dl>
 <dd> The command by default packs all tags and refs that are already packed, and leaves other refs alone. This is because branches are expected to be actively developed and packing their tips does not help performance. This option causes branch tips to be packed as well. Useful for a repository with many branches of historical interests.</dd></dl>
-<p> &#8211;no-prune</p>
+<p> --no-prune</p>
 <dl>
 <dd> The command usually removes loose refs under <code>$GIT_DIR/refs</code> hierarchy after packing them. This option tells it not to.</dd></dl>
 <h2>BUGS</h2>

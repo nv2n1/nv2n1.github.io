@@ -16,27 +16,27 @@ description: "waei – Japanese-English dictionary"
 <p> This is the console version of <code>gwaei.</code></p>
 <h2>OPTIONS</h2>
 <dl>
-<dt>-e, &#8211;exact</dt>
+<dt>-e, --exact</dt>
 <dd> Do not display less relevant results</dd>
-<dt>-d, &#8211;dictionary name</dt>
+<dt>-d, --dictionary name</dt>
 <dd> Search using a chosen dictionary</dd>
-<dt>-l, &#8211;list</dt>
+<dt>-l, --list</dt>
 <dd> Show available dictionaries for searches</dd>
-<dt>-i, &#8211;install</dt>
+<dt>-i, --install</dt>
 <dd> List installable dictionaries</dd>
-<dt>-i, &#8211;install dictionary</dt>
+<dt>-i, --install dictionary</dt>
 <dd> Install dictionary</dd>
-<dt>-u, &#8211;uninstall</dt>
+<dt>-u, --uninstall</dt>
 <dd> List uninstallable dictionaries</dd>
-<dt>-u, &#8211;uninstall dictionary</dt>
+<dt>-u, --uninstall dictionary</dt>
 <dd> Uninstall dictionary</dd>
-<dt>-s, &#8211;sync</dt>
+<dt>-s, --sync</dt>
 <dd> Sync installed dictionaries using rsync</dd>
-<dt>-v, &#8211;version</dt>
+<dt>-v, --version</dt>
 <dd> Check the waei version info</dd>
-<dt>-q, &#8211;quiet</dt>
+<dt>-q, --quiet</dt>
 <dd> Display less information</dd>
-<dt>-h, &#8211;help</dt>
+<dt>-h, --help</dt>
 <dd> Display help</dd></dl>
 <h2>SEE ALSO</h2>
 <p> <code><a href="/docs/linux/man/1-gwaei/">gwaei</a></code>(1)</p>

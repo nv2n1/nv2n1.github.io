@@ -13,7 +13,7 @@ description: "euca-replace-route – Replace a route in a VPC route table"
 <p> euca-replace-route <code>-r</code> CIDR</p>
 <dl>
 <dt>(<code>-g</code> GATEWAY | <code>-i</code> INSTANCE | <code>-n</code> NETWORKINTERFACEID | <code>-p</code> PEERCON)</dt>
-<dd> [&#8211;show-empty-fields] [-U URL] [&#8211;region USER [at] REGION] [-I KEY_ID] [-S KEY] [&#8211;security-token TOKEN] [&#8211;debug] [&#8211;debugger] [&#8211;version] [-h] RTABLE</dd></dl>
+<dd> [--show-empty-fields] [-U URL] [--region USER [at] REGION] [-I KEY_ID] [-S KEY] [--security-token TOKEN] [--debug] [--debugger] [--version] [-h] RTABLE</dd></dl>
 <h2>DESCRIPTION</h2>
 <p> Replace a route in a VPC route table</p>
 <h3>positional arguments:</h3>

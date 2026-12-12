@@ -10,7 +10,7 @@ description: "dhcpd – Dynamic Host Configuration Protocol Server"
 <p>dhcpd &#8211; Dynamic Host Configuration Protocol Server</p>
 <h2>Synopsis</h2>
 <p><code>dhcpd</code> [ <code>-p</code> <i>port</i> ] [ <code>-f</code> ] [ <code>-d</code> ] [ <code>-q</code> ] [ <code>-t</code> | <code>-T</code> ] [ <code>-4</code> | <code>-6</code> ] [ <code>-s</code> <i>server</i> ] [ <code>-cf</code> <i>config-file</i> ] [ <code>-lf</code> <i>lease-file</i> ] [ <code>-pf</code> <i>pid-file</i> ] [ <code>--no-pid</code> ] [ <code>-tf</code> <i>trace-output-file</i> ] [ <code>-user</code> <i>user</i> ] [ <code>-group</code> <i>group</i> ] [ <code>-chroot</code> <i>dir</i> ] [ <code>-play</code> <i>trace-playback-file</i> ] [ <i>if0</i> [ <i>&#8230;ifN</i> ] ] </p>
-<p> <code>dhcpd</code> &#8211;version</p>
+<p> <code>dhcpd</code> --version</p>
 <h2>Description</h2>
 <p>The Internet Systems Consortium DHCP Server, dhcpd, implements the Dynamic Host Configuration Protocol (DHCP) and the Internet Bootstrap Protocol (BOOTP). DHCP allows hosts on a TCP/IP network to request and be assigned IP addresses, and also to discover information about the network to which they are attached. BOOTP provides similar functionality, with certain restrictions.</p>
 <h2>Operation</h2>

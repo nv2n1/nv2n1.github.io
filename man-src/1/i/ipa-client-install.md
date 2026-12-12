@@ -20,25 +20,25 @@ description: "ipa-client-install – Configure an IPA client"
 <p> The ipa-client-install script assumes that the machine has already generated SSH keys. It will not generate SSH keys of its own accord. If SSH keys are not present (e.g when running the ipa-client-install in a kickstart, before ever running sshd), they will not be uploaded to the client host entry on the server. </p>
 <h3>Hostname Requirements</h3>
 <p> Client must use a <code>static hostname</code>. If the machine hostname changes for example due to a dynamic hostname assignment by a DHCP server, client enrollment to IPA server breaks and user then would not be able to perform Kerberos authentication. </p>
-<p> &#8211;hostname option may be used to specify a static hostname that persists over reboot. </p>
+<p> --hostname option may be used to specify a static hostname that persists over reboot. </p>
 <h3>DNS Autodiscovery</h3>
 <p> Client installer by default tries to search for _ldap._tcp.DOMAIN DNS SRV records for all domains that are parent to its hostname. For example, if a client machine has a hostname &#8216;client1.lab.example.com&#8217;, the installer will try to retrieve an IPA server hostname from _ldap._tcp.lab.example.com, _ldap._tcp.example.com and _ldap._tcp.com DNS SRV records, respectively. The discovered domain is then used to configure client components (e.g. SSSD and Kerberos 5 configuration) on the machine. </p>
-<p> When the client machine hostname is not in a subdomain of an IPA server, its domain can be passed with &#8211;domain option. In that case, both SSSD and Kerberos components have the domain set in the configuration files and will use it to autodiscover IPA servers. </p>
-<p> Client machine can also be configured without a DNS autodiscovery at all. When both &#8211;server and &#8211;domain options are used, client installer will use the specified server and domain directly. &#8211;server option accepts multiple server hostnames which can be used for failover mechanism. Without DNS autodiscovery, Kerberos is configured with a fixed list of KDC and Admin servers. SSSD is still configured to either try to read domain&#8217;s SRV records or the specified fixed list of servers. When &#8211;fixed-primary option is specified, SSSD will not try to read DNS SRV record at all (see <a href="/docs/linux/man/5-sssd-ipa/">sssd-ipa</a>(5) for details). </p>
+<p> When the client machine hostname is not in a subdomain of an IPA server, its domain can be passed with --domain option. In that case, both SSSD and Kerberos components have the domain set in the configuration files and will use it to autodiscover IPA servers. </p>
+<p> Client machine can also be configured without a DNS autodiscovery at all. When both --server and --domain options are used, client installer will use the specified server and domain directly. --server option accepts multiple server hostnames which can be used for failover mechanism. Without DNS autodiscovery, Kerberos is configured with a fixed list of KDC and Admin servers. SSSD is still configured to either try to read domain&#8217;s SRV records or the specified fixed list of servers. When --fixed-primary option is specified, SSSD will not try to read DNS SRV record at all (see <a href="/docs/linux/man/5-sssd-ipa/">sssd-ipa</a>(5) for details). </p>
 <h3>The Failover Mechanism</h3>
 <p> When some of the IPA servers is not available, client components are able to fallback to other IPA replica and thus preserving a continued service. When client machine is configured to use DNS SRV record autodiscovery (no fixed server was passed to the installer), client components do the fallback automatically, based on the IPA server hostnames and priorities discovered from the DNS SRV records. </p>
 <p> If DNS autodiscovery is not available, clients should be configured at least with a fixed list of IPA servers that can be used in case of a failure. When only one IPA server is configured, IPA client services will not be available in case of a failure of the IPA server. Please note, that in case of a fixed list of IPA servers, the fixed server lists in client components need to be updated when a new IPA server is enrolled or a current IPA server is decommissioned. </p>
 <h3>Coexistence With Other Directory Servers</h3>
 <p> Other directory servers deployed in the network (e.g. Microsoft Active Directory) may use the same DNS SRV records to denote hosts with a directory service (_ldap._tcp.DOMAIN). Such DNS SRV records may break the installation if the installer discovers these DNS records before it finds DNS SRV records pointing to IPA servers. The installer would then fail to discover the IPA server and exit with error. </p>
-<p> In order to avoid the aforementioned DNS autodiscovery issues, the client machine hostname should be in a domain with properly defined DNS SRV records pointing to IPA servers, either manually with a custom DNS server or with IPA DNS integrated solution. A second approach would be to avoid autodiscovery and configure the installer to use a fixed list of IPA server hostnames using the &#8211;server option and with a &#8211;fixed-primary option disabling DNS SRV record autodiscovery in SSSD. </p>
+<p> In order to avoid the aforementioned DNS autodiscovery issues, the client machine hostname should be in a domain with properly defined DNS SRV records pointing to IPA servers, either manually with a custom DNS server or with IPA DNS integrated solution. A second approach would be to avoid autodiscovery and configure the installer to use a fixed list of IPA server hostnames using the --server option and with a --fixed-primary option disabling DNS SRV record autodiscovery in SSSD. </p>
 <h3>Re-enrollment of the host</h3>
 <p> Requirements: </p>
-<p> 1. Host has not been un-enrolled (the ipa-client-install &#8211;uninstall command has not been run).<br/>
+<p> 1. Host has not been un-enrolled (the ipa-client-install --uninstall command has not been run).<br/>
  2. The host entry has not been disabled via the ipa host-disable command. </p>
 <p> If this has been the case, host can be re-enrolled using the usual methods. </p>
 <p> There are two method of authenticating a re-enrollment: </p>
-<p> 1. You can use &#8211;force-join option with ipa-client-install command. This authenticates the re-enrollment using the admin&#8217;s credentials provided via the -w/&#8211;password option.<br/>
- 2. If providing the admin&#8217;s password via the command line is not an option (e.g you want to create a script to re-enroll a host and keep the admin&#8217;s password secure), you can use backed up keytab from the previous enrollment of this host to authenticate. See &#8211;keytab option. </p>
+<p> 1. You can use --force-join option with ipa-client-install command. This authenticates the re-enrollment using the admin&#8217;s credentials provided via the -w/&#8211;password option.<br/>
+ 2. If providing the admin&#8217;s password via the command line is not an option (e.g you want to create a script to re-enroll a host and keep the admin&#8217;s password secure), you can use backed up keytab from the previous enrollment of this host to authenticate. See --keytab option. </p>
 <p> Consequences of the re-enrollment on the host entry: </p>
 <p> 1. A new host certificate is issued<br/>
  2. The old host certificate is revoked<br/>
@@ -49,16 +49,16 @@ description: "ipa-client-install – Configure an IPA client"
 <dl>
 <dt><code>--domain</code>=<i>DOMAIN</i></dt>
 <dd> The primary DNS domain of an existing IPA deployment, e.g. example.com. This DNS domain should contain the SRV records generated by the IPA server installer. Usually the name is a lower-cased name of an IPA Kerberos realm name. </dd>
-<p> When no &#8211;server option is specified, this domain will be used by the installer to discover all available servers via DNS SRV record autodiscovery (see DNS Autodiscovery section for details). </p>
+<p> When no --server option is specified, this domain will be used by the installer to discover all available servers via DNS SRV record autodiscovery (see DNS Autodiscovery section for details). </p>
 <p> The default value used by the installer is the domain part of the hostname. This option needs to be specified if the primary IPA DNS domain is different from the default value.</p>
 <dt><code>--server</code>=<i>SERVER</i></dt>
-<dd> Set the FQDN of the IPA server to connect to. May be specified multiple times to add multiple servers to ipa_server value in sssd.conf or krb5.conf. Only the first value is considered when used with &#8211;no-sssd. When this option is used, DNS autodiscovery for Kerberos is disabled and a fixed list of KDC and Admin servers is configured. </dd>
+<dd> Set the FQDN of the IPA server to connect to. May be specified multiple times to add multiple servers to ipa_server value in sssd.conf or krb5.conf. Only the first value is considered when used with --no-sssd. When this option is used, DNS autodiscovery for Kerberos is disabled and a fixed list of KDC and Admin servers is configured. </dd>
 <p> Under normal circumstances, this option is not needed as the list of servers is retrieved from the primary IPA DNS domain.</p>
 <dt><code>--realm</code>=<i>REALM_NAME</i></dt>
 <dd> The Kerberos realm of an existing IPA deployment. Usually it is an upper-cased name of the primary DNS domain used by the IPA installation. </dd>
 <p> Under normal circumstances, this option is not needed as the realm name is retrieved from the IPA server.</p>
 <dt><code>--fixed-primary</code></dt>
-<dd> Configure SSSD to use a fixed server as the primary IPA server. The default is to use DNS SRV records to determine the primary server to use and fall back to the server the client is enrolled with. When used in conjunction with &#8211;server then no _srv_ value is set in the ipa_server option in sssd.conf.</dd>
+<dd> Configure SSSD to use a fixed server as the primary IPA server. The default is to use DNS SRV records to determine the primary server to use and fall back to the server the client is enrolled with. When used in conjunction with --server then no _srv_ value is set in the ipa_server option in sssd.conf.</dd>
 <dt><code>-p</code>, <code>--principal</code></dt>
 <dd> Authorized kerberos principal to use to join the IPA realm.</dd>
 <dt><code>-w</code> <i>PASSWORD</i>, <code>--password</code>=<i>PASSWORD</i></dt>
@@ -108,7 +108,7 @@ description: "ipa-client-install – Configure an IPA client"
 <dt><code>--request-cert</code></dt>
 <dd> Request certificate for the machine. The certificate will be stored in /etc/ipa/nssdb under the nickname &quot;Local IPA host&quot;. </dd>
 <p> Using this option requires that D-Bus is properly configured or not configured at all. In environment where this condition is not met (e.g. anaconda kickstart chroot environment) set the system bus address to /dev/null to enable workaround in ipa-client-install. </p>
-<p>&nbsp;#&nbsp;env DBUS_SYSTEM_BUS_ADDRESS=unix:path=/dev/null ipa-client-install &#8211;request-cert </p>
+<p>&nbsp;#&nbsp;env DBUS_SYSTEM_BUS_ADDRESS=unix:path=/dev/null ipa-client-install --request-cert </p>
 <p> Note that requesting the certificate when certmonger is not running only creates tracking request and the certmonger service must be started to be able to track certificates.</p>
 <dt><code>--automount-location</code>=<i>LOCATION</i></dt>
 <dd> Configure automount by running <a href="/docs/linux/man/1-ipa-client-automount/">ipa-client-automount</a>(1) with <i>LOCATION</i> as automount location.</dd>
@@ -146,7 +146,7 @@ description: "ipa-client-install – Configure an IPA client"
 <dt>Files that will be replaced if SSSD is configured (default):</dt>
 <dd>
 <p> /etc/sssd/sssd.conf</p>
-</dd><dt>Files that will be replaced if they exist and SSSD is not configured (&#8211;no-sssd):</dt>
+</dd><dt>Files that will be replaced if they exist and SSSD is not configured (--no-sssd):</dt>
 <dd>
 <p> /etc/ldap.conf<br/>
  /etc/nss_ldap.conf<br/>

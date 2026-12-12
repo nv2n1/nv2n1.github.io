@@ -10,10 +10,10 @@ description: "guilt-repair – Repair the repository state"
 
 <p> guilt-repair &#8211; Repair the repository state </p>
 <h2>SYNOPSIS</h2>
-<p> <i>guilt-repair</i> &#8211;full | &#8211;status</p>
+<p> <i>guilt-repair</i> --full | --status</p>
 <h2>DESCRIPTION</h2>
 <p> Perform various repository repairs. You must specify one mode of repair: </p>
-<p> &#8211;full</p>
+<p> --full</p>
 <dl>
 <dd> Tries to repair everything possible. Additionally, it resets the repository state by reseting the HEAD to whatcqs believed to be the proper commit, and reseting the applied stack. The end result should be a repository with no patches applied. </dd>
 <dl>
@@ -26,7 +26,7 @@ guilt-repair.
 </pre>
 </dd></dl>
 </dl>
-<p> &#8211;status</p>
+<p> --status</p>
 <dl>
 <dd> Upgrade the status file from old format to new.</dd></dl>
 <h2>AUTHOR</h2>

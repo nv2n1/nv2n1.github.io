@@ -31,7 +31,7 @@ description: "axfer-list – dump lists of available sound devices and nodes to 
 <dd> Dumps a list of all PCM nodes available in alsa-lib configuration space in <i>libasound</i> backend for <i>transfer</i> subcommand. </dd>
 </dl>
 <h2>COMPATIBILITY TO APLAY</h2>
-<p> Options of <i>-l</i> , <i>&#8211;list-devices</i> are handled as <i>device</i> operation. Options of <i>-L</i> , <i>&#8211;list-pcms</i> are handled as <i>pcm</i> operation. </p>
+<p> Options of <i>-l</i> , <i>--list-devices</i> are handled as <i>device</i> operation. Options of <i>-L</i> , <i>--list-pcms</i> are handled as <i>pcm</i> operation. </p>
 <h2>SEE ALSO</h2>
 <p> <code><a href="/docs/linux/man/1-axfer/">axfer</a>(1),</code> <code><a href="/docs/linux/man/1-axfer-transfer/">axfer-transfer</a>(1),</code> <code><a href="/docs/linux/man/1-alsamixer/">alsamixer</a>(1),</code> <code><a href="/docs/linux/man/1-amixer/">amixer</a>(1)</code> </p>
 <h2>AUTHOR</h2>

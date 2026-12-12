@@ -10,7 +10,7 @@ description: "retrace-server-interact – use Retrace server's chroot for intera
 
 <p> retrace-server-interact &#8211; use Retrace server&#8217;s chroot for interactive debugging. </p>
 <h2>SYNOPSIS</h2>
-<p> <i>retrace-server-interact</i> [-h] [&#8211;priv] task_id action</p>
+<p> <i>retrace-server-interact</i> [-h] [--priv] task_id action</p>
 <h2>DESCRIPTION</h2>
 <p> The tool makes Retrace server&#8217;s chroot available for interactive debugging. It enables user to jump into the chroot and execute the correct tool (gdb/crash), automatically loading all relevant files.</p>
 <h2>ACTIONS</h2>
@@ -27,7 +27,7 @@ description: "retrace-server-interact – use Retrace server's chroot for intera
 <p> -h</p>
 <dl>
 <dd> Display help and exit.</dd></dl>
-<p> &#8211;priv</p>
+<p> --priv</p>
 <dl>
 <dd> Use the chroot as privileged user.</dd></dl>
 <h2>AUTHORS</h2>

@@ -25,7 +25,7 @@ description: "linux-version – operate on Linux kernel version strings"
 <dl>
 <dd>
 <p> If no version strings are given as arguments, the version strings will instead be read from standard input, one per line. They may be suffixed by arbitrary text after a space, which will be included in the output. This means that, for example: </p>
-<p> linux-version list &#8211;paths | linux-version sort &#8211;reverse </p>
+<p> linux-version list --paths | linux-version sort --reverse </p>
 <p> will list the installed versions and corresponding paths in order from highest to lowest version.</dd></dl>
 <dt><code>list</code> [<code>--paths</code>]</dt>
 <dd> List kernel versions installed in the customary location. If the <code>--paths</code> option, show the corresponding path for each version.</dd></dl>

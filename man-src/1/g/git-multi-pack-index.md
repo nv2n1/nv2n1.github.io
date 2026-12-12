@@ -16,7 +16,7 @@ git multi - pack - index[--object - dir = &lt;dir&gt;][--[no - ] bitmap]&lt;sub 
 <h2>DESCRIPTION</h2>
 <p> Write or verify a multi-pack-index (MIDX) file.</p>
 <h2>OPTIONS</h2>
-<p> &#8211;object-dir=&lt;dir&gt;</p>
+<p> --object-dir=&lt;dir&gt;</p>
 <dl>
 <dd> Use given directory for the location of Git objects. We check <code>&lt;dir&gt;/packs/multi-pack-index</code> for the current MIDX file, and <code>&lt;dir&gt;/packs</code> for the pack-files to index. </dd>
 <p> <code>&lt;dir&gt;</code> must be an alternate of the current repository.</dl>
@@ -27,16 +27,16 @@ git multi - pack - index[--object - dir = &lt;dir&gt;][--[no - ] bitmap]&lt;sub 
 <p> write</p>
 <dl>
 <dd> Write a new MIDX file. The following options are available for the <code>write</code> sub-command: </dd>
-<p> &#8211;preferred-pack=&lt;pack&gt;</p>
+<p> --preferred-pack=&lt;pack&gt;</p>
 <dl>
 <dd> Optionally specify the tie-breaking pack used when multiple packs contain the same object. <code>&lt;pack&gt;</code> must contain at least one object. If not given, ties are broken in favor of the pack with the lowest mtime.</dd></dl>
 <p> &#8211;[no-]bitmap</p>
 <dl>
 <dd> Control whether or not a multi-pack bitmap is written.</dd></dl>
-<p> &#8211;stdin-packs</p>
+<p> --stdin-packs</p>
 <dl>
 <dd> Write a multi-pack index containing only the set of line-delimited pack index basenames provided over stdin.</dd></dl>
-<p> &#8211;refs-snapshot=&lt;path&gt;</p>
+<p> --refs-snapshot=&lt;path&gt;</p>
 <dl>
 <dd> With <code>--bitmap</code>, optionally specify a file which contains a &quot;refs snapshot&quot; taken prior to repacking. </dd>
 <p> A reference snapshot is composed of line-delimited OIDs corresponding to the reference tips, usually taken by <code>git repack</code> prior to generating a new pack. A line may optionally start with a <code>+</code> character to indicate that the reference which corresponds to that OID is &quot;preferred&quot; (see <code><a href="/docs/linux/man/1-git-config/">git-config</a></code>(1)&#8217;s <code>pack.preferBitmapTips</code>.) </p>

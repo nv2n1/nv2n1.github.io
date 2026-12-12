@@ -36,13 +36,13 @@ description: "fbpanel – a NETWM compliant lightweight GTK2-based panel for UNI
 <dt><code>--profile &lt;name&gt;</code></dt>
 <dd> &#8212; use specified profile. The profile is loaded from the file ~/.fbpanel/&lt;name&gt;. If that fails, fbpanel will load /usr/share/fbpanel/&lt;name&gt;. No -p option is equivalent to -p default</dd>
 <dt><code>-h</code></dt>
-<dd> &#8212; same as &#8211;help</dd>
+<dd> &#8212; same as --help</dd>
 <dt><code>-p</code></dt>
-<dd> &#8212; same as &#8211;profile</dd>
+<dd> &#8212; same as --profile</dd>
 <dt><code>-v</code></dt>
-<dd> &#8212; same as &#8211;version</dd>
+<dd> &#8212; same as --version</dd>
 <dt><code>-C</code></dt>
-<dd> &#8212; same as &#8211;configure </dd>
+<dd> &#8212; same as --configure </dd>
 </dl>
 <h2>CUSTOMIZATION</h2>
 <p> To change default settings, copy profile file to your home directory </p>

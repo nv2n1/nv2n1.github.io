@@ -64,7 +64,7 @@ description: "snmpusm – creates and maintains SNMPv3 users on a network entity
 <dl>
 <dd> <code>snmpusm</code> [COMMON OPTIONS] [-Ca] [-Cx] AGENT changekey [USER] </dd>
 </dl>
-<p> This command changes the key in a perfect-forward-secrecy compliant way through a diffie-helman exchange. The remote agent must support the SNMP-USM-DH-OBJECTS-MIB for this command to work. The resulting keys are printed to the console and may be then set in future command invocations using the &#8211;defAuthLocalizedKey and &#8211;defPrivLocalizedKey options or in your snmp.conf file using the defAuthLocalizedKey and defPrivLocalizedKey keywords. </p>
+<p> This command changes the key in a perfect-forward-secrecy compliant way through a diffie-helman exchange. The remote agent must support the SNMP-USM-DH-OBJECTS-MIB for this command to work. The resulting keys are printed to the console and may be then set in future command invocations using the --defAuthLocalizedKey and --defPrivLocalizedKey options or in your snmp.conf file using the defAuthLocalizedKey and defPrivLocalizedKey keywords. </p>
 <p> Note that since these keys are randomly generated based on a diffie helman exchange, they are no longer derived from a more easily typed password. They are, however, much more secure. </p>
 <p> To change from a localized key back to a password, the following variant of the <code>passwd</code> sub-command is used: </p>
 <dl>

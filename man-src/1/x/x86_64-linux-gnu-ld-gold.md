@@ -46,9 +46,9 @@ description: "gold – The GNU ELF linker"
 <dt><code>--build-id</code> [=STYLE]</dt>
 <dd>Generate build ID note</dd>
 <dt><code>--build-id-chunk-size-for-treehash</code> SIZE</dt>
-<dd>Chunk size for &#8216;&#8211;build-id=tree&#8217;</dd>
+<dd>Chunk size for &#8216;--build-id=tree&#8217;</dd>
 <dt><code>--build-id-min-file-size-for-treehash</code> SIZE</dt>
-<dd>Minimum output file size for &#8216;&#8211;build-id=tree&#8217; to work differently than &#8216;&#8211;build-id=sha1&#8217;</dd>
+<dd>Minimum output file size for &#8216;--build-id=tree&#8217; to work differently than &#8216;--build-id=sha1&#8217;</dd>
 <dt> <code>-Bdynamic</code> <code>-l</code> searches for shared libraries (default)</dt>
 <dt> <code>-Bstatic</code> <code>-l</code> does not search for shared libraries</dt>
 <dt><code>-dy</code></dt>
@@ -194,7 +194,7 @@ description: "gold – The GNU ELF linker"
 <dt><code>-i</code></dt>
 <dd>Alias for <code>-r</code></dd>
 <dt><code>--icf</code> [none,all,safe]</dt>
-<dd>Identical Code Folding. &#8216;&#8211;icf=safe&#8217; Folds ctors, dtors and functions whose pointers are definitely not taken</dd>
+<dd>Identical Code Folding. &#8216;--icf=safe&#8217; Folds ctors, dtors and functions whose pointers are definitely not taken</dd>
 <dt><code>--icf-iterations</code> COUNT</dt>
 <dd>Number of iterations of ICF (default 3)</dd>
 <dt><code>--incremental</code></dt>
@@ -381,7 +381,7 @@ description: "gold – The GNU ELF linker"
 <dt><code>--sort-common</code> [={ascending,descending}]</dt>
 <dd>Sort common symbols by alignment</dd>
 <dt><code>--sort-section</code> [none,name]</dt>
-<dd>Sort sections by name. &#8216;&#8211;no-text-reorder&#8217; will override &#8216;&#8211;sort-section=name&#8217; for .text</dd>
+<dd>Sort sections by name. &#8216;--no-text-reorder&#8217; will override &#8216;--sort-section=name&#8217; for .text</dd>
 <dt><code>--spare-dynamic-tags</code> COUNT</dt>
 <dd>Dynamic tag slots to reserve (default 5)</dd>
 <dt><code>--stub-group-size</code> SIZE</dt>

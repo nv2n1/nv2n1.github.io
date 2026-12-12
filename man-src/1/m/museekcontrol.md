@@ -15,11 +15,11 @@ description: "MuseekControl – Command-Line control Python Script for Museekd"
 <p> Setting the interface and password on the command-line is a security risk. Since interface and password settings are saved to the config file when set, you should set them, exit museekcontrol, and rerun museekcontrol without the password options on the commandline..LP </p>
 <p> Before running, you will need a working <i><a href="/docs/linux/man/1-museekd/">museekd</a></i>(1) and need to know your museekd interface and interface password. Configure those with <i><a href="/docs/linux/man/1-musetup/">musetup</a></i>(1).</p>
 <h2>SYNOPSIS</h2>
-<p> <code>museekcontrol</code> [-c |&#8211;config &lt;<i>config-filename</i>&gt;] [&#8211;gs | &#8211;gsearch &lt;<i>query</i>&gt;] [&#8211;rs | &#8211;rsearch &lt;<i>query</i>&gt;] [&#8211;bs | &#8211;bsearch &lt;<i>query</i>&gt;] [-r | &#8211;rooms] [&#8211;roomlist] [&#8211;joined] [&#8211;roominfo &lt;<i>room</i>&gt;] [&#8211;roomsinfo] [&#8211;sroom &lt;<i>room</i>&gt;] [&#8211;srooms] [&#8211;sprivate &lt;<i>user</i>&gt;] [&#8211;sprivates] [&#8211;tickers &lt;<i>room</i>&gt;] [&#8211;alltickers] [-j | &#8211;join &lt;<i>room</i>&gt;] [-l | &#8211;leave &lt;<i>room</i>&gt;] [-m | &#8211;message &lt;<i>message</i>&gt;] [&#8211;chat &lt;<i>room</i>&gt;] [&#8211;pm | &#8211;private &lt;<i>user</i>&gt;] [&#8211;setticker &lt;<i>room</i>&gt;] [&#8211;settempticker &lt;<i>room</i>&gt;] [&#8211;setdefaultticker] [&#8211;buddy | &#8211;unbuddy &lt;<i>user</i>&gt;] [&#8211;ignore | &#8211;unignore &lt;<i>user</i>&gt;] [&#8211;ban | &#8211;unban &lt;<i>user</i>&gt;] [&#8211;trust | &#8211;distrust &lt;<i>user</i>&gt;] [&#8211;comment &lt;<i>string</i>&gt;] [&#8211;info &lt;<i>user</i>&gt;] [&#8211;minfo] [&#8211;ip &lt;<i>user</i>&gt;] [-b | &#8211;browse &lt;<i>user</i>&gt;] [&#8211;mb | &#8211;mbrowse] [-t | &#8211;transfers] [&#8211;mt | &#8211;mtransfers] [&#8211;download <i><a href="slsk://user/path">slsk://user/path</a></i>] [&#8211;upload <i><a href="slsk://user/path">slsk://user/path</a></i>] [&#8211;abortup <i><a href="slsk://user/path">slsk://user/path</a></i>] [&#8211;abortdown <i><a href="slsk://user/path">slsk://user/path</a></i>] [&#8211;removeup <i><a href="slsk://user/path">slsk://user/path</a></i>] [&#8211;removedown <i><a href="slsk://user/path">slsk://user/path</a></i>] [&#8211;retryup <i><a href="slsk://user/path">slsk://user/path</a></i>] [&#8211;retrydown <i><a href="slsk://user/path">slsk://user/path</a></i>] [-i | &#8211;interface &lt;<i>host:port | /socket.path</i>&gt; [-p | &#8211;password &lt;<i>inteface-password</i>&gt;] [-v | &#8211;version] [-h | &#8211;help]</p>
+<p> <code>museekcontrol</code> [-c |&#8211;config &lt;<i>config-filename</i>&gt;] [--gs | --gsearch &lt;<i>query</i>&gt;] [--rs | --rsearch &lt;<i>query</i>&gt;] [--bs | --bsearch &lt;<i>query</i>&gt;] [-r | --rooms] [--roomlist] [--joined] [--roominfo &lt;<i>room</i>&gt;] [--roomsinfo] [--sroom &lt;<i>room</i>&gt;] [--srooms] [--sprivate &lt;<i>user</i>&gt;] [--sprivates] [--tickers &lt;<i>room</i>&gt;] [--alltickers] [-j | --join &lt;<i>room</i>&gt;] [-l | --leave &lt;<i>room</i>&gt;] [-m | --message &lt;<i>message</i>&gt;] [--chat &lt;<i>room</i>&gt;] [--pm | --private &lt;<i>user</i>&gt;] [--setticker &lt;<i>room</i>&gt;] [--settempticker &lt;<i>room</i>&gt;] [--setdefaultticker] [--buddy | --unbuddy &lt;<i>user</i>&gt;] [--ignore | --unignore &lt;<i>user</i>&gt;] [--ban | --unban &lt;<i>user</i>&gt;] [--trust | --distrust &lt;<i>user</i>&gt;] [--comment &lt;<i>string</i>&gt;] [--info &lt;<i>user</i>&gt;] [--minfo] [--ip &lt;<i>user</i>&gt;] [-b | --browse &lt;<i>user</i>&gt;] [--mb | --mbrowse] [-t | --transfers] [--mt | --mtransfers] [--download <i><a href="slsk://user/path">slsk://user/path</a></i>] [--upload <i><a href="slsk://user/path">slsk://user/path</a></i>] [--abortup <i><a href="slsk://user/path">slsk://user/path</a></i>] [--abortdown <i><a href="slsk://user/path">slsk://user/path</a></i>] [--removeup <i><a href="slsk://user/path">slsk://user/path</a></i>] [--removedown <i><a href="slsk://user/path">slsk://user/path</a></i>] [--retryup <i><a href="slsk://user/path">slsk://user/path</a></i>] [--retrydown <i><a href="slsk://user/path">slsk://user/path</a></i>] [-i | --interface &lt;<i>host:port | /socket.path</i>&gt; [-p | --password &lt;<i>inteface-password</i>&gt;] [-v | --version] [-h | --help]</p>
 <h2>OPTIONS</h2>
 <p> Museekcontrol accepts the following options:</p>
 <dl>
-<dt><code>-c &lt;</code><i>filename</i>&gt;, &#8211;config &lt;<i>filename</i>&gt;</dt>
+<dt><code>-c &lt;</code><i>filename</i>&gt;, --config &lt;<i>filename</i>&gt;</dt>
 <dd> Use a different config file. v SEARCHING:</dd>
 <dt><code>--gs, --gsearch &lt;</code><i>query</i>&gt;</dt>
 <dd> Globally search for query &amp; show results</dd>
@@ -47,20 +47,20 @@ description: "MuseekControl – Command-Line control Python Script for Museekd"
 <dt><code>-l, --leave &lt;</code><i>room</i>&gt;</dt>
 <dd> Leave a room</dd>
 <dt><code>--chat &lt;</code><i>room</i>&gt;</dt>
-<dd> Use with &#8211;message</dd>
+<dd> Use with --message</dd>
 <dt><code>-m, --message &lt;</code><i>message</i>&gt;</dt>
-<dd> Say message in room (Use with &#8211;chat)</dd>
+<dd> Say message in room (Use with --chat)</dd>
 <dt>TICKERS:</dt>
 <dt><code>--tickers &lt;</code><i>room</i>&gt;</dt>
 <dd> Show tickers in room</dd>
 <dt><code>--alltickers</code></dt>
 <dd> Show tickers in all rooms</dd>
 <dt><code>--setticker &lt;</code><i>room</i>&gt;</dt>
-<dd> Pick a room to set the ticker in. (Use with &#8211;message)</dd>
+<dd> Pick a room to set the ticker in. (Use with --message)</dd>
 <dt><code>--settempticker &lt;</code><i>room</i>&gt;</dt>
-<dd> Pick a room for a temporary ticker (Use with &#8211;message)</dd>
+<dd> Pick a room for a temporary ticker (Use with --message)</dd>
 <dt><code>--setdefaultticker</code></dt>
-<dd> Set the default ticker for all room (Use with &#8211;message)</dd>
+<dd> Set the default ticker for all room (Use with --message)</dd>
 <dt><code>-m, --message &lt;</code><i>message</i>&gt;</dt>
 <dd> Set the ticker to this.</dd>
 <dt>PRIVATE CHAT:</dt>
@@ -69,9 +69,9 @@ description: "MuseekControl – Command-Line control Python Script for Museekd"
 <dt><code>--sprivates</code></dt>
 <dd> Show Private Chat logs for all users</dd>
 <dt><code>--pm, --private &lt;</code><i>user</i>&gt;</dt>
-<dd> Say message in PM (Use with &#8211;message)</dd>
+<dd> Say message in PM (Use with --message)</dd>
 <dt><code>-m, --message &lt;</code><i>message</i>&gt;</dt>
-<dd> Say message in PM (Use with &#8211;pm)</dd>
+<dd> Say message in PM (Use with --pm)</dd>
 <dt>USERS:</dt>
 <dt><code>--buddy --unbuddy &lt;</code><i>user</i>&gt;</dt>
 <dd> Add/Remove user from Buddies list</dd>
@@ -129,13 +129,13 @@ description: "MuseekControl – Command-Line control Python Script for Museekd"
 <p> To run this program the standard way type: </p>
 <p> museekcontrol </p>
 <p> Alternativly you use a different config file with: </p>
-<p> museekcontrol &#8211;config museekcontrol.config </p>
+<p> museekcontrol --config museekcontrol.config </p>
 <p> To set the interface password: </p>
-<p> museekcontrol &#8211;password 1234567890 </p>
+<p> museekcontrol --password 1234567890 </p>
 <p> To listen to all joined Chat Rooms: </p>
-<p> museekcontrol &#8211;srooms </p>
+<p> museekcontrol --srooms </p>
 <p> To Search Globally for &quot;crazy pumpkin rabbits&quot;: </p>
-<p> museekcontrol &#8211;gsearch &quot;crazy pumpkin rabbits&quot;</p>
+<p> museekcontrol --gsearch &quot;crazy pumpkin rabbits&quot;</p>
 <h2>FILES</h2>
 <dl>
 <dt>

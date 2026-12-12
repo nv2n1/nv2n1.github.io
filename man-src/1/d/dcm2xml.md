@@ -36,33 +36,33 @@ xmlfile-out  XML output filename (default: stdout)
     print debug information &#8211; ll&#8211; log &#8211; level[l] evel:string<br/>
                                                        constant(fatal, error, warn, info, debug, trace)<br/>
          use level l for the logger<br/>
-  -lc  &#8211;log-config  [f]ilename: string<br/>
+  -lc  --log-config  [f]ilename: string<br/>
          use config file f for the logger</p>
 <h3>input options</h3>
 <p>input file format:<br/>
-  +f   &#8211;read-file<br/>
+  +f   --read-file<br/>
          read file format or data set (default)<br/>
-  +fo  &#8211;read-file-only<br/>
+  +fo  --read-file-only<br/>
          read file format only<br/>
-  -f   &#8211;read-dataset<br/>
+  -f   --read-dataset<br/>
          read data set without file meta information<br/>
 input transfer syntax:<br/>
-  -t=  &#8211;read-xfer-auto<br/>
+  -t=  --read-xfer-auto<br/>
          use TS recognition (default)<br/>
-  -td  &#8211;read-xfer-detect<br/>
+  -td  --read-xfer-detect<br/>
          ignore TS specified in the file meta header<br/>
-  -te  &#8211;read-xfer-little<br/>
+  -te  --read-xfer-little<br/>
          read with explicit VR little endian TS<br/>
-  -tb  &#8211;read-xfer-big<br/>
+  -tb  --read-xfer-big<br/>
          read with explicit VR big endian TS<br/>
-  -ti  &#8211;read-xfer-implicit<br/>
+  -ti  --read-xfer-implicit<br/>
          read with implicit VR little endian TS<br/>
 long tag values:<br/>
-  +M   &#8211;load-all<br/>
+  +M   --load-all<br/>
          load very long tag values (e.g. pixel data)<br/>
-  -M   &#8211;load-short<br/>
+  -M   --load-short<br/>
          do not load very long values (default)<br/>
-  +R   &#8211;max-read-length  [k]bytes: integer (4..4194302, default: 4)<br/>
+  +R   --max-read-length  [k]bytes: integer (4..4194302, default: 4)<br/>
          set threshold for long values to k kbytes</p>
 <h3>processing options</h3>
 <p>character set : +Cr&#8211; charset &#8211; require require declaration of extended charset(default) + Ca&#8211; charset &#8211; assume[c] harset : string constant(latin &#8211; 1 to &#8211; 5, cyrillic, arabic, greek, hebrew)<br/>

@@ -18,13 +18,13 @@ description: "flickcurl – call Flickr API"
 <h2>OPTIONS</h2>
 <p> These programs follow the usual GNU command line syntax, with long options starting with two dashes (`-&#8216;). A summary of options is included below.</p>
 <dl>
-<dt><code>-a </code><i>FROB</i>, &#8211;auth <i>FROB</i></dt>
+<dt><code>-a </code><i>FROB</i>, --auth <i>FROB</i></dt>
 <dd> Authenticate with a <i>FROB</i> and update the authentication file. The program will exit after updating the file.</dd>
-<dt><code>-d </code><i>DELAY</i>, &#8211;delay <i>DELAY</i></dt>
+<dt><code>-d </code><i>DELAY</i>, --delay <i>DELAY</i></dt>
 <dd> Set delay between requests to <i>DELAY</i> milliseconds.</dd>
 <dt><code>-h, --help</code></dt>
 <dd> Show summary of options and exit.</dd>
-<dt><code>-o </code><i>FILE</i>, &#8211;output <i>FILE</i></dt>
+<dt><code>-o </code><i>FILE</i>, --output <i>FILE</i></dt>
 <dd> Write the results of format feed API calls to <i>FILE</i></dd>
 <dt><code>-q, --quiet</code></dt>
 <dd> Display less information while the program runs.</dd>

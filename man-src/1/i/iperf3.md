@@ -63,11 +63,11 @@ description: "iperf3 – perform network throughput tests"
 <dt><code>-u</code>, <code>--udp</code></dt>
 <dd> use UDP rather than TCP</dd>
 <dt><code>-b</code>, <code>--bandwidth</code> <i>n</i>[KM]</dt>
-<dd> set target bandwidth to <i>n</i> bits/sec (default 1 Mbit/sec for UDP, unlimited for TCP). If there are multiple streams (-P flag), the bandwidth limit is applied separately to each stream. You can also add a &#8216;/&#8217; and a number to the bandwidth specifier. This is called &quot;burst mode&quot;. It will send the given number of packets without pausing, even if that temporarily exceeds the specified bandwidth limit. Setting the target bandwidth to 0 will disable bandwidth limits (particularly useful for UDP tests). This bandwidth limit is implemented internally inside iperf3, and is available on all platforms. Compare with the &#8211;fq-rate flag.</dd>
+<dd> set target bandwidth to <i>n</i> bits/sec (default 1 Mbit/sec for UDP, unlimited for TCP). If there are multiple streams (-P flag), the bandwidth limit is applied separately to each stream. You can also add a &#8216;/&#8217; and a number to the bandwidth specifier. This is called &quot;burst mode&quot;. It will send the given number of packets without pausing, even if that temporarily exceeds the specified bandwidth limit. Setting the target bandwidth to 0 will disable bandwidth limits (particularly useful for UDP tests). This bandwidth limit is implemented internally inside iperf3, and is available on all platforms. Compare with the --fq-rate flag.</dd>
 <dt><code>--fq-rate</code> <i>n</i>[KM]</dt>
 <dd> Set a rate to be used with fair-queueing based socket-level pacing, in bits per second. This pacing (if specified) will be in addition to any pacing due to iperf3&#8217;s internal bandwidth pacing (-b flag), and both can be specified for the same test. Only available on platforms supporting the SO_MAX_PACING_RATE socket option (currently only Linux). The default is no fair-queueing based pacing.</dd>
 <dt><code>--no-fq-socket-pacing</code></dt>
-<dd> This option is deprecated and will be removed. It is equivalent to specifying &#8211;fq-rate=0.</dd>
+<dd> This option is deprecated and will be removed. It is equivalent to specifying --fq-rate=0.</dd>
 <dt><code>-t</code>, <code>--time</code> <i>n</i></dt>
 <dd> time in seconds to transmit for (default 10 secs)</dd>
 <dt><code>-n</code>, <code>--bytes</code> <i>n</i>[KM]</dt>

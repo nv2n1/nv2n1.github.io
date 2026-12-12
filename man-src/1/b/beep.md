@@ -12,9 +12,9 @@ description: "beep – beep the pc speaker any number of ways"
 <h2>SYNOPSIS</h2>
 <p> <code>beep</code> [-f N] [-l N] [-r N] [-d N] [-D N] [-s] [-c]</p>
 <dl>
-<dt> <code>beep</code> [ OPTIONS ] [-n] [&#8211;new] [ OPTIONS ]</dt>
-<dt> <code>beep</code> [-h] [&#8211;help]</dt>
-<dt> <code>beep</code> [-v] [-V] [&#8211;version]</dt></dl>
+<dt> <code>beep</code> [ OPTIONS ] [-n] [--new] [ OPTIONS ]</dt>
+<dt> <code>beep</code> [-h] [--help]</dt>
+<dt> <code>beep</code> [-v] [-V] [--version]</dt></dl>
 <h2>DESCRIPTION</h2>
 <p> <code>beep</code> allows the user to control the pc-speaker with precision, allowing different sounds to indicate different events. While it can be run quite happily on the command line, it&#8217;s intended place of residence is within shell/perl scripts, notifying the user when something interesting occurs. Of course, it has no notion of what&#8217;s interesting, but it&#8217;s real good at that notifying part. </p>
 <dd>All options have default values, meaning that just typing &#8216;<code>beep</code>&#8216; will work. If an option is specified more than once on the command line, subsequent options override their predecessors. So &#8216;<code>beep</code> -f 200 -f 300&#8242; will beep at 300Hz.</dd>
@@ -54,7 +54,7 @@ description: "beep – beep the pc speaker any number of ways"
 <p> cat file | <code>beep</code> -c -f 400 -D 50 -l 10 </p>
 </dd><dt>A highly contrived example of -n/&#8211;new usage</dt>
 <dd>
-<p> <code>beep</code> -f 1000 -r 2 -n -r 5 -l 10 &#8211;new </p>
+<p> <code>beep</code> -f 1000 -r 2 -n -r 5 -l 10 --new </p>
 <p> will produce first two 1000Hz beeps, then 5 beeps at the default tone, but only 10ms long each, followed by a third beep using all the default settings (since none are specified).</dd></dl>
 <h2>IOCTL WACKINESS</h2>
 <p> Some users will encounter a situation where beep dies with a complaint from ioctl(). The reason for this, as Peter Tirsek was nice enough to point out to me, stems from how the kernel handles beep&#8217;s attempt to poke at (for non-programmers: ioctl is a sort of catch-all function that lets you poke at things that have no other predefined poking-at mechanism) the tty, which is how it beeps. The short story is, the kernel checks that either: </p>

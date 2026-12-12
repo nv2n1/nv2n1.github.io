@@ -44,7 +44,7 @@ description: "ipmidetect – list detected and/or undetected IPMI interfaces in 
  foo[0-3] instead of foo0,foo1,foo2,foo3</pre>
 <p>As a reminder to the reader, some shells will interpret brackets ([ and ]) for pattern matching. Depending on your shell, it may be necessary to enclose ranged lists within quotes.</p>
 <h2>Diagnostics</h2>
-<p>The exit value of <code>ipmidetect</code> depends on the options performed on the command line. If the default output is used, the exit value will be 0 if the command succeeds without error. If the &#8211;detected option is used and no undetected nodes have been discovered, the exit value will be 0. If undetected nodes are found, the exit value will be 1. If the &#8211;undetected option is used and no detected nodes have been discovered, the exit value will be 0. If detected nodes are found, the exit value will be 1. On errors, the exit value will be 2.</p>
+<p>The exit value of <code>ipmidetect</code> depends on the options performed on the command line. If the default output is used, the exit value will be 0 if the command succeeds without error. If the --detected option is used and no undetected nodes have been discovered, the exit value will be 0. If undetected nodes are found, the exit value will be 1. If the --undetected option is used and no detected nodes have been discovered, the exit value will be 0. If detected nodes are found, the exit value will be 1. On errors, the exit value will be 2.</p>
 <h2>Reporting Bugs</h2>
 <p>Report bugs to &lt;freeipmi-users [at] gnu.org&gt; or &lt;freeipmi-devel [at] gnu.org&gt;.</p>
 <h2>Copyright</h2>

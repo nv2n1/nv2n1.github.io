@@ -29,7 +29,7 @@ description: "basic_db_auth - Database auth helper for Squid"
 <dt><code>--passwdcol</code></dt>
 <dd>Password column. Default &#8220;password&#8221;.</dd>
 <dt><code>--cond</code></dt>
-<dd>Condition, defaults to enabled=1. Specify 1 or &quot;&quot; for no condition If you use &#8211;joomla flag, this condition will be changed to block=0</dd>
+<dd>Condition, defaults to enabled=1. Specify 1 or &quot;&quot; for no condition If you use --joomla flag, this condition will be changed to block=0</dd>
 <dt><code>--plaintext</code></dt>
 <dd>Database contains plain-text passwords</dd>
 <dt><code>--md5</code></dt>

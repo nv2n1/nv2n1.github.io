@@ -10,21 +10,21 @@ description: "snapraid – SnapRAID Backup For Disk Arrays"
 
 <p> snapraid &#8211; SnapRAID Backup For Disk Arrays</p>
 <h2>SYNOPSIS</h2>
-<p> snapraid [-c, &#8211;conf CONFIG] </p>
-<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>[-f, &#8211;filter PATTERN] [-d, &#8211;filter-disk NAME]</p>
-<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>[-m, &#8211;filter-missing] [-e, &#8211;filter-error]</p>
-<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>[-a, &#8211;audit-only] [-h, &#8211;pre-hash] [-i, &#8211;import DIR]</p>
-<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>[-p, &#8211;plan PERC|bad|new|full]</p>
-<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>[-o, &#8211;older-than DAYS] [-l, &#8211;log FILE]</p>
-<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>[-Z, &#8211;force-zero] [-E, &#8211;force-empty]</p>
-<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>[-U, &#8211;force-uuid] [-D, &#8211;force-device]</p>
-<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>[-N, &#8211;force-nocopy] [-F, &#8211;force-full]</p>
-<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>[-S, &#8211;start BLKSTART] [-B, &#8211;count BLKCOUNT]</p>
-<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>[-L, &#8211;error-limit NUMBER]</p>
-<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>[-v, &#8211;verbose] [-q, &#8211;quiet]</p>
+<p> snapraid [-c, --conf CONFIG] </p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>[-f, --filter PATTERN] [-d, --filter-disk NAME]</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>[-m, --filter-missing] [-e, --filter-error]</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>[-a, --audit-only] [-h, --pre-hash] [-i, --import DIR]</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>[-p, --plan PERC|bad|new|full]</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>[-o, --older-than DAYS] [-l, --log FILE]</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>[-Z, --force-zero] [-E, --force-empty]</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>[-U, --force-uuid] [-D, --force-device]</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>[-N, --force-nocopy] [-F, --force-full]</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>[-S, --start BLKSTART] [-B, --count BLKCOUNT]</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>[-L, --error-limit NUMBER]</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>[-v, --verbose] [-q, --quiet]</p>
 <p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>status|smart|up|down|diff|sync|scrub|fix|check|list|dup</p>
 <p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>|up|down|pool|devices|touch|rehash</p>
-<p> snapraid [-V, &#8211;version] [-H, &#8211;help] [-C, &#8211;gen-conf CONTENT] </p>
+<p> snapraid [-V, --version] [-H, --help] [-C, --gen-conf CONTENT] </p>
 <h2>DESCRIPTION</h2>
 <p> SnapRAID is a backup program for disk arrays. It stores parity information of your data and it recovers from up to six disk failures. </p>
 <p> SnapRAID is mainly targeted for a home media center, with a lot of big files that rarely change. </p>
@@ -118,7 +118,7 @@ description: "snapraid – SnapRAID Backup For Disk Arrays"
 <dd> snapraid scrub </dd>
 </dl>
 <p> This command verifies the data in your array comparing it with the hash computed in the &quot;sync&quot; command. </p>
-<p> Every run of the command checks about the 8% of the array, but not data already scrubbed in the previous 10 days. You can use the -p, &#8211;plan option to specify a different amount, and the -o, &#8211;older-than option to specify a different age in days. For example, to check 5% of the array older than 20 days use: </p>
+<p> Every run of the command checks about the 8% of the array, but not data already scrubbed in the previous 10 days. You can use the -p, --plan option to specify a different amount, and the -o, --older-than option to specify a different age in days. For example, to check 5% of the array older than 20 days use: </p>
 <dl>
 <dd> snapraid -p 5 -o 20 scrub </dd>
 </dl>
@@ -126,7 +126,7 @@ description: "snapraid – SnapRAID Backup For Disk Arrays"
 <dl>
 <dd> snapraid status </dd>
 </dl>
-<p> To fix them, you can use the &quot;fix&quot; command filtering for bad blocks with the -e, &#8211;filter-error options: </p>
+<p> To fix them, you can use the &quot;fix&quot; command filtering for bad blocks with the -e, --filter-error options: </p>
 <dl>
 <dd> snapraid -e fix </dd>
 </dl>
@@ -187,7 +187,7 @@ description: "snapraid – SnapRAID Backup For Disk Arrays"
 <dd> fsutil behavior set SymlinkEvaluation L2L:1 R2R:1 L2R:1 R2L:1 </dd>
 </dl>
 <h3>Undeleting</h3>
-<p> SnapRAID is more like a backup program than a RAID system, and it can be used to restore or undelete files to their previous state using the -f, &#8211;filter option : </p>
+<p> SnapRAID is more like a backup program than a RAID system, and it can be used to restore or undelete files to their previous state using the -f, --filter option : </p>
 <dl>
 <dd> snapraid fix -f FILE </dd>
 </dl>
@@ -195,7 +195,7 @@ description: "snapraid – SnapRAID Backup For Disk Arrays"
 <dl>
 <dd> snapraid fix -f DIR/ </dd>
 </dl>
-<p> You can also use it to recover only accidentally deleted files inside a directory using the -m, &#8211;filter-missing option, that restores only missing files, leaving untouched all the others. </p>
+<p> You can also use it to recover only accidentally deleted files inside a directory using the -m, --filter-missing option, that restores only missing files, leaving untouched all the others. </p>
 <dl>
 <dd> snapraid fix -m -f DIR/ </dd>
 </dl>
@@ -230,7 +230,7 @@ description: "snapraid – SnapRAID Backup For Disk Arrays"
 <p> Now you have recovered all the recoverable. If some file is partially or totally unrecoverable, it will be renamed adding the &quot;.unrecoverable&quot; extension. </p>
 <p> You can get a detailed list of all the unrecoverable blocks in the fix.log file checking all the lines starting with &quot;unrecoverable:&quot; </p>
 <p> If you are not satisfied of the recovering, you can retry it as many time you wish. </p>
-<p> For example, if you have removed files from the array after the last &quot;sync&quot;, this may result in some other files not recovered. In this case, you can retry the &quot;fix&quot; using the -i, &#8211;import option, specifying where these files are now, to include them again in the recovering process. </p>
+<p> For example, if you have removed files from the array after the last &quot;sync&quot;, this may result in some other files not recovered. In this case, you can retry the &quot;fix&quot; using the -i, --import option, specifying where these files are now, to include them again in the recovering process. </p>
 <p> If you are satisfied of the recovering, you can now proceed further, but take care that after syncing you cannot retry the &quot;fix&quot; command anymore!</p>
 <h3>STEP 3 -&gt; Check</h3>
 <p> As paranoid check, you can now run a &quot;check&quot; command to ensure that everything is OK on the recovered disk. </p>
@@ -285,18 +285,18 @@ description: "snapraid – SnapRAID Backup For Disk Arrays"
 <dt> <i>selferr</i></dt>
 <dd>The device self-test log contains errors.</dd></dl>
 </dl>
-<p> If the -v, &#8211;verbose option is specified a deeper statistical analysis is provided. This analysis can help you to decide if you need more or less parity. </p>
+<p> If the -v, --verbose option is specified a deeper statistical analysis is provided. This analysis can help you to decide if you need more or less parity. </p>
 <p> This command uses the &quot;smartctl&quot; tool, and it&#8217;s equivalent to run &quot;smartctl -a&quot; on all the devices. </p>
 <p> If your devices are not auto-detected correctly, you can configure a custom command using the &quot;smartctl&quot; option in the configuration file. </p>
 <p> Nothing is modified.</p>
 <h3>up</h3>
 <p> Spins up all the disks of the array. </p>
-<p> You can spin-up only some specific disks using the -d, &#8211;filter-disk option. </p>
+<p> You can spin-up only some specific disks using the -d, --filter-disk option. </p>
 <p> Nothing is modified.</p>
 <h3>down</h3>
 <p> Spins down all the disks of the array. </p>
 <p> This command uses the &quot;smartctl&quot; tool, and it&#8217;s equivalent to run &quot;smartctl -s standby,now&quot; on all the devices. </p>
-<p> You can spin-down only some specific disks using the -d, &#8211;filter-disk option. </p>
+<p> You can spin-down only some specific disks using the -d, --filter-disk option. </p>
 <p> Nothing is modified.</p>
 <h3>diff</h3>
 <p> Lists all the files modified from the last &quot;sync&quot; that need to have their parity data recomputed. </p>
@@ -330,8 +330,8 @@ description: "snapraid – SnapRAID Backup For Disk Arrays"
 <h3>scrub</h3>
 <p> Scrubs the array, checking for silent or input/output errors in data and parity disks. </p>
 <p> For each command invocation, about the 8% of the array is checked, but nothing that was already scrubbed in the last 10 days. This means that scrubbing once a week, every bit of data is checked at least one time every three months. </p>
-<p> You can define a different scrub plan or amount using the -p, &#8211;plan option that takes as argument: bad &#8211; Scrub blocks marked bad. new &#8211; Scrub just synced blocks not yet scrubbed. full &#8211; Scrub everything. 0-100 &#8211; Scrub the exact percentage of blocks. </p>
-<p> If you specify a percentage amount, you can also use the -o, &#8211;older-than option to define how old the block should be. The oldest blocks are scrubbed first ensuring an optimal check. If instead you want to scrub the just synced blocks, not yet scrubbed, you should use the &quot;-p new&quot; option. </p>
+<p> You can define a different scrub plan or amount using the -p, --plan option that takes as argument: bad &#8211; Scrub blocks marked bad. new &#8211; Scrub just synced blocks not yet scrubbed. full &#8211; Scrub everything. 0-100 &#8211; Scrub the exact percentage of blocks. </p>
+<p> If you specify a percentage amount, you can also use the -o, --older-than option to define how old the block should be. The oldest blocks are scrubbed first ensuring an optimal check. If instead you want to scrub the just synced blocks, not yet scrubbed, you should use the &quot;-p new&quot; option. </p>
 <p> To get the details of the scrub status use the &quot;status&quot; command. </p>
 <p> For any silent or input/output error found the corresponding blocks are marked as bad in the &quot;content&quot; file. These bad blocks are listed in &quot;status&quot;, and can be fixed with &quot;fix -e&quot;. After the fix, at the next scrub they will be rechecked, and if found corrected, the bad mark will be removed. To scrub only the bad blocks, you can use the &quot;scrub -p bad&quot; command. </p>
 <p> It&#8217;s recommended to run &quot;scrub&quot; only on a synced array, to avoid to have reported error caused by unsynced data. These errors are recognized as not being silent errors, and the blocks are not marked as bad, but such errors are reported in the output of the command. </p>
@@ -342,16 +342,16 @@ description: "snapraid – SnapRAID Backup For Disk Arrays"
 <p> All the files and the parity data are compared with the snapshot state saved in the last &quot;sync&quot;. If a difference is found, it&#8217;s reverted to the stored snapshot. </p>
 <p> The &quot;fix&quot; command doesn&#8217;t differentiate between errors and intentional modifications. It unconditionally reverts the file state at the last &quot;sync&quot;. </p>
 <p> If no other option is specified the full array is processed. Use the filter options to select a subset of files or disks to operate on. </p>
-<p> To only fix the blocks marked bad during &quot;sync&quot; and &quot;scrub&quot;, use the -e, &#8211;filter-error option. As difference from other filter options, with this one the fixes are applied only to files that are not modified from the the latest &quot;sync&quot;. </p>
+<p> To only fix the blocks marked bad during &quot;sync&quot; and &quot;scrub&quot;, use the -e, --filter-error option. As difference from other filter options, with this one the fixes are applied only to files that are not modified from the the latest &quot;sync&quot;. </p>
 <p> All the files that cannot be fixed are renamed adding the &quot;.unrecoverable&quot; extension. </p>
-<p> Before fixing, the full array is scanned to find any moved file, after the last &quot;sync&quot; operation. These files are identified by their time-stamp, ignoring their name and directory, and are used in the recovering process if necessary. If you moved some of them outside the array, you can use the -i, &#8211;import option to specify additional directories to scan. </p>
+<p> Before fixing, the full array is scanned to find any moved file, after the last &quot;sync&quot; operation. These files are identified by their time-stamp, ignoring their name and directory, and are used in the recovering process if necessary. If you moved some of them outside the array, you can use the -i, --import option to specify additional directories to scan. </p>
 <p> Files are identified only by path, and not by inode. </p>
 <p> The &quot;content&quot; file is NOT modified. The &quot;parity&quot; files are modified if necessary. The files in the array are modified if necessary.</p>
 <h3>check</h3>
 <p> Verify all the files and the parity data. </p>
 <p> It works like &quot;fix&quot;, but it only simulates a recovery and no change is written in the array. </p>
 <p> This command is mostly intended for manual verifications, like after a recovery process or in other special conditions. For periodic and scheduled checks uses &quot;scrub&quot;. </p>
-<p> If you use the -a, &#8211;audit-only option, only the file data is checked, and the parity data is ignored for a faster run. </p>
+<p> If you use the -a, --audit-only option, only the file data is checked, and the parity data is ignored for a faster run. </p>
 <p> Files are identified only by path, and not by inode. </p>
 <p> Nothing is modified.</p>
 <h3>list</h3>
@@ -397,9 +397,9 @@ description: "snapraid – SnapRAID Backup For Disk Arrays"
 <dt><code>-f, --filter PATTERN</code></dt>
 <dd> Filters the files to process in &quot;check&quot; and &quot;fix&quot;. Only the files matching the entered pattern are processed. This option can be used many times. See the PATTERN section for more details in the pattern specifications. In Unix, ensure to quote globbing chars if used. This option can be used only with &quot;check&quot; and &quot;fix&quot;. Note that it cannot be used with &quot;sync&quot; and &quot;scrub&quot;, because they always process the whole array.</dd>
 <dt><code>-d, --filter-disk NAME</code></dt>
-<dd> Filters the disks to process in &quot;check&quot;, &quot;fix&quot;, &quot;up&quot; and &quot;down&quot;. You must specify a disk name as named in the configuration file. You can also specify parity disks with the names: &quot;parity&quot;, &quot;2-parity&quot;, &quot;3-parity&quot;, &#8230; to limit the operations a specific parity disk. If you combine more &#8211;filter, &#8211;filter-disk and &#8211;filter-missing options, only files matching all the set of filters are selected. This option can be used many times. This option can be used only with &quot;check&quot;, &quot;fix&quot;, &quot;up&quot; and &quot;down&quot;. Note that it cannot be used with &quot;sync&quot; and &quot;scrub&quot;, because they always process the whole array.</dd>
+<dd> Filters the disks to process in &quot;check&quot;, &quot;fix&quot;, &quot;up&quot; and &quot;down&quot;. You must specify a disk name as named in the configuration file. You can also specify parity disks with the names: &quot;parity&quot;, &quot;2-parity&quot;, &quot;3-parity&quot;, &#8230; to limit the operations a specific parity disk. If you combine more --filter, --filter-disk and --filter-missing options, only files matching all the set of filters are selected. This option can be used many times. This option can be used only with &quot;check&quot;, &quot;fix&quot;, &quot;up&quot; and &quot;down&quot;. Note that it cannot be used with &quot;sync&quot; and &quot;scrub&quot;, because they always process the whole array.</dd>
 <dt><code>-m, --filter-missing</code></dt>
-<dd> Filters the files to process in &quot;check&quot; and &quot;fix&quot;. Only the files missing/deleted from the array are processed. When used with &quot;fix&quot;, this is a kind of &quot;undelete&quot; command. If you combine more &#8211;filter, &#8211;filter-disk and &#8211;filter-missing options, only files matching all the set of filters are selected. This option can be used only with &quot;check&quot; and &quot;fix&quot;. Note that it cannot be used with &quot;sync&quot; and &quot;scrub&quot;, because they always process the whole array.</dd>
+<dd> Filters the files to process in &quot;check&quot; and &quot;fix&quot;. Only the files missing/deleted from the array are processed. When used with &quot;fix&quot;, this is a kind of &quot;undelete&quot; command. If you combine more --filter, --filter-disk and --filter-missing options, only files matching all the set of filters are selected. This option can be used only with &quot;check&quot; and &quot;fix&quot;. Note that it cannot be used with &quot;sync&quot; and &quot;scrub&quot;, because they always process the whole array.</dd>
 <dt><code>-e, --filter-error</code></dt>
 <dd> Filters the blocks to process in &quot;check&quot; and &quot;fix&quot;. It processes only the blocks marked with silent or input/output errors during &quot;sync&quot; and &quot;scrub&quot;, and listed in &quot;status&quot;. This option can be used only with &quot;check&quot; and &quot;fix&quot;.</dd>
 <dt><code>-p, --plan PERC|bad|new|full</code></dt>
@@ -425,7 +425,7 @@ description: "snapraid – SnapRAID Backup For Disk Arrays"
 <dt><code>-F, --force-full</code></dt>
 <dd> In &quot;sync&quot; forces a full rebuild of the parity. This option can be used when you reverted back to an old content file, but using a more recent parity data. Instead of recomputing the parity from scratch, this allows to reuse the hashes present in the content file to validate data, and to maintain data protection during the &quot;sync&quot; process using the old content file and the parity data you have. This option can be used only with &quot;sync&quot;.</dd>
 <dt><code>-l, --log FILE</code></dt>
-<dd> Write a detailed log in the specified file. If this option is not specified, unexpected errors are printed on the screen, likely resulting in too much output in case of many errors. When -l, &#8211;log is specified, on the screen, go only fatal errors that makes SnapRAID to stop progress. If the path starts with &#8216;&gt;&gt;&#8217; the file is opened in append mode. Occurrences of &#8216;%D&#8217; and &#8216;%T&#8217; in the name are replaced with the date and time in the format YYYYMMDD and HHMMSS. Note that in Windows batch files, you&#8217;ll have to double the &#8216;%&#8217; char, like result-%%D.log. And to use &#8216;&gt;&gt;&#8217; you&#8217;ll have to enclose the name in &quot;, like &quot;&gt;&gt;result.log&quot;. To output the log to standard output or standard error, you can use respectively &quot;&gt;&amp;1&quot; and &quot;&gt;&amp;2&quot;.</dd>
+<dd> Write a detailed log in the specified file. If this option is not specified, unexpected errors are printed on the screen, likely resulting in too much output in case of many errors. When -l, --log is specified, on the screen, go only fatal errors that makes SnapRAID to stop progress. If the path starts with &#8216;&gt;&gt;&#8217; the file is opened in append mode. Occurrences of &#8216;%D&#8217; and &#8216;%T&#8217; in the name are replaced with the date and time in the format YYYYMMDD and HHMMSS. Note that in Windows batch files, you&#8217;ll have to double the &#8216;%&#8217; char, like result-%%D.log. And to use &#8216;&gt;&gt;&#8217; you&#8217;ll have to enclose the name in &quot;, like &quot;&gt;&gt;result.log&quot;. To output the log to standard output or standard error, you can use respectively &quot;&gt;&amp;1&quot; and &quot;&gt;&amp;2&quot;.</dd>
 <dt><code>-L, --error-limit</code></dt>
 <dd> Sets a new error limit before stopping execution. By default SnapRAID stops if it encounters more than 100 Input/Output errors, meaning that likely a disk is going to die. This options affects &quot;sync&quot; and &quot;scrub&quot;, that are allowed to continue after the first bunch of disk errors, to try to complete at most their operations. Instead, &quot;check&quot; and &quot;fix&quot; always stop at the first error.</dd>
 <dt><code>-S, --start BLKSTART</code></dt>

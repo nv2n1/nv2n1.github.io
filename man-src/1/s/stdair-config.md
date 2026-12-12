@@ -10,7 +10,7 @@ description: "stdair-config – Configuration Script for the C++ Standard Airlin
 
 <p> stdair-config &#8211; Configuration Script for the C++ Standard Airline IT Object Library</p>
 <h2>SYNOPSIS</h2>
-<p> <code>stdair-config</code> [&#8211;prefix] [&#8211;version] [&#8211;libs] [&#8211;cflags]</p>
+<p> <code>stdair-config</code> [--prefix] [--version] [--libs] [--cflags]</p>
 <h2>DESCRIPTION</h2>
 <p> <i>stdair-config</i> is a tool that is used by configure to determine the compiler and linker flags that should be used to compile and link programs that use <i>StdAir</i>. It is also used internally by the .m4 macros, that are included with <i>StdAir</i>, for GNU autoconf.</p>
 <h2>OPTIONS</h2>

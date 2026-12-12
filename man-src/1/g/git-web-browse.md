@@ -49,18 +49,18 @@ description: "git-web–browse – Git helper script to launch a web browser"
 <dd>&bull; xdg-open</dd></dl>
 <p> Custom commands may also be specified.</p>
 <h2>Options</h2>
-<p>-b &lt;browser&gt;, &#8211;browser=&lt;browser&gt;</p>
+<p>-b &lt;browser&gt;, --browser=&lt;browser&gt;</p>
 <dl>
 <dd>Use the specified browser. It must be in the list of supported browsers.</dd></dl>
-<p> -t &lt;browser&gt;, &#8211;tool=&lt;browser&gt;</p>
+<p> -t &lt;browser&gt;, --tool=&lt;browser&gt;</p>
 <dl>
 <dd>Same as above.</dd></dl>
-<p> -c &lt;conf.var&gt;, &#8211;config=&lt;conf.var&gt;</p>
+<p> -c &lt;conf.var&gt;, --config=&lt;conf.var&gt;</p>
 <dl>
 <dd>CONF.VAR is looked up in the Git config files. If it&#8217;s set, then its value specifies the browser that should be used.</dd></dl>
 <h2>Configuration Variables</h2>
 <h3>CONF.VAR (from -c option) and web.browser</h3>
-<p>The web browser can be specified using a configuration variable passed with the -c (or &#8211;config) command-line option, or the <code>web.browser</code> configuration variable if the former is not used.</p>
+<p>The web browser can be specified using a configuration variable passed with the -c (or --config) command-line option, or the <code>web.browser</code> configuration variable if the former is not used.</p>
 <h3>browser.&lt;tool&gt;.path</h3>
 <p>You can explicitly provide a full path to your preferred browser by setting the configuration variable <code>browser.&lt;tool&gt;.path</code>. For example, you can configure the absolute path to firefox by setting <i>browser.firefox.path</i>. Otherwise, <i>git web&#8211;browse</i> assumes the tool is available in PATH.</p>
 <h3>browser.&lt;tool&gt;.cmd</h3>
@@ -76,7 +76,7 @@ description: "git-web–browse – Git helper script to launch a web browser"
  [browser &quot;konq&quot;]
  cmd = A_PATH_TO/konqueror</pre>
 </dd></dl>
-<h3>Note about git-config &#8211;global</h3>
+<h3>Note about git-config --global</h3>
 <p>Note that these configuration variables should probably be set using the <code>--global</code> flag, for example like this: </p>
 <dl>
 <dd>

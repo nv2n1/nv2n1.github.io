@@ -36,9 +36,9 @@ description: "createrepo – Create repomd (xml-rpm-metadata) repository"
 <dt><code>--update</code></dt>
 <dd>If metadata already exists in the outputdir and an rpm is unchanged (based on file size and mtime) since the metadata was generated, reuse the existing metadata rather than recalculating it. In the case of a large repository with only a few new or modified rpms this can significantly reduce I/O and processing time. </dd>
 <dt><code>--skip-stat</code></dt>
-<dd>skip the stat() call on a &#8211;update, assumes if the filename is the same then the file is still the same (only use this if you&#8217;re fairly trusting or gullible). </dd>
+<dd>skip the stat() call on a --update, assumes if the filename is the same then the file is still the same (only use this if you&#8217;re fairly trusting or gullible). </dd>
 <dt><code>-C --checkts</code></dt>
-<dd>Don&#8217;t generate repo metadata, if their timestamps are newer than its rpms. This option decreases the processing time drastically again, if you happen to run it on an unmodified repo, but it is (currently) mutual exclusive with the &#8211;split option. NOTE: This command will not notice when packages have been removed from repo. Use &#8211;update to handle that. </dd>
+<dd>Don&#8217;t generate repo metadata, if their timestamps are newer than its rpms. This option decreases the processing time drastically again, if you happen to run it on an unmodified repo, but it is (currently) mutual exclusive with the --split option. NOTE: This command will not notice when packages have been removed from repo. Use --update to handle that. </dd>
 <dt><code>--split</code></dt>
 <dd>Run in split media mode. Rather than pass a single directory, take a set of directories corresponding to different volumes in a media set. </dd>
 <dt><code>-p --pretty</code></dt>
@@ -64,7 +64,7 @@ description: "createrepo – Create repomd (xml-rpm-metadata) repository"
 <dt><code>--simple-md-filenames</code></dt>
 <dd>Do not include the file&#8217;s checksum in the metadata filename. </dd>
 <dt><code>--distro</code></dt>
-<dd>Specify distro tags. Can be specified more than once. Optional syntax specifying a cpeid(<a rel="nofollow" href="http://cpe.mitre.org/)">http://cpe.mitre.org/)</a> &#8211;distro=cpeid,distrotag</dd>
+<dd>Specify distro tags. Can be specified more than once. Optional syntax specifying a cpeid(<a rel="nofollow" href="http://cpe.mitre.org/)">http://cpe.mitre.org/)</a> --distro=cpeid,distrotag</dd>
 <dt><code>--content</code></dt>
 <dd>Specify keyword/tags about the content of the repository. Can be specified more than once.</dd>
 <dt><code>--repo</code></dt>
@@ -78,7 +78,7 @@ description: "createrepo – Create repomd (xml-rpm-metadata) repository"
 <dt><code>--num-deltas</code> int</dt>
 <dd>the number of older versions to make deltas against. Defaults to 1</dd>
 <dt><code>--read-pkgs-list</code> READ_PKGS_LIST</dt>
-<dd>output the paths to the pkgs actually read useful with &#8211;update</dd>
+<dd>output the paths to the pkgs actually read useful with --update</dd>
 <dt><code>--max-delta-rpm-size</code> MAX_DELTA_RPM_SIZE</dt>
 <dd>max size of an rpm that to run deltarpm against (in bytes)</dd>
 <dt><code>--workers</code> WORKERS</dt>

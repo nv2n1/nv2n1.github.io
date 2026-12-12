@@ -159,7 +159,7 @@ description: "python – an interpreted, interactive, object-oriented programmin
 <dt>PYTHONEXECUTABLE</dt>
 <dd>If this environment variable is set, <i>sys.argv[0]</i> will be set to its value instead of the value got through the C runtime. Only works on Mac OS X.</dd>
 <dt>PYTHONUSERBASE</dt>
-<dd>Defines the user base directory, which is used to compute the path of the user <i>site-packages</i> directory and Distutils installation paths for <i>python setup.py install &#8211;user</i>.</dd>
+<dd>Defines the user base directory, which is used to compute the path of the user <i>site-packages</i> directory and Distutils installation paths for <i>python setup.py install --user</i>.</dd>
 <dt>PYTHONPROFILEIMPORTTIME</dt>
 <dd>If this environment variable is set to a non-empty string, Python will show how long each import takes. This is exactly equivalent to setting <code>-X importtime</code> on the command line.</dd>
 <dt>PYTHONBREAKPOINT</dt>

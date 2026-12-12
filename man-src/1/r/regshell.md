@@ -11,17 +11,17 @@ description: "regshell – Windows registry file browser using readline"
 <p> regshell &#8211; Windows registry file browser using readline </p>
 <h2>SYNOPSIS</h2>
 <dl>
-<dt> <code>regshell</code> [&#8211;help] [&#8211;backend=BACKEND] [&#8211;credentials=CREDENTIALS] [location]</dt></dl>
+<dt> <code>regshell</code> [--help] [--backend=BACKEND] [--credentials=CREDENTIALS] [location]</dt></dl>
 <h2>DESCRIPTION</h2>
 <dd>regshell is a utility that lets you browse thru a Windows registry file as if you were using a regular unix shell to browse thru a file system.</dd>
 <h2>OPTIONS</h2>
-<p> &#8211;help</p>
+<p> --help</p>
 <dl>
 <dd> Show list of available options.</dd></dl>
-<p> &#8211;backend BACKEND</p>
+<p> --backend BACKEND</p>
 <dl>
 <dd> Name of backend to load. Possible values are: creg, regf, dir and rpc. The default is <i>dir</i>.</dd></dl>
-<p> &#8211;credentials=CREDENTIALS</p>
+<p> --credentials=CREDENTIALS</p>
 <dl>
 <dd> Credentials to use, if any. Password should be separated from user name by a percent sign.</dd></dl>
 <h2>COMMANDS</h2>

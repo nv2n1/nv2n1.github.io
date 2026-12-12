@@ -37,7 +37,7 @@ description: "twistd – run Twisted applications (TACs, TAPs)"
 <dt><code>-l</code>, <code>--logfile</code> <i>&lt;logfile&gt;</i></dt>
 <dd> Log to a specified file, &#8211; for stdout (default: twistd.log). The log file will be rotated on SIGUSR1.</dd>
 <dt><code>-l</code>, <code>--logger</code> <i>&lt;fully qualified python name&gt;</i></dt>
-<dd> A fully-qualified name to a log observer factory to use for the initial log observer. Takes precedence over &#8211;logfile and &#8211;syslog.</dd>
+<dd> A fully-qualified name to a log observer factory to use for the initial log observer. Takes precedence over --logfile and --syslog.</dd>
 <dt><code>--pidfile</code> <i>&lt;pidfile&gt;</i></dt>
 <dd> Save pid in specified file (default: twistd.pid).</dd>
 <dt><code>--chroot</code> <i>&lt;directory&gt;</i></dt>

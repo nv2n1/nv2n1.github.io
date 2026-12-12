@@ -8,7 +8,7 @@ url: "/docs/linux/man/1-x86_64-linux-gnu-gcc-nm-9/"
 description: "gcc-nm – a wrapper around nm adding the –plugin option"
 ---
 
-<p> gcc-nm &#8211; a wrapper around nm adding the &#8211;plugin option</p>
+<p> gcc-nm &#8211; a wrapper around nm adding the --plugin option</p>
 <h2>SYNOPSIS</h2>
 <p> gcc-nm [<code>OPTION</code>] &#8230; [<i></i><i>ARGS</i><i></i>&#8230;] </p>
 <h2>DESCRIPTION</h2>

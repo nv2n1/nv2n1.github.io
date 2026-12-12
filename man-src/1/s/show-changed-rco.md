@@ -22,13 +22,13 @@ description: "show-changed-rco – show changes in an RPM package"
 <dt><code>-c &lt;config file&gt;, --config=&lt;config file&gt;</code></dt>
 <dd> Use alternative config file (default is /etc/yum.conf). </dd>
 <dt><code>--repoid=&lt;repo&gt;</code></dt>
-<dd> Specify which repository to query. Using this option disables all repositories not explicitly enabled with &#8211;repoid option (can be used multiple times). By default repoquery uses whatever repositories are enabled in YUM configuration.</dd>
+<dd> Specify which repository to query. Using this option disables all repositories not explicitly enabled with --repoid option (can be used multiple times). By default repoquery uses whatever repositories are enabled in YUM configuration.</dd>
 <dt><code>--enablerepo=&lt;repo&gt;</code></dt>
 <dd> In addition to the default set, query the given additional repository, even if it is disabled in YUM configuration. Can be used multiple times.</dd>
 <dt><code>--disablerepo=&lt;repo&gt;</code></dt>
 <dd> Do not query the given repository, even if it is enabled in YUM configuration. Can be used multiple times.</dd>
 <dt><code>--repofrompath=&lt;repoid&gt;,&lt;path/url&gt;</code></dt>
-<dd> Specify a path or url to a repository (same path as in a baseurl) to add to the repositories for this query. This option can be used multiple times. If you want to view only the pkgs from this repository combine this with &#8211;repoid. The repoid for the repository is specified by &lt;repoid&gt;. </dd>
+<dd> Specify a path or url to a repository (same path as in a baseurl) to add to the repositories for this query. This option can be used multiple times. If you want to view only the pkgs from this repository combine this with --repoid. The repoid for the repository is specified by &lt;repoid&gt;. </dd>
 <dt><code>--old-packages=&lt;pkg&gt;</code></dt>
 <dd> Explicitly list the valid old packages to match the new packages against.</dd>
 <dt><code>--ignore-arch</code></dt>

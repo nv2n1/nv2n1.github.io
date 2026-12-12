@@ -72,7 +72,7 @@ description: "openconnect – Connect to Cisco AnyConnect VPN"
 <dt><code>--libproxy</code></dt>
 <dd>Use libproxy to configure proxy automatically (when built with libproxy support)</dd>
 <dt><code>--key-password-from-fsid</code></dt>
-<dd>Passphrase for certificate file is automatically generated from the <i>fsid</i> of the file system on which it is stored. The <i>fsid</i> is obtained from the <code><a href="/docs/linux/man/2-statvfs/">statvfs</a></code>(2) or <code><a href="/docs/linux/man/2-statfs/">statfs</a></code>(2) system call, depending on the operating system. On a Linux or similar system with GNU coreutils, the <i>fsid</i> used by this option should be equal to the output of the command: stat &#8211;file-system &#8211;printf=%i\n $CERTIFICATE It is not the same as the 128-bit UUID of the file system.</dd>
+<dd>Passphrase for certificate file is automatically generated from the <i>fsid</i> of the file system on which it is stored. The <i>fsid</i> is obtained from the <code><a href="/docs/linux/man/2-statvfs/">statvfs</a></code>(2) or <code><a href="/docs/linux/man/2-statfs/">statfs</a></code>(2) system call, depending on the operating system. On a Linux or similar system with GNU coreutils, the <i>fsid</i> used by this option should be equal to the output of the command: stat --file-system --printf=%i\n $CERTIFICATE It is not the same as the 128-bit UUID of the file system.</dd>
 <dt><code>-q,--quiet</code></dt>
 <dd>Less output</dd>
 <dt><code>-Q,--queue-len=LEN</code></dt>
@@ -143,13 +143,13 @@ description: "openconnect – Connect to Cisco AnyConnect VPN"
 <p> RSA SecurID secrets can be specified as an Android/iPhone URI or a raw numeric CTF string (with or without dashes). </p>
 <p> For Yubikey OATH the token secret specifies the name of the credential to be used. If not provided, the first OATH credential found on the device will be used. </p>
 <p> <i>FILENAME</i>, if specified, can contain any of the above strings. Or, it can contain a SecurID XML (SDTID) seed. </p>
-<p> If this option is omitted, and &#8211;token-mode is &quot;rsa&quot;, libstoken will try to use the software token seed saved in <code>~/.stokenrc</code> by the &quot;stoken import&quot; command.</p>
+<p> If this option is omitted, and --token-mode is &quot;rsa&quot;, libstoken will try to use the software token seed saved in <code>~/.stokenrc</code> by the &quot;stoken import&quot; command.</p>
 <dt><code>--reconnect-timeout</code></dt>
 <dd>Keep reconnect attempts until so much seconds are elapsed. The default timeout is 300 seconds, which means that openconnect can recover VPN connection after a temporary network down time of 300 seconds.</dd>
 <dt><code>--servercert=SHA1</code></dt>
 <dd>Accept server&#8217;s SSL certificate only if its fingerprint matches <i>SHA1</i>.</dd>
 <dt><code>--useragent=STRING</code></dt>
-<dd>Use <i>STRING</i> as &#8216;User-Agent:&#8217; field value in HTTP header. (e.g. &#8211;useragent &#8216;Cisco AnyConnect VPN Agent for Windows 2.2.0133&#8217;)</dd>
+<dd>Use <i>STRING</i> as &#8216;User-Agent:&#8217; field value in HTTP header. (e.g. --useragent &#8216;Cisco AnyConnect VPN Agent for Windows 2.2.0133&#8217;)</dd>
 <dt><code>--os=STRING</code></dt>
 <dd>OS type to report to gateway. Recognized values are: <code>linux</code>, <code>linux-64</code>, <code>win</code>, <code>mac-intel</code>, <code>android</code>, <code>apple-ios</code>. Reporting a different OS type may affect the dynamic access policy (DAP) applied to the VPN session. If the gateway requires CSD, it will also cause the corresponding CSD trojan binary to be downloaded, so you may need to use <code>--csd-wrapper</code> if this code is not executable on the local machine.</dd></dl>
 <h2>Signals</h2>

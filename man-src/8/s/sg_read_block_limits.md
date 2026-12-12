@@ -9,7 +9,7 @@ description: "sg_read_block_limits – send SCSI READ BLOCK LIMITS command"
 
 <p>sg_read_block_limits &#8211; send SCSI READ BLOCK LIMITS command</p>
 <h2>Synopsis</h2>
-<p><code>sg_read_block_limits</code> [<i>&#8211;help</i>] [<i>&#8211;hex</i>] [<i>&#8211;raw</i>] [<i>&#8211;verbose</i>] [<i>&#8211;version</i>] <i>DEVICE</i></p>
+<p><code>sg_read_block_limits</code> [<i>--help</i>] [<i>--hex</i>] [<i>--raw</i>] [<i>--verbose</i>] [<i>--version</i>] <i>DEVICE</i></p>
 <h2>Description</h2>
 <p>Send a SCSI READ BLOCK LIMITS command to <i>DEVICE</i> and outputs the response. This command is defined for tape (drives) and its description is found in the SSC documents at <a rel="nofollow" href="http://www.t10.org">http://www.t10.org</a> .</p>
 <h2>Options</h2>

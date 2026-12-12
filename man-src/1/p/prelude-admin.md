@@ -25,7 +25,7 @@ description: "prelude-admin – Manage agents accounts"
 &nbsp;&#8211; Registering to a remote&nbsp;&#8216;prelude-manager&#8217;: get a signed X509 certificate that will allow communication between agent and manager using the specified permissions.&nbsp; </p>
 <p> All these informations are stored in an agent profile. </p>
 <p> An agent profile is identified by its name. When an agent is started, it will load the profile of the same name as the program itself, that is, if your agent is named &quot;prelude-lml&quot;, the agent will load the profile named &quot;prelude-lml&quot;. </p>
-<p> The name of the profile can be overriden using the &#8216;&#8211;prelude &#8211;profile name_of_my_profile&#8217; command line option. It is possible to define the profile name so that you can have several instances of one agent running with different permissions, using different profiles. </p>
+<p> The name of the profile can be overriden using the &#8216;--prelude --profile name_of_my_profile&#8217; command line option. It is possible to define the profile name so that you can have several instances of one agent running with different permissions, using different profiles. </p>
 <p> Note that profiles are not specific to agents, but are used in all programs of the Prelude suite (agents, managers, etc). </p>
 <p> If you are not sure which permission your agent should get, just start it and default permissions will be displayed. </p>
 <h2>OPTIONS</h2>
@@ -33,7 +33,7 @@ description: "prelude-admin – Manage agents accounts"
 <p> If you start your agent without prior registration, a warning is displayed including the default profile name on how to register the agent. </p>
 <p> <code>&lt;requested permission&gt;</code> is the permission your agent needs. It is composed of permission attributes (idmef or admin) and access type: read/write (r/w). By default, an agent need permissions for writing IDMEF to a manager, and reading administrative command sent to it. That is : &quot;idmef:w admin:r&quot;. </p>
 <p> <code>&lt;manager address&gt;</code> is the address of the prelude-manager you wish to register. this can either be its IP address or its hostname. If you made a local installation, you can write localhost to connect via unix socket. </p>
-<p> Remember to use the correct uid/gid when registering your agent. For instance, if you want to register snort (running with snort euid / egid), use &#8211;uid snort &#8211;gid snort. </p>
+<p> Remember to use the correct uid/gid when registering your agent. For instance, if you want to register snort (running with snort euid / egid), use --uid snort --gid snort. </p>
 <dl>
 <dt><code>add &lt;analyzer profile&gt;</code></dt>
 <dd> Setup a new agent user. </dd>

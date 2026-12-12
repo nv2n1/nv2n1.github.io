@@ -9,7 +9,7 @@ description: "virt-who – Agent for reporting virtual guest IDs to Subscription
 
 <p>virt-who &#8211; Agent for reporting virtual guest IDs to Subscription Asset Manager, Satellite 6, or Satellite 5.</p>
 <h2>Synopsis</h2>
-<p>virt-who [-d] [-i INTERVAL] [-b] [-o] [&#8211;sam|&#8211;satellite5|&#8211;satellite6] [&#8211;libvirt|&#8211;vdsm|&#8211;esx|&#8211;rhevm|&#8211;hyperv]</p>
+<p>virt-who [-d] [-i INTERVAL] [-b] [-o] [--sam|&#8211;satellite5|&#8211;satellite6] [--libvirt|&#8211;vdsm|&#8211;esx|&#8211;rhevm|&#8211;hyperv]</p>
 <h2>Options</h2>
 <dl>
 <dt><code>-h</code>, <code>--help</code></dt>
@@ -150,23 +150,23 @@ description: "virt-who – Agent for reporting virtual guest IDs to Subscription
 <dl>
 <dt>1. libvirt</dt>
 <dd># virt-who </dd>
-<p> # virt-who &#8211;libvirt </p>
+<p> # virt-who --libvirt </p>
 <p> Use libvirt as virtualization backend. This is default.</p>
 <dd>NOTE: virt-who can monitor for events only in this mode.</dd>
 <dt>2. vdsm</dt>
-<dd># virt-who &#8211;vdsm </dd>
+<dd># virt-who --vdsm </dd>
 <p> Use vdsm as virtualization backend.</p>
 <dt>3. ESX</dt>
-<dd># virt-who &#8211;esx &#8211;esx-owner=ESX_OWNER &#8211;esx-env=ESX_ENV &#8211;esx-server=ESX_SERVER &#8211;esx-username=ESX_USERNAME &#8211;esx-password=ESX_PASSWORD </dd>
+<dd># virt-who --esx --esx-owner=ESX_OWNER --esx-env=ESX_ENV --esx-server=ESX_SERVER --esx-username=ESX_USERNAME --esx-password=ESX_PASSWORD </dd>
 <p> Use ESX (vCenter) as virtualization backend and specify option required to connect to ESX server. </p>
 <dt>4. RHEV-M</dt>
-<dd># virt-who &#8211;rhevm &#8211;rhevm-owner=RHEVM_OWNER &#8211;rhevm-env=RHEVM_ENV &#8211;rhevm-server=RHEVM_SERVER &#8211;rhevm-username=RHEVM_USERNAME &#8211;rhevm-password=RHEVM_PASSWORD </dd>
+<dd># virt-who --rhevm --rhevm-owner=RHEVM_OWNER --rhevm-env=RHEVM_ENV --rhevm-server=RHEVM_SERVER --rhevm-username=RHEVM_USERNAME --rhevm-password=RHEVM_PASSWORD </dd>
 <p> Use RHEV-M as virtualization backend and specify option required to connect to RHEV-M server. </p>
 <dt>5. Hyper-V</dt>
-<dd># virt-who &#8211;hyperv &#8211;hyperv-owner=HYPERV_OWNER &#8211;hyperv-env=HYPERV_ENV &#8211;hyperv-server=HYPERV_SERVER &#8211;hyperv-username=HYPERV_USERNAME &#8211;hyperv-password=HYPERV_PASSWORD </dd>
+<dd># virt-who --hyperv --hyperv-owner=HYPERV_OWNER --hyperv-env=HYPERV_ENV --hyperv-server=HYPERV_SERVER --hyperv-username=HYPERV_USERNAME --hyperv-password=HYPERV_PASSWORD </dd>
 <p> Use Hyper-V as virtualization backend and specify option required to connect to Hyper-V server. </p>
 <dt>6. XenServer</dt>
-<dd># virt-who &#8211;xen &#8211;xen-owner=XEN_OWNER &#8211;xen-env=XEN_ENV &#8211;xen-server=XEN_SERVER &#8211;xen-username=XEN_USERNAME &#8211;xen-password=XEN_PASSWORD </dd>
+<dd># virt-who --xen --xen-owner=XEN_OWNER --xen-env=XEN_ENV --xen-server=XEN_SERVER --xen-username=XEN_USERNAME --xen-password=XEN_PASSWORD </dd>
 <p> Use Citrix XenServer as virtualization backend and specify option required to connect to XenServer server. </p>
 <dt>7. Fake</dt>
 <dd>Fake virtualization backend fetches the host/guests association from file. This can be useful in environments where the hypervisor is not accessible by virt-who. It&#8217;s only available through configuration file, see <a href="/docs/linux/man/5-virt-who-config/">virt-who-config</a>(5) for details about configuration of this backend. </dd>
@@ -176,13 +176,13 @@ description: "virt-who – Agent for reporting virtual guest IDs to Subscription
 <dl>
 <dt>1. Subscription Asset Manager or Satellite 6</dt>
 <dd># virt-who </dd>
-<p> # virt-who &#8211;sam </p>
+<p> # virt-who --sam </p>
 <p> System must be registered using subscription-manager prior to using virt-who. Configuration for connecting to SAM is shared between subscription-manager and virt-who. This is default. </p>
 <dt>2. Satellite 6</dt>
-<dd># virt-who &#8211;satellite6 </dd>
+<dd># virt-who --satellite6 </dd>
 <p> System must be registered using subscription-manager prior to using virt-who. Configuration for connecting to Satellite 6 is shared between subscription-manager and virt-who. </p>
 <dt>2. Satellite 5</dt>
-<dd># virt-who &#8211;satellite5 &#8211;satellite-server=SAT_SERVER &#8211;satellite-username=SAT_USERNAME &#8211;satellite-password=SAT_PASSWORD </dd>
+<dd># virt-who --satellite5 --satellite-server=SAT_SERVER --satellite-username=SAT_USERNAME --satellite-password=SAT_PASSWORD </dd>
 <p> This option can&#8217;t be used for monitoring local guests, use rhn-virtualization-host instead. </p>
 </dl>
 <h2>Logging</h2>

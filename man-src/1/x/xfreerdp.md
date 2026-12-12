@@ -122,64 +122,64 @@ description: "xfreerdp – FreeRDP X11 client"
 <p> -z</p>
 <dl>
 <dd> Enable compression.</dd></dl>
-<p> &#8211;app</p>
+<p> --app</p>
 <dl>
 <dd> initialize a RemoteApp connection. This implies -g workarea.</dd></dl>
-<p> &#8211;no-auth</p>
+<p> --no-auth</p>
 <dl>
 <dd> Skips authentication. This is useful e.g. for the current FreeRDP server that doesn&#8217;t yet support server-side authentication.</dd></dl>
-<p> &#8211;authonly</p>
+<p> --authonly</p>
 <dl>
 <dd> Only authenticates. This is useful to test your credentials (username and password). Returns status code 0 if the client can connect. Requires a username, password and connection host at the command line.</dd></dl>
-<p> &#8211;no-bmp-cache</p>
+<p> --no-bmp-cache</p>
 <dl>
 <dd> Disable bitmap cache.</dd></dl>
-<p> &#8211;certificate-name <i>name</i></p>
+<p> --certificate-name <i>name</i></p>
 <dl>
 <dd> use <i>name</i> for the logon certificate, instead of the server name</dd></dl>
-<p> &#8211;composition</p>
+<p> --composition</p>
 <dl>
 <dd> Enable composition (RDVH only, not to be confused with remote composition).</dd></dl>
-<p> &#8211;ext <i>extname</i></p>
+<p> --ext <i>extname</i></p>
 <dl>
 <dd> load extension <i>extname</i></dd></dl>
-<p> &#8211;no-fastpath</p>
+<p> --no-fastpath</p>
 <dl>
 <dd> Disables fast-path. Use slow-path packets instead, which have larger headers. It might be good for debugging certain issues when you suspect it might be linked to the parsing of one of the two header types.</dd></dl>
-<p> &#8211;from-stdin</p>
+<p> --from-stdin</p>
 <dl>
 <dd> Prompts for unspecified arguments -u username, -p password, -d domain and connection host. This is useful to hide arguments from ps. Also useful for scripts that will feed these arguments to the client via (what else?) stdin.</dd></dl>
-<p> &#8211;disable-full-window-drag</p>
+<p> --disable-full-window-drag</p>
 <dl>
 <dd> Disable full window drag.</dd></dl>
-<p> &#8211;gdi <i>backend</i></p>
+<p> --gdi <i>backend</i></p>
 <dl>
 <dd> GDI (Graphics Device Interface) rendering backend. <i>backend</i> can be either sw (software) or hw (hardware).</dd></dl>
-<p> &#8211;help</p>
+<p> --help</p>
 <dl>
 <dd> Print help.</dd></dl>
-<p> &#8211;ignore-certificate</p>
+<p> --ignore-certificate</p>
 <dl>
 <dd> ignore verification of logon certificate.</dd></dl>
-<p> &#8211;kbd-list</p>
+<p> --kbd-list</p>
 <dl>
 <dd> list all keyboard layout ids used by -k</dd></dl>
-<p> &#8211;disable-menu-animations</p>
+<p> --disable-menu-animations</p>
 <dl>
 <dd> Disable menu animations.</dd></dl>
-<p> &#8211;no-motion</p>
+<p> --no-motion</p>
 <dl>
 <dd> Don&#8217;t send mouse motion events.</dd></dl>
-<p> &#8211;no-nla</p>
+<p> --no-nla</p>
 <dl>
 <dd> Disable network level authentication.</dd></dl>
-<p> &#8211;nsc</p>
+<p> --nsc</p>
 <dl>
 <dd> Enable NSCodec.</dd></dl>
-<p> &#8211;no-osb</p>
+<p> --no-osb</p>
 <dl>
 <dd> Disable off screen bitmaps.</dd></dl>
-<p> &#8211;plugin <i>pluginname</i></p>
+<p> --plugin <i>pluginname</i></p>
 <dl>
 <dd> Load <i>pluginname</i> </dd>
 <p> In Red Hat Enterprise Linux 6, the following plugins are available: </p>
@@ -202,36 +202,36 @@ description: "xfreerdp – FreeRDP X11 client"
 <dl>
 <dd> File System Support</dd></dl>
 <p> As an example, </p>
-<p> <code>xfreerdp</code> &#8211;plugin rdpsnd <i>server</i> </p>
+<p> <code>xfreerdp</code> --plugin rdpsnd <i>server</i> </p>
 <p> will enable audio output using the PulseAudio backend of the rdpsnd plugin. Please Note that Red Hat Enterprise Linux 6 does not include support for the ALSA backend of the rdpsnd plugin.</dl>
-<p> &#8211;no-rdp</p>
+<p> --no-rdp</p>
 <dl>
 <dd> Disable Standard RDP encryption.</dd></dl>
-<p> &#8211;rfx</p>
+<p> --rfx</p>
 <dl>
 <dd> Enable RemoteFX.</dd></dl>
-<p> &#8211;rfx-mode</p>
+<p> --rfx-mode</p>
 <dl>
 <dd> RemoteFX operational flags. <i>flags</i> can be either v[ideo], i[mage]), default is video.</dd></dl>
-<p> &#8211;ntlm <i>version</i></p>
+<p> --ntlm <i>version</i></p>
 <dl>
 <dd> Force NTLM protocol version to be <i>version</i>, which can be one of 1 or 2.</dd></dl>
-<p> &#8211;sec <i>proto</i></p>
+<p> --sec <i>proto</i></p>
 <dl>
 <dd> Force protocol security. <i>proto</i> can be one of rdp, tls or nla.</dd></dl>
-<p> &#8211;secure-checksum</p>
+<p> --secure-checksum</p>
 <dl>
 <dd> Use salted checksums with Standard RDP encryption.</dd></dl>
-<p> &#8211;disable-theming</p>
+<p> --disable-theming</p>
 <dl>
 <dd> Disable theming.</dd></dl>
-<p> &#8211;no-tls</p>
+<p> --no-tls</p>
 <dl>
 <dd> Disable TLS encryption.</dd></dl>
-<p> &#8211;version</p>
+<p> --version</p>
 <dl>
 <dd> Print version information.</dd></dl>
-<p> &#8211;disable-wallpaper</p>
+<p> --disable-wallpaper</p>
 <dl>
 <dd> Disable wallpaper.</dd></dl>
 <h2>LINKS</h2>

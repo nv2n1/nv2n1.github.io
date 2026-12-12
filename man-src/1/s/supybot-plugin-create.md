@@ -19,7 +19,7 @@ description: "supybot-plugin-create – A wizard for creating Supybot plugins"
 <dd> Show version of program.</dd>
 <dt><code>-h</code>, <code>--help</code></dt>
 <dd> Show summary of options.</dd>
-<dt><code>-n</code><i> NAME</i>, &#8211;name=<i>NAME</i></dt>
+<dt><code>-n</code><i> NAME</i>, --name=<i>NAME</i></dt>
 <dd> Sets the name for the plugin.</dd>
 <dt><code>-t</code>, <code>--thread</code></dt>
 <dd> Makes the plugin threaded.</dd>

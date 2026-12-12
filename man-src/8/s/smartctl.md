@@ -28,7 +28,7 @@ description: "smartctl – Control and Monitor Utility for SMART Disks"
 <dd>Prints the device model number, serial number, firmware version, and ATA Standard version/revision information. Says if the device supports SMART, and if so, whether SMART support is currently enabled or disabled. If the device supports Logical Block Address mode (LBA mode) print current user drive capacity in bytes. (If drive is has a user protected area reserved, or is &quot;clipped&quot;, this may be smaller than the potential maximum drive capacity.) Indicates if the drive is in the smartmontools database (see &#8216;-v&#8217; options below). If so, the drive model family may also be printed. If &#8216;-n&#8217; (see below) is specified, the power mode of the drive is printed. </dd>
 <p> [NVMe] [FreeBSD, Linux, Windows and Cygwin only] [NEW EXPERIMENTAL SMARTCTL FEATURE] For NVMe devices the information is obtained from the Identify Controller and the Identify Namespace data structure.</p>
 <dt><code>--identify[=[w][nvb]]</code></dt>
-<dd>[ATA only] Prints an annotated table of the IDENTIFY DEVICE data. By default, only valid words (words not equal to 0x0000 or 0xffff) and nonzero bits and bit fields are printed. This can be changed by the optional argument which consists of one or two characters from the set &#8216;wnvb&#8217;. The character &#8216;w&#8217; enables printing of all 256 words. The character &#8216;n&#8217; suppresses printing of bits, &#8216;v&#8217; enables printing of all bits from valid words, &#8216;b&#8217; enables printing of all bits. For example &#8216;&#8211;identify=n&#8217; (valid words, no bits) produces the shortest output and &#8216;&#8211;identify=wb&#8217; (all words, all bits) produces the longest output.</dd>
+<dd>[ATA only] Prints an annotated table of the IDENTIFY DEVICE data. By default, only valid words (words not equal to 0x0000 or 0xffff) and nonzero bits and bit fields are printed. This can be changed by the optional argument which consists of one or two characters from the set &#8216;wnvb&#8217;. The character &#8216;w&#8217; enables printing of all 256 words. The character &#8216;n&#8217; suppresses printing of bits, &#8216;v&#8217; enables printing of all bits from valid words, &#8216;b&#8217; enables printing of all bits. For example &#8216;--identify=n&#8217; (valid words, no bits) produces the shortest output and &#8216;--identify=wb&#8217; (all words, all bits) produces the longest output.</dd>
 <dt><code>-a, --all</code></dt>
 <dd>Prints all SMART information about the disk, or TapeAlert information about the tape drive or changer. For ATA devices this is equivalent to </dd>
 <pre>'-H -i -c -A -l error -l selftest -l selective'</pre>
@@ -48,12 +48,12 @@ description: "smartctl – Control and Monitor Utility for SMART Disks"
 <dt><code>--scan</code></dt>
 <dd>Scans for devices and prints each device name, device type and protocol ([ATA] or [SCSI]) info. May be used in conjunction with &#8216;-d TYPE&#8217; to restrict the scan to a specific TYPE. See also info about platform specific device scan and the <code>DEVICESCAN</code> directive on <code><a href="/docs/linux/man/8-smartd/">smartd</a></code>(8) man page.</dd>
 <dt><code>--scan-open</code></dt>
-<dd>Same as &#8211;scan, but also tries to open each device before printing device info. The device open may change the device type due to autodetection (see also &#8216;-d test&#8217;). </dd>
+<dd>Same as --scan, but also tries to open each device before printing device info. The device open may change the device type due to autodetection (see also &#8216;-d test&#8217;). </dd>
 <p> This option can be used to create a draft <code>smartd.conf</code> file. All options after &#8216;&#8211;&#8216; are appended to each output line. For example: </p>
 <pre>smartctl --scan-open -- -a -W 4,45,50 -m admin [at] work &gt; smartd.conf</pre>
-<p>[NEW EXPERIMENTAL SMARTCTL FEATURE] Multiple &#8216;-d TYPE&#8217; options may be specified with &#8216;&#8211;scan[-open]&#8217; to combine the scan results of more than one TYPE.</p>
+<p>[NEW EXPERIMENTAL SMARTCTL FEATURE] Multiple &#8216;-d TYPE&#8217; options may be specified with &#8216;--scan[-open]&#8217; to combine the scan results of more than one TYPE.</p>
 <dt><code>-g NAME, --get=NAME</code></dt>
-<dd>Get non-SMART device settings. See &#8216;-s, &#8211;set&#8217; below for further info. </dd>
+<dd>Get non-SMART device settings. See &#8216;-s, --set&#8217; below for further info. </dd>
 <dt><code>RUN-TIME BEHAVIOR OPTIONS:</code></dt>
 <dt><code>-q TYPE, --quietmode=TYPE</code></dt>
 <dd>Specifies that <code>smartctl</code> should run in one of the two quiet modes described here. The valid arguments to this option are: </dd>
@@ -166,7 +166,7 @@ description: "smartctl – Control and Monitor Utility for SMART Disks"
 <p> The ATA standard does not specify a method to check whether SMART autosave is enabled. Unlike SCSI (below), smartctl is unable to print a warning if autosave is disabled. </p>
 <p> [SCSI] For SCSI devices this toggles the value of the Global Logging Target Save Disabled (GLTSD) bit in the Control Mode Page. Some disk manufacturers set this bit by default. This prevents error counters, power-up hours and other useful data from being placed in non-volatile storage, so these values may be reset to zero the next time the device is power-cycled. If the GLTSD bit is set then &#8216;smartctl -a&#8217; will issue a warning. Use <i>on</i> to clear the GLTSD bit and thus enable saving counters to non-volatile storage. For extreme streaming-video type applications you might consider using <i>off</i> to set the GLTSD bit.</p>
 <dt><code>-g NAME, --get=NAME, -s NAME[,VALUE], --set=NAME[,VALUE]</code></dt>
-<dd>Gets/sets non-SMART device settings. Note that the &#8216;&#8211;set&#8217; option shares its short option &#8216;-s&#8217; with &#8216;&#8211;smart&#8217;. Valid arguments are: </dd>
+<dd>Gets/sets non-SMART device settings. Note that the &#8216;--set&#8217; option shares its short option &#8216;-s&#8217; with &#8216;--smart&#8217;. Valid arguments are: </dd>
 <p> <i>all</i> &#8211; Gets all values. This is equivalent to </p>
 <pre>'-g aam -g apm -g lookahead -g security -g wcache'</pre>
 <p><i>aam[,N|off]</i> &#8211; [ATA only] Gets/sets the Automatic Acoustic Management (AAM) feature (if supported). A value of 128 sets the most quiet (slowest) mode and 254 the fastest (loudest) mode, &#8216;off&#8217; disables AAM. Devices may support intermediate levels. Values below 128 are defined as vendor specific (0) or retired (1 to 127). Note that the AAM feature was declared obsolete in ATA ACS-2 Revision 4a (Dec 2010). </p>

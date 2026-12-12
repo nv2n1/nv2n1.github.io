@@ -34,7 +34,7 @@ description: "Terminator – Multiple GNOME terminals in one window"
 <dt><code>--geometry=GEOMETRY</code></dt>
 <dd> Specifies the preferred size and position of Terminator&#8217;s window; see <a href="/docs/linux/man/7-x/">X</a>(7).</dd>
 <dt><code>-e, --command=COMMAND</code></dt>
-<dd> Runs the specified command instead of your default shell or profile specified command. Note: if Terminator is launched as x-terminal-emulator -e behaves like -x, and the longform becomes &#8211;execute2=COMMAND</dd>
+<dd> Runs the specified command instead of your default shell or profile specified command. Note: if Terminator is launched as x-terminal-emulator -e behaves like -x, and the longform becomes --execute2=COMMAND</dd>
 <dt><code>-x, --execute COMMAND [ARGS]</code></dt>
 <dd> Runs <code>the rest of the command line</code> instead of your default shell or profile specified command.</dd>
 <dt><code>--working-directory=DIR</code></dt>
@@ -58,7 +58,7 @@ description: "Terminator – Multiple GNOME terminals in one window"
 <dt><code>--debug-classes=DEBUG_CLASSES</code></dt>
 <dd> If this is specified as a comma separated list, debugging output will only be printed from the specified classes.</dd>
 <dt><code>--debug-methods=DEBUG_METHODS</code></dt>
-<dd> If this is specified as a comma separated list, debugging output will only be printed from the specified functions. If this is specified in addition to &#8211;debug-classes, only the intersection of the two lists will be displayed</dd>
+<dd> If this is specified as a comma separated list, debugging output will only be printed from the specified functions. If this is specified in addition to --debug-classes, only the intersection of the two lists will be displayed</dd>
 <dt><code>--new-tab</code></dt>
 <dd> If this is specified and Terminator is already running, DBus will be used to spawn a new tab in the first Terminator window.</dd></dl>
 <h2>KEYBINDINGS</h2>

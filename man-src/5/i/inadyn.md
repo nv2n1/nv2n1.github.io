@@ -17,10 +17,10 @@ description: "inadyn.conf – configuration for the inadyn client for open DNS s
 <dd>a \ can be used as an escape character.</dd></dl>
 <h2>Examples</h2>
 <h3>1.</h3>
-<p>#Some comment about inadyn cfg file &#8211;username test &#8211;password test &#8211;update_period 60000 &#8211;alias test.homeip.net &#8211;alias my.second.domain<br/>
+<p>#Some comment about inadyn cfg file --username test --password test --update_period 60000 --alias test.homeip.net --alias my.second.domain<br/>
 &nbsp;</p>
 <h3>2.</h3>
-<p>&#8211;username test # user &#8211;password test update_period 60000 # some other param without &#8216;&#8211;&#8216; alias test.homeip.net </p>
+<p>--username test # user --password test update_period 60000 # some other param without &#8216;&#8211;&#8216; alias test.homeip.net </p>
 <h2>See Also</h2>
 <h3>Other manual pages</h3>
 <p><a href="/docs/linux/man/8-inadyn/">inadyn</a>(8).</p>

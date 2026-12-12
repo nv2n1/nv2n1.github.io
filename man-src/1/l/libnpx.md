@@ -93,7 +93,7 @@ $ npx -p lolcatjs -p cowsay -c \
                 ||     ||
 </code></pre>
 </dd></dl>
-<h3>Run node binary with &#8211;inspect</h3>
+<h3>Run node binary with --inspect</h3>
 <dl>
 <dd>
 <pre>

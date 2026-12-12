@@ -57,13 +57,13 @@ description: "yum security plugin"
 <h2>Examples</h2>
 <p>To list all updates that are security relevant, and get a reutrn code on whether there are security updates use:</p>
 <dl>
-<dd>yum &#8211;security check-update</dd></dl>
+<dd>yum --security check-update</dd></dl>
 <p> To upgrade packages that have security errata (upgrades to the latest available package) use:</p>
 <dl>
-<dd>yum &#8211;security update</dd></dl>
+<dd>yum --security update</dd></dl>
 <p> To upgrade packages that have security errata (upgrades to the last security errata package) use:</p>
 <dl>
-<dd>yum &#8211;security update-minimal</dd></dl>
+<dd>yum --security update-minimal</dd></dl>
 <p> To get a list of all BZs that are fixed for packages you have installed use:</p>
 <dl>
 <dd>yum list-updateinfo bugzillas</dd></dl>
@@ -72,13 +72,13 @@ description: "yum security plugin"
 <dd>yum info-updateinfo FEDORA-2707-4567</dd></dl>
 <p> To update packages to the latest version which contain fixes for Bugzillas 123, 456 and 789; and all security updates use:</p>
 <dl>
-<dd>yum &#8211;bz 123 &#8211;bz 456 &#8211;bz 789 &#8211;security update</dd></dl>
+<dd>yum --bz 123 --bz 456 --bz 789 --security update</dd></dl>
 <p> To update to the packages which just update Bugzillas 123, 456 and 789; and all security updates use:</p>
 <dl>
-<dd>yum &#8211;bz 123 &#8211;bz 456 &#8211;bz 789 &#8211;security update-minimal</dd></dl>
+<dd>yum --bz 123 --bz 456 --bz 789 --security update-minimal</dd></dl>
 <p> To get an info list of the latest packages which contain fixes for Bugzilla 123; CVEs CVE-2207-0123 and CVE-2207-3210; and Fedora advisories FEDORA-2707-4567 and FEDORA-2707-7654 use:</p>
 <dl>
-<dd>yum &#8211;bz 123 &#8211;cve CVE-2207-0123 &#8211;cve CVE-2207-3210 &#8211;advisory FEDORA-2707-4567 &#8211;advisory FEDORA-2707-7654 info updates</dd></dl>
+<dd>yum --bz 123 --cve CVE-2207-0123 --cve CVE-2207-3210 --advisory FEDORA-2707-4567 --advisory FEDORA-2707-7654 info updates</dd></dl>
 <p> To get a list of packages which are &quot;new&quot;.</p>
 <dl>
 <dd>yum list-updateinfo new </dd>
@@ -88,5 +88,5 @@ description: "yum security plugin"
 <h2>Authors</h2>
 <pre>James Antill &lt;james.antill [at] redhat.com&gt;.</pre>
 <h2>Bugs</h2>
-<p>The update-minimal command ignores the &#8211;obsoletes flag. The update-minimal command can only directly affect things atm., so if you update pkgA minimally but that requires an update to pkgB then pkgB will be updated to the newest version by the depsolver. Also the above will happen even if you&#8217;ve also minimally updated pkgB, if either the direct (minimal) update for pkgB happens after or if the minimal update for pkgB doesn&#8217;t satisy the requirements of pkgA. The main &quot;problem&quot; is that if the data is not correct the plugin cannot work correctly. For instance &quot;&#8211;bz 123&quot; will not fix BZ 123 if a package is updated to fix that BZ without referencing that it does so in the updateinfo.xml. </p>
+<p>The update-minimal command ignores the --obsoletes flag. The update-minimal command can only directly affect things atm., so if you update pkgA minimally but that requires an update to pkgB then pkgB will be updated to the newest version by the depsolver. Also the above will happen even if you&#8217;ve also minimally updated pkgB, if either the direct (minimal) update for pkgB happens after or if the minimal update for pkgB doesn&#8217;t satisy the requirements of pkgA. The main &quot;problem&quot; is that if the data is not correct the plugin cannot work correctly. For instance &quot;&#8211;bz 123&quot; will not fix BZ 123 if a package is updated to fix that BZ without referencing that it does so in the updateinfo.xml. </p>
 </dl>

@@ -36,8 +36,8 @@ debconf - copydb sourcedb destdb[--pattern = pattern][--owner - pattern = patter
   debconf-copydb configdb backup
 </pre>
 <p> Copy all of configdb to backup, assuming you already have the backup database defined in debconf.conf. </p>
-<p>debconf &#8211; copydb configdb newdb&#8211; pattern = &#8216;^slrn/&#8217; &#8211;config = Name : newdb&#8211; config = Driver : File&#8211; config = Filename : newdb.dat</p>
-<p> Copy slrn&#8217;s data out of configdb, and into newdb. newdb is not defined in the rc file, so the &#8211;config switches set up the database on the fly. </p>
+<p>debconf &#8211; copydb configdb newdb&#8211; pattern = &#8216;^slrn/&#8217; --config = Name : newdb&#8211; config = Driver : File&#8211; config = Filename : newdb.dat</p>
+<p> Copy slrn&#8217;s data out of configdb, and into newdb. newdb is not defined in the rc file, so the --config switches set up the database on the fly. </p>
 <pre>
   debconf-copydb configdb stdout -c Name:stdout -c Driver:Pipe \
         -c InFd:none --pattern='^foo/'

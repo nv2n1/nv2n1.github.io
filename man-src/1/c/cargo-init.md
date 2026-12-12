@@ -13,7 +13,7 @@ description: "cargo-init – Create a new cargo package in the current directory
 <p> cargo init [OPTIONS]</p>
 <h2>DESCRIPTION</h2>
 <p> Create a new cargo package in the current directory. </p>
-<p> Use the &#8211;vcs option to control the version control system to use.</p>
+<p> Use the --vcs option to control the version control system to use.</p>
 <h2>OPTIONS</h2>
 <dl>
 <dt><code>-h, --help</code></dt>

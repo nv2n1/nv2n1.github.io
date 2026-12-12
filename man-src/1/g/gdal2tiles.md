@@ -21,17 +21,17 @@ gdal2tiles.py[-p profile][-r resampling][-s srs][-z zoom]
 <p> GDAL2Tiles also creates the necessary metadata for Google Earth (KML SuperOverlay), in case the supplied map uses EPSG:4326 projection. </p>
 <p> World files and embedded georeferencing is used during tile generation, but you can publish a picture without proper georeferencing too. </p>
 <dl>
-<dt><code>-p</code> <i>PROFILE</i>, &#8211;profile=<i>PROFILE</i>:</dt>
+<dt><code>-p</code> <i>PROFILE</i>, --profile=<i>PROFILE</i>:</dt>
 <dd> Tile cutting profile (mercator,geodetic,raster) &#8211; default &#8216;mercator&#8217; (Google Maps compatible).</dd>
-<dt><code>-r</code> <i>RESAMPLING</i>, &#8211;resampling=<i>RESAMPLING</i>:</dt>
+<dt><code>-r</code> <i>RESAMPLING</i>, --resampling=<i>RESAMPLING</i>:</dt>
 <dd> Resampling method (average,near,bilinear,cubic,cubicspline,lanczos,antialias) &#8211; default &#8216;average&#8217;.</dd>
-<dt><code>-s</code> <i>SRS</i>, &#8211;s_srs=<i>SRS</i>:</dt>
+<dt><code>-s</code> <i>SRS</i>, --s_srs=<i>SRS</i>:</dt>
 <dd> The spatial reference system used for the source input data.</dd>
-<dt><code>-z</code> <i>ZOOM</i>, &#8211;zoom=<i>ZOOM</i>:</dt>
+<dt><code>-z</code> <i>ZOOM</i>, --zoom=<i>ZOOM</i>:</dt>
 <dd> Zoom levels to render (format:&#8217;2-5&#8242; or &#8217;10&#8217;).</dd>
-<dt><code>-e</code>, &#8211;resume:</dt>
+<dt><code>-e</code>, --resume:</dt>
 <dd> Resume mode. Generate only missing files.</dd>
-<dt><code>-a</code> <i>NODATA</i>, &#8211;srcnodata=<i>NODATA</i>:</dt>
+<dt><code>-a</code> <i>NODATA</i>, --srcnodata=<i>NODATA</i>:</dt>
 <dd> NODATA transparency value to assign to the input data.</dd>
 <dt><code>-v, --verbose</code></dt>
 <dd> Generate verbose output of tile generation.</dd>
@@ -46,20 +46,20 @@ gdal2tiles.py[-p profile][-r resampling][-s srs][-z zoom]
 <dd> Generate KML for Google Earth &#8211; default for &#8216;geodetic&#8217; profile and &#8216;raster&#8217; in EPSG:4326. For a dataset with different projection use with caution!</dd>
 <dt><code>-n, --no-kml</code>:</dt>
 <dd> Avoid automatic generation of KML files for EPSG:4326.</dd>
-<dt><code>-u</code> <i>URL</i>, &#8211;url=<i>URL</i>:</dt>
+<dt><code>-u</code> <i>URL</i>, --url=<i>URL</i>:</dt>
 <dd> URL address where the generated tiles are going to be published.</dd></dl>
 <p> <code>Web viewer options:</code> </p>
 <p> Options for generated HTML viewers a la Google Maps</p>
 <dl>
-<dt><code>-w</code> <i>WEBVIEWER</i>, &#8211;webviewer=<i>WEBVIEWER</i>:</dt>
+<dt><code>-w</code> <i>WEBVIEWER</i>, --webviewer=<i>WEBVIEWER</i>:</dt>
 <dd> Web viewer to generate (all,google,openlayers,none) &#8211; default &#8216;all&#8217;.</dd>
-<dt><code>-t</code> <i>TITLE</i>, &#8211;title=<i>TITLE</i>:</dt>
+<dt><code>-t</code> <i>TITLE</i>, --title=<i>TITLE</i>:</dt>
 <dd> Title of the map.</dd>
-<dt><code>-c</code> <i>COPYRIGHT</i>, &#8211;copyright=<i>COPYRIGHT</i>:</dt>
+<dt><code>-c</code> <i>COPYRIGHT</i>, --copyright=<i>COPYRIGHT</i>:</dt>
 <dd> Copyright for the map.</dd>
-<dt><code>-g</code> <i>GOOGLEKEY</i>, &#8211;googlekey=<i>GOOGLEKEY</i>:</dt>
+<dt><code>-g</code> <i>GOOGLEKEY</i>, --googlekey=<i>GOOGLEKEY</i>:</dt>
 <dd> Google Maps API key from <a rel="nofollow" href="http://code.google.com/apis/maps/signup.html.">http://code.google.com/apis/maps/signup.html.</a></dd>
-<dt><code>-b</code> <i>BINGKEY</i>, &#8211;bingkey=<i>BINGKEY</i>:</dt>
+<dt><code>-b</code> <i>BINGKEY</i>, --bingkey=<i>BINGKEY</i>:</dt>
 <dd> Bing Maps API key from <a rel="nofollow" href="https://www.bingmapsportal.com/">https://www.bingmapsportal.com/</a></dd></dl>
 <p> NOTE: gdal2tiles.py is a Python script that needs to be run against &#8216;new generation&#8217; Python GDAL binding.</p>
 <h2>AUTHORS</h2>

@@ -28,7 +28,7 @@ description: "seahorse-daemon – seahorse pass phrase caching agent"
 <dd> Do not daemonize seahorse-daemon. </dd>
 </dl>
 <h3>Additional options</h3>
-<p> In addition, the usual GTK+ and GNOME command line options apply. See the output of &#8211;help for details. </p>
+<p> In addition, the usual GTK+ and GNOME command line options apply. See the output of --help for details. </p>
 <h2>VERSION</h2>
 <p> This man page describes <code>seahorse-daemon</code> version 0.9.x. </p>
 <h2>BUGS</h2>

@@ -36,7 +36,7 @@ $ xmlpretty-- NoWhiteSpace-- NoComments-- AddHiddenNewline-- AddHiddenAttrTab-- 
         prettyfile.xml &gt; cleanfile.xml
 </code></pre>
 <h3>Options</h3>
-<p> Options are given in a gnu like &#8211;option idiom.</p>
+<p> Options are given in a gnu like --option idiom.</p>
 <dl>
 <dt>AddHiddenNewline boolean</dt>
 <dd> Add hidden newline before &#8220;&gt;&#8221;</dd>

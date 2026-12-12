@@ -20,6 +20,6 @@ description: "gem2.5 – frontend to RubyGems, the Ruby package manager"
 <h2>Links</h2>
 <p><a rel="nofollow" href="http://rubygems.org/">http://rubygems.org/</a></p>
 <h2>Examples</h2>
-<p>gem2.5 install rake gem2.5 list &#8211;local gem2.5 build package.gemspec gem2.5 help install</p>
+<p>gem2.5 install rake gem2.5 list --local gem2.5 build package.gemspec gem2.5 help install</p>
 <h2>See Also</h2>
 <p>bundle(1)</p>

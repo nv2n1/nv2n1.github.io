@@ -12,8 +12,8 @@ description: "eulb-delete-lb-listeners – Delete one or more listeners from a l
 <h2>SYNOPSIS</h2>
 <p> eulb-delete-lb-listeners <code>-l</code> PORT1,PORT2,&#8230; [-U URL]</p>
 <dl>
-<dt>[&#8211;region USER [at] REGION] [-I KEY_ID] [-S KEY]</dt>
-<dd> [&#8211;security-token TOKEN] [&#8211;debug] [&#8211;debugger] [&#8211;version] [-h] ELB</dd></dl>
+<dt>[--region USER [at] REGION] [-I KEY_ID] [-S KEY]</dt>
+<dd> [--security-token TOKEN] [--debug] [--debugger] [--version] [-h] ELB</dd></dl>
 <h2>DESCRIPTION</h2>
 <p> Delete one or more listeners from a load balancer</p>
 <h2>DESCRIPTION</h2>

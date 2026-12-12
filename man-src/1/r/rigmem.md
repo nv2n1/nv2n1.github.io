@@ -40,7 +40,7 @@ description: "rigmem – backup and restore memory of radio transceivers and rec
 <dd> Show a summary of these options and exit.</dd>
 <dt><code>-V, --version</code></dt>
 <dd> Show version of <code>rigmem</code> and exit.</dd></dl>
-<p> <code>NOTE!</code> Some options may not be implemented by a given backend and will return an error. This is most likely to occur with the <i>&#8211;set-conf</i> option.</p>
+<p> <code>NOTE!</code> Some options may not be implemented by a given backend and will return an error. This is most likely to occur with the <i>--set-conf</i> option.</p>
 <h2>COMMANDS</h2>
 <p> Backup and restore are supported for basic CSV file and XML format where available. </p>
 <p> Please note that the backend for the radio to be controlled, or the radio itself may not support some commands. In that case, the operation will fail with a <code>Hamlib</code> error message. </p>

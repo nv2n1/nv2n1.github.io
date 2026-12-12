@@ -13,7 +13,7 @@ description: "docker-container-kill – Kill one or more running containers"
 <p> <code>docker container kill [OPTIONS] CONTAINER [CONTAINER&#8230;]</code> </p>
 <h2>DESCRIPTION</h2>
 <p> The main process inside each container specified will be sent SIGKILL,<br/>
-&nbsp;or any signal specified with option &#8211;signal. </p>
+&nbsp;or any signal specified with option --signal. </p>
 <h2>OPTIONS</h2>
 <p> <code>-h</code>, <code>--help</code>[=false] <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>help for kill</p>
 <p> <code>-s</code>, <code>--signal</code>=&quot;KILL&quot; <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>Signal to send to the container</p>

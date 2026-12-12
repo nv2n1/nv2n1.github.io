@@ -17,9 +17,9 @@ description: "nghttpd – HTTP/2 server"
 <dt><code>&lt;PORT&gt;</code></dt>
 <dd> Specify listening port number.</dd>
 <dt><code>&lt;PRIVATE_KEY&gt;</code></dt>
-<dd> Set path to server&#8217;s private key. Required unless <i>&#8211;no-tls</i> is specified.</dd>
+<dd> Set path to server&#8217;s private key. Required unless <i>--no-tls</i> is specified.</dd>
 <dt><code>&lt;CERT&gt;</code></dt>
-<dd> Set path to server&#8217;s certificate. Required unless <i>&#8211;no-tls</i> is specified.</dd></dl>
+<dd> Set path to server&#8217;s certificate. Required unless <i>--no-tls</i> is specified.</dd></dl>
 <h2>OPTIONS</h2>
 <dl>
 <dt><code>-a, --address=&lt;ADDR&gt;</code></dt>
@@ -39,7 +39,7 @@ description: "nghttpd – HTTP/2 server"
 <dt><code>--color</code></dt>
 <dd> Force colored log output.</dd>
 <dt><code>-p, --push=&lt;PATH&gt;=&lt;PUSH_PATH,&#8230;&gt;</code></dt>
-<dd> Push resources &lt;PUSH_PATH&gt;s when &lt;PATH&gt; is requested. This option can be used repeatedly to specify multiple push configurations. &lt;PATH&gt; and &lt;PUSH_PATH&gt;s are relative to document root. See <i>&#8211;htdocs</i> option. Example: <i>-p</i>/=/foo.png <i>-p</i>/doc=/bar.css</dd>
+<dd> Push resources &lt;PUSH_PATH&gt;s when &lt;PATH&gt; is requested. This option can be used repeatedly to specify multiple push configurations. &lt;PATH&gt; and &lt;PUSH_PATH&gt;s are relative to document root. See <i>--htdocs</i> option. Example: <i>-p</i>/=/foo.png <i>-p</i>/doc=/bar.css</dd>
 <dt><code>-b, --padding=&lt;N&gt;</code></dt>
 <dd> Add at most &lt;N&gt; bytes to a frame payload as padding. Specify 0 to disable padding.</dd>
 <dt><code>-m, --max-concurrent-streams=&lt;N&gt;</code></dt>
@@ -55,7 +55,7 @@ description: "nghttpd – HTTP/2 server"
 <dt><code>--early-response</code></dt>
 <dd> Start sending response when request HEADERS is received, rather than complete request is received.</dd>
 <dt><code>--trailer=&lt;HEADER&gt;</code></dt>
-<dd> Add a trailer header to a response. &lt;HEADER&gt; must not include pseudo header field (header field name starting with &#8216;:&#8217;). The trailer is sent only if a response has body part. Example: <i>&#8211;trailer</i> &#8216;foo: bar&#8217;.</dd>
+<dd> Add a trailer header to a response. &lt;HEADER&gt; must not include pseudo header field (header field name starting with &#8216;:&#8217;). The trailer is sent only if a response has body part. Example: <i>--trailer</i> &#8216;foo: bar&#8217;.</dd>
 <dt><code>--hexdump</code></dt>
 <dd> Display the incoming traffic in hexadecimal (Canonical hex+ASCII display). If SSL/TLS is used, decrypted data are used.</dd>
 <dt><code>--echo-upload</code></dt>

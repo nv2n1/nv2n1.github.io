@@ -57,7 +57,7 @@ description: "naim – console mode chat client"
  <i> tar -jxvf naim-0.11.8.tar.bz2</i><br/>
  <i> mkdir naim-0.11.8-objdir</i><br/>
  <i> cd naim-0.11.8-objdir</i><br/>
- <i> ../naim-0.11.8/configure &#8211;prefix=/usr</i> </p>
+ <i> ../naim-0.11.8/configure --prefix=/usr</i> </p>
 <p> Then you may modify the files in ../naim-0.11.8, compile, test, modify again, recompile, test, etc. until your are satisfied, then:<br/>
  <i> cd ..</i><br/>
  <i> diff -rcN naim-0.11.8,original naim-0.11.8 &gt; \</i><br/>

@@ -21,10 +21,10 @@ description: "aaxine – an ASCII art video player"
 <dt><code>-h, --help</code></dt>
 <dd> Show summary of options and available output drivers (plugins).</dd></dl>
 <p> A big bunch of these options is provided by aalib. Please refer to your aalib documentation for those! </p>
-<p> The remaining options, labelled <code>AAXINE options:</code> when listed with &quot;<i>aaxine &#8211;help</i>&quot;, are explained here.</p>
+<p> The remaining options, labelled <code>AAXINE options:</code> when listed with &quot;<i>aaxine --help</i>&quot;, are explained here.</p>
 <dl>
 <dt><code>-A, --audio-driver&nbsp;</code><i>&lt;drv&gt;</i></dt>
-<dd> Use given audio driver. Available drivers can be listed with &quot;aaxine &#8211;help&quot;</dd>
+<dd> Use given audio driver. Available drivers can be listed with &quot;aaxine --help&quot;</dd>
 <dt><code>-a, --audio-channel&nbsp;</code><i>&lt;num&gt;</i></dt>
 <dd> Use given audio channel. Channels are sequentially numbered from 0 for first audio track.</dd>
 <dt><code>-R, --recognize-by&nbsp;</code><i>[option]</i></dt>

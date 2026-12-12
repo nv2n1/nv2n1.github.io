@@ -10,7 +10,7 @@ description: "meinproc4 – KDE translator for XML"
 <p>meinproc4 &#8211; KDE translator for XML</p>
 <h2>Synopsis</h2>
 <dl>
-<dt> <code>meinproc4</code> [&#8211;help] [Generic-options] [Qt-options] [KDE-options] [&#8211;cache<i>&nbsp;file</i>] [&#8211;check] [&#8211;htdig] [&#8211;srcdir] [&#8211;param&nbsp;<i>key</i>=<i>value</i>] [[[-o] | [&#8211;output]]<i> file</i>] [&#8211;stdout] [&#8211;stylesheet<i>&nbsp;xsl</i>] docbook_file</dt></dl>
+<dt> <code>meinproc4</code> [--help] [Generic-options] [Qt-options] [KDE-options] [--cache<i>&nbsp;file</i>] [--check] [--htdig] [--srcdir] [--param&nbsp;<i>key</i>=<i>value</i>] [[[-o] | [--output]]<i> file</i>] [--stdout] [--stylesheet<i>&nbsp;xsl</i>] docbook_file</dt></dl>
 <h2>Description</h2>
 <p><code>meinproc4</code></p>
 <dd>converts DocBook files to HTML.</dd>

@@ -10,7 +10,7 @@ description: "sfparse – string file parse"
 
 <p> sfparse &#8211; string file parse </p>
 <h2>SYNOPSIS</h2>
-<p> <code>sfparse</code> [ <i>&#8211;utf8</i> | <i>&#8211;unicode</i> ] <i>filename</i> </p>
+<p> <code>sfparse</code> [ <i>--utf8</i> | <i>--unicode</i> ] <i>filename</i> </p>
 <h2>DESCRIPTION</h2>
 <p> This tool has two different functions. When invoked with just a filename as argument, it checks that a file is a valid strings-file, which basically amounts to seeing whether the file is in proper serialized NSDictionary format (type &quot;<i>defaults plist</i>&quot; for info on this). </p>
 <p> On the other hand, if one of the two options is given, no such checking is performed, but the file IS converted into the named encoding. </p>

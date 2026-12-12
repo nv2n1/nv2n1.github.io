@@ -82,10 +82,10 @@ description: "cdrdao – reads and writes CDs in disc-at-once mode"
 <dt><code>--no-mode2-mixed</code></dt>
 <dd> Only used for commands <code>read-cd</code> and <code>read-toc.</code> If we have MODE2_FORM1 or MODE2_FORM2, don&#8217;t extract it as MODE2_FORM_MIX. <i>toc-file.</i></dd>
 <dt><code>--tao-source</code></dt>
-<dd> This option indicates to the commands <i>read-toc</i> and <i>read-cd</i> that the source CD was written in TAO mode. It will be assumed that the pre-gap length between all tracks (except between two audio tracks) is the standard 150 blocks plus the number of link blocks (usually 2). The number of link blocks can be controlled with option <i>&#8211;tao-source-adjust.</i> </dd>
+<dd> This option indicates to the commands <i>read-toc</i> and <i>read-cd</i> that the source CD was written in TAO mode. It will be assumed that the pre-gap length between all tracks (except between two audio tracks) is the standard 150 blocks plus the number of link blocks (usually 2). The number of link blocks can be controlled with option <i>--tao-source-adjust.</i> </dd>
 <p> Use this option only if <i>read-toc</i> or <i>read-cd</i> give error messages in the transition areas between two tracks. If you use this option with pressed CDs or CDs written in DAO mode you will get wrong results.</p>
 <dt><code>--tao-source-adjust</code><i> link-blocks</i></dt>
-<dd> Specifies the number of link blocks for tracks written in TAO mode. This option has only an effect if option <i>&#8211;tao-source</i> is given.</dd>
+<dd> Specifies the number of link blocks for tracks written in TAO mode. This option has only an effect if option <i>--tao-source</i> is given.</dd>
 <dt><code>--fast-toc</code></dt>
 <dd> Only used for command <code>read-toc.</code> This option suppresses the pre-gap length and index mark extraction which speeds up the read-toc process. Standard 2 second pre-gaps (but no silence!) will be placed into the toc-file. The resulting CD will sound like the source CD. Only the CD player&#8217;s display will behave slightly different in the transition area between two tracks. </dd>
 <p> This option might help, too, if read-toc fails with your drive otherwise. </p>
@@ -116,7 +116,7 @@ description: "cdrdao – reads and writes CDs in disc-at-once mode"
 <dt><code>--with-cddb</code></dt>
 <dd> Enables the automatic fetching of CDDB data for use as CD-TEXT data for commands <i>copy,</i> <i>read-toc</i> and <i>read-cd.</i></dd>
 <dt><code>--cddb-servers</code><i> server-list</i></dt>
-<dd> Sets space or &#8216;,&#8217; separated list of CDDB servers used for command <i>read-cddb</i> or for commands where the <i>&#8211;with-cddb</i> option is active. A server entry may have the following forms:</dd>
+<dd> Sets space or &#8216;,&#8217; separated list of CDDB servers used for command <i>read-cddb</i> or for commands where the <i>--with-cddb</i> option is active. A server entry may have the following forms:</dd>
 <dt>&lt;server&gt;</dt>
 <dd> Connect to &lt;server&gt;, default cddbp port (888), use cddbp protocol.</dd>
 <dt>&lt;server&gt;:&lt;port&gt;</dt>
@@ -161,7 +161,7 @@ description: "cdrdao – reads and writes CDs in disc-at-once mode"
 <dt>CD_ROM</dt>
 <dd> The disc contains just mode 1 tracks or mode 1 and audio tracks (mixed mode CD).</dd>
 <dt>CD_ROM_XA</dt>
-<dd> The disc contains mode 2 form 1 or mode 2 form 2 tracks. Audio tracks are allowed, too. This type must be used if multi session disks are created (option &#8211;multi).</dd>
+<dd> The disc contains mode 2 form 1 or mode 2 form 2 tracks. Audio tracks are allowed, too. This type must be used if multi session disks are created (option --multi).</dd>
 <dt>CD_TEXT&nbsp;{&nbsp;&#8230;&nbsp;}</dt>
 <dd> Defines global CD-TEXT data like the album title and the used languages. See the CD-TEXT section below for the syntax of the CD-TEXT block contents.</dd></dl>
 <h3>Track Specification</h3>
@@ -197,7 +197,7 @@ description: "cdrdao – reads and writes CDs in disc-at-once mode"
 <dd> Adds zero data to data tracks. Must be used to define pre- or post-gaps between tracks of different mode.</dd>
 <dt>[&nbsp;FILE | AUDIOFILE&nbsp;]&nbsp;&lt;filename&gt;&nbsp;&lt;start&gt;&nbsp;[&nbsp;&lt;length&gt;&nbsp;]</dt>
 <dd> Adds the audio data of specified file to the current audio track. It is possible to select a portion of an audio file with &lt;start&gt; and &lt;length&gt; which allows non destructive cutting. The first sample of an audio file is addressed with &lt;start&gt; = 0. If &lt;length&gt; is omitted or set to 0 all audio data from &lt;start&gt; until the end of file is used. </dd>
-<p> Audio files may have raw or WAVE format with 16 bits per sample, 44.1 kHz sampling rate, stereo. Raw files must have the layout &#8216;MSBLeft LSBLeft MSBRight LSBRight &#8230;&#8217; (big endian byte order). WAVE files are expected to have little endian byte order. The option &#8211;swap reverses the expected byte order for all raw and WAVE files. Only filenames with a &quot;.wav&quot; ending are treated as WAVE files, all other names are assumed to be raw audio files. Use tools like <a href="/docs/linux/man/1-sox/">sox</a>(1) to convert other file formats to supported formats. </p>
+<p> Audio files may have raw or WAVE format with 16 bits per sample, 44.1 kHz sampling rate, stereo. Raw files must have the layout &#8216;MSBLeft LSBLeft MSBRight LSBRight &#8230;&#8217; (big endian byte order). WAVE files are expected to have little endian byte order. The option --swap reverses the expected byte order for all raw and WAVE files. Only filenames with a &quot;.wav&quot; ending are treated as WAVE files, all other names are assumed to be raw audio files. Use tools like <a href="/docs/linux/man/1-sox/">sox</a>(1) to convert other file formats to supported formats. </p>
 <p> Specifying a &quot;-&quot; as filename causes data to be read from STDIN. Currently only raw files are supported from STDIN.<br/>
 &nbsp; If you are unsure about the byte order of your audio files try the command &#8216;show-data&#8217;. If the byte order is correct you will see a sequence of increasing or decreasing numbers for both channels. Otherwise numbers are jumping between very high and low values &#8211; high volume static.</p>
 <dt>DATAFILE&nbsp;&lt;filename&gt;&nbsp;[&nbsp;&lt;length&gt;&nbsp;]</dt>
@@ -337,30 +337,30 @@ FILE &quot;data_3.wav&quot; 0
 <p> 2. /etc/defaults/cdrdao </p>
 <p> 3. /etc/default/cdrdao </p>
 <p> 4. $HOME/.cdrdao </p>
-<p> Command line options will overwrite the loaded settings. The settings file contains name &#8211; value pairs separated by a colon. String values must be enclosed by &quot;. The file is automatically written if the command line option <i>&#8211;save</i> is used but it is also possible to modify it manually. Following values are defined:</p>
+<p> Command line options will overwrite the loaded settings. The settings file contains name &#8211; value pairs separated by a colon. String values must be enclosed by &quot;. The file is automatically written if the command line option <i>--save</i> is used but it is also possible to modify it manually. Following values are defined:</p>
 <dl>
 <dt>write_device</dt>
-<dd> Device used for operations <i>simulate, write, copy, blank, disk-info</i> and <i>unlock.</i> Corresponding option: <i>&#8211;device</i></dd>
+<dd> Device used for operations <i>simulate, write, copy, blank, disk-info</i> and <i>unlock.</i> Corresponding option: <i>--device</i></dd>
 <dt>write_driver</dt>
-<dd> Driver (including driver options) that is used for operations <i>simulate, write, copy, blank, disk-info </i> and <i>unlock.</i> Corresponding option: <i>&#8211;driver</i></dd>
+<dd> Driver (including driver options) that is used for operations <i>simulate, write, copy, blank, disk-info </i> and <i>unlock.</i> Corresponding option: <i>--driver</i></dd>
 <dt>write_speed</dt>
-<dd> Specifies writing speed. Corresponding option: &#8211;speed</dd>
+<dd> Specifies writing speed. Corresponding option: --speed</dd>
 <dt>write_buffers</dt>
-<dd> Specifies fifo buffers used for recording. Corresponding option: &#8211;buffers</dd>
+<dd> Specifies fifo buffers used for recording. Corresponding option: --buffers</dd>
 <dt>read_device</dt>
-<dd> Device used for operations <i>read-toc, read-cd</i> and <i>copy.</i> Corresponding option: <i>&#8211;device</i> or <i>&#8211;source-device</i></dd>
+<dd> Device used for operations <i>read-toc, read-cd</i> and <i>copy.</i> Corresponding option: <i>--device</i> or <i>--source-device</i></dd>
 <dt>read_driver</dt>
-<dd> Driver (including driver options) used for operations <i>read-toc, read-cd</i> and <i>copy.</i> Corresponding option: <i>&#8211;driver</i> or <i>&#8211;source-driver</i></dd>
+<dd> Driver (including driver options) used for operations <i>read-toc, read-cd</i> and <i>copy.</i> Corresponding option: <i>--driver</i> or <i>--source-driver</i></dd>
 <dt>read_paranoia_mode</dt>
-<dd> Paranoia mode used for operations <i>read-cd and copy.</i> Corresponding option: <i>&#8211;paranoia-mode</i></dd>
+<dd> Paranoia mode used for operations <i>read-cd and copy.</i> Corresponding option: <i>--paranoia-mode</i></dd>
 <dt>cddb_server_list</dt>
-<dd> CDDB server list for <i>read-cddb.</i> Corresponding option: <i>&#8211;cddb-servers</i></dd>
+<dd> CDDB server list for <i>read-cddb.</i> Corresponding option: <i>--cddb-servers</i></dd>
 <dt>cddb_timeout</dt>
-<dd> CDDB connection timeout in seconds used by <i>read-cddb.</i> Corresponding option: <i>&#8211;cddb-timeout</i></dd>
+<dd> CDDB connection timeout in seconds used by <i>read-cddb.</i> Corresponding option: <i>--cddb-timeout</i></dd>
 <dt>cddb_directory</dt>
-<dd> Local directory where fetched CDDB records will be stored, used by <i>read-cddb.</i> Corresponding option: <i>&#8211;cddb-directory</i></dd>
+<dd> Local directory where fetched CDDB records will be stored, used by <i>read-cddb.</i> Corresponding option: <i>--cddb-directory</i></dd>
 <dt>tmp_file_dir</dt>
-<dd> Directory where temporary WAV files will be created from decoding MP3 and Ogg Vorbis files. Corresponding option: <i>&#8211;tmpdir</i></dd></dl>
+<dd> Directory where temporary WAV files will be created from decoding MP3 and Ogg Vorbis files. Corresponding option: <i>--tmpdir</i></dd></dl>
 <h2>BUGS</h2>
 <p> If the program is terminated during the write/simulation process used IPC resources may not be released. Use ipcs(8) and ipcrm(8) to delete them.</p>
 <h2>AUTHOR</h2>

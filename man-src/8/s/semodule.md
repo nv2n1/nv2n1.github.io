@@ -23,9 +23,9 @@ description: "semodule – Manage SELinux policy modules."
 <dt><code>-i,--install=MODULE_PKG</code></dt>
 <dd>install/replace a module package</dd>
 <dt><code>-u,--upgrade=MODULE_PKG</code></dt>
-<dd>deprecated, alias for &#8211;install</dd>
+<dd>deprecated, alias for --install</dd>
 <dt><code>-b,--base=MODULE_PKG </code></dt>
-<dd>deprecated, alias for &#8211;install</dd>
+<dd>deprecated, alias for --install</dd>
 <dt><code>-r,--remove=MODULE_NAME</code></dt>
 <dd>remove existing module</dd>
 <dt><code>-l[KIND],--list-modules[=KIND]</code></dt>
@@ -60,9 +60,9 @@ description: "semodule – Manage SELinux policy modules."
 <dt><code>-v,--verbose </code></dt>
 <dd>be verbose</dd>
 <dt><code>-c,--cil</code></dt>
-<dd>Extract module as a CIL file. This only affects the &#8211;extract option and only modules listed in &#8211;extract after this option.</dd>
+<dd>Extract module as a CIL file. This only affects the --extract option and only modules listed in --extract after this option.</dd>
 <dt><code>-H,--hll</code></dt>
-<dd>Extract module as an HLL file. This only affects the &#8211;extract option and only modules listed in &#8211;extract after this option. </dd>
+<dd>Extract module as an HLL file. This only affects the --extract option and only modules listed in --extract after this option. </dd>
 </dl>
 <h2>Example</h2>
 <pre># Install or replace a base policy package.

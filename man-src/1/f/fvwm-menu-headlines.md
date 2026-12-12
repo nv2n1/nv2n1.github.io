@@ -23,7 +23,7 @@ description: "fvwm-menu-headlines – builds headlines menu definition for fvwm"
 <dt><code>--info</code> [site]</dt>
 <dd> if site name is given print the site specific info, otherwise print all site names</dd>
 <dt><code>--site</code> site</dt>
-<dd> defile a web site, headlines of which to show, this option also can be used together with &#8211;help to get new defaults. Default site: freshmeat.</dd>
+<dd> defile a web site, headlines of which to show, this option also can be used together with --help to get new defaults. Default site: freshmeat.</dd>
 <dt><code>--name</code> name</dt>
 <dd> define menu name (default is &#8220;MenuHeadlinesFreshmeat&#8221;)</dd>
 <dt><code>--title</code> title</dt>
@@ -50,22 +50,22 @@ description: "fvwm-menu-headlines – builds headlines menu definition for fvwm"
 </pre>
 <dt><code>--command</code> command-format</dt>
 <dd> like <code>--exec</code> above, but enables to specify any fvwm command, for example, &#8220;Function FuncFvwmShowURL &#8216;%u&#8221;&#8217; not only Exec. </dd>
-<p> In fact, &#8211;exec=&#8220;mozilla &#8216;%u&#8221;&#8217; is equivalent to &#8211;command=&#8220;Exec mozilla &#8216;%u&#8221;&#8217;</p>
+<p> In fact, --exec=&#8220;mozilla &#8216;%u&#8221;&#8217; is equivalent to --command=&#8220;Exec mozilla &#8216;%u&#8221;&#8217;</p>
 <dt><code>--icon-title</code> icon</dt>
 <dt><code>--icon-item</code> icon</dt>
 <dt><code>--icon-home</code> icon</dt>
 <dt><code>--icon-error</code> icon</dt>
 <dd> define menu icon for title, regular item, frontpage item and error item respectively. Default is no menu icons (equivalent to an empty icon argument).</dd>
 <dt><code>--wm-icons</code></dt>
-<dd> define icon names suitable for use with wm-icons package. Currently this is equivalent to: &#8211;icon-title &#8221; &#8211;icon-item menu/information.xpm &#8211;icon-home menu/home.xpm &#8211;icon-error menu/choice-no.xpm.</dd>
+<dd> define icon names suitable for use with wm-icons package. Currently this is equivalent to: --icon-title &#8221; --icon-item menu/information.xpm --icon-home menu/home.xpm --icon-error menu/choice-no.xpm.</dd>
 <dt><code>--frontpage</code> [where]</dt>
 <dd> add the site frontpage item to the menu. Optional value can be used to specify where this item will be placed in the menu &#8211; &#8216;top&#8217; or &#8216;t&#8217;, &#8216;bottom&#8217; or &#8216;b&#8217;.</dd>
 <dt><code>--proxy</code> host[:port]</dt>
-<dd> define a proxy to use. Example: &#8211;proxy proxy.inter.net:3128</dd>
+<dd> define a proxy to use. Example: --proxy proxy.inter.net:3128</dd>
 <dt><code>--file</code> [file]</dt>
 <dd> write the menu output to specified file. If no filename is given with this option (or empty filename), the default filename WORK_HOME/SITE.menu is used. Without this option or with &#8216;-&#8216; filename, the menu output is written to standard output.</dd>
 <dt><code>--fake</code> [file]</dt>
-<dd> don&#8217;t connect to the host using HTTP protocol, instead, read from WORK_HOME/SITE.in file. The following reads input from freshmeat.in (downloaded <a rel="nofollow" href="http://freshmeat.net/backend/recentnews.txt)">http://freshmeat.net/backend/recentnews.txt)</a> and saves output to segfault.menu (both files are in WORK_HOME): fvwm-menu-headlines &#8211;site freshmeat &#8211;fake &#8211;file</dd>
+<dd> don&#8217;t connect to the host using HTTP protocol, instead, read from WORK_HOME/SITE.in file. The following reads input from freshmeat.in (downloaded <a rel="nofollow" href="http://freshmeat.net/backend/recentnews.txt)">http://freshmeat.net/backend/recentnews.txt)</a> and saves output to segfault.menu (both files are in WORK_HOME): fvwm-menu-headlines --site freshmeat --fake --file</dd>
 <dt><code>--timeout</code> seconds</dt>
 <dd> limit a line reading from a socket to this timeout, the default timeout is 20 seconds.</dd></dl>
 <p> WORK_HOME of this script is ~/.fvwm/.fvwm-menu-headlines. It is created if needed. </p>

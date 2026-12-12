@@ -60,7 +60,7 @@ $ gdcm2vtk inputfile output.dcm
 </pre>
 <p> It uses the internal factory mechanism of VTK to recognize a file (CanRead function). See VTK supported file here: </p>
 <p> What image file formats can VTK read and write? <a rel="nofollow" href="http://www.vtk.org/Wiki/VTK_FAQ#What_image_file_formats_can_VTK_read_and_write.3F">http://www.vtk.org/Wiki/VTK_FAQ#What_image_file_formats_can_VTK_read_and_write.3F</a> </p>
-<p> If your input file has 4 components, the 4th comp (alpha) will be removed from the output file as DICOM does not support alpha component anymore (see &#8211;argb option). </p>
+<p> If your input file has 4 components, the 4th comp (alpha) will be removed from the output file as DICOM does not support alpha component anymore (see --argb option). </p>
 <p> Special care was taken for the following file format: </p>
 <pre>
    1. DICOM: Direction Cosines and vtkMedicalImageInformation are passed to the output
@@ -100,7 +100,7 @@ $ gdcm2vtk input.dcm output.dcm
 <p> <code>vtkGDCMImageReader</code> will be used to read in a DICOM file, not the default vtkDICOMImageReader. </p>
 <p> IMPORTANT NOTE: The internal VTK structured will be filled from the input DICOM, and then pass to the output DICOM writer. Some information might be lost during the conversion DICOM to VTK to DICOM. This option is mostly used to test the vtkGDCMImageReader/vtkGDCMImageWriter combination. </p>
 <p> IMPORTANT NOTE: When converting from a lossy format such as JPEG, the information of lossiness is important. The output DICOM will contains the required Lossy Image Compression attribute that indicates that image was lossy-compressed somewhere along the pipeline. See also gdcmimg (better handling of JPEG in general). </p>
-<p> IMPORTANT NOTE: When using &#8211;use-vtkdicom the output DICOM file will always be written as MR Image Storage as this information is not available from the reader itself. This allow setting the Image Orientation (Patient) properly.</p>
+<p> IMPORTANT NOTE: When using --use-vtkdicom the output DICOM file will always be written as MR Image Storage as this information is not available from the reader itself. This allow setting the Image Orientation (Patient) properly.</p>
 <h2>SEE ALSO</h2>
 <p> <code><a href="/docs/linux/man/1-gdcmdump/">gdcmdump</a></code>(1), <code><a href="/docs/linux/man/1-gdcmviewer/">gdcmviewer</a></code>(1), <code><a href="/docs/linux/man/1-gdcmimg/">gdcmimg</a></code>(1)</p>
 <h2>COPYRIGHT</h2>

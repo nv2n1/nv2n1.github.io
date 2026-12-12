@@ -32,7 +32,7 @@ description: "gkrellmd – The GNU Krell Monitors Server"
 <dt><code>-P, --port server_port</code></dt>
 <dd> Use <i>server_port</i> for the network connection.</dd>
 <dt><code>-a, --allow-host hostname</code></dt>
-<dd> Specify hosts which are allowed to connect. Multiple <i>allow-host</i> arguments may be given. If no hosts are specified on the command line or in a gkrellmd.conf file, then all hosts are allowed to connect. The <i>hostname</i> argument may be a text name or a IPv4 or IPv6 dotted notation. For IPv4, the simple subnet pattern x.y.z.* may be used. Also, if <i>hostname</i> is the keyword <code>ALL</code> then all hosts are allowed. This option is additive and specified hosts will be added to the hostnames listed in gkrellmd.conf files unless the <i>&#8211;clear-hosts</i> option is given first. </dd>
+<dd> Specify hosts which are allowed to connect. Multiple <i>allow-host</i> arguments may be given. If no hosts are specified on the command line or in a gkrellmd.conf file, then all hosts are allowed to connect. The <i>hostname</i> argument may be a text name or a IPv4 or IPv6 dotted notation. For IPv4, the simple subnet pattern x.y.z.* may be used. Also, if <i>hostname</i> is the keyword <code>ALL</code> then all hosts are allowed. This option is additive and specified hosts will be added to the hostnames listed in gkrellmd.conf files unless the <i>--clear-hosts</i> option is given first. </dd>
 <dt><code>-p, --plugin name</code></dt>
 <dd> For plugin development convenience, load and enable the command line specified plugin to avoid repeated install steps in the development cycle. See the README from the gkrellm <i>demo5</i> for more information on gkrellmd plugin development. Requires at least gkrellmd version 2.2.0.</dd>
 <dt><code>-pe, --plugin-enable name</code></dt>
@@ -40,13 +40,13 @@ description: "gkrellmd – The GNU Krell Monitors Server"
 <dt><code>-plist</code></dt>
 <dd> Output a list of plugins which are installed and available to enable and exit. Requires at least gkrellmd version 2.2.0.</dd>
 <dt><code>-plog</code></dt>
-<dd> Output a log of the plugin install process. When requesting a log, the <i>&#8211;detach</i> option will have no effect. Requires at least gkrellmd version 2.2.0.</dd>
+<dd> Output a log of the plugin install process. When requesting a log, the <i>--detach</i> option will have no effect. Requires at least gkrellmd version 2.2.0.</dd>
 <dt><code>-l, --logfile path</code></dt>
 <dd> Enable sending error and debugging messages to a log file.</dd>
 <dt><code>--syslog</code></dt>
 <dd> Enable sending logging messages to the syslog file. </dd>
 <dt><code>-c, --clear-hosts</code></dt>
-<dd> Clears the current list of allowed hosts. Use this before any <i>&#8211;allow-host</i> arguments if you want command line allowed hosts to override and not be additive to those specified in gkrellmd.conf files.</dd>
+<dd> Clears the current list of allowed hosts. Use this before any <i>--allow-host</i> arguments if you want command line allowed hosts to override and not be additive to those specified in gkrellmd.conf files.</dd>
 <dt><code>-d, --detach</code></dt>
 <dd> Runs gkrellmd in the background and detaches from the terminal.</dd>
 <dt><code>-U, --user username</code></dt>
@@ -90,7 +90,7 @@ description: "gkrellmd – The GNU Krell Monitors Server"
 <dt><code>reconnect-timeout 5</code></dt>
 <dt><code>plugin-enable gkrelltopd</code></dt>
 </dl>
-<p> With the exception of <i>&#8211;allow-host,</i> command line args will override options in gkrellmd.conf files. </p>
+<p> With the exception of <i>--allow-host,</i> command line args will override options in gkrellmd.conf files. </p>
 </dl>
 <dt><i>/usr/local/etc/gkrellmd.conf</i></dt>
 <dd> Local server config file which is read second.</dd>

@@ -32,7 +32,7 @@ flag</pre>
 query
 info
 stats</pre>
-<p>Run &quot;smart command &#8211;help&quot; for more information.</p>
+<p>Run &quot;smart command --help&quot; for more information.</p>
 <h2>Options</h2>
 <dl>
 <dt><code>--version</code></dt>

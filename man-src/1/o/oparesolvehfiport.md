@@ -14,7 +14,7 @@ description: "oparesolvehfiport"
 <p> oparesolvehfiport <i>hfi</i> <i>port</i></p>
 <h2>Options</h2>
 <dl>
-<dt>&#8211;help</dt>
+<dt>--help</dt>
 <dd> Produces full help text. </dd>
 <dt>
 &nbsp;<i>hfi</i>&nbsp;</dt>

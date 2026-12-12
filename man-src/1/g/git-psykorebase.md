@@ -10,8 +10,8 @@ description: "git-psykorebase – Rebase a branch with a merge commit"
 
 <p> <code>git-psykorebase</code> &#8211; Rebase a branch with a merge commit</p>
 <h2>SYNOPSIS</h2>
-<p> <code>git-psykorebase</code> &lt;target_branch&gt; [&lt;feature_branch&gt;] [&#8211;no-ff] </p>
-<p> <code>git-psykorebase</code> &#8211;continue</p>
+<p> <code>git-psykorebase</code> &lt;target_branch&gt; [&lt;feature_branch&gt;] [--no-ff] </p>
+<p> <code>git-psykorebase</code> --continue</p>
 <h2>DESCRIPTION</h2>
 <p> Rebase the <code>feature_branch</code> on top of the <code>target_branch</code>, the <code>feature_branch</code> defaults to the current one.</p>
 <h2>OPTIONS</h2>

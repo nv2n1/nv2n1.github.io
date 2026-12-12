@@ -17,7 +17,7 @@ description: "elinks – lynx-like alternative character mode WWW browser"
 <p> ELinks can handle both local files and remote URLs. The main supported remote URL protocols are <i>HTTP</i>, <i>HTTPS</i> (with SSL support compiled in) and <i>FTP</i>. Additional protocol support exists for <i>BitTorrent</i> <i>finger</i>, <i>Gopher</i>, <i>SMB</i> and <i>NNTP</i>. </p>
 <p> The homepage of <i>ELinks</i> can be found at &lt;<a rel="nofollow" href="http://elinks.cz/">http://elinks.cz/</a>&gt;, where the ELinks manual is also hosted. </p>
 <h2>OPTIONS</h2>
-<p> Most options can be set in the user interface or config file, so usually you do not need to care about them. Note that this list is roughly equivalent to the output of running ELinks with the option &#8211;long-help. </p>
+<p> Most options can be set in the user interface or config file, so usually you do not need to care about them. Note that this list is roughly equivalent to the output of running ELinks with the option --long-help. </p>
 <p> <code>-anonymous</code> <i>[0|1]</i> (default: 0)</p>
 <dl>
 <dd> Restricts ELinks so it can run on an anonymous account. Local file browsing, downloads, and modification of options will be disabled. Execution of viewers is allowed, but entries in the association table can&#8217;t be added or modified.</dd></dl>

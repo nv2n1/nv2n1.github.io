@@ -131,7 +131,7 @@ description: "DVDISASTER – data loss/scratch/aging protection for optical medi
 <dt><code>--defective-dump d</code></dt>
 <dd> Specifies the sub directory for storing incomplete raw sectors.</dd>
 <dt><code>--driver d (Linux only)</code></dt>
-<dd> Selects between the sg (SG_IO) driver (default setting) and the older cdrom (CDROM_SEND_PACKET) driver for accessing the optical drives. Both drivers should work equally well; however the cdrom driver is known to cause system failures on some ancient SCSI controllers. The older cdrom driver was the default upto and including dvdisaster 0.72.x; if the now pre-selected sg driver changes something to the worse for you please switch back to the older driver using &#8211;driver=cdrom.</dd>
+<dd> Selects between the sg (SG_IO) driver (default setting) and the older cdrom (CDROM_SEND_PACKET) driver for accessing the optical drives. Both drivers should work equally well; however the cdrom driver is known to cause system failures on some ancient SCSI controllers. The older cdrom driver was the default upto and including dvdisaster 0.72.x; if the now pre-selected sg driver changes something to the worse for you please switch back to the older driver using --driver=cdrom.</dd>
 <dt><code>--eject</code></dt>
 <dd> eject medium after successful read.</dd>
 <dt><code>--encoding-algorithm [32bit|64bit|SSE2|AltiVec]</code></dt>
@@ -155,7 +155,7 @@ description: "DVDISASTER – data loss/scratch/aging protection for optical medi
 <dt><code>--internal-rereads n</code></dt>
 <dd> internal read attempts for defective CD media sectors (default: -1)</dd>
 <dl>
-<dd> The drive firmware usually retries unreadable sectors a few times before giving up and returning a read error. It is more efficient to set this to 0 or 1 and manage read attempts through the &#8211;read-attempts parameter. Most drives ignore this setting anyways. Use -1 to leave the drive at its default setting.</dd></dl>
+<dd> The drive firmware usually retries unreadable sectors a few times before giving up and returning a read error. It is more efficient to set this to 0 or 1 and manage read attempts through the --read-attempts parameter. Most drives ignore this setting anyways. Use -1 to leave the drive at its default setting.</dd></dl>
 <dt><code>--medium-info</code></dt>
 <dd> Prints information about the currently inserted medium.</dd>
 <dt><code>--old-ds-marker</code></dt>

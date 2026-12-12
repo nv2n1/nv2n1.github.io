@@ -16,28 +16,28 @@ git name - rev[--tags][--refs = &lt;pattern&gt;](--all | --stdin | &lt;commit - 
 <h2>DESCRIPTION</h2>
 <p> Finds symbolic names suitable for human digestion for revisions given in any format parsable by <i>git rev-parse</i>.</p>
 <h2>OPTIONS</h2>
-<p> &#8211;tags</p>
+<p> --tags</p>
 <dl>
 <dd> Do not use branch names, but only tags to name the commits</dd></dl>
-<p> &#8211;refs=&lt;pattern&gt;</p>
+<p> --refs=&lt;pattern&gt;</p>
 <dl>
 <dd> Only use refs whose names match a given shell pattern. The pattern can be one of branch name, tag name or fully qualified ref name. If given multiple times, use refs whose names match any of the given shell patterns. Use <code>--no-refs</code> to clear any previous ref patterns given.</dd></dl>
-<p> &#8211;exclude=&lt;pattern&gt;</p>
+<p> --exclude=&lt;pattern&gt;</p>
 <dl>
-<dd> Do not use any ref whose name matches a given shell pattern. The pattern can be one of branch name, tag name or fully qualified ref name. If given multiple times, a ref will be excluded when it matches any of the given patterns. When used together with &#8211;refs, a ref will be used as a match only when it matches at least one &#8211;refs pattern and does not match any &#8211;exclude patterns. Use <code>--no-exclude</code> to clear the list of exclude patterns.</dd></dl>
-<p> &#8211;all</p>
+<dd> Do not use any ref whose name matches a given shell pattern. The pattern can be one of branch name, tag name or fully qualified ref name. If given multiple times, a ref will be excluded when it matches any of the given patterns. When used together with --refs, a ref will be used as a match only when it matches at least one --refs pattern and does not match any --exclude patterns. Use <code>--no-exclude</code> to clear the list of exclude patterns.</dd></dl>
+<p> --all</p>
 <dl>
 <dd> List all commits reachable from all refs</dd></dl>
-<p> &#8211;stdin</p>
+<p> --stdin</p>
 <dl>
-<dd> Transform stdin by substituting all the 40-character SHA-1 hexes (say $hex) with &quot;$hex ($rev_name)&quot;. When used with &#8211;name-only, substitute with &quot;$rev_name&quot;, omitting $hex altogether. Intended for the scripter&#8217;s use.</dd></dl>
-<p> &#8211;name-only</p>
+<dd> Transform stdin by substituting all the 40-character SHA-1 hexes (say $hex) with &quot;$hex ($rev_name)&quot;. When used with --name-only, substitute with &quot;$rev_name&quot;, omitting $hex altogether. Intended for the scripter&#8217;s use.</dd></dl>
+<p> --name-only</p>
 <dl>
-<dd> Instead of printing both the SHA-1 and the name, print only the name. If given with &#8211;tags the usual tag prefix of &quot;tags/&quot; is also omitted from the name, matching the output of <code>git-describe</code> more closely.</dd></dl>
-<p> &#8211;no-undefined</p>
+<dd> Instead of printing both the SHA-1 and the name, print only the name. If given with --tags the usual tag prefix of &quot;tags/&quot; is also omitted from the name, matching the output of <code>git-describe</code> more closely.</dd></dl>
+<p> --no-undefined</p>
 <dl>
 <dd> Die with error code != 0 when a reference is undefined, instead of printing <code>undefined</code>.</dd></dl>
-<p> &#8211;always</p>
+<p> --always</p>
 <dl>
 <dd> Show uniquely abbreviated commit object as fallback.</dd></dl>
 <h2>EXAMPLES</h2>

@@ -34,32 +34,32 @@ git reflog[show][log - options][&lt;ref&gt;] git reflog expire[--expire = &lt;ti
 <h3>Options for <code>show</code></h3>
 <p> <code>git reflog show</code> accepts any of the options accepted by <code>git log</code>.</p>
 <h3>Options for <code>expire</code></h3>
-<p> &#8211;all</p>
+<p> --all</p>
 <dl>
 <dd> Process the reflogs of all references.</dd></dl>
-<p> &#8211;single-worktree</p>
+<p> --single-worktree</p>
 <dl>
 <dd> By default when <code>--all</code> is specified, reflogs from all working trees are processed. This option limits the processing to reflogs from the current working tree only.</dd></dl>
-<p> &#8211;expire=&lt;time&gt;</p>
+<p> --expire=&lt;time&gt;</p>
 <dl>
 <dd> Prune entries older than the specified time. If this option is not specified, the expiration time is taken from the configuration setting <code>gc.reflogExpire</code>, which in turn defaults to 90 days. <code>--expire=all</code> prunes entries regardless of their age; <code>--expire=never</code> turns off pruning of reachable entries (but see <code>--expire-unreachable</code>).</dd></dl>
-<p> &#8211;expire-unreachable=&lt;time&gt;</p>
+<p> --expire-unreachable=&lt;time&gt;</p>
 <dl>
 <dd> Prune entries older than <code>&lt;time&gt;</code> that are not reachable from the current tip of the branch. If this option is not specified, the expiration time is taken from the configuration setting <code>gc.reflogExpireUnreachable</code>, which in turn defaults to 30 days. <code>--expire-unreachable=all</code> prunes unreachable entries regardless of their age; <code>--expire-unreachable=never</code> turns off early pruning of unreachable entries (but see <code>--expire</code>).</dd></dl>
-<p> &#8211;updateref</p>
+<p> --updateref</p>
 <dl>
 <dd> Update the reference to the value of the top reflog entry (i.e. &lt;ref&gt;@{0}) if the previous top entry was pruned. (This option is ignored for symbolic references.)</dd></dl>
-<p> &#8211;rewrite</p>
+<p> --rewrite</p>
 <dl>
 <dd> If a reflog entry&#8217;s predecessor is pruned, adjust its &quot;old&quot; SHA-1 to be equal to the &quot;new&quot; SHA-1 field of the entry that now precedes it.</dd></dl>
-<p> &#8211;stale-fix</p>
+<p> --stale-fix</p>
 <dl>
 <dd> Prune any reflog entries that point to &quot;broken commits&quot;. A broken commit is a commit that is not reachable from any of the reference tips and that refers, directly or indirectly, to a missing commit, tree, or blob object. </dd>
 <p> This computation involves traversing all the reachable objects, i.e. it has the same cost as <i>git prune</i>. It is primarily intended to fix corruption caused by garbage collecting using older versions of Git, which didn&#8217;t protect objects referred to by reflogs.</dl>
-<p> -n, &#8211;dry-run</p>
+<p> -n, --dry-run</p>
 <dl>
 <dd> Do not actually prune any entries; just show what would have been pruned.</dd></dl>
-<p> &#8211;verbose</p>
+<p> --verbose</p>
 <dl>
 <dd> Print extra information on screen.</dd></dl>
 <h3>Options for <code>delete</code></h3>

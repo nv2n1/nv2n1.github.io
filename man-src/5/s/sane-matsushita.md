@@ -23,7 +23,7 @@ description: "sane-matsushita – SANE backend for Panasonic KV-SS high speed sc
 </dd></dl>
 <p> (*) WARNING: None of the advanced options of these scanners are available (ie no color, no high resolution, no automatic cropping). Basically, the driver does no more than what it does for the KV-SS25. I don&#8217;t have access to such scanners, and thus cannot add these options. Other Panasonic high speed scanners may or may not work with that backend. Valid command line options and their syntax can be listed by using</p>
 <dl>
-<dd>scanimage &#8211;help -d matsushita</dd></dl>
+<dd>scanimage --help -d matsushita</dd></dl>
 <dl>
 <dt><code>Scan Mode</code></dt>
 <dt><code>--mode</code></dt>
@@ -38,7 +38,7 @@ description: "sane-matsushita – SANE backend for Panasonic KV-SS high speed sc
 <dt><code>--paper-size A4|&#8230;|Legal|Letter [A4]</code></dt>
 <dd>options selects the area to scan. It adjust the <code>-l -t -x -y</code> options accordingly. It does not need to be the real size of the paper.</dd>
 <dt><code>-l -t -x -y</code></dt>
-<dd>control the scan area: -l sets the top left x coordinate, -t the top left y coordinate, -x selects the width and -y the height of the scan area. All parameters are specified in millimeters. It is possible to use the option <i>&#8211;paper-size</i> instead.</dd>
+<dd>control the scan area: -l sets the top left x coordinate, -t the top left y coordinate, -x selects the width and -y the height of the scan area. All parameters are specified in millimeters. It is possible to use the option <i>--paper-size</i> instead.</dd>
 <dt><code>Enhancement</code></dt>
 <dt><code>--brightness</code></dt>
 <dd>controls the brightness of the acquired image. The value varies from 1 to 255, or less, depending on the scanner model.</dd>
@@ -86,7 +86,7 @@ description: "sane-matsushita – SANE backend for Panasonic KV-SS high speed sc
 <h2>Scanning Example</h2>
 <p>To date, the only frontend capable of using this scanner at full speed is <code><a href="/docs/linux/man/1-scanadf/">scanadf</a></code>(1). </p>
 <p> A <code><a href="/docs/linux/man/1-scanadf/">scanadf</a></code>(1) command line would be: </p>
-<p> scanadf -d matsushita &#8211;output-file scan%04d.pbm &#8211;start-count 0 &#8211;duplex &#8211;resolution 300 &#8211;feeder-mode=&quot;All pages&quot; &#8211;paper-size=&quot;A4&quot;</p>
+<p> scanadf -d matsushita --output-file scan%04d.pbm --start-count 0 --duplex --resolution 300 --feeder-mode=&quot;All pages&quot; --paper-size=&quot;A4&quot;</p>
 <h2>Bugs</h2>
 <p>None known. </p>
 <h2>See Also</h2>

@@ -20,38 +20,38 @@ git send - pack[--dry - run][--force][--receive - pack = &lt;git - receive - pac
 <p> Usually you would want to use <i>git push</i>, which is a higher-level wrapper of this command, instead. See <code><a href="/docs/linux/man/1-git-push/">git-push</a></code>(1). </p>
 <p> Invokes <i>git-receive-pack</i> on a possibly remote repository, and updates it from the current repository, sending named refs.</p>
 <h2>OPTIONS</h2>
-<p> &#8211;receive-pack=&lt;git-receive-pack&gt;</p>
+<p> --receive-pack=&lt;git-receive-pack&gt;</p>
 <dl>
 <dd> Path to the <i>git-receive-pack</i> program on the remote end. Sometimes useful when pushing to a remote repository over ssh, and you do not have the program in a directory on the default $PATH.</dd></dl>
-<p> &#8211;exec=&lt;git-receive-pack&gt;</p>
+<p> --exec=&lt;git-receive-pack&gt;</p>
 <dl>
-<dd> Same as &#8211;receive-pack=&lt;git-receive-pack&gt;.</dd></dl>
-<p> &#8211;all</p>
+<dd> Same as --receive-pack=&lt;git-receive-pack&gt;.</dd></dl>
+<p> --all</p>
 <dl>
 <dd> Instead of explicitly specifying which refs to update, update all heads that locally exist.</dd></dl>
-<p> &#8211;stdin</p>
+<p> --stdin</p>
 <dl>
 <dd> Take the list of refs from stdin, one per line. If there are refs specified on the command line in addition to this option, then the refs from stdin are processed after those on the command line. </dd>
 <p> If <code>--stateless-rpc</code> is specified together with this option then the list of refs must be in packet format (pkt-line). Each ref must be in a separate packet, and the list must end with a flush packet.</dl>
-<p> &#8211;dry-run</p>
+<p> --dry-run</p>
 <dl>
 <dd> Do everything except actually send the updates.</dd></dl>
-<p> &#8211;force</p>
+<p> --force</p>
 <dl>
 <dd> Usually, the command refuses to update a remote ref that is not an ancestor of the local ref used to overwrite it. This flag disables the check. What this means is that the remote repository can lose commits; use it with care.</dd></dl>
-<p> &#8211;verbose</p>
+<p> --verbose</p>
 <dl>
 <dd> Run verbosely.</dd></dl>
-<p> &#8211;thin</p>
+<p> --thin</p>
 <dl>
 <dd> Send a &quot;thin&quot; pack, which records objects in deltified form based on objects not included in the pack to reduce network traffic.</dd></dl>
-<p> &#8211;atomic</p>
+<p> --atomic</p>
 <dl>
 <dd> Use an atomic transaction for updating the refs. If any of the refs fails to update then the entire push will fail without changing any refs.</dd></dl>
-<p> &#8211;[no-]signed, &#8211;signed=(true|false|if-asked)</p>
+<p> &#8211;[no-]signed, --signed=(true|false|if-asked)</p>
 <dl>
 <dd> GPG-sign the push request to update refs on the receiving side, to allow it to be checked by the hooks and/or be logged. If <code>false</code> or <code>--no-signed</code>, no signing will be attempted. If <code>true</code> or <code>--signed</code>, the push will fail if the server does not support signed pushes. If set to <code>if-asked</code>, sign if and only if the server supports signed pushes. The push will also fail if the actual call to <code>gpg --sign</code> fails. See <code><a href="/docs/linux/man/1-git-receive-pack/">git-receive-pack</a></code>(1) for the details on the receiving end.</dd></dl>
-<p> &#8211;push-option=&lt;string&gt;</p>
+<p> --push-option=&lt;string&gt;</p>
 <dl>
 <dd> Pass the specified string as a push option for consumption by hooks on the server side. If the server doesn&#8217;t support push options, error out. See <code><a href="/docs/linux/man/1-git-push/">git-push</a></code>(1) and <code><a href="/docs/linux/man/5-githooks/">githooks</a></code>(5) for details.</dd></dl>
 <p> &lt;host&gt;</p>
@@ -80,7 +80,7 @@ git send - pack[--dry - run][--force][--receive - pack = &lt;git - receive - pac
 <dl>
 <dd> &bull; &lt;src&gt; == &lt;dst&gt; and the ref that matched the &lt;src&gt; must not exist in the set of remote refs; the ref matched &lt;src&gt; locally is used as the name of the destination.</dd></dl>
 </dl>
-<p> Without &#8216;&#8211;force`, the &lt;src&gt; ref is stored at the remote only if &lt;dst&gt; does not exist, or &lt;dst&gt; is a proper subset (i.e. an ancestor) of &lt;src&gt;. This check, known as &quot;fast-forward check&quot;, is performed in order to avoid accidentally overwriting the remote ref and lose other peoples&#8217; commits from there. </p>
+<p> Without &#8216;--force`, the &lt;src&gt; ref is stored at the remote only if &lt;dst&gt; does not exist, or &lt;dst&gt; is a proper subset (i.e. an ancestor) of &lt;src&gt;. This check, known as &quot;fast-forward check&quot;, is performed in order to avoid accidentally overwriting the remote ref and lose other peoples&#8217; commits from there. </p>
 <p> With <code>--force</code>, the fast-forward check is disabled for all refs. </p>
 <p> Optionally, a &lt;ref&gt; parameter can be prefixed with a plus <i>+</i> sign to disable the fast-forward check only on that ref.</p>
 <h2>GIT</h2>

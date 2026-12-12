@@ -97,7 +97,7 @@ Code:
 <h2>OPTIONS</h2>
 <dl>
 <dl>
-<dt>-help &#8211;help -?</dt>
+<dt>-help --help -?</dt>
 <dd> Prints out help message for <code>javap</code>.</dd>
 <dt>-version</dt>
 <dd> Prints out version information.</dd>

@@ -116,8 +116,8 @@ description: "jigdo-file – Prepare files for Jigsaw Download (distribution of 
 <dt>*</dt>
 <dd> <code>FILE</code>=&quot;/path//a/b/file&quot; &#8211; For convenience, the complete path of the file. The variable is always set to $LABELPATH$MATCHPATH$LEAF.</dd></dl>
 </dl>
-<p> Please be careful to correctly quote the string passed to this option, otherwise your supplied command will not work with filenames that contain spaces. As an example, to create a backup of hard links to the matched files, use the following option: &#8211;match-exec=&#8217;mkdir -p &quot;${LABEL:-.}/$MATCHPATH&quot; &amp;&amp; ln -f &quot;$FILE&quot; &quot;${LABEL:-.}/$MATCHPATH$LEAF&quot;&#8217; </p>
-<p> By default, no command is executed. Use &#8211;match-exec=&quot;&quot; to remove a command string which was set with an earlier use of this option.</p>
+<p> Please be careful to correctly quote the string passed to this option, otherwise your supplied command will not work with filenames that contain spaces. As an example, to create a backup of hard links to the matched files, use the following option: --match-exec=&#8217;mkdir -p &quot;${LABEL:-.}/$MATCHPATH&quot; &amp;&amp; ln -f &quot;$FILE&quot; &quot;${LABEL:-.}/$MATCHPATH$LEAF&quot;&#8217; </p>
+<p> By default, no command is executed. Use --match-exec=&quot;&quot; to remove a command string which was set with an earlier use of this option.</p>
 <dt><code>--greedy-matching</code></dt>
 <dd> <code>This is the default.</code> Imagine that your image contains a <i>.tar</i> file which in turn contains another file <i>x</i>, and that you provide both the <i>.tar</i> and the files inside it on the command line. When <code>jigdo-file</code> scans the image, it encounters the beginning of the <i>.tar</i> file, and then the file <i>x</i>. </dd>
 <p> At this point, a decision must be made: Should the smaller file <i>x</i> be recorded as matched, or should it be ignored in favour of the larger (and thus better) match of the <i>.tar</i> file? Unfortunately, at this point it is not clear whether there will actually be a full match of the <i>.tar</i>, so by default, the program prefers the small match.</p>

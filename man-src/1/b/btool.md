@@ -33,7 +33,7 @@ description: "btool – Barry Project's program to interface with BlackBerry han
 <dt><code>-f file</code></dt>
 <dd> Filename to write or read handheld data to/from. Used in conjunction with the -d and -s options, respectively. Note: the file format of this file is not backward compatible between devel releases.</dd>
 <dt><code>-i charset</code></dt>
-<dd> Specifies the iconv charset to use for converting international strings. The Blackberry uses the WINDOWS-1252 charset, which is incompatible with the more common code pages used in Linux. The most useful charset to use with this option is UTF-8, and is highly recommended. Any other charset available via &#8216;iconv &#8211;list&#8217; can be used here too, but may not be successful for some character conversions.</dd>
+<dd> Specifies the iconv charset to use for converting international strings. The Blackberry uses the WINDOWS-1252 charset, which is incompatible with the more common code pages used in Linux. The most useful charset to use with this option is UTF-8, and is highly recommended. Any other charset available via &#8216;iconv --list&#8217; can be used here too, but may not be successful for some character conversions.</dd>
 <dt><code>-l</code></dt>
 <dd> Lists attached Blackberry devices, and their PIN numbers.</dd>
 <dt><code>-L</code></dt>

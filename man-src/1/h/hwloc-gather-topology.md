@@ -30,15 +30,15 @@ description: "hwloc-gather-topology – Saves the relevant Linux topology files 
 <p> To use these data with hwloc utilities you have to unpack <code>myhost.tar.bz2</code> archive first: </p>
 <p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>tar jxvf /tmp/myhost.tar.bz2</p>
 <p> A new directory named <code>myhost</code> now contains all topology files. Then you ask various hwloc utilities to use this topology instead of the one of the real machine by passing <code>--input myhost</code>. To display the topology just run: </p>
-<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>lstopo &#8211;input ./myhost</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>lstopo --input ./myhost</p>
 <p> It is not necessary that the topology is extracted in the current directory, absolute or relative paths are also supported: </p>
-<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>lstopo &#8211;input /path/to/remote/host/extracted/topology/</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>lstopo --input /path/to/remote/host/extracted/topology/</p>
 <p> To see how hwloc would distribute 8 parallel jobs on the original host: </p>
-<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>hwloc-distrib &#8211;input myhost &#8211;single 8</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>hwloc-distrib --input myhost --single 8</p>
 <p> To get the corresponding physical indexes in the previous command: </p>
-<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>hwloc-calc &#8211;input myhost &#8211;po &#8211;li &#8211;proclist $(hwloc-distrib &#8211;input myhost &#8211;single 8)</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>hwloc-calc --input myhost --po --li --proclist $(hwloc-distrib --input myhost --single 8)</p>
 <p> Any program may actually override the default topology with a given archived one even if it does not have a <code>--input</code> option. The <code>HWLOC_FSROOT</code> environment variable should be used to do so: </p>
-<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>HWLOC_FSROOT=myhost hwloc-calc &#8211;po &#8211;li &#8211;proclist $(hwloc-distrib &#8211;single 8)</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>HWLOC_FSROOT=myhost hwloc-calc --po --li --proclist $(hwloc-distrib --single 8)</p>
 <p> All these commands will produce the same output as if executed directly on the host on which the topology information was originally gathered by the <code>hwloc-gather-topology</code> script.</p>
 <h2>RETURN VALUE</h2>
 <p> Upon successful execution, <code>hwloc-gather-topology</code> will exit with the code 0. </p>

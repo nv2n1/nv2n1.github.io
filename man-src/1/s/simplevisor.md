@@ -10,7 +10,7 @@ description: "simplevisor 1.2 – simple daemons supervisor"
 
 <p> simplevisor 1.2 &#8211; simple daemons supervisor </p>
 <h2>SYNOPSIS</h2>
-<p> <code>simplevisor</code> [&#8211;conf CONF][&#8211;conftype CONFTYPE][&#8211;daemon][&#8211;interval INTERVAL][-h][&#8211;log LOG][&#8211;logfile LOGFILE][&#8211;loglevel LOGLEVEL][&#8211;logname LOGNAME][-p PIDFILE][&#8211;store STORE][&#8211;version] command [path]</p>
+<p> <code>simplevisor</code> [--conf CONF][--conftype CONFTYPE][--daemon][--interval INTERVAL][-h][--log LOG][--logfile LOGFILE][--loglevel LOGLEVEL][--logname LOGNAME][-p PIDFILE][--store STORE][--version] command [path]</p>
 <h2>DESCRIPTION</h2>
 <p> Simplevisor is a simple daemons supervisor, it is inspired by Erlang OTP and it can supervise hierarchies of services. </p>
 <p> COMMANDS </p>
@@ -28,7 +28,7 @@ description: "simplevisor 1.2 – simple daemons supervisor"
 <p> If a path is not given and the root entry is a supervisor: </p>
 <p> start<br/>
 &nbsp;start the simplevisor process which start the supervision.<br/>
-&nbsp;It can be used with &#8211;daemon if you want it as daemon </p>
+&nbsp;It can be used with --daemon if you want it as daemon </p>
 <p> stop<br/>
 &nbsp;stop the simplevisor process and all its children, if running </p>
 <p> status<br/>

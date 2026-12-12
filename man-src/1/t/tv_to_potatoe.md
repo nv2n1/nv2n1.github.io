@@ -10,7 +10,7 @@ description: "tv_to_potatoe – Convert XMLTV listings to potatoe format."
 
 <p> tv_to_potatoe &#8211; Convert XMLTV listings to potatoe format. </p>
 <h2>SYNOPSIS</h2>
-<p> tv_to_potatoe [&#8211;help] [&#8211;outdir PATH] [&#8211;lang LANGUAGE] [FILE&#8230;]</p>
+<p> tv_to_potatoe [--help] [--outdir PATH] [--lang LANGUAGE] [FILE&#8230;]</p>
 <h2>DESCRIPTION</h2>
 <p> Read XMLTV data and output potatoe files to either the current working directory or the specified one. </p>
 <p> <code>--outdir </code><code>PATH</code> write to PATH rather than current working directory </p>

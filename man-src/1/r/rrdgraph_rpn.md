@@ -88,8 +88,8 @@ will be the average between(t1 - shift1 - window) and (t1 - shift1) and between(
 </code></pre>
 <p> The function is by design NAN-safe. This also allows for extrapolation into the future (say a few days) &#8211; you may need to define the data series whit the optional start= parameter, so that the source data series has enough data to provide prediction also at the beginning of a graph&#8230; </p>
 <p> Here an example, that will create a 10 day graph that also shows the prediction 3 days into the future with its uncertainty value (as defined by avg+-4*sigma) This also shows if the prediction is exceeded at a certain point. </p>
-<p> rrdtool graph image.png &#8211;imgformat=PNG \<br/>
-&nbsp;&#8211;start=-7days &#8211;end=+3days &#8211;width=1000 &#8211;height=200 &#8211;alt-autoscale-max&nbsp;\<br/>
+<p> rrdtool graph image.png --imgformat=PNG \<br/>
+&nbsp;&#8211;start=-7days --end=+3days --width=1000 --height=200 --alt-autoscale-max&nbsp;\<br/>
 &nbsp;DEF:value=value.rrd:value:AVERAGE:start=-14days&nbsp;\<br/>
 &nbsp;LINE1:value#ff0000:value&nbsp;\<br/>
 &nbsp;CDEF:predict=86400,-7,1800,value,PREDICT&nbsp;\<br/>

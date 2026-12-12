@@ -333,7 +333,7 @@ for labels/subprojects j=1&#8230;total</p>
 <p> For example, if <code>SubprojectA</code> showed <code>100 sec*proc</code> and <code>SubprojectB</code> showed <code>10 sec*proc</code>, then CTest allocated approximately 10 times the CPU/core time to run the tests for <code>SubprojectA</code> than for <code>SubprojectB</code> (e.g. so if effort is going to be expended to reduce the cost of the test suite for the whole project, then reducing the cost of the test suite for <code>SubprojectA</code> would likely have a larger impact than effort to reduce the cost of the test suite for <code>SubprojectB</code>).</dl>
 <h2>BUILD AND TEST MODE</h2>
 <p> CTest provides a command-line signature to configure (i.e. run cmake on), build, and/or execute a test: </p>
-<p>ctest&#8211; build &#8211; and-test&lt;path &#8211; to &#8211; source&gt;&lt;path &#8211; to &#8211; build&gt; &#8211;build &#8211; generator&lt;generator&gt;[&lt;options&gt;&#8230;][&#8211;build &#8211; options&lt;opts&gt;&#8230;][&#8211;test &#8211; command&lt;command&gt;[&lt;args&gt;&#8230;]]</p>
+<p>ctest&#8211; build &#8211; and-test&lt;path &#8211; to &#8211; source&gt;&lt;path &#8211; to &#8211; build&gt; --build &#8211; generator&lt;generator&gt;[&lt;options&gt;&#8230;][--build &#8211; options&lt;opts&gt;&#8230;][--test &#8211; command&lt;command&gt;[&lt;args&gt;&#8230;]]</p>
 <p> The configure and test steps are optional. The arguments to this command line are the source and binary directories. The <code>--build-generator</code> option <i>must</i> be provided to use <code>--build-and-test</code>. If <code>--test-command</code> is specified then that will be run after the build is complete. Other options that affect this mode include:</p>
 <dl>
 <dt><code>--build-target</code></dt>

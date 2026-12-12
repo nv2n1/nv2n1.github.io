@@ -664,7 +664,7 @@ description: "genisoimage – create ISO9660/Joliet/HFS filesystem with optional
 <dd> mount -t hfs /dev/fd0 /mnt/floppy</dd></dl>
 <p> The floppy will be mounted as a CAP filesystem by default. Then run <code>genisoimage</code> using something like:</p>
 <dl>
-<dd> genisoimage &#8211;cap -o output source_dir /mnt/floppy</dd></dl>
+<dd> genisoimage --cap -o output source_dir /mnt/floppy</dd></dl>
 <p> If you are not using Linux, you can use <code>hfsutils</code> to copy the icon file from the floppy. However, care has to be taken, as the icon file contains a control character. For example:</p>
 <dl>
 <dd> hmount /dev/fd0<br/>
@@ -672,7 +672,7 @@ description: "genisoimage – create ISO9660/Joliet/HFS filesystem with optional
  hcopy -m Icon^V^M icon_dir/icon</dd></dl>
 <p> Where `^V^M&#8217; is control-V followed by control-M. Then run <code>genisoimage</code> by using something like:</p>
 <dl>
-<dd> genisoimage &#8211;macbin -o output source_dir icon_dir</dd></dl>
+<dd> genisoimage --macbin -o output source_dir icon_dir</dd></dl>
 <p> The procedure for creating/using custom folder icons is very similar &#8212; paste an icon to folder&#8217;s &quot;Get Info&quot; box and transfer the resulting <i>Icon
 </i> file to the relevant directory in the <code>genisoimage</code> source tree. </p>
 <p> You may want to hide the icon files from the ISO9660 and Joliet trees. </p>
@@ -743,7 +743,7 @@ MD5sum   File size  Path
 <dd> % genisoimage -o cd.iso -R -J -hfs cd_dir</dd></dl>
 <p> To create a HFS hybrid CD from the source directory <i>cd_dir</i> that contains Netatalk Apple/Unix files:</p>
 <dl>
-<dd> % genisoimage -o cd.iso &#8211;netatalk cd_dir</dd></dl>
+<dd> % genisoimage -o cd.iso --netatalk cd_dir</dd></dl>
 <p> To create a HFS hybrid CD from the source directory <i>cd_dir</i>, giving all files CREATOR and TYPES based on just their filename extensions listed in the file &quot;mapping&quot;.:</p>
 <dl>
 <dd> % genisoimage -o cd.iso -map mapping cd_dir</dd></dl>

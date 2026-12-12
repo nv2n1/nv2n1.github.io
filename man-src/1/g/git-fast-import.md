@@ -18,16 +18,16 @@ frontend | <i>git fast-import</i> [&lt;options&gt;]
 <p> fast-import reads a mixed command/data stream from standard input and writes one or more packfiles directly into the current repository. When EOF is received on standard input, fast import writes out updated branch and tag refs, fully updating the current repository with the newly imported data. </p>
 <p> The fast-import backend itself can import into an empty repository (one that has already been initialized by <i>git init</i>) or incrementally update an existing populated repository. Whether or not incremental imports are supported from a particular foreign source depends on the frontend program in use.</p>
 <h2>OPTIONS</h2>
-<p> &#8211;force</p>
+<p> --force</p>
 <dl>
 <dd> Force updating modified existing branches, even if doing so would cause commits to be lost (as the new commit does not contain the old commit).</dd></dl>
-<p> &#8211;quiet</p>
+<p> --quiet</p>
 <dl>
-<dd> Disable the output shown by &#8211;stats, making fast-import usually be silent when it is successful. However, if the import stream has directives intended to show user output (e.g. <code>progress</code> directives), the corresponding messages will still be shown.</dd></dl>
-<p> &#8211;stats</p>
+<dd> Disable the output shown by --stats, making fast-import usually be silent when it is successful. However, if the import stream has directives intended to show user output (e.g. <code>progress</code> directives), the corresponding messages will still be shown.</dd></dl>
+<p> --stats</p>
 <dl>
-<dd> Display some basic statistics about the objects fast-import has created, the packfiles they were stored into, and the memory used by fast-import during this run. Showing this output is currently the default, but can be disabled with &#8211;quiet.</dd></dl>
-<p> &#8211;allow-unsafe-features</p>
+<dd> Display some basic statistics about the objects fast-import has created, the packfiles they were stored into, and the memory used by fast-import during this run. Showing this output is currently the default, but can be disabled with --quiet.</dd></dl>
+<p> --allow-unsafe-features</p>
 <dl>
 <dd> Many command-line options can be provided as part of the fast-import stream itself by using the <code>feature</code> or <code>option</code> commands. However, some of these options are unsafe (e.g., allowing fast-import to access the filesystem outside of the repository). These options are disabled by default, but can be allowed by providing this option on the command line. This currently impacts only the <code>export-marks</code>, <code>import-marks</code>, and <code>import-marks-if-exists</code> feature commands. </dd>
 <dl>
@@ -41,49 +41,49 @@ already trusted to run their own code.
 </dd></dl>
 </dl>
 <h3>Options for Frontends</h3>
-<p> &#8211;cat-blob-fd=&lt;fd&gt;</p>
+<p> --cat-blob-fd=&lt;fd&gt;</p>
 <dl>
 <dd> Write responses to <code>get-mark</code>, <code>cat-blob</code>, and <code>ls</code> queries to the file descriptor &lt;fd&gt; instead of <code>stdout</code>. Allows <code>progress</code> output intended for the end-user to be separated from other output.</dd></dl>
-<p> &#8211;date-format=&lt;fmt&gt;</p>
+<p> --date-format=&lt;fmt&gt;</p>
 <dl>
 <dd> Specify the type of dates the frontend will supply to fast-import within <code>author</code>, <code>committer</code> and <code>tagger</code> commands. See &#8220;Date Formats&#8221; below for details about which formats are supported, and their syntax.</dd></dl>
-<p> &#8211;done</p>
+<p> --done</p>
 <dl>
 <dd> Terminate with error if there is no <code>done</code> command at the end of the stream. This option might be useful for detecting errors that cause the frontend to terminate before it has started to write a stream.</dd></dl>
 <h3>Locations of Marks Files</h3>
-<p> &#8211;export-marks=&lt;file&gt;</p>
+<p> --export-marks=&lt;file&gt;</p>
 <dl>
-<dd> Dumps the internal marks table to &lt;file&gt; when complete. Marks are written one per line as <code>:markid SHA-1</code>. Frontends can use this file to validate imports after they have been completed, or to save the marks table across incremental runs. As &lt;file&gt; is only opened and truncated at checkpoint (or completion) the same path can also be safely given to &#8211;import-marks.</dd></dl>
-<p> &#8211;import-marks=&lt;file&gt;</p>
+<dd> Dumps the internal marks table to &lt;file&gt; when complete. Marks are written one per line as <code>:markid SHA-1</code>. Frontends can use this file to validate imports after they have been completed, or to save the marks table across incremental runs. As &lt;file&gt; is only opened and truncated at checkpoint (or completion) the same path can also be safely given to --import-marks.</dd></dl>
+<p> --import-marks=&lt;file&gt;</p>
 <dl>
-<dd> Before processing any input, load the marks specified in &lt;file&gt;. The input file must exist, must be readable, and must use the same format as produced by &#8211;export-marks. Multiple options may be supplied to import more than one set of marks. If a mark is defined to different values, the last file wins.</dd></dl>
-<p> &#8211;import-marks-if-exists=&lt;file&gt;</p>
+<dd> Before processing any input, load the marks specified in &lt;file&gt;. The input file must exist, must be readable, and must use the same format as produced by --export-marks. Multiple options may be supplied to import more than one set of marks. If a mark is defined to different values, the last file wins.</dd></dl>
+<p> --import-marks-if-exists=&lt;file&gt;</p>
 <dl>
-<dd> Like &#8211;import-marks but instead of erroring out, silently skips the file if it does not exist.</dd></dl>
+<dd> Like --import-marks but instead of erroring out, silently skips the file if it does not exist.</dd></dl>
 <p> &#8211;[no-]relative-marks</p>
 <dl>
-<dd> After specifying &#8211;relative-marks the paths specified with &#8211;import-marks= and &#8211;export-marks= are relative to an internal directory in the current repository. In git-fast-import this means that the paths are relative to the .git/info/fast-import directory. However, other importers may use a different location. </dd>
+<dd> After specifying --relative-marks the paths specified with --import-marks= and --export-marks= are relative to an internal directory in the current repository. In git-fast-import this means that the paths are relative to the .git/info/fast-import directory. However, other importers may use a different location. </dd>
 <p> Relative and non-relative marks may be combined by interweaving &#8211;(no-)-relative-marks with the &#8211;(import|export)-marks= options.</dl>
 <h3>Submodule Rewriting</h3>
-<p> &#8211;rewrite-submodules-from=&lt;name&gt;:&lt;file&gt;, &#8211;rewrite-submodules-to=&lt;name&gt;:&lt;file&gt;</p>
+<p> --rewrite-submodules-from=&lt;name&gt;:&lt;file&gt;, --rewrite-submodules-to=&lt;name&gt;:&lt;file&gt;</p>
 <dl>
 <dd> Rewrite the object IDs for the submodule specified by &lt;name&gt; from the values used in the from &lt;file&gt; to those used in the to &lt;file&gt;. The from marks should have been created by <code>git fast-export</code>, and the to marks should have been created by <code>git fast-import</code> when importing that same submodule. </dd>
 <p> &lt;name&gt; may be any arbitrary string not containing a colon character, but the same value must be used with both options when specifying corresponding marks. Multiple submodules may be specified with different values for &lt;name&gt;. It is an error not to use these options in corresponding pairs. </p>
 <p> These options are primarily useful when converting a repository from one hash algorithm to another; without them, fast-import will fail if it encounters a submodule because it has no way of writing the object ID into the new hash algorithm.</dl>
 <h3>Performance and Compression Tuning</h3>
-<p> &#8211;active-branches=&lt;n&gt;</p>
+<p> --active-branches=&lt;n&gt;</p>
 <dl>
 <dd> Maximum number of branches to maintain active at once. See &#8220;Memory Utilization&#8221; below for details. Default is 5.</dd></dl>
-<p> &#8211;big-file-threshold=&lt;n&gt;</p>
+<p> --big-file-threshold=&lt;n&gt;</p>
 <dl>
 <dd> Maximum size of a blob that fast-import will attempt to create a delta for, expressed in bytes. The default is 512m (512 MiB). Some importers may wish to lower this on systems with constrained memory.</dd></dl>
-<p> &#8211;depth=&lt;n&gt;</p>
+<p> --depth=&lt;n&gt;</p>
 <dl>
 <dd> Maximum delta depth, for blob and tree deltification. Default is 50.</dd></dl>
-<p> &#8211;export-pack-edges=&lt;file&gt;</p>
+<p> --export-pack-edges=&lt;file&gt;</p>
 <dl>
 <dd> After creating a packfile, print a line of data to &lt;file&gt; listing the filename of the packfile and the last commit on each branch that was written to that packfile. This information may be useful after importing projects whose total object set exceeds the 4 GiB packfile limit, as these commits can be used as edge points during calls to <i>git pack-objects</i>.</dd></dl>
-<p> &#8211;max-pack-size=&lt;n&gt;</p>
+<p> --max-pack-size=&lt;n&gt;</p>
 <dl>
 <dd> Maximum size of each output packfile. The default is unlimited.</dd></dl>
 <p> fastimport.unpackLimit</p>
@@ -97,7 +97,7 @@ already trusted to run their own code.
 <h2>PARALLEL OPERATION</h2>
 <p> Like <i>git push</i> or <i>git fetch</i>, imports handled by fast-import are safe to run alongside parallel <code>git repack -a -d</code> or <code>git gc</code> invocations, or any other Git operation (including <i>git prune</i>, as loose objects are never used by fast-import). </p>
 <p> fast-import does not lock the branch or tag refs it is actively importing. After the import, during its ref update phase, fast-import tests each existing branch ref to verify the update will be a fast-forward update (the commit stored in the ref is contained in the new history of the commit to be written). If the update is not a fast-forward update, fast-import will skip updating that ref and instead prints a warning message. fast-import will always attempt to update all branch refs, and does not stop on the first failure. </p>
-<p> Branch updates can be forced with &#8211;force, but it&#8217;s recommended that this only be used on an otherwise quiet repository. Using &#8211;force is not necessary for an initial import into an empty repository.</p>
+<p> Branch updates can be forced with --force, but it&#8217;s recommended that this only be used on an otherwise quiet repository. Using --force is not necessary for an initial import into an empty repository.</p>
 <h2>TECHNICAL DISCUSSION</h2>
 <p> fast-import tracks a set of branches in memory. Any branch can be created or modified at any point during the import process by sending a <code>commit</code> command on the input stream. This design allows a frontend program to process an unlimited number of branches simultaneously, generating commits in the order they are available from the source data. It also simplifies the frontend programs considerably. </p>
 <p> fast-import does not use or alter the current working directory, or any file within it. (It does however update the current Git repository, as referenced by <code>GIT_DIR</code>.) Therefore an import frontend may use the working directory for its own purposes, such as extracting file revisions from the foreign source. This ignorance of the working directory also allows fast-import to run very quickly, as it does not need to perform any costly file update operations when switching between branches.</p>
@@ -107,10 +107,10 @@ already trusted to run their own code.
 <h3>Stream Comments</h3>
 <p> To aid in debugging frontends fast-import ignores any line that begins with <code>#</code> (ASCII pound/hash) up to and including the line ending <code>LF</code>. A comment line may contain any sequence of bytes that does not contain an LF and therefore may be used to include any detailed debugging information that might be specific to the frontend and useful when inspecting a fast-import data stream.</p>
 <h3>Date Formats</h3>
-<p> The following date formats are supported. A frontend should select the format it will use for this import by passing the format name in the &#8211;date-format=&lt;fmt&gt; command-line option. </p>
+<p> The following date formats are supported. A frontend should select the format it will use for this import by passing the format name in the --date-format=&lt;fmt&gt; command-line option. </p>
 <p> <code>raw</code></p>
 <dl>
-<dd> This is the Git native format and is <code>&lt;time&gt; SP &lt;offutc&gt;</code>. It is also fast-import&#8217;s default format, if &#8211;date-format was not specified. </dd>
+<dd> This is the Git native format and is <code>&lt;time&gt; SP &lt;offutc&gt;</code>. It is also fast-import&#8217;s default format, if --date-format was not specified. </dd>
 <p> The time of the event is specified by <code>&lt;time&gt;</code> as the number of seconds since the UNIX epoch (midnight, Jan 1, 1970, UTC) and is written as an ASCII decimal integer. </p>
 <p> The local offset is specified by <code>&lt;offutc&gt;</code> as a positive or negative offset from UTC. For example EST (which is 5 hours behind UTC) would be expressed in <code>&lt;tz&gt;</code> by &#8220;-0500&#8221; while UTC is &#8220;+0000&#8221;. The local offset does not affect <code>&lt;time&gt;</code>; it is used only as an advisement to help formatting routines display the timestamp. </p>
 <p> If the local offset is not available in the source material, use &#8220;+0000&#8221;, or the most common local offset. For example many organizations have a CVS repository which has only ever been accessed by users who are located in the same location and time zone. In this case a reasonable offset from UTC could be assumed. </p>
@@ -148,7 +148,7 @@ already trusted to run their own code.
 <dd> Convert raw file data into a blob, for future use in a <code>commit</code> command. This command is optional and is not needed to perform an import.</dd></dl>
 <p> <code>alias</code></p>
 <dl>
-<dd> Record that a mark refers to a given object without first creating any new object. Using &#8211;import-marks and referring to missing marks will cause fast-import to fail, so aliases can provide a way to set otherwise pruned commits to a valid value (e.g. the nearest non-pruned ancestor).</dd></dl>
+<dd> Record that a mark refers to a given object without first creating any new object. Using --import-marks and referring to missing marks will cause fast-import to fail, so aliases can provide a way to set otherwise pruned commits to a valid value (e.g. the nearest non-pruned ancestor).</dd></dl>
 <p> <code>checkpoint</code></p>
 <dl>
 <dd> Forces fast-import to close the current packfile, generate its unique SHA-1 checksum and index, and start a new packfile. This command is optional and is not needed to perform an import.</dd></dl>
@@ -163,7 +163,7 @@ already trusted to run their own code.
 <dd> Causes fast-import to print the SHA-1 corresponding to a mark to the file descriptor set with <code>--cat-blob-fd</code>, or <code>stdout</code> if unspecified.</dd></dl>
 <p> <code>cat-blob</code></p>
 <dl>
-<dd> Causes fast-import to print a blob in <i>cat-file &#8211;batch</i> format to the file descriptor set with <code>--cat-blob-fd</code> or <code>stdout</code> if unspecified.</dd></dl>
+<dd> Causes fast-import to print a blob in <i>cat-file --batch</i> format to the file descriptor set with <code>--cat-blob-fd</code> or <code>stdout</code> if unspecified.</dd></dl>
 <p> <code>ls</code></p>
 <dl>
 <dd> Causes fast-import to print a line describing a directory entry in <i>ls-tree</i> format to the file descriptor set with <code>--cat-blob-fd</code> or <code>stdout</code> if unspecified.</dd></dl>
@@ -205,7 +205,7 @@ already trusted to run their own code.
 <dd>
 <p> The <code>committer</code> command indicates who made this commit, and when they made it. </p>
 <p> Here <code>&lt;name&gt;</code> is the person&#8217;s display name (for example &#8220;Com M Itter&#8221;) and <code>&lt;email&gt;</code> is the person&#8217;s email address (&#8220;cm [at] example.com&#8221;). <code>LT</code> and <code>GT</code> are the literal less-than (<) and greater-than (>) symbols. These are required to delimit the email address from the other fields in the line. Note that <code>&lt;name&gt;</code> and <code>&lt;email&gt;</code> are free-form and may contain any sequence of bytes, except <code>LT</code>, <code>GT</code> and <code>LF</code>. <code>&lt;name&gt;</code> is typically UTF-8 encoded. </p>
-<p> The time of the change is specified by <code>&lt;when&gt;</code> using the date format that was selected by the &#8211;date-format=&lt;fmt&gt; command-line option. See &#8220;Date Formats&#8221; above for the set of supported formats, and their syntax.</dd></dl>
+<p> The time of the change is specified by <code>&lt;when&gt;</code> using the date format that was selected by the --date-format=&lt;fmt&gt; command-line option. See &#8220;Date Formats&#8221; above for the set of supported formats, and their syntax.</dd></dl>
 <p>  <code>encoding</code></p>
 <dl>
 <dd>
@@ -489,7 +489,7 @@ from :938
         LF?
 </pre>
 </dd></dl>
-<p> Note that fast-import automatically switches packfiles when the current packfile reaches &#8211;max-pack-size, or 4 GiB, whichever limit is smaller. During an automatic packfile switch fast-import does not update the branch refs, tags or marks. </p>
+<p> Note that fast-import automatically switches packfiles when the current packfile reaches --max-pack-size, or 4 GiB, whichever limit is smaller. During an automatic packfile switch fast-import does not update the branch refs, tags or marks. </p>
 <p> As a <code>checkpoint</code> can require a significant amount of CPU time and disk IO (to compute the overall pack SHA-1 checksum, generate the corresponding index file, and update the refs) it can easily take several minutes for a single <code>checkpoint</code> command to complete. </p>
 <p> Frontends may choose to issue checkpoints during extremely large and long running imports, or when they need to allow another Git process access to a branch. However given that a 30 GiB Subversion repository can be loaded into Git through fast-import in about 3 hours, explicit checkpointing may not be necessary. </p>
 <p> The <code>LF</code> after the command is optional (it used to be required).</p>
@@ -592,7 +592,7 @@ missing SP &lt;path&gt; LF
 <dd> Act as though the corresponding command-line option with a leading <code>&#8212;</code> was passed on the command line (see OPTIONS, above).</dd></dl>
 <p> import-marks, import-marks-if-exists</p>
 <dl>
-<dd> Like &#8211;import-marks except in two respects: first, only one &quot;feature import-marks&quot; or &quot;feature import-marks-if-exists&quot; command is allowed per stream; second, an &#8211;import-marks= or &#8211;import-marks-if-exists command-line option overrides any of these &quot;feature&quot; commands in the stream; third, &quot;feature import-marks-if-exists&quot; like a corresponding command-line option silently skips a nonexistent file.</dd></dl>
+<dd> Like --import-marks except in two respects: first, only one &quot;feature import-marks&quot; or &quot;feature import-marks-if-exists&quot; command is allowed per stream; second, an --import-marks= or --import-marks-if-exists command-line option overrides any of these &quot;feature&quot; commands in the stream; third, &quot;feature import-marks-if-exists&quot; like a corresponding command-line option silently skips a nonexistent file.</dd></dl>
 <p> get-mark, cat-blob, ls</p>
 <dl>
 <dd> Require that the backend support the <i>get-mark</i>, <i>cat-blob</i>, or <i>ls</i> command respectively. Versions of fast-import not supporting the specified command will exit with a message indicating so. This lets the import error out early with a clear message, rather than wasting time on the early part of an import before the unsupported command is detected.</dd></dl>
@@ -728,7 +728,7 @@ Inactive Branches&#8211; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212;
 <h2>TIPS AND TRICKS</h2>
 <p> The following tips and tricks have been collected from various users of fast-import, and are offered here as suggestions.</p>
 <h3>Use One Mark Per Commit</h3>
-<p> When doing a repository conversion, use a unique mark per commit (<code>mark :&lt;n&gt;</code>) and supply the &#8211;export-marks option on the command line. fast-import will dump a file which lists every mark and the Git object SHA-1 that corresponds to it. If the frontend can tie the marks back to the source repository, it is easy to verify the accuracy and completeness of the import by comparing each Git commit to the corresponding source revision. </p>
+<p> When doing a repository conversion, use a unique mark per commit (<code>mark :&lt;n&gt;</code>) and supply the --export-marks option on the command line. fast-import will dump a file which lists every mark and the Git object SHA-1 that corresponds to it. If the frontend can tie the marks back to the source repository, it is easy to verify the accuracy and completeness of the import by comparing each Git commit to the corresponding source revision. </p>
 <p> Coming from a system such as Perforce or Subversion this should be quite simple, as the fast-import mark can also be the Perforce changeset number or the Subversion revision number.</p>
 <h3>Freely Skip Around Branches</h3>
 <p> Don&#8217;t bother trying to optimize the frontend to stick to one branch at a time during an import. Although doing so might be slightly faster for fast-import, it tends to increase the complexity of the frontend code considerably. </p>
@@ -743,10 +743,10 @@ Inactive Branches&#8211; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212;
 <p> After fast-import terminates the frontend will need to do <code>rm .git/TAG_FIXUP</code> to remove the dummy branch.</p>
 <h3>Import Now, Repack Later</h3>
 <p> As soon as fast-import completes the Git repository is completely valid and ready for use. Typically this takes only a very short time, even for considerably large projects (100,000+ commits). </p>
-<p> However repacking the repository is necessary to improve data locality and access performance. It can also take hours on extremely large projects (especially if -f and a large &#8211;window parameter is used). Since repacking is safe to run alongside readers and writers, run the repack in the background and let it finish when it finishes. There is no reason to wait to explore your new Git project! </p>
+<p> However repacking the repository is necessary to improve data locality and access performance. It can also take hours on extremely large projects (especially if -f and a large --window parameter is used). Since repacking is safe to run alongside readers and writers, run the repack in the background and let it finish when it finishes. There is no reason to wait to explore your new Git project! </p>
 <p> If you choose to wait for the repack, don&#8217;t try to run benchmarks or performance tests until repacking is completed. fast-import outputs suboptimal packfiles that are simply never seen in real use situations.</p>
 <h3>Repacking Historical Data</h3>
-<p> If you are repacking very old imported data (e.g. older than the last year), consider expending some extra CPU time and supplying &#8211;window=50 (or higher) when you run <i>git repack</i>. This will take longer, but will also produce a smaller packfile. You only need to expend the effort once, and everyone using your project will benefit from the smaller repository.</p>
+<p> If you are repacking very old imported data (e.g. older than the last year), consider expending some extra CPU time and supplying --window=50 (or higher) when you run <i>git repack</i>. This will take longer, but will also produce a smaller packfile. You only need to expend the effort once, and everyone using your project will benefit from the smaller repository.</p>
 <h3>Include Some Progress Messages</h3>
 <p> Every once in a while have your frontend emit a <code>progress</code> message to fast-import. The contents of the messages are entirely free-form, so one suggestion would be to output the current month and year each time the current commit date moves into the next month. Your users will feel better knowing how much of the data stream has been processed.</p>
 <h2>PACKFILE OPTIMIZATION</h2>
@@ -767,7 +767,7 @@ Inactive Branches&#8211; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212;
 <p> Inactive branches are stored in a structure which uses 96 or 120 bytes (32 bit or 64 bit systems, respectively), plus the length of the branch name (typically under 200 bytes), per branch. fast-import will easily handle as many as 10,000 inactive branches in under 2 MiB of memory. </p>
 <p> Active branches have the same overhead as inactive branches, but also contain copies of every tree that has been recently modified on that branch. If subtree <code>include</code> has not been modified since the branch became active, its contents will not be loaded into memory, but if subtree <code>src</code> has been modified by a commit since the branch became active, then its contents will be loaded in memory. </p>
 <p> As active branches store metadata about the files contained on that branch, their in-memory storage size can grow to a considerable size (see below). </p>
-<p> fast-import automatically moves active branches to inactive status based on a simple least-recently-used algorithm. The LRU chain is updated on each <code>commit</code> command. The maximum number of active branches can be increased or decreased on the command line with &#8211;active-branches=.</p>
+<p> fast-import automatically moves active branches to inactive status based on a simple least-recently-used algorithm. The LRU chain is updated on each <code>commit</code> command. The maximum number of active branches can be increased or decreased on the command line with --active-branches=.</p>
 <h3>per active tree</h3>
 <p> Trees (aka directories) use just 12 bytes of memory on top of the memory required for their entries (see &#8220;per active file&#8221; below). The cost of a tree is virtually 0, as its overhead amortizes out over the individual file entries.</p>
 <h3>per active file entry</h3>

@@ -23,9 +23,9 @@ description: "ipsilon-server-install – Configure an Ipsilon Identity Provider 
 <h2>DATABASES</h2>
 <p> Ipsilon stores configuration and session information in database tables. By default, a set of sqlite databases are used. If a full RDBMS is desired then the <code>--database-url</code> and/or <code>*-dburi</code> options can be used to provide the database URIs. This should probably be used in load-balanced situations so all servers can use the same database. </p>
 <p> An example of a specific URI is<br/>
- &#8211;users_dburi=postgresql://@dbserver.example.com:45432/users </p>
+ --users_dburi=postgresql://@dbserver.example.com:45432/users </p>
 <p> The templatized version would be<br/>
- &#8211;database-url=postgresql://@dbserver.example.com:45432/%(dbname)s</p>
+ --database-url=postgresql://@dbserver.example.com:45432/%(dbname)s</p>
 <h2>OPTIONS</h2>
 <h3>BASIC OPTIONS</h3>
 <dl>

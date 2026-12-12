@@ -41,45 +41,45 @@ description: "check_mk – command line utility for managing Check_MK"
 &nbsp;cmk -II &#8230;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;renew inventory, drop old services<br/>
 &nbsp;cmk -N&nbsp;[HOSTS&#8230;]&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;output Nagios configuration<br/>
 &nbsp;cmk -B&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;create configuration for core<br/>
-&nbsp;cmk -C, &#8211;compile&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;precompile host checks<br/>
-&nbsp;cmk -U, &#8211;update&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;precompile&nbsp;+&nbsp;create config for core<br/>
-&nbsp;cmk -O, &#8211;reload&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;precompile&nbsp;+&nbsp;config&nbsp;+&nbsp;core reload<br/>
-&nbsp;cmk -R, &#8211;restart&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;precompile&nbsp;+&nbsp;config&nbsp;+&nbsp;core restart<br/>
-&nbsp;cmk -D, &#8211;dump&nbsp;[H1 H2 ..]&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;dump all or some hosts<br/>
+&nbsp;cmk -C, --compile&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;precompile host checks<br/>
+&nbsp;cmk -U, --update&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;precompile&nbsp;+&nbsp;create config for core<br/>
+&nbsp;cmk -O, --reload&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;precompile&nbsp;+&nbsp;config&nbsp;+&nbsp;core reload<br/>
+&nbsp;cmk -R, --restart&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;precompile&nbsp;+&nbsp;config&nbsp;+&nbsp;core restart<br/>
+&nbsp;cmk -D, --dump&nbsp;[H1 H2 ..]&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;dump all or some hosts<br/>
 &nbsp;cmk -d HOSTNAME|IPADDRESS&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;show raw information from agent<br/>
-&nbsp;cmk &#8211;check-discovery HOSTNAME&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;check for items not yet checked<br/>
-&nbsp;cmk &#8211;discover-marked-hosts&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;run discovery for hosts known to have changed services<br/>
-&nbsp;cmk &#8211;update-dns-cache&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;update IP address lookup cache<br/>
-&nbsp;cmk -l, &#8211;list-hosts&nbsp;[G1 G2 &#8230;]&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;print list of all hosts<br/>
-&nbsp;cmk &#8211;list-tag TAG1 TAG2 &#8230;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;list hosts having certain tags<br/>
-&nbsp;cmk -L, &#8211;list-checks&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;list all available check types<br/>
-&nbsp;cmk -M, &#8211;man&nbsp;[CHECKTYPE]&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;show manpage for check CHECKTYPE<br/>
-&nbsp;cmk -m, &#8211;browse-man&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;open interactive manpage browser<br/>
-&nbsp;cmk &#8211;paths&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;list all pathnames and directories<br/>
-&nbsp;cmk -X, &#8211;check-config&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;check configuration for invalid vars<br/>
-&nbsp;cmk &#8211;backup BACKUPFILE.tar.gz&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;make backup of configuration and data<br/>
-&nbsp;cmk &#8211;restore BACKUPFILE.tar.gz&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;restore configuration and data<br/>
-&nbsp;cmk &#8211;flush&nbsp;[HOST1 HOST2&#8230;]&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;flush all data of some or all hosts<br/>
-&nbsp;cmk &#8211;donate&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Email data of configured hosts to MK<br/>
-&nbsp;cmk &#8211;snmpwalk HOST1 HOST2 &#8230;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Do snmpwalk on one or more hosts<br/>
-&nbsp;cmk &#8211;snmptranslate HOST&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Do snmptranslate on walk<br/>
-&nbsp;cmk &#8211;snmpget OID HOST1 HOST2 &#8230;&nbsp;&nbsp;&nbsp;&nbsp;Fetch single OIDs and output them<br/>
-&nbsp;cmk &#8211;scan-parents&nbsp;[HOST1 HOST2&#8230;]&nbsp;&nbsp;autoscan parents, create conf.d/parents.mk<br/>
-&nbsp;cmk -P, &#8211;package COMMAND&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;do package operations<br/>
-&nbsp;cmk &#8211;localize COMMAND&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;do localization operations<br/>
-&nbsp;cmk &#8211;handle-alerts&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;used to handle alerts from core<br/>
-&nbsp;cmk &#8211;notify&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;used to send notifications from core<br/>
-&nbsp;cmk &#8211;create-rrd&nbsp;[&#8211;keepalive|SPEC]&nbsp;&nbsp;create round robin database&nbsp;(only CEE)<br/>
-&nbsp;cmk &#8211;convert-rrds&nbsp;[&#8211;split]&nbsp;[H&#8230;]&nbsp;&nbsp;convert exiting RRD to new format&nbsp;(only CEE)<br/>
-&nbsp;cmk &#8211;compress-history FILES&#8230;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;optimize monitoring history files for CMC<br/>
-&nbsp;cmk &#8211;handle-alerts&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;alert handling, always in keepalive mode&nbsp;(only CEE)<br/>
-&nbsp;cmk -i, &#8211;inventory&nbsp;[HOST1 HOST2&#8230;]&nbsp;Do a HW/SW-Inventory of some ar all hosts<br/>
-&nbsp;cmk &#8211;inventory-as-check HOST&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Do HW/SW-Inventory, behave like check plugin<br/>
-&nbsp;cmk -A, &#8211;bake-agents&nbsp;[-f]&nbsp;[H1 H2..]&nbsp;Bake agents for hosts&nbsp;(not in all versions)<br/>
-&nbsp;cmk &#8211;cap pack|unpack|list FILE.cap&nbsp;&nbsp;Pack/unpack agent packages&nbsp;(not in all versions)<br/>
-&nbsp;cmk &#8211;show-snmp-stats&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Analyzes recorded Inline SNMP statistics<br/>
-&nbsp;cmk -V, &#8211;version&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;print version<br/>
-&nbsp;cmk -h, &#8211;help&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;print this help </p>
+&nbsp;cmk --check-discovery HOSTNAME&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;check for items not yet checked<br/>
+&nbsp;cmk --discover-marked-hosts&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;run discovery for hosts known to have changed services<br/>
+&nbsp;cmk --update-dns-cache&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;update IP address lookup cache<br/>
+&nbsp;cmk -l, --list-hosts&nbsp;[G1 G2 &#8230;]&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;print list of all hosts<br/>
+&nbsp;cmk --list-tag TAG1 TAG2 &#8230;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;list hosts having certain tags<br/>
+&nbsp;cmk -L, --list-checks&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;list all available check types<br/>
+&nbsp;cmk -M, --man&nbsp;[CHECKTYPE]&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;show manpage for check CHECKTYPE<br/>
+&nbsp;cmk -m, --browse-man&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;open interactive manpage browser<br/>
+&nbsp;cmk --paths&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;list all pathnames and directories<br/>
+&nbsp;cmk -X, --check-config&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;check configuration for invalid vars<br/>
+&nbsp;cmk --backup BACKUPFILE.tar.gz&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;make backup of configuration and data<br/>
+&nbsp;cmk --restore BACKUPFILE.tar.gz&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;restore configuration and data<br/>
+&nbsp;cmk --flush&nbsp;[HOST1 HOST2&#8230;]&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;flush all data of some or all hosts<br/>
+&nbsp;cmk --donate&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Email data of configured hosts to MK<br/>
+&nbsp;cmk --snmpwalk HOST1 HOST2 &#8230;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Do snmpwalk on one or more hosts<br/>
+&nbsp;cmk --snmptranslate HOST&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Do snmptranslate on walk<br/>
+&nbsp;cmk --snmpget OID HOST1 HOST2 &#8230;&nbsp;&nbsp;&nbsp;&nbsp;Fetch single OIDs and output them<br/>
+&nbsp;cmk --scan-parents&nbsp;[HOST1 HOST2&#8230;]&nbsp;&nbsp;autoscan parents, create conf.d/parents.mk<br/>
+&nbsp;cmk -P, --package COMMAND&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;do package operations<br/>
+&nbsp;cmk --localize COMMAND&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;do localization operations<br/>
+&nbsp;cmk --handle-alerts&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;used to handle alerts from core<br/>
+&nbsp;cmk --notify&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;used to send notifications from core<br/>
+&nbsp;cmk --create-rrd&nbsp;[--keepalive|SPEC]&nbsp;&nbsp;create round robin database&nbsp;(only CEE)<br/>
+&nbsp;cmk --convert-rrds&nbsp;[--split]&nbsp;[H&#8230;]&nbsp;&nbsp;convert exiting RRD to new format&nbsp;(only CEE)<br/>
+&nbsp;cmk --compress-history FILES&#8230;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;optimize monitoring history files for CMC<br/>
+&nbsp;cmk --handle-alerts&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;alert handling, always in keepalive mode&nbsp;(only CEE)<br/>
+&nbsp;cmk -i, --inventory&nbsp;[HOST1 HOST2&#8230;]&nbsp;Do a HW/SW-Inventory of some ar all hosts<br/>
+&nbsp;cmk --inventory-as-check HOST&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Do HW/SW-Inventory, behave like check plugin<br/>
+&nbsp;cmk -A, --bake-agents&nbsp;[-f]&nbsp;[H1 H2..]&nbsp;Bake agents for hosts&nbsp;(not in all versions)<br/>
+&nbsp;cmk --cap pack|unpack|list FILE.cap&nbsp;&nbsp;Pack/unpack agent packages&nbsp;(not in all versions)<br/>
+&nbsp;cmk --show-snmp-stats&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Analyzes recorded Inline SNMP statistics<br/>
+&nbsp;cmk -V, --version&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;print version<br/>
+&nbsp;cmk -h, --help&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;print this help </p>
 <p> OPTIONS:<br/>
 &nbsp;&nbsp;-v&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;show what&#8217;s going on<br/>
 &nbsp;&nbsp;-p&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;also show performance data&nbsp;(use with -v)<br/>
@@ -92,24 +92,24 @@ description: "check_mk – command line utility for managing Check_MK"
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;cache files.<br/>
 &nbsp;&nbsp;&#8211;fake-dns IP&nbsp;&nbsp;fake IP addresses of all hosts to be IP. This<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;prevents DNS lookups.<br/>
-&nbsp;&nbsp;&#8211;usewalk&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;use snmpwalk stored with &#8211;snmpwalk<br/>
+&nbsp;&nbsp;&#8211;usewalk&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;use snmpwalk stored with --snmpwalk<br/>
 &nbsp;&nbsp;&#8211;debug&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;never catch Python exceptions<br/>
 &nbsp;&nbsp;&#8211;interactive&nbsp;&nbsp;Some errors are only reported in interactive mode, i.e. if stdout<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;is a TTY. This option forces interactive mode even if the output<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;is directed into a pipe or file.<br/>
-&nbsp;&nbsp;&#8211;procs N&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;start up to N processes in parallel during &#8211;scan-parents<br/>
+&nbsp;&nbsp;&#8211;procs N&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;start up to N processes in parallel during --scan-parents<br/>
 &nbsp;&nbsp;&#8211;checks A,..&nbsp;&nbsp;restrict checks/inventory to specified checks&nbsp;(tcp/snmp/check type)<br/>
-&nbsp;&nbsp;&#8211;keepalive&nbsp;&nbsp;&nbsp;&nbsp;used by Check_MK Mirco Core: run check and &#8211;notify<br/>
+&nbsp;&nbsp;&#8211;keepalive&nbsp;&nbsp;&nbsp;&nbsp;used by Check_MK Mirco Core: run check and --notify<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;in continous mode. Read data from stdin and from cmd line.<br/>
 &nbsp;&nbsp;&#8211;cmc-file=X&nbsp;&nbsp;&nbsp;relative filename for CMC config file&nbsp;(used by -B/-U)<br/>
-&nbsp;&nbsp;&#8211;extraoid A&nbsp;&nbsp;&nbsp;Do &#8211;snmpwalk also on this OID, in addition to mib-2 and enterprises.<br/>
+&nbsp;&nbsp;&#8211;extraoid A&nbsp;&nbsp;&nbsp;Do --snmpwalk also on this OID, in addition to mib-2 and enterprises.<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;You can specify this option multiple times.<br/>
-&nbsp;&nbsp;&#8211;oid A&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Do &#8211;snmpwalk on this OID instead of mib-2 and enterprises.<br/>
+&nbsp;&nbsp;&#8211;oid A&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Do --snmpwalk on this OID instead of mib-2 and enterprises.<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;You can specify this option multiple times.<br/>
-&nbsp;&nbsp;&#8211;hw-changes=S &#8211;inventory-as-check: Use monitoring state S for HW changes<br/>
-&nbsp;&nbsp;&#8211;sw-changes=S &#8211;inventory-as-check: Use monitoring state S for SW changes </p>
+&nbsp;&nbsp;&#8211;hw-changes=S --inventory-as-check: Use monitoring state S for HW changes<br/>
+&nbsp;&nbsp;&#8211;sw-changes=S --inventory-as-check: Use monitoring state S for SW changes </p>
 <p> NOTES:<br/>
-&nbsp;&nbsp;-I can be restricted to certain check types. Write&nbsp;&#8216;&#8211;checks df -I&#8217;&nbsp;if you<br/>
+&nbsp;&nbsp;-I can be restricted to certain check types. Write&nbsp;&#8216;--checks df -I&#8217;&nbsp;if you<br/>
 &nbsp;&nbsp;just want to look for new filesystems. Use&nbsp;&#8216;check_mk -L&#8217;&nbsp;for a list<br/>
 &nbsp;&nbsp;of all check types. Use&nbsp;&#8216;tcp&#8217;&nbsp;for all TCP based checks and&nbsp;&#8216;snmp&#8217;&nbsp;for<br/>
 &nbsp;&nbsp;all SNMP based checks. </p>
@@ -120,7 +120,7 @@ description: "check_mk – command line utility for managing Check_MK"
 &nbsp;&nbsp;that hosts&nbsp;(useful for debugging). </p>
 <p>&nbsp;&nbsp;-U redirects both the output of -S and -H to the file&nbsp;%s<br/>
 &nbsp;&nbsp;and also calls check_mk -C. </p>
-<p>&nbsp;&nbsp;-D, &#8211;dump dumps out the complete configuration and information<br/>
+<p>&nbsp;&nbsp;-D, --dump dumps out the complete configuration and information<br/>
 &nbsp;&nbsp;about one, several or all hosts. It shows all services, hostgroups,<br/>
 &nbsp;&nbsp;contacts and other information about that host. </p>
 <p>&nbsp;&nbsp;-d does not work on clusters&nbsp;(such defined in main.mk)&nbsp;but only on<br/>
@@ -138,17 +138,17 @@ description: "check_mk – command line utility for managing Check_MK"
 &nbsp;&nbsp;that are in at least one of those groups. </p>
 <p>&nbsp;&nbsp;&#8211;list-tag prints all hosts that have all of the specified tags<br/>
 &nbsp;&nbsp;at once. </p>
-<p>&nbsp;&nbsp;-M, &#8211;man shows documentation about a check type. If<br/>
+<p>&nbsp;&nbsp;-M, --man shows documentation about a check type. If<br/>
 &nbsp;&nbsp;/usr/bin/less is available it is used as pager. Exit by pressing<br/>
 &nbsp;&nbsp;Q. Use -M without an argument to show a list of all manual pages. </p>
 <p>&nbsp;&nbsp;&#8211;backup saves all configuration and runtime data to a gzip<br/>
-&nbsp;&nbsp;compressed tar file. &#8211;restore&nbsp;*erases*&nbsp;the current configuration<br/>
+&nbsp;&nbsp;compressed tar file. --restore&nbsp;*erases*&nbsp;the current configuration<br/>
 &nbsp;&nbsp;and data and replaces it with that from the backup file. </p>
 <p>&nbsp;&nbsp;&#8211;flush deletes all runtime data belonging to a host. This includes<br/>
 &nbsp;&nbsp;the inventorized checks, the state of performance counters,<br/>
 &nbsp;&nbsp;cached agent output, and logfiles. Precompiled host checks<br/>
 &nbsp;&nbsp;are not deleted. </p>
-<p>&nbsp;&nbsp;-P, &#8211;package brings you into packager mode. Packages are<br/>
+<p>&nbsp;&nbsp;-P, --package brings you into packager mode. Packages are<br/>
 &nbsp;&nbsp;used to ship inofficial extensions of Check_MK. Call without<br/>
 &nbsp;&nbsp;arguments for a help on packaging. </p>
 <p>&nbsp;&nbsp;&#8211;localize brings you into localization mode. You can create<br/>
@@ -166,18 +166,18 @@ description: "check_mk – command line utility for managing Check_MK"
 &nbsp;&nbsp;voluntary and turned off by default. </p>
 <p>&nbsp;&nbsp;&#8211;snmpwalk does a complete snmpwalk for the specified hosts both<br/>
 &nbsp;&nbsp;on the standard MIB and the enterprises MIB and stores the<br/>
-&nbsp;&nbsp;result in the directory&nbsp;%s. Use the option &#8211;oid one or several<br/>
+&nbsp;&nbsp;result in the directory&nbsp;%s. Use the option --oid one or several<br/>
 &nbsp;&nbsp;times in order to specify alternative OIDs to walk. You need to<br/>
 &nbsp;&nbsp;specify numeric OIDs. If you want to keep the two standard OIDS<br/>
-&nbsp;&nbsp;.1.3.6.1.2.1&nbsp;&nbsp;and .1.3.6.1.4.1 then use &#8211;extraoid for just adding<br/>
+&nbsp;&nbsp;.1.3.6.1.2.1&nbsp;&nbsp;and .1.3.6.1.4.1 then use --extraoid for just adding<br/>
 &nbsp;&nbsp;additional OIDs to walk. </p>
 <p>&nbsp;&nbsp;&#8211;snmptranslate does not contact the host again, but reuses the hosts<br/>
 &nbsp;&nbsp;walk from the directory&nbsp;%s.%s </p>
 <p>&nbsp;&nbsp;&#8211;scan-parents uses traceroute in order to automatically detect<br/>
 &nbsp;&nbsp;hosts&#8217;s parents. It creates the file conf.d/parents.mk which<br/>
 &nbsp;&nbsp;defines gateway hosts and parent declarations. </p>
-<p>&nbsp;&nbsp;-A, &#8211;bake-agents creates RPM/DEB/MSI packages with host-specific<br/>
-&nbsp;&nbsp;monitoring agents. If you add the option -f, &#8211;force then all<br/>
+<p>&nbsp;&nbsp;-A, --bake-agents creates RPM/DEB/MSI packages with host-specific<br/>
+&nbsp;&nbsp;monitoring agents. If you add the option -f, --force then all<br/>
 &nbsp;&nbsp;agents are renewed, even if an uptodate version for a configuration<br/>
 &nbsp;&nbsp;already exists. Note: baking agents is only contained in the<br/>
 &nbsp;&nbsp;subscription version of Check_MK. </p>
@@ -188,8 +188,8 @@ description: "check_mk – command line utility for managing Check_MK"
 &nbsp;&nbsp;to the new structure as configured via the rulesets cmc_host_rrd_config<br/>
 &nbsp;&nbsp;and cmc_service_rrd_config. If you do not specify hosts, then all<br/>
 &nbsp;&nbsp;RRDs will be converted. Conversion just takes place if the configuration<br/>
-&nbsp;&nbsp;of the RRDs has changed. The option &#8211;split will activate conversion<br/>
+&nbsp;&nbsp;of the RRDs has changed. The option --split will activate conversion<br/>
 &nbsp;&nbsp;from exising RRDs in PNP storage type SINGLE to MULTIPLE. </p>
-<p>&nbsp;&nbsp;-i, &#8211;inventory does a HW/SW-Inventory for all, one or several<br/>
-&nbsp;&nbsp;hosts. If you add the option -f, &#8211;force then persisted sections<br/>
+<p>&nbsp;&nbsp;-i, --inventory does a HW/SW-Inventory for all, one or several<br/>
+&nbsp;&nbsp;hosts. If you add the option -f, --force then persisted sections<br/>
 &nbsp;&nbsp;will be used even if they are outdated. </p>

@@ -12,7 +12,7 @@ description: "opascpall (Linux) Copies files or directories from the current sys
 <p>opascpall [-p] [-r] [-f <i>hostfile</i>] [-h &#8216;<i>hosts</i>&#8216;] [-u <i>user</i>] source_file &#8230; dest_file opascpall -t [-p] [-f <i>hostfile</i>] [-h &#8216;<i>hosts</i>&#8216;] [-u <i>user</i>] [ <i>source_dir</i>[ <i>dest_dir</i>]]</p>
 <h2>Options</h2>
 <dl>
-<dt>&#8211;help</dt>
+<dt>--help</dt>
 <dd>Produces full help text.</dd>
 <dt>-p</dt>
 <dd>Performs copy in parallel on all hosts.</dd>

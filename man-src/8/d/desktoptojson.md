@@ -10,8 +10,8 @@ description: "desktoptojson – Converts a .desktop file to a .json file."
 <p>desktoptojson &#8211; Converts a .desktop file to a .json file.</p>
 <h2>Synopsis</h2>
 <dl>
-<dt> <code>desktoptojson</code> &#8211;input&nbsp;<i>DESKTOP-FILE</i> &#8211;output&nbsp;<i>JSON-FILE</i></dt>
-<dt> <code>desktoptojson</code> {&#8211;version | &#8211;help}</dt></dl>
+<dt> <code>desktoptojson</code> --input&nbsp;<i>DESKTOP-FILE</i> --output&nbsp;<i>JSON-FILE</i></dt>
+<dt> <code>desktoptojson</code> {&#8211;version | --help}</dt></dl>
 <h2>Description</h2>
 <dd>The KService framework uses information contained in .desktop files to locate services, including plugins for Qt5-based applications and libraries. The Qt5 plugin system, however, uses JSON data embedded in the plugin itself. <code>desktoptojson</code> allows the information contained in a .desktop file to also be used as the embedded data for a Qt5 plugin by converting the .desktop file entries into JSON data. </dd>
 <p> The generated JSON data is a JSON object that maps the entries from the [Desktop Entry] group of the .desktop file. Any other groups are ignored. Most entries are just converted to JSON strings, but certain entries (such as Hidden and X-KDE-PluginInfo-EnabledByDefault) are known to be boolean values and converted as such, and similarly some (such as X-KDE-ServiceTypes and X-KDE-PluginInfo-Depends) are always converted to arrays of strings.</p>

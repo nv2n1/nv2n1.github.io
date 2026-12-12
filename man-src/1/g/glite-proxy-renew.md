@@ -16,7 +16,7 @@ description: "glite-proxy-renew – simple client for the proxy renewal daemon."
 <h2>COMMANDS</h2>
 <dl>
 <dt><code>start </code></dt>
-<dd> Register a proxy with the renewal daemon to keep it renewed. The name of the file from the repository is returned as the result. The <code>-f</code><i> FILE</i>, &#8211;file <i>FILE</i> option must be given. </dd>
+<dd> Register a proxy with the renewal daemon to keep it renewed. The name of the file from the repository is returned as the result. The <code>-f</code><i> FILE</i>, --file <i>FILE</i> option must be given. </dd>
 <dt><code>stop </code></dt>
 <dd> Unregisters a proxy from the renewal repository. The proxy file will be removed. </dd>
 <dt><code>get</code></dt>
@@ -24,17 +24,17 @@ description: "glite-proxy-renew – simple client for the proxy renewal daemon."
 </dl>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-f</code><i> FILE</i>, &#8211;file <i>FILE</i></dt>
+<dt><code>-f</code><i> FILE</i>, --file <i>FILE</i></dt>
 <dd> Specifies the filename containing the proxy certificate that should be renewed. </dd>
-<dt><code>-h</code><i></i>, &#8211;help</dt>
+<dt><code>-h</code><i></i>, --help</dt>
 <dd> Display a list of valid options. </dd>
-<dt><code>-j</code><i> JOBID</i>, &#8211;jobid <i>JOBID</i></dt>
+<dt><code>-j</code><i> JOBID</i>, --jobid <i>JOBID</i></dt>
 <dd> Specifies the job id that is uniquely tied with the proxy. This option is obligatory and is required for all commands. </dd>
-<dt><code>-p</code><i> PORT</i>, &#8211;port <i>PORT</i></dt>
+<dt><code>-p</code><i> PORT</i>, --port <i>PORT</i></dt>
 <dd> Specifies port of the MyProxy server, which should be used to renew the proxy. </dd>
-<dt><code>-s</code><i> SERVER</i>, &#8211;server <i>SERVER</i></dt>
+<dt><code>-s</code><i> SERVER</i>, --server <i>SERVER</i></dt>
 <dd> Specifies the name of the MyProxy server, which should be used to renew the proxy. </dd>
-<dt><code>-v</code><i></i>, &#8211;version</dt>
+<dt><code>-v</code><i></i>, --version</dt>
 <dd> Display the version of the proxy renewal daemon. </dd>
 </dl>
 <h2>FILES</h2>

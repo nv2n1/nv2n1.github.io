@@ -14,7 +14,7 @@ description: "Eterm – the Enlightened terminal emulator for the X Window Syste
 <p><code>Eterm</code> &#8212; version <code>0.9.5</code> &#8212; is a color vt102 terminal emulator intended as an <i><a href="/docs/linux/man/1-xterm/">xterm</a></i>(1) replacement. It is designed with a Freedom of Choice philosophy, leaving as much power, flexibility, and freedom as possible in the hands of the user. It is designed to look good and work well, but takes a feature-rich approach rather than one of minimalism. <code>Eterm</code> uses Imlib for advanced graphic abilities. See below for details.</p>
 <h2>Options</h2>
 <p>The <code>Eterm</code> options are listed below. In keeping with the freedom-of-choice philosophy, options may be eliminated or default values chosen at compile-time, so options and defaults listed may not accurately reflect the version installed on your system. </p>
-<p> Options that do not take a parameter (besides -h and &#8211;help) are boolean. If you use the POSIX (short) option, you are forcing the parameter to &quot;true&quot;. If you use the long option, you can use any of the accepted boolean values, which are &quot;yes&quot;, &quot;on&quot;, &quot;1&quot;, and &quot;true&quot; to turn the option on, or &quot;no&quot;, &quot;off&quot;, &quot;0&quot;, or &quot;false&quot; to turn the option off. The same is true for boolean values in the configuration file. </p>
+<p> Options that do not take a parameter (besides -h and --help) are boolean. If you use the POSIX (short) option, you are forcing the parameter to &quot;true&quot;. If you use the long option, you can use any of the accepted boolean values, which are &quot;yes&quot;, &quot;on&quot;, &quot;1&quot;, and &quot;true&quot; to turn the option on, or &quot;no&quot;, &quot;off&quot;, &quot;0&quot;, or &quot;false&quot; to turn the option off. The same is true for boolean values in the configuration file. </p>
 <dl>
 <dt><code>-t</code><i> theme</i><code>, --theme </code><i>theme</i></dt>
 <dd>Load specified <i>theme.</i> Consult the FAQ for more details on what constitutes an Eterm <i>theme.</i></dd>
@@ -137,15 +137,15 @@ description: "Eterm – the Enlightened terminal emulator for the X Window Syste
 <dd>Sets XIM input method</dd>
 <dt><code>--preedit-type</code><i> type</i></dt>
 <dd>Sets XIM preedit type</dd>
-<dt><code>-l,</code> &#8211;login-shell</dt>
+<dt><code>-l,</code> --login-shell</dt>
 <dd>Makes the new shell a login shell.</dd>
-<dt><code>-s,</code> &#8211;scrollbar</dt>
+<dt><code>-s,</code> --scrollbar</dt>
 <dd>Enables the scrollbar. (Default)</dd>
-<dt><code>-u,</code> &#8211;utmp-logging</dt>
+<dt><code>-u,</code> --utmp-logging</dt>
 <dd>Tries to enable proper utmp logging. For this to work, Eterm probably needs to run setuid or setgid, usually setuid root.</dd>
-<dt><code>-v,</code> &#8211;visual-bell</dt>
+<dt><code>-v,</code> --visual-bell</dt>
 <dd>Enables the &quot;visual bell&quot;. Means the window will flash or blink rather than beep.</dd>
-<dt><code>-H,</code> &#8211;home-on-output</dt>
+<dt><code>-H,</code> --home-on-output</dt>
 <dd>Jump to bottom on output.</dd>
 <dt><code>--home-on-input</code></dt>
 <dd>Jump to bottom on input.</dd>
@@ -157,13 +157,13 @@ description: "Eterm – the Enlightened terminal emulator for the X Window Syste
 <dd>Display the scrollbar without a trough.</dd>
 <dt><code>--scrollbar-popup</code></dt>
 <dd>Display the scrollbar only when the Eterm window is focused.</dd>
-<dt><code>-x,</code> &#8211;borderless</dt>
+<dt><code>-x,</code> --borderless</dt>
 <dd>This option forces Eterm to have no borders.</dd>
-<dt><code>-S,</code> &#8211;sticky</dt>
+<dt><code>-S,</code> --sticky</dt>
 <dd>Start Eterm as a sticky window (shows on all desktops)</dd>
-<dt><code>-m,</code> &#8211;map-alert</dt>
+<dt><code>-m,</code> --map-alert</dt>
 <dd>Un-iconify on beep.</dd>
-<dt><code>-8,</code> &#8211;meta8</dt>
+<dt><code>-8,</code> --meta8</dt>
 <dd>Causes the Meta key to set the 8th bit in the char.</dd>
 <dt><code>--double-buffer</code></dt>
 <dd>Rather than drawing text directly onto the window, this option causes Eterm to allocate an additional pixmap the size of the terminal window into which the background *and* the text are rendered. This pixmap is then set as the window background. Double-buffering uses additional memory in the X server, but it allows Eterm to ignore expose events so redraws are faster.</dd>
@@ -227,12 +227,12 @@ description: "Eterm – the Enlightened terminal emulator for the X Window Syste
 <dd>Specifies a named pipe from which to display output. This is useful for systems where syslog output goes to a named pipe, like <code>/dev/xconsole</code> on Debian.</dd>
 <dt><code>-a </code><i>line</i><code>, --attribute </code><i>line</i></dt>
 <dd>This option is used to pass config file attributes on the command line. <i>line</i> should be a single string, so you will almost certainly have to quote it. The first word of <i>line</i> must be the context (see config file section below) which should parse the rest of the <i>line</i>. So, for example, you could specify the foreground color like so: <code>-a &#8216;color foreground blue&#8217;</code>. Or you could add a binding: <code>-a &#8216;actions bind anymod button1 to script exit&#8217;</code>. Note that this option may only be used with config file attributes that are not context-sensitive; i.e., menus and imageclasses cannot be specified using this option.</dd>
-<dt><code>-C,</code> &#8211;console</dt>
+<dt><code>-C,</code> --console</dt>
 <dd>Grab console messages. Depending on your system, Eterm may need to be setuid root to do this.</dd>
 <dt><code>-e</code><i> command</i><code>, --exec </code><i>command</i></dt>
 <dd>Execute <i>command</i> rather than a shell. Forces Eterm mode.</dd>
 <dt><code>-U</code><i> URL</i><code>, --url </code><i>URL</i></dt>
-<dd>Pick up a &quot;screen&quot; session at <i>URL</i> rather than a local (-U &quot;&quot;) one. URLs look like so (<a href="screen://user@host.dom:port/screen_options">screen://user@host.dom:port/screen_options</a>), with all parts optional, defaulting to &quot;<a href="screen://current_user@localhost:22/-RDD">screen://current_user@localhost:22/-RDD</a>&quot;. Forces Escreen mode, overrides &#8211;exec. Note that only screen-options (see &quot;man screen&quot;) are allowed; do not pass a command (with or without arguments) here: to pass a command to the screen-session, use <i>screen [&lt;options&gt;] &lt;command&gt; [&lt;args&gt;]</i> instead.</dd>
+<dd>Pick up a &quot;screen&quot; session at <i>URL</i> rather than a local (-U &quot;&quot;) one. URLs look like so (<a href="screen://user@host.dom:port/screen_options">screen://user@host.dom:port/screen_options</a>), with all parts optional, defaulting to &quot;<a href="screen://current_user@localhost:22/-RDD">screen://current_user@localhost:22/-RDD</a>&quot;. Forces Escreen mode, overrides --exec. Note that only screen-options (see &quot;man screen&quot;) are allowed; do not pass a command (with or without arguments) here: to pass a command to the screen-session, use <i>screen [&lt;options&gt;] &lt;command&gt; [&lt;args&gt;]</i> instead.</dd>
 <dt><code>-Z</code><i> lclport:fw:fwport,delay</i><code>, --fw </code><i>lclport:fw:fwport,delay</i></dt>
 <dd>The URL given to -U is in an intranet behind firewall <i>fw</i> so we&#8217;ll build an SSH-tunnel to that firewall (to port 22/SSH, or <i>fwport</i> if given) from our local machine (using any available port-number, or <i>lclport</i> if given). Then, after <i>delay</i> seconds (or a sensible default if not given), we will try to open a screen session on the host behind the firewall using <i>ssh -p localport &#8230; localhost screen</i> cf. <i>ssh -L</i> </dd>
 </dl>

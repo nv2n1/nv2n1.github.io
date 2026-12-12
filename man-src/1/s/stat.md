@@ -121,10 +121,10 @@ description: "stat – display file or file system status"
 <dd> file system type in hex</dd>
 <dt>%T</dt>
 <dd> file system type in human readable form</dd></dl>
-<h3>&#8211;terse is equivalent to the following FORMAT:</h3>
+<h3>--terse is equivalent to the following FORMAT:</h3>
 <dl>
 <dd> %n %s %b %f %u %g %D %i %h %t %T %X %Y %Z %W %o %C</dd></dl>
-<h3>&#8211;terse &#8211;file-system is equivalent to the following FORMAT:</h3>
+<h3>--terse --file-system is equivalent to the following FORMAT:</h3>
 <dl>
 <dd> %n %i %l %t %s %S %b %f %a %c %d</dd></dl>
 <p> NOTE: your shell may have its own version of stat, which usually supersedes the version described here. Please refer to your shell&#8217;s documentation for details about the options it supports.</p>

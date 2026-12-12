@@ -18,46 +18,46 @@ megareg[--scripted]-- register --email&lt;email&gt; --name&lt;realname&gt; --pas
 <p> Registers new Mega.co.nz account. Registration is split into two steps: </p>
 <dl>
 <dd> 1. </dd>
-<p> &#8211;register: Creates a new non-verified account</dl>
+<p> --register: Creates a new non-verified account</dl>
 <dl>
 <dd> 2. </dd>
-<p> &#8211;verify: Verifies account with the link that was sent to &lt;email&gt;</dl>
+<p> --verify: Verifies account with the link that was sent to &lt;email&gt;</dl>
 <p> See example of registration below.</p>
 <h2>OPTIONS</h2>
-<p> &#8211;register</p>
+<p> --register</p>
 <dl>
 <dd> Create new non-verified account.</dd></dl>
-<p> &#8211;verify &lt;state&gt; &lt;link&gt;</p>
+<p> --verify &lt;state&gt; &lt;link&gt;</p>
 <dl>
-<dd> Verify account previously created by megareg &#8211;register. You need to pass &lt;state&gt; that was returned from megareg &#8211;register and a verification link from the email that was sent to &lt;email&gt;.</dd></dl>
-<p> &#8211;email &lt;email&gt;</p>
+<dd> Verify account previously created by megareg --register. You need to pass &lt;state&gt; that was returned from megareg --register and a verification link from the email that was sent to &lt;email&gt;.</dd></dl>
+<p> --email &lt;email&gt;</p>
 <dl>
 <dd> Email serves as your new account username, that you&#8217;ll be using to sign in. </dd>
 <p> <code>NOTES</code>: Beware that ATM, email format is not validated by megatools.</dl>
-<p> &#8211;name &lt;realname&gt;</p>
+<p> --name &lt;realname&gt;</p>
 <dl>
 <dd> Your real (or fake) name.</dd></dl>
-<p> &#8211;password &lt;password&gt;</p>
+<p> --password &lt;password&gt;</p>
 <dl>
 <dd> Plaintext password. No strength checking is done, so make sure you pick a strong password yourself.</dd></dl>
-<p> &#8211;scripted</p>
+<p> --scripted</p>
 <dl>
 <dd> After registration, print the command that can be used to finish the registration in a format suitable for scripting purposes.</dd></dl>
-<p> &#8211;debug [&lt;options&gt;]</p>
+<p> --debug [&lt;options&gt;]</p>
 <dl>
-<dd> Enable debugging of various aspects of the megatools operation. You may enable multiple debugging options separated by commas. (eg. &#8211;debug api,fs) </dd>
+<dd> Enable debugging of various aspects of the megatools operation. You may enable multiple debugging options separated by commas. (eg. --debug api,fs) </dd>
 <p> Available options are: </p>
 <dl>
 <dd> &bull; </dd>
 <p> api: Dump Mega.co.nz API calls</dl>
 <dl>
 <dd> &bull; </dd>
-<p> fs: Dump Mega.co.nz filesystem (may require &#8211;reload to actually print something)</dl>
+<p> fs: Dump Mega.co.nz filesystem (may require --reload to actually print something)</dl>
 <dl>
 <dd> &bull; </dd>
 <p> cache: Dump cache contents</dl>
 </dl>
-<p> &#8211;version</p>
+<p> --version</p>
 <dl>
 <dd> Show version information</dd></dl>
 <h2>EXAMPLE</h2>

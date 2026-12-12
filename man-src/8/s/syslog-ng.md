@@ -20,7 +20,7 @@ description: "syslog-ng – syslog-ng system logger application"
 <dd>Use the specified configuration file.</dd></dl>
 <p> <code>--chroot &lt;dir&gt;</code> or <code>-C &lt;dir&gt;</code></p>
 <dl>
-<dd>Change root to the specified directory. The configuration file is read after chrooting so, the configuration file must be available within the chroot. That way it is also possible to reload the syslog-ng configuration after chrooting. However, note that the <i>&#8211;user</i> and <i>&#8211;group</i> options are resolved before chrooting.</dd></dl>
+<dd>Change root to the specified directory. The configuration file is read after chrooting so, the configuration file must be available within the chroot. That way it is also possible to reload the syslog-ng configuration after chrooting. However, note that the <i>--user</i> and <i>--group</i> options are resolved before chrooting.</dd></dl>
 <p> <code>--debug</code> or <code>-d</code></p>
 <dl>
 <dd>Start syslog-ng in debug mode.</dd></dl>
@@ -47,7 +47,7 @@ description: "syslog-ng – syslog-ng system logger application"
 <dd>Display the list and description of the available modules. Note that not all of these modules are loaded automatically, only the ones specified in the <code>--default-modules</code> option. Available only in syslog-ng Open Source Edition 3.3 and later.</dd></dl>
 <p> <code>--no-caps</code></p>
 <dl>
-<dd>Run syslog-ng as root, without capability-support. This is the default behavior. On Linux, it is possible to run syslog-ng as non-root with capability-support if syslog-ng was compiled with the <i>&#8211;enable-linux-caps</i> option enabled. (Execute <code>syslog-ng --version</code> to display the list of enabled build parameters.)</dd></dl>
+<dd>Run syslog-ng as root, without capability-support. This is the default behavior. On Linux, it is possible to run syslog-ng as non-root with capability-support if syslog-ng was compiled with the <i>--enable-linux-caps</i> option enabled. (Execute <code>syslog-ng --version</code> to display the list of enabled build parameters.)</dd></dl>
 <p> <code>--persist-file &lt;persist-file&gt;</code> or <code>-R &lt;persist-file&gt;</code></p>
 <dl>
 <dd>Set the path and name of the syslog-ng.persist file where the persistent options and data are stored.</dd></dl>
@@ -62,7 +62,7 @@ description: "syslog-ng – syslog-ng system logger application"
 <dd>Sets how to run syslog-ng: in the <i>foreground</i> (mainly used for debugging), in the <i>background</i> as a daemon, or in <i>safe-background</i> mode. By default, syslog-ng runs in <i>safe-background</i> mode. This mode creates a supervisor process called <i>supervising syslog-ng</i> , that restarts syslog-ng if it crashes.</dd></dl>
 <p> <code>--stderr</code> or <code>-e</code></p>
 <dl>
-<dd>Log internal messages of syslog-ng to stderr. Mainly used for debugging purposes in conjunction with the <i>&#8211;foreground</i> option. If not specified, syslog-ng will log such messages to its internal source.</dd></dl>
+<dd>Log internal messages of syslog-ng to stderr. Mainly used for debugging purposes in conjunction with the <i>--foreground</i> option. If not specified, syslog-ng will log such messages to its internal source.</dd></dl>
 <p> <code>--syntax-only</code> or <code>-s</code></p>
 <dl>
 <dd>Verify that the configuration file is syntactically correct and exit.</dd></dl>

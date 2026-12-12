@@ -26,10 +26,10 @@ description: "mono-service, mono-service2 – Mono ServiceProcess host"
 <dd> Name to show in the syslog.</dd>
 <dt><i>-n:NAME</i></dt>
 <dd> Use this to specify the service to be launched (if the program contains more than one service). The default is to run the first defined service.</dd>
-<dt><i>&#8211;debug</i></dt>
-<dd> Use this option to prevent mono-service from redirecting stdin and stdout and prevent the program to be sent to the background. Equivalent to &#8211;no-daemon</dd>
-<dt><i>&#8211;no-daemon</i></dt>
-<dd> Use this option to prevent mono-service from redirecting stdin and stdout and prevent the program to be sent to the background. Equivalent to &#8211;debug.</dd></dl>
+<dt><i>--debug</i></dt>
+<dd> Use this option to prevent mono-service from redirecting stdin and stdout and prevent the program to be sent to the background. Equivalent to --no-daemon</dd>
+<dt><i>--no-daemon</i></dt>
+<dd> Use this option to prevent mono-service from redirecting stdin and stdout and prevent the program to be sent to the background. Equivalent to --debug.</dd></dl>
 <h2>CONTROL</h2>
 <p> You can control the service by sending signals to the process, you can use the following commands:</p>
 <dl>

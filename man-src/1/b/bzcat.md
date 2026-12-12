@@ -67,7 +67,7 @@ description: "bzip2, bunzip2 â€“ a block-sorting file compressor, v1.0.8 bzcat â
 <dt><code>-L --license -V --version</code></dt>
 <dd> Display the software version, license terms and conditions.</dd>
 <dt><code>-1 (or --fast) to -9 (or --best)</code></dt>
-<dd> Set the block size to 100 k, 200 k &#8230; 900 k when compressing. Has no effect when decompressing. See MEMORY MANAGEMENT below. The &#8211;fast and &#8211;best aliases are primarily for GNU gzip compatibility. In particular, &#8211;fast doesn&#8217;t make things significantly faster. And &#8211;best merely selects the default behaviour.</dd>
+<dd> Set the block size to 100 k, 200 k &#8230; 900 k when compressing. Has no effect when decompressing. See MEMORY MANAGEMENT below. The --fast and --best aliases are primarily for GNU gzip compatibility. In particular, --fast doesn&#8217;t make things significantly faster. And --best merely selects the default behaviour.</dd>
 <dt><code>&#8212;</code></dt>
 <dd> Treats all subsequent arguments as file names, even if they start with a dash. This is so you can handle files with names beginning with a dash, for example: bzip2 &#8212; -myfilename.</dd>
 <dt><code>--repetitive-fast --repetitive-best</code></dt>

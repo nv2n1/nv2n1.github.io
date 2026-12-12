@@ -63,7 +63,7 @@ description: "lvdisplay – Display information about a logical volume"
 <h2>Options</h2>
 <dl>
 <dt> <code>--aligned</code></dt>
-<dd>Use with &#8211;separator to align the output columns</dd>
+<dd>Use with --separator to align the output columns</dd>
 <dt> <code>-a</code>|<code>--all</code></dt>
 <dd>Show information about internal LVs. These are components of normal LVs, such as mirrors, which are not independently accessible, e.g. not mountable.</dd>
 <dt> <code>--binary</code></dt>
@@ -97,19 +97,19 @@ description: "lvdisplay – Display information about a logical volume"
 <dt> <code>--longhelp</code></dt>
 <dd>Display long help text.</dd>
 <dt> <code>-m</code>|<code>--maps</code></dt>
-<dd>Display the mapping of logical extents to PVs and physical extents. To map physical extents to logical extents use: pvs &#8211;segments -o+lv_name,seg_start_pe,segtype</dd>
+<dd>Display the mapping of logical extents to PVs and physical extents. To map physical extents to logical extents use: pvs --segments -o+lv_name,seg_start_pe,segtype</dd>
 <dt> <code>--noheadings</code></dt>
 <dd>Suppress the headings line that is normally the first line of output. Useful if grepping the output.</dd>
 <dt> <code>--nolocking</code></dt>
 <dd>Disable locking.</dd>
 <dt> <code>--nosuffix</code></dt>
-<dd>Suppress the suffix on output sizes. Use with &#8211;units (except h and H) if processing the output.</dd>
+<dd>Suppress the suffix on output sizes. Use with --units (except h and H) if processing the output.</dd>
 <dt> <code>-o</code>|<code>--options</code> <i>String</i></dt>
 <dd>Comma-separated, ordered list of fields to display in columns. String arg syntax is: [+|-|#]Field1[,Field2 &#8230;] The prefix <code>+</code> will append the specified fields to the default fields, <code>--</code> will remove the specified fields from the default fields, and <code>#</code> will compact specified fields (removing them when empty for all rows.) Use <code>-o help</code> to view the list of all available fields. Use separate lists of fields to add, remove or compact by repeating the -o option: -o+field1,field2 -o-field3,field4 -o#field5. These lists are evaluated from left to right. Use field name <code>lv_all</code> to view all LV fields, <code>vg_all</code> all VG fields, <code>pv_all</code> all PV fields, <code>pvseg_all</code> all PV segment fields, <code>seg_all</code> all LV segment fields, and <code>pvseg_all</code> all PV segment columns. See the lvm.conf report section for more config options. See <code><a href="/docs/linux/man/7-lvmreport/">lvmreport</a></code>(7) for more information about reporting.</dd>
 <dt> <code>--profile</code> <i>String</i></dt>
-<dd>An alias for &#8211;commandprofile or &#8211;metadataprofile, depending on the command.</dd>
+<dd>An alias for --commandprofile or --metadataprofile, depending on the command.</dd>
 <dt> <code>-q</code>|<code>--quiet</code> &#8230;</dt>
-<dd>Suppress output and log messages. Overrides &#8211;debug and &#8211;verbose. Repeat once to also suppress any prompts with answer &#8216;no&#8217;.</dd>
+<dd>Suppress output and log messages. Overrides --debug and --verbose. Repeat once to also suppress any prompts with answer &#8216;no&#8217;.</dd>
 <dt> <code>--readonly</code></dt>
 <dd>Run the command in a special read-only mode which will read on-disk metadata without needing to take any locks. This can be used to peek inside metadata used by a virtual machine image while the virtual machine is running. No attempt will be made to communicate with the device-mapper kernel driver, so this option is unable to report whether or not LVs are actually in use.</dd>
 <dt> <code>--reportformat</code> <code>basic</code>|<code>json</code></dt>
@@ -128,7 +128,7 @@ description: "lvdisplay – Display information about a logical volume"
 <dt> <code>--unbuffered</code></dt>
 <dd>Produce output immediately without sorting or aligning the columns properly.</dd>
 <dt> <code>--units</code> <code>r</code>|<code>R</code>|<code>h</code>|<code>H</code>|<code>b</code>|<code>B</code>|<code>s</code>|<code>S</code>|<code>k</code>|<code>K</code>|<code>m</code>|<code>M</code>|<code>g</code>|<code>G</code>|<code>t</code>|<code>T</code>|<code>p</code>|<code>P</code>|<code>e</code>|<code>E</code></dt>
-<dd>All sizes are output in these units: human-(r)eadable with &#8216;&lt;&#8216; rounding indicator, (h)uman-readable, (b)ytes, (s)ectors, (k)ilobytes, (m)egabytes, (g)igabytes, (t)erabytes, (p)etabytes, (e)xabytes. Capitalise to use multiples of 1000 (S.I.) instead of 1024. Custom units can be specified, e.g. &#8211;units 3M.</dd>
+<dd>All sizes are output in these units: human-(r)eadable with &#8216;&lt;&#8216; rounding indicator, (h)uman-readable, (b)ytes, (s)ectors, (k)ilobytes, (m)egabytes, (g)igabytes, (t)erabytes, (p)etabytes, (e)xabytes. Capitalise to use multiples of 1000 (S.I.) instead of 1024. Custom units can be specified, e.g. --units 3M.</dd>
 <dt> <code>-v</code>|<code>--verbose</code> &#8230;</dt>
 <dd>Set verbose level. Repeat from 1 to 4 times to increase the detail of messages sent to stdout and stderr.</dd>
 <dt> <code>--version</code></dt>
@@ -146,7 +146,7 @@ description: "lvdisplay – Display information about a logical volume"
 <dt> <i>String</i></dt>
 <dd>See the option description for information about the string content.</dd>
 <dt> <i>Size</i>[UNIT]</dt>
-<dd>Size is an input number that accepts an optional unit. Input units are always treated as base two values, regardless of capitalization, e.g. &#8216;k&#8217; and &#8216;K&#8217; both refer to 1024. The default input unit is specified by letter, followed by |UNIT. UNIT represents other possible input units: <code>bBsSkKmMgGtTpPeE</code>. b|B is bytes, s|S is sectors of 512 bytes, k|K is kilobytes, m|M is megabytes, g|G is gigabytes, t|T is terabytes, p|P is petabytes, e|E is exabytes. (This should not be confused with the output control &#8211;units, where capital letters mean multiple of 1000.)</dd></dl>
+<dd>Size is an input number that accepts an optional unit. Input units are always treated as base two values, regardless of capitalization, e.g. &#8216;k&#8217; and &#8216;K&#8217; both refer to 1024. The default input unit is specified by letter, followed by |UNIT. UNIT represents other possible input units: <code>bBsSkKmMgGtTpPeE</code>. b|B is bytes, s|S is sectors of 512 bytes, k|K is kilobytes, m|M is megabytes, g|G is gigabytes, t|T is terabytes, p|P is petabytes, e|E is exabytes. (This should not be confused with the output control --units, where capital letters mean multiple of 1000.)</dd></dl>
 <h2>Environment Variables</h2>
 <p>See <code><a href="/docs/linux/man/8-lvm/">lvm</a></code>(8) for information about environment variables used by lvm. For example, LVM_VG_NAME can generally be substituted for a required VG parameter.</p>
 <h2>See Also</h2>

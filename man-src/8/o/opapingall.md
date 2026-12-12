@@ -13,7 +13,7 @@ description: "opapingall"
 <p>opapingall [-C -p] [-f <i>hostfile</i>] [-F <i>chassisfile</i>] [-h &#8216;hosts&#8217;] [-H &#8216;chassis&#8217;]</p>
 <h2>Options</h2>
 <dl>
-<dt>&#8211;help</dt>
+<dt>--help</dt>
 <dd>Produces full help text. </dd>
 <dt>-C</dt>
 <dd>Performs a ping against a chassis. The default is hosts. </dd>

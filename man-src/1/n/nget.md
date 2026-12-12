@@ -29,7 +29,7 @@ description: "nget – retrieve files from NNTP (usenet news) hosts"
 <dt>-g/&#8211;group group(s)</dt>
 <dd> Update the list of available files in group(s). Multiple groups can be specified by seperating them with commas. All cached groups can be selected with &quot;*&quot;. If a host has been specified before with -h, it will retrieve headers only from that host. Otherwise it will retrieve headers for all hosts above _glevel (see configuration section for more info on priorities.) Subsequent -r/-R commands can be used to retrieve files.</dd>
 <dt>-G/&#8211;quickgroup group(s)</dt>
-<dd> Like &#8211;group, but does not retrieve new headers.</dd>
+<dd> Like --group, but does not retrieve new headers.</dd>
 <dt>-x/&#8211;xgroup group(s)</dt>
 <dd> Use group(s) for subsequent -r commands, but without loading cache file or retrieving full header list. Instead, the XPAT command will used to retrieve only the matching headers. Compared to -g/-G this has the advantage of not requiring any disk space for cache files, and not requiring the initial retrieval of the full header list. The disadvantages are not all servers supporting XPAT, the inability to use complex regexs due to the need to convert it to the simpler wildmat format, and the possibility that the xpat command can be quite slow if the server is overloaded (you may need to increase the timeout value in some cases).</dd>
 <dt>-F/&#8211;flushserver host</dt>
@@ -40,7 +40,7 @@ description: "nget – retrieve files from NNTP (usenet news) hosts"
  Following -a/-A: Matches regex against newsgroup names and descriptions and lists ones that match. (-T required)</dd>
 <dt>-R/&#8211;expretrieve expression</dt>
 <dd> Like -r, but matches expression instead of merely a regexp. (see EXPRETRIEVE EXPRESSIONS section for more info.) Expression is a postfix expression that can contain these keywords:<br/>
- Following -g/-G: subject, author, lines, bytes, have, req, date, age, update, updateage, messageid(or mid), references. Note that the &#8211;limit argument does not affect the option, if you want to limit based on number of lines, add it as part of the expression.<br/>
+ Following -g/-G: subject, author, lines, bytes, have, req, date, age, update, updateage, messageid(or mid), references. Note that the --limit argument does not affect the option, if you want to limit based on number of lines, add it as part of the expression.<br/>
  Following -a/-A: group, desc.</dd>
 <dt>-@/&#8211;list LISTFILE</dt>
 <dd> Specify a file to load a list of command line args from. Looks in ~/.nget5/lists/ dir by default. A # char in a listfile that is the first character on a line or is preceeded by whitespace and not quoted starts a comment which lasts until the end of the line.</dd>
@@ -48,19 +48,19 @@ description: "nget – retrieve files from NNTP (usenet news) hosts"
 <dd> Path to store subsequent retrieves. Also sets -P, and clears previously specified dupepaths. Relative to path which nget was started in. (Except in the case of inside a -@, which will be relative to the cwd at the time of the -@.)</dd>
 <dt>-P/&#8211;temppath DIRECTORY</dt>
 <dd> Store temporary files in path instead of the current dir.</dd>
-<dt>&#8211;dupepath DIRECTORY</dt>
+<dt>--dupepath DIRECTORY</dt>
 <dd> Check for dupe files from specified path in addition to normal path. Can be specified multiple times.</dd>
 <dt>-m/&#8211;makedirs no,yes,ask,&lt;max # of directory levels to create&gt;</dt>
 <dd> Make dirs specified by -p and -P. Default is no. If yes, will make dirs automatically. If #, if the number of directories that would need to be created is greater than the number given, the answer will be interpreted as no. If ask, nget will prompt the user when trying to change to a dir that does not exist. Valid responses to the prompt are y[es], n[o], and a max number of directory levels to create. (This means that if you get in the habit of answering &quot;1&quot; rather than &quot;y&quot;, and one day typo the first portion of a path you won&#8217;t accidentally create a bunch of dirs in the wrong place.)</dd>
 <dt>-T/&#8211;testmode</dt>
-<dd> Causes &#8211;retrieve to merely print out all matching files.</dd>
-<dt>&#8211;text ignore,files,mbox[:filename]</dt>
+<dd> Causes --retrieve to merely print out all matching files.</dd>
+<dt>--text ignore,files,mbox[:filename]</dt>
 <dd> Specifies how to handle text posts. The default is files. OPT can be ignore to save only binaries, &quot;files&quot; to save each text post in a different file, and &quot;mbox&quot; to save each text post as a message in a mbox format mailbox. The name of the mbox file to save in can be specified with mbox:filename, the default is nget.mbox. If the filename ends in .gz, it will automatically be gzipped. Unless the filename has an absolute path, it is interpreted as relative to the retrieve path.</dd>
-<dt>&#8211;save-binary-info yes,no</dt>
+<dt>--save-binary-info yes,no</dt>
 <dd> Specifies whether to save text messages for posts that contained only binary data. (If you want to see the headers.)</dd>
-<dt>&#8211;test-multiserver OPT</dt>
+<dt>--test-multiserver OPT</dt>
 <dd> Causes testmode to display which servers have parts of each file. OPT may be no to disable(default), long for a verbose output, and short for a more condensed form. (In short mode, the shortname of each server is printed with no seperating space, and it is upper-cased if that server does not have all the parts. If the server has no shortname specified, it defaults to the first char of the server alias.)</dd>
-<dt>&#8211;fullxover OPT</dt>
+<dt>--fullxover OPT</dt>
 <dd> Override the fullxover settings of the config file. The default is -1, which doesn&#8217;t override.</dd>
 <dt>-M/&#8211;mark</dt>
 <dd> Mark matched files as retrieved.</dd>
@@ -74,13 +74,13 @@ description: "nget – retrieve files from NNTP (usenet news) hosts"
 <dd> Set the maximum number of lines a message must have to be considered for retrieval. (-1 for unlimited)</dd>
 <dt>-s/&#8211;delay int</dt>
 <dd> Set the number of seconds to wait between retry attempts.</dd>
-<dt>&#8211;timeout int</dt>
+<dt>--timeout int</dt>
 <dd> Set the number of seconds to wait for a reply from the nntp server before giving up.</dd>
 <dt>-i/&#8211;incomplete</dt>
 <dd> Retrieve files with missing parts.</dd>
 <dt>-I/&#8211;complete</dt>
 <dd> Retrieve only files with all parts.</dd>
-<dt>&#8211;decode</dt>
+<dt>--decode</dt>
 <dd> Decode and delete temp files (default)</dd>
 <dt>-k/&#8211;keep</dt>
 <dd> Decode and keep temp files.</dd>
@@ -90,21 +90,21 @@ description: "nget – retrieve files from NNTP (usenet news) hosts"
 <dd> Match case sensitively.</dd>
 <dt>-C/&#8211;nocase</dt>
 <dd> Match case insensitively.</dd>
-<dt>&#8211;autopar</dt>
+<dt>--autopar</dt>
 <dd> Enable automatic parfile handling. (default) Only download as many par files as needed to replace missing or corrupt files.</dd>
-<dt>&#8211;no-autopar</dt>
+<dt>--no-autopar</dt>
 <dd> Disable automatic parfile handling. All parfiles that match the expression will be downloaded.</dd>
 <dt>-d/&#8211;dupecheck FLAGS</dt>
 <dd> Check to make sure you don&#8217;t already have files. This is done in two ways. The first (&quot;f&quot;) is by compiling a list of all files in the current directory, then checking against all messages to be retrieved to see if one of the filenames shows up in the subject. This works reasonably well, though sometimes the filename isn&#8217;t in the subject. It can also cause problems if you happen to have files in the directory named silly things like &quot;a&quot;, in which case all messages with the word &quot;a&quot; in them will be skipped. However, it is still smart enough not to skip messages that merely have a word containing &quot;a&quot;.<br/>
  The second method (&quot;i&quot;) is by setting a flag in the header cache that will prevent it from being retrieved again. You can use combos such as -dfi to check both, -dFi to only check the flag, -dfI to only check files, etc.<br/>
  The third (&quot;m&quot;) will cause files that are found by the dupe file check (&quot;f&quot;) to be marked as retrieved in the cache. (Useful for handling crossposted binaries and/or binaries saved with another newsreader.)</dd>
 <dt>-D/&#8211;nodupecheck</dt>
-<dd> Don&#8217;t check either of the &#8211;dupecheck methods, retrieve any messages that match.</dd>
+<dd> Don&#8217;t check either of the --dupecheck methods, retrieve any messages that match.</dd>
 <dt>-N/&#8211;noconnect</dt>
 <dd> Do not connect to any server for retrieving articles. Useful for trying to decode as much as you have. (if you got stuff with -K or ngetlite.)</dd>
 <dt>-w/&#8211;writelite LITEFILE</dt>
 <dd> Write a list of parts to retrieve with ngetlite.</dd>
-<dt>&#8211;help</dt>
+<dt>--help</dt>
 <dd> Show help.</dd></dl>
 <h2>EXPRETRIEVE EXPRESSIONS</h2>
 <p> Expressions are in postfix order. For the int, date, and age types, standard int comparisons are allowed (==, !=, &lt;, &lt;=, &gt;, &gt;=). For regex types, ==(=~), !=(!~) are allowed. Thus a comparison would take the following form:<br/>
@@ -209,9 +209,9 @@ description: "nget – retrieve files from NNTP (usenet news) hosts"
 <dt>test_multiserver (special, default=no)</dt>
 <dd> Display multiserver file complition info in testmode output? (no=no, short=show shortname of each server that has parts of the file, lowercase when complete and uppercase when that server only has some parts, long=show fullname of each server along with a count of how many parts it has if it does not have them all.)</dd>
 <dt>text (special, default=files)</dt>
-<dd> Default for the &#8211;text option (possible values are ignore,files,mbox[:filename]).</dd>
+<dd> Default for the --text option (possible values are ignore,files,mbox[:filename]).</dd>
 <dt>save_binary_info (boolean, default=0)</dt>
-<dd> Default for the &#8211;save-binary-info option.</dd>
+<dd> Default for the --save-binary-info option.</dd>
 <dt>cachedir (string)</dt>
 <dd> Specifies a different location to store cache files. Could be used to share a single cache dir between a trusted group of users, to reduce HD/bandwidth usage, while still allowing each user to have their own config/midinfo files.)</dd></dl>
 <h3>Host Configuration</h3>

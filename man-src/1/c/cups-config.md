@@ -10,54 +10,54 @@ description: "cups-config – get cups api, compiler, directory, and link inform
 
 <p> cups-config &#8211; get cups api, compiler, directory, and link information.</p>
 <h2>SYNOPSIS</h2>
-<p> <code>cups-config</code> &#8211;api-version<br/>
- <code>cups-config</code> &#8211;build<br/>
- <code>cups-config</code> &#8211;cflags<br/>
- <code>cups-config</code> &#8211;datadir<br/>
- <code>cups-config</code> &#8211;help<br/>
- <code>cups-config</code> &#8211;ldflags<br/>
- <code>cups-config</code> [ <i>&#8211;image</i> ] [ <i>&#8211;static</i> ] &#8211;libs<br/>
- <code>cups-config</code> &#8211;serverbin<br/>
- <code>cups-config</code> &#8211;serverroot<br/>
- <code>cups-config</code> &#8211;version </p>
+<p> <code>cups-config</code> --api-version<br/>
+ <code>cups-config</code> --build<br/>
+ <code>cups-config</code> --cflags<br/>
+ <code>cups-config</code> --datadir<br/>
+ <code>cups-config</code> --help<br/>
+ <code>cups-config</code> --ldflags<br/>
+ <code>cups-config</code> [ <i>--image</i> ] [ <i>--static</i> ] --libs<br/>
+ <code>cups-config</code> --serverbin<br/>
+ <code>cups-config</code> --serverroot<br/>
+ <code>cups-config</code> --version </p>
 <h2>DESCRIPTION</h2>
 <p> <code>cups-config</code> is the CUPS program configuration utility. It should be used by application developers to determine the necessary command-line options for the compiler and linker, as well as determining installation directories for filters, configuration files, and drivers.</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt>&#8211;api-version</dt>
+<dt>--api-version</dt>
 <dd>
  Displays the current API version (major.minor).</dd>
-<dt>&#8211;build</dt>
+<dt>--build</dt>
 <dd>
  Displays a system-specific build number.</dd>
-<dt>&#8211;cflags</dt>
+<dt>--cflags</dt>
 <dd>
  Displays the necessary compiler options.</dd>
-<dt>&#8211;datadir</dt>
+<dt>--datadir</dt>
 <dd>
  Displays the default CUPS data directory.</dd>
-<dt>&#8211;help</dt>
+<dt>--help</dt>
 <dd>
  Displays the program usage message.</dd>
-<dt>&#8211;image</dt>
+<dt>--image</dt>
 <dd>
- When used with <i>&#8211;libs</i>, adds the CUPS imaging library to the list of displayed libraries.</dd>
-<dt>&#8211;ldflags</dt>
+ When used with <i>--libs</i>, adds the CUPS imaging library to the list of displayed libraries.</dd>
+<dt>--ldflags</dt>
 <dd>
  Displays the necessary linker options.</dd>
-<dt>&#8211;libs</dt>
+<dt>--libs</dt>
 <dd>
  Displays the necessary librarys to link to.</dd>
-<dt>&#8211;serverbin</dt>
+<dt>--serverbin</dt>
 <dd>
  Displays the default CUPS binary directory, where filters and backends are stored.</dd>
-<dt>&#8211;serverroot</dt>
+<dt>--serverroot</dt>
 <dd>
  Displays the default CUPS configuration file directory.</dd>
-<dt>&#8211;static</dt>
+<dt>--static</dt>
 <dd>
- When used with <i>&#8211;libs</i>, shows the static libraries instead of the default (shared) libraries.</dd>
-<dt>&#8211;version</dt>
+ When used with <i>--libs</i>, shows the static libraries instead of the default (shared) libraries.</dd>
+<dt>--version</dt>
 <dd>
  Displays the full version number of the CUPS installation (major.minor.patch).</dd></dl>
 <h2>SEE ALSO</h2>

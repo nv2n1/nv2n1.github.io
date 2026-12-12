@@ -39,12 +39,12 @@ git mailsplit[-b][-f&lt;nn&gt;][-d&lt;prec&gt;][--keep - cr][--mboxrd] - o&lt;di
 <p> -f&lt;nn&gt;</p>
 <dl>
 <dd> Skip the first &lt;nn&gt; numbers, for example if -f3 is specified, start the numbering with 0004.</dd></dl>
-<p> &#8211;keep-cr</p>
+<p> --keep-cr</p>
 <dl>
 <dd> Do not remove <code>
 </code> from lines ending with <code>
 </code>.</dd></dl>
-<p> &#8211;mboxrd</p>
+<p> --mboxrd</p>
 <dl>
 <dd> Input is of the &quot;mboxrd&quot; format and &quot;^&gt;+From &quot; line escaping is reversed.</dd></dl>
 <h2>GIT</h2>

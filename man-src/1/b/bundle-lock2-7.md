@@ -9,7 +9,7 @@ description: "bundle-lock – Creates / Updates a lockfile without installing"
 
 <p><code>bundle-lock</code> &#8211; Creates / Updates a lockfile without installing </p>
 <h2>Synopsis</h2>
-<p><code>bundle lock</code> [&#8211;update] [&#8211;local] [&#8211;print] [&#8211;lockfile=PATH] [&#8211;full-index] [&#8211;add-platform] [&#8211;remove-platform] [&#8211;patch] [&#8211;minor] [&#8211;major] [&#8211;strict] [&#8211;conservative]</p>
+<p><code>bundle lock</code> [--update] [--local] [--print] [--lockfile=PATH] [--full-index] [--add-platform] [--remove-platform] [--patch] [--minor] [--major] [--strict] [--conservative]</p>
 <h2>Description</h2>
 <p>Lock the gems specified in Gemfile.</p>
 <h2>Options</h2>
@@ -35,7 +35,7 @@ description: "bundle-lock – Creates / Updates a lockfile without installing"
 <dt><code>--major</code></dt>
 <dd>If updating, prefer updating to next major version (default).</dd>
 <dt><code>--strict</code></dt>
-<dd>If updating, do not allow any gem to be updated past latest &#8211;patch | &#8211;minor | &#8211;major.</dd>
+<dd>If updating, do not allow any gem to be updated past latest --patch | --minor | --major.</dd>
 <dt><code>--conservative</code></dt>
 <dd>If updating, use bundle install conservative update behavior and do not allow shared dependencies to be updated.</dd></dl>
 <h2>Updating All Gems</h2>

@@ -251,10 +251,10 @@ description: "mount.cifs – mount using the Common Internet File System (CIFS)"
 <dl>
 <dd>&bull; 3.0 &#8211; The SMBv3.0 protocol that was introduced in Microsoft Windows 8 and Windows Server 2012.</dd></dl>
 <p> Note too that while this option governs the protocol version used, not all features of each version are available.</dl>
-<p> &#8211;verbose</p>
+<p> --verbose</p>
 <dl>
 <dd>Print additional debugging information for the mount. Note that this parameter must be specified before the -o. For example: </dd>
-<p> mount -t cifs //server/share /mnt &#8211;verbose -o user=username</dl>
+<p> mount -t cifs //server/share /mnt --verbose -o user=username</dl>
 <h2>Service Formatting And Delimiters</h2>
 <p>It&#8217;s generally preferred to use forward slashes (/) as a delimiter in service names. They are considered to be the &quot;universal delimiter&quot; since they are generally not allowed to be embedded within path components on Windows machines and the client can convert them to blackslashes (\) unconditionally. Conversely, backslash characters are allowed by POSIX to be part of a path component, and can&#8217;t be automatically converted in the same way. </p>
 <p> mount.cifs will attempt to convert backslashes to forward slashes where it&#8217;s able to do so, but it cannot do so in any path component following the sharename.</p>

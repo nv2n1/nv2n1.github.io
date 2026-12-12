@@ -19,12 +19,12 @@ description: "ceph-conf – ceph conf file tool"
 <p><code>ceph-conf</code> is a utility for getting information about a ceph configuration file. As with most Ceph programs, you can specify which Ceph configuration file to use with the <code>-c</code> flag.</p>
 <h2>Actions</h2>
 <p><code>ceph-conf</code> will perform one of the following actions: </p>
-<p> &#8211;list-all-sections or -L prints out a list of all the section names in the configuration file. </p>
-<p> &#8211;list-sections or -l prints out a list of all the sections that begin with a given prefix. For example, &#8211;list-sections mon would list all sections beginning with mon. </p>
-<p> &#8211;lookup will search the configuration for a given value. By default, the sections that are searched are determined by the Ceph name that we are using. The Ceph name defaults to client.admin. It can be specified with &#8211;name. </p>
-<p> For example, if we specify &#8211;name osd.0, the following sections will be searched: [osd.0], [osd], [global] </p>
-<p> You can specify additional sections to search with &#8211;section or -s. These additional sections will be searched before the sections that would normally be searched. As always, the first matching entry we find will be returned. </p>
-<p> Note: &#8211;lookup is the default action. If no other actions are given on the command line, we will default to doing a lookup.</p>
+<p> --list-all-sections or -L prints out a list of all the section names in the configuration file. </p>
+<p> --list-sections or -l prints out a list of all the sections that begin with a given prefix. For example, --list-sections mon would list all sections beginning with mon. </p>
+<p> --lookup will search the configuration for a given value. By default, the sections that are searched are determined by the Ceph name that we are using. The Ceph name defaults to client.admin. It can be specified with --name. </p>
+<p> For example, if we specify --name osd.0, the following sections will be searched: [osd.0], [osd], [global] </p>
+<p> You can specify additional sections to search with --section or -s. These additional sections will be searched before the sections that would normally be searched. As always, the first matching entry we find will be returned. </p>
+<p> Note: --lookup is the default action. If no other actions are given on the command line, we will default to doing a lookup.</p>
 <h2>Examples</h2>
 <p>To find out what value osd 0 will use for the &quot;osd data&quot; option: </p>
 <pre>ceph-conf -c foo.conf --name osd.0 --lookup &quot;osd data&quot;</pre>

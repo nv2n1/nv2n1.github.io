@@ -116,7 +116,7 @@ jw mydoc.sgml
 <p> A &quot;target&quot; starting with a hash mark &quot;#&quot; can be appended to the file name. As a result, only the corresponding part of the style sheet is executed (the &quot;style specification&quot; whose &quot;identificator&quot; is equal to the target&#8217;s name). A common use of this mechanism is to define &quot;#html&quot; and &quot;#print&quot; targets to trigger the corresponding part of a replacement style sheet which is common for both HTML and printout conversion. </p>
 <p> By replacing the file name with &quot;default&quot;, the default style sheet provided with the frontend is used. For example, the <i>docbook</i> frontend returns <i>./docbook.dsl#html</i> (or <i>./docbook.dsl#print</i>) in the SGML base directory. </p>
 <p> By replacing the file name with &quot;none&quot;, no replacement style sheet is used, not even the default style sheet. The style sheet which is used is also determined by the frontend. For example, the <i>docbook</i> frontend returns Norman Walsh&#8217;s <i>html/docbook.dsl</i> (or <i>print/docbook.dsl</i>) found somewhere below the SGML base directory. </p>
-<p> If no &#8211;dsl option is specified, then &quot;&#8211;dsl default&quot; is used.</p>
+<p> If no --dsl option is specified, then &quot;&#8211;dsl default&quot; is used.</p>
 <dt><code> -l </code><i>file</i><code> | --dcl </code><i>file</i></dt>
 <dd> Allows to use a customized SGML declaration instead of the default one. The file name of the default SGML declaration is not set for SGML files, and is set to <i>xml.dcl</i> in the SGML base directory for XML files.</dd>
 <dt><code> -s </code><i>path</i><code> | --sgmlbase </code><i>path</i></dt>

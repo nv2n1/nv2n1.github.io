@@ -24,7 +24,7 @@ description: "jfbterm.conf – configuration file for"
 <dd><code>fontset</code> This assigns a font for each character set. A term &quot;character set&quot; means a set of characters and is an element for &quot;encodings&quot;. In other words, an encoding consists from one or more character sets. In jfbterm, most of character sets are assumed to have ISO-2022-compliant structure, i.e., a character set contains 94 characters, 96 characters, 94^N characters, or 96^N characters. <code>iso10646.1</code> is the only exception.</dd>
 <dd>The format of <code>fontset</code> value is: </dd>
 <pre> <i>charsetName</i>,<i>type</i>,<i>side</i>,<i>fontname</i></pre>
-<p>You can see a list of available <i>charsetName</i>s by running &quot;jfbterm &#8211;help&quot;.</p>
+<p>You can see a list of available <i>charsetName</i>s by running &quot;jfbterm --help&quot;.</p>
 <dd><i>type</i> specifies &quot;pcf&quot; or &quot;alias&quot;. If <i>type</i> is &quot;pcf&quot;, <i>fontname</i> is a pathname of a font file. If <i>type</i> is &quot;alias&quot;, <i>fontname</i> specifies another <i>charsetName</i>, which means that the character set of <i>charsetName</i> will use the same font to the character set of <i>fontname</i>.</dd>
 <dd><i>side</i> specifies in which side (GL or GR) the font has glyphs for the character set, in terms of ISO-2022. <code>L</code> means GL (0x20-0x7f) and <code>R</code> means GR (0xa0-0xff). A unique specification, <code>U</code>, is used only for iso10646.1.</dd>
 <dd>For example, <code>iso8859.1-1987</code> is a character set which contains 96 characters. The glyphs for iso8859.1-1987 characters are available in GR side of *-iso8859-1 fonts.</dd>

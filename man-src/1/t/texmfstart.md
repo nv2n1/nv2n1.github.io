@@ -16,19 +16,19 @@ description: "mtxrun – ConTeXt TDS Runner Tool"
 <h2>OPTIONS</h2>
 <dl>
 <dt><code>--script</code></dt>
-<dd> run an mtx script (lua preferred method) (&#8211;noquotes), no script gives list</dd>
+<dd> run an mtx script (lua preferred method) (--noquotes), no script gives list</dd>
 <dt><code>--evaluate</code></dt>
 <dd> run code passed on the commandline (between quotes) (=loop) (exit|quit aborts)</dd>
 <dt><code>--execute</code></dt>
-<dd> run a script or program (texmfstart method) (&#8211;noquotes)</dd>
+<dd> run a script or program (texmfstart method) (--noquotes)</dd>
 <dt><code>--resolve</code></dt>
 <dd> resolve prefixed arguments</dd>
 <dt><code>--ctxlua</code></dt>
 <dd> run internally (using preloaded libs)</dd>
 <dt><code>--internal</code></dt>
-<dd> run script using built in libraries (same as &#8211;ctxlua)</dd>
+<dd> run script using built in libraries (same as --ctxlua)</dd>
 <dt><code>--locate</code></dt>
-<dd> locate given filename in database (default) or system (&#8211;first &#8211;all &#8211;detail)</dd>
+<dd> locate given filename in database (default) or system (--first --all --detail)</dd>
 <dt><code>--tree=pathtotree</code></dt>
 <dd> use given texmf tree (default file: setuptex.tmf)</dd>
 <dt><code>--path=runpath</code></dt>
@@ -60,7 +60,7 @@ description: "mtxrun – ConTeXt TDS Runner Tool"
 <dt><code>--edit</code></dt>
 <dd> launch editor with found file</dd>
 <dt><code>--launch</code></dt>
-<dd> launch files like manuals, assumes os support (&#8211;all,&#8211;list)</dd>
+<dd> launch files like manuals, assumes os support (--all,&#8211;list)</dd>
 <dt><code>--timedrun</code></dt>
 <dd> run a script and time its run</dd>
 <dt><code>--autogenerate</code></dt>

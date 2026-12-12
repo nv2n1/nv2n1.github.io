@@ -11,7 +11,7 @@ description: "mknetid – generate data for netid map"
 <h2>Synopsis</h2>
 <dl>
 <dt> <code>/usr/lib/yp/mknetid</code> [-q] [-h&nbsp;<i>hosts</i>] [-p&nbsp;<i>passwd</i>] [-g&nbsp;<i>group</i>] [-d&nbsp;<i>domain</i>] [-n&nbsp;<i>netid</i>]</dt>
-<dt> <code>/usr/lib/yp/mknetid</code> &#8211;version</dt></dl>
+<dt> <code>/usr/lib/yp/mknetid</code> --version</dt></dl>
 <h2>Description</h2>
 <p><code>mknetid</code></p>
 <dd>generates the <i>netid.byname</i> NIS map from the contents of the <a href="/docs/linux/man/5-group/">group</a>(5), <a href="/docs/linux/man/5-passwd/">passwd</a>(5), <a href="/docs/linux/man/5-hosts/">hosts</a>(5) and netid files. It checks for multiple entrys of netids and warn for them or filters them out. It is only called by <i>/var/yp/Makefile</i> when rebuilding the NIS map.</dd>

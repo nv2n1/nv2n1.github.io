@@ -9,7 +9,7 @@ description: "nash – script interpretor to interpret linuxrc images"
 
 <p>nash &#8211; script interpretor to interpret linuxrc images</p>
 <h2>Synopsis</h2>
-<p><code>nash</code> [&#8211;quiet] [&#8211;force] <i>script</i> </p>
+<p><code>nash</code> [--quiet] [--force] <i>script</i> </p>
 <h2>Description</h2>
 <p><code>nash</code> is a very simple script interpretor designed to be as small as possible. It is primarily designed to run simple linuxrc scripts on an initrd image. Arguments to commands may be enclosed in either single or double quotes to allow spaces to be included in the arguments. Spaces outside of quotations always delineate arguments, and no backslash escaping is supported. Additionally, if nash is invoked as <code>modprobe</code>, it will immediately exit with a return code of zero. This is to allow initrd&#8217;s to prevent some extraneous kernel error messages during startup. There are two types of commands, built in and external. External commands are run from the filesystem via execve(). If commands names are given without a path, nash will search it&#8217;s builtin PATH, which is /usr/bin, /bin, /sbin, /usr/sbin. Currently, <code>nash</code> supports the following built in commands.</p>
 <dl>
@@ -31,7 +31,7 @@ description: "nash – script interpretor to interpret linuxrc images"
 <dd>Creates a device inode for the device mapper control inode as <i>/dev/mapper/control</i>. If it already exists with the correct major/minor, it will not be recreated.</dd>
 <dt><code>mkrootdev </code><i>path</i></dt>
 <dd>Makes <i>path</i> a block inode for the device which should be mounted as root. To determine this device nash uses the device suggested by the root= kernel command line argument (if root=LABEL is used devices are probed to find one with that label). If no root= argument is available, /proc/sys/kernel/real-root-dev provides the device number.</dd>
-<dt><code>mount </code><i>[&#8211;ro]</i> -o <i>opts</i> -t <i>type</i> <i>device</i> <i>mntpoint</i></dt>
+<dt><code>mount </code><i>[--ro]</i> -o <i>opts</i> -t <i>type</i> <i>device</i> <i>mntpoint</i></dt>
 <dd>Mounts a filesystem. It does not support NFS, and it must be used in the form given above (arguments must go first). If <i>device</i> is of the form <code>LABEL=</code><i>foo</i> the devices listed in /fB/proc/partitions will be searched, and the first device with a volume label of <i>foo</i> will be mounted. Normal <code><a href="/docs/linux/man/2-mount/">mount</a></code>(2) options are supported, and <code>--ro</code> will mount the filesystem read only for compatibility with older versions of nash. The <code>defaults</code> mount option is silently ignored.</dd>
 <dt><code>pivot_root </code><i>newrootpath</i> <i>oldrootpath</i></dt>
 <dd>Makes the filesystem mounted at <i>newrootpath</i> the new root filesystem, and mounts the current root filesystem as <i>oldrootpath</i>.</dd>

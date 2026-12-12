@@ -51,7 +51,7 @@ description: "abook – text-based address book program"
 <dt><code>--add-email</code></dt>
 <dd> Read an e-mail message from stdin and add the sender to the addressbook.</dd>
 <dt><code>--add-email-quiet</code></dt>
-<dd> Same as &#8211;add-email but doesn&#8217;t confirm adding.</dd>
+<dd> Same as --add-email but doesn&#8217;t confirm adding.</dd>
 <dt><code>--formats</code></dt>
 <dd> List available formats. </dd>
 </dl>

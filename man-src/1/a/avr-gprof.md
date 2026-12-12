@@ -25,7 +25,7 @@ description: "gprof – display call graph profile data"
 &nbsp;[&nbsp;&#8211;static-call-graph&nbsp;]&nbsp;[&nbsp;&#8211;sum&nbsp;]&nbsp;[&nbsp;&#8211;table-length=<i>len</i>&nbsp;]<br/>
 &nbsp;[&nbsp;&#8211;traditional&nbsp;]&nbsp;[&nbsp;&#8211;version&nbsp;]&nbsp;[&nbsp;&#8211;width=<i>n</i>&nbsp;]<br/>
 &nbsp;[&nbsp;&#8211;ignore-non-functions&nbsp;]&nbsp;[&nbsp;&#8211;demangle[=<i></i><i>STYLE</i><i></i>]&nbsp;]<br/>
-&nbsp;[&nbsp;&#8211;no-demangle&nbsp;]&nbsp;[&#8211;external-symbol-table=name]&nbsp;<br/>
+&nbsp;[&nbsp;&#8211;no-demangle&nbsp;]&nbsp;[--external-symbol-table=name]&nbsp;<br/>
 &nbsp;[&nbsp;<i>image-file</i>&nbsp;]&nbsp;[&nbsp;<i>profile-file</i>&nbsp;&#8230;&nbsp;]</p>
 <h2>DESCRIPTION</h2>
 <p> <tt>&quot;gprof&quot;</tt> produces an execution profile of C, Pascal, or Fortran77 programs. The effect of called routines is incorporated in the profile of each caller. The profile data is taken from the call graph profile file (<i>gmon.out</i> default) which is created by programs that are compiled with the <code>-pg</code> option of <tt>&quot;cc&quot;</tt>, <tt>&quot;pc&quot;</tt>, and <tt>&quot;f77&quot;</tt>. The <code>-pg</code> option also links in versions of the library routines that are compiled for profiling. <tt>&quot;Gprof&quot;</tt> reads the given object file (the default is <tt>&quot;a.out&quot;</tt>) and establishes the relation between its symbol table and the call graph profile from <i>gmon.out</i>. If more than one profile file is specified, the <tt>&quot;gprof&quot;</tt> output shows the sum of the profile information in the given profile files. </p>

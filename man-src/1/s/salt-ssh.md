@@ -35,7 +35,7 @@ salt - ssh '*'[options] sys.doc salt - ssh - E '.*'[options] sys.doc cmd
 <dt><code>--passwd</code></dt>
 <dd> Set the default password to attempt to use when authenticating.</dd>
 <dt><code>--key-deploy</code></dt>
-<dd> Set this flag to attempt to deploy the authorized ssh key with all minions. This combined with &#8211;passwd can make initial deployment of keys very fast and easy.</dd>
+<dd> Set this flag to attempt to deploy the authorized ssh key with all minions. This combined with --passwd can make initial deployment of keys very fast and easy.</dd>
 <dt><code>--version</code></dt>
 <dd> Print the version of Salt that is running.</dd>
 <dt><code>--versions-report</code></dt>
@@ -52,7 +52,7 @@ salt - ssh '*'[options] sys.doc salt - ssh - E '.*'[options] sys.doc cmd
 <dd> The target expression will be interpreted as a comma-delimited list; example: server1.foo.bar,server2.foo.bar,example7.quo.qux</dd>
 <dt><code>-G, --grain</code></dt>
 <dd> The target expression matches values returned by the Salt grains system on the minions. The target expression is in the format of &#8216;&lt;grain value&gt;:&lt;glob expression&gt;&#8217;; example: &#8216;os:Arch*&#8217; </dd>
-<p> This was changed in version 0.9.8 to accept glob expressions instead of regular expression. To use regular expression matching with grains, use the &#8211;grain-pcre option.</p>
+<p> This was changed in version 0.9.8 to accept glob expressions instead of regular expression. To use regular expression matching with grains, use the --grain-pcre option.</p>
 <dt><code>--grain-pcre</code></dt>
 <dd> The target expression matches values returned by the Salt grains system on the minions. The target expression is in the format of &#8216;&lt;grain value&gt;:&lt; regular expression&gt;&#8217;; example: &#8216;os:Arch.*&#8217;</dd>
 <dt><code>-N, --nodegroup</code></dt>

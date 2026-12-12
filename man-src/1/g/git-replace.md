@@ -40,28 +40,28 @@ $ git cat-file commit foo
 <p> shows information about commit <i>bar</i>. </p>
 <p> The <code>GIT_NO_REPLACE_OBJECTS</code> environment variable can be set to achieve the same effect as the <code>--no-replace-objects</code> option.</p>
 <h2>OPTIONS</h2>
-<p> -f, &#8211;force</p>
+<p> -f, --force</p>
 <dl>
 <dd> If an existing replace ref for the same object exists, it will be overwritten (instead of failing).</dd></dl>
-<p> -d, &#8211;delete</p>
+<p> -d, --delete</p>
 <dl>
 <dd> Delete existing replace refs for the given objects.</dd></dl>
-<p> &#8211;edit &lt;object&gt;</p>
+<p> --edit &lt;object&gt;</p>
 <dl>
 <dd> Edit an object&#8217;s content interactively. The existing content for &lt;object&gt; is pretty-printed into a temporary file, an editor is launched on the file, and the result is parsed to create a new object of the same type as &lt;object&gt;. A replacement ref is then created to replace &lt;object&gt; with the newly created object. See <code><a href="/docs/linux/man/1-git-var/">git-var</a></code>(1) for details about how the editor will be chosen.</dd></dl>
-<p> &#8211;raw</p>
+<p> --raw</p>
 <dl>
 <dd> When editing, provide the raw object contents rather than pretty-printed ones. Currently this only affects trees, which will be shown in their binary form. This is harder to work with, but can help when repairing a tree that is so corrupted it cannot be pretty-printed. Note that you may need to configure your editor to cleanly read and write binary data.</dd></dl>
-<p> &#8211;graft &lt;commit&gt; [&lt;parent&gt;&#8230;]</p>
+<p> --graft &lt;commit&gt; [&lt;parent&gt;&#8230;]</p>
 <dl>
 <dd> Create a graft commit. A new commit is created with the same content as &lt;commit&gt; except that its parents will be [&lt;parent&gt;&#8230;] instead of &lt;commit&gt;&#8217;s parents. A replacement ref is then created to replace &lt;commit&gt; with the newly created commit. Use <code>--convert-graft-file</code> to convert a <code>$GIT_DIR/info/grafts</code> file and use replace refs instead.</dd></dl>
-<p> &#8211;convert-graft-file</p>
+<p> --convert-graft-file</p>
 <dl>
 <dd> Creates graft commits for all entries in <code>$GIT_DIR/info/grafts</code> and deletes that file upon success. The purpose is to help users with transitioning off of the now-deprecated graft file.</dd></dl>
-<p> -l &lt;pattern&gt;, &#8211;list &lt;pattern&gt;</p>
+<p> -l &lt;pattern&gt;, --list &lt;pattern&gt;</p>
 <dl>
 <dd> List replace refs for objects that match the given pattern (or all if no pattern is given). Typing &quot;git replace&quot; without arguments, also lists all replace refs.</dd></dl>
-<p> &#8211;format=&lt;format&gt;</p>
+<p> --format=&lt;format&gt;</p>
 <dl>
 <dd> When listing, use the specified &lt;format&gt;, which can be one of <i>short</i>, <i>medium</i> and <i>long</i>. When omitted, the format defaults to <i>short</i>.</dd></dl>
 <h2>FORMATS</h2>

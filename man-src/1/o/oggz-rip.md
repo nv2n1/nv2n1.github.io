@@ -11,8 +11,8 @@ description: "oggz-rip — Extract one or more logical bitstreams from an Ogg fi
 <p> oggz-rip &#8212; Extract one or more logical bitstreams from an Ogg file.<br/>
 &nbsp;</p>
 <h2>SYNOPSIS</h2>
-<p> <code>oggz-rip</code> [-o <code>filename</code> | &#8211;output <code>filename</code> ] filename </p>
-<p> <code>oggz-rip</code> [-h | &#8211;help ] [-v | &#8211;version ]</p>
+<p> <code>oggz-rip</code> [-o <code>filename</code> | --output <code>filename</code> ] filename </p>
+<p> <code>oggz-rip</code> [-h | --help ] [-v | --version ]</p>
 <h2>Description</h2>
 <p> <code>oggz-rip</code> extracts one or more tracks from an Ogg file. In Ogg terminology, <code>oggz-rip</code> extracts one or more logical bitstreams.<br/>
 &nbsp; </p>
@@ -26,23 +26,23 @@ description: "oggz-rip — Extract one or more logical bitstreams from an Ogg fi
 &nbsp;</p>
 <h3>Miscellaneous options</h3>
 <dl>
-<dt>-o <code>filename</code>, &#8211;output <code>filename</code></dt>
+<dt>-o <code>filename</code>, --output <code>filename</code></dt>
 <dd> Write output to the specified <code>filename</code> instead of printing it to standard output.<br/>
 &nbsp;</dd>
-<dt>-h, &#8211;help</dt>
+<dt>-h, --help</dt>
 <dd> Display usage information and exit.</dd>
-<dt>-v, &#8211;version</dt>
+<dt>-v, --version</dt>
 <dd> Output version information and exit.</dd></dl>
 <h3>Filter options</h3>
 <p> These options can be used multiple times. Pages matching ANY of the filter options will be included into the output.<br/>
 &nbsp;</p>
 <dl>
-<dt>-s <code>serialno</code>, &#8211;serialno <code>serialno</code></dt>
+<dt>-s <code>serialno</code>, --serialno <code>serialno</code></dt>
 <dd> Output streams with given serialno.</dd>
-<dt>-i <code>index</code>, &#8211;stream-index <code>index</code></dt>
+<dt>-i <code>index</code>, --stream-index <code>index</code></dt>
 <dd> Filter by stream index. These are assigned to streams in the order of their BOS pages, starting at 0.<br/>
 &nbsp;</dd>
-<dt>-c <code>content-type</code> &#8211;content-type <code>content-type</code></dt>
+<dt>-c <code>content-type</code> --content-type <code>content-type</code></dt>
 <dd> Filter by content-type. Run <code><a href="/docs/linux/man/1-oggz-known-codecs/">oggz-known-codecs</a></code><code>(1)</code> for a full list of codecs known by the installed version of oggz. </dd>
 </dl>
 <h2>EXAMPLES</h2>

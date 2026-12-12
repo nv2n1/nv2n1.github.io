@@ -41,56 +41,56 @@ in poll/epoll/select syscalls.
 </pre>
 </dd></dl>
 <h2>TIMECHART OPTIONS</h2>
-<p> -o, &#8211;output=</p>
+<p> -o, --output=</p>
 <dl>
 <dd> Select the output file (default: output.svg)</dd></dl>
-<p> -i, &#8211;input=</p>
+<p> -i, --input=</p>
 <dl>
 <dd> Select the input file (default: perf.data unless stdin is a fifo)</dd></dl>
-<p> -w, &#8211;width=</p>
+<p> -w, --width=</p>
 <dl>
 <dd> Select the width of the SVG file (default: 1000)</dd></dl>
-<p> -P, &#8211;power-only</p>
+<p> -P, --power-only</p>
 <dl>
 <dd> Only output the CPU power section of the diagram</dd></dl>
-<p> -T, &#8211;tasks-only</p>
+<p> -T, --tasks-only</p>
 <dl>
 <dd> Don&#8217;t output processor state transitions</dd></dl>
-<p> -p, &#8211;process</p>
+<p> -p, --process</p>
 <dl>
 <dd> Select the processes to display, by name or PID</dd></dl>
-<p> &#8211;symfs=&lt;directory&gt;</p>
+<p> --symfs=&lt;directory&gt;</p>
 <dl>
 <dd> Look for files with symbols relative to this directory.</dd></dl>
-<p> -n, &#8211;proc-num</p>
+<p> -n, --proc-num</p>
 <dl>
 <dd> Print task info for at least given number of tasks.</dd></dl>
-<p> -t, &#8211;topology</p>
+<p> -t, --topology</p>
 <dl>
 <dd> Sort CPUs according to topology.</dd></dl>
-<p> &#8211;highlight=&lt;duration_nsecs|task_name&gt;</p>
+<p> --highlight=&lt;duration_nsecs|task_name&gt;</p>
 <dl>
 <dd> Highlight tasks (using different color) that run more than given duration or tasks with given name. If number is given it&#8217;s interpreted as number of nanoseconds. If non-numeric string is given it&#8217;s interpreted as task name.</dd></dl>
-<p> &#8211;io-skip-eagain</p>
+<p> --io-skip-eagain</p>
 <dl>
 <dd> Don&#8217;t draw EAGAIN IO events.</dd></dl>
-<p> &#8211;io-min-time=&lt;nsecs&gt;</p>
+<p> --io-min-time=&lt;nsecs&gt;</p>
 <dl>
 <dd> Draw small events as if they lasted min-time. Useful when you need to see very small and fast IO. It&#8217;s possible to specify ms or us suffix to specify time in milliseconds or microseconds. Default value is 1ms.</dd></dl>
-<p> &#8211;io-merge-dist=&lt;nsecs&gt;</p>
+<p> --io-merge-dist=&lt;nsecs&gt;</p>
 <dl>
 <dd> Merge events that are merge-dist nanoseconds apart. Reduces number of figures on the SVG and makes it more render-friendly. It&#8217;s possible to specify ms or us suffix to specify time in milliseconds or microseconds. Default value is 1us.</dd></dl>
 <h2>RECORD OPTIONS</h2>
-<p> -P, &#8211;power-only</p>
+<p> -P, --power-only</p>
 <dl>
 <dd> Record only power-related events</dd></dl>
-<p> -T, &#8211;tasks-only</p>
+<p> -T, --tasks-only</p>
 <dl>
 <dd> Record only tasks-related events</dd></dl>
-<p> -I, &#8211;io-only</p>
+<p> -I, --io-only</p>
 <dl>
 <dd> Record only io-related events</dd></dl>
-<p> -g, &#8211;callchain</p>
+<p> -g, --callchain</p>
 <dl>
 <dd> Do call-graph (stack chain/backtrace) recording</dd></dl>
 <h2>EXAMPLES</h2>

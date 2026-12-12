@@ -18,13 +18,13 @@ description: "Shutter – Feature-rich Screenshot Tool"
 <h2>OPTIONS</h2>
 <dl>
 <dt>Example 1</dt>
-<dd> shutter -a -p=myprofile &#8211;min_at_startup</dd>
+<dd> shutter -a -p=myprofile --min_at_startup</dd>
 <dt>Example 2</dt>
 <dd> shutter -s=100,100,300,300 -e</dd>
 <dt>Example 3</dt>
-<dd> shutter &#8211;window=.*firefox.*</dd>
+<dd> shutter --window=.*firefox.*</dd>
 <dt>Example 4</dt>
-<dd> shutter &#8211;web=<a rel="nofollow" href="http://shutter-project.org/">http://shutter-project.org/</a> -e</dd></dl>
+<dd> shutter --web=<a rel="nofollow" href="http://shutter-project.org/">http://shutter-project.org/</a> -e</dd></dl>
 <h3>CAPTURE MODE OPTIONS</h3>
 <dl>
 <dt><code>-s, --select=[X,Y,WIDTH,HEIGHT]</code></dt>

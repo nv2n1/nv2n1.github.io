@@ -41,7 +41,7 @@ description: "pmempool-check – Check and repair Persistent Memory Pool"
 <dl>
 <dt>pmempool check pool.bin</dt>
 <dd> # Check consistency of pool.bin pool file</dd>
-<dt>pmempool check &#8211;repair &#8211;backup pool.bin.backup pool.bin</dt>
+<dt>pmempool check --repair --backup pool.bin.backup pool.bin</dt>
 <dd> # Check consistency of pool.bin pool file, create backup and repair if necessary.</dd>
 <dt>pmempool check -rvN pool.bin</dt>
 <dd> # Check consistency of pool.bin pool file, print what would be repaired with increased verbosity level.</dd></dl>

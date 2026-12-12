@@ -64,7 +64,7 @@ description: "fpaste – A cli frontend for the fpaste.org pastebin"
 <p> <code>fpaste &lt;(fdisk -l) /etc/grub.conf </code><br/>
  <code>(fdisk -l ; cat /etc/grub.conf) | fpaste </code> </p>
 <p> <code>(uname -a ; yum repolist) | fpaste</code></p>
-<dt>Gather and paste various information about the running system. The info collected should be practically anonymous, and you may use the &#8211;printonly or &#8211;confirm options to preview what would be sent. fpaste.org URLs are also practically anonymous ([a-zA-Z0-9]**4 == 14,776,336 combinations), so you may also preview it instead before giving the link out.</dt>
+<dt>Gather and paste various information about the running system. The info collected should be practically anonymous, and you may use the --printonly or --confirm options to preview what would be sent. fpaste.org URLs are also practically anonymous ([a-zA-Z0-9]**4 == 14,776,336 combinations), so you may also preview it instead before giving the link out.</dt>
 <dd> <code>fpaste --sysinfo</code><br/>
  <code>fpaste --sysinfo --confirm</code><br/>
  <code>fpaste --sysinfo --printonly | less</code></dd></dl>

@@ -21,7 +21,7 @@ description: "slapd.plugin – plugin configuration for slapd, the stand-alone L
  &lt;configuration options specific to backend 1&gt;
  # subsequent database definitions &amp; configuration options
  ...</pre>
-<p>If slapd is compiled with <i>&#8211;enable-slapi</i>, support for plugins according to <i>Netscape&#8217;s Directory Server Plug-Ins</i>. Version 4 of the API is currently implemented, with some extensions from version 5. </p>
+<p>If slapd is compiled with <i>--enable-slapi</i>, support for plugins according to <i>Netscape&#8217;s Directory Server Plug-Ins</i>. Version 4 of the API is currently implemented, with some extensions from version 5. </p>
 <p> Both global and database specific data may contain plugin information. Plugins associated with a specific database are called before global plugins. This manpage details the <code><a href="/docs/linux/man/8-slapd/">slapd</a></code>(8) configuration statements that affect the loading of SLAPI <i>plugins</i>. </p>
 <p> Arguments that should be replaced by actual text are shown in brackets &lt;&gt;. </p>
 <p> The structure of the plugin directives is</p>

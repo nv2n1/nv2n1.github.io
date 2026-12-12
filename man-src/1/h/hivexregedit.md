@@ -52,7 +52,7 @@ hivexregedit-- merge[--prefix prefix][--encoding enc] hivefile[regfile] hivexreg
 <p> Similarly, other <tt>&quot;Current...&quot;</tt> keys in the path may need to be replaced.</p>
 <h2>EXAMPLE</h2>
 <p>$ virt &#8211; cat WindowsGuest / Windows / System32 / config / software &gt; software.hive<br/>
-                                                                         $ hivexregedit&#8211; export &#8211;prefix &#8216;HKEY_LOCAL_MACHINE\SOFTWARE&#8217; software.hive &#8216;\Microsoft&#8217; &gt; ms &#8211; keys.reg<br/>
+                                                                         $ hivexregedit&#8211; export --prefix &#8216;HKEY_LOCAL_MACHINE\SOFTWARE&#8217; software.hive &#8216;\Microsoft&#8217; &gt; ms &#8211; keys.reg<br/>
                                                                                                                                                                               $ hivexregedit&#8211; merge system.hive&#8211; prefix &#8216;HKEY_LOCAL_MACHINE\SYSTEM&#8217; additions.reg</p>
 <h2>OPTIONS</h2>
 <dl>
@@ -62,7 +62,7 @@ hivexregedit-- merge[--prefix prefix][--encoding enc] hivefile[regfile] hivexreg
 <dd> Enable debugging in the hivex library. This is useful for diagnosing bugs and also malformed hive files.</dd>
 <dt><code>--merge</code></dt>
 <dd>
-hivexregedit&#8211; merge[&#8211;prefix prefix][&#8211;encoding enc] hivefile[regfile]</dd>
+hivexregedit&#8211; merge[--prefix prefix][--encoding enc] hivefile[regfile]</dd>
 <p> Merge <tt>&quot;regfile&quot;</tt> (a regedit-format text file) into the hive <tt>&quot;hivefile&quot;</tt>. If <tt>&quot;regfile&quot;</tt> is omitted, then the program reads from standard input. (Also you can give multiple input files). </p>
 <p> <tt>&quot;--prefix&quot;</tt> specifies the Windows Registry prefix. It is almost always necessary to use this when dealing with real hive files. </p>
 <p> <tt>&quot;--encoding&quot;</tt> specifies the encoding for unmarked strings in the input. It defaults to <tt>&quot;UTF-16LE&quot;</tt> which should work for recent versions of Windows. Another possibility is to use <tt>&quot;ASCII&quot;</tt>.</p>

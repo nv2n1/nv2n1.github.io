@@ -210,7 +210,7 @@ description: "plowup – Simple upload manager for file sharing websites"
 <h3>1) Upload a single file anonymously</h3>
 <p> $ plowup bayfiles /tmp/foo.bar </p>
 <p> # Add a text description $ plowup -d &quot;Important document&quot; megashares /path/myfile.tex </p>
-<p> # Abort slow upload (if rate is below limit during 30 seconds) $ plowup &#8211;min-rate 100k mediafire /path/bigfile.zip</p>
+<p> # Abort slow upload (if rate is below limit during 30 seconds) $ plowup --min-rate 100k mediafire /path/bigfile.zip</p>
 <h3>2) Upload a single file with authentication</h3>
 <p> # Change destination filename $ plowup -a &#8216;myuser:mypassword&#8217; turbobit /path/myfile.txt:anothername.txt</p>
 <h3>3) Remote upload</h3>

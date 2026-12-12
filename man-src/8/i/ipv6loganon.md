@@ -79,7 +79,7 @@ description: "ipv6loganon – HTTP server log file anonymizer"
 <dt><code>zeroize</code></dt>
 <dd>simple zeroizing according to given masks, probably loose type information</dd>
 <dt><code>keep-type-asn-cc</code> special reliable anonymization, keep type &amp;</dt>
-<dd>Autonomous System Number and CountryCode. LP Available presets (shortcut names) [&#8211;anonymize-preset <i>PRESET-NAME</i>]:</dd>
+<dd>Autonomous System Number and CountryCode. LP Available presets (shortcut names) [--anonymize-preset <i>PRESET-NAME</i>]:</dd>
 <dt><code>anonymize-standard</code> (<code>as</code>):</dt>
 <dd>mask-ipv6= 56 mask-ipv4=24 mask-eui64=40 mask-mac=24 mask-autoadjust=yes method=anonymize</dd>
 <dt><code>anonymize-careful</code> (<code>ac</code>):</dt>
@@ -114,8 +114,8 @@ description: "ipv6loganon – HTTP server log file anonymizer"
 <p> 207.46.98.0 &#8211; &#8211; [01/Jan/2007:00:01:15 +0100] &quot;GET /Linux+IPv6-HOWTO/x1112.html HTTP/1.0&quot; 200 6162 &quot;-&quot; &quot;msnbot/1.0 (+<a rel="nofollow" href="http://search.msn.com/msnbot.htm)">http://search.msn.com/msnbot.htm)</a>&quot; 253 6334 </p>
 <p> 2002:52b6:6b00:0:216:17ff:fe00:0 &#8211; &#8211; [10/Jan/2007:15:04:28 +0100] &quot;GET /favicon.ico HTTP/1.1&quot; 200 4710 &quot;<a rel="nofollow" href="http://www.bieringer.de/linux/IPv6/">http://www.bieringer.de/linux/IPv6/</a>&quot; &quot;Mozilla/5.0 (X11; U; Linux i686; en-US; rv:1.8.0.9) Gecko/20061219 Fedora/1.5.0.9-1.fc6 Firefox/1.5.0.9 pango-text&quot; 413 5005 </p>
 <p> Anonymization method: keep-type-asn-cc </p>
-<p> echo &quot;1.2.3.4&quot; | ./ipv6loganon &#8211;anonymize-preset keep-type-asn-cc 246.24.59.65 </p>
-<p> echo &quot;2001:a60:1400:1201:221:70ff:fe01:2345&quot; | ./ipv6loganon &#8211;anonymize-preset keep-type-asn-cc a909:16fa:9092:23ff:a909:4291:4022:1708</p>
+<p> echo &quot;1.2.3.4&quot; | ./ipv6loganon --anonymize-preset keep-type-asn-cc 246.24.59.65 </p>
+<p> echo &quot;2001:a60:1400:1201:221:70ff:fe01:2345&quot; | ./ipv6loganon --anonymize-preset keep-type-asn-cc a909:16fa:9092:23ff:a909:4291:4022:1708</p>
 <h2>See Also</h2>
 <p><a href="/docs/linux/man/8-ipv6calc/">ipv6calc</a>(8), ipv6logstat(8)</p>
 <h2>Reporting Bugs</h2>

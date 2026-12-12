@@ -13,7 +13,7 @@ description: "opadisableports"
 <p>opadisableports [-R] [-t <i>portsfile</i>] [-p <i>ports</i>] [ <i>reason</i>] #8217lt; disable.csv</p>
 <h2>Options</h2>
 <dl>
-<dt>&#8211;help</dt>
+<dt>--help</dt>
 <dd>Produces full help text. </dd>
 <dt>-R</dt>
 <dd>Does not attempt to get routes for computation of distance. Instead, disables switch port with lower LID assuming that it is closer to this node. </dd>

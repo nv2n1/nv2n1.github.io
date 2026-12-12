@@ -116,7 +116,7 @@ perltidy[options] file1 file2 file3...(output goes to file1.tdy, file2.tdy, file
 <dt><code>-b</code>, <code>--backup-and-modify-in-place</code></dt>
 <dd> Modify the input file or files in-place and save the original with the extension <i>.bak</i>. Any existing <i>.bak</i> file will be deleted. See next item for changing the default backup extension, and for eliminating the backup file altogether. </dd>
 <p> A <code>-b</code> flag will be ignored if input is from standard input or goes to standard output, or if the <code>-html</code> flag is set. </p>
-<p> In particular, if you want to use both the <code>-b</code> flag and the <code>-pbp</code> (&#8211;perl-best-practices) flag, then you must put a <code>-nst</code> flag after the <code>-pbp</code> flag because it contains a <code>-st</code> flag as one of its components, which means that output will go to the standard output stream.</p>
+<p> In particular, if you want to use both the <code>-b</code> flag and the <code>-pbp</code> (--perl-best-practices) flag, then you must put a <code>-nst</code> flag after the <code>-pbp</code> flag because it contains a <code>-st</code> flag as one of its components, which means that output will go to the standard output stream.</p>
 <dt><code>-bext</code>=ext, <code>--backup-file-extension</code>=ext</dt>
 <dd> This parameter serves two purposes: (1) to change the extension of the backup file to be something other than the default <i>.bak</i>, and (2) to indicate that no backup file should be saved. </dd>
 <p> To change the default extension to something other than <i>.bak</i> see &#8220;Specifying File Extensions&#8221;. </p>
@@ -909,7 +909,7 @@ $opt_c = Text::CSV_XS-&gt;new ({<br/>
     always_quote = &gt; 1,<br/>
 });</p>
 <p> For detailed control of individual closing tokens the following controls can be used: </p>
-<p>&#8211; sop or &#8211;stack &#8211; opening &#8211; paren &#8211; sohb or &#8211;stack &#8211; opening &#8211; hash &#8211; brace &#8211; sosb or &#8211;stack &#8211; opening &#8211; square &#8211; bracket &#8211; sobb or &#8211;stack &#8211; opening &#8211; block &#8211; brace</p>
+<p>&#8211; sop or --stack &#8211; opening &#8211; paren &#8211; sohb or --stack &#8211; opening &#8211; hash &#8211; brace &#8211; sosb or --stack &#8211; opening &#8211; square &#8211; bracket &#8211; sobb or --stack &#8211; opening &#8211; block &#8211; brace</p>
 <p> The flag <code>-sot</code> is an abbreviation for <code>-sop -sohb -sosb</code>. </p>
 <p> The flag <code>-sobb</code> is a abbreviation for <code>-bbvt=2 -bbvtl=&#8217;*&#8217;</code>. This will case a cascade of opening block braces to appear on a single line, although this an uncommon occurrence except in test scripts.</p>
 <dt><code>-sct</code>, <code>--stack-closing-tokens</code> and related flags</dt>
@@ -938,7 +938,7 @@ $opt_c = Text::CSV_XS-&gt;new (<br/>
         always_quote = &gt; 1,<br/>
     });</p>
 <p> For detailed control of the stacking of individual closing tokens the following controls can be used: </p>
-<p>&#8211; scp or &#8211;stack &#8211; closing &#8211; paren &#8211; schb or &#8211;stack &#8211; closing &#8211; hash &#8211; brace &#8211; scsb or &#8211;stack &#8211; closing &#8211; square &#8211; bracket &#8211; scbb or &#8211;stack &#8211; closing &#8211; block &#8211; brace</p>
+<p>&#8211; scp or --stack &#8211; closing &#8211; paren &#8211; schb or --stack &#8211; closing &#8211; hash &#8211; brace &#8211; scsb or --stack &#8211; closing &#8211; square &#8211; bracket &#8211; scbb or --stack &#8211; closing &#8211; block &#8211; brace</p>
 <p> The flag <code>-sct</code> is an abbreviation for stacking the non-block closing tokens, <code>-scp -schb -scsb</code>. </p>
 <p> Stacking of closing block braces, <code>-scbb</code>, causes a cascade of isolated closing block braces to be combined into a single line as in the following example: </p>
 <p>#- scbb:<br/>
@@ -992,7 +992,7 @@ $opt_c = Text::CSV_XS-&gt;new (<br/>
 <p> The -baao sets the default to be to break after all of the following operators: </p>
 <p>% +-* / x != == &gt;= &lt;= = ~!~&lt;&gt; | &amp; = * *= += *= &amp;= &lt;&lt;= &amp;&amp; = -= /= |= &gt;&gt;= || = //= .= %= ^= x=<br/>
                                                                                . : ? &amp;&amp; || and or err xor</p>
-<p> and the <code>-bbao</code> flag sets the default to break before all of these operators. These can be used to define an initial break preference which can be fine-tuned with the <code>-wba</code> and <code>-wbb</code> flags. For example, to break before all operators except an <code>=</code> one could use &#8211;bbao -wba=&#8217;=&#8217; rather than listing every single perl operator except <code>=</code> on a -wbb flag.</dl>
+<p> and the <code>-bbao</code> flag sets the default to break before all of these operators. These can be used to define an initial break preference which can be fine-tuned with the <code>-wba</code> and <code>-wbb</code> flags. For example, to break before all operators except an <code>=</code> one could use --bbao -wba=&#8217;=&#8217; rather than listing every single perl operator except <code>=</code> on a -wbb flag.</dl>
 <h3>Controlling List Formatting</h3>
 <p> Perltidy attempts to place comma-separated arrays of values in tables which look good. Its default algorithms usually work well, and they have been improving with each release, but several parameters are available to control list formatting.</p>
 <dl>
@@ -1318,7 +1318,7 @@ $self-&gt;{_text} = (!$section         ? &#8221;<br/>
 <p> Most of the flags accepted by pod2html may be included in the perltidy command line, and they will be passed to pod2html. In some cases, the flags have a prefix <tt>&quot;pod&quot;</tt> to emphasize that they are for the pod2html, and this prefix will be removed before they are passed to pod2html. The flags which have the additional <tt>&quot;pod&quot;</tt> prefix are: </p>
 <p>&#8211;[no] podheader&#8211;[no] podindex&#8211;[no] podrecurse&#8211;[no] podquiet&#8211;[no] podverbose&#8211; podflush</p>
 <p> The flags which are unchanged from their use in pod2html are: </p>
-<p>&#8211;backlink = s&#8211; cachedir = s&#8211; htmlroot = s&#8211; libpods = s&#8211; title = s&#8211; podpath = s&#8211; podroot = s</p>
+<p>--backlink = s&#8211; cachedir = s&#8211; htmlroot = s&#8211; libpods = s&#8211; title = s&#8211; podpath = s&#8211; podroot = s</p>
 <p> where &#8216;s&#8217; is an appropriate character string. Not all of these flags are available in older versions of Pod::Html. See your Pod::Html documentation for more information. </p>
 <p> The alternative, indicated with <code>-npod</code>, is not to use Pod::Html, but rather to format pod text in italics (or whatever the stylesheet indicates), without special html markup. This is useful, for example, if pod is being used as an alternative way to write comments.</p>
 <dt>The <code>-frm</code>, or <code>--frames</code> flag</dt>
@@ -1334,7 +1334,7 @@ $self-&gt;{_text} = (!$section         ? &#8221;<br/>
 <dt>The <code>-sext=s</code>, or <code>--html-src-extension</code> flag</dt>
 <dd> Use this flag to specify the extra file extension of the content file when html frames are used. The default is &#8220;src&#8221;. See &#8220;Specifying File Extensions&#8221;.</dd>
 <dt>The <code>-hent</code>, or <code>--html-entities</code> flag</dt>
-<dd> This flag controls the use of Html::Entities for html formatting. By default, the module Html::Entities is used to encode special symbols. This may not be the right thing for some browser/language combinations. Use &#8211;nohtml-entities or -nhent to prevent this.</dd>
+<dd> This flag controls the use of Html::Entities for html formatting. By default, the module Html::Entities is used to encode special symbols. This may not be the right thing for some browser/language combinations. Use --nohtml-entities or -nhent to prevent this.</dd>
 <dt>Style Sheets</dt>
 <dd> Style sheets make it very convenient to control and adjust the appearance of html pages. The default behavior is to write a page of html with an embedded style sheet. </dd>
 <p> An alternative to an embedded style sheet is to create a page with a link to an external style sheet. This is indicated with the <code>-css=filename</code>, where the external style sheet is <i>filename</i>. The external style sheet <i>filename</i> will be created if and only if it does not exist. This option is useful for controlling multiple pages from a single style sheet. </p>
@@ -1435,7 +1435,7 @@ Token Type xxxxxx x-- -- -- -- -- -- -- -- -- --comment comment c
 <h2>FILES</h2>
 <dl>
 <dt>Temporary files</dt>
-<dd> Under the -html option with the default &#8211;pod2html flag, a temporary file is required to pass text to Pod::Html. Unix systems will try to use the POSIX <i>tmpnam()</i> function. Otherwise the file <i>perltidy.TMP</i> will be temporarily created in the current working directory.</dd>
+<dd> Under the -html option with the default --pod2html flag, a temporary file is required to pass text to Pod::Html. Unix systems will try to use the POSIX <i>tmpnam()</i> function. Otherwise the file <i>perltidy.TMP</i> will be temporarily created in the current working directory.</dd>
 <dt>Special files when standard input is used</dt>
 <dd> When standard input is used, the log file, if saved, is <i>perltidy.LOG</i>, and any errors are written to <i>perltidy.ERR</i> unless the <code>-se</code> flag is set. These are saved in the current working directory.</dd>
 <dt>Files overwritten</dt>

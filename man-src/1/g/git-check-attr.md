@@ -16,13 +16,13 @@ git check - attr[-a | --all | &lt;attr&gt;...][--]&lt;pathname&gt;... git check 
 <h2>DESCRIPTION</h2>
 <p> For every pathname, this command will list if each attribute is <i>unspecified</i>, <i>set</i>, or <i>unset</i> as a gitattribute on that pathname.</p>
 <h2>OPTIONS</h2>
-<p> -a, &#8211;all</p>
+<p> -a, --all</p>
 <dl>
 <dd> List all attributes that are associated with the specified paths. If this option is used, then <i>unspecified</i> attributes will not be included in the output.</dd></dl>
-<p> &#8211;cached</p>
+<p> --cached</p>
 <dl>
 <dd> Consider <code>.gitattributes</code> in the index only, ignoring the working tree.</dd></dl>
-<p> &#8211;stdin</p>
+<p> --stdin</p>
 <dl>
 <dd> Read pathnames from the standard input, one per line, instead of from the command-line.</dd></dl>
 <p> -z</p>

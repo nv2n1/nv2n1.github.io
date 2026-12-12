@@ -16,70 +16,70 @@ description: "audacious2 – an advanced audio player."
 <h2>OPTIONS</h2>
 <p> <code>Getting help:</code> </p>
 <dl>
-<dt><i>-?, &#8211;help</i></dt>
+<dt><i>-?, --help</i></dt>
 <dd> Show a brief list of options. </dd>
-<dt><i>&#8211;help-all</i></dt>
+<dt><i>--help-all</i></dt>
 <dd> Show a complete list of options. </dd>
-<dt><i>&#8211;help-gtk</i></dt>
+<dt><i>--help-gtk</i></dt>
 <dd> Show a list of GTK+-related options. </dd>
-<dt><i>&#8211;help-sm-client</i></dt>
+<dt><i>--help-sm-client</i></dt>
 <dd> Show a list of session management options. </dd>
 </dl>
 <p> <code>Opening files:</code> </p>
 <dl>
-<dt><i>-e, &#8211;enqueue</i></dt>
+<dt><i>-e, --enqueue</i></dt>
 <dd> Add the files on the command line to the current playlist but do not start playback. </dd>
-<dt><i>-E, &#8211;enqueue-to-temp</i></dt>
+<dt><i>-E, --enqueue-to-temp</i></dt>
 <dd> Add the files on the command line to a temporary playlist and start playback. </dd>
 </dl>
 <p> <code>Controlling playback:</code> </p>
 <dl>
-<dt><i>-p, &#8211;play</i></dt>
+<dt><i>-p, --play</i></dt>
 <dd> If currently playing, go to the beginning of the song; otherwise, begin playing. </dd>
-<dt><i>-u, &#8211;pause</i></dt>
+<dt><i>-u, --pause</i></dt>
 <dd> Stop playing. </dd>
-<dt><i>-t, &#8211;play-pause</i></dt>
+<dt><i>-t, --play-pause</i></dt>
 <dd> If currently playing, stop playing; otherwise, begin playing. </dd>
-<dt><i>-s, &#8211;stop</i></dt>
+<dt><i>-s, --stop</i></dt>
 <dd> Stop playing and go to the beginning of the song. </dd>
-<dt><i>-r, &#8211;rew</i></dt>
+<dt><i>-r, --rew</i></dt>
 <dd> Go to the previous song in the playlist. </dd>
-<dt><i>-f, &#8211;fwd</i></dt>
+<dt><i>-f, --fwd</i></dt>
 <dd> Go to the next song in the playlist. </dd>
 </dl>
 <p> <code>Miscellaneous:</code> </p>
 <dl>
-<dt><i>-v, &#8211;version</i></dt>
+<dt><i>-v, --version</i></dt>
 <dd> Show the installed version of Audacious. </dd>
-<dt><i>-i, &#8211;interface newui | skinned | headless</i></dt>
+<dt><i>-i, --interface newui | skinned | headless</i></dt>
 <dd> Start Audacious with the given interface. &quot;newui&quot; is the native GTK+ interface. &quot;skinned&quot; is an interface which uses Winamp Classic skins. (Skins can be placed in <i>${prefix}/share/audacious/Skins</i>, <i>~/.local/share/audacious/Skins</i>, and the folder specified by the environment variable <i>SKINSDIR</i>. They can be unarchived or in the following archive formats: <i>.zip</i>, <i>.wsz</i>, <i>.tgz</i>, <i>.tar.gz</i>, and <i>.tar.bz2</i>.) In &quot;headless&quot; mode, Audacious starts without a user interface. In this mode, it can only be controlled from the command line or by a compatible client program. </dd>
-<dt><i>-m, &#8211;show-main-window</i></dt>
+<dt><i>-m, --show-main-window</i></dt>
 <dd> Show the Audacious window if it is hidden and bring it to the top. </dd>
 </dl>
 <p> <code>GTK+-related:</code> </p>
 <dl>
-<dt><i>&#8211;display DISPLAY</i></dt>
+<dt><i>--display DISPLAY</i></dt>
 <dd> Start Audacious on the given X display. </dd>
-<dt><i>&#8211;screen SCREEN</i></dt>
+<dt><i>--screen SCREEN</i></dt>
 <dd> Start Audacious on the given X screen. </dd>
-<dt><i>&#8211;sync</i></dt>
+<dt><i>--sync</i></dt>
 <dd> Use synchronous X calls. </dd>
-<dt><i>&#8211;name NAME</i></dt>
+<dt><i>--name NAME</i></dt>
 <dd> Set Audacious&#8217;s program name (for use by the window manager). </dd>
-<dt><i>&#8211;class CLASS</i></dt>
+<dt><i>--class CLASS</i></dt>
 <dd> Set Audacious&#8217;s program class (for use by the window manager). </dd>
-<dt><i>&#8211;gtk-module MODULE</i></dt>
+<dt><i>--gtk-module MODULE</i></dt>
 <dd> Load a GTK+ module manually. </dd>
-<dt><i>&#8211;g-fatal-warnings</i></dt>
+<dt><i>--g-fatal-warnings</i></dt>
 <dd> Treat all warnings as fatal errors. </dd>
 </dl>
 <p> <code>Session management:</code> </p>
 <dl>
-<dt><i>&#8211;sm-client-disable</i></dt>
+<dt><i>--sm-client-disable</i></dt>
 <dd> Do not connect to the session manager. </dd>
-<dt><i>&#8211;sm-client-id ID</i></dt>
+<dt><i>--sm-client-id ID</i></dt>
 <dd> Set session management ID. </dd>
-<dt><i>&#8211;sm-client-state-file FILE</i></dt>
+<dt><i>--sm-client-state-file FILE</i></dt>
 <dd> Load saved configuration from FILE. </dd>
 </dl>
 <h2>KEYBINDINGS</h2>

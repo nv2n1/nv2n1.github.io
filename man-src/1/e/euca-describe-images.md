@@ -12,8 +12,8 @@ description: "euca-describe-images – Show information about images"
 <h2>SYNOPSIS</h2>
 <p> euca-describe-images [-a] [-o ACCOUNT] [-x ACCOUNT]</p>
 <dl>
-<dt>[&#8211;show-empty-fields] [-U URL]</dt>
-<dd> [&#8211;region USER [at] REGION] [-I KEY_ID] [-S KEY] [&#8211;security-token TOKEN] [&#8211;filter NAME=VALUE] [&#8211;debug] [&#8211;debugger] [&#8211;version] [-h] [IMAGE [IMAGE &#8230;]]</dd></dl>
+<dt>[--show-empty-fields] [-U URL]</dt>
+<dd> [--region USER [at] REGION] [-I KEY_ID] [-S KEY] [--security-token TOKEN] [--filter NAME=VALUE] [--debug] [--debugger] [--version] [-h] [IMAGE [IMAGE &#8230;]]</dd></dl>
 <h2>DESCRIPTION</h2>
 <p> Show information about images</p>
 <h2>DESCRIPTION</h2>

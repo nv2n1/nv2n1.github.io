@@ -85,7 +85,7 @@ D::EVERYONE@:waxTC
  <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>$ nfs4_setfacl -R -P -S newacl.txt *</dd>
 <dt>&#8211;</dt>
 <dd> delete the first ACE, but only print the resulting ACL (does not save changes):<br/>
- <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>$ nfs4_setfacl &#8211;test -x 1 foo</dd>
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>$ nfs4_setfacl --test -x 1 foo</dd>
 <dt>&#8211;</dt>
 <dd> delete the last two ACEs above:<br/>
  <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>$ nfs4_setfacl -x A::EVERYONE [at] rtncy,D::EVERYONE@:waxTC foo</dd>

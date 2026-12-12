@@ -16,19 +16,19 @@ description: "bc – An arbitrary precision calculator language"
 <p> This version of <code>bc</code> contains several extensions beyond traditional <code>bc</code> implementations and the POSIX draft standard. Command line options can cause these extensions to print a warning or to be rejected. This document describes the language accepted by this processor. Extensions will be identified as such.</p>
 <h3>OPTIONS</h3>
 <dl>
-<dt>-h, &#8211;help</dt>
+<dt>-h, --help</dt>
 <dd> Print the usage and exit.</dd>
-<dt>-i, &#8211;interactive</dt>
+<dt>-i, --interactive</dt>
 <dd> Force interactive mode.</dd>
-<dt>-l, &#8211;mathlib</dt>
+<dt>-l, --mathlib</dt>
 <dd> Define the standard math library.</dd>
-<dt>-w, &#8211;warn</dt>
+<dt>-w, --warn</dt>
 <dd> Give warnings for extensions to POSIX <code>bc</code>.</dd>
-<dt>-s, &#8211;standard</dt>
+<dt>-s, --standard</dt>
 <dd> Process exactly the POSIX <code>bc</code> language.</dd>
-<dt>-q, &#8211;quiet</dt>
+<dt>-q, --quiet</dt>
 <dd> Do not print the normal GNU bc welcome.</dd>
-<dt>-v, &#8211;version</dt>
+<dt>-v, --version</dt>
 <dd> Print the version number and copyright and quit.</dd></dl>
 <h3>NUMBERS</h3>
 <p> The most basic element in <code>bc</code> is the number. Numbers are arbitrary precision numbers. This precision is both in the integer part and the fractional part. All numbers are represented internally in decimal and all computation is done in decimal. (This version truncates results from divide and multiply operations.) There are two attributes of numbers, the length and the scale. The length is the total number of decimal digits used by <code>bc</code> to represent a number and the scale is the total number of decimal digits after the decimal point. For example: </p>

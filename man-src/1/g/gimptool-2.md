@@ -10,7 +10,7 @@ description: "gimptool-2.0 – script to perform various GIMPy functions"
 
 <p> gimptool-2.0 &#8211; script to perform various GIMPy functions </p>
 <h2>SYNOPSIS</h2>
-<p> <code>gimptool-2.0</code> [&#8211;prefix<i>[=DIR]</i>] [&#8211;exec-prefix<i>[=DIR]</i>] [&#8211;version] [&#8211;help] [&#8211;quiet] [&#8211;silent] [-n] [&#8211;just-print] [&#8211;dry-run] [&#8211;recon] [&#8211;msvc-syntax] [&#8211;bindir] [&#8211;sbindir] [&#8211;libexecdir] [&#8211;datadir] [&#8211;sysconfdir] [&#8211;sharedstatedir] [&#8211;localstatedir] [&#8211;libdir] [&#8211;infodir] [&#8211;mandir] [&#8211;includedir] [&#8211;gimpplugindir] [&#8211;gimpdatadir] [&#8211;libs] [&#8211;libs-noui] [&#8211;cflags] [&#8211;cflags-noi] [&#8211;build <i>plug-in.c</i>] [&#8211;build-strip <i>plug-in.c</i>] [&#8211;install <i>plug-in.c</i>] [&#8211;install-strip <i>plug-in.c</i>] [&#8211;install-admin <i>plug-in.c</i>] [&#8211;install-bin <i>plug-in</i>] [&#8211;install-admin-strip <i>plug-in.c</i>] [&#8211;install-bin-strip <i>plug-in</i>] [&#8211;install-admin-bin <i>plug-in</i>] [&#8211;install-script <i>script.scm</i>] [&#8211;install-admin-script <i>script.scm</i>] [&#8211;uninstall-bin <i>plug-in</i>] [&#8211;uninstall-admin-bin <i>plug-in</i>] [&#8211;uninstall-script <i>script.scm</i>] [&#8211;uninstall-admin-script <i>script.scm</i>] </p>
+<p> <code>gimptool-2.0</code> [--prefix<i>[=DIR]</i>] [--exec-prefix<i>[=DIR]</i>] [--version] [--help] [--quiet] [--silent] [-n] [--just-print] [--dry-run] [--recon] [--msvc-syntax] [--bindir] [--sbindir] [--libexecdir] [--datadir] [--sysconfdir] [--sharedstatedir] [--localstatedir] [--libdir] [--infodir] [--mandir] [--includedir] [--gimpplugindir] [--gimpdatadir] [--libs] [--libs-noui] [--cflags] [--cflags-noi] [--build <i>plug-in.c</i>] [--build-strip <i>plug-in.c</i>] [--install <i>plug-in.c</i>] [--install-strip <i>plug-in.c</i>] [--install-admin <i>plug-in.c</i>] [--install-bin <i>plug-in</i>] [--install-admin-strip <i>plug-in.c</i>] [--install-bin-strip <i>plug-in</i>] [--install-admin-bin <i>plug-in</i>] [--install-script <i>script.scm</i>] [--install-admin-script <i>script.scm</i>] [--uninstall-bin <i>plug-in</i>] [--uninstall-admin-bin <i>plug-in</i>] [--uninstall-script <i>script.scm</i>] [--uninstall-admin-script <i>script.scm</i>] </p>
 <h2>DESCRIPTION</h2>
 <p> <i>gimptool-2.0</i> is a tool that can, among other things, build plug-ins or scripts and install them if they are distributed in one source file. </p>
 <p> <i>gimptool-2.0</i> can also be used by programs that need to know what libraries and include-paths <i>GIMP</i> was compiled with. <i>gimptool-2.0</i> uses <i>pkg-config</i> for this task. For use in Makefiles, it is recommended that you use <i>pkg-config</i> directly instead of calling <i>gimptool-2.0</i>. </p>
@@ -24,7 +24,7 @@ description: "gimptool-2.0 – script to perform various GIMPy functions"
 <dt><code>--quiet</code></dt>
 <dd> Run quietly without echoing any of the build commands.</dd>
 <dt><code>--silent</code></dt>
-<dd> Run silently without echoing any of the build commands. Same as &#8211;quiet.</dd>
+<dd> Run silently without echoing any of the build commands. Same as --quiet.</dd>
 <dt><code>-n</code></dt>
 <dd> Test mode. Print the commands but don&#8217;t actually execute them. Useful for making dry runs for testing.</dd>
 <dt><code>--just-print</code></dt>
@@ -100,9 +100,9 @@ description: "gimptool-2.0 – script to perform various GIMPy functions"
 <dt><code>--clags-noui</code></dt>
 <dd> Print the compiler flags that are necessary to compile a <i>GIMP</i> plug-in for plug-ins that do not require the GTK+ libraries.</dd>
 <dt><code>--prefix=PREFIX</code></dt>
-<dd> If specified, use PREFIX instead of the installation prefix that <i>GIMP</i> was built with when computing the output for the &#8211;cflags and &#8211;libs options. This option is also used for the exec prefix if &#8211;exec-prefix was not specified. This option must be specified before any &#8211;libs or &#8211;cflags options.</dd>
+<dd> If specified, use PREFIX instead of the installation prefix that <i>GIMP</i> was built with when computing the output for the --cflags and --libs options. This option is also used for the exec prefix if --exec-prefix was not specified. This option must be specified before any --libs or --cflags options.</dd>
 <dt><code>--exec-prefix=PREFIX</code></dt>
-<dd> If specified, use PREFIX instead of the installation exec prefix that <i>GIMP</i> was built with when computing the output for the &#8211;cflags and &#8211;libs options. This option must be specified before any &#8211;libs or &#8211;cflags options. </dd>
+<dd> If specified, use PREFIX instead of the installation exec prefix that <i>GIMP</i> was built with when computing the output for the --cflags and --libs options. This option must be specified before any --libs or --cflags options. </dd>
 </dl>
 <h2>ENVIRONMENT</h2>
 <dl>

@@ -21,10 +21,10 @@ stg commit
 <p> By default, the bottommost patch is committed. If patch names are given, the stack is rearranged so that those patches are at the bottom, and then they are committed. </p>
 <p> The -n/&#8211;number option specifies the number of applied patches to commit (counting from the bottom of the stack). If -a/&#8211;all is given, all applied patches are committed.</p>
 <h2>OPTIONS</h2>
-<p> -n NUMBER, &#8211;number NUMBER</p>
+<p> -n NUMBER, --number NUMBER</p>
 <dl>
 <dd> Commit the specified number of patches.</dd></dl>
-<p> -a, &#8211;all</p>
+<p> -a, --all</p>
 <dl>
 <dd> Commit all applied patches.</dd></dl>
 <h2>STGIT</h2>

@@ -20,23 +20,23 @@ description: "pgcenter – is the PostgreSQL administration console with top-lik
 <h2>COMMAND-LINE OPTIONS</h2>
 <p> The command-line syntax for pgcenter consists of:</p>
 <dl>
-<dt>-h, &#8211;host=HOSTNAME</dt>
+<dt>-h, --host=HOSTNAME</dt>
 <dd> PostgreSQL server host or socket directory (default: &quot;/tmp&quot;).</dd>
-<dt>-p, &#8211;port=PORT</dt>
+<dt>-p, --port=PORT</dt>
 <dd> PostgreSQL server port (default: &quot;5432&quot;).</dd>
-<dt>-U, &#8211;username=USERNAME</dt>
+<dt>-U, --username=USERNAME</dt>
 <dd> PostgerSQL user name (default: &quot;current logged user&quot;).</dd>
-<dt>-d, &#8211;dbname=DBNAME</dt>
+<dt>-d, --dbname=DBNAME</dt>
 <dd> PostgreSQL administrative database name (default: &quot;pgbouncer&quot;).</dd>
-<dt>-f, &#8211;file=FILENAME</dt>
+<dt>-f, --file=FILENAME</dt>
 <dd> Use connections information from file. By default, pgcenter when starting, trying read <i>~/.pgcenterrc</i> connections file. This behaviour can be overriden with this option.</dd>
-<dt>-w, &#8211;no-password</dt>
+<dt>-w, --no-password</dt>
 <dd> Never prompt for password.</dd>
-<dt>-W, &#8211;password</dt>
+<dt>-W, --password</dt>
 <dd> Force password prompt (should happen automatically).</dd>
-<dt>-?, &#8211;help</dt>
+<dt>-?, --help</dt>
 <dd> Show this help, then exit.</dd>
-<dt>-V, &#8211;version</dt>
+<dt>-V, --version</dt>
 <dd> Print version, then exit. </dd>
 </dl>
 <h2>SUMMARY WINDOW</h2>

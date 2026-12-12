@@ -14,7 +14,7 @@ description: "opainfo"
 <p> opainfo [-h <i>hfi</i>] [-p <i>port</i>] [-o <i>type</i>] [-g] [-d <i>detail</i>] [-v [-v]&#8230;] </p>
 <h2>Options</h2>
 <dl>
-<dt>&#8211;help</dt>
+<dt>--help</dt>
 <dd> Produces full help text. </dd>
 <dt>-h <i>hfi</i></dt>
 <dd> HFI, numbered 1..n. Default = 0 which specifies the first HFI that has the first active port. </dd>

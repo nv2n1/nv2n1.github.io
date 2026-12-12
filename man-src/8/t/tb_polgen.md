@@ -75,6 +75,6 @@ description: "tb_polgen – manage tboot verified launch policy"
 <h3>Note1:</h3>
 <p>It is not necessary to specify a PCR for module 0, since this module&#8217;s measurement will always be extended to PCR 18. If a PCR is specified, then the measurement will be extended to that PCR in addition to PCR 18.</p>
 <h3>Note2:</h3>
-<p>&#8211;unwrap is not implemented correctly. There should be a defined UUID for this and that should be checked before copying the data. There should be a wrap or similar command to generates an element file for a policy.</p>
+<p>--unwrap is not implemented correctly. There should be a defined UUID for this and that should be checked before copying the data. There should be a wrap or similar command to generates an element file for a policy.</p>
 <h2>See Also</h2>
 <p><code><a href="/docs/linux/man/8-lcp_crtpol/">lcp_crtpol</a></code>(8), <code><a href="/docs/linux/man/8-lcp_crtpol2/">lcp_crtpol2</a></code>(8), <code><a href="/docs/linux/man/8-lcp_crtpolelt/">lcp_crtpolelt</a></code>(8). </p>

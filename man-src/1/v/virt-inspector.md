@@ -34,7 +34,7 @@ virt - inspector[--options] - d domname virt - inspector[--options] - a disk.img
 <dt><code>-a</code> file</dt>
 <dt><code>--add</code> file</dt>
 <dd> Add <i>file</i> which should be a disk image from a virtual machine. If the virtual machine has multiple block devices, you must supply all of them with separate <i>-a</i> options. </dd>
-<p> The format of the disk image is auto-detected. To override this and force a particular format use the <i>&#8211;format=..</i> option.</p>
+<p> The format of the disk image is auto-detected. To override this and force a particular format use the <i>--format=..</i> option.</p>
 <dt><code>-a</code> URI</dt>
 <dt><code>--add</code> URI</dt>
 <dd> Add a remote disk. See &#8220;ADDING REMOTE STORAGE&#8221; in <i><a href="/docs/linux/man/1-guestfish/">guestfish</a></i>(1).</dd>
@@ -184,7 +184,7 @@ virt - inspector[--options] - d domname virt - inspector[--options] - a disk.img
 </pre>
 <h2>XPATH QUERIES</h2>
 <p> Virt-inspector includes built in support for running XPath queries. The reason for including XPath support directly in virt-inspector is simply that there are no good and widely available command line programs that can do XPath queries. The only good one is <i><a href="/docs/linux/man/1-xmlstarlet/">xmlstarlet</a></i>(1) and that is not available on Red Hat Enterprise Linux. </p>
-<p> To perform an XPath query, use the <i>&#8211;xpath</i> option. Note that in this mode, virt-inspector simply reads XML from stdin and outputs the query result on stdout. All other inspection features are disabled in this mode. </p>
+<p> To perform an XPath query, use the <i>--xpath</i> option. Note that in this mode, virt-inspector simply reads XML from stdin and outputs the query result on stdout. All other inspection features are disabled in this mode. </p>
 <p> For example: </p>
 <p>$ virt &#8211; inspector &#8211; d Guest | virt &#8211; inspector&#8211; xpath &#8216;//filesystems&#8217; &lt; filesystems &gt; &lt;filesystem dev = &#8220;/dev/vg_f13x64/lv_root&#8221;&gt;&lt;type&gt; ext4&lt;/ type&gt;[&#8230;] $ virt &#8211; inspector &#8211; d Guest |<br/>
     virt &#8211; inspector&#8211; xpath &#8220;string(//filesystem[@dev=&#8217;/dev/sda1&#8242;]/type)&#8221; ext4 $ virt &#8211; inspector &#8211; d Guest |<br/>

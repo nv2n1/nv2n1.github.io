@@ -25,23 +25,23 @@ description: "twadmin – Tripwire administrative and utility tool"
  <code>twadmin</code> { <code>-m C</code> | <code>--change-passphrases</code> } <i>options&#8230;</i></p>
 <h2>Description</h2>
 <p>The <code>twadmin</code> utility is used to perform certain administrative functions related to <i>Tripwire</i> files and configuration options. Specifically, <code>twadmin</code> allows encoding, decoding, signing, and verification of <i>Tripwire</i> files, and provides a means to generate and change local and site keys.</p>
-<h3>Creating a configuration file (&#8211;create-cfgfile)</h3>
+<h3>Creating a configuration file (--create-cfgfile)</h3>
 <p>This command mode designates an existing text file as the new configuration file for <i>Tripwire</i>. The plain text configuration file must be specified on the command line. Using the site key, the new configuration file is encoded and saved.</p>
-<h3>Printing a configuration file (&#8211;print-cfgfile)</h3>
+<h3>Printing a configuration file (--print-cfgfile)</h3>
 <p>This command mode prints the specified encoded and signed configuration file in clear-text form to standard output.</p>
-<h3>Replacing a policy file (&#8211;create-polfile)</h3>
+<h3>Replacing a policy file (--create-polfile)</h3>
 <p>This command mode designates an existing text file as the new policy file for <i>Tripwire</i>. The plain text policy file must be specified on the command line. Using the site key, the new policy file is encoded and saved.</p>
-<h3>Printing a policy file (&#8211;print-polfile)</h3>
+<h3>Printing a policy file (--print-polfile)</h3>
 <p>This command mode prints the specified encoded and signed policy file in clear-text form to standard output.</p>
-<h3>Removing encryption from a file (&#8211;remove-encryption)</h3>
+<h3>Removing encryption from a file (--remove-encryption)</h3>
 <p>This command mode allows the user to remove signing from signed configuration, policy, database, or report files. Multiple files may be specified on the command line. The user will need to enter the appropriate local or site keyfile, or both if a combination of files is to be verified. Even with the cryptographic signing removed, these files will be in a binary encoded (non-human-readable) form.</p>
-<h3>Encrypting a file (&#8211;encrypt)</h3>
+<h3>Encrypting a file (--encrypt)</h3>
 <p>This command mode allows the user to sign configuration, policy, database files, or reports. Multiple files may be specified on the command line. The files will be signed using either the site or local key, as appropriate for the type of file. To automate the process, the passphrase for the key files can be included on the command line.</p>
-<h3>Examining the signing status of a file (&#8211;examine)</h3>
+<h3>Examining the signing status of a file (--examine)</h3>
 <p>This command allows the user to examine the listed files and print a report of their signing status. This report displays the filename, file type, whether or not a file is signed, and what key (if any) is used to sign it.</p>
-<h3>Generating keys (&#8211;generate-keys)</h3>
+<h3>Generating keys (--generate-keys)</h3>
 <p>This command mode generates site and/or local key files with names specified by the user.</p>
-<h3>Changing passphrases (&#8211;change-passphrases)</h3>
+<h3>Changing passphrases (--change-passphrases)</h3>
 <p>This command reencrypts the private part of the site and/or local key files using the key filenames and passphrases specified by the user.</p>
 <h2>Options</h2>
 <h3>Creating a configuration file:</h3>

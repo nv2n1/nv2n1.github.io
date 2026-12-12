@@ -17,7 +17,7 @@ description: "docker-container-exec – Run a command in a running container"
 <p> If the container is paused, then the docker exec command will wait until the container is unpaused, and then run </p>
 <h2>CAPABILITIES</h2>
 <p> privileged gives the process extended Linux capabilities &lt;<a rel="nofollow" href="http://man7.org/linux/man-pages/man7/capabilities.7.html">http://man7.org/linux/man-pages/man7/capabilities.7.html</a>&gt; when running in a container. </p>
-<p> Without this flag, the process run by docker exec in a running container has the same capabilities as the container, which may be limited. Set &#8211;privileged to give all capabilities to the process. </p>
+<p> Without this flag, the process run by docker exec in a running container has the same capabilities as the container, which may be limited. Set --privileged to give all capabilities to the process. </p>
 <h2>USER</h2>
 <p> user sets the username or UID used and optionally the groupname or GID for the specified command. </p>
 <p> The followings examples are all valid:<br/>

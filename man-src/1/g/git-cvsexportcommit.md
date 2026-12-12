@@ -26,7 +26,7 @@ git cvsexportcommit[-h][-u][-v][-c][-P][-p][-a][-d cvsroot]
 <dd> Commit automatically if the patch applied cleanly. It will not commit if any hunks fail to apply or there were other problems.</dd></dl>
 <p> -p</p>
 <dl>
-<dd> Be pedantic (paranoid) when applying patches. Invokes patch with &#8211;fuzz=0</dd></dl>
+<dd> Be pedantic (paranoid) when applying patches. Invokes patch with --fuzz=0</dd></dl>
 <p> -a</p>
 <dl>
 <dd> Add authorship information. Adds Author line, and Committer (if different from Author) to the message.</dd></dl>

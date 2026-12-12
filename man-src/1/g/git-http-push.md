@@ -17,16 +17,16 @@ git http - push[--all][--dry - run][--force][--verbose]&lt;url&gt;&lt;ref&gt;[&l
 <p> Sends missing objects to remote repository, and updates the remote branch. </p>
 <p> <code>NOTE</code>: This command is temporarily disabled if your libcurl is older than 7.16, as the combination has been reported not to work and sometimes corrupts repository.</p>
 <h2>OPTIONS</h2>
-<p> &#8211;all</p>
+<p> --all</p>
 <dl>
 <dd> Do not assume that the remote repository is complete in its current state, and verify all objects in the entire local ref&#8217;s history exist in the remote repository.</dd></dl>
-<p> &#8211;force</p>
+<p> --force</p>
 <dl>
 <dd> Usually, the command refuses to update a remote ref that is not an ancestor of the local ref used to overwrite it. This flag disables the check. What this means is that the remote repository can lose commits; use it with care.</dd></dl>
-<p> &#8211;dry-run</p>
+<p> --dry-run</p>
 <dl>
 <dd> Do everything except actually send the updates.</dd></dl>
-<p> &#8211;verbose</p>
+<p> --verbose</p>
 <dl>
 <dd> Report the list of objects being walked locally and the list of objects successfully sent to the remote repository.</dd></dl>
 <p> -d, -D</p>
@@ -54,7 +54,7 @@ git http - push[--all][--dry - run][--force][--verbose]&lt;url&gt;&lt;ref&gt;[&l
 <dl>
 <dd> &bull; &lt;src&gt; == &lt;dst&gt; and the ref that matched the &lt;src&gt; must not exist in the set of remote refs; the ref matched &lt;src&gt; locally is used as the name of the destination.</dd></dl>
 </dl>
-<p> Without &#8216;&#8211;force`, the &lt;src&gt; ref is stored at the remote only if &lt;dst&gt; does not exist, or &lt;dst&gt; is a proper subset (i.e. an ancestor) of &lt;src&gt;. This check, known as &quot;fast-forward check&quot;, is performed in order to avoid accidentally overwriting the remote ref and lose other peoples&#8217; commits from there. </p>
+<p> Without &#8216;--force`, the &lt;src&gt; ref is stored at the remote only if &lt;dst&gt; does not exist, or &lt;dst&gt; is a proper subset (i.e. an ancestor) of &lt;src&gt;. This check, known as &quot;fast-forward check&quot;, is performed in order to avoid accidentally overwriting the remote ref and lose other peoples&#8217; commits from there. </p>
 <p> With <code>--force</code>, the fast-forward check is disabled for all refs. </p>
 <p> Optionally, a &lt;ref&gt; parameter can be prefixed with a plus <i>+</i> sign to disable the fast-forward check only on that ref.</p>
 <h2>GIT</h2>

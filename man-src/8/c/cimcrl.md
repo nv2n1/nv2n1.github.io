@@ -9,7 +9,7 @@ description: "cimcrl – Add, remove or list X509 Certificate Revocation Lists i
 
 <p>cimcrl &#8211; Add, remove or list X509 Certificate Revocation Lists in a PEM format CRL store.</p>
 <h2>Synopsis</h2>
-<p><code>cimcrl</code> -a -f file <code>cimcrl </code> -r -i issuer <code>cimcrl </code> -l [ -i issuer ] <code>cimcrl </code> &#8211;help <code>cimcrl</code> &#8211;version</p>
+<p><code>cimcrl</code> -a -f file <code>cimcrl </code> -r -i issuer <code>cimcrl </code> -l [ -i issuer ] <code>cimcrl </code> --help <code>cimcrl</code> --version</p>
 <h3>Remarks</h3>
 <p>The cimcrl command requires that the cimserver is running. This command operates on a CRL store on the local system only. </p>
 <h2>Description</h2>

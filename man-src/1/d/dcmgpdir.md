@@ -41,59 +41,59 @@ dcmfile-in  referenced DICOM file
     print debug information &#8211; ll&#8211; log &#8211; level[l] evel:string<br/>
                                                        constant(fatal, error, warn, info, debug, trace)<br/>
           use level l for the logger<br/>
-  -lc   &#8211;log-config  [f]ilename: string<br/>
+  -lc   --log-config  [f]ilename: string<br/>
           use config file f for the logger</p>
 <h3>input options</h3>
 <p>DICOMDIR identifiers:<br/>
-  +D    &#8211;output-file  [f]ilename: string<br/>
+  +D    --output-file  [f]ilename: string<br/>
           generate specific DICOMDIR file<br/>
           (default: DICOMDIR in current directory)<br/>
-  +F    &#8211;fileset-id  [i]d: string (default: DCMTK_MEDIA_DEMO)<br/>
+  +F    --fileset-id  [i]d: string (default: DCMTK_MEDIA_DEMO)<br/>
           use specific file set ID<br/>
-  +R    &#8211;descriptor  [f]ilename: string<br/>
+  +R    --descriptor  [f]ilename: string<br/>
           add a file set descriptor file ID<br/>
           (e.g. README, default: no descriptor)<br/>
-  +C    &#8211;char-set  [c]harset: string<br/>
+  +C    --char-set  [c]harset: string<br/>
           add a specific character set for descriptor<br/>
           (default: &#8220;ISO_IR 100&#8221; if descriptor present)<br/>
 reading:<br/>
-  +id   &#8211;input-directory  [d]irectory: string<br/>
+  +id   --input-directory  [d]irectory: string<br/>
           read referenced DICOM files from directory d<br/>
-          (default for &#8211;recurse: current directory)<br/>
-  -m    &#8211;keep-filenames<br/>
+          (default for --recurse: current directory)<br/>
+  -m    --keep-filenames<br/>
           expect filenames to be in DICOM format (default)<br/>
-  +m    &#8211;map-filenames<br/>
+  +m    --map-filenames<br/>
           map to DICOM filenames (lowercase-&gt;uppercase,<br/>
           and remove trailing period)<br/>
-  -r    &#8211;no-recurse<br/>
+  -r    --no-recurse<br/>
           do not recurse within directories (default)<br/>
-  +r    &#8211;recurse<br/>
+  +r    --recurse<br/>
           recurse within filesystem directories<br/>
-  +p    &#8211;pattern  [p]attern: string (only with &#8211;recurse)<br/>
+  +p    --pattern  [p]attern: string (only with --recurse)<br/>
           pattern for filename matching (wildcards)<br/>
 #possibly not available on all systems</p>
 <h3>processing options</h3>
 <p>consistency check:<br/>
-  -W    &#8211;no-consistency-check<br/>
+  -W    --no-consistency-check<br/>
           do not check files for consistency<br/>
-  +W    &#8211;warn-inconsist-files<br/>
+  +W    --warn-inconsist-files<br/>
           warn about inconsistent files (default)<br/>
-  -a    &#8211;abort-inconsist-file<br/>
+  -a    --abort-inconsist-file<br/>
           abort on first inconsistent file<br/>
 type 1 attributes:<br/>
-  -I    &#8211;strict<br/>
+  -I    --strict<br/>
           exit with error if DICOMDIR type 1 attributes<br/>
           are missing in DICOM file (default)<br/>
-  +I    &#8211;invent<br/>
+  +I    --invent<br/>
           invent DICOMDIR type 1 attributes if missing in DICOM file<br/>
-  +Ipi  &#8211;invent-patient-id<br/>
+  +Ipi  --invent-patient-id<br/>
           invent new PatientID in case of inconsistent<br/>
           PatientName attributes<br/>
 other checks:<br/>
-  +Nrs  &#8211;allow-retired-sop<br/>
+  +Nrs  --allow-retired-sop<br/>
           allow retired SOP classes defined in previous editions<br/>
           of the DICOM standard<br/>
-  -Nxc  &#8211;no-xfer-check<br/>
+  -Nxc  --no-xfer-check<br/>
           do not reject images with non-standard transfer syntax<br/>
           (just warn)</p>
 <h3>output options</h3>
@@ -130,8 +130,8 @@ length encoding in sequences and items:
 <p> A <i>DICOMDIR</i> file will only be constructed if all files have passed initial tests. </p>
 <p> The <code>dcmgpdir</code> utility also allows to append new entries to and to update existing entries in a <i>DICOMDIR</i> file. Using option <i>+A</i> new entries are only appended to the DICOMDIR, i.e. existing records like the ones for PATIENT information are not updated. Using option <i>+U</i> also existing records are updated according to the information found in the referenced DICOM files. Please note that this update process might be slower than just appending new entries. However, it makes sure that additional information that is required for the selected application profile is also added to existing records.</p>
 <h2>LOGGING</h2>
-<p> The level of logging output of the various command line tools and underlying libraries can be specified by the user. By default, only errors and warnings are written to the standard error stream. Using option <i>&#8211;verbose</i> also informational messages like processing details are reported. Option <i>&#8211;debug</i> can be used to get more details on the internal activity, e.g. for debugging purposes. Other logging levels can be selected using option <i>&#8211;log-level</i>. In <i>&#8211;quiet</i> mode only fatal errors are reported. In such very severe error events, the application will usually terminate. For more details on the different logging levels, see documentation of module &#8216;oflog&#8217;. </p>
-<p> In case the logging output should be written to file (optionally with logfile rotation), to syslog (Unix) or the event log (Windows) option <i>&#8211;log-config</i> can be used. This configuration file also allows for directing only certain messages to a particular output stream and for filtering certain messages based on the module or application where they are generated. An example configuration file is provided in <i>&lt;etcdir&gt;/logger.cfg</i>).</p>
+<p> The level of logging output of the various command line tools and underlying libraries can be specified by the user. By default, only errors and warnings are written to the standard error stream. Using option <i>--verbose</i> also informational messages like processing details are reported. Option <i>--debug</i> can be used to get more details on the internal activity, e.g. for debugging purposes. Other logging levels can be selected using option <i>--log-level</i>. In <i>--quiet</i> mode only fatal errors are reported. In such very severe error events, the application will usually terminate. For more details on the different logging levels, see documentation of module &#8216;oflog&#8217;. </p>
+<p> In case the logging output should be written to file (optionally with logfile rotation), to syslog (Unix) or the event log (Windows) option <i>--log-config</i> can be used. This configuration file also allows for directing only certain messages to a particular output stream and for filtering certain messages based on the module or application where they are generated. An example configuration file is provided in <i>&lt;etcdir&gt;/logger.cfg</i>).</p>
 <h2>COMMAND LINE</h2>
 <p> All command line tools use the following notation for parameters: square brackets enclose optional values (0-1), three trailing dots indicate that multiple values are allowed (1-n), a combination of both means 0 to n values. </p>
 <p> Command line options are distinguished from parameters by a leading &#8216;+&#8217; or &#8216;-&#8216; sign, respectively. Usually, order and position of command line options are arbitrary (i.e. they can appear anywhere). However, if options are mutually exclusive the rightmost appearance is used. This behaviour conforms to the standard evaluation rules of common Unix shells. </p>

@@ -9,33 +9,33 @@ description: "FileCheck – Flexible pattern matching file verifier"
 
 <p>FileCheck &#8211; Flexible pattern matching file verifier </p>
 <h2>Synopsis</h2>
-<p><code>FileCheck</code> <i>match-filename</i> [<i>–check-prefix=XXX</i>] [<i>–strict-whitespace</i>]</p>
+<p><code>FileCheck</code> <i>match-filename</i> [<i>--check-prefix=XXX</i>] [<i>--strict-whitespace</i>]</p>
 <h2>Description</h2>
 <p><code>FileCheck</code> reads two files (one from standard input, and one specified on the command line) and uses one to verify the other. This behavior is particularly useful for the testsuite, which wants to verify that the output of some tool (e.g. <code>llc</code>) contains the expected information (for example, a movsd from esp or whatever is interesting). This is similar to using <code>grep</code>, but it is optimized for matching multiple different inputs in one file in a specific order. </p>
-<p> The <code>match-filename</code> file specifies the file that contains the patterns to match. The file to verify is read from standard input unless the <i>&#8211;input-file</i> option is used.</p>
+<p> The <code>match-filename</code> file specifies the file that contains the patterns to match. The file to verify is read from standard input unless the <i>--input-file</i> option is used.</p>
 <h2>Options</h2>
 <p>Options are parsed from the environment variable <code>FILECHECK_OPTS</code> and from the command line.</p>
 <dl>
 <dt><code>-help</code></dt>
 <dd>Print a summary of command line options.</dd>
 <dt><code>--check-prefix prefix</code></dt>
-<dd>FileCheck searches the contents of <code>match-filename</code> for patterns to match. By default, these patterns are prefixed with "<code>CHECK:</code>". If you'd like to use a different prefix (e.g. because the same input file is checking multiple different tool or options), the <i>&#8211;check-prefix</i> argument allows you to specify (without the trailing "<code>:</code>") one or more prefixes to match. Multiple prefixes are useful for tests which might change for different run options, but most lines remain the same. </dd>
-<p> FileCheck does not permit duplicate prefixes, even if one is a check prefix and one is a comment prefix (see <i>&#8211;comment-prefixes</i> below).</p>
+<dd>FileCheck searches the contents of <code>match-filename</code> for patterns to match. By default, these patterns are prefixed with "<code>CHECK:</code>". If you'd like to use a different prefix (e.g. because the same input file is checking multiple different tool or options), the <i>--check-prefix</i> argument allows you to specify (without the trailing "<code>:</code>") one or more prefixes to match. Multiple prefixes are useful for tests which might change for different run options, but most lines remain the same. </dd>
+<p> FileCheck does not permit duplicate prefixes, even if one is a check prefix and one is a comment prefix (see <i>--comment-prefixes</i> below).</p>
 <dt><code>--check-prefixes prefix1,prefix2,&#8230;</code></dt>
-<dd>An alias of <i>&#8211;check-prefix</i> that allows multiple prefixes to be specified as a comma separated list.</dd>
+<dd>An alias of <i>--check-prefix</i> that allows multiple prefixes to be specified as a comma separated list.</dd>
 <dt><code>--comment-prefixes prefix1,prefix2,&#8230;</code></dt>
 <dd>By default, FileCheck ignores any occurrence in <code>match-filename</code> of any check prefix if it is preceded on the same line by "<code>COM:</code>" or "<code>RUN:</code>". See the section <i>The "COM:" directive</i> for usage details. </dd>
-<p> These default comment prefixes can be overridden by <i>&#8211;comment-prefixes</i> if they are not appropriate for your testing environment. However, doing so is not recommended in LLVM's LIT-based test suites, which should be easier to maintain if they all follow a consistent comment style. In that case, consider proposing a change to the default comment prefixes instead.</p>
+<p> These default comment prefixes can be overridden by <i>--comment-prefixes</i> if they are not appropriate for your testing environment. However, doing so is not recommended in LLVM's LIT-based test suites, which should be easier to maintain if they all follow a consistent comment style. In that case, consider proposing a change to the default comment prefixes instead.</p>
 <dt><code>--allow-unused-prefixes</code></dt>
-<dd>This option controls the behavior when using more than one prefix as specified by <i>&#8211;check-prefix</i> or <i>&#8211;check-prefixes</i>, and some of these prefixes are missing in the test file. If true, this is allowed, if false, FileCheck will report an error, listing the missing prefixes. </dd>
+<dd>This option controls the behavior when using more than one prefix as specified by <i>--check-prefix</i> or <i>--check-prefixes</i>, and some of these prefixes are missing in the test file. If true, this is allowed, if false, FileCheck will report an error, listing the missing prefixes. </dd>
 <p> It is currently, temporarily, true by default, and will be subsequently switched to false.</p>
 <dt><code>--input-file filename</code></dt>
 <dd>File to check (defaults to stdin).</dd>
 <dt><code>--match-full-lines</code></dt>
-<dd>By default, FileCheck allows matches of anywhere on a line. This option will require all positive matches to cover an entire line. Leading and trailing whitespace is ignored, unless <i>&#8211;strict-whitespace</i> is also specified. (Note: negative matches from <code>CHECK-NOT</code> are not affected by this option!) </dd>
+<dd>By default, FileCheck allows matches of anywhere on a line. This option will require all positive matches to cover an entire line. Leading and trailing whitespace is ignored, unless <i>--strict-whitespace</i> is also specified. (Note: negative matches from <code>CHECK-NOT</code> are not affected by this option!) </dd>
 <p> Passing this option is equivalent to inserting <code>&#123;&#123;^ *}}</code> or <code>&#123;&#123;^}}</code> before, and <code>&#123;&#123; *$}}</code> or <code>&#123;&#123;$}}</code> after every positive check pattern.</p>
 <dt><code>--strict-whitespace</code></dt>
-<dd>By default, FileCheck canonicalizes input horizontal whitespace (spaces and tabs) which causes it to ignore these differences (a space will match a tab). The <i>&#8211;strict-whitespace</i> argument disables this behavior. End-of-line sequences are canonicalized to UNIX-style <code>
+<dd>By default, FileCheck canonicalizes input horizontal whitespace (spaces and tabs) which causes it to ignore these differences (a space will match a tab). The <i>--strict-whitespace</i> argument disables this behavior. End-of-line sequences are canonicalized to UNIX-style <code>
 </code> in all modes.</dd>
 <dt><code>--ignore-case</code></dt>
 <dd>By default, FileCheck uses case-sensitive matching. This option causes FileCheck to use case-insensitive matching.</dd>
@@ -139,9 +139,9 @@ define &lt;4 x i32&gt; @pinsrd_1(i32 %s, &lt;4 x i32&gt; %tmp) nounwind {
 <pre>; X32: pinsrd $1, 4(%esp), %xmm0 COM: This is part of the X32 pattern!</pre>
 <p>If you need to temporarily comment out part of a directive's pattern, move it to another line. The reason is that FileCheck parses "<code>COM:</code>" in the same manner as any other directive: only the first directive on the line is recognized as a directive.</p>
 <dt>&bull;</dt>
-<dd>For the sake of LIT, FileCheck treats "<code>RUN:</code>" just like "<code>COM:</code>". If this is not suitable for your test environment, see <i>&#8211;comment-prefixes</i>.</dd>
+<dd>For the sake of LIT, FileCheck treats "<code>RUN:</code>" just like "<code>COM:</code>". If this is not suitable for your test environment, see <i>--comment-prefixes</i>.</dd>
 <dt>&bull;</dt>
-<dd>FileCheck does not recognize "<code>COM</code>", "<code>RUN</code>", or any user-defined comment prefix as a comment directive if it's combined with one of the usual check directive suffixes, such as "<code>-NEXT:</code>" or "<code>-NOT:</code>", discussed below. FileCheck treats such a combination as plain text instead. If it needs to act as a comment directive for your test environment, define it as such with <i>&#8211;comment-prefixes</i>.</dd></dl>
+<dd>FileCheck does not recognize "<code>COM</code>", "<code>RUN</code>", or any user-defined comment prefix as a comment directive if it's combined with one of the usual check directive suffixes, such as "<code>-NEXT:</code>" or "<code>-NOT:</code>", discussed below. FileCheck treats such a combination as plain text instead. If it needs to act as a comment directive for your test environment, define it as such with <i>--comment-prefixes</i>.</dd></dl>
 <h3>The "CHECK-NEXT:" directive</h3>
 <p>Sometimes you want to match lines and would like to verify that matches happen on exactly consecutive lines with no other lines in between them. In this case, you can use "<code>CHECK:</code>" and "<code>CHECK-NEXT:</code>" directives to specify this. If you specified a custom check prefix, just use "<code>&lt;PREFIX&gt;-NEXT:</code>". For example, something like this works as you'd expect: </p>
 <pre>define void @t2(&lt;2 x double&gt;* %r, &lt;2 x double&gt;* %A, double %B) {

@@ -11,8 +11,8 @@ description: "pmdasamba – Samba performance metrics domain agent (PMDA)"
 <p> pmdasamba &#8211; Samba performance metrics domain agent (PMDA) </p>
 <h2>DESCRIPTION</h2>
 <p> <code>pmdasamba</code> is a Performance Metrics Domain Agent (PMDA) which exports metric values from Samba, a Windows SMB/CIFS server for UNIX. </p>
-<p> In order for values to be made available by this PMDA, Samba must have been built with profiling support (WITH_PROFILE in &#8220;smbd -b&#8221; output). This PMDA dynamically enumerates much of its metric hierarchy, based on the contents of &#8220;smbstatus &#8211;profile&#8221;. </p>
-<p> When the agent is installed (see below), the Install script will attempt to enable Samba statistics gathering, using &#8220;smbcontrol &#8211;profile&#8221;.</p>
+<p> In order for values to be made available by this PMDA, Samba must have been built with profiling support (WITH_PROFILE in &#8220;smbd -b&#8221; output). This PMDA dynamically enumerates much of its metric hierarchy, based on the contents of &#8220;smbstatus --profile&#8221;. </p>
+<p> When the agent is installed (see below), the Install script will attempt to enable Samba statistics gathering, using &#8220;smbcontrol --profile&#8221;.</p>
 <h2>INSTALLATION</h2>
 <p> If you want access to the names and values for the samba performance metrics, do the following as root: </p>
 <pre>

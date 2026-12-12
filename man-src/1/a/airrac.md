@@ -13,7 +13,7 @@ description: "airrac –"
   Command-line utility for the C++ Simulated Revenue Accounting (RAC) System Library
 </pre>
 <h2>SYNOPSIS</h2>
-<p> <code>airrac</code> [&#8211;prefix] [-v|&#8211;version] [-h|&#8211;help] [-b|&#8211;builtin] [-i|&#8211;input &lt;path-to-input&gt;] [-l|&#8211;log &lt;path-to-output-log-file&gt;]</p>
+<p> <code>airrac</code> [--prefix] [-v|&#8211;version] [-h|&#8211;help] [-b|&#8211;builtin] [-i|&#8211;input &lt;path-to-input&gt;] [-l|&#8211;log &lt;path-to-output-log-file&gt;]</p>
 <h2>DESCRIPTION</h2>
 <p> <i>airrac</i> is a small program showing how to use the AirRAC library. </p>
 <p> <i>airrac</i> accepts the following options: </p>
@@ -29,7 +29,7 @@ description: "airrac –"
 <p>&nbsp;Path&nbsp;(absolute or relative)&nbsp;of the&nbsp;(CSV)&nbsp;input file specifying the yield rules. </p>
 <p> <code>-l</code>, <code>--log</code> &lt;path-to-output-log-file&gt; </p>
 <p>&nbsp;Path&nbsp;(absolute or relative)&nbsp;of the output log file. </p>
-<p> See the output of the `airrac &#8211;help&#8217; command for default options.</p>
+<p> See the output of the `airrac --help&#8217; command for default options.</p>
 <h2>SEE ALSO</h2>
 <p> <code><a href="/docs/linux/man/1-airrac-config/">airrac-config</a></code>(1), <code><a href="/docs/linux/man/3-airrac-library/">airrac-library</a></code>(3)</p>
 <h2>SUPPORT</h2>

@@ -10,10 +10,10 @@ description: "euca-create-group – Create a new security group"
 
 <p> euca-create-group &#8211; Create a new security group</p>
 <h2>SYNOPSIS</h2>
-<p> euca-create-group <code>-d</code> DESC [-c VPC] [&#8211;show-empty-fields] [-U URL]</p>
+<p> euca-create-group <code>-d</code> DESC [-c VPC] [--show-empty-fields] [-U URL]</p>
 <dl>
-<dt>[&#8211;region USER [at] REGION] [-I KEY_ID] [-S KEY]</dt>
-<dd> [&#8211;security-token TOKEN] [&#8211;debug] [&#8211;debugger] [&#8211;version] [-h] GROUP</dd></dl>
+<dt>[--region USER [at] REGION] [-I KEY_ID] [-S KEY]</dt>
+<dd> [--security-token TOKEN] [--debug] [--debugger] [--version] [-h] GROUP</dd></dl>
 <h2>DESCRIPTION</h2>
 <p> Create a new security group</p>
 <h3>positional arguments:</h3>

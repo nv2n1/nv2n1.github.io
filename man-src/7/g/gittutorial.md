@@ -58,12 +58,12 @@ $ git init</pre>
 <dd>
 <pre>$ git add file1 file2 file3</pre>
 </dd></dl>
-<p> You are now ready to commit. You can see what is about to be committed using <i>git diff</i> with the &#8211;cached option: </p>
+<p> You are now ready to commit. You can see what is about to be committed using <i>git diff</i> with the --cached option: </p>
 <dl>
 <dd>
 <pre>$ git diff --cached</pre>
 </dd></dl>
-<p> (Without &#8211;cached, <i>git diff</i> will show you any changes that you&#8217;ve made but not yet added to the index.) You can also get a brief summary of the situation with <i>git status</i>: </p>
+<p> (Without --cached, <i>git diff</i> will show you any changes that you&#8217;ve made but not yet added to the index.) You can also get a brief summary of the situation with <i>git status</i>: </p>
 <dl>
 <dd>
 <pre>$ git status

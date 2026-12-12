@@ -40,7 +40,7 @@ description: "griffith – film collection manager"
 <dt><code>-y &lt;number&gt;</code> <code>--year=&lt;number&gt;</code></dt>
 <dd> movie must be released in year &lt;number&gt;</dd>
 <dt><code>-s &lt;columns&gt;</code> <code>--sort=&lt;columns&gt;</code></dt>
-<dd> set sort columns to &lt;columns&gt;. Example: &#8211;sort=o_title,number,director</dd></dl>
+<dd> set sort columns to &lt;columns&gt;. Example: --sort=o_title,number,director</dd></dl>
 <h2>SEE ALSO</h2>
 <p> Homepage: <a href="lahttp://www.griffith.cc/ra">lahttp://www.griffith.cc/ra</a></p>
 <h2>BUGS</h2>

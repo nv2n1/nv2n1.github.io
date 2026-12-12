@@ -56,57 +56,57 @@ localhost : 3311(MASTER) |
 <dl>
 <dd> &bull; <code>vertical</code> </dd>
 <p> Display output in single-column format like that of the \G command for the <code>mysql</code> monitor.</dl>
-<p> The utility uses of the <code>SHOW SLAVE HOSTS</code> statement to determine which slaves the master has. If you want to use the <code>--recurse</code> option, slaves should have been started with the &#8211;report-host and &#8211;report-port options set to their actual host name and port number or the utility may not be able to connect to the slaves to determine their own slaves.<br/>
+<p> The utility uses of the <code>SHOW SLAVE HOSTS</code> statement to determine which slaves the master has. If you want to use the <code>--recurse</code> option, slaves should have been started with the --report-host and --report-port options set to their actual host name and port number or the utility may not be able to connect to the slaves to determine their own slaves.<br/>
 OPTIONS </p>
 <p> <code>mysqlrplshow</code> accepts the following command-line options: </p>
 <dl>
-<dd> &bull; &#8211;help </dd>
+<dd> &bull; --help </dd>
 <p> Display a help message and exit.</dl>
 <dl>
-<dd> &bull; &#8211;discover-slaves-login=&lt;slave-login&gt; </dd>
-<p> Supply the user and password in the form &lt;user&gt;[:&lt;passwd&gt;] or &lt;login-path&gt; for discovering slaves and relay slaves in the topology. For example, &#8211;discover=joe:secret will use &#8216;joe&#8217; as the user and &#8216;secret&#8217; as the password for each discovered slave.</dl>
+<dd> &bull; --discover-slaves-login=&lt;slave-login&gt; </dd>
+<p> Supply the user and password in the form &lt;user&gt;[:&lt;passwd&gt;] or &lt;login-path&gt; for discovering slaves and relay slaves in the topology. For example, --discover=joe:secret will use &#8216;joe&#8217; as the user and &#8216;secret&#8217; as the password for each discovered slave.</dl>
 <dl>
-<dd> &bull; &#8211;format=&lt;format&gt;, -f&lt;format&gt; </dd>
+<dd> &bull; --format=&lt;format&gt;, -f&lt;format&gt; </dd>
 <p> Specify the display format for column list output. Permitted format values are <code>grid</code>, <code>csv</code>, <code>tab</code>, and <code>vertical</code>. The default is <code>grid</code>. This option applies only if <code>--show-list</code> is given.</dl>
 <dl>
-<dd> &bull; &#8211;master=&lt;source&gt; </dd>
+<dd> &bull; --master=&lt;source&gt; </dd>
 <p> Connection information for the master server in the format: &lt;<i>user</i>&gt;[:&lt;<i>passwd</i>&gt;]@&lt;<i>host</i>&gt;[:&lt;<i>port</i>&gt;][:&lt;<i>socket</i>&gt;] or &lt;<i>login-path</i>&gt;[:&lt;<i>port</i>&gt;][:&lt;<i>socket</i>&gt;].</dl>
 <dl>
-<dd> &bull; &#8211;max-depth=&lt;N&gt; </dd>
+<dd> &bull; --max-depth=&lt;N&gt; </dd>
 <p> The maximum recursion depth. This option is valid only if <code>--recurse</code> is given.</dl>
 <dl>
-<dd> &bull; &#8211;num-retries=&lt;num_retries&gt;, -n&lt;num_retries&gt; </dd>
+<dd> &bull; --num-retries=&lt;num_retries&gt;, -n&lt;num_retries&gt; </dd>
 <p> The number of retries permitted for failed slave login attempts. This option is valid only if <code>--prompt</code> is given.</dl>
 <dl>
-<dd> &bull; &#8211;prompt, -p </dd>
+<dd> &bull; --prompt, -p </dd>
 <p> Prompt for the slave user and password if different from the master user and password. </p>
 <p> If you give this option, the utility sets <code>--num-retries</code> to 1 if that option is not set explicitly. This ensures at least one attempt to retry and prompt for the user name and password should a connection fail.</dl>
 <dl>
-<dd> &bull; &#8211;quiet, -q </dd>
+<dd> &bull; --quiet, -q </dd>
 <p> Turn off all messages for quiet execution. This option does not suppress errors or warnings.</dl>
 <dl>
-<dd> &bull; &#8211;recurse, -r </dd>
+<dd> &bull; --recurse, -r </dd>
 <p> Traverse the list of slaves to find additional master/slave connections. User this option to map a replication topology.</dl>
 <dl>
-<dd> &bull; &#8211;show-list, -l </dd>
+<dd> &bull; --show-list, -l </dd>
 <p> Display a column list of the topology.</dl>
 <dl>
-<dd> &bull; &#8211;verbose, -v </dd>
+<dd> &bull; --verbose, -v </dd>
 <p> Specify how much information to display. If this option is used, the IO thread status of each slave is also displayed. Use this option multiple times to increase the amount of information. For example, <code>-v</code> = verbose, <code>-vv</code> = more verbose, <code>-vvv</code> = debug. If you use -vvv, the output will contain the state of the IO and SQL threads for each slave.</dl>
 <dl>
-<dd> &bull; &#8211;version </dd>
+<dd> &bull; --version </dd>
 <p> Display version information and exit.</dl>
 <p>NOTES </p>
 <p> The login user must have the <code>REPLICATE SLAVE</code> and <code>REPLICATE CLIENT</code> privileges to successfully execute this utility. Specifically, the login user must have appropriate permissions to execute <code>SHOW SLAVE STATUS</code>, <code>SHOW MASTER STATUS</code>, and <code>SHOW SLAVE HOSTS</code>. </p>
 <p> For the <code>--format</code> option, the permitted values are not case sensitive. In addition, values may be specified as any unambiguous prefix of a valid value. For example, <code>--format=g</code> specifies the grid format. An error occurs if a prefix matches more than one valid value. </p>
 <p> Mixing IP and hostnames is not recommended. The replication-specific utilities will attempt to compare hostnames and IP addresses as aliases for checking slave connectivity to the master. However, if your installation does not support reverse name lookup, the comparison could fail. Without the ability to do a reverse name lookup, the replication utilities could report a false negative that the slave is (not) connected to the master. </p>
-<p> For example, if you setup replication using MASTER_HOST=ubuntu.net on the slave and later connect to the slave with mysqlrplcheck and have the master specified as &#8211;master=192.168.0.6 using the valid IP address for ubuntu.net, you must have the ability to do a reverse name lookup to compare the IP (192.168.0.6) and the hostname (ubuntu.net) to determine if they are the same machine. </p>
+<p> For example, if you setup replication using MASTER_HOST=ubuntu.net on the slave and later connect to the slave with mysqlrplcheck and have the master specified as --master=192.168.0.6 using the valid IP address for ubuntu.net, you must have the ability to do a reverse name lookup to compare the IP (192.168.0.6) and the hostname (ubuntu.net) to determine if they are the same machine. </p>
 <p> The path to the MySQL client tools should be included in the PATH environment variable in order to use the authentication mechanism with login-paths. This will allow the utility to use the my_print_defaults tools which is required to read the login-path values from the login configuration file (.mylogin.cnf).<br/>
 EXAMPLES </p>
 <p> To show the slaves for a master running on port 3311 on the local host, use the following command: </p>
 <dl>
 <dd>
-$ mysqlrplshow&#8211; master = root[at] localhost : 3311 &#8211;discover &#8211; slaves &#8211; login = root<br/>
+$ mysqlrplshow&#8211; master = root[at] localhost : 3311 --discover &#8211; slaves &#8211; login = root<br/>
 #master on localhost : &#8230; connected.<br/>
 #Finding slaves for master : localhost : 3311<br/>
 #Replication Topology Graph<br/>
@@ -118,7 +118,7 @@ $ mysqlrplshow&#8211; master = root[at] localhost : 3311 &#8211;discover &#8211;
 <p> To show additional information about the IO thread status (to confirm if the slaves are really connected to the master) use the option <code>--verbose</code>: </p>
 <dl>
 <dd>
-$ mysqlrplshow&#8211; master = root[at] localhost : 3311 &#8211;discover &#8211; slaves &#8211; login = root&#8211; verbose<br/>
+$ mysqlrplshow&#8211; master = root[at] localhost : 3311 --discover &#8211; slaves &#8211; login = root&#8211; verbose<br/>
 #master on localhost : &#8230; connected.<br/>
 #Finding slaves for master : localhost : 3311<br/>
 #Replication Topology Graph<br/>
@@ -129,7 +129,7 @@ $ mysqlrplshow&#8211; master = root[at] localhost : 3311 &#8211;discover &#8211;
 <p> To show the full replication topology of a master running on the local host, use the following command: </p>
 <dl>
 <dd>
-$ mysqlrplshow&#8211; master = root[at] localhost : 3311 &#8211;recurse&#8211; discover &#8211; slaves &#8211; login = root<br/>
+$ mysqlrplshow&#8211; master = root[at] localhost : 3311 --recurse&#8211; discover &#8211; slaves &#8211; login = root<br/>
 #master on localhost : &#8230; connected.<br/>
 #Finding slaves for master : localhost : 3311<br/>
 #Replication Topology Graph<br/>

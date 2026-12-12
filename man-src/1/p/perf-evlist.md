@@ -16,16 +16,16 @@ description: "perf-evlist – List the event names in a perf.data file"
 <h2>DESCRIPTION</h2>
 <p> This command displays the names of events sampled in a perf.data file.</p>
 <h2>OPTIONS</h2>
-<p> -i, &#8211;input=</p>
+<p> -i, --input=</p>
 <dl>
 <dd> Input file name. (default: perf.data unless stdin is a fifo)</dd></dl>
-<p> -F, &#8211;freq=</p>
+<p> -F, --freq=</p>
 <dl>
 <dd> Show just the sample frequency used for each event.</dd></dl>
-<p> -v, &#8211;verbose=</p>
+<p> -v, --verbose=</p>
 <dl>
 <dd> Show all fields.</dd></dl>
-<p> -g, &#8211;group</p>
+<p> -g, --group</p>
 <dl>
 <dd> Show event group information.</dd></dl>
 <h2>SEE ALSO</h2>

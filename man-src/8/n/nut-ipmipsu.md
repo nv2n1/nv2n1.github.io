@@ -22,7 +22,7 @@ description: "nut-ipmipsu – Driver for IPMI Power Supply Units (PSU)"
 <h2>Extra Arguments</h2>
 <p>This driver doesn&#8217;t support any optional settings.</p>
 <h2>Installation</h2>
-<p>This driver is not built by default. You can build it by using &quot;configure &#8211;with-ipmi=yes&quot;. </p>
+<p>This driver is not built by default. You can build it by using &quot;configure --with-ipmi=yes&quot;. </p>
 <p> You also need to give proper permissions on the local IPMI device file (/dev/ipmi0 for example) to allow the NUT user to access it. </p>
 <p> An udev rules file (nut-ipmipsu.rules) is provided and automatically installed on udev enabled system. This file is generally installed in /etc/udev/rules.d/ or /lib/udev/rules.d/ on newer systems, to address the permission settings problem. For more information, refer to nut/scripts/udev/README.</p>
 <h2>Instant Commands</h2>

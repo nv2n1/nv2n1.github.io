@@ -51,10 +51,10 @@ git check - ref - format[--normalize][--[no - ] allow - onelevel][--refspec - pa
 <p> &#8211;[no-]allow-onelevel</p>
 <dl>
 <dd> Controls whether one-level refnames are accepted (i.e., refnames that do not contain multiple <code>/</code>-separated components). The default is <code>--no-allow-onelevel</code>.</dd></dl>
-<p> &#8211;refspec-pattern</p>
+<p> --refspec-pattern</p>
 <dl>
 <dd> Interpret &lt;refname&gt; as a reference name pattern for a refspec (as used with remote repositories). If this option is enabled, &lt;refname&gt; is allowed to contain a single <code>*</code> in the refspec (e.g., <code>foo/bar*/baz</code> or <code>foo/bar*baz/</code> but not <code>foo/bar*/baz*</code>).</dd></dl>
-<p> &#8211;normalize</p>
+<p> --normalize</p>
 <dl>
 <dd> Normalize <i>refname</i> by removing any leading slash (<code>/</code>) characters and collapsing runs of adjacent slashes between name components into a single slash. If the normalized refname is valid then print it to standard output and exit with a status of 0, otherwise exit with a non-zero status. (<code>--print</code> is a deprecated way to spell <code>--normalize</code>.)</dd></dl>
 <h2>EXAMPLES</h2>

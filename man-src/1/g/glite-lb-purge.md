@@ -16,41 +16,41 @@ description: "glite-lb-purge – utility for removing inactive jobs from the L&B
 <p> <code>glite-lb-purge </code> may be run periodically in order to avoid database overflow, however the periodic purges are done by server itself, so check the configuration of the server first. </p>
 <h2>OPTIONS</h2>
 <dl>
-<dt>-m, &#8211;server <i>bkserver</i></dt>
+<dt>-m, --server <i>bkserver</i></dt>
 <dd> L&amp;B server machine name. If not specified, the environment variable EDG_WL_QUERY_SERVER is beeing checked. </dd>
-<dt>-a, &#8211;aborted NNN[smhd]</dt>
+<dt>-a, --aborted NNN[smhd]</dt>
 <dd> Purge ABORTED jobs older than NNN seconds/minutes/hours/days (only one number and one letter allowed). If the time is not specified, the default timeout is determined by the server. </dd>
-<dt>-c, &#8211;cleared NNN[smhd]</dt>
+<dt>-c, --cleared NNN[smhd]</dt>
 <dd> Purge CLEARED jobs older than given time. </dd>
-<dt>-n, &#8211;cancelled NNN[smhd]</dt>
+<dt>-n, --cancelled NNN[smhd]</dt>
 <dd> Purge CANCELLED jobs older than given time. </dd>
-<dt>-e, &#8211;done NNN[smhd]</dt>
+<dt>-e, --done NNN[smhd]</dt>
 <dd> Purge DONE jobs older than given time. </dd>
-<dt>-o, &#8211;other NNN[smhd]</dt>
+<dt>-o, --other NNN[smhd]</dt>
 <dd> Purge OTHER (i.e. job in other state than ABORTED, CLEARED or CANCELLED) jobs older than given time. </dd>
-<dt>-r, &#8211;dry-run</dt>
+<dt>-r, --dry-run</dt>
 <dd> Do not really purge. </dd>
-<dt>-j, &#8211;jobs <i>filename</i></dt>
+<dt>-j, --jobs <i>filename</i></dt>
 <dd> Input file with jobIds of jobs to purge. </dd>
-<dt>-l, &#8211;return-list</dt>
+<dt>-l, --return-list</dt>
 <dd> Return list of jobid matching the purge/dump criteria. </dd>
-<dt>-s, &#8211;server-dump</dt>
+<dt>-s, --server-dump</dt>
 <dd> Dump jobs at the server into a file (see bkserverd). </dd>
-<dt>-i, &#8211;client-dump</dt>
+<dt>-i, --client-dump</dt>
 <dd> Receive stream of dumped jobs (NOT implemented yet!). </dd>
-<dt>-h, &#8211;help</dt>
+<dt>-h, --help</dt>
 <dd> Display help. </dd>
-<dt>-v, &#8211;version</dt>
+<dt>-v, --version</dt>
 <dd> Display version. </dd>
-<dt>-d, &#8211;debug</dt>
+<dt>-d, --debug</dt>
 <dd> Print diagnostics on the <i>stderr</i>. </dd>
-<dt>-x, &#8211;proxy</dt>
+<dt>-x, --proxy</dt>
 <dd> Purge L&amp;B proxy. </dd>
-<dt>-X, &#8211;sock <i>path</i></dt>
+<dt>-X, --sock <i>path</i></dt>
 <dd> Purge L&amp;B proxy using given socket path. </dd>
-<dt>-t, &#8211;target-runtime NNN[smhd]</dt>
+<dt>-t, --target-runtime NNN[smhd]</dt>
 <dd> Throttle purge to the estimated target runtime. </dd>
-<dt>-b, &#8211;background N</dt>
+<dt>-b, --background N</dt>
 <dd> Purge on the background. Default 1 when throttled purging. </dd>
 </dl>
 <h2>FILES</h2>

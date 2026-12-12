@@ -13,7 +13,7 @@ description: "euca-modify-instance-attribute – Modify an attribute of an insta
 <p> euca-modify-instance-attribute (<code>-b</code> DEVICE=::(true|false) |</p>
 <dl>
 <dt><code>--disable-api-termination</code> {true,false} |</dt>
-<dd> <code>--ebs-optimized</code> {true,false} | <code>-g</code> GROUP | <code>--instance-initiated-shutdown-behavior</code> {stop,terminate} | <code>-t</code> INSTANCETYPE | <code>--kernel</code> IMAGE | <code>--ramdisk</code> IMAGE | <code>--source-dest-check</code> {true,false} | <code>--sriov</code> simple | <code>--user-data</code> DATA | <code>--user-data-file</code> FILE) [&#8211;show-empty-fields] [-U URL] [&#8211;region USER [at] REGION] [-I KEY_ID] [-S KEY] [&#8211;security-token TOKEN] [&#8211;debug] [&#8211;debugger] [&#8211;version] [-h] INSTANCE</dd></dl>
+<dd> <code>--ebs-optimized</code> {true,false} | <code>-g</code> GROUP | <code>--instance-initiated-shutdown-behavior</code> {stop,terminate} | <code>-t</code> INSTANCETYPE | <code>--kernel</code> IMAGE | <code>--ramdisk</code> IMAGE | <code>--source-dest-check</code> {true,false} | <code>--sriov</code> simple | <code>--user-data</code> DATA | <code>--user-data-file</code> FILE) [--show-empty-fields] [-U URL] [--region USER [at] REGION] [-I KEY_ID] [-S KEY] [--security-token TOKEN] [--debug] [--debugger] [--version] [-h] INSTANCE</dd></dl>
 <h2>DESCRIPTION</h2>
 <p> Modify an attribute of an instance</p>
 <h3>positional arguments:</h3>

@@ -18,13 +18,13 @@ description: "hp-logcapture – HPLIP logs capture Utility"
 <h2>USER INFO</h2>
 <dl>
 <dt>User name for which logs to be collected:</dt>
-<dd> &#8211;user=&lt;username&gt;</dd></dl>
+<dd> --user=&lt;username&gt;</dd></dl>
 <h2>OPTIONS</h2>
 <dl>
 <dt>This help information:</dt>
-<dd> -h or &#8211;help</dd>
+<dd> -h or --help</dd>
 <dt>Set the logging level:</dt>
-<dd> -l&lt;level&gt; or &#8211;logging=&lt;level&gt; &lt;level&gt;: none, info*, error, warn, debug (*default)</dd>
+<dd> -l&lt;level&gt; or --logging=&lt;level&gt; &lt;level&gt;: none, info*, error, warn, debug (*default)</dd>
 <dt>Run in debug mode:</dt>
 <dd> -g (same as option: -ldebug)</dd></dl>
 <h2>AUTHOR</h2>

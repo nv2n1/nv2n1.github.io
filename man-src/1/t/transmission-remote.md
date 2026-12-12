@@ -172,7 +172,7 @@ description: "transmission-remote – a remote control utility for transmission-
 <dt><code>-V --version</code></dt>
 <dd> Show version number and exit</dd>
 <dt><code>-w --download-dir </code><i>directory</i></dt>
-<dd> When used in conjunction with &#8211;add, set the new torrent&#8217;s download folder. Otherwise, set the default download folder.</dd>
+<dd> When used in conjunction with --add, set the new torrent&#8217;s download folder. Otherwise, set the default download folder.</dd>
 <dt><code>-x --pex</code></dt>
 <dd> Enable peer exchange (PEX).</dd>
 <dt><code>-X --no-pex</code></dt>

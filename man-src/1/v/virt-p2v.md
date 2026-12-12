@@ -236,7 +236,7 @@ description: "virt-p2v – Convert a physical machine to use KVM"
 <dt><code>p2v.post=COMMAND</code></dt>
 <dt><code>p2v.post=&quot;</code><code>COMMAND ARG &#8230;&quot;</code></dt>
 <dd> Select a post-conversion command to run if conversion is successful. This can be any command or script. If the command contains spaces, you must quote the whole command with double quotes. </dd>
-<p> <i>If</i> virt-p2v is running as root, <i>and</i> the command line was set from <i>/proc/cmdline</i> (not <i>&#8211;cmdline</i>), then the default is to run the <i><a href="/docs/linux/man/8-poweroff/">poweroff</a></i>(8) command. Otherwise the default is not to run any command.</p>
+<p> <i>If</i> virt-p2v is running as root, <i>and</i> the command line was set from <i>/proc/cmdline</i> (not <i>--cmdline</i>), then the default is to run the <i><a href="/docs/linux/man/8-poweroff/">poweroff</a></i>(8) command. Otherwise the default is not to run any command.</p>
 <dt><code>p2v.fail=COMMAND</code></dt>
 <dt><code>p2v.fail=&quot;</code><code>COMMAND ARG &#8230;&quot;</code></dt>
 <dd> Select a post-conversion command to run if conversion fails. Any command or script can be specified here. If the command contains spaces, you must quote the whole command with double quotes. The default is not to run any command.</dd>
@@ -283,7 +283,7 @@ description: "virt-p2v – Convert a physical machine to use KVM"
 </pre>
 <dt>4.</dt>
 <dd> SSH identity embedded in the virt-p2v ISO or disk image (like 2.), <i>and</i> use of secure PXE, PXE over separate physical network, or sneakernet to distribute virt-p2v to the physical machine.</dd></dl>
-<p> Both <i><a href="/docs/linux/man/1-virt-p2v-make-disk/">virt-p2v-make-disk</a></i>(1) and <i><a href="/docs/linux/man/1-virt-p2v-make-kickstart/">virt-p2v-make-kickstart</a></i>(1) have the same option <i>&#8211;inject-ssh-identity</i> for injecting the private key into the virt-p2v disk image / ISO.  See also the following manual sections: </p>
+<p> Both <i><a href="/docs/linux/man/1-virt-p2v-make-disk/">virt-p2v-make-disk</a></i>(1) and <i><a href="/docs/linux/man/1-virt-p2v-make-kickstart/">virt-p2v-make-kickstart</a></i>(1) have the same option <i>--inject-ssh-identity</i> for injecting the private key into the virt-p2v disk image / ISO.  See also the following manual sections: </p>
 <p> &#8220;ADDING AN SSH IDENTITY&#8221; in <i><a href="/docs/linux/man/1-virt-p2v-make-disk/">virt-p2v-make-disk</a></i>(1) </p>
 <p> &#8220;ADDING AN SSH IDENTITY&#8221; in <i><a href="/docs/linux/man/1-virt-p2v-make-kickstart/">virt-p2v-make-kickstart</a></i>(1)</p>
 <h2>OPTIONS</h2>

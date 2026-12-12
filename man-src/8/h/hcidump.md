@@ -19,21 +19,21 @@ description: "hcidump – Parse HCI data"
 <dd>Prints usage info and exits</dd>
 <dt><code>-i</code><i> &lt;hciX&gt;</i></dt>
 <dd>Data is read from <i>hciX</i>, which must be the name of an installed Bluetooth device. If not specified, and if <code>-r</code> option is not set, data is read from the first available Bluetooth device.</dd>
-<dt><code>-l</code><i> &lt;len&gt;</i>, &#8211;snap-len=<i>&lt;len&gt;</i></dt>
+<dt><code>-l</code><i> &lt;len&gt;</i>, --snap-len=<i>&lt;len&gt;</i></dt>
 <dd>Sets max length of processed packets to <i>len</i>.</dd>
-<dt><code>-p</code><i> &lt;psm&gt;</i>, &#8211;psm=<i>&lt;psm&gt;</i></dt>
+<dt><code>-p</code><i> &lt;psm&gt;</i>, --psm=<i>&lt;psm&gt;</i></dt>
 <dd>Sets default Protocol Service Multiplexer to <i>psm</i>.</dd>
-<dt><code>-m</code><i> &lt;compid&gt;</i>, &#8211;manufacturer=<i>&lt;compid&gt;</i></dt>
+<dt><code>-m</code><i> &lt;compid&gt;</i>, --manufacturer=<i>&lt;compid&gt;</i></dt>
 <dd>Sets default company id for manufacturer to <i>compid</i>.</dd>
-<dt><code>-w</code><i> &lt;file&gt;</i>, &#8211;save-dump=<i>&lt;file&gt;</i></dt>
+<dt><code>-w</code><i> &lt;file&gt;</i>, --save-dump=<i>&lt;file&gt;</i></dt>
 <dd>Parse output is not printed to screen, instead data read from device is saved in file <i>file</i>. The saved dump file can be subsequently parsed with option <code>-r</code>.</dd>
-<dt><code>-r</code><i> &lt;file&gt;</i>, &#8211;read-dump=<i>&lt;file&gt;</i></dt>
+<dt><code>-r</code><i> &lt;file&gt;</i>, --read-dump=<i>&lt;file&gt;</i></dt>
 <dd>Data is not read from a Bluetooth device, but from file <i>file</i>. <i>file</i> is created with option <code>-w</code>.</dd>
-<dt><code>-s</code><i> &lt;host&gt;</i>, &#8211;send-dump=<i>&lt;host&gt;</i></dt>
+<dt><code>-s</code><i> &lt;host&gt;</i>, --send-dump=<i>&lt;host&gt;</i></dt>
 <dd>Parse output is not printed to screen, instead data read from device is sent to host <i>host</i>.</dd>
-<dt><code>-n</code><i> &lt;host&gt;</i>, &#8211;recv-dump=<i>&lt;host&gt;</i></dt>
+<dt><code>-n</code><i> &lt;host&gt;</i>, --recv-dump=<i>&lt;host&gt;</i></dt>
 <dd>Data is not read from a Bluetooth device, but from host <i>host</i>.</dd>
-<dt><code>-d</code><i> &lt;host&gt;</i>, &#8211;wait-dump=<i>&lt;host&gt;</i></dt>
+<dt><code>-d</code><i> &lt;host&gt;</i>, --wait-dump=<i>&lt;host&gt;</i></dt>
 <dd>Data is read from a Bluetooth device, but then send to <i>host</i> for processing. No data is read if no host is connected.</dd>
 <dt><code>-t</code>, <code>--timestamp</code></dt>
 <dd>Prepend a time stamp to every packet.</dd>

@@ -12,17 +12,17 @@ description: "bt-device – a bluetooth device manager"
 <h2>SYNOPSIS</h2>
 <p> bt-device [OPTION&#8230;] </p>
 <p> Help Options:<br/>
-&nbsp;&nbsp;-h, &#8211;help </p>
+&nbsp;&nbsp;-h, --help </p>
 <p> Application Options:<br/>
-&nbsp;&nbsp;-a, &#8211;adapter=&lt;name|mac&gt;<br/>
-&nbsp;&nbsp;-l, &#8211;list<br/>
-&nbsp;&nbsp;-c, &#8211;connect=&lt;mac&gt;<br/>
-&nbsp;&nbsp;-d, &#8211;disconnect=&lt;name|mac&gt;<br/>
-&nbsp;&nbsp;-r, &#8211;remove=&lt;name|mac&gt;<br/>
-&nbsp;&nbsp;-i, &#8211;info=&lt;name|mac&gt;<br/>
-&nbsp;&nbsp;-s, &#8211;services&nbsp;&lt;name|mac&gt;&nbsp;[&lt;pattern&gt;]<br/>
+&nbsp;&nbsp;-a, --adapter=&lt;name|mac&gt;<br/>
+&nbsp;&nbsp;-l, --list<br/>
+&nbsp;&nbsp;-c, --connect=&lt;mac&gt;<br/>
+&nbsp;&nbsp;-d, --disconnect=&lt;name|mac&gt;<br/>
+&nbsp;&nbsp;-r, --remove=&lt;name|mac&gt;<br/>
+&nbsp;&nbsp;-i, --info=&lt;name|mac&gt;<br/>
+&nbsp;&nbsp;-s, --services&nbsp;&lt;name|mac&gt;&nbsp;[&lt;pattern&gt;]<br/>
 &nbsp;&nbsp;&#8211;set&nbsp;&lt;name|mac&gt;&nbsp;&lt;property&gt;&nbsp;&lt;value&gt;<br/>
-&nbsp;&nbsp;-v, &#8211;verbose</p>
+&nbsp;&nbsp;-v, --verbose</p>
 <h2>DESCRIPTION</h2>
 <p> This utility is used to manage Bluetooth devices. You can list added devices, connect to a new device, disconnect device, remove added device, show info about device, discover remote device services or change device properties.</p>
 <h2>OPTIONS</h2>

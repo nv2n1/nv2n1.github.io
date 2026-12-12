@@ -13,7 +13,7 @@ description: "mono-shlib-cop – Shared Library Usage Checker"
 <p> <code>mono-shlib-cop</code> [OPTIONS]* [ASSEMBLY-FILE-NAME]*</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><i>-p, &#8211;prefixes=PREFIX</i></dt>
+<dt><i>-p, --prefixes=PREFIX</i></dt>
 <dd> Mono installation prefixes. This is to find $prefix/etc/mono/config. The default is based upon the location of mscorlib.dll, and is normally correct.</dd></dl>
 <h2>DESCRIPTION</h2>
 <p> <i>mono-shlib-cop </i> is a tool that inspects a managed assembly looking for erroneous or suspecious usage of shared libraries. </p>

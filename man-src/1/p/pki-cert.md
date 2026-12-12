@@ -128,11 +128,11 @@ pki[CLI options]&lt;subsystem&gt; - cert pki[CLI options]&lt;subsystem&gt; - cer
 <p> Depending on the profile, the command may require authentication (see the profile configuration file). The CLI currently supports client certificate authentication and directory-based authentication. </p>
 <p> Also depending on the profile, an agent may need to review and approve the request by running the following command: </p>
 <p> <code>pki &lt;agent authentication&gt; ca-cert-request-review &lt;request ID&gt; --file &lt;file to store the certificate request&gt;</code> </p>
-<p> The &#8211;file &lt;filename&gt; and &#8211;action &lt;action&gt; options are mutually exclusive (i. e. &#8211; only one or the other may be specified during command invocation). </p>
-<p> If the &#8211;file &lt;filename&gt; option is specified, the certificate request, as well as the defaults and constraints of the enrollment profile, will be retrieved and stored in the output file provided by the &#8211;file option. The agent can examine the file and override any values if necessary. To process the request, enter the appropriate action when prompted: </p>
+<p> The --file &lt;filename&gt; and --action &lt;action&gt; options are mutually exclusive (i. e. &#8211; only one or the other may be specified during command invocation). </p>
+<p> If the --file &lt;filename&gt; option is specified, the certificate request, as well as the defaults and constraints of the enrollment profile, will be retrieved and stored in the output file provided by the --file option. The agent can examine the file and override any values if necessary. To process the request, enter the appropriate action when prompted: </p>
 <p> <code>Action (approve/reject/cancel/update/validate/assign/unassign):</code> </p>
 <p> The request in the file will be read in, and the specified action will be applied against it. </p>
-<p> Alternatively, when no changes to the request are necessary, the agent can process the request in a single step using the &#8211;action &lt;action&gt; option with the following command: </p>
+<p> Alternatively, when no changes to the request are necessary, the agent can process the request in a single step using the --action &lt;action&gt; option with the following command: </p>
 <p> <code>pki &lt;agent authentication&gt; ca-cert-request-review &lt;request ID&gt; --action &lt;action&gt;</code> </p>
 <h2>AUTHORS</h2>
 <p> Ade Lee &lt;alee [at] redhat.com&gt;, Endi Dewata &lt;edewata [at] redhat.com&gt;, and Matthew Harmsen &lt;mharmsen [at] redhat.com&gt;. </p>

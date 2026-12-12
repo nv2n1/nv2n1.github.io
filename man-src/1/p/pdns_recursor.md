@@ -17,7 +17,7 @@ description: "pdns_recursor – high-performance, simple and secure recursing na
 <p> This manpage lists the core set of features needed to get the PowerDNS recursor working, for full and up to date details head to <a rel="nofollow" href="http://doc.powerdns.com/built-in-recursor.html">http://doc.powerdns.com/built-in-recursor.html</a></p>
 <h2>EXAMPLES</h2>
 <p> To listen on 192.0.2.53 and allow the 192.0.2.0/24 subnet to recurse, and run as a daemon, execute: </p>
-<p> #&nbsp;pdns_recursor &#8211;local-address=192.0.2.53 &#8211;allow-from=192.0.2.0/24 &#8211;daemon </p>
+<p> #&nbsp;pdns_recursor --local-address=192.0.2.53 --allow-from=192.0.2.0/24 --daemon </p>
 <p> To stop the recursor by hand, run: </p>
 <p> #&nbsp;rec_control quit </p>
 <p> However, the recommended way of starting and stopping the recursor is to use the init.d script provided.</p>
@@ -77,7 +77,7 @@ description: "pdns_recursor – high-performance, simple and secure recursing na
 <dl>
 </dl>
 <dt><code>--forward-zones-file=</code>FILENAME</dt>
-<dd> Similar to &#8211;forward-zones, but read the options from FILENAME. FILENAME should contain one zone per line, like: ds9a.nl=213.244.168.210.</dd>
+<dd> Similar to --forward-zones, but read the options from FILENAME. FILENAME should contain one zone per line, like: ds9a.nl=213.244.168.210.</dd>
 <dl>
 </dl>
 <dt><code>--help</code></dt>

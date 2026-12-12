@@ -11,20 +11,20 @@ description: "ipsec_spigrp – group/ungroup IPSEC Security Associations"
 <h2>Synopsis</h2>
 <dl>
 <dt> <code>ipsec</code> <i>spigrp</i></dt>
-<dd><i>ipsecspigrp</i> [&#8211;label&nbsp;<i>label</i>] <i>af1dst1spi1proto1</i> [<i>af2dst2spi2proto2</i>&nbsp;[<i>af3dst3spi3proto3</i>&nbsp;[<i>af4dst4spi4proto4</i>]]]</dd>
-<dd><i>ipsecspigrp</i> [&#8211;label&nbsp;<i>label</i>] &#8211;said <i>SA1</i> [<i>SA2</i>&nbsp;[<i>SA3</i>&nbsp;[<i>SA4</i>]]]</dd>
-<dd><i>ipsecspigrp</i> &#8211;help</dd>
-<dd><i>ipsecspigrp</i> &#8211;version</dd>
+<dd><i>ipsecspigrp</i> [--label&nbsp;<i>label</i>] <i>af1dst1spi1proto1</i> [<i>af2dst2spi2proto2</i>&nbsp;[<i>af3dst3spi3proto3</i>&nbsp;[<i>af4dst4spi4proto4</i>]]]</dd>
+<dd><i>ipsecspigrp</i> [--label&nbsp;<i>label</i>] --said <i>SA1</i> [<i>SA2</i>&nbsp;[<i>SA3</i>&nbsp;[<i>SA4</i>]]]</dd>
+<dd><i>ipsecspigrp</i> --help</dd>
+<dd><i>ipsecspigrp</i> --version</dd>
 <dd>
 <h2>Obsolete</h2>
 </dd><dd>Note that spi is only supported on the classic KLIPS stack. It is not supported on any other stack and will be completely removed in future versions. A replacement command still needs to be designed</dd>
 <h2>Description</h2>
 <p><i>Spigrp</i> groups IPSEC Security Associations (SAs) together or ungroups previously grouped SAs. An entry in the IPSEC extended routing table can only point (via a destination address, a Security Parameters Index (SPI) and a protocol identifier) to one SA. If more than one transform must be applied to a given type of packet, this can be accomplished by setting up several SAs with the same destination address but potentially different SPIs and protocols, and grouping them with <i>spigrp</i>. </p>
 <p> The SAs to be grouped, specified by destination address (DNS name lookup, IPv4 dotted quad or IPv6 coloned hex), SPI (&#8216;0x&#8217;-prefixed hexadecimal number) and protocol (&quot;ah&quot;, &quot;esp&quot;, &quot;comp&quot; or &quot;tun&quot;), are listed from the inside transform to the outside; in other words, the transforms are applied in the order of the command line and removed in the reverse order. The resulting SA group is referred to by its first SA (by <i>af1</i>, <i>dst1</i>, <i>spi1</i> and <i>proto1</i>). </p>
-<p> The &#8211;said option indicates that the SA IDs are to be specified as one argument each, in the format &lt;proto&gt;&lt;af&gt;&lt;spi&gt;@&lt;dest&gt;. The SA IDs must all be specified as separate parameters without the &#8211;said option or all as monolithic parameters after the &#8211;said option. </p>
+<p> The --said option indicates that the SA IDs are to be specified as one argument each, in the format &lt;proto&gt;&lt;af&gt;&lt;spi&gt;@&lt;dest&gt;. The SA IDs must all be specified as separate parameters without the --said option or all as monolithic parameters after the --said option. </p>
 <p> The SAs must already exist and must not already be part of a group. </p>
 <p> If <i>spigrp</i> is invoked with only one SA specification, it ungroups the previously-grouped set of SAs containing the SA specified. </p>
-<p> The &#8211;label option identifies all responses from that command invocation with a user-supplied label, provided as an argument to the label option. This can be helpful for debugging one invocation of the command out of a large number. </p>
+<p> The --label option identifies all responses from that command invocation with a user-supplied label, provided as an argument to the label option. This can be helpful for debugging one invocation of the command out of a large number. </p>
 <p> The command form with no additional arguments lists the contents of /proc/net/ipsec_spigrp. The format of /proc/net/ipsec_spigrp is discussed in <a href="/docs/linux/man/5-ipsec_spigrp/">ipsec_spigrp</a>(5).</p>
 <h2>Examples</h2>
 <p><code>ipsec spigrp inet gw2 0x113 tun inet gw2 0x115 esp inet gw2 0x116 ah</code></p>

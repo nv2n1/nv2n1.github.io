@@ -16,17 +16,17 @@ description: "glite-lb-statistics – tool for converting L&B job dump to Job Hi
 <p> The dump file should be a dump for a single job only. Typically, the <code><a href="/docs/linux/man/1-glite-lb-dump_exporter/">glite-lb-dump_exporter</a></code>(1) utility is used to convert L&amp;B server dumps for further processing by <code><a href="/docs/linux/man/1-glite-lb-statistics/">glite-lb-statistics</a></code>(1). </p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-1</code>, &#8211;versionone</dt>
+<dt><code>-1</code>, --versionone</dt>
 <dd> Use version 1 of the attributes (it is obsolete now). </dd>
 <dt><code>-f</code>, file <i>FILE</i></dt>
 <dd> A dump file to process. </dd>
-<dt><code>-h</code>, &#8211;help</dt>
+<dt><code>-h</code>, --help</dt>
 <dd> Display help and exit. </dd>
-<dt><code>-o</code>, &#8211;outfile <i>FILE</i></dt>
+<dt><code>-o</code>, --outfile <i>FILE</i></dt>
 <dd> Output filename. </dd>
-<dt><code>-V</code>, &#8211;version</dt>
+<dt><code>-V</code>, --version</dt>
 <dd> Output version information and exit. </dd>
-<dt><code>-v</code>, &#8211;verbose</dt>
+<dt><code>-v</code>, --verbose</dt>
 <dd> Print extensive debug output to stderr. </dd>
 </dl>
 <h2>BUGS</h2>

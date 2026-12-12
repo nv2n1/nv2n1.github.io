@@ -469,13 +469,13 @@ description: "gpg2 – OpenPGP encryption and signing tool"
 <dt><code>keyserver-URL</code></dt>
 <dd> In addition, a keyserver URL as used in the <code>--keyserver</code> option may be used here to query that particular keyserver. </dd>
 <dt><code>local</code></dt>
-<dd> Locate the key using the local keyrings. This mechanism allows to select the order a local key lookup is done. Thus using &#8216;&#8211;auto-key-locate local&#8217; is identical to <code>--no-auto-key-locate</code>. </dd>
+<dd> Locate the key using the local keyrings. This mechanism allows to select the order a local key lookup is done. Thus using &#8216;--auto-key-locate local&#8217; is identical to <code>--no-auto-key-locate</code>. </dd>
 <dt><code>nodefault</code></dt>
 <dd> This flag disables the standard local key lookup, done before any of the mechanisms defined by the <code>--auto-key-locate</code> are tried. The position of this mechanism in the list does not matter. It is not required if <code>local</code> is also used. </dd>
 </dl>
 </dl>
 <dt><code>--keyid-format short|0xshort|long|0xlong</code></dt>
-<dd> Select how to display key IDs. &quot;short&quot; is the traditional 8-character key ID. &quot;long&quot; is the more accurate (but less convenient) 16-character key ID. Add an &quot;0x&quot; to either to include an &quot;0x&quot; at the beginning of the key ID, as in 0x99242560. Note that this option is ignored if the option &#8211;with-colons is used. </dd>
+<dd> Select how to display key IDs. &quot;short&quot; is the traditional 8-character key ID. &quot;long&quot; is the more accurate (but less convenient) 16-character key ID. Add an &quot;0x&quot; to either to include an &quot;0x&quot; at the beginning of the key ID, as in 0x99242560. Note that this option is ignored if the option --with-colons is used. </dd>
 <dt><code>--keyserver name</code></dt>
 <dd> Use <code>name</code> as your keyserver. This is the server that <code>--recv-keys</code>, <code>--send-keys</code>, and <code>--search-keys</code> will communicate with to receive keys from, send keys to, and search for keys on. The format of the <code>name</code> is a URI: `scheme:[//]keyservername[:port]&#8217; The scheme is the type of keyserver: &quot;hkp&quot; for the HTTP (or compatible) keyservers, &quot;ldap&quot; for the LDAP keyservers, or &quot;mailto&quot; for the Graff email keyserver. Note that your particular installation of GnuPG may have other keyserver types available as well. Keyserver schemes are case-insensitive. After the keyserver name, optional keyserver configuration options may be provided. These are the same as the global <code>--keyserver-options</code> from below, but apply only to this particular keyserver. </dd>
 <p> Most keyservers synchronize with each other, so there is generally no need to send keys to more than one server. The keyserver <code><a href="hkp://keys.gnupg.net">hkp://keys.gnupg.net</a></code> uses round robin DNS to give a different keyserver each time you use it. </p>
@@ -681,7 +681,7 @@ description: "gpg2 – OpenPGP encryption and signing tool"
 <dt><code>--s2k-digest-algo name</code></dt>
 <dd> Use <code>name</code> as the digest algorithm used to mangle the passphrases. The default algorithm is SHA-1. </dd>
 <dt><code>--s2k-mode n</code></dt>
-<dd> Selects how passphrases are mangled. If <code>n</code> is 0 a plain passphrase (which is not recommended) will be used, a 1 adds a salt to the passphrase and a 3 (the default) iterates the whole process a number of times (see &#8211;s2k-count). Unless <code>--rfc1991</code> is used, this mode is also used for conventional encryption. </dd>
+<dd> Selects how passphrases are mangled. If <code>n</code> is 0 a plain passphrase (which is not recommended) will be used, a 1 adds a salt to the passphrase and a 3 (the default) iterates the whole process a number of times (see --s2k-count). Unless <code>--rfc1991</code> is used, this mode is also used for conventional encryption. </dd>
 <dt><code>--s2k-count n</code></dt>
 <dd> Specify how many times the passphrase mangling is repeated. This value may range between 1024 and 65011712 inclusive. The default is inquired from gpg-agent. Note that not all values in the 1024-65011712 range are legal and if an illegal value is selected, GnuPG will round up to the nearest legal value. This option is only meaningful if <code>--s2k-mode</code> is 3. </dd>
 </dl>
@@ -703,7 +703,7 @@ description: "gpg2 – OpenPGP encryption and signing tool"
 <dd> Set up all options to be as PGP 2.x compliant as possible, and warn if an action is taken (e.g. encrypting to a non-RSA key) that will create a message that PGP 2.x will not be able to handle. Note that `PGP 2.x&#8217; here means `MIT PGP 2.6.2&#8242;. There are other versions of PGP 2.x available, but the MIT release is a good common baseline. </dd>
 <p> This option implies <code>--rfc1991 --disable-mdc --no-force-v4-certs --escape-from-lines --force-v3-sigs --cipher-algo IDEA --digest-algo MD5 --compress-algo ZIP</code>. It also disables <code>--textmode</code> when encrypting. </p>
 <dt><code>--pgp6</code></dt>
-<dd> Set up all options to be as PGP 6 compliant as possible. This restricts you to the ciphers IDEA (if the IDEA plugin is installed), 3DES, and CAST5, the hashes MD5, SHA1 and RIPEMD160, and the compression algorithms none and ZIP. This also disables &#8211;throw-keyids, and making signatures with signing subkeys as PGP 6 does not understand signatures made by signing subkeys. </dd>
+<dd> Set up all options to be as PGP 6 compliant as possible. This restricts you to the ciphers IDEA (if the IDEA plugin is installed), 3DES, and CAST5, the hashes MD5, SHA1 and RIPEMD160, and the compression algorithms none and ZIP. This also disables --throw-keyids, and making signatures with signing subkeys as PGP 6 does not understand signatures made by signing subkeys. </dd>
 <p> This option implies <code>--disable-mdc --escape-from-lines --force-v3-sigs</code>. </p>
 <dt><code>--pgp7</code></dt>
 <dd> Set up all options to be as PGP 7 compliant as possible. This is identical to <code>--pgp6</code> except that MDCs are not disabled, and the list of allowable ciphers is expanded to add AES128, AES192, AES256, and TWOFISH. </dd>
@@ -990,7 +990,7 @@ description: "gpg2 – OpenPGP encryption and signing tool"
 </pre>
 </dd></dl>
 <dt><code>By exact match on the subject&#8217;s DN.</code></dt>
-<dd> This is indicated by a leading slash, directly followed by the RFC-2253 encoded DN of the subject. Note that you can&#8217;t use the string printed by &quot;gpgsm &#8211;list-keys&quot; because that one as been reordered and modified for better readability; use &#8211;with-colons to print the raw (but standard escaped) RFC-2253 string </dd>
+<dd> This is indicated by a leading slash, directly followed by the RFC-2253 encoded DN of the subject. Note that you can&#8217;t use the string printed by &quot;gpgsm --list-keys&quot; because that one as been reordered and modified for better readability; use --with-colons to print the raw (but standard escaped) RFC-2253 string </dd>
 <dl>
 <dd>
 <pre>
@@ -1034,12 +1034,12 @@ Heine
 <p> Using the RFC-2253 format of DNs has the drawback that it is not possible to map them back to the original encoding, however we don&#8217;t have to do this because our key database stores this encoding as meta data. </p>
 </dl>
 <h2>FILES</h2>
-<p> There are a few configuration files to control certain aspects of <code>gpg2</code>&#8216;s operation. Unless noted, they are expected in the current home directory (see: [option &#8211;homedir]). </p>
+<p> There are a few configuration files to control certain aspects of <code>gpg2</code>&#8216;s operation. Unless noted, they are expected in the current home directory (see: [option --homedir]). </p>
 <dl>
 <dt><code>gpg.conf</code></dt>
-<dd> This is the standard configuration file read by <code>gpg2</code> on startup. It may contain any valid long option; the leading two dashes may not be entered and the option may not be abbreviated. This default name may be changed on the command line (see: [gpg-option &#8211;options]). You should backup this file. </dd>
+<dd> This is the standard configuration file read by <code>gpg2</code> on startup. It may contain any valid long option; the leading two dashes may not be entered and the option may not be abbreviated. This default name may be changed on the command line (see: [gpg-option --options]). You should backup this file. </dd>
 <p> Note that on larger installations, it is useful to put predefined files into the directory &#8216;<i>/etc/skel/.gnupg/</i>&#8216; so that newly created users start up with a working configuration. For existing users the a small helper script is provided to create these files (see: [addgnupghome]). </p>
-<p> For internal purposes <code>gpg2</code> creates and maintains a few other files; They all live in in the current home directory (see: [option &#8211;homedir]). Only the <code>gpg2</code> may modify these files. </p>
+<p> For internal purposes <code>gpg2</code> creates and maintains a few other files; They all live in in the current home directory (see: [option --homedir]). Only the <code>gpg2</code> may modify these files. </p>
 <dt><code>~/.gnupg/secring.gpg</code></dt>
 <dd> The secret keyring. You should backup this file. </dd>
 <dt><code>~/.gnupg/secring.gpg.lock</code></dt>
@@ -1049,7 +1049,7 @@ Heine
 <dt><code>~/.gnupg/pubring.gpg.lock</code></dt>
 <dd> The lock file for the public keyring. </dd>
 <dt><code>~/.gnupg/trustdb.gpg</code></dt>
-<dd> The trust database. There is no need to backup this file; it is better to backup the ownertrust values (see: [option &#8211;export-ownertrust]). </dd>
+<dd> The trust database. There is no need to backup this file; it is better to backup the ownertrust values (see: [option --export-ownertrust]). </dd>
 <dt><code>~/.gnupg/trustdb.gpg.lock</code></dt>
 <dd> The lock file for the trust database. </dd>
 <dt><code>~/.gnupg/random_seed</code></dt>

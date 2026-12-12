@@ -36,7 +36,7 @@ description: "dhcrelay – Dynamic Host Configuration Protocol Relay Agent"
 <dd>Quiet mode. Prevents dhcrelay6 from printing its network configuration on startup.</dd>
 <dt>-pf pid-file</dt>
 <dd>Path to alternate pid file.</dd>
-<dt>&#8211;no-pid</dt>
+<dt>--no-pid</dt>
 <dd>Option to disable writing pid files. By default the program will write a pid file.</dd></dl>
 <p> <i>Options available in DHCPv4 mode only:</i></p>
 <dl>

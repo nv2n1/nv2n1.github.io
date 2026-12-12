@@ -12,7 +12,7 @@ description: "trust – Tool for operating on the trust policy store"
 <h2>SYNOPSIS</h2>
 <dl>
 <dt> <code>trust list</code></dt>
-<dt> <code>trust extract</code> &#8211;filter=&lt;what&gt; &#8211;format=&lt;type&gt; /path/to/destination <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt></dt>
+<dt> <code>trust extract</code> --filter=&lt;what&gt; --format=&lt;type&gt; /path/to/destination <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt></dt>
 <dt> <code>trust anchor</code> /path/to/certificate.crt <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt></dt>
 <dt> <code>trust dump</code></dt></dl>
 <h2>DESCRIPTION</h2>

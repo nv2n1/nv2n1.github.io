@@ -102,7 +102,7 @@ description: "tcdecode – read multimedia streams from medium, decode to raw fo
 <dt><code>-s</code> <i>c,f,r</i></dt>
 <dd> audio gain for AC3 downmixing [1.0,1.0,1.0] </dd>
 <dt><code>-Y</code></dt>
-<dd> decoded Digital Video (raw) YUV frame is in YUY2 (packet) format using libdv. Downsample frame to YV12. PAL users should compile libdv with &#8211;with-pal-yuv=YV12 to avoid this option [off] </dd>
+<dd> decoded Digital Video (raw) YUV frame is in YUY2 (packet) format using libdv. Downsample frame to YV12. PAL users should compile libdv with --with-pal-yuv=YV12 to avoid this option [off] </dd>
 <dt><code>-A</code> <i>flag</i></dt>
 <dd> audio flag for AC3/A52 decoder [none]. This flag determines the down-mixing configuration. Valid choices for <i>flag</i> are determined by the following bits set: </dd>
 <dl>

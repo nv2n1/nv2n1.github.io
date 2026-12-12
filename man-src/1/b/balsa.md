@@ -50,9 +50,9 @@ description: "Balsa – the GNOME email client."
 <dl>
 </dl>
 <p> Some of these options work (and thus should be in this man page)<br/>
-&nbsp;&nbsp;for example &#8211;display ,<br/>
+&nbsp;&nbsp;for example --display ,<br/>
 &nbsp;&nbsp;others may not &#8211;<br/>
-&nbsp;&nbsp;for example &#8211;disable-crash-dialog which is provided by GNOME GUI Library.</p>
+&nbsp;&nbsp;for example --disable-crash-dialog which is provided by GNOME GUI Library.</p>
 <dl>
 </dl>
 <p> <code>--version</code></p>

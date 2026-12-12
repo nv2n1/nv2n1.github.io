@@ -19,7 +19,7 @@ description: "ntlm_auth – tool to allow external access to Winbind's NTLM auth
 <p> The <code><a href="/docs/linux/man/8-winbindd/">winbindd</a></code>(8) daemon must be operational for many of these commands to function. </p>
 <p> Some of these commands also require access to the directory winbindd_privileged in $LOCKDIR. This should be done either by running this command as root or providing group access to the winbindd_privileged directory. For security reasons, this directory should not be world-accessable.</p>
 <h2>OPTIONS</h2>
-<p> &#8211;helper-protocol=PROTO</p>
+<p> --helper-protocol=PROTO</p>
 <dl>
 <dd> Operate as a stdio-based helper. Valid helper protocols are: </dd>
 <p> squid-2.4-basic</p>
@@ -122,60 +122,60 @@ description: "ntlm_auth – tool to allow external access to Winbind's NTLM auth
  Implementers should take care to base64 encode any data (such as usernames/passwords) that may contain malicous user data, such as a newline. They may also need to decode strings from the helper, which likewise may have been base64 encoded. </dd>
 </dl>
 </dl>
-<p> &#8211;username=USERNAME</p>
+<p> --username=USERNAME</p>
 <dl>
 <dd> Specify username of user to authenticate</dd></dl>
-<p> &#8211;domain=DOMAIN</p>
+<p> --domain=DOMAIN</p>
 <dl>
 <dd> Specify domain of user to authenticate</dd></dl>
-<p> &#8211;workstation=WORKSTATION</p>
+<p> --workstation=WORKSTATION</p>
 <dl>
 <dd> Specify the workstation the user authenticated from</dd></dl>
-<p> &#8211;challenge=STRING</p>
+<p> --challenge=STRING</p>
 <dl>
 <dd> NTLM challenge (in HEXADECIMAL)</dd></dl>
-<p> &#8211;lm-response=RESPONSE</p>
+<p> --lm-response=RESPONSE</p>
 <dl>
 <dd> LM Response to the challenge (in HEXADECIMAL)</dd></dl>
-<p> &#8211;nt-response=RESPONSE</p>
+<p> --nt-response=RESPONSE</p>
 <dl>
 <dd> NT or NTLMv2 Response to the challenge (in HEXADECIMAL)</dd></dl>
-<p> &#8211;password=PASSWORD</p>
+<p> --password=PASSWORD</p>
 <dl>
 <dd> User&#8217;s plaintext password </dd>
 <p> If not specified on the command line, this is prompted for when required. </p>
 <p> For the NTLMSSP based server roles, this parameter specifies the expected password, allowing testing without winbindd operational.</dl>
-<p> &#8211;request-lm-key</p>
+<p> --request-lm-key</p>
 <dl>
 <dd> Retrieve LM session key</dd></dl>
-<p> &#8211;request-nt-key</p>
+<p> --request-nt-key</p>
 <dl>
 <dd> Request NT key</dd></dl>
-<p> &#8211;diagnostics</p>
+<p> --diagnostics</p>
 <dl>
-<dd> Perform Diagnostics on the authentication chain. Uses the password from &#8211;password or prompts for one.</dd></dl>
-<p> &#8211;require-membership-of={SID|Name}</p>
+<dd> Perform Diagnostics on the authentication chain. Uses the password from --password or prompts for one.</dd></dl>
+<p> --require-membership-of={SID|Name}</p>
 <dl>
 <dd> Require that a user be a member of specified group (either name or SID) for authentication to succeed.</dd></dl>
-<p> &#8211;pam-winbind-conf=FILENAME</p>
+<p> --pam-winbind-conf=FILENAME</p>
 <dl>
 <dd> Define the path to the pam_winbind.conf file.</dd></dl>
-<p> &#8211;target-hostname=HOSTNAME</p>
+<p> --target-hostname=HOSTNAME</p>
 <dl>
 <dd> Define the target hostname.</dd></dl>
-<p> &#8211;target-service=SERVICE</p>
+<p> --target-service=SERVICE</p>
 <dl>
 <dd> Define the target service.</dd></dl>
-<p> &#8211;use-cached-creds</p>
+<p> --use-cached-creds</p>
 <dl>
 <dd> Whether to use credentials cached by winbindd.</dd></dl>
-<p> &#8211;allow-mschapv2</p>
+<p> --allow-mschapv2</p>
 <dl>
 <dd> Explicitly allow MSCHAPv2.</dd></dl>
-<p> &#8211;offline-logon</p>
+<p> --offline-logon</p>
 <dl>
 <dd> Allow offline logons for plain text auth.</dd></dl>
-<p> &#8211;configfile=&lt;configuration file&gt;</p>
+<p> --configfile=&lt;configuration file&gt;</p>
 <dl>
 <dd> The file specified contains the configuration details required by the server. The information in this file includes server-specific information such as what printcap file to use, as well as descriptions of all the services that the server is to provide. See smb.conf for more information. The default configuration file name is determined at compile time.</dd></dl>
 <p> -V|&#8211;version</p>
@@ -184,7 +184,7 @@ description: "ntlm_auth – tool to allow external access to Winbind's NTLM auth
 <p> -?|&#8211;help</p>
 <dl>
 <dd> Print a summary of command line options.</dd></dl>
-<p> &#8211;usage</p>
+<p> --usage</p>
 <dl>
 <dd> Display brief usage message.</dd></dl>
 <h2>EXAMPLE SETUP</h2>
@@ -212,7 +212,7 @@ auth_param ntlm program ntlm_auth-- helper - protocol = squid - 2.5 - ntlmssp-- 
 </code></pre>
 </dd></dl>
 <h2>TROUBLESHOOTING</h2>
-<p> If you&#8217;re experiencing problems with authenticating Internet Explorer running under MS Windows 9X or Millennium Edition against ntlm_auth&#8217;s NTLMSSP authentication helper (&#8211;helper-protocol=squid-2.5-ntlmssp), then please read the Microsoft Knowledge Base article #239869 and follow instructions described there.</p>
+<p> If you&#8217;re experiencing problems with authenticating Internet Explorer running under MS Windows 9X or Millennium Edition against ntlm_auth&#8217;s NTLMSSP authentication helper (--helper-protocol=squid-2.5-ntlmssp), then please read the Microsoft Knowledge Base article #239869 and follow instructions described there.</p>
 <h2>VERSION</h2>
 <p> This man page is correct for version 3 of the Samba suite.</p>
 <h2>AUTHOR</h2>

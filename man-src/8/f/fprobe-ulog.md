@@ -38,7 +38,7 @@ description: "fprobe-ulog – a NetFlow probe"
 <dd>Use the netfilter mark as Type Of Service value.</dd>
 <dt><code>-b </code><i>&lt;flows&gt;</i></dt>
 <dd>Memory bulk size. [default=200 or 10000]<br/>
- Note that maximum and default values depends on compiling options (<i>&#8211;with-membulk</i> parameter).</dd>
+ Note that maximum and default values depends on compiling options (<i>--with-membulk</i> parameter).</dd>
 <dt><code>-m </code><i>&lt;kilobytes&gt;</i></dt>
 <dd>Memory limit for flows cache (0=no limit). [default=0]</dd>
 <dt><code>-q </code><i>&lt;flows&gt;</i></dt>

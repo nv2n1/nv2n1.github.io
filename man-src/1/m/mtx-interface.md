@@ -18,7 +18,7 @@ description: "mtx-interface – ConTeXt Interface Related Goodies"
 <dt><code>--interfaces</code></dt>
 <dd> generate context mkii interface files</dd>
 <dt><code>--context</code></dt>
-<dd> equals &#8211;interfaces &#8211;messages &#8211;languages</dd>
+<dd> equals --interfaces --messages --languages</dd>
 <dt><code>--scite</code></dt>
 <dd> generate scite interface</dd>
 <dt><code>--bbedit</code></dt>

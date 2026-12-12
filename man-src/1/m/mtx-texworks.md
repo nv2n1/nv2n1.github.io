@@ -16,7 +16,7 @@ description: "mtx-texworks – TeXworks Startup Script"
 <h2>OPTIONS</h2>
 <dl>
 <dt><code>--start</code></dt>
-<dd> [&#8211;verbose] start texworks</dd>
+<dd> [--verbose] start texworks</dd>
 <dt><code>--test</code></dt>
 <dd> report what will happen</dd></dl>
 <h2>AUTHOR</h2>

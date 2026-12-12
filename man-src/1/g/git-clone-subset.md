@@ -33,7 +33,7 @@ description: "git-clone-subset – Clones a subset of a git repository"
  &quot;*.png|*icon*&quot;<br/>
  &quot;*.h|src/|lib&quot;</dl>
 <h2>LIMITATIONS</h2>
-<p> Renames are NOT followed. As a workaround, list the rename history with &#8216;git log &#8211;follow &#8211;name-status &#8211;format=&#8217;%H&#8217; &#8212; file | grep &quot;^[RAD]&quot;&#8217; and include all multiple names of a file in the pattern, as in &quot;currentname|oldname|initialname&quot;. As a side efect, if a different file has taken place of an old name, it will be preserved too, and there is no way around this using this tool. </p>
+<p> Renames are NOT followed. As a workaround, list the rename history with &#8216;git log --follow --name-status --format=&#8217;%H&#8217; &#8212; file | grep &quot;^[RAD]&quot;&#8217; and include all multiple names of a file in the pattern, as in &quot;currentname|oldname|initialname&quot;. As a side efect, if a different file has taken place of an old name, it will be preserved too, and there is no way around this using this tool. </p>
 <p> There is no (easy) way to keep some files in a dir: using &#8216;dir/foo*&#8217; as pattern will not work. So keep the whole dir and remove files afterwards, using git filter-branch and a (quite complex) combination of cloning, remote add, rebases, etc. </p>
 <p> Pattern matching is quite limited, and many of bash&#8217;s escaping and quoting does not work properly when pattern is expanded inside !().</p>
 <h2>SEE ALSO</h2>

@@ -14,7 +14,7 @@ description: "–"
 <h2>Usage</h2>
 <dl>
 <dt><code>puppetca [-h|--help] [-V|--version] [-d|--debug] [-v|--verbose]</code></dt>
-<dd>[-g|&#8211;generate] [-l|&#8211;list] [-s|&#8211;sign] [-r|&#8211;revoke] [-p|&#8211;print] [-c|&#8211;clean] [&#8211;verify] [host]</dd></dl>
+<dd>[-g|&#8211;generate] [-l|&#8211;list] [-s|&#8211;sign] [-r|&#8211;revoke] [-p|&#8211;print] [-c|&#8211;clean] [--verify] [host]</dd></dl>
 <h2>Description</h2>
 <p>Because the puppetmasterd daemon defaults to not signing client certificate requests, this script is available for signing outstanding requests. It can be used to list outstanding requests and then either sign them individually or sign all of them.</p>
 <h2>Options</h2>

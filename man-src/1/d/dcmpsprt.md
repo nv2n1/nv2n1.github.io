@@ -74,11 +74,11 @@ dcmfile-in  DICOM image file(s) to be printed
          use printer default (default)
 </pre>
 <h3>requested decimate/crop behaviour options</h3>
-<p>&#8211;request &#8211; decimate request decimate&#8211; request &#8211; crop request crop&#8211; request &#8211; fail request failure&#8211; default &#8211; request use printer default(default)</p>
+<p>--request &#8211; decimate request decimate&#8211; request &#8211; crop request crop&#8211; request &#8211; fail request failure&#8211; default &#8211; request use printer default(default)</p>
 <h3>print presentation LUT options</h3>
-<p>&#8211;default &#8211; plut do not create presentation LUT(default)&#8211; identity set IDENTITY presentation LUT shape&#8211; plut[l] ut identifier : string add LUT l to print job&#8211; inverse &#8211; plut render the inverse presentation LUT into the bitmap of the hardcopy grayscale image&#8211; illumination[v] alue : integer(0..65535) set illumination to v(in cd / m ^ 2)&#8211; reflection[v] alue : integer(0..65535) set reflected ambient light to v(in cd / m ^ 2)</p>
-<h3>basic film session options (only with &#8211;spool)</h3>
-<p>&#8211;copies[v] alue : integer(1..100, default : 1)<br/>
+<p>--default &#8211; plut do not create presentation LUT(default)&#8211; identity set IDENTITY presentation LUT shape&#8211; plut[l] ut identifier : string add LUT l to print job&#8211; inverse &#8211; plut render the inverse presentation LUT into the bitmap of the hardcopy grayscale image&#8211; illumination[v] alue : integer(0..65535) set illumination to v(in cd / m ^ 2)&#8211; reflection[v] alue : integer(0..65535) set reflected ambient light to v(in cd / m ^ 2)</p>
+<h3>basic film session options (only with --spool)</h3>
+<p>--copies[v] alue : integer(1..100, default : 1)<br/>
                        set number of copies to v<br/>
                    &#8212; medium<br/>
     &#8211; type[v] alue : string<br/>
@@ -92,7 +92,7 @@ dcmfile-in  DICOM image file(s) to be printed
                                                                                        &#8212; owner[v] alue : string<br/>
                                                                                                           set film session owner ID to v</p>
 <h3>annotation options</h3>
-<p>&#8211;no &#8211; annotation do not create annotation(default) &#8211; a&#8211; annotation[t] ext : string create annotation with text t + pd&#8211; print &#8211; date prepend date / time to annotation(default) &#8211; pd&#8211; print &#8211; no &#8211; date do not prepend date / time to annotation + pn&#8211; print &#8211; name prepend printer name to annotation(default) &#8211; pn&#8211; print &#8211; no &#8211; name do not prepend printer name to annotation + pl&#8211; print &#8211; lighting prepend illumination to annotation(default) &#8211; pl&#8211; print &#8211; no &#8211; lighting do not prepend illumination to annotation</p>
+<p>--no &#8211; annotation do not create annotation(default) &#8211; a&#8211; annotation[t] ext : string create annotation with text t + pd&#8211; print &#8211; date prepend date / time to annotation(default) &#8211; pd&#8211; print &#8211; no &#8211; date do not prepend date / time to annotation + pn&#8211; print &#8211; name prepend printer name to annotation(default) &#8211; pn&#8211; print &#8211; no &#8211; name do not prepend printer name to annotation + pl&#8211; print &#8211; lighting prepend illumination to annotation(default) &#8211; pl&#8211; print &#8211; no &#8211; lighting do not prepend illumination to annotation</p>
 <h3>overlay options</h3>
 <p>+ O&#8211; overlay[f] ilename:string, [x][y]:integer<br/>
                                             load overlay data from PBM file f and display at<br/>
@@ -154,8 +154,8 @@ dcmfile-in  DICOM image file(s) to be printed
     set image box configuration information to v
 </code></pre>
 <h2>LOGGING</h2>
-<p> The level of logging output of the various command line tools and underlying libraries can be specified by the user. By default, only errors and warnings are written to the standard error stream. Using option <i>&#8211;verbose</i> also informational messages like processing details are reported. Option <i>&#8211;debug</i> can be used to get more details on the internal activity, e.g. for debugging purposes. Other logging levels can be selected using option <i>&#8211;log-level</i>. In <i>&#8211;quiet</i> mode only fatal errors are reported. In such very severe error events, the application will usually terminate. For more details on the different logging levels, see documentation of module &#8216;oflog&#8217;. </p>
-<p> In case the logging output should be written to file (optionally with logfile rotation), to syslog (Unix) or the event log (Windows) option <i>&#8211;log-config</i> can be used. This configuration file also allows for directing only certain messages to a particular output stream and for filtering certain messages based on the module or application where they are generated. An example configuration file is provided in <i>&lt;etcdir&gt;/logger.cfg</i>).</p>
+<p> The level of logging output of the various command line tools and underlying libraries can be specified by the user. By default, only errors and warnings are written to the standard error stream. Using option <i>--verbose</i> also informational messages like processing details are reported. Option <i>--debug</i> can be used to get more details on the internal activity, e.g. for debugging purposes. Other logging levels can be selected using option <i>--log-level</i>. In <i>--quiet</i> mode only fatal errors are reported. In such very severe error events, the application will usually terminate. For more details on the different logging levels, see documentation of module &#8216;oflog&#8217;. </p>
+<p> In case the logging output should be written to file (optionally with logfile rotation), to syslog (Unix) or the event log (Windows) option <i>--log-config</i> can be used. This configuration file also allows for directing only certain messages to a particular output stream and for filtering certain messages based on the module or application where they are generated. An example configuration file is provided in <i>&lt;etcdir&gt;/logger.cfg</i>).</p>
 <h2>COMMAND LINE</h2>
 <p> All command line tools use the following notation for parameters: square brackets enclose optional values (0-1), three trailing dots indicate that multiple values are allowed (1-n), a combination of both means 0 to n values. </p>
 <p> Command line options are distinguished from parameters by a leading &#8216;+&#8217; or &#8216;-&#8216; sign, respectively. Usually, order and position of command line options are arbitrary (i.e. they can appear anywhere). However, if options are mutually exclusive the rightmost appearance is used. This behaviour conforms to the standard evaluation rules of common Unix shells. </p>

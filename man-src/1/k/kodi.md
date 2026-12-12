@@ -24,6 +24,6 @@ description: "kodi.bin – Kodi main executable"
 <dt><code>--legacy-res</code></dt>
 <dd> Enables screen resolutions such as PAL, NTSC, etc.</dd>
 <dt><code>-l</code> or <code>--lircdev</code></dt>
-<dd> LircDevice to use. See &#8211;help output for the default.</dd>
+<dd> LircDevice to use. See --help output for the default.</dd>
 <dt><code>-n</code> or <code>--nolirc</code></dt>
 <dd> do not use Lirc, aka no remote input.</dd></dl>

@@ -14,7 +14,7 @@ description: "pnmtofiasco – Convert a portable anymap to FIASCO compressed fil
 <h2>DESCRIPTION</h2>
 <p> <code>pnmtofiasco </code> compresses the named pbm, pgm, or ppm image files, or Standard Input if no file is named, and produces a FIASCO file on Standard Output. </p>
 <h2>OPTIONS</h2>
-<p> All option names may be abbreviated; for example, &#8211;optimize may be written &#8211;optim or &#8211;opt. For most options a one letter short option is provided. Mandatory or optional arguments to long options are mandatory or optional for short options, too. Both short and long options are case sensitive. </p>
+<p> All option names may be abbreviated; for example, --optimize may be written --optim or --opt. For most options a one letter short option is provided. Mandatory or optional arguments to long options are mandatory or optional for short options, too. Both short and long options are case sensitive. </p>
 <p> The basic options are: </p>
 <dl>
 <dt><code>-i</code> <i>name</i>, <code>--input-name=</code><i>name</i></dt>
@@ -42,7 +42,7 @@ description: "pnmtofiasco – Convert a portable anymap to FIASCO compressed fil
 <p> 1) Global ressource file <code>/etc/system.fiascorc</code> </p>
 <p> 2) $HOME/.fiascorc </p>
 <p> 3) command line </p>
-<p> 4) &#8211;config=<i>name</i> </p>
+<p> 4) --config=<i>name</i> </p>
 <dt><code>-h</code>, <code>--info</dt>
 <dd> Print brief help, then exit. </dd>
 <dt>-H</code>, <code>--help</dt>

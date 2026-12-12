@@ -26,7 +26,7 @@ description: "pigz, unpigz – compress or expand files"
 <dt><code>-# --fast --best</code></dt>
 <dd> Regulate the speed of compression using the specified digit <i>#</i>, where <code>-1</code> or <code>--fast</code> indicates the fastest compression method (less compression) and <code>-9</code> or <code>--best</code> indicates the slowest compression method (best compression). <code>-0</code> is no compression. <code>-11</code> gives a few percent better compression at a severe cost in execution time, using the zopfli algorithm by Jyrki Alakuijala. The default is <code>-6.</code></dd>
 <dt><code>-A --alias xxx</code></dt>
-<dd> Use xxx as the name for any &#8211;zip entry from stdin (the default name is &quot;-&quot;).</dd>
+<dd> Use xxx as the name for any --zip entry from stdin (the default name is &quot;-&quot;).</dd>
 <dt><code>-b --blocksize mmm</code></dt>
 <dd> Set compression block size to mmmK (default 128KiB).</dd>
 <dt><code>-c --stdout --to-stdout</code></dt>

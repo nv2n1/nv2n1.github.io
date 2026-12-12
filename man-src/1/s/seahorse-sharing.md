@@ -28,7 +28,7 @@ description: "seahorse-sharing – public pgp key sharing"
 <dd> Do not daemonize seahorse-sharing. </dd>
 </dl>
 <h3>Additional options</h3>
-<p> In addition, the usual GTK+ and GNOME command line options apply. See the output of &#8211;help for details. </p>
+<p> In addition, the usual GTK+ and GNOME command line options apply. See the output of --help for details. </p>
 <h2>VERSION</h2>
 <p> This man page describes <code>seahorse-sharing</code> version 0.9.x. </p>
 <h2>BUGS</h2>

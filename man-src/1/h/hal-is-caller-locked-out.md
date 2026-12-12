@@ -16,15 +16,15 @@ description: "hal-is-caller-locked-out – determine if a caller is locked out"
 <h2>OPTIONS</h2>
 <p> The following options are supported:</p>
 <dl>
-<dt><i>&#8211;udi</i></dt>
+<dt><i>--udi</i></dt>
 <dd> The UDI (<i>Unique Device Identifier</i>) of the device object.</dd>
-<dt><i>&#8211;interface</i></dt>
+<dt><i>--interface</i></dt>
 <dd> The name of the interface to check for.</dd>
-<dt><i>&#8211;caller</i></dt>
+<dt><i>--caller</i></dt>
 <dd> The unique D-Bus name on the system bus of the caller.</dd>
-<dt><i>&#8211;help</i></dt>
+<dt><i>--help</i></dt>
 <dd> Print out usage.</dd>
-<dt><i>&#8211;version</i></dt>
+<dt><i>--version</i></dt>
 <dd> Print the version. </dd>
 </dl>
 <h2>RETURN VALUE</h2>

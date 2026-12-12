@@ -60,7 +60,7 @@ description: "env – run a program in a modified environment"
 </pre>
 </dd></dl>
 <p> See the full documentation for more details. </p>
-<h3>&#8211;default-signal[=SIG] usage</h3>
+<h3>--default-signal[=SIG] usage</h3>
 <p> This option allows setting a signal handler to its default action, which is not possible using the traditional shell trap command. The following example ensures that seq will be terminated by SIGPIPE no matter how this signal is being handled in the process invoking the command. </p>
 <dl>
 <dd>

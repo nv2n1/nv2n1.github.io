@@ -22,7 +22,7 @@ git stash list[&lt;log - options&gt;] git stash show[-u | --include - untracked 
 <p> The modifications stashed away by this command can be listed with <code>git stash list</code>, inspected with <code>git stash show</code>, and restored (potentially on top of a different commit) with <code>git stash apply</code>. Calling <code>git stash</code> without any arguments is equivalent to <code>git stash push</code>. A stash is by default listed as &quot;WIP on <i>branchname</i> &#8230;&quot;, but you can give a more descriptive message on the command line when you create one. </p>
 <p> The latest stash you created is stored in <code>refs/stash</code>; older stashes are found in the reflog of this reference and can be named using the usual reflog syntax (e.g. <code>stash@{0}</code> is the most recently created stash, <code>stash@{1}</code> is the one before it, <code>stash@{2.hours.ago}</code> is also possible). Stashes may also be referenced by specifying just the stash index (e.g. the integer <code>n</code> is equivalent to <code>stash@{n}</code>).</p>
 <h2>COMMANDS</h2>
-<p> push [-p|&#8211;patch] [-k|&#8211;[no-]keep-index] [-u|&#8211;include-untracked] [-a|&#8211;all] [-q|&#8211;quiet] [-m|&#8211;message &lt;message&gt;] [&#8211;pathspec-from-file=&lt;file&gt; [&#8211;pathspec-file-nul]] [&#8211;] [&lt;pathspec&gt;&#8230;]</p>
+<p> push [-p|&#8211;patch] [-k|&#8211;[no-]keep-index] [-u|&#8211;include-untracked] [-a|&#8211;all] [-q|&#8211;quiet] [-m|&#8211;message &lt;message&gt;] [--pathspec-from-file=&lt;file&gt; [--pathspec-file-nul]] [&#8211;] [&lt;pathspec&gt;&#8230;]</p>
 <dl>
 <dd> Save your local modifications to a new <i>stash entry</i> and roll them back to HEAD (in the working tree and in the index). The &lt;message&gt; part is optional and gives the description along with the stashed state. </dd>
 <p> For quickly making a snapshot, you can omit &quot;push&quot;. In this mode, non-option arguments are not allowed to prevent a misspelled subcommand from making an unwanted stash entry. The two exceptions to this are <code>stash -p</code> which acts as alias for <code>stash push -p</code> and pathspec elements, which are allowed after a double hyphen <code>&#8212;</code> for disambiguation.</dl>
@@ -40,11 +40,11 @@ stash @{0} : WIP on submit : 6ebd0e2&#8230; Update git &#8211; stash documentati
 <p> show [-u|&#8211;include-untracked|&#8211;only-untracked] [&lt;diff-options&gt;] [&lt;stash&gt;]</p>
 <dl>
 <dd> Show the changes recorded in the stash entry as a diff between the stashed contents and the commit back when the stash entry was first created. By default, the command shows the diffstat, but it will accept any format known to <i>git diff</i> (e.g., <code>git stash show -p stash@{1}</code> to view the second most recent entry in patch form). If no <code>&lt;diff-option&gt;</code> is provided, the default behavior will be given by the <code>stash.showStat</code>, and <code>stash.showPatch</code> config variables. You can also use <code>stash.showIncludeUntracked</code> to set whether <code>--include-untracked</code> is enabled by default.</dd></dl>
-<p> pop [&#8211;index] [-q|&#8211;quiet] [&lt;stash&gt;]</p>
+<p> pop [--index] [-q|&#8211;quiet] [&lt;stash&gt;]</p>
 <dl>
 <dd> Remove a single stashed state from the stash list and apply it on top of the current working tree state, i.e., do the inverse operation of <code>git stash push</code>. The working directory must match the index. </dd>
 <p> Applying the state can fail with conflicts; in this case, it is not removed from the stash list. You need to resolve the conflicts by hand and call <code>git stash drop</code> manually afterwards.</dl>
-<p> apply [&#8211;index] [-q|&#8211;quiet] [&lt;stash&gt;]</p>
+<p> apply [--index] [-q|&#8211;quiet] [&lt;stash&gt;]</p>
 <dl>
 <dd> Like <code>pop</code>, but do not remove the state from the stash list. Unlike <code>pop</code>, <code>&lt;stash&gt;</code> may be any commit that looks like a commit created by <code>stash push</code> or <code>stash create</code>.</dd></dl>
 <p> branch &lt;branchname&gt; [&lt;stash&gt;]</p>
@@ -64,40 +64,40 @@ stash @{0} : WIP on submit : 6ebd0e2&#8230; Update git &#8211; stash documentati
 <dl>
 <dd> Store a given stash created via <i>git stash create</i> (which is a dangling merge commit) in the stash ref, updating the stash reflog. This is intended to be useful for scripts. It is probably not the command you want to use; see &quot;push&quot; above.</dd></dl>
 <h2>OPTIONS</h2>
-<p> -a, &#8211;all</p>
+<p> -a, --all</p>
 <dl>
 <dd> This option is only valid for <code>push</code> and <code>save</code> commands. </dd>
 <p> All ignored and untracked files are also stashed and then cleaned up with <code>git clean</code>.</dl>
-<p> -u, &#8211;include-untracked, &#8211;no-include-untracked</p>
+<p> -u, --include-untracked, --no-include-untracked</p>
 <dl>
 <dd> When used with the <code>push</code> and <code>save</code> commands, all untracked files are also stashed and then cleaned up with <code>git clean</code>. </dd>
 <p> When used with the <code>show</code> command, show the untracked files in the stash entry as part of the diff.</dl>
-<p> &#8211;only-untracked</p>
+<p> --only-untracked</p>
 <dl>
 <dd> This option is only valid for the <code>show</code> command. </dd>
 <p> Show only the untracked files in the stash entry as part of the diff.</dl>
-<p> &#8211;index</p>
+<p> --index</p>
 <dl>
 <dd> This option is only valid for <code>pop</code> and <code>apply</code> commands. </dd>
 <p> Tries to reinstate not only the working tree&#8217;s changes, but also the index&#8217;s ones. However, this can fail, when you have conflicts (which are stored in the index, where you therefore can no longer apply the changes as they were originally).</dl>
-<p> -k, &#8211;keep-index, &#8211;no-keep-index</p>
+<p> -k, --keep-index, --no-keep-index</p>
 <dl>
 <dd> This option is only valid for <code>push</code> and <code>save</code> commands. </dd>
 <p> All changes already added to the index are left intact.</dl>
-<p> -p, &#8211;patch</p>
+<p> -p, --patch</p>
 <dl>
 <dd> This option is only valid for <code>push</code> and <code>save</code> commands. </dd>
 <p> Interactively select hunks from the diff between HEAD and the working tree to be stashed. The stash entry is constructed such that its index state is the same as the index state of your repository, and its worktree contains only the changes you selected interactively. The selected changes are then rolled back from your worktree. See the &#8220;Interactive Mode&#8221; section of <code><a href="/docs/linux/man/1-git-add/">git-add</a></code>(1) to learn how to operate the <code>--patch</code> mode. </p>
 <p> The <code>--patch</code> option implies <code>--keep-index</code>. You can use <code>--no-keep-index</code> to override this.</dl>
-<p> &#8211;pathspec-from-file=&lt;file&gt;</p>
+<p> --pathspec-from-file=&lt;file&gt;</p>
 <dl>
 <dd> This option is only valid for <code>push</code> command. </dd>
 <p> Pathspec is passed in <code>&lt;file&gt;</code> instead of commandline args. If <code>&lt;file&gt;</code> is exactly <code>--</code> then standard input is used. Pathspec elements are separated by LF or CR/LF. Pathspec elements can be quoted as explained for the configuration variable <code>core.quotePath</code> (see <code><a href="/docs/linux/man/1-git-config/">git-config</a></code>(1)). See also <code>--pathspec-file-nul</code> and global <code>--literal-pathspecs</code>.</dl>
-<p> &#8211;pathspec-file-nul</p>
+<p> --pathspec-file-nul</p>
 <dl>
 <dd> This option is only valid for <code>push</code> command. </dd>
 <p> Only meaningful with <code>--pathspec-from-file</code>. Pathspec elements are separated with NUL character and all other characters are taken literally (including newlines and quotes).</dl>
-<p> -q, &#8211;quiet</p>
+<p> -q, --quiet</p>
 <dl>
 <dd> This option is only valid for <code>apply</code>, <code>drop</code>, <code>pop</code>, <code>push</code>, <code>save</code>, <code>store</code> commands. </dd>
 <p> Quiet, suppress feedback messages.</dl>
@@ -118,8 +118,8 @@ stash @{0} : WIP on submit : 6ebd0e2&#8230; Update git &#8211; stash documentati
 <p> A stash entry is represented as a commit whose tree records the state of the working directory, and its first parent is the commit at <code>HEAD</code> when the entry was created. The tree of the second parent records the state of the index when the entry is made, and it is made a child of the <code>HEAD</code> commit. The ancestry graph looks like this: </p>
 <dl>
 <dd>
-.&#8211; &#8211;W / /<br/>
-    &#8212; &#8212; -H&#8211; &#8211;I
+.&#8211; --W / /<br/>
+    &#8212; &#8212; -H&#8211; --I
 </dd></dl>
 <p> where <code>H</code> is the <code>HEAD</code> commit, <code>I</code> is a commit that records the state of the index, and <code>W</code> is a commit that records the state of the working tree.</p>
 <h2>EXAMPLES</h2>

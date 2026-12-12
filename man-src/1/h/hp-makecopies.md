@@ -16,31 +16,31 @@ description: "hp-makecopies – Make Copies Utility"
 <h2>PRINTER|DEVICE-URI</h2>
 <dl>
 <dt>To specify a device-URI:</dt>
-<dd> -d&lt;device-uri&gt; or &#8211;device=&lt;device-uri&gt;</dd>
+<dd> -d&lt;device-uri&gt; or --device=&lt;device-uri&gt;</dd>
 <dt>To specify a CUPS printer:</dt>
-<dd> -p&lt;printer&gt; or &#8211;printer=&lt;printer&gt;</dd></dl>
+<dd> -p&lt;printer&gt; or --printer=&lt;printer&gt;</dd></dl>
 <h2>MODE</h2>
 <dl>
 <dt>Run in non-interactive mode:</dt>
-<dd> -n or &#8211;non-interactive</dd></dl>
+<dd> -n or --non-interactive</dd></dl>
 <h2>OPTIONS</h2>
 <dl>
 <dt>Set the logging level:</dt>
-<dd> -l&lt;level&gt; or &#8211;logging=&lt;level&gt; &lt;level&gt;: none, info*, error, warn, debug (*default)</dd>
+<dd> -l&lt;level&gt; or --logging=&lt;level&gt; &lt;level&gt;: none, info*, error, warn, debug (*default)</dd>
 <dt>Run in debug mode:</dt>
 <dd> -g (same as option: -ldebug)</dd>
 <dt>This help information:</dt>
-<dd> -h or &#8211;help</dd>
+<dd> -h or --help</dd>
 <dt>Number of copies:</dt>
-<dd> -m&lt;num_copies&gt; or &#8211;copies=&lt;num_copies&gt; or &#8211;num=&lt;num_copies&gt; (1-99)</dd>
+<dd> -m&lt;num_copies&gt; or --copies=&lt;num_copies&gt; or --num=&lt;num_copies&gt; (1-99)</dd>
 <dt>Reduction/enlargement:</dt>
-<dd> -r&lt;%&gt; or &#8211;reduction=&lt;%&gt; or &#8211;enlargement=&lt;%&gt; (25-400%)</dd>
+<dd> -r&lt;%&gt; or --reduction=&lt;%&gt; or --enlargement=&lt;%&gt; (25-400%)</dd>
 <dt>Quality:</dt>
-<dd> -q&lt;quality&gt; or &#8211;quality=&lt;quality&gt; (where quality is: &#8216;fast&#8217;, &#8216;draft&#8217;, &#8216;normal&#8217;, &#8216;presentation&#8217;, or &#8216;best&#8217;)</dd>
+<dd> -q&lt;quality&gt; or --quality=&lt;quality&gt; (where quality is: &#8216;fast&#8217;, &#8216;draft&#8217;, &#8216;normal&#8217;, &#8216;presentation&#8217;, or &#8216;best&#8217;)</dd>
 <dt>Contrast:</dt>
-<dd> -c&lt;contrast&gt; or &#8211;contrast=&lt;contrast&gt; (-5 to +5)</dd>
+<dd> -c&lt;contrast&gt; or --contrast=&lt;contrast&gt; (-5 to +5)</dd>
 <dt>Fit to page (flatbed only):</dt>
-<dd> -f or &#8211;fittopage or &#8211;fit (overrides reduction/enlargement)</dd></dl>
+<dd> -f or --fittopage or --fit (overrides reduction/enlargement)</dd></dl>
 <h2>AUTHOR</h2>
 <p> HPLIP (Hewlett-Packard Linux Imaging and Printing) is an HP developed solution for printing, scanning, and faxing with HP inkjet and laser based printers in Linux.</p>
 <h2>REPORTING BUGS</h2>

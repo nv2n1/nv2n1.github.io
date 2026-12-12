@@ -28,7 +28,7 @@ description: "cargo – The Rust package manager"
 <dl>
 </dl>
 <dt><code>--explain CODE</code></dt>
-<dd> Run rustc &#8211;explain CODE</dd>
+<dd> Run rustc --explain CODE</dd>
 <dl>
 </dl>
 <dt><code>-v, --verbose</code></dt>

@@ -18,22 +18,22 @@ description: "funit – runs frysk's JUnit testsuite"
 <p> -r <i>repeat-count</i></p>
 <dl>
 <dd>Run the JUnit tests <i>repeat-count</i> times.</dd></dl>
-<p> &#8211;console <i>CONSOLE_LOG=LEVEL</i></p>
+<p> --console <i>CONSOLE_LOG=LEVEL</i></p>
 <dl>
 <dd>Set the log CONSOLE_LOG to level LEVEL. Can set multiple logs. The LEVEL can be [ OFF | SEVERE | WARNING | INFO | CONFIG | FINE | FINER | FINEST | ALL]</dd></dl>
-<p> &#8211;log <i>LOG</i></p>
+<p> --log <i>LOG</i></p>
 <dl>
 <dd>Set the log LOG to level LEVEL. Can set multiple logs. The LEVEL can be [ OFF | SEVERE | WARNING | INFO | CONFIG | FINE | FINER | FINEST | ALL]</dd></dl>
-<p> &#8211;arch <i>arch</i></p>
+<p> --arch <i>arch</i></p>
 <dl>
 <dd>Specify the test cases&#8217; arch. The ARCH can be 64 or 32. If no arch is specified, arch-64 cases will be run. When the arch-32 cases are ready, all cases will be run be default.The option will take no effect in 32-bit machine.</dd></dl>
 <p> -n</p>
 <dl>
 <dd>No not run any tests, instead list the classes that would have been tested.</dd></dl>
-<p> &#8211;stress</p>
+<p> --stress</p>
 <dl>
 <dd>Run only stress tests (by default stress tests are excluded).</dd></dl>
-<p> &#8211;all</p>
+<p> --all</p>
 <dl>
 <dd>Run all tests (by default stress tests are excluded).</dd></dl>
 <p> -e <i>test-spec</i></p>

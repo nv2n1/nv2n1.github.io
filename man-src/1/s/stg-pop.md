@@ -14,17 +14,17 @@ description: "stg-pop – Pop one or more patches from the stack"
 stg pop[options][--][&lt;patch1&gt;][&lt;patch2&gt;][&lt;patch3&gt;..&lt;patch4&gt;]
 </code></pre>
 <h2>DESCRIPTION</h2>
-<p> Pop the topmost patch or a range of patches from the stack. The command fails if there are conflicts or local changes (and &#8211;keep was not specified). </p>
+<p> Pop the topmost patch or a range of patches from the stack. The command fails if there are conflicts or local changes (and --keep was not specified). </p>
 <p> A series of pop and push operations are performed so that only the patches passed on the command line are popped from the stack. Some of the push operations may fail because of conflicts (&quot;stg undo&quot; would revert the last push operation).</p>
 <h2>OPTIONS</h2>
-<p> -a, &#8211;all</p>
+<p> -a, --all</p>
 <dl>
 <dd> Pop all the applied patches.</dd></dl>
-<p> -n NUMBER, &#8211;number NUMBER</p>
+<p> -n NUMBER, --number NUMBER</p>
 <dl>
 <dd> Pop the specified number of patches. </dd>
 <p> With a negative number, pop all but that many patches.</dl>
-<p> -k, &#8211;keep</p>
+<p> -k, --keep</p>
 <dl>
 <dd> Keep the local changes.</dd></dl>
 <h2>STGIT</h2>

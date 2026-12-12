@@ -73,7 +73,7 @@ description: "renrot – rename and rotate images according EXIF data"
 <dd> Temporary directory for montage (created in the begining and deleted at the end of the process)</dd>
 <dt><code>--contact-sheet-thm</code> or <code>--cs-thm</code></dt>
 <dd> Files for the montage are already thumbnails</dd></dl>
-<p> Options bellow are native ImageMagic montage options look ImageMagick documentation for montage options: <i>montage &#8211;help</i> and <i><a rel="nofollow" href="http://www.imagemagick.org/">http://www.imagemagick.org/</a></i> </p>
+<p> Options bellow are native ImageMagic montage options look ImageMagick documentation for montage options: <i>montage --help</i> and <i><a rel="nofollow" href="http://www.imagemagick.org/">http://www.imagemagick.org/</a></i> </p>
 <p> Note please, for <i></i><i>COLOR</i><i></i> use RGB triplets only like <i>000</i> for the <i>black</i> or <i>F00</i> for the <i>red</i>.</p>
 <dl>
 <dt><code>--contact-sheet-tile</code> or <code>--cs-tile</code> <i></i><i>GEOMETRY</i><i></i></dt>
@@ -193,7 +193,7 @@ description: "renrot – rename and rotate images according EXIF data"
 <dt><code>--comment-file</code> <i></i><i>FILE</i><i></i></dt>
 <dd> File with commentaries. It is a low priority alias to <i>TagFile = Comment: </i><i>FILE</i><i></i>.</dd>
 <dt><code>--user-comment</code> <i></i><i>STRING</i><i></i></dt>
-<dd> A low priority alias to <i>&#8211;tag UserComment: </i><i>STRING</i><i></i></dd>
+<dd> A low priority alias to <i>--tag UserComment: </i><i>STRING</i><i></i></dd>
 <dt><code>-t</code> or <code>--tag</code> <i></i><i>TAG</i><i></i></dt>
 <dd> See the section &#8220;TAGS&#8221;, for the detailed description</dd>
 <dt><code>--no-tags</code></dt>

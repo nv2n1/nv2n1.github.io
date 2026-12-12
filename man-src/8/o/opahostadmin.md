@@ -13,7 +13,7 @@ description: "opahostadmin"
 <p>opahostadmin [-c] [-i <i>ipoib_suffix</i>] [-f <i>hostfile</i>] [-h &#8216;<i>hosts</i>&#8216;] [-r <i>release</i>] [-I <i>install_options</i>] [-U <i>upgrade_options</i>] [-d <i>dir</i>] [-T <i>product</i>] [-P <i>packages</i>] [-m <i>netmask</i>] [-S] <i>operation</i>&#8230;</p>
 <h2>Options</h2>
 <dl>
-<dt>&#8211;help</dt>
+<dt>--help</dt>
 <dd>Produces full help text. </dd>
 <dt>-c</dt>
 <dd>Clobbers result files from any previous run before starting this run. </dd>

@@ -27,7 +27,7 @@ ndb_error_reporter path / to / config - file[username][--fs]
 <table BORDER>
 <tr VALIGN=top>
 <td> <code>Command-Line Format</code> </td>
-<td COLSPAN=2> &#8211;fs
+<td COLSPAN=2> --fs
 </td>
 </tr>
 <tr VALIGN=top>

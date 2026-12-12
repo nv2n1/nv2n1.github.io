@@ -14,10 +14,10 @@ description: "virt-rescue – Run a rescue shell on a virtual machine"
 virt - rescue[--options] - d domname virt - rescue[--options] - a disk.img[-a disk.img...] virt - rescue-- suggest(-d domname | -a disk.img...)
 </code></pre>
 <p> Old style: </p>
-<p>virt &#8211; rescue[&#8211;options] domname virt &#8211; rescue[&#8211;options] disk.img[disk.img&#8230;]</p>
+<p>virt &#8211; rescue[--options] domname virt &#8211; rescue[--options] disk.img[disk.img&#8230;]</p>
 <h2>WARNING</h2>
 <p> Using <tt>&quot;virt-rescue&quot;</tt> in write mode on live virtual machines, or concurrently with other disk editing tools, can be dangerous, potentially causing disk corruption. The virtual machine must be shut down before you use this command, and disk images must not be edited concurrently. </p>
-<p> Use the <i>&#8211;ro</i> (read-only) option to use <tt>&quot;virt-rescue&quot;</tt> safely if the disk image or virtual machine might be live. You may see strange or inconsistent results if running concurrently with other changes, but with this option you won&#8217;t risk disk corruption.</p>
+<p> Use the <i>--ro</i> (read-only) option to use <tt>&quot;virt-rescue&quot;</tt> safely if the disk image or virtual machine might be live. You may see strange or inconsistent results if running concurrently with other changes, but with this option you won&#8217;t risk disk corruption.</p>
 <h2>DESCRIPTION</h2>
 <p> virt-rescue is like a Rescue CD, but for virtual machines, and without the need for a CD.  virt-rescue gives you a rescue shell and some simple recovery tools which you can use to examine or rescue a virtual machine or disk image. </p>
 <p> You can run virt-rescue on any virtual machine known to libvirt, or directly on disk image(s): </p>
@@ -26,9 +26,9 @@ virt - rescue[--options] - d domname virt - rescue[--options] - a disk.img[-a di
  virt-rescue --ro -a /path/to/disk.img
  virt-rescue -a /dev/sdc
 </pre>
-<p> For live VMs you <i>must</i> use the &#8211;ro option. </p>
+<p> For live VMs you <i>must</i> use the --ro option. </p>
 <p> When you run virt-rescue on a virtual machine or disk image, you are placed in an interactive bash shell where you can use many ordinary Linux commands. What you see in <i>/</i> (<i>/bin</i>, <i>/lib</i> etc) is the rescue appliance. You must mount the virtual machine&#8217;s filesystems by hand. There is an empty directory called <i>/sysroot</i> where you can mount filesystems. </p>
-<p> You can get virt-rescue to suggest mount commands for you by using the <i>&#8211;suggest</i> option (in another terminal): </p>
+<p> You can get virt-rescue to suggest mount commands for you by using the <i>--suggest</i> option (in another terminal): </p>
 <p>$ virt &#8211; rescue&#8211; suggest &#8211; d Fedora15 Inspecting the virtual machine or disk image&#8230;</p>
 <p>    This disk contains one or<br/>
     more operating systems.You can use these<br/>
@@ -58,7 +58,7 @@ virt - rescue[--options] - d domname virt - rescue[--options] - a disk.img[-a di
 </pre>
 <h3>NOTES</h3>
 <p> Virt-rescue can be used on <i>any</i> disk image file or device, not just a virtual machine. For example you can use it on a blank file if you want to partition that file (although we would recommend using <i><a href="/docs/linux/man/1-guestfish/">guestfish</a></i>(1) instead as it is more suitable for this purpose). You can even use virt-rescue on things like SD cards. </p>
-<p> You can get virt-rescue to give you scratch disk(s) to play with. This is useful for testing out Linux utilities (see <i>&#8211;scratch</i>). </p>
+<p> You can get virt-rescue to give you scratch disk(s) to play with. This is useful for testing out Linux utilities (see <i>--scratch</i>). </p>
 <p> Virt-rescue does not require root. You only need to run it as root if you need root to open the disk image. </p>
 <p> This tool is just designed for quick interactive hacking on a virtual machine. For more structured access to a virtual machine disk image, you should use <i>guestfs</i>(3). To get a structured shell that you can use to make scripted changes to guests, use <i><a href="/docs/linux/man/1-guestfish/">guestfish</a></i>(1).</p>
 <h2>OPTIONS</h2>
@@ -68,7 +68,7 @@ virt - rescue[--options] - d domname virt - rescue[--options] - a disk.img[-a di
 <dt><code>-a</code> file</dt>
 <dt><code>--add</code> file</dt>
 <dd> Add <i>file</i> which should be a disk image from a virtual machine. If the virtual machine has multiple block devices, you must supply all of them with separate <i>-a</i> options. </dd>
-<p> The format of the disk image is auto-detected. To override this and force a particular format use the <i>&#8211;format=..</i> option.</p>
+<p> The format of the disk image is auto-detected. To override this and force a particular format use the <i>--format=..</i> option.</p>
 <dt><code>-a </code><code>URI</code></dt>
 <dt><code>--add </code><code>URI</code></dt>
 <dd> Add a remote disk. See &#8220;ADDING REMOTE STORAGE&#8221; in <i><a href="/docs/linux/man/1-guestfish/">guestfish</a></i>(1).</dd>
@@ -83,7 +83,7 @@ virt - rescue[--options] - d domname virt - rescue[--options] - a disk.img[-a di
 <dd> Add all the disks from the named libvirt guest. Domain UUIDs can be used instead of names.</dd>
 <dt><code>--format=raw|qcow2|..</code></dt>
 <dt><code>--format</code></dt>
-<dd> The default for the <i>-a</i> option is to auto-detect the format of the disk image. Using this forces the disk format for <i>-a</i> options which follow on the command line. Using <i>&#8211;format</i> with no argument switches back to auto-detection for subsequent <i>-a</i> options. </dd>
+<dd> The default for the <i>-a</i> option is to auto-detect the format of the disk image. Using this forces the disk format for <i>-a</i> options which follow on the command line. Using <i>--format</i> with no argument switches back to auto-detection for subsequent <i>-a</i> options. </dd>
 <p> For example: </p>
 <pre>
  virt-rescue --format=raw -a disk.img
@@ -106,15 +106,15 @@ virt - rescue[--options] - d domname virt - rescue[--options] - a disk.img[-a di
 <p> See also &#8220;OPENING DISKS FOR READ AND WRITE&#8221; in <i><a href="/docs/linux/man/1-guestfish/">guestfish</a></i>(1).</p>
 <dt><code>--scratch</code></dt>
 <dt><code>--scratch=N</code></dt>
-<dd> The <i>&#8211;scratch</i> option adds a large scratch disk to the rescue appliance. <i>&#8211;scratch=N</i> adds <tt>&quot;N&quot;</tt> scratch disks. The scratch disk(s) are deleted automatically when virt-rescue exits. </dd>
-<p> You can also mix <i>-a</i>, <i>-d</i> and <i>&#8211;scratch</i> options. The scratch disk(s) are added to the appliance in the order they appear on the command line.</p>
+<dd> The <i>--scratch</i> option adds a large scratch disk to the rescue appliance. <i>--scratch=N</i> adds <tt>&quot;N&quot;</tt> scratch disks. The scratch disk(s) are deleted automatically when virt-rescue exits. </dd>
+<p> You can also mix <i>-a</i>, <i>-d</i> and <i>--scratch</i> options. The scratch disk(s) are added to the appliance in the order they appear on the command line.</p>
 <dt><code>--selinux</code></dt>
 <dd> This option is provided for backwards compatibility and does nothing.</dd>
 <dt><code>--smp</code> N</dt>
 <dd> Enable N ≥ 2 virtual CPUs in the rescue appliance.</dd>
 <dt><code>--suggest</code></dt>
-<dd> Inspect the disk image and suggest what mount commands should be used to mount the disks. You should use the <i>&#8211;suggest</i> option in a second terminal, then paste the commands into another virt-rescue. </dd>
-<p> This option implies <i>&#8211;ro</i> and is safe to use even if the guest is up or if another virt-rescue is running.</p>
+<dd> Inspect the disk image and suggest what mount commands should be used to mount the disks. You should use the <i>--suggest</i> option in a second terminal, then paste the commands into another virt-rescue. </dd>
+<p> This option implies <i>--ro</i> and is safe to use even if the guest is up or if another virt-rescue is running.</p>
 <dt><code>-v</code></dt>
 <dt><code>--verbose</code></dt>
 <dd> Enable verbose messages for debugging.</dd>
@@ -139,7 +139,7 @@ virt - rescue[--options] - d domname virt - rescue[--options] - a disk.img[-a di
 <p> whereas in this version you should use <i>-a</i> or <i>-d</i> respectively to avoid the confusing case where a disk image might have the same name as a guest. </p>
 <p> For compatibility the old style is still supported.</p>
 <h2>NETWORK</h2>
-<p> Adding the <i>&#8211;network</i> option enables QEMU user networking in the rescue appliance. There are some differences between user networking and ordinary networking:</p>
+<p> Adding the <i>--network</i> option enables QEMU user networking in the rescue appliance. There are some differences between user networking and ordinary networking:</p>
 <dl>
 <dt>ping does not work</dt>
 <dd> Because the ICMP ECHO_REQUEST protocol generally requires root in order to send the ping packets, and because virt-rescue must be able to run as non-root, QEMU user networking is not able to emulate the <i><a href="/docs/linux/man/8-ping/">ping</a></i>(8) command. The ping command will appear to resolve addresses but will not be able to send or receive any packets. This does not mean that the network is not working.</dd>
@@ -164,7 +164,7 @@ virt - rescue[--options] - d domname virt - rescue[--options] - a disk.img[-a di
 <pre>
  virt-rescue --rw [-a ...] -a /tmp/corefiles
 </pre>
-<p> <code>NB.</code> If you use the <i>&#8211;ro</i> option, then virt-rescue will silently not write any core files to <i>/tmp/corefiles</i>.</p>
+<p> <code>NB.</code> If you use the <i>--ro</i> option, then virt-rescue will silently not write any core files to <i>/tmp/corefiles</i>.</p>
 <dt>3.</dt>
 <dd> Inside virt-rescue, mount the core files disk. Note replace <i>/dev/sdb1</i> with the last disk index. For example if the core files disk is the last of four disks, you would use <i>/dev/sdd1</i>. </dd>
 <pre>
@@ -205,7 +205,7 @@ virt - rescue[--options] - d domname virt - rescue[--options] - a disk.img[-a di
 <dt>$HOME/.libguestfs-tools.rc</dt>
 <dt>$XDG_CONFIG_DIRS/libguestfs/libguestfs-tools.conf</dt>
 <dt>/etc/libguestfs-tools.conf</dt>
-<dd> This configuration file controls the default read-only or read-write mode (<i>&#8211;ro</i> or <i>&#8211;rw</i>). </dd>
+<dd> This configuration file controls the default read-only or read-write mode (<i>--ro</i> or <i>--rw</i>). </dd>
 <p> See <i><a href="/docs/linux/man/5-libguestfs-tools-conf/">libguestfs-tools.conf</a></i>(5).</dl>
 <h2>SEE ALSO</h2>
 <p> <i>guestfs</i>(3), <i><a href="/docs/linux/man/1-guestfish/">guestfish</a></i>(1), <i><a href="/docs/linux/man/1-virt-cat/">virt-cat</a></i>(1), <i><a href="/docs/linux/man/1-virt-edit/">virt-edit</a></i>(1), <i><a href="/docs/linux/man/1-virt-filesystems/">virt-filesystems</a></i>(1), <i><a href="/docs/linux/man/5-libguestfs-tools-conf/">libguestfs-tools.conf</a></i>(5), <a rel="nofollow" href="http://libguestfs.org/.">http://libguestfs.org/.</a></p>

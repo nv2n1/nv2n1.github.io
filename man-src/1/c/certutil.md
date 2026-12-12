@@ -32,7 +32,7 @@ description: "certutil – Manage keys and certificate in both NSS databases and
 <p> -D</p>
 <dl>
 <dd> Delete a certificate from the certificate database.</dd></dl>
-<p> &#8211;rename</p>
+<p> --rename</p>
 <dl>
 <dd> Change the database nickname of a certificate.</dd></dl>
 <p> -E</p>
@@ -81,10 +81,10 @@ description: "certutil – Manage keys and certificate in both NSS databases and
 <p> -W</p>
 <dl>
 <dd> Change the password to a key database.</dd></dl>
-<p> &#8211;merge</p>
+<p> --merge</p>
 <dl>
 <dd> Merge two databases into one.</dd></dl>
-<p> &#8211;upgrade-merge</p>
+<p> --upgrade-merge</p>
 <dl>
 <dd> Upgrade an old database and merge it into a new database. This is used to migrate legacy NSS databases (cert8.db and key3.db) into the newer SQLite databases (cert9.db and key4.db).</dd></dl>
 <p> <code>Arguments</code> </p>
@@ -109,16 +109,16 @@ description: "certutil – Manage keys and certificate in both NSS databases and
 <dl>
 <dd> &bull; <code>dbm:</code> requests the legacy database</dd></dl>
 <p> If no prefix is specified the default type is retrieved from NSS_DEFAULT_DB_TYPE. If NSS_DEFAULT_DB_TYPE is not set then <code>dbm:</code> is the default.</dl>
-<p> &#8211;dump-ext-val OID</p>
+<p> --dump-ext-val OID</p>
 <dl>
 <dd> For single cert, print binary DER encoding of extension OID.</dd></dl>
 <p> -e</p>
 <dl>
 <dd> Check a certificate&#8217;s signature during the process of validating a certificate.</dd></dl>
-<p> &#8211;email email-address</p>
+<p> --email email-address</p>
 <dl>
 <dd> Specify the email address of a certificate to list. Used with the -L command option.</dd></dl>
-<p> &#8211;extGeneric OID:critical-flag:filename[,OID:critical-flag:filename]&#8230;</p>
+<p> --extGeneric OID:critical-flag:filename[,OID:critical-flag:filename]&#8230;</p>
 <dl>
 <dd> Add one or multiple extensions that certutil cannot encode yet, by loading their encodings from external files. </dd>
 <dl>
@@ -254,7 +254,7 @@ description: "certutil – Manage keys and certificate in both NSS databases and
 <p> -0 SSO_password</p>
 <dl>
 <dd> Set a site security officer password on a token.</dd></dl>
-<p> -1 | &#8211;keyUsage keyword,keyword</p>
+<p> -1 | --keyUsage keyword,keyword</p>
 <dl>
 <dd> Set an X.509 V3 Certificate Type Extension in the certificate. There are several available keywords: </dd>
 <dl>
@@ -286,7 +286,7 @@ description: "certutil – Manage keys and certificate in both NSS databases and
 <dl>
 <dd> Add a CRL distribution point extension to a certificate that is being created or added to a database. This extension identifies the URL of a certificate&#8217;s associated certificate revocation list (CRL). <code>certutil</code> prompts for the URL. </dd>
 <p> X.509 certificate extensions are described in RFC 5280.</dl>
-<p> -5 | &#8211;nsCertType keyword,keyword</p>
+<p> -5 | --nsCertType keyword,keyword</p>
 <dl>
 <dd> Add an X.509 V3 certificate type extension to a certificate that is being created or added to the database. There are several available keywords: </dd>
 <dl>
@@ -306,7 +306,7 @@ description: "certutil – Manage keys and certificate in both NSS databases and
 <dl>
 <dd> &bull; critical</dd></dl>
 <p> X.509 certificate extensions are described in RFC 5280.</dl>
-<p> -6 | &#8211;extKeyUsage keyword,keyword</p>
+<p> -6 | --extKeyUsage keyword,keyword</p>
 <dl>
 <dd> Add an extended key usage extension to a certificate that is being created or added to the database. Several keywords are available: </dd>
 <dl>
@@ -334,56 +334,56 @@ description: "certutil – Manage keys and certificate in both NSS databases and
 <p> -8 dns-names</p>
 <dl>
 <dd> Add a comma-separated list of DNS names to the subject alternative name extension of a certificate or certificate request that is being created or added to the database. Subject alternative name extensions are described in Section 4.2.1.7 of RFC 3280.</dd></dl>
-<p> &#8211;extAIA</p>
+<p> --extAIA</p>
 <dl>
 <dd> Add the Authority Information Access extension to the certificate. X.509 certificate extensions are described in RFC 5280.</dd></dl>
-<p> &#8211;extSIA</p>
+<p> --extSIA</p>
 <dl>
 <dd> Add the Subject Information Access extension to the certificate. X.509 certificate extensions are described in RFC 5280.</dd></dl>
-<p> &#8211;extCP</p>
+<p> --extCP</p>
 <dl>
 <dd> Add the Certificate Policies extension to the certificate. X.509 certificate extensions are described in RFC 5280.</dd></dl>
-<p> &#8211;extPM</p>
+<p> --extPM</p>
 <dl>
 <dd> Add the Policy Mappings extension to the certificate. X.509 certificate extensions are described in RFC 5280.</dd></dl>
-<p> &#8211;extPC</p>
+<p> --extPC</p>
 <dl>
 <dd> Add the Policy Constraints extension to the certificate. X.509 certificate extensions are described in RFC 5280.</dd></dl>
-<p> &#8211;extIA</p>
+<p> --extIA</p>
 <dl>
 <dd> Add the Inhibit Any Policy Access extension to the certificate. X.509 certificate extensions are described in RFC 5280.</dd></dl>
-<p> &#8211;extSKID</p>
+<p> --extSKID</p>
 <dl>
 <dd> Add the Subject Key ID extension to the certificate. X.509 certificate extensions are described in RFC 5280.</dd></dl>
-<p> &#8211;extNC</p>
+<p> --extNC</p>
 <dl>
 <dd> Add a Name Constraint extension to the certificate. X.509 certificate extensions are described in RFC 5280.</dd></dl>
-<p> &#8211;extSAN type:name[,type:name]&#8230;</p>
+<p> --extSAN type:name[,type:name]&#8230;</p>
 <dl>
 <dd> Create a Subject Alt Name extension with one or multiple names. </dd>
 <p> -type: directory, dn, dns, edi, ediparty, email, ip, ipaddr, other, registerid, rfc822, uri, x400, x400addr</dl>
-<p> &#8211;empty-password</p>
+<p> --empty-password</p>
 <dl>
 <dd> Use empty password when creating new certificate database with -N.</dd></dl>
-<p> &#8211;keyAttrFlags attrflags</p>
+<p> --keyAttrFlags attrflags</p>
 <dl>
 <dd> PKCS #11 key Attributes. Comma separated list of key attribute flags, selected from the following list of choices: {token | session} {public | private} {sensitive | insensitive} {modifiable | unmodifiable} {extractable | unextractable}</dd></dl>
-<p> &#8211;keyOpFlagsOn opflags, &#8211;keyOpFlagsOff opflags</p>
+<p> --keyOpFlagsOn opflags, --keyOpFlagsOff opflags</p>
 <dl>
 <dd> PKCS #11 key Operation Flags. Comma separated list of one or more of the following: {token | session} {public | private} {sensitive | insensitive} {modifiable | unmodifiable} {extractable | unextractable}</dd></dl>
-<p> &#8211;new-n nickname</p>
+<p> --new-n nickname</p>
 <dl>
 <dd> A new nickname, used when renaming a certificate.</dd></dl>
-<p> &#8211;source-dir certdir</p>
+<p> --source-dir certdir</p>
 <dl>
 <dd> Identify the certificate database directory to upgrade.</dd></dl>
-<p> &#8211;source-prefix certdir</p>
+<p> --source-prefix certdir</p>
 <dl>
 <dd> Give the prefix of the certificate and key databases to upgrade.</dd></dl>
-<p> &#8211;upgrade-id uniqueID</p>
+<p> --upgrade-id uniqueID</p>
 <dl>
 <dd> Give the unique ID of the database to upgrade.</dd></dl>
-<p> &#8211;upgrade-token-name name</p>
+<p> --upgrade-token-name name</p>
 <dl>
 <dd> Set the name of the token to use while it is being upgraded.</dd></dl>
 <p> -@ pwfile</p>
@@ -436,7 +436,7 @@ Generating key.  This may take a few moments...
 <p> A valid certificate must be issued by a trusted CA. This can be done by specifying a CA certificate (<code>-c</code>) that is stored in the certificate database. If a CA key pair is not available, you can create a self-signed certificate using the <code>-x</code> argument with the <code>-S</code> command option. </p>
 <dl>
 <dd>
-$ certutil &#8211; S &#8211; k rsa | dsa | ec &#8211; n certname &#8211; s subject[-c issuer | -x] &#8211; t trustargs &#8211; d [sql:] directory[-m serial &#8211; number][-v valid &#8211; months][-w offset &#8211; months][-p phone][-1][-2][-3][-4][-5 keyword][-6 keyword][-7 emailAddress][-8 dns &#8211; names][&#8211;extAIA][&#8211;extSIA][&#8211;extCP][&#8211;extPM][&#8211;extPC][&#8211;extIA][&#8211;extSKID]
+$ certutil &#8211; S &#8211; k rsa | dsa | ec &#8211; n certname &#8211; s subject[-c issuer | -x] &#8211; t trustargs &#8211; d [sql:] directory[-m serial &#8211; number][-v valid &#8211; months][-w offset &#8211; months][-p phone][-1][-2][-3][-4][-5 keyword][-6 keyword][-7 emailAddress][-8 dns &#8211; names][--extAIA][--extSIA][--extCP][--extPM][--extPC][--extIA][--extSKID]
 </dd></dl>
 <p> The series of numbers and <code>--ext*</code> options set certificate extensions that can be added to the certificate when it is generated by the CA. Interactive prompts will result. </p>
 <p> For example, this creates a self-signed certificate: </p>
@@ -679,7 +679,7 @@ certutil&#8211; upgrade &#8211; merge &#8211; d [sql:] directory[-P dbprefix]&#8
 <p> For example: </p>
 <dl>
 <dd>
-$ certutil&#8211; upgrade &#8211; merge &#8211; d sql : / home / my / sharednssdb&#8211; source &#8211; dir / opt / my &#8211; app / alias / &#8211;source &#8211; prefix serverapp &#8211; &#8211;upgrade &#8211; id 1 &#8211;upgrade &#8211; token &#8211; name internal
+$ certutil&#8211; upgrade &#8211; merge &#8211; d sql : / home / my / sharednssdb&#8211; source &#8211; dir / opt / my &#8211; app / alias / --source &#8211; prefix serverapp &#8211; --upgrade &#8211; id 1 --upgrade &#8211; token &#8211; name internal
 </dd></dl>
 <p> The <code>--merge</code> command only requires information about the location of the original database; since it doesn&#8217;t change the format of the database, it can write over information without performing interim step. </p>
 <dl>

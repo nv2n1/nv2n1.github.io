@@ -37,8 +37,8 @@ tracker daemon --miner &lt;miner&gt; --resume &lt;cookie&gt;
 <p> &bull; <i>miners</i> &#8211; Only data miners. </p>
 </dl>
 <dt><code>-t, --terminate</code>=[daemons]</dt>
-<dd> This uses SIGTERM to stop all Tracker processes found matching the parameter, if no extra parameter is passed, &quot;all&quot; will be assumed. This is recommended over &#8211;kill because it gives the processes time to shutdown cleanly. </dd>
-<p> For a list of possible <i>daemons</i>, see &#8211;kill.</p>
+<dd> This uses SIGTERM to stop all Tracker processes found matching the parameter, if no extra parameter is passed, &quot;all&quot; will be assumed. This is recommended over --kill because it gives the processes time to shutdown cleanly. </dd>
+<p> For a list of possible <i>daemons</i>, see --kill.</p>
 <dt><code>-s, --start</code></dt>
 <dd> Starts all miners. This indirectly starts <code>tracker-store</code> too because it is needed for miners to operate properly. The store is started from D-Bus.</dd>
 <dt><code>--get-log-verbosity</code></dt>

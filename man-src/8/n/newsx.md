@@ -74,7 +74,7 @@ description: "newsx – news server exchange; post and fetch news articles"
 <dt><code>-p</code>, <code>--no-post</code></dt>
 <dd>Do not attempt to do any posting.</dd>
 <dt><code>--ihave</code></dt>
-<dd>Use NNTP IHAVE mechanism for submitting news messages, instead of the default POST. If this is for forwarding news in general, and not necessarily news generated locally, the setting of the &#8211;fail and &#8211;bounce option should be carefully reviewed.</dd>
+<dd>Use NNTP IHAVE mechanism for submitting news messages, instead of the default POST. If this is for forwarding news in general, and not necessarily news generated locally, the setting of the --fail and --bounce option should be carefully reviewed.</dd>
 <dt><code>-m</code>, <code>--no-msgid</code></dt>
 <dd>Remove any message-ID header field from the posted message. This should cause the receiving end to generate a fresh message-ID. It should never been used together with <code>--ihave</code>.</dd>
 <dt><code>-k</code>, <code>&#8212;-keep-path</code></dt>
@@ -125,11 +125,11 @@ description: "newsx – news server exchange; post and fetch news articles"
 <dd>Specify pattern for groups to be fetched that will apply in addition to the ones in <code>/usr/lib/news/newsfeeds</code>. The syntax is basically the same as for INN <i><a href="/docs/linux/man/5-newsfeeds/">newsfeeds</a></i>(5). It is recommended to put <i>list</i> in single quotes, since shells may otherwise treat the ! character in strange ways. For a list that specifies only negations, an initial &#8216;*&#8217; clause will be assumed.</dd>
 <dt>This options is particularily useful to specify unsymmetric behaviour, i.e.</dt>
 <dd>groups where there will be outgoing traffic, but no incoming articles. For instance, to explicitly avoid fetching of control groups, use:<br/>
- <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt> &#8211;groups &#8216;!control.*&#8217;
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt> --groups &#8216;!control.*&#8217;
 </dd></dl>
 <p> It can also be useful to specify that only a subset of groups should be fetched for the occasion, e.g:<br/>
- <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt> &#8211;groups &#8216;comp.*,!*.advocacy&#8217;</p>
-<p> It is recommended to put the argument for &#8211;groups in single quotes.</p>
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt> --groups &#8216;comp.*,!*.advocacy&#8217;</p>
+<p> It is recommended to put the argument for --groups in single quotes.</p>
 <h2>General Options</h2>
 <dl>
 <dt><code>-c</code>, <code>--cnews</code></dt>
@@ -146,7 +146,7 @@ description: "newsx – news server exchange; post and fetch news articles"
 <dd>Do not update the process status display. </dd>
 </dl>
 <h2>Options For Newsgroups</h2>
-<p>Note: Unless otherwise specified, these options are <code>in addition to</code> the usual actions and do <code>not</code> imply &#8211;no-post or &#8211;no-fetch. Specify those switches if desired.</p>
+<p>Note: Unless otherwise specified, these options are <code>in addition to</code> the usual actions and do <code>not</code> imply --no-post or --no-fetch. Specify those switches if desired.</p>
 <dl>
 <dt><code>--list</code><i> listname</i></dt>
 <dd>Obtain a list of newsgroups from the newsserver to <i>listname</i>. The list consists of one line per newsgroup, containing the newsgroup name, a blank, and a letter showing the group status (usually &#8216;y&#8217; for an active group, &#8216;m&#8217; for a moderated group).</dd>

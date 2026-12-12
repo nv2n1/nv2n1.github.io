@@ -37,7 +37,7 @@ description: "install-docs – manage online Debian documentation"
 <dt><code>-r</code> <i>file</i> [<i>file</i> &#8230;], <code>--remove</code> <i>file</i> [<i>file</i> &#8230;]</dt>
 <dd>Remove the documentation identified by the control file <i>file</i>.</dd>
 <dt><code>-c</code> <i>file</i> [<i>file</i> &#8230;], <code>--check</code> <i>file</i> [<i>file</i> &#8230;]</dt>
-<dd>Check the control file <i>file</i> and display number of possible problems found. Use with <i>&#8211;verbose</i> to get the actual locations of errors and warnings. If <i>&#8211;rootdir</i> was also given, its argument will be prepended to names of the files given if the `Files&#8217; and `Index&#8217; fields of the <i>file</i>.</dd>
+<dd>Check the control file <i>file</i> and display number of possible problems found. Use with <i>--verbose</i> to get the actual locations of errors and warnings. If <i>--rootdir</i> was also given, its argument will be prepended to names of the files given if the `Files&#8217; and `Index&#8217; fields of the <i>file</i>.</dd>
 <dt><code>-R</code>, <code>--remove-all</code></dt>
 <dd>De-register all registered documents.</dd>
 <dt><code>-I</code>, <code>--install-all</code></dt>

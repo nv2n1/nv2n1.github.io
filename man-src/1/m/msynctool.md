@@ -11,26 +11,26 @@ description: "msynctool – Command line interface for OpenSync"
 <p> msynctool &#8211; Command line interface for OpenSync</p>
 <h2>SYNTAX</h2>
 <p> msynctool <i>option</i> [<i>arguments</i>] [<i>option</i>]<br/>
- msynctool &#8211;sync SYNC_GROUP</p>
+ msynctool --sync SYNC_GROUP</p>
 <h2>DESCRIPTION</h2>
 <p> Command line interface for OpenSync<br/>
  You can use this tool to synchronize your devices and applications using the OpenSync framework from the command line. </p>
 <dl>
 <dt>&#8211; First you have to create a SYNC_GROUP:</dt>
-<dd> msynctool &#8211;addgroup evo2-sync</dd>
+<dd> msynctool --addgroup evo2-sync</dd>
 <dt>&#8211; Now you have to add the members to this group. (2 at least)</dt>
 </dl>
 <p> <code>Note: The first argument to the --addmember command is the group to which you want to add a member, the second argument is the name of the plugin to add.</code></p>
 <dl>
-<dd> msynctool &#8211;addmember evo2-sync evo2-sync</dd>
-<dd> msynctool &#8211;addmember evo2-sync file-sync</dd>
+<dd> msynctool --addmember evo2-sync evo2-sync</dd>
+<dd> msynctool --addmember evo2-sync file-sync</dd>
 <dt>&#8211; The next thing you have to do is to configure the plugins.</dt>
-<dd> msynctool &#8211;configure evo2-sync 1<br/>
+<dd> msynctool --configure evo2-sync 1<br/>
  (configures the first group member)</dd>
-<dd> msynctool &#8211;configure evo2-sync 2<br/>
+<dd> msynctool --configure evo2-sync 2<br/>
  (configures the second group member)</dd>
 <dt>&#8211; Now your group is ready for usage!</dt>
-<dd> msynctool &#8211;sync evo2-sync </dd>
+<dd> msynctool --sync evo2-sync </dd>
 </dl>
 <h2>OPTIONS</h2>
 <dl>
@@ -50,7 +50,7 @@ description: "msynctool – Command line interface for OpenSync"
 <dt><code>--filter-objtype</code> <i>objtype</i></dt>
 <dd> Filter out objtype</dd>
 <dd> For example, the following syncs only contacts:</dd>
-<dd> msynctool &#8211;sync evo2-sync &#8211;filter-objtype event &#8211;filter-objtype note &#8211;filter-objtype todo</dd></dl>
+<dd> msynctool --sync evo2-sync --filter-objtype event --filter-objtype note --filter-objtype todo</dd></dl>
 <p> <code>Note: if you use &quot;--filter-objtype data&quot; it syncs nothing !?</code></p>
 <dl>
 <dt><code>--slow-sync</code> <i>objtype</i></dt>

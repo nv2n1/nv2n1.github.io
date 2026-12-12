@@ -20,7 +20,7 @@ description: "xtables-legacy — iptables using old getsockopt/setsockopt-based 
 <pre> iptables -V
  iptables v1.7 (legacy)</pre>
 <h2>Limitations</h2>
-<p>When inserting a rule using iptables -A or iptables -I, iptables first needs to retrieve the current active ruleset, change it to include the new rule, and then commit back the result. This means that if two instances of iptables are running concurrently, one of the updates might be lost. This can be worked around partially with the &#8211;wait option. </p>
+<p>When inserting a rule using iptables -A or iptables -I, iptables first needs to retrieve the current active ruleset, change it to include the new rule, and then commit back the result. This means that if two instances of iptables are running concurrently, one of the updates might be lost. This can be worked around partially with the --wait option. </p>
 <p> There is also no method to monitor changes to the ruleset, except periodically calling iptables-legacy-save and checking for any differences in output. </p>
 <p> <code><a href="/docs/linux/man/8-xtables-monitor/">xtables-monitor</a>(8)</code> will need the <code><a href="/docs/linux/man/8-xtables-nft/">xtables-nft</a>(8)</code> versions to work, it cannot display changes made using the <code>iptables-legacy</code> tools.</p>
 <h2>See Also</h2>

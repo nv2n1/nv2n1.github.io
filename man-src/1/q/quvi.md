@@ -66,7 +66,7 @@ description: "quvi – query video tool"
 </pre>
 <h2>DEBUGGING</h2>
 <dl>
-<dt>quvi &#8211;debug URL</dt>
+<dt>quvi --debug URL</dt>
 <dd> Spew out libcurl verbose mode messages.</dd>
 <dt>$prefix/share/quvi/lua/README</dt>
 <dt>$prefix/share/quvi/lua/website/README</dt>

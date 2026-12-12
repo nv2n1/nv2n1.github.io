@@ -456,4 +456,4 @@ eth1&nbsp;<br/>
 <p>Joseph Mack.<br/>
  Information derived from doc/keepalived.conf.SYNOPSIS, doc/samples/keepalived.conf.* and Changelog by Alexandre Cassen for keepalived-1.1.4, and from HOWTOs by Adam Fletcher and Vince Worthington.</p>
 <h2>See Also</h2>
-<p><a href="/docs/linux/man/8-ipvsadm/">ipvsadm</a>(8), ip &#8211;help. </p>
+<p><a href="/docs/linux/man/8-ipvsadm/">ipvsadm</a>(8), ip --help. </p>

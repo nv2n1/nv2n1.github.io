@@ -52,7 +52,7 @@ description: "btrfs-balance – balance block groups on a btrfs filesystem"
 <dd>start the balance operation according to the specified filters, no filters will rewrite the entire filesystem. The process runs in the foreground. </dd>
 <dl>
 <dd> <code>Note</code> <br/>
- the balance command without filters will basically rewrite everything in the filesystem. The run time is potentially very long, depending on the filesystem size. To prevent starting a full balance by accident, the user is warned and has a few seconds to cancel the operation before it starts. The warning and delay can be skipped with <i>&#8211;full-balance</i> option. </dd>
+ the balance command without filters will basically rewrite everything in the filesystem. The run time is potentially very long, depending on the filesystem size. To prevent starting a full balance by accident, the user is warned and has a few seconds to cancel the operation before it starts. The warning and delay can be skipped with <i>--full-balance</i> option. </dd>
 </dl>
 <p> Please note that the filters must be written together with the <i>-d</i>, <i>-m</i> and <i>-s</i> options, because they&#8217;re optional and bare <i>-d</i> etc also work and mean no filters. </p>
 <p> <code>Options</code> </p>
@@ -71,7 +71,7 @@ description: "btrfs-balance – balance block groups on a btrfs filesystem"
 <p> -f</p>
 <dl>
 <dd>force a reduction of metadata integrity, eg. when going from <i>raid1</i> to <i>single</i></dd></dl>
-<p> &#8211;background|&#8211;bg</p>
+<p> --background|&#8211;bg</p>
 <dl>
 <dd>run the balance operation asynchronously in the background, uses <code><a href="/docs/linux/man/2-fork/">fork</a></code>(2) to start the process that calls the kernel ioctl</dd></dl>
 </dl>

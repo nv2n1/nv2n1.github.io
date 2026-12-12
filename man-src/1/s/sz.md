@@ -43,7 +43,7 @@ description: "sx, sb, sz – XMODEM, YMODEM, ZMODEM file send"
 <dt><code>-8, --try-8k</code></dt>
 <dd> Try to go up to 8KB blocksize. This is incompatible with standard zmodem, but a common extension in the bbs world. (ZMODEM only).</dd>
 <dt><code>--start-8k</code></dt>
-<dd> Start with 8KB blocksize. Like &#8211;try-8k.</dd>
+<dd> Start with 8KB blocksize. Like --try-8k.</dd>
 <dt><code>-a, --ascii</code></dt>
 <dd> Convert NL characters in the transmitted file to CR/LF. This is done by the sender for XMODEM and YMODEM, by the receiver for ZMODEM.</dd>
 <dt><code>-b, --binary</code></dt>
@@ -75,9 +75,9 @@ description: "sx, sb, sz – XMODEM, YMODEM, ZMODEM file send"
 <dt><code>-L N, --packetlen N</code></dt>
 <dd> Use ZMODEM sub-packets of length N. A larger N (32 &lt;= N &lt;= 1024) gives slightly higher throughput, a smaller N speeds error recovery. The default is 128 below 300 baud, 256 above 300 baud, or 1024 above 2400 baud.</dd>
 <dt><code>-m N, --min-bps N</code></dt>
-<dd> Stop transmission if BPS-Rate (Bytes Per Second) falls below N for a certain time (see &#8211;min-bps-time option).</dd>
+<dd> Stop transmission if BPS-Rate (Bytes Per Second) falls below N for a certain time (see --min-bps-time option).</dd>
 <dt><code>-M N, --min-bps-time</code></dt>
-<dd> Used together with &#8211;min-bps. Default is 120 (seconds).</dd>
+<dd> Used together with --min-bps. Default is 120 (seconds).</dd>
 <dt><code>-l N, --framelen N</code></dt>
 <dd> Wait for the receiver to acknowledge correct data every <code>N</code> (32 &lt;= N &lt;= 1024) characters. This may be used to avoid network overrun when XOFF flow control is lacking.</dd>
 <dt><code>-n, --newer</code></dt>

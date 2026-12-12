@@ -34,7 +34,7 @@ description: "avahi-dnsconfd – Unicast DNS server from mDNS/DNS-SD configurati
 <h2>Files</h2>
 <p><i>/etc/avahi/avahi-dnsconfd.action</i>: the script to run when a DNS server is found or removed.</p>
 <h2>Signals</h2>
-<p><i>SIGINT, SIGTERM</i>: avahi-dnsconfd will shutdown. This is issued by passing &#8211;kill to avahi-daemon. </p>
+<p><i>SIGINT, SIGTERM</i>: avahi-dnsconfd will shutdown. This is issued by passing --kill to avahi-daemon. </p>
 <p> <i>SIGHUP</i>: avahi-dnsconfd will refresh the DNS server data.</p>
 <h2>Authors</h2>
 <p>The Avahi Developers &lt;avahi (at) lists (dot) freedesktop (dot) org&gt;; Avahi is available from <code><a rel="nofollow" href="http://avahi.org/">http://avahi.org/</a></code></p>

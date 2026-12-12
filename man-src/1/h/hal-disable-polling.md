@@ -16,15 +16,15 @@ description: "hal-disable-polling – disable polling on drives with removable m
 <h2>OPTIONS</h2>
 <p> The following options are supported:</p>
 <dl>
-<dt><i>&#8211;udi</i></dt>
+<dt><i>--udi</i></dt>
 <dd> The UDI (<i>Unique Device Identifier</i>) of the device object.</dd>
-<dt><i>&#8211;device</i></dt>
+<dt><i>--device</i></dt>
 <dd> The device file of the drive.</dd>
-<dt><i>&#8211;enable-polling</i></dt>
+<dt><i>--enable-polling</i></dt>
 <dd> Enable polling instead of disabling it.</dd>
-<dt><i>&#8211;help</i></dt>
+<dt><i>--help</i></dt>
 <dd> Print out usage.</dd>
-<dt><i>&#8211;version</i></dt>
+<dt><i>--version</i></dt>
 <dd> Print the version. </dd>
 </dl>
 <h2>NOTES</h2>

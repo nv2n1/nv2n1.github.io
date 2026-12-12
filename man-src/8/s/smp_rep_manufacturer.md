@@ -9,7 +9,7 @@ description: "smp_rep_manufacturer – invoke REPORT MANUFACTURER INFORMATION SM
 
 <p>smp_rep_manufacturer &#8211; invoke REPORT MANUFACTURER INFORMATION SMP function</p>
 <h2>Synopsis</h2>
-<p><code>smp_rep_manufacturer</code> [<i>&#8211;help</i>] [<i>&#8211;hex</i>] [<i>&#8211;interface=PARAMS</i>] [<i>&#8211;raw</i>] [<i>&#8211;sa=SAS_ADDR</i>] [<i>&#8211;verbose</i>] [<i>&#8211;version</i>] [<i>&#8211;zero</i>] <i>SMP_DEVICE[,N]</i></p>
+<p><code>smp_rep_manufacturer</code> [<i>--help</i>] [<i>--hex</i>] [<i>--interface=PARAMS</i>] [<i>--raw</i>] [<i>--sa=SAS_ADDR</i>] [<i>--verbose</i>] [<i>--version</i>] [<i>--zero</i>] <i>SMP_DEVICE[,N]</i></p>
 <h2>Description</h2>
 <p>Sends a SAS Serial Management Protocol (SMP) REPORT MANUFACTURER INFORMATION function request to an SMP target. The SMP target is identified by the <i>SMP_DEVICE</i> and the <i>SAS_ADDR</i>. Depending on the interface, the <i>SAS_ADDR</i> may be deduced from the <i>SMP_DEVICE</i>. The mpt interface uses <i>SMP_DEVICE</i> to identify a HBA (an SMP initiator) and needs the additional <i>,N</i> to differentiate between HBAs if there are multiple present.</p>
 <h2>Options</h2>

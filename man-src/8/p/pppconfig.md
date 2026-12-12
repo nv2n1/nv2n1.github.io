@@ -9,7 +9,7 @@ description: "pppconfig – configure pppd to connect to the Internet"
 
 <p>pppconfig &#8211; configure pppd to connect to the Internet</p>
 <h2>Synopsis</h2>
-<p><code>pppconfig</code> [&#8211;version] | [&#8211;help] | [[&#8211;dialog] | [&#8211;whiptail] | [&#8211;gdialog] [&#8211;noname] | [providername]]</p>
+<p><code>pppconfig</code> [--version] | [--help] | [[--dialog] | [--whiptail] | [--gdialog] [--noname] | [providername]]</p>
 <h2>Description</h2>
 <p><code>pppconfig</code> is a <code>dialog</code> based interactive, menu driven utility to help automate setting up a dial out ppp connection. It provides extensive explanations at each step. pppconfig supports PAP, CHAP, and chat methods of authentication. It uses the standard ppp configuration files and sets ppp up so that the standard pon and poff commands can be used to control ppp. Some features supported by pppconfig are:<br/>
  &#8211; Multiple ISP&#8217;s with separate nameservers.<br/>

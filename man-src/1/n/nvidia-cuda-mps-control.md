@@ -21,7 +21,7 @@ description: "nvidia-cuda-mps-control – NVIDIA CUDA Multi Process Service mana
 <p> Start the MPS control daemon in background mode, assuming the user has enough privilege (e.g. root). Parent process exits when control daemon started listening for client connections.</p>
 <h3>-f</h3>
 <p> Start the MPS control daemon in foreground mode, assuming the user has enough privilege (e.g. root). The debug messages are sent to standard output.</p>
-<h3>-h, &#8211;help</h3>
+<h3>-h, --help</h3>
 <p> Print a help message.</p>
 <h3>&lt;no arguments&gt;</h3>
 <p> Start the front-end management user interface to the MPS control daemon, which needs to be started first. The front-end UI keeps reading commands from stdin until EOF. Commands are separated by the newline character. If an invalid command is issued and rejected, an error message will be printed to stdout. The exit status of the front-end UI is zero if communication with the daemon is successful. A non-zero value is returned if the daemon is not found or connection to the daemon is broken unexpectedly. See the &quot;quit&quot; command below for more information about the exit status. </p>

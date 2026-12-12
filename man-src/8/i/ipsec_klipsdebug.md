@@ -11,12 +11,12 @@ description: "ipsec_klipsdebug – set KLIPS and MAST debug features and level. 
 <h2>Synopsis</h2>
 <dl>
 <dt> <code>ipsec</code> <i>klipsdebug</i></dt>
-<dd><i>ipsec klipsdebug</i> &#8211;set <i>flagname</i></dd>
-<dd><i>ipsec klipsdebug</i> &#8211;clear <i>flagname</i></dd>
-<dd><i>ipsec klipsdebug</i> &#8211;all</dd>
-<dd><i>ipsec klipsdebug</i> &#8211;none</dd>
-<dd><i>ipsec klipsdebug</i> &#8211;help</dd>
-<dd><i>ipsec klipsdebug</i> &#8211;version</dd></dl>
+<dd><i>ipsec klipsdebug</i> --set <i>flagname</i></dd>
+<dd><i>ipsec klipsdebug</i> --clear <i>flagname</i></dd>
+<dd><i>ipsec klipsdebug</i> --all</dd>
+<dd><i>ipsec klipsdebug</i> --none</dd>
+<dd><i>ipsec klipsdebug</i> --help</dd>
+<dd><i>ipsec klipsdebug</i> --version</dd></dl>
 <h2>Description</h2>
 <p><i>Klipsdebug</i></p>
 <dd>sets and clears flags that control various parts of the debugging output of Klips (the kernel portion of FreeS/WAN IPSEC). The form with no additional arguments lists the present contents of /proc/net/ipsec_klipsdebug. The <code>--set</code> form turns the specified flag on, while the <code>--clear</code> form turns the specified flag off. The <code>--all</code> form turns all flags on except verbose, while the <code>--none</code> form turns all flags off. </dd>

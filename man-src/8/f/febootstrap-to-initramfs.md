@@ -16,10 +16,10 @@ description: "febootstrap-to-initramfs – Convert febootstrap root to initramfs
 <p> The permissions inside the initrd image are corrected automatically (see the discussion of fakeroot logfile in the <i><a href="/docs/linux/man/8-febootstrap/">febootstrap</a></i>(8) page). You do <i>not</i> need to run this command as root.</p>
 <h2>Options</h2>
 <dl>
-<dt>&#8211;files=filelist</dt>
+<dt>--files=filelist</dt>
 <dd><tt>&quot;filelist&quot;</tt> should be a file containing a list of the files to be added to the initramfs (one per line). Only those files are added and any others are ignored. </dd>
 <p> When the <tt>&quot;--files&quot;</tt> option is not given, all files in <tt>&quot;DIR&quot;</tt> are added to the initramfs image.</p>
-<dt>&#8211;nocompress</dt>
+<dt>--nocompress</dt>
 <dd>This prevents the initramfs image from being compressed. </dd>
 <p> Linux can boot from uncompressed initramfs images (in fact, faster), but they take up a lot more space on disk.</dl>
 <h2>/init</h2>

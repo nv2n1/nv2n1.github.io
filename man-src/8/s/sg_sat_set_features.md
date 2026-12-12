@@ -9,7 +9,7 @@ description: "sg_sat_set_features – use ATA SET FEATURES command via a SCSI to
 
 <p>sg_sat_set_features &#8211; use ATA SET FEATURES command via a SCSI to ATA Translation (SAT) layer</p>
 <h2>Synopsis</h2>
-<p><code>sg_sat_set_features</code> [<i>&#8211;count=CO</i>] [<i>&#8211;ck_cond</i>] [<i>&#8211;feature=FEA</i>] [<i>&#8211;help</i>] [<i>&#8211;lba=LBA</i>] [<i>&#8211;len=</i>{16|12}] [<i>&#8211;verbose</i>] [<i>&#8211;version</i>] <i>DEVICE</i></p>
+<p><code>sg_sat_set_features</code> [<i>--count=CO</i>] [<i>--ck_cond</i>] [<i>--feature=FEA</i>] [<i>--help</i>] [<i>--lba=LBA</i>] [<i>--len=</i>{16|12}] [<i>--verbose</i>] [<i>--version</i>] <i>DEVICE</i></p>
 <h2>Description</h2>
 <p>This utility sends an ATA SET FEATURES command to the <i>DEVICE</i>. This command is used to change settings of ATA non-packet (i.e. disks) and packet devices (e.g. cd/dvd drives). Rather than send the SET FEATURES command directly to the device it is sent via a SCSI transport which is assumed to contain a SCSI to ATA Translation (SAT) Layer (SATL). The SATL may be in an operating system driver, in host bus adapter firmware or in some external enclosure. </p>
 <p> The SAT standard (SAT ANSI INCITS 431-2007, prior draft: sat-r09.pdf at <a rel="nofollow" href="http://www.t10.org">www.t10.org</a>) defines two SCSI &quot;ATA PASS-THROUGH&quot; commands: one using a 16 byte &quot;cdb&quot; and the other with a 12 byte cdb. This utility defaults to using the 16 byte cdb variant. SAT-2 is also a standard: SAT-2 ANSI INCITS 465-2010 and the draft prior to that is sat2r09.pdf . The SAT-3 project has started and the most recent draft is sat3r01.pdf . </p>
@@ -26,7 +26,7 @@ description: "sg_sat_set_features – use ATA SET FEATURES command via a SCSI to
 <dt><code>-h</code>, <code>--help</code></dt>
 <dd>outputs the usage message summarizing command line options then exits. Ignores <i>DEVICE</i> if given.</dd>
 <dt><code>-L</code>, <code>--lba</code>=<i>LBA</i></dt>
-<dd>the number <i>LBA</i> is placed in the &quot;lba&quot; field of the ATA SET FEATURES command. Only some sub-commands (a term used for the value placed in the &quot;feature&quot; field) require the lba field to be set. This value is typically not a &quot;logical block address&quot; as the acronym might imply. The default value placed in the &quot;lba&quot; field is 0. The maximum value allowed for <i>LBA</i> is 0xfffffffe (or 0xffffff if <i>&#8211;len=</i>12).</dd>
+<dd>the number <i>LBA</i> is placed in the &quot;lba&quot; field of the ATA SET FEATURES command. Only some sub-commands (a term used for the value placed in the &quot;feature&quot; field) require the lba field to be set. This value is typically not a &quot;logical block address&quot; as the acronym might imply. The default value placed in the &quot;lba&quot; field is 0. The maximum value allowed for <i>LBA</i> is 0xfffffffe (or 0xffffff if <i>--len=</i>12).</dd>
 <dt><code>-l</code>, <code>--len</code>={16|12}</dt>
 <dd>this is the length of the SCSI cdb used for the ATA PASS-THROUGH commands. The argument can either be 16 or 12. The default is 16. Some SCSI transports cannot convey SCSI commands longer than 12 bytes.</dd>
 <dt><code>-v</code>, <code>--verbose</code></dt>

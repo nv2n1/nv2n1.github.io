@@ -9,7 +9,7 @@ description: "smp_rep_exp_route_tbl – invoke REPORT EXPANDER ROUTE TABLE LIST 
 
 <p>smp_rep_exp_route_tbl &#8211; invoke REPORT EXPANDER ROUTE TABLE LIST SMP function</p>
 <h2>Synopsis</h2>
-<p><code>smp_rep_exp_route_tbl</code> [<i>&#8211;brief</i>] [<i>&#8211;help</i>] [<i>&#8211;hex</i>] [<i>&#8211;index=IN</i>] [<i>&#8211;interface=PARAMS</i>] [<i>&#8211;num=NUM</i>] [<i>&#8211;phy=ID</i>] [<i>&#8211;raw</i>] [<i>&#8211;sa=SAS_ADDR</i>] [<i>&#8211;verbose</i>] [<i>&#8211;version</i>] <i>SMP_DEVICE[,N]</i></p>
+<p><code>smp_rep_exp_route_tbl</code> [<i>--brief</i>] [<i>--help</i>] [<i>--hex</i>] [<i>--index=IN</i>] [<i>--interface=PARAMS</i>] [<i>--num=NUM</i>] [<i>--phy=ID</i>] [<i>--raw</i>] [<i>--sa=SAS_ADDR</i>] [<i>--verbose</i>] [<i>--version</i>] <i>SMP_DEVICE[,N]</i></p>
 <h2>Description</h2>
 <p>Sends a SAS Serial Management Protocol (SMP) REPORT EXPANDER ROUTE TABLE LIST function request to an SMP target and decodes or outputs the response. The SMP target is identified by the <i>SMP_DEVICE</i> and the <i>SAS_ADDR</i>. Depending on the interface, the <i>SAS_ADDR</i> may be deduced from the <i>SMP_DEVICE</i>. The mpt interface uses <i>SMP_DEVICE</i> to identify a HBA (an SMP initiator) and needs the additional <i>,N</i> to differentiate between HBAs if there are multiple present. </p>
 <p> There are two expander route table types: phy-based and expander-based. The expander-based route table was introduced in SAS-2 and supersedes the phy-based route tables. The REPORT EXPANDER ROUTE TABLE LIST function is associated with an expander-based route table. There is no corresponding CONFIGURE function because a expander-based route table is self-configured.</p>

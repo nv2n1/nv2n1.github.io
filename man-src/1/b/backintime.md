@@ -11,7 +11,7 @@ description: "backintime – a simple backup tool for Linux."
 <p> backintime &#8211; a simple backup tool for Linux. </p>
 <p> This is command line tool. The graphical tools are: backintime-gnome and backintime-kde4.</p>
 <h2>SYNOPSIS</h2>
-<p> <code>backintime</code> [ &#8211;backup | &#8211;backup-job | &#8211;snapshots-path | &#8211;snapshots-list | &#8211;snapshots-list-path | &#8211;last-snapshot | &#8211;last-snapshot-path | &#8211;help | &#8211;version | &#8211;license ]</p>
+<p> <code>backintime</code> [ --backup | --backup-job | --snapshots-path | --snapshots-list | --snapshots-list-path | --last-snapshot | --last-snapshot-path | --help | --version | --license ]</p>
 <h2>DESCRIPTION</h2>
 <p> Back In Time is a simple backup tool for Linux. The backup is done by taking snapshots of a specified set of folders. </p>
 <p> All you have to do is configure: where to save snapshots, what folders to backup. You can also specify a backup schedule: disabled, every 5 minutes, every 10 minutes, every hour, every day, every week, every month. To configure it use one of the graphical interfaces available (backintime-gnome or backintime-kde4). </p>
@@ -49,25 +49,25 @@ description: "backintime – a simple backup tool for Linux."
 </dl>
 <h2>OPTIONS</h2>
 <dl>
-<dt>-b, &#8211;backup</dt>
+<dt>-b, --backup</dt>
 <dd> take a snapshot now (if needed)</dd>
-<dt>&#8211;backup-job</dt>
+<dt>--backup-job</dt>
 <dd> take a snapshot (if needed) depending on schedule rules (used for cron jobs)</dd>
-<dt>&#8211;snapshots-path</dt>
+<dt>--snapshots-path</dt>
 <dd> display path where is saves the snapshots (if configured)</dd>
-<dt>&#8211;snapshots-list</dt>
+<dt>--snapshots-list</dt>
 <dd> display the list of snapshot IDs (if any)</dd>
-<dt>&#8211;snapshots-list-path</dt>
+<dt>--snapshots-list-path</dt>
 <dd> display the paths to snapshots (if any)</dd>
-<dt>&#8211;last-snapshot</dt>
+<dt>--last-snapshot</dt>
 <dd> display last snapshot ID (if any)</dd>
-<dt>&#8211;last-snapshot-path</dt>
+<dt>--last-snapshot-path</dt>
 <dd> display the path to the last snapshot (if any)</dd>
-<dt>-h, &#8211;help</dt>
+<dt>-h, --help</dt>
 <dd> display a short help</dd>
-<dt>-v, &#8211;version</dt>
+<dt>-v, --version</dt>
 <dd> show version</dd>
-<dt>&#8211;license</dt>
+<dt>--license</dt>
 <dd> show license</dd></dl>
 <h2>SEE ALSO</h2>
 <p> backintime-gnome, backintime-kde4. </p>

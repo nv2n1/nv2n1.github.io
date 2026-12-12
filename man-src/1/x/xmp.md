@@ -50,7 +50,7 @@ description: "xmp – Extended Module Player"
 <dt><code>-m, --mono</code></dt>
 <dd> Force mono output (default is stereo in stereo-capable devices).</dd>
 <dt><code>-N, --null</code></dt>
-<dd> Load and mix module, but discard output data (same as &#8211;device=null).</dd>
+<dd> Load and mix module, but discard output data (same as --device=null).</dd>
 <dt><code>--nocmd</code></dt>
 <dd> Disable interactive commands.</dd>
 <dt><code>-o, --output-file</code> <i>filename</i></dt>

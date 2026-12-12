@@ -18,10 +18,10 @@ description: "amsamba – Amanda Application to interface with smbclient"
 <p>This section lists the properties that control amsamba&#8217;s functionality. See <code><a href="/docs/linux/man/7-amanda-applications/">amanda-applications</a></code>(7) for information on application properties and how they are configured. </p>
 <p> SMBCLIENT-PATH</p>
 <dl>
-<dd>The path to the smbclient binary. The default is set when Amanda is built by the &#8211;with-smbclient configure option.</dd></dl>
+<dd>The path to the smbclient binary. The default is set when Amanda is built by the --with-smbclient configure option.</dd></dl>
 <p> GNUTAR-PATH</p>
 <dl>
-<dd>The path to the gnutar binary. The default is set when Amanda is built by the &#8211;with-gnutar configure option. gnutar is used to create the index.</dd></dl>
+<dd>The path to the gnutar binary. The default is set when Amanda is built by the --with-gnutar configure option. gnutar is used to create the index.</dd></dl>
 <p> AMANDAPASS</p>
 <dl>
 <dd>Location of the amandapass file, defaulting to &quot;$CONFIG_DIR/amandapass&quot;. Relative pathnames are relative to the configuration directory, &quot;$CONFIG_DIR/&lt;config&gt;&quot;. Note that this file is located on the client, not on the server. The format of the file is as follow: </dd>

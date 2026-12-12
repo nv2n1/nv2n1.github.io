@@ -10,7 +10,7 @@ description: "samba-regedit – ncurses based tool to manage the Samba registry"
 <p>samba-regedit &#8211; ncurses based tool to manage the Samba registry</p>
 <h2>Synopsis</h2>
 <dl>
-<dd>samba-regedit [&#8211;help] [&#8211;usage] [-d&nbsp;&lt;debug level&gt;] [-s&nbsp;&lt;configuration file&gt;] [-l&nbsp;&lt;log directory&gt;] [-V] [&#8211;option=&lt;parameter&gt;=&lt;value&gt;] [&#8211;socket-options=&lt;SOCKETOPTIONS&gt;] [&#8211;netbiosname=&lt;NETBIOSNAME&gt;] [&#8211;workgroup=&lt;WORKGROUP&gt;] [&#8211;scope=&lt;SCOPE&gt;] [&#8211;user=&lt;USERNAME&gt;] [-N] [-k] [&#8211;authentication-file=&lt;FILE&gt;] [&#8211;signing=[on|off|required]] [-P] [-e] [-C] [&#8211;pw-nt-hash]</dd></dl>
+<dd>samba-regedit [--help] [--usage] [-d&nbsp;&lt;debug level&gt;] [-s&nbsp;&lt;configuration file&gt;] [-l&nbsp;&lt;log directory&gt;] [-V] [--option=&lt;parameter&gt;=&lt;value&gt;] [--socket-options=&lt;SOCKETOPTIONS&gt;] [--netbiosname=&lt;NETBIOSNAME&gt;] [--workgroup=&lt;WORKGROUP&gt;] [--scope=&lt;SCOPE&gt;] [--user=&lt;USERNAME&gt;] [-N] [-k] [--authentication-file=&lt;FILE&gt;] [--signing=[on|off|required]] [-P] [-e] [-C] [--pw-nt-hash]</dd></dl>
 <h2>Description</h2>
 <p>This tool is part of the <code><a href="/docs/linux/man/7-samba/">samba</a></code>(7) suite. </p>
 <p> samba-regedit is a ncurses based tool to manage the Samba registry. It can be used to show/edit registry keys/subkeys and their values.</p>
@@ -24,7 +24,7 @@ description: "samba-regedit – ncurses based tool to manage the Samba registry"
 <p> The higher this value, the more detail will be logged to the log files about the activities of the server. At level 0, only critical errors and serious warnings will be logged. Level 1 is a reasonable level for day-to-day running &#8211; it generates a small amount of information about operations carried out. </p>
 <p> Levels above 1 will generate considerable amounts of log data, and should only be used when investigating a problem. Levels above 3 are designed for use only by developers and generate HUGE amounts of log data, most of which is extremely cryptic. </p>
 <p> Note that specifying this parameter here will override the m[blue]<code>log level</code>m[] parameter in the smb.conf file.</dl>
-<p> &#8211;usage</p>
+<p> --usage</p>
 <dl>
 <dd>Display brief usage message.</dd></dl>
 <p> -V|&#8211;version</p>
@@ -36,7 +36,7 @@ description: "samba-regedit – ncurses based tool to manage the Samba registry"
 <p> -l|&#8211;log-basename=logdirectory</p>
 <dl>
 <dd>Base directory name for log/debug files. The extension <code>&quot;.progname&quot;</code> will be appended (e.g. log.smbclient, log.smbd, etc&#8230;). The log file is never removed by the client.</dd></dl>
-<p> &#8211;option=&lt;name&gt;=&lt;value&gt;</p>
+<p> --option=&lt;name&gt;=&lt;value&gt;</p>
 <dl>
 <dd>Set the <code><a href="/docs/linux/man/5-smb-conf/">smb.conf</a></code>(5) option &quot;&lt;name&gt;&quot; to value &quot;&lt;value&gt;&quot; from the command line. This overrides compiled-in defaults and options read from the configuration file.</dd></dl>
 <p> -n|&#8211;netbiosname &lt;primary NetBIOS name&gt;</p>
@@ -87,7 +87,7 @@ domain = &lt;value&gt;</pre>
 <p> -e|&#8211;encrypt</p>
 <dl>
 <dd>This command line parameter requires the remote server support the UNIX extensions or that the SMB3 protocol has been selected. Requests that the connection be encrypted. Negotiates SMB encryption using either SMB3 or POSIX extensions via GSSAPI. Uses the given credentials for the encryption negotiation (either kerberos or NTLMv1/v2 if given domain/username/password triple. Fails the connection if encryption cannot be negotiated.</dd></dl>
-<p> &#8211;pw-nt-hash</p>
+<p> --pw-nt-hash</p>
 <dl>
 <dd>The supplied password is the NT hash.</dd></dl>
 <h2>Version</h2>

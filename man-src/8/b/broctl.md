@@ -20,11 +20,11 @@ description: "broctl – interactive shell for managing Bro installations"
 <dd>Report interface statistics with capstats</dd>
 <dt><code>check</code> [&lt;nodes&gt;]</dt>
 <dd>Check configuration before installing it</dd>
-<dt><code>cleanup</code> [&#8211;all] [&lt;nodes&gt;]</dt>
+<dt><code>cleanup</code> [--all] [&lt;nodes&gt;]</dt>
 <dd>Delete working dirs (flush state) on nodes</dd>
 <dt><code>config</code></dt>
 <dd>Print broctl configuration</dd>
-<dt><code>cron</code> [&#8211;no-watch]</dt>
+<dt><code>cron</code> [--no-watch]</dt>
 <dd>Perform jobs intended to run from cron</dd>
 <dt><code>cron</code> enable|disable|?</dt>
 <dd>Enable/disable &quot;cron&quot; jobs</dd>
@@ -50,7 +50,7 @@ description: "broctl – interactive shell for managing Bro installations"
 <dd>Print values of script variable at nodes</dd>
 <dt><code>process</code> &lt;trace&gt; [&lt;op&gt;] [&#8211; &lt;sc&gt;]</dt>
 <dd>Run Bro (with options and scripts) on trace</dd>
-<dt><code>restart</code> [&#8211;clean] [&lt;nodes&gt;]</dt>
+<dt><code>restart</code> [--clean] [&lt;nodes&gt;]</dt>
 <dd>Stop and then restart processing</dd>
 <dt><code>scripts</code> [-c] [&lt;nodes&gt;]</dt>
 <dd>List the Bro scripts the nodes will load</dd>

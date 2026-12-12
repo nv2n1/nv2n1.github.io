@@ -129,39 +129,39 @@ description: "Pacemaker – Part of the Pacemaker cluster resource manager"
 <h2>Examples</h2>
 <dd>List the configured resources:</dd>
 <dl>
-<dd># crm_resource &#8211;list</dd></dl>
+<dd># crm_resource --list</dd></dl>
 <p> List the available OCF agents:</p>
 <dl>
-<dd># crm_resource &#8211;list-agents ocf</dd></dl>
+<dd># crm_resource --list-agents ocf</dd></dl>
 <p> List the available OCF agents from the linux-ha project:</p>
 <dl>
-<dd># crm_resource &#8211;list-agents ocf:heartbeat</dd></dl>
+<dd># crm_resource --list-agents ocf:heartbeat</dd></dl>
 <p> Display the current location of &#8216;myResource&#8217;:</p>
 <dl>
-<dd># crm_resource &#8211;resource myResource &#8211;locate</dd></dl>
+<dd># crm_resource --resource myResource --locate</dd></dl>
 <p> Move &#8216;myResource&#8217; to another machine:</p>
 <dl>
-<dd># crm_resource &#8211;resource myResource &#8211;move</dd></dl>
+<dd># crm_resource --resource myResource --move</dd></dl>
 <p> Move &#8216;myResource&#8217; to a specific machine:</p>
 <dl>
-<dd># crm_resource &#8211;resource myResource &#8211;move &#8211;node altNode</dd></dl>
+<dd># crm_resource --resource myResource --move --node altNode</dd></dl>
 <p> Allow (but not force) &#8216;myResource&#8217; to move back to its original location:</p>
 <dl>
-<dd># crm_resource &#8211;resource myResource &#8211;un-move</dd></dl>
+<dd># crm_resource --resource myResource --un-move</dd></dl>
 <p> Tell the cluster that &#8216;myResource&#8217; failed:</p>
 <dl>
-<dd># crm_resource &#8211;resource myResource &#8211;fail</dd></dl>
+<dd># crm_resource --resource myResource --fail</dd></dl>
 <p> Stop &#8216;myResource&#8217; (and anything that depends on it):</p>
 <dl>
-<dd># crm_resource &#8211;resource myResource &#8211;set-parameter target-role &#8211;meta &#8211;parameter-value Stopped</dd></dl>
+<dd># crm_resource --resource myResource --set-parameter target-role --meta --parameter-value Stopped</dd></dl>
 <p> Tell the cluster not to manage &#8216;myResource&#8217;: </p>
 <p> The cluster will not attempt to start or stop the resource under any circumstances. Useful when performing maintenance tasks on a resource.</p>
 <dl>
-<dd># crm_resource &#8211;resource myResource &#8211;set-parameter is-managed &#8211;meta &#8211;parameter-value false</dd></dl>
+<dd># crm_resource --resource myResource --set-parameter is-managed --meta --parameter-value false</dd></dl>
 <p> Erase the operation history of &#8216;myResource&#8217; on &#8216;aNode&#8217;: </p>
 <p> The cluster will &#8216;forget&#8217; the existing resource state (including any errors) and attempt to recover the resource. Useful when a resource had failed permanently and has been repaired by an administrator.</p>
 <dl>
-<dd># crm_resource &#8211;resource myResource &#8211;cleanup &#8211;node aNode</dd></dl>
+<dd># crm_resource --resource myResource --cleanup --node aNode</dd></dl>
 <h2>Author</h2>
 <p>Written by Andrew Beekhof</p>
 <h2>Reporting Bugs</h2>

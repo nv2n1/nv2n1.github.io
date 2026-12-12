@@ -18,7 +18,7 @@ description: "enemies-of-carlotta – a simple mailing list manager"
 <h2>OPTIONS</h2>
 <dl>
 <dt><code>--name=</code>foo [at] example.com</dt>
-<dd> Specify the list the command is to operate on. Most of the remaining options require you to set the list name with this option. With the &#8211;edit, &#8211;subscribe, &#8211;unsubscribe, and &#8211;list options, the name can be abbreviated to by leaving out the @ sign and domain.</dd>
+<dd> Specify the list the command is to operate on. Most of the remaining options require you to set the list name with this option. With the --edit, --subscribe, --unsubscribe, and --list options, the name can be abbreviated to by leaving out the @ sign and domain.</dd>
 <dt><code>--create</code></dt>
 <dd> Create a new list. You must specify at least one owner with <code>--owner</code>.</dd>
 <dt><code>--owner=</code><i>address</i></dt>
@@ -123,9 +123,9 @@ description: "enemies-of-carlotta – a simple mailing list manager"
 <p> The keywords <code>archived</code>, <code>posting</code>, and <code>subscription </code> correspond to the options with the same names. Other keywords are:</p>
 <dl>
 <dt><code>owners</code></dt>
-<dd> List of addresses for the owners. Set with the <i>&#8211;owner</i> option.</dd>
+<dd> List of addresses for the owners. Set with the <i>--owner</i> option.</dd>
 <dt><code>moderators</code></dt>
-<dd> List of addresses for the moderators. Set with the <i>&#8211;moderator</i> option.</dd>
+<dd> List of addresses for the moderators. Set with the <i>--moderator</i> option.</dd>
 <dt><code>mail-on-subscription-changes</code></dt>
 <dd> Should the owners be mailed when users subscribe or unsubscribe?</dd>
 <dt><code>mail-on-forced-unsubscribe</code></dt>
@@ -152,21 +152,21 @@ enemies - of - carlotta-- name = moviefans[at] example.com-- list
 <h2>QMAIL</h2>
 <p> With QMail, to arrange for incoming mail to be processed by Enemies of Carlotta, you need to create a couple of <i>.qmail-extension</i> files per list. For example, if your username is joe and you wish to run the joe-fans mailing list, you need to create two files, <i>.qmail-fans</i> and <i>.qmail-fans-default</i>, containing </p>
 <dl>
-<dd> |enemies-of-carlotta &#8211;incoming</dd></dl>
+<dd> |enemies-of-carlotta --incoming</dd></dl>
 <p> If you&#8217;re running a virtual domain, example.com, and the mails are being delivered to via <i>/var/qmail/control/virtualdomains</i> to <i>joe-exampledotcom</i>, the files would be called <i>.qmail-exampledotcom-fans</i> and <i>.qmail-exampledotcom-fans-default</i> and would contain </p>
 <dl>
-<dd> |enemies-of-carlotta &#8211;incoming &#8211;skip-prefix=joe-exampledotcom-</dd></dl>
+<dd> |enemies-of-carlotta --incoming --skip-prefix=joe-exampledotcom-</dd></dl>
 <p> (all on one line, of course, in case the manual page formatter breaks it on several lines).</p>
 <h2>COURIER-MTA</h2>
 <p> For Courier-MTA, the instructions are similar to the Qmail ones above. If your user name is joe and you wish to run the joe-fans email list, you need to create the two files .courier-fans and .courier-fans-default in your home directory with the content </p>
 <dl>
-<dd> |enemies-of-carlotta &#8211;is-list &#8211;name $RECIPIENT || exit 67<br/>
- |enemies-of-carlotta &#8211;incoming</dd></dl>
+<dd> |enemies-of-carlotta --is-list --name $RECIPIENT || exit 67<br/>
+ |enemies-of-carlotta --incoming</dd></dl>
 <p> (The former file needs only the second line, but the first line does no harm and it is easier to keep track of things when the files have the same content. Note that $RECIPIENT should be included verbatim, it is not a metavariable for you to expand.) </p>
 <p> If you are running a virtual domain configured so that all mail to the domain @example.com is delivered to joe-exampledotcom, you need to create the files .courier-exampledotcom-fans and </p>
 <dl>
-<dd> |enemies-of-carlotta &#8211;is-list &#8211;name $RECIPIENT &#8211;skip-prefix=joe-exampledotcom || exit 67<br/>
- |enemies-of-carlotta &#8211;incoming &#8211;skip-prefix=joe-exampledotcom</dd></dl>
+<dd> |enemies-of-carlotta --is-list --name $RECIPIENT --skip-prefix=joe-exampledotcom || exit 67<br/>
+ |enemies-of-carlotta --incoming --skip-prefix=joe-exampledotcom</dd></dl>
 <p> If the virtual domain is for list use only, then it is sufficient to create only the file .courier-exampledotcom-default containing the latter two lines.</p>
 <h2>POSTFIX</h2>
 <p> With Postfix, you need to set up a <i>.forward</i> file containing </p>
@@ -175,13 +175,13 @@ enemies - of - carlotta-- name = moviefans[at] example.com-- list
 <p> and then a <i>.procmailrc</i> file containing </p>
 <dl>
 <dd> :0<br/>
- * ? enemies-of-carlotta &#8211;name=$RECIPIENT &#8211;is-list<br/>
- | enemies-of-carlotta &#8211;incoming</dd></dl>
+ * ? enemies-of-carlotta --name=$RECIPIENT --is-list<br/>
+ | enemies-of-carlotta --incoming</dd></dl>
 <p> To use Enemies of Carlotta with a Postfix virtual domain, you need to set up a <i>virtual regular expression map</i>, typically called <i>/etc/postfix/virtual_regexp</i> (add <i>virtual_maps = regexp:/etc/postfix/virtual_regexp</i> to your <i>/etc/postfix/main.cf</i> file to enable it). The regexp file needs to do ugly things to preserve the recipient address. Add the following to the regexp file: </p>
 <dl>
 <dd> /^your.virtual.domain$/ dummy<br/>
  /^(yourlist|yourlist-.*)@(your.virtual.domain)$/ joe+virtual-$1</dd></dl>
-<p> That&#8217;s two lines. Use <code>joe-virtual</code> instead, if <i>recipient_delimiter</i> for your Postfix is configured to a minus instead of a plus.. Then, in your <i>.procmailrc</i> file, add the <i>&#8211;skip-prefix=joe-virtual-</i> and <i>&#8211;domain=your.virtual.domain</i> options to both calls to <code>enemies-of-carlotta</code>. </p>
+<p> That&#8217;s two lines. Use <code>joe-virtual</code> instead, if <i>recipient_delimiter</i> for your Postfix is configured to a minus instead of a plus.. Then, in your <i>.procmailrc</i> file, add the <i>--skip-prefix=joe-virtual-</i> and <i>--domain=your.virtual.domain</i> options to both calls to <code>enemies-of-carlotta</code>. </p>
 <p> (Yes, I think these things are much too complicated, too.)</p>
 <h2>MAIL COMMANDS</h2>
 <p> Users and list owners use Enemies of Carlotta via e-mail using command addresses such as <code>foo-subscribe [at] example.com</code>. Here is a list of all command addresses list users and owners can give. In all these examples, the name of the mailing list is <code>foo [at] example.com</code>.</p>

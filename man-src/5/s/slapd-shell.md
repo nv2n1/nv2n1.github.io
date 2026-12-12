@@ -110,7 +110,7 @@ info: &lt;text&gt;</pre>
 <h2>Example</h2>
 <p>There is an example search script in the slapd/back-shell/ directory in the OpenLDAP source tree.</p>
 <h2>Limitations</h2>
-<p>The shell backend does not support threaded environments. When using the shell backend, <code><a href="/docs/linux/man/8-slapd/">slapd</a></code>(8) should be built <i>&#8211;without-threads</i>.</p>
+<p>The shell backend does not support threaded environments. When using the shell backend, <code><a href="/docs/linux/man/8-slapd/">slapd</a></code>(8) should be built <i>--without-threads</i>.</p>
 <h2>Files</h2>
 <dl>
 <dt>/etc/openldap/slapd.conf</dt>

@@ -79,8 +79,8 @@ perlcritic YourModule.pm<br/>
 <dd> These are numeric shortcuts for setting the <tt>&quot;--severity&quot;</tt> option. For example, <tt>&quot;-4&quot;</tt> is equivalent to <tt>&quot;--severity 4&quot;</tt>. If multiple shortcuts are specified, then the most restrictive one wins. If an explicit <tt>&quot;--severity&quot;</tt> option is also given, then all shortcut options are silently ignored. NOTE: Be careful not to put one of the number severity shortcut options immediately after the <tt>&quot;--top&quot;</tt> flag or <tt>&quot;perlcritic&quot;</tt> will interpret it as the number of violations to report.</dd>
 <dt>&quot;&#8211;severity NAME&quot;</dt>
 <dd> If it is difficult for you to remember whether severity &#8220;5&#8221; is the most or least restrictive level, then you can use one of these named values: </dd>
-<p>SEVERITY NAME&#8230; is equivalent to&#8230; SEVERITY NUMBER&#8211; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8211;severity gentle&#8211; severity 5 &#8211;severity stern&#8211; severity 4 &#8211;severity harsh&#8211; severity 3 &#8211;severity cruel&#8211; severity 2 &#8211;severity brutal&#8211; severity 1</p>
-<dt>&quot;&#8211;gentle | &#8211;stern | &#8211;harsh | &#8211;cruel | &#8211;brutal&quot;</dt>
+<p>SEVERITY NAME&#8230; is equivalent to&#8230; SEVERITY NUMBER&#8211; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; --severity gentle&#8211; severity 5 --severity stern&#8211; severity 4 --severity harsh&#8211; severity 3 --severity cruel&#8211; severity 2 --severity brutal&#8211; severity 1</p>
+<dt>&quot;&#8211;gentle | --stern | --harsh | --cruel | --brutal&quot;</dt>
 <dd> These are named shortcuts for setting the <tt>&quot;--severity&quot;</tt> option. For example, <tt>&quot;--cruel&quot;</tt> is equivalent to <tt>&quot;--severity 2&quot;</tt>. If multiple shortcuts are specified, then the most restrictive one wins. If an explicit <tt>&quot;--severity&quot;</tt> option is also given, then all shortcut options are silently ignored.</dd>
 <dt>&quot;&#8211;theme RULE&quot;</dt>
 <dd> Directs <tt>&quot;perlcritic&quot;</tt> to apply only Policies with themes that satisfy the <tt>&quot;RULE&quot;</tt>. Themes are arbitrary names for groups of related policies. You can combine theme names with boolean operators to create an arbitrarily complex <tt>&quot;RULE&quot;</tt>. For example, the following would apply only Policies that have a &#8216;bugs&#8217; AND &#8216;pbp&#8217; theme: </dd>
@@ -188,9 +188,9 @@ perlcritic YourModule.pm<br/>
 <dt>&quot;&#8211;color-severity-lowest COLOR_SPECIFICATION&quot;</dt>
 <dd> Specifies the color to be used for lowest severity violations, as a Term::ANSIColor color specification. Can also be specified as <tt>&quot;--colour-severity-lowest&quot;</tt>, <tt>&quot;--color-severity-1&quot;</tt>, or <tt>&quot;--colour-severity-1&quot;</tt>.</dd>
 <dt>&quot;&#8211;files-with-violations&quot;</dt>
-<dd> Display only the names of files with violations. Use this feature with &#8211;single-policy to find files that contain violations of a given policy. Can also be specified as <tt>&quot;--l&quot;</tt>.</dd>
+<dd> Display only the names of files with violations. Use this feature with --single-policy to find files that contain violations of a given policy. Can also be specified as <tt>&quot;--l&quot;</tt>.</dd>
 <dt>&quot;&#8211;files-without-violations&quot;</dt>
-<dd> Display only the names of files without violations. Use this feature with &#8211;single-policy to find files that do not contain violations of a given policy. Can also be specified as <tt>&quot;--L&quot;</tt>.</dd>
+<dd> Display only the names of files without violations. Use this feature with --single-policy to find files that do not contain violations of a given policy. Can also be specified as <tt>&quot;--L&quot;</tt>.</dd>
 <dt>&quot;&#8211;program-extensions file_name_extension&quot;</dt>
 <dd> Tell <tt>&quot;perlcritic&quot;</tt> to treat files whose names end in the given file name extension as programs, not as modules. If a leading &#8216;.&#8217; is desired it must be explicitly specified, e.g. </dd>
 <pre>
@@ -247,7 +247,7 @@ perlcritic YourModule.pm<br/>
 </pre>
 <p> <tt>&quot;Perl::Critic::Policy::Category::PolicyName&quot;</tt> is the full name of a module that implements the policy. The Policy modules distributed with Perl::Critic have been grouped into categories according to the table of contents in Damian Conway&#8217;s book <code>Perl Best Practices</code>. For brevity, you can omit the <tt>'Perl::Critic::Policy'</tt> part of the module name. </p>
 <p> <tt>&quot;severity&quot;</tt> is the level of importance you wish to assign to the Policy. All Policy modules are defined with a default severity value ranging from 1 (least severe) to 5 (most severe). However, you may disagree with the default severity and choose to give it a higher or lower severity, based on your own coding philosophy. You can set the <tt>&quot;severity&quot;</tt> to an integer from 1 to 5, or use one of the equivalent names: </p>
-<p>SEVERITY NAME&#8230; is equivalent to&#8230; SEVERITY NUMBER&#8211; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8211;gentle 5 stern 4 harsh 3 cruel 2 brutal 1</p>
+<p>SEVERITY NAME&#8230; is equivalent to&#8230; SEVERITY NUMBER&#8211; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; --gentle 5 stern 4 harsh 3 cruel 2 brutal 1</p>
 <p> <tt>&quot;set_themes&quot;</tt> sets the theme for the Policy and overrides its default theme. The argument is a string of one or more whitespace-delimited alphanumeric words. Themes are case-insensitive. See &#8220;POLICY THEMES&#8221; for more information. </p>
 <p> <tt>&quot;add_themes&quot;</tt> appends to the default themes for this Policy. The argument is a string of one or more whitespace-delimited words. Themes are case-insensitive. See &#8220;POLICY THEMES&#8221; for more information. </p>
 <p> The remaining key-value pairs are configuration parameters that will be passed into the constructor of that Policy. The constructors for most Policy modules do not support arguments, and those that do should have reasonable defaults. See the documentation on the appropriate Policy module for more details. </p>
@@ -264,7 +264,7 @@ perlcritic YourModule.pm<br/>
                 severity = cruel #Same as &#8220;severity = 2&#8221;<br/>
 #&#8211; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212;<br/>
 #Give these policies a custom theme.I can activate just<br/>
-#these policies by saying &#8220;perlcritic &#8211;theme &#8216;larry || curly'&#8221;<br/>
+#these policies by saying &#8220;perlcritic --theme &#8216;larry || curly'&#8221;<br/>
                     [Modules::RequireFilenameMatchesPackage] add_themes = larry<br/>
                         [TestingAndDebugging::RequireTestLabels] add_themes = curly moe<br/>
 #&#8211; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212;<br/>
@@ -287,7 +287,7 @@ perlcritic YourModule.pm<br/>
 <h2>POLICY THEMES</h2>
 <p> Each Policy is defined with one or more &#8220;themes&#8221;. Themes can be used to create arbitrary groups of Policies. They are intended to provide an alternative mechanism for selecting your preferred set of Policies. For example, you may wish disable a certain set of Policies when analyzing test programs. Conversely, you may wish to enable only a specific subset of Policies when analyzing modules. </p>
 <p> The Policies that ship with Perl::Critic are have been divided into the following themes. This is just our attempt to provide some basic logical groupings. You are free to invent new themes that suit your needs. </p>
-<p>THEME DESCRIPTION&#8211; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8211;core All policies that ship with Perl::Critic<br/>
+<p>THEME DESCRIPTION&#8211; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; --core All policies that ship with Perl::Critic<br/>
         pbp Policies that come directly from &#8220;Perl Best Practices&#8221; bugs Policies that that prevent or<br/>
     reveal bugs<br/>
             maintenance Policies that affect the long &#8211;<br/>

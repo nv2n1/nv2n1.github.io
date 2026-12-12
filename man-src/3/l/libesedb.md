@@ -39,7 +39,7 @@ description: "libesedb.h – Library to support the Extensible Storage Engine (E
 <p> libesedb uses mainly UTF-8 encoded strings except for filenames, but provides several UTF-16 functions. </p>
 <p> ASCII strings in an EDB file contain an extended ASCII string using the codepage of the system it was created on. The function <i>libesedb_set_ascii_codepage</i><br/>
 &nbsp;allows to set the required codepage for reading and writing. The default codepage is ASCII and replaces all extended characters to the Unicode replacement character&nbsp;(U+fffd)&nbsp;when reading and the ASCII substitude character&nbsp;(0x1a)&nbsp;when writing. </p>
-<p> libesedb allows to be compiled with wide character support. To compile libesedb with wide character support use <i>./configure &#8211;enable-wide-character-type=yes</i> or pass the definition <i>HAVE_WIDE_CHARACTER_TYPE</i><br/>
+<p> libesedb allows to be compiled with wide character support. To compile libesedb with wide character support use <i>./configure --enable-wide-character-type=yes</i> or pass the definition <i>HAVE_WIDE_CHARACTER_TYPE</i><br/>
 &nbsp;to the compiler&nbsp;(i.e. in case of Microsoft Visual Studio&nbsp;(MSVS)&nbsp;C++). </p>
 <p> To have other code to determine if libesedb was compiled with wide character support it defines <i>LIBESEDB_HAVE_WIDE_CHARACTER_TYPE</i><br/>
 &nbsp;in libesedb/features.h. </p>

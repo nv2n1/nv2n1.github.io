@@ -19,7 +19,7 @@ description: "bond2team — Converts bonding configuration to team"
 <dt><code>--master &lt;interface&gt;</code></dt>
 <dd> Specify the interface name or ifcfg file to convert. If the interface name is specified, the tool will look at /etc/sysconfig/network-scripts/ for the respective ifcfg file.</dd>
 <dt><code>--rename &lt;interface&gt;</code></dt>
-<dd> This is a convenient option to replace the original interface name by the specified name. For instance, if &#8211;master specifies bond0, it is possible to use &#8211;rename team0 to change the final interface name to team0.</dd>
+<dd> This is a convenient option to replace the original interface name by the specified name. For instance, if --master specifies bond0, it is possible to use --rename team0 to change the final interface name to team0.</dd>
 <dt><code>--ifcfg</code></dt>
 <dd> Set the output format to ifcfg config style. [default]</dd>
 <dt><code>--json</code></dt>

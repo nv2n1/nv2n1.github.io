@@ -107,7 +107,7 @@ description: "docker-compose – Define and run multi-container applications wit
 <dt><code>-t</code>, <code>--timeout</code> <i>TIMEOUT</i></dt>
 <dd> Specify a shutdown timeout in seconds. Default is 10.</dd></dl>
 <h3>up</h3>
-<p> Build, (re)create, start and attach to containers. If there are existing containers for a service, `docker-compose up` will stop and recreate them (preserving mounted volumes with volumes-from), so that changes in `docker-compose.yml` are picked up. If you do not want existing containers to be recreated, `docker-compose up &#8211;no-recreate` will re-use existing containers.</p>
+<p> Build, (re)create, start and attach to containers. If there are existing containers for a service, `docker-compose up` will stop and recreate them (preserving mounted volumes with volumes-from), so that changes in `docker-compose.yml` are picked up. If you do not want existing containers to be recreated, `docker-compose up --no-recreate` will re-use existing containers.</p>
 <dl>
 <dt><code>--allow-insecure-ssl</code></dt>
 <dd> Allow insecure connections to the Docker registry.</dd>

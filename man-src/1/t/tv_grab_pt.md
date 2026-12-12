@@ -10,11 +10,11 @@ description: "tv_grab_pt – Grab TV listings for Portugal."
 
 <p> tv_grab_pt &#8211; Grab TV listings for Portugal. </p>
 <h2>SYNOPSIS</h2>
-<p> tv_grab_pt &#8211;help </p>
-<p> tv_grab_pt [&#8211;config-file FILE] &#8211;configure [&#8211;gui OPTION] </p>
-<p> tv_grab_pt [&#8211;config-file FILE] [&#8211;output FILE] [&#8211;days N]<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[&#8211;offset N]&nbsp;[&#8211;fast]&nbsp;[&#8211;quiet]&nbsp;[&#8211;icons] </p>
-<p> tv_grab_pt &#8211;list-channels</p>
+<p> tv_grab_pt --help </p>
+<p> tv_grab_pt [--config-file FILE] --configure [--gui OPTION] </p>
+<p> tv_grab_pt [--config-file FILE] [--output FILE] [--days N]<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[--offset N]&nbsp;[--fast]&nbsp;[--quiet]&nbsp;[--icons] </p>
+<p> tv_grab_pt --list-channels</p>
 <h2>DESCRIPTION</h2>
 <p> Output TV listings for several channels available in Portugal. It supports the public network and the private NetCabo network. </p>
 <p> First run <code>tv_grab_pt --configure</code> to choose, which channels you want to download. Then running <code>tv_grab_pt</code> with no arguments will output listings in XML format to standard output. </p>

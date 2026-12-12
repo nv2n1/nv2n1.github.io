@@ -10,7 +10,7 @@ description: "ischroot – detect if running in a chroot"
 
 <p> ischroot &#8211; detect if running in a chroot </p>
 <h2>SYNOPSIS</h2>
-<p> <code>ischroot</code> [&#8211;default-false] [&#8211;default-true] [&#8211;help] [&#8211;version]</p>
+<p> <code>ischroot</code> [--default-false] [--default-true] [--help] [--version]</p>
 <h2>DESCRIPTION</h2>
 <p> <code>ischroot</code> detects if it is currently running in a chroot. The exit status is:</p>
 <dl>

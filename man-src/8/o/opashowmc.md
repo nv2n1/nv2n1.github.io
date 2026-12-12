@@ -13,7 +13,7 @@ description: "opashowmc"
 <p>opashowmc [-v] [-t <i>portsfile</i>] [-p <i>ports</i>]</p>
 <h2>Options</h2>
 <dl>
-<dt>&#8211;help</dt>
+<dt>--help</dt>
 <dd>Produces full help text. </dd>
 <dt>-v</dt>
 <dd>Returns verbose output and shows name of each member. </dd>

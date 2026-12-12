@@ -18,11 +18,11 @@ description: "git-guilt – calculate change between two revisions"
 <h2>OPTIONS</h2>
 <p> -h </p>
 <p> Output usage information </p>
-<p> -e, &#8211;email </p>
+<p> -e, --email </p>
 <p> Display author emails instead of names </p>
-<p> -w, &#8211;ignore-whitespace </p>
+<p> -w, --ignore-whitespace </p>
 <p> Ignore whitespace only changes when attributing blame </p>
-<p> -d, &#8211;debug </p>
+<p> -d, --debug </p>
 <p> Output debug information</p>
 <h2>Examples</h2>
 <p> Find blame on unstaged modified files:</p>
@@ -48,7 +48,7 @@ $ git guilt HEAD ~3 HEAD ^
 <p> Find blame delta over the last three weeks:</p>
 <dl>
 <dd>
-$ git guilt `git log&#8211; until = &#8220;3 weeks ago&#8221; &#8211;format = &#8220;%H&#8221; &#8211; n 1` Paul Schreiber++ ++ ++ ++ ++ ++ ++ ++ ++ ++ ++ ++ ++ ++ ++ ++ ++ ++ ++ ++ ++ ++ +(349)spacewander++ ++ ++ ++ ++ ++ ++ ++ ++ ++ ++ ++ ++ ++ ++ ++ ++ ++ ++ ++ ++ ++ +(113)Mark Eissler++ ++ ++ ++ ++ ++ ++ ++ ++ ++ ++ ++ ++CJ++ ++ +nickl &#8211; -Jesse Sipprell &#8211;<br/>
+$ git guilt `git log&#8211; until = &#8220;3 weeks ago&#8221; --format = &#8220;%H&#8221; &#8211; n 1` Paul Schreiber++ ++ ++ ++ ++ ++ ++ ++ ++ ++ ++ ++ ++ ++ ++ ++ ++ ++ ++ ++ ++ ++ +(349)spacewander++ ++ ++ ++ ++ ++ ++ ++ ++ ++ ++ ++ ++ ++ ++ ++ ++ ++ ++ ++ ++ ++ +(113)Mark Eissler++ ++ ++ ++ ++ ++ ++ ++ ++ ++ ++ ++ ++CJ++ ++ +nickl &#8211; -Jesse Sipprell &#8211;<br/>
                                                         Evan Grim &#8211;<br/>
                                                         Ben Parnell &#8211;<br/>
                                                         hemanth.hm&#8211;</dd>

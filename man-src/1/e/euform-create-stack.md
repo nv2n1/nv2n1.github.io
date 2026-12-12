@@ -12,8 +12,8 @@ description: "euform-create-stack – Create a new stack"
 <h2>SYNOPSIS</h2>
 <p> euform-create-stack (<code>--template-file</code> FILE | <code>--template-url</code> URL) [-d]</p>
 <dl>
-<dt>[-n ARN[,&#8230;]] [&#8211;capabilities CAP[,&#8230;]]</dt>
-<dd> [-p KEY=VALUE] [-t MINUTES] [&#8211;tag KEY[=VALUE]] [&#8211;show-empty-fields] [-U URL] [&#8211;region USER [at] REGION] [-I KEY_ID] [-S KEY] [&#8211;security-token TOKEN] [&#8211;debug] [&#8211;debugger] [&#8211;version] [-h] STACK</dd></dl>
+<dt>[-n ARN[,&#8230;]] [--capabilities CAP[,&#8230;]]</dt>
+<dd> [-p KEY=VALUE] [-t MINUTES] [--tag KEY[=VALUE]] [--show-empty-fields] [-U URL] [--region USER [at] REGION] [-I KEY_ID] [-S KEY] [--security-token TOKEN] [--debug] [--debugger] [--version] [-h] STACK</dd></dl>
 <h2>DESCRIPTION</h2>
 <p> Create a new stack</p>
 <h3>positional arguments:</h3>

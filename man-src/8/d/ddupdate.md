@@ -18,17 +18,17 @@ description: "ddupdate – Update dns data for dynamic IP addresses"
 <dt><code>-H, --hostname</code> &lt;<i>hostname</i>&gt;</dt>
 <dd>Hostname to update, typically fully qualified. Defaults to the not really usable host.nowhere.net </dd>
 <dt><code>-s, --service-plugin</code> &lt;<i>plugin</i>&gt;</dt>
-<dd>Plugin used to update the dns data for the address obtained from the address-plugin. Defaults to dry-run, which just prints the address. Use <i>&#8211;list-services</i> to list available plugins. </dd>
+<dd>Plugin used to update the dns data for the address obtained from the address-plugin. Defaults to dry-run, which just prints the address. Use <i>--list-services</i> to list available plugins. </dd>
 <dt><code>-a, --address-plugin</code> &lt;<i>plugin</i>&gt;</dt>
-<dd>Plugin used to obtain the actual ip address. Defaults to default-if, which localizes the default interface using /usr/sbin/ip and uses it&#8217;s primary address. Use <i>&#8211;list-addressers</i> to list available plugins. </dd>
+<dd>Plugin used to obtain the actual ip address. Defaults to default-if, which localizes the default interface using /usr/sbin/ip and uses it&#8217;s primary address. Use <i>--list-addressers</i> to list available plugins. </dd>
 <dt><code>-v, --ip-version</code> &lt;<i>v4</i>|<i>v6</i>|<i>all</i>&gt;</dt>
 <dd>The kind of ip addresses to register. The addresses obtained by the address-plugin could be either v6, v4 or both. However, the actual addresses sent to the service plugin is filtered using this option so for example an unused ipv6 address not becomes an official address to the host. Defaults to <i>v4</i>. </dd>
 <dt><code>-L, --loglevel</code> [<i>level</i>]</dt>
 <dd>Determine the amount of logging information. <i>level</i> is a symbolic syslog level: <i>error</i>,<i>warning, info</i>, or <i>debug</i>. It defaults to <i>warning</i>. </dd>
 <dt><code>-o, --service-option</code> &lt;<i>plugin option</i>&gt;</dt>
-<dd>Option interpreted by service plugin, documented in <i>&#8211;help &lt;plugin&gt;</i>. May be given multiple times as required. Any option on the command line will clear the list of options as of the config file. See PLUGIN OPTIONS. </dd>
+<dd>Option interpreted by service plugin, documented in <i>--help &lt;plugin&gt;</i>. May be given multiple times as required. Any option on the command line will clear the list of options as of the config file. See PLUGIN OPTIONS. </dd>
 <dt><code>-O, --address-option</code> &lt;<i>plugin option</i>&gt;</dt>
-<dd>Option interpreted by address-plugin. See <i>&#8211;service-option</i> and PLUGIN OPTIONS. </dd>
+<dd>Option interpreted by address-plugin. See <i>--service-option</i> and PLUGIN OPTIONS. </dd>
 </dl>
 <p> Other options: </p>
 <dl>

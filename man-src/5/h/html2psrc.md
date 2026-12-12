@@ -572,7 +572,7 @@ description: "html2psrc – configuration file format for html2ps(1)"
 <dt><code>showurl</code></dt>
 <dd>When this flag is set to 1, the URL for external links are shown within parentheses after the link. The default is 0.</dd>
 <dt><code>seq-number</code></dt>
-<dd>When this flag is set, the headings in the document will be sequentially numbered: H1 headings will be numbered 1, 2,&#8230;, H2 headings 1.1, 1.2, etc. The starting number for H1 can be changed using the -M (&#8211;mainchapter) option. The default is 0.</dd>
+<dd>When this flag is set, the headings in the document will be sequentially numbered: H1 headings will be numbered 1, 2,&#8230;, H2 headings 1.1, 1.2, etc. The starting number for H1 can be changed using the -M (--mainchapter) option. The default is 0.</dd>
 <dt><code>extrapage</code></dt>
 <dd>A flag specifying whether an extra (empty) page should be printed, when necessary, to ensure that the title page, the table of contents, and the document itself will start on odd pages. This is typically desirable for double sided printing. The default is 1.</dd>
 <dt><code>break-table</code></dt>

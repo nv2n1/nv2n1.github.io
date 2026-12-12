@@ -13,10 +13,10 @@ description: "mpop – A POP3 client"
 <dl>
 <dt>Mail retrieval mode (default):</dt>
 <dd> <code>mpop</code> [option&#8230;] [&#8211;] [account&#8230;]<br/>
- <code>mpop</code> &#8211;host=host [option&#8230;]</dd>
+ <code>mpop</code> --host=host [option&#8230;]</dd>
 <dt>Server information mode:</dt>
-<dd> <code>mpop</code> [option&#8230;] &#8211;serverinfo [account&#8230;]<br/>
- <code>mpop</code> &#8211;host=host [option&#8230;] &#8211;serverinfo</dd></dl>
+<dd> <code>mpop</code> [option&#8230;] --serverinfo [account&#8230;]<br/>
+ <code>mpop</code> --host=host [option&#8230;] --serverinfo</dd></dl>
 <h2>DESCRIPTION</h2>
 <p> In mail retrieval mode of operation, mpop retrieves mails from one or more POP3 mailboxes, optionally does some filtering, and delivers them through a mail delivery agent (MDA), to a maildir folder, or to an mbox file. Mails that were successfully delivered before will not be retrieved a second time, even if errors occur or mpop is terminated in the middle of a session.<br/>
  In server information mode, mpop prints information about one or more POP3 servers.<br/>
@@ -30,94 +30,94 @@ description: "mpop – A POP3 client"
 <dt><code>General Options</code></dt>
 <dl>
 <dl>
-<dt>&#8211;version</dt>
+<dt>--version</dt>
 <dd> Print version information, including information about the libraries used.</dd>
-<dt>&#8211;help</dt>
+<dt>--help</dt>
 <dd> Print help.</dd>
-<dt>-P, &#8211;pretend</dt>
+<dt>-P, --pretend</dt>
 <dd> Print the configuration settings that would be used, but do not take further action. An asterisk (`*&#8217;) will be printed instead of your password.</dd>
-<dt>-d, &#8211;debug</dt>
+<dt>-d, --debug</dt>
 <dd> Print lots of debugging information, including the whole conversation with the server. Be careful with this option: the (potentially dangerous) output will not be sanitized, and your password may get printed in an easily decodable format!<br/>
- This option implies &#8211;half-quiet, because the progress output would interfere with the debugging output.</dd></dl>
+ This option implies --half-quiet, because the progress output would interfere with the debugging output.</dd></dl>
 </dl>
 <dt><code>Changing the mode of operation</code></dt>
 <dl>
 <dl>
-<dt>-S, &#8211;serverinfo</dt>
+<dt>-S, --serverinfo</dt>
 <dd> Print information about the POP3 server(s) and exit. This includes information about supported features (pipelining, authentication methods, TOP command, &#8230;), about parameters (time for which mails will not be deleted, minimum time between logins, &#8230;), and about the TLS certificate (if TLS is active).</dd></dl>
 </dl>
 <dt><code>Configuration options</code></dt>
 <dl>
 <dl>
-<dt>-C, &#8211;file=<i>conffile</i></dt>
+<dt>-C, --file=<i>conffile</i></dt>
 <dd> Use the given file instead of ~/.mpoprc as configuration file.</dd>
-<dt>&#8211;host=<i>hostname</i></dt>
+<dt>--host=<i>hostname</i></dt>
 <dd> Use this server with settings from the command line; do not use any configuration file data. This option disables loading of the configuration file. You cannot use both this option and account names on the command line.</dd>
-<dt>&#8211;port=<i>number</i></dt>
+<dt>--port=<i>number</i></dt>
 <dd> Set the port number to connect to. See the <code>port</code> command.</dd>
-<dt>&#8211;timeout=(<i>off</i>|<i>seconds</i>)</dt>
+<dt>--timeout=(<i>off</i>|<i>seconds</i>)</dt>
 <dd> Set a network timeout. See the <code>timeout</code> command.</dd>
-<dt>&#8211;pipelining=(<i>auto</i>|<i>on</i>|<i>off)</dt>
+<dt>--pipelining=(<i>auto</i>|<i>on</i>|<i>off)</dt>
 <dd> Enable or disable POP3 pipelining. See the </i><code>pipelining</code> command.</dd>
-<dt>&#8211;proxy-host=[<i>IP</i>|<i>hostname</i>]</dt>
+<dt>--proxy-host=[<i>IP</i>|<i>hostname</i>]</dt>
 <dd> Set or unset a SOCKS proxy to use. See the <code>proxy_host</code> command.</dd>
-<dt>&#8211;proxy-port=[<i>number</i>]</dt>
+<dt>--proxy-port=[<i>number</i>]</dt>
 <dd> Set or unset a port number for the proxy host. See the <code>proxy_port</code> command.</dd>
-<dt>&#8211;received-header[=(<i>on</i>|<i>off)]</dt>
+<dt>--received-header[=(<i>on</i>|<i>off)]</dt>
 <dd> Enable or disable the Received header. See the </i><code>received_header</code> command.</dd>
-<dt>&#8211;auth[=(<i>on</i>|<i>method</i>)]</dt>
+<dt>--auth[=(<i>on</i>|<i>method</i>)]</dt>
 <dd> Set the authentication method to automatic (with &quot;on&quot;) or manually choose an authentication method. See the <code>auth</code> command.</dd>
-<dt>&#8211;user=[<i>username</i>]</dt>
+<dt>--user=[<i>username</i>]</dt>
 <dd> Set or unset the user name for authentication. See the <code>user</code> command.</dd>
-<dt>&#8211;passwordeval=[<i>eval</i>]</dt>
+<dt>--passwordeval=[<i>eval</i>]</dt>
 <dd> Evaluate password for authentication. See the <code>passwordeval</code> command.</dd>
-<dt>&#8211;tls[=(<i>on</i>|<i>off</i>)]</dt>
+<dt>--tls[=(<i>on</i>|<i>off</i>)]</dt>
 <dd> Enable or disable TLS/SSL. See the <code>tls</code> command.</dd>
-<dt>&#8211;tls-starttls[=(<i>on</i>|<i>off</i>)]</dt>
+<dt>--tls-starttls[=(<i>on</i>|<i>off</i>)]</dt>
 <dd> Enable or disable STARTTLS for TLS. See the <code>tls_starttls</code> command.</dd>
-<dt>&#8211;tls-trust-file=[<i>file</i>]</dt>
+<dt>--tls-trust-file=[<i>file</i>]</dt>
 <dd> Set or unset a trust file for TLS. See the <code>tls_trust_file</code> command.</dd>
-<dt>&#8211;tls-crl-file=[<i>file</i>]</dt>
+<dt>--tls-crl-file=[<i>file</i>]</dt>
 <dd> Set or unset a certificate revocation list (CRL) file for TLS. See the <code>tls_crl_file</code> command.</dd>
-<dt>&#8211;tls-fingerprint=[<i>fingerprint</i>]</dt>
+<dt>--tls-fingerprint=[<i>fingerprint</i>]</dt>
 <dd> Set ot unset the fingerprint of a trusted TLS certificate. See the <code>tls_fingerprint</code> command.</dd>
-<dt>&#8211;tls-key-file=[<i>file</i>]</dt>
+<dt>--tls-key-file=[<i>file</i>]</dt>
 <dd> Set or unset a key file for TLS. See the <code>tls_key_file</code> command.</dd>
-<dt>&#8211;tls-cert-file=[<i>file</i>]</dt>
+<dt>--tls-cert-file=[<i>file</i>]</dt>
 <dd> Set or unset a cert file for TLS. See the <code>tls_cert_file</code> command.</dd>
-<dt>&#8211;tls-certcheck[=(<i>on</i>|<i>off</i>)]</dt>
+<dt>--tls-certcheck[=(<i>on</i>|<i>off</i>)]</dt>
 <dd> Enable or disable server certificate checks for TLS. See the <code>tls_certcheck</code> command.</dd>
-<dt>&#8211;tls-min-dh-prime-bits=[<i>bits</i>]</dt>
+<dt>--tls-min-dh-prime-bits=[<i>bits</i>]</dt>
 <dd> Set or unset minimum bit size of the Diffie-Hellmann (DH) prime. See the <code>tls_min_dh_prime_bits</code> command.</dd>
-<dt>&#8211;tls-priorities=[<i>priorities</i>]</dt>
+<dt>--tls-priorities=[<i>priorities</i>]</dt>
 <dd> Set or unset TLS priorities. See the <code>tls_priorities</code> command.</dd></dl>
 </dl>
 <dt><code>Options specific to mail retrieval mode</code></dt>
 <dl>
 <dl>
-<dt>-q, &#8211;quiet</dt>
+<dt>-q, --quiet</dt>
 <dd> Do not print status or progress information.</dd>
-<dt>-Q, &#8211;half-quiet</dt>
+<dt>-Q, --half-quiet</dt>
 <dd> Print status but not progress information.</dd>
-<dt>-a, &#8211;all-accounts</dt>
+<dt>-a, --all-accounts</dt>
 <dd> Query all accounts in the configuration file.</dd>
-<dt>-A, &#8211;auth-only</dt>
+<dt>-A, --auth-only</dt>
 <dd> Authenticate only; do not retrieve mail. Useful for SMTP-after-POP.</dd>
-<dt>-s, &#8211;status-only</dt>
+<dt>-s, --status-only</dt>
 <dd> Print number and size of mails in each account only; do not retrieve mail.</dd>
-<dt>-n, &#8211;only-new[=(<i>on</i>|<i>off</i>)]</dt>
+<dt>-n, --only-new[=(<i>on</i>|<i>off</i>)]</dt>
 <dd> Process only new messages. See the <code>only_new</code> command.</dd>
-<dt>-k, &#8211;keep[=(<i>on</i>|<i>off</i>)]</dt>
+<dt>-k, --keep[=(<i>on</i>|<i>off</i>)]</dt>
 <dd> Do not delete mails from POP3 servers, regardless of other options or settings. See the <code>keep</code> command.</dd>
-<dt>&#8211;killsize=(<i>off</i>|<i>size</i>)</dt>
+<dt>--killsize=(<i>off</i>|<i>size</i>)</dt>
 <dd> Set or unset kill size. See the <code>killsize</code> command.</dd>
-<dt>&#8211;skipsize=(<i>off</i>|<i>size</i>)</dt>
+<dt>--skipsize=(<i>off</i>|<i>size</i>)</dt>
 <dd> Set or unset skip size. See the <code>skipsize</code> command.</dd>
-<dt>&#8211;filter=[<i>program</i>]</dt>
+<dt>--filter=[<i>program</i>]</dt>
 <dd> Set a filter which will decide whether to retrieve, skip, or delete each mail by investigating the mail&#8217;s headers. See the <code>filter</code> command.</dd>
-<dt>&#8211;delivery=<i>method</i>,<i>method_arguments&#8230;</i></dt>
+<dt>--delivery=<i>method</i>,<i>method_arguments&#8230;</i></dt>
 <dd> How to deliver messages received from this account. See the <code>delivery</code> command. Note that a comma is used instead of a blank to separate the method from its arguments.</dd>
-<dt>&#8211;uidls-file=<i>filename</i></dt>
+<dt>--uidls-file=<i>filename</i></dt>
 <dd> File to store UIDLs in. See the <code>uidls_file</code> command.</dd></dl>
 </dl>
 </dl>
@@ -149,7 +149,7 @@ description: "mpop – A POP3 client"
 <dt>auth [(<i>on</i>|<i>method</i>)]</dt>
 <dd> Choose an authentication method. The default argument <i>on</i> chooses a method automatically.<br/>
  Usually a user name and a password are used for authentication. The user name is specified in the configuration file with the <code>user</code> command. There are five different methods to specify the password:<br/>
- 1. Add the password to the system key ring. Currently supported key rings are the Gnome key ring and the Mac OS X Keychain. For the Gnome key ring, use the command secret-tool (part of Gnome&#8217;s libsecret) to store passwords: secret-tool store &#8211;label=mpop host pop.freemail.example service pop3 user joe.smith. On Mac OS X, use the Keychain Access GUI application. The account name is same as the user name. The keychain item name is pop3://&lt;hostname&gt; where &lt;hostname&gt; matches the host argument.<br/>
+ 1. Add the password to the system key ring. Currently supported key rings are the Gnome key ring and the Mac OS X Keychain. For the Gnome key ring, use the command secret-tool (part of Gnome&#8217;s libsecret) to store passwords: secret-tool store --label=mpop host pop.freemail.example service pop3 user joe.smith. On Mac OS X, use the Keychain Access GUI application. The account name is same as the user name. The keychain item name is pop3://&lt;hostname&gt; where &lt;hostname&gt; matches the host argument.<br/>
  2. Store the password in an encrypted files, and use <code>passwordeval</code> to specify a command to decrypt that file, e.g. using GnuPG. See EXAMPLES.<br/>
  3. Store the password in the configuration file using the <code>password</code> command. (Usually it is not considered a good idea to store passwords in plain text files. If you do it anyway, you must make sure that the file can only be read by yourself.)<br/>
  4. Store the password in ~/.netrc. This method is probably obsolete.<br/>
@@ -176,7 +176,7 @@ description: "mpop – A POP3 client"
  One practical problem with this approach is that the client program should also check if the server certificate has been revoked for some reason, using a Certificate Revocation List (CRL). A CRL file can be specified using the <code>tls_crl_file</code> command, but getting the relevant CRL files and keeping them up to date is not straightforward. You are basically on your own.<br/>
  A much more serious and fundamental problem is is that you need to trust CAs. Like any other organization, a CA can be incompetent, malicious, subverted by bad people, or forced by government agencies to compromise end users without telling them. All of these things happened and continue to happen worldwide. The idea to have central organizations that have to be trusted for your communication to be secure is fundamentally broken.<br/>
  Instead of putting trust in a CA, you can choose to trust only a single certificate for the server you want to connect to. For that purpose, specify the certificate fingerprint with <code>tls_fingerprint</code>. This makes sure that no man-in-the-middle can fake the identity of the server by presenting you a fraudulent certificate issued by some CA that happens to be in your trust list. However, you have to update the fingerprint whenever the server certificate changes, and you have to make sure that the change is legitimate each time, e.g. when the old certificate expired. This is inconvenient, but it&#8217;s the price to pay.<br/>
- Information about a server certificate can be obtained with <i>&#8211;serverinfo &#8211;tls &#8211;tls-certcheck=off</i>. This includes the issuer CA of the certificate (so you can trust that CA via <code>tls_trust_file</code>), and the fingerprint of the certificate (so you can trust that particular certificate via <code>tls_fingerprint</code>).<br/>
+ Information about a server certificate can be obtained with <i>--serverinfo --tls --tls-certcheck=off</i>. This includes the issuer CA of the certificate (so you can trust that CA via <code>tls_trust_file</code>), and the fingerprint of the certificate (so you can trust that particular certificate via <code>tls_fingerprint</code>).<br/>
  TLS also allows the server to verify the identity of the client. For this purpose, the client has to present a certificate issued by a CA that the server trusts. To present that certificate, the client also needs the matching key file. You can set the certificate and key files using <code>tls_cert_file</code> and <code>tls_key_file</code>. This mechanism can also be used to authenticate users, so that traditional user / password authentication is not necessary anymore. See the <i>external</i> mechanism in <code>auth</code>.</dd>
 <dt>tls_starttls [(<i>on</i>|<i>off</i>)]</dt>
 <dd> Choose the TLS variant: start TLS from within the session (<i>on</i>, default), or tunnel the session through TLS (<i>off</i>).</dd>
@@ -185,7 +185,7 @@ description: "mpop – A POP3 client"
 <dt>tls_crl_file [<i>file</i>]</dt>
 <dd> Set a certificate revocation list (CRL) file for TLS, to check for revoked certificates. An empty argument disables this.</dd>
 <dt>tls_fingerprint [<i>fingerprint</i>]</dt>
-<dd> Set the fingerprint of a single certificate to accept for TLS. This certificate will be trusted regardless of its contents. The fingerprint should be of type SHA256, but can for backwards compatibility also be of type SHA1 or MD5 (please avoid this). The format should be 01:23:45:67:&#8230;. Use <i>&#8211;serverinfo &#8211;tls &#8211;tls-certcheck=off &#8211;tls-fingerprint=</i> to get the server certificate fingerprint.</dd>
+<dd> Set the fingerprint of a single certificate to accept for TLS. This certificate will be trusted regardless of its contents. The fingerprint should be of type SHA256, but can for backwards compatibility also be of type SHA1 or MD5 (please avoid this). The format should be 01:23:45:67:&#8230;. Use <i>--serverinfo --tls --tls-certcheck=off --tls-fingerprint=</i> to get the server certificate fingerprint.</dd>
 <dt>tls_key_file <i>file</i></dt>
 <dd> Send a client certificate to the server (use this together with <code>tls_cert_file}</code>). The file must contain the private key of a certificate in PEM format. An empty argument disables this feature.</dd>
 <dt>tls_cert_file <i>file</i></dt>
@@ -205,7 +205,7 @@ description: "mpop – A POP3 client"
  All occurences of %F in the command will be replaced with the envelope from address of the current message (or MAILER-DAEMON if none is found). Note that this address is guaranteed to contain only letters a-z and A-Z, digits 0-9, and any of &quot;.@_-+/&quot;, even though that is only a subset of what is theoretically allowed in a mail address. Other characters, including those interpreted by the shell, are replaced with &quot;_&quot;. Nevertheless, you should put %F into single quotes: &#8216;%F&#8217;.<br/>
  Use &quot;delivery mda /usr/bin/procmail -f &#8216;%F&#8217; -d $USER&quot; for the procmail MDA.<br/>
  Use &quot;delivery mda /usr/sbin/sendmail -oi -oem -f &#8216;%F&#8217; &#8212; $USER&quot; to let your MTA handle the mail.<br/>
- Use &quot;delivery mda /usr/local/bin/msmtp &#8211;host=localhost &#8211;from=&#8217;%F&#8217; &#8212; $USER@`hostname`.`dnsdomainname`&quot; to pass the mail to your MTA via SMTP. (This is what fetchmail does by default.)</dd>
+ Use &quot;delivery mda /usr/local/bin/msmtp --host=localhost --from=&#8217;%F&#8217; &#8212; $USER@`hostname`.`dnsdomainname`&quot; to pass the mail to your MTA via SMTP. (This is what fetchmail does by default.)</dd>
 <dt>delivery maildir <i>directory</i></dt>
 <dd> Deliver the mails to the given maildir directory. The directory must exist and it must have the maildir subdirectories <i>cur</i>, <i>new</i>, and <i>tmp</i>; mpop will not create directories. This delivery type only works on file systems that support hard links.</dd>
 <dt>delivery mbox <i>mbox-file</i></dt>
@@ -267,7 +267,7 @@ description: "mpop – A POP3 client"
  # Deliver mail via procmail:<br/>
  #delivery mda &quot;/usr/bin/procmail -f &#8216;%F&#8217; -d $USER&quot;<br/>
  # Deliver mail via the local SMTP server:<br/>
- #delivery mda &quot;/usr/bin/msmtp &#8211;host=localhost &#8211;from=&#8217;%F&#8217; &#8212; $USER&quot;<br/>
+ #delivery mda &quot;/usr/bin/msmtp --host=localhost --from=&#8217;%F&#8217; &#8212; $USER&quot;<br/>
  # Deliver mail to an Exchange pickup directory:<br/>
  #delivery exchange c:xchange\pickup </p>
 <p> # A freemail service<br/>
@@ -278,20 +278,20 @@ description: "mpop – A POP3 client"
  # to pin a single certificate. You have to update the fingerprint when the<br/>
  # server certificate changes, but an attacker cannot trick you into accepting<br/>
  # a fraudulent certificate. Get the fingerprint with<br/>
- # $ mpop &#8211;serverinfo &#8211;tls &#8211;tls-certcheck=off &#8211;host=pop.freemail.example<br/>
+ # $ mpop --serverinfo --tls --tls-certcheck=off --host=pop.freemail.example<br/>
  tls_fingerprint 00::11::22::33::44::55::66::77::88::99::AA::BB::CC::DD::EE::FF::00::11::22::33 </p>
 <p> # Authentication. The password is given using one of five methods, see below.<br/>
  user joe.smith </p>
 <p> # Password method 1: Add the password to the system keyring, and let mpop get<br/>
  # it automatically. To set the keyring password using Gnome&#8217;s libsecret:<br/>
- # $ secret-tool store &#8211;label=mpop \<br/>
+ # $ secret-tool store --label=mpop \<br/>
  # host pop.freemail.example \<br/>
  # service pop3 \<br/>
  # user joe.smith </p>
 <p> # Password method 2: Store the password in an encrypted file, and tell mpop<br/>
  # which command to use to decrypt it. This is usually used with GnuPG, as in<br/>
  # this example. Usually gpg-agent will ask once for the decryption password.<br/>
- passwordeval gpg2 &#8211;no-tty -q -d ~/.mpop-password.gpg </p>
+ passwordeval gpg2 --no-tty -q -d ~/.mpop-password.gpg </p>
 <p> # Password method 3: Store the password directly in this file. Usually it is not<br/>
  # a good idea to store passwords in plain text files. If you do it anyway, at<br/>
  # least make sure that this file can only be read by yourself.<br/>

@@ -9,7 +9,7 @@ description: "scsi_mandat – check SCSI device support for mandatory commands"
 
 <p>scsi_mandat &#8211; check SCSI device support for mandatory commands</p>
 <h2>Synopsis</h2>
-<p><code>scsi_mandat</code> [<i>&#8211;help</i>] [<i>&#8211;log</i>] [<i>&#8211;quiet</i>] [<i>&#8211;verbose</i>] <i>DEVICE</i></p>
+<p><code>scsi_mandat</code> [<i>--help</i>] [<i>--log</i>] [<i>--quiet</i>] [<i>--verbose</i>] <i>DEVICE</i></p>
 <h2>Description</h2>
 <p>This bash shell script calls several SCSI commands on the given <i>DEVICE</i>. These SCSI commands are considered mandatory (although that varies a little depending on which standard/draft the <i>DEVICE</i> complies with). The results of each test and a pass/fail count are output.</p>
 <h2>Options</h2>

@@ -11,7 +11,7 @@ description: "apt-ftparchive – Utility to generate index files"
 <p> apt-ftparchive &#8211; Utility to generate index files </p>
 <h2>SYNOPSIS</h2>
 <dl>
-<dt> <code>apt-ftparchive</code> [<code>-dsq</code>] [<code>--md5</code>] [<code>--delink</code>] [<code>--readonly</code>] [<code>--contents</code>] [<code>--arch&nbsp;</code><i>architecture</i>] [<code>-o=</code><i>config_string</i>] [<code>-c=</code><i>config_file</i>] {packages&nbsp;<i>path</i>&#8230;&nbsp;[<i>override-file</i>&nbsp;[<i>pathprefix</i>]] | sources&nbsp;<i>path</i>&#8230;&nbsp;[<i>override-file</i>&nbsp;[<i>pathprefix</i>]] | contents&nbsp;<i>path</i> | release&nbsp;<i>path</i> | generate&nbsp;<i>config_file</i>&nbsp;<i>section</i>&#8230; | clean&nbsp;<i>config_file</i> | {-v | &#8211;version} | {-h | &#8211;help}}</dt></dl>
+<dt> <code>apt-ftparchive</code> [<code>-dsq</code>] [<code>--md5</code>] [<code>--delink</code>] [<code>--readonly</code>] [<code>--contents</code>] [<code>--arch&nbsp;</code><i>architecture</i>] [<code>-o=</code><i>config_string</i>] [<code>-c=</code><i>config_file</i>] {packages&nbsp;<i>path</i>&#8230;&nbsp;[<i>override-file</i>&nbsp;[<i>pathprefix</i>]] | sources&nbsp;<i>path</i>&#8230;&nbsp;[<i>override-file</i>&nbsp;[<i>pathprefix</i>]] | contents&nbsp;<i>path</i> | release&nbsp;<i>path</i> | generate&nbsp;<i>config_file</i>&nbsp;<i>section</i>&#8230; | clean&nbsp;<i>config_file</i> | {-v | --version} | {-h | --help}}</dt></dl>
 <h2>DESCRIPTION</h2>
 <p> <code>apt-ftparchive</code></p>
 <dd>is the command line tool that generates the index files that APT uses to access a distribution source. The index files should be generated on the origin site based on the content of that site. </dd>
@@ -25,7 +25,7 @@ description: "apt-ftparchive – Utility to generate index files"
 <p> <code>sources</code></p>
 <dl>
 <dd> The sources command generates a source index file from a directory tree. It takes the given directory and recursively searches it for .dsc files, emitting a source record to stdout for each. This command is approximately equivalent to <code><a href="/docs/linux/man/1-dpkg-scansources/">dpkg-scansources</a></code>(1). </dd>
-<p> If an override file is specified then a source override file will be looked for with an extension of .src. The &#8211;source-override option can be used to change the source override file that will be used.</dl>
+<p> If an override file is specified then a source override file will be looked for with an extension of .src. The --source-override option can be used to change the source override file that will be used.</dl>
 <p> <code>contents</code></p>
 <dl>
 <dd> The contents command generates a contents file from a directory tree. It takes the given directory and recursively searches it for .deb files, and reads the file list from each file. It then sorts and writes to stdout the list of files matched to packages. Directories are not written to the output. If multiple packages own the same file then each package is separated by a comma in the output. </dd>

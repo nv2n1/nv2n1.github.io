@@ -11,8 +11,8 @@ description: "oggz-validate — Validate the Ogg framing of one or more files"
 <p> oggz-validate &#8212; Validate the Ogg framing of one or more files<br/>
 &nbsp;</p>
 <h2>SYNOPSIS</h2>
-<p> <code>oggz-validate </code> [-M <code>num</code> | &#8211;max-errors <code>num</code> ] [-p | &#8211;prefix ] [-s | &#8211;suffix ] [-P | &#8211;partial ] filename &#8230; </p>
-<p> <code>oggz-validate</code> [-h | &#8211;help ] [-v | &#8211;version ]</p>
+<p> <code>oggz-validate </code> [-M <code>num</code> | --max-errors <code>num</code> ] [-p | --prefix ] [-s | --suffix ] [-P | --partial ] filename &#8230; </p>
+<p> <code>oggz-validate</code> [-h | --help ] [-v | --version ]</p>
 <h2>Description</h2>
 <p> <code>oggz-validate</code> validates the Ogg framing of one or more Ogg files. </p>
 <p> <code>oggz-validate</code> detects the following errors in Ogg framing:<br/>
@@ -53,19 +53,19 @@ description: "oggz-validate — Validate the Ogg framing of one or more files"
 &nbsp;</p>
 <h3>Error reporting options</h3>
 <dl>
-<dt>-M <code>num</code>, &#8211;max-errors <code>num</code></dt>
+<dt>-M <code>num</code>, --max-errors <code>num</code></dt>
 <dd> Exit after the specified number of errors. A value of 0 specifies no maximum.</dd>
-<dt>-p, &#8211;prefix</dt>
+<dt>-p, --prefix</dt>
 <dd> Treat input as the prefix of a stream; suppress warnings about missing end-of-stream markers</dd>
-<dt>-s, &#8211;suffix</dt>
+<dt>-s, --suffix</dt>
 <dd> Treat input as the suffix of a stream; suppress warnings about missing beginning-of-stream markers on the first chain</dd>
-<dt>-P, &#8211;partial</dt>
-<dd> Treat input as a the middle portion of a stream. Equivalent to both &#8211;prefix and &#8211;suffix</dd></dl>
+<dt>-P, --partial</dt>
+<dd> Treat input as a the middle portion of a stream. Equivalent to both --prefix and --suffix</dd></dl>
 <h3>Miscellaneous options</h3>
 <dl>
-<dt>-h, &#8211;help</dt>
+<dt>-h, --help</dt>
 <dd> Display usage information and exit.</dd>
-<dt>-v, &#8211;version</dt>
+<dt>-v, --version</dt>
 <dd> Output version information and exit.</dd></dl>
 <h2>AUTHOR</h2>
 <p> Conrad Parker April 3, 2005;</p>

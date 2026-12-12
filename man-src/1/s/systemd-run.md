@@ -82,7 +82,7 @@ description: "systemd-run – Run programs in transient scope units, service uni
 <p> When this option is used the original file descriptors <code>systemd-run</code> receives are passed to the service processes as-is. If the service runs with different privileges than <code>systemd-run</code>, this means the service might not be able to re-open the passed file descriptors, due to normal file descriptor access restrictions. If the invoked process is a shell script that uses the <code>echo &quot;hello&quot; &gt; /dev/stderr</code> construct for writing messages to stderr, this might cause problems, as this only works if stderr can be re-opened. To mitigate this use the construct <code>echo &quot;hello&quot; &gt;&amp;2</code> instead, which is mostly equivalent and avoids this pitfall.</dl>
 <p> <code>--shell</code>, <code>-S</code></p>
 <dl>
-<dd> A shortcut for &quot;&#8211;pty &#8211;same-dir &#8211;wait &#8211;collect &#8211;service-type=exec $SHELL&quot;, i.e. requests an interactive shell in the current working directory, running in service context, accessible with a single switch.</dd></dl>
+<dd> A shortcut for &quot;&#8211;pty --same-dir --wait --collect --service-type=exec $SHELL&quot;, i.e. requests an interactive shell in the current working directory, running in service context, accessible with a single switch.</dd></dl>
 <p> <code>--quiet</code>, <code>-q</code></p>
 <dl>
 <dd> Suppresses additional informational output while running. This is particularly useful in combination with <code>--pty</code> when it will suppress the initial message explaining how to terminate the TTY connection.</dd></dl>
@@ -118,7 +118,7 @@ description: "systemd-run – Run programs in transient scope units, service uni
 <dd> Execute the operation remotely. Specify a hostname, or a username and hostname separated by &quot;@&quot;, to connect to. The hostname may optionally be suffixed by a port ssh is listening on, separated by &quot;:&quot;, and then a container name, separated by &quot;/&quot;, which connects directly to a specific container on the specified host. This will use SSH to talk to the remote machine manager instance. Container names may be enumerated with <code>machinectl -H </code><i>HOST</i>. Put IPv6 addresses in brackets.</dd></dl>
 <p> <code>-M</code>, <code>--machine=</code></p>
 <dl>
-<dd> Execute operation on a local container. Specify a container name to connect to, optionally prefixed by a user name to connect as and a separating &quot;@&quot; character. If the special string &quot;.host&quot; is used in place of the container name, a connection to the local system is made (which is useful to connect to a specific user&#8217;s user bus: &quot;&#8211;user &#8211;machine=lennart [at] .host&quot;). If the &quot;@&quot; syntax is not used, the connection is made as root user. If the &quot;@&quot; syntax is used either the left hand side or the right hand side may be omitted (but not both) in which case the local user name and &quot;.host&quot; are implied.</dd></dl>
+<dd> Execute operation on a local container. Specify a container name to connect to, optionally prefixed by a user name to connect as and a separating &quot;@&quot; character. If the special string &quot;.host&quot; is used in place of the container name, a connection to the local system is made (which is useful to connect to a specific user&#8217;s user bus: &quot;&#8211;user --machine=lennart [at] .host&quot;). If the &quot;@&quot; syntax is not used, the connection is made as root user. If the &quot;@&quot; syntax is used either the left hand side or the right hand side may be omitted (but not both) in which case the local user name and &quot;.host&quot; are implied.</dd></dl>
 <p> <code>-h</code>, <code>--help</code></p>
 <dl>
 <dd> Print a short help text and exit.</dd></dl>
@@ -152,14 +152,14 @@ Running as unit : run - 19945.service
 <p> The following command will touch a file after 30 seconds. </p>
 <dl>
 <dd>
-#date; systemd &#8211; run&#8211; on &#8211; active = 30 &#8211;timer &#8211; property = AccuracySec = 100ms / bin / touch / tmp / foo<br/>
+#date; systemd &#8211; run&#8211; on &#8211; active = 30 --timer &#8211; property = AccuracySec = 100ms / bin / touch / tmp / foo<br/>
 Mon Dec 8 20 : 44 : 24 KST 2014 Running as unit : run &#8211; 71.timer Will run service as unit : run &#8211; 71.service<br/>
 #journalctl &#8211; b &#8211; u run &#8211; 71.timer<br/>
-                                                                                            &#8211;Journal begins at Fri 2014 &#8211;<br/>
+                                                                                            --Journal begins at Fri 2014 &#8211;<br/>
                                                                                             12 &#8211; 05 19 : 09 : 21 KST,<br/>
     ends at Mon 2014 &#8211; 12 &#8211; 08 20 : 44 : 54 KST.&#8211;Dec 08 20 : 44 : 38 container systemd[1] : Starting / bin / touch / tmp / foo.Dec 08 20 : 44 : 38 container systemd[1] : Started / bin / touch / tmp / foo.<br/>
 #journalctl &#8211; b &#8211; u run &#8211; 71.service<br/>
-                                                                                                                                                                                                         &#8211;Journal begins at Fri 2014 &#8211;<br/>
+                                                                                                                                                                                                         --Journal begins at Fri 2014 &#8211;<br/>
         12 &#8211; 05 19 : 09 : 21 KST,<br/>
     ends at Mon 2014 &#8211; 12 &#8211; 08 20 : 44 : 54 KST.&#8211;Dec 08 20 : 44 : 48 container systemd[1] : Starting / bin / touch / tmp / foo&#8230; Dec 08 20 : 44 : 48 container systemd[1] : Started / bin / touch / tmp / foo.
 </dd></dl>

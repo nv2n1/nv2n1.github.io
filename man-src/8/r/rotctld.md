@@ -37,7 +37,7 @@ description: "rotctld – Hamlib TCP rotator control daemon"
 <dt><code>-L, --show-conf</code></dt>
 <dd>List all config parameters for the rotator defined with -m above.</dd>
 <dt><code>-C, --set-conf=parm=val[,parm=val]*</code></dt>
-<dd>Set config parameter. e.g. &#8211;set-conf=stop_bits=2 </dd>
+<dd>Set config parameter. e.g. --set-conf=stop_bits=2 </dd>
 <p> Use -L option for a list.</p>
 <dt><code>-l, --list</code></dt>
 <dd>List all model numbers defined in <code>Hamlib</code> and exit. As of 1.2.15.1 the list is sorted by model number. </dd>
@@ -53,7 +53,7 @@ description: "rotctld – Hamlib TCP rotator control daemon"
 <dd>Show a summary of these options and exit.</dd>
 <dt><code>-V, --version</code></dt>
 <dd>Show the version of <code>rotctld</code> and exit.</dd></dl>
-<p> <code>N.B.</code> Some options may not be implemented by a given backend and will return an error. This is most likely to occur with the <i>&#8211;set-conf</i> and <i>&#8211;show-conf</i> options. </p>
+<p> <code>N.B.</code> Some options may not be implemented by a given backend and will return an error. This is most likely to occur with the <i>--set-conf</i> and <i>--show-conf</i> options. </p>
 <p> Please note that the backend for the rotator to be controlled, or the rotator itself may not support some commands. In that case, the operation will fail with a <code>Hamlib</code> error code.</p>
 <h2>Commands</h2>
 <p>Commands can be sent over the TCP socket either as a single char, or as a long command name plus the value(s) space separated on one &#8216;

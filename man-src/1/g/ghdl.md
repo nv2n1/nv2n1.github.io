@@ -27,34 +27,34 @@ description: "ghdl – VHDL compiler/simulator"
 <dt><code>-s</code></dt>
 <dd> Syntax-check, i.e. <i>ghdl -s file.vhdl</i></dd>
 <dt><code>--clean</code></dt>
-<dd> Clean: remove generated files, i.e. <i>ghdl &#8211;clean</i></dd>
+<dd> Clean: remove generated files, i.e. <i>ghdl --clean</i></dd>
 <dt><code>-h, --help</code></dt>
-<dd> Help, i.e. <i>ghdl &#8211;help</i></dd>
+<dd> Help, i.e. <i>ghdl --help</i></dd>
 <dt><code>--version</code></dt>
-<dd> Version, i.e. <i>ghdl &#8211;version</i></dd></dl>
+<dd> Version, i.e. <i>ghdl --version</i></dd></dl>
 <p> Basic options:</p>
 <dl>
 <dt><code>--work=NAME</code></dt>
-<dd> Name of the WORK library, i.e. <i> ghdl -a &#8211;work=foo foo.vhdl</i></dd>
+<dd> Name of the WORK library, i.e. <i> ghdl -a --work=foo foo.vhdl</i></dd>
 <dt><code>--std=STD</code></dt>
-<dd> Which VHDL standard (87|93|93c|00|02), i.e. <i>ghdl -a &#8211;std=87 old.vhdl</i></dd>
+<dd> Which VHDL standard (87|93|93c|00|02), i.e. <i>ghdl -a --std=87 old.vhdl</i></dd>
 <dt><code>--ieee=VER</code></dt>
-<dd> Which IEEE library (none|standard|synopsys|mentor), i.e. <i>ghdl -a &#8211;ieee=synopsys broken.vhdl</i></dd>
+<dd> Which IEEE library (none|standard|synopsys|mentor), i.e. <i>ghdl -a --ieee=synopsys broken.vhdl</i></dd>
 <dt><code>--no-vital-checks</code></dt>
-<dd> Disable VITAL restriction checking, i.e. <i>ghdl -a &#8211;no-vital-checks unsupported_vital.vhdl</i></dd></dl>
+<dd> Disable VITAL restriction checking, i.e. <i>ghdl -a --no-vital-checks unsupported_vital.vhdl</i></dd></dl>
 <p> There are many more modes and options; please consult the documentation. </p>
 <p> Executables created by GHDL have addition simulation options. The most important ones are listed below:</p>
 <dl>
 <dt><code>--help</code></dt>
 <dd> Show options for simulation and execution.</dd>
 <dt><code>--assert-level=LEVEL</code></dt>
-<dd> Assert level at which to stop simulation (none|note|warning|error|failure), i.e. <i>./touchy_design &#8211;assert-level=note</i><code></dd>
+<dd> Assert level at which to stop simulation (none|note|warning|error|failure), i.e. <i>./touchy_design --assert-level=note</i><code></dd>
 <dt>--stop-time=TIME</code></dt>
-<dd> Stop simuation after TIME, i.e. <i>./design &#8211;stop-time=50ns</dd>
+<dd> Stop simuation after TIME, i.e. <i>./design --stop-time=50ns</dd>
 <dt></i><code>--vcd=FILENAME</code></dt>
-<dd> Dump VCD to FILENAME (a waveform dump, viewable with&#8211;for instance&#8211;<code>gtkwave</code>), i.e. <i>./design &#8211;vcd=design.vcd</dd>
+<dd> Dump VCD to FILENAME (a waveform dump, viewable with&#8211;for instance&#8211;<code>gtkwave</code>), i.e. <i>./design --vcd=design.vcd</dd>
 <dt></i><code>--sdf=[TYPE=]PATH=FILENAME</code></dt>
-<dd> Back annotate SDF onto design using TYPE (min|typ|max), instance PATH, and SDF file FILENAME, i.e. <i>./sdf_design &#8211;sdf=typ=top/inst=inst.sdf</i> </dd>
+<dd> Back annotate SDF onto design using TYPE (min|typ|max), instance PATH, and SDF file FILENAME, i.e. <i>./sdf_design --sdf=typ=top/inst=inst.sdf</i> </dd>
 </dl>
 <h2>SEE ALSO</h2>
 <dl>

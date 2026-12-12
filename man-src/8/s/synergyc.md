@@ -9,7 +9,7 @@ description: "synergyc – manual page for synergyc 1.5.0, protocol version 1.3"
 
 <p>synergyc &#8211; manual page for synergyc 1.5.0, protocol version 1.3</p>
 <h2>Synopsis</h2>
-<p><code>synergyc</code> [<i>&#8211;yscroll &lt;delta&gt;</i>] [<i>&#8211;daemon|&#8211;no-daemon</i>] [<i>&#8211;name &lt;screen-name&gt;</i>] [<i>&#8211;restart|&#8211;no-restart</i>] [<i>&#8211;debug &lt;level&gt;</i>] <i>&lt;server-address&gt;</i></p>
+<p><code>synergyc</code> [<i>--yscroll &lt;delta&gt;</i>] [<i>--daemon|&#8211;no-daemon</i>] [<i>--name &lt;screen-name&gt;</i>] [<i>--restart|&#8211;no-restart</i>] [<i>--debug &lt;level&gt;</i>] <i>&lt;server-address&gt;</i></p>
 <h2>Description</h2>
 <p>Connect to a synergy mouse/keyboard sharing server.</p>
 <dl>

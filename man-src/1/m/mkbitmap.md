@@ -31,7 +31,7 @@ mkbitmap[options][filename...]
 <dl>
 <dt><i>filename</i></dt>
 <dd> If filename arguments are given, then <code>mkbitmap</code> will by default create one output file for each input filename given. The name of the output file is obtained from the input filename by changing its suffix to &quot;.pbm&quot; or &quot;.pgm&quot;. If the name of the input file and output file would be identical, then an additional suffix &quot;-out&quot; is appended to the output filename. If no filename arguments are given, then <code>mkbitmap</code> acts as a filter, reading from standard input and writing to standard output. A filename of &quot;-&quot; may be given to specify reading from standard input; the output for this argument will then be written to standard output. Each input file may contain one or more images.</dd>
-<dt><code>-o </code><i>filename</i>, &#8211;output <i>filename</i></dt>
+<dt><code>-o </code><i>filename</i>, --output <i>filename</i></dt>
 <dd> write output to this file. All output is concatenated and directed to the specified file. This overrides the default behavior of creating one output file for each input file. A filename of &quot;-&quot; may be given to specify writing to standard output.</dd></dl>
 <h3>Image processing options:</h3>
 <dl>
@@ -39,19 +39,19 @@ mkbitmap[options][filename...]
 <dd> Turn off default options. Normally, the following options are preselected by default: <code>-f 4 -s 2 -3 -t 0.45</code>. The <code>-x</code> option disables these defaults; thus, <code>mkbitmap -x</code> does nothing but copy a greyscale image from the input to the output. Other processing options can then be added one by one; e.g., <code>mkbitmap -xf10</code> does only highpass filtering, <code>mkbitmap -xt0.5</code> does only thresholding, etc.</dd>
 <dt><code>-i, --invert</code></dt>
 <dd> Invert the input image. If this option is chosen, it is applied to the image before any other operation. It is used to deal with white-on-black images, such as photographs of chalk drawings on a blackboard. Note that the behavior of this option is not in general the same as inverting the <i>output</i> bitmap, unless the thresholding value is also inverted.</dd>
-<dt><code>-f </code><i>n</i>, &#8211;filter <i>n</i></dt>
+<dt><code>-f </code><i>n</i>, --filter <i>n</i></dt>
 <dd> Apply a highpass filter to the image. This filter is approximately Gaussian and non-directional. The effect is to preserve small detail while compensating for background gradients. The parameter <i>n</i> is a radius (in pixels) which corresponds approximately to the size of details which should be preserved. More precisely, the filter is implemented by subtracting a blurred version of the image from the original image. The parameter <i>n</i> is equal to the standard deviation of the blur. The output of the filtering step is a normalized image whose average brightness is exactly 0.5. The default filter radius is 4.</dd>
 <dt><code>-n, --nofilter</code></dt>
 <dd> Turn off highpass filtering.</dd>
-<dt><code>-b </code><i>n</i>, &#8211;blur <i>n</i></dt>
+<dt><code>-b </code><i>n</i>, --blur <i>n</i></dt>
 <dd> Blur the image. The effect is to smooth out fine details and to reduce visual noise in the image. The parameter <i>n</i> is the blurring radius, and should be chosen small (1 is a good value to start with). This is implemented as an approximately Gaussian, non-directional blur with standard deviation proportional to <i>n</i>. Blurring is applied after the highpass filter, but before scaling and thresholding. If this option is not given, the default is not to apply any blurring.</dd>
-<dt><code>-s </code><i>n</i>, &#8211;scale <i>n</i></dt>
+<dt><code>-s </code><i>n</i>, --scale <i>n</i></dt>
 <dd> Scale the image by an integer factor <i>n</i>&gt;0. Scaling is done after highpass filtering, but before the thresholding step. A scaling factor of 1 indicates that no scaling is to be done. Otherwise, interpolation is used to fill in the in-between pixels. If the output of <code>mkbitmap</code> is to be used as input to a tracing program such as <code>potrace</code>, a scaling factor of 2 is recommended. This preserved the right amount of detail for the tracing algorithm to work well. If a scaling factor of 1 is used, too much detail is lost. If a scaling factor of 3 or higher is used, the interpolation tends to &quot;invent&quot; detail which was not present in the original image, thus preventing <code>potrace</code> from doing a good job.</dd>
 <dt><code>-1, --linear</code></dt>
 <dd> Use linear interpolation when scaling to a higher resolution. This is slightly faster, but less nice, than the default cubic interpolation.</dd>
 <dt><code>-3, --cubic</code></dt>
 <dd> Use cubic interpolation when scaling to a higher resolution. This is the default. It is slower than linear interpolation, but leads to better results.</dd>
-<dt><code>-t </code><i>n</i>, &#8211;threshold <i>n</i></dt>
+<dt><code>-t </code><i>n</i>, --threshold <i>n</i></dt>
 <dd> Set the threshold grey value for bilevel conversion. The parameter <i>n</i> is a brightness value between 0 for black and 1 for white. Any pixels below this brightness will be converted to black (thus, smaller values of <i>n</i> will lead to whiter output).</dd>
 <dt><code>-g, --grey</code></dt>
 <dd> Disable bilevel conversion. If this option is given, processing stops after the scaling step and a greymap is output.</dd></dl>

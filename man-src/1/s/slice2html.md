@@ -54,16 +54,16 @@ description: "slice2html – The Slice to HTML documentation tool."
  Append FILE to each generated HTML file (except for _sindex.html). This allows you to add, for example, a custom footer to each generated page. FILE must end with a &lt;/body&gt; tag. </dd>
 <dt><code>--indexhdr</code> <code>FILE</code></dt>
 <dd>
- slice2html generates a file _sindex.html that contains a table of contents of all Slice symbols that hyperlink to the corresponding page. This option allows you to replace the standard header with a custom header, for example, to attach a JavaScript. The specified file must include the &lt;body&gt; tag (but need not end with a &lt;body&gt; tag). The default value is the setting of &#8211;hdr (if any). </dd>
+ slice2html generates a file _sindex.html that contains a table of contents of all Slice symbols that hyperlink to the corresponding page. This option allows you to replace the standard header with a custom header, for example, to attach a JavaScript. The specified file must include the &lt;body&gt; tag (but need not end with a &lt;body&gt; tag). The default value is the setting of --hdr (if any). </dd>
 <dt><code>--indexftr</code> <code>FILE</code></dt>
 <dd>
- Append FILE to the generated sindex.html page. This allows you to add, for example, a custom footer to the table of contents, or to invoke a JavaScript. FILE is must end with a &lt;/body&gt; tag. The default value is the setting of &#8211;ftr (if any). </dd>
+ Append FILE to the generated sindex.html page. This allows you to add, for example, a custom footer to the table of contents, or to invoke a JavaScript. FILE is must end with a &lt;/body&gt; tag. The default value is the setting of --ftr (if any). </dd>
 <dt><code>--image-dir</code> <code>DIR</code></dt>
 <dd>
  With this option, slice2html looks in the specified directory for images to use for the generated navigation hyperlinks. (Without this option, text links are used instead.) Please see the generated HTML for the names of the various image files. (They can easily be found by looking for img elements.) </dd>
 <dt><code>--logo-url</code> <code>URL</code></dt>
 <dd>
- Use the specified URL as a hyperlink for the company logo that is added to each page (if &#8211;image-dir is specified). The company logo is expected to be in &lt;image_dir&gt;/logo.gif. </dd>
+ Use the specified URL as a hyperlink for the company logo that is added to each page (if --image-dir is specified). The company logo is expected to be in &lt;image_dir&gt;/logo.gif. </dd>
 <dt><code>--search</code> <code>ACTION</code></dt>
 <dd>
  If this option is specified, the generated pages contain a search box that allows you to connect the generated pages to a search engine. On pressing the &quot;Search&quot; button, the specified ACTION is carried out. </dd>

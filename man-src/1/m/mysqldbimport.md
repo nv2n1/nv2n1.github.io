@@ -48,59 +48,59 @@ description: "mysqldbimport – Import Object Definitions or Data into a Databas
 OPTIONS </p>
 <p> <code>mysqldbimport</code> accepts the following command-line options: </p>
 <dl>
-<dd> &bull; &#8211;help </dd>
+<dd> &bull; --help </dd>
 <p> Display a help message and exit.</dl>
 <dl>
-<dd> &bull; &#8211;bulk-insert, -b </dd>
+<dd> &bull; --bulk-insert, -b </dd>
 <p> Use bulk insert statements for data.</dl>
 <dl>
-<dd> &bull; &#8211;default-storage-engine=&lt;def_engine&gt; </dd>
+<dd> &bull; --default-storage-engine=&lt;def_engine&gt; </dd>
 <p> The engine to use for tables if the destination server does not support the original storage engine on the source server.</dl>
 <dl>
-<dd> &bull; &#8211;drop-first, -d </dd>
+<dd> &bull; --drop-first, -d </dd>
 <p> Drop each database to be imported if exists before importing anything into it.</dl>
 <dl>
-<dd> &bull; &#8211;dryrun </dd>
+<dd> &bull; --dryrun </dd>
 <p> Import the files and generate the statements but do not execute them. This is useful for testing input file validity.</dl>
 <dl>
-<dd> &bull; &#8211;format=&lt;format&gt;, -f&lt;format&gt; </dd>
+<dd> &bull; --format=&lt;format&gt;, -f&lt;format&gt; </dd>
 <p> Specify the input format. Permitted format values are <code>sql</code>, <code>grid</code>, <code>tab</code>, <code>csv</code>, <code>raw_csv</code>, and <code>vertical</code>. The default is <code>sql</code>.</dl>
 <dl>
-<dd> &bull; &#8211;import=&lt;import_type&gt;, -i&lt;import_type&gt; </dd>
+<dd> &bull; --import=&lt;import_type&gt;, -i&lt;import_type&gt; </dd>
 <p> Specify the import format. Permitted format values are <code>definitions</code> = import only the definitions (metadata) for the objects in the database list, <code>data</code> = import only the table data for the tables in the database list, and <code>both</code> = import the definitions and the data. The default is <code>definitions</code>. </p>
 <p> If you attempt to import objects into an existing database, the result depends on the import format. If the format is <code>definitions</code> or <code>both</code>, an error occurs unless <code>--drop-first</code> is given. If the format is <code>data</code>, imported table data is added to existing table data.</dl>
 <dl>
-<dd> &bull; &#8211;new-storage-engine=&lt;new_engine&gt; </dd>
+<dd> &bull; --new-storage-engine=&lt;new_engine&gt; </dd>
 <p> The engine to use for all tables created on the destination server.</dl>
 <dl>
-<dd> &bull; &#8211;no-headers, -h </dd>
+<dd> &bull; --no-headers, -h </dd>
 <p> Input does not contain column headers. This option applies only for <code>csv</code> and <code>tab</code> output.</dl>
 <dl>
-<dd> &bull; &#8211;quiet, -q </dd>
+<dd> &bull; --quiet, -q </dd>
 <p> Turn off all messages for quiet execution.</dl>
 <dl>
-<dd> &bull; &#8211;server=&lt;server&gt; </dd>
+<dd> &bull; --server=&lt;server&gt; </dd>
 <p> Connection information for the server in the format: &lt;<i>user</i>&gt;[:&lt;<i>passwd</i>&gt;]@&lt;<i>host</i>&gt;[:&lt;<i>port</i>&gt;][:&lt;<i>socket</i>&gt;] or &lt;<i>login-path</i>&gt;[:&lt;<i>port</i>&gt;][:&lt;<i>socket</i>&gt;].</dl>
 <dl>
-<dd> &bull; &#8211;skip=&lt;skip_objects&gt; </dd>
+<dd> &bull; --skip=&lt;skip_objects&gt; </dd>
 <p> Specify objects to skip in the operation as a comma-separated list (no spaces). Permitted values are <code>CREATE_DB</code>, <code>DATA</code>, <code>EVENTS</code>, <code>FUNCTIONS</code>, <code>GRANTS</code>, <code>PROCEDURES</code>, <code>TABLES</code>, <code>TRIGGERS</code>, and <code>VIEWS</code>.</dl>
 <dl>
-<dd> &bull; &#8211;skip-blobs </dd>
+<dd> &bull; --skip-blobs </dd>
 <p> Do not import BLOB data.</dl>
 <dl>
-<dd> &bull; &#8211;skip-gtid </dd>
+<dd> &bull; --skip-gtid </dd>
 <p> Skip execution of GTID_PURGED statements.</dl>
 <dl>
-<dd> &bull; &#8211;skip-rpl </dd>
+<dd> &bull; --skip-rpl </dd>
 <p> Do not execute replication commands.</dl>
 <dl>
-<dd> &bull; &#8211;table=&lt;db&gt;,&lt;table&gt; </dd>
+<dd> &bull; --table=&lt;db&gt;,&lt;table&gt; </dd>
 <p> Specify the table for importing. This option is required while using <code>--format=raw_csv</code>.</dl>
 <dl>
-<dd> &bull; &#8211;verbose, -v </dd>
+<dd> &bull; --verbose, -v </dd>
 <p> Specify how much information to display. Use this option multiple times to increase the amount of information. For example, <code>-v</code> = verbose, <code>-vv</code> = more verbose, <code>-vvv</code> = debug.</dl>
 <dl>
-<dd> &bull; &#8211;version </dd>
+<dd> &bull; --version </dd>
 <p> Display version information and exit.</dl>
 <p>NOTES </p>
 <p> The login user must have the appropriate permissions to create new objects, access (read) the mysql database, and grant privileges. If a database to be imported already exists, the user must have read permission for it, which is needed to check the existence of objects in the database. </p>

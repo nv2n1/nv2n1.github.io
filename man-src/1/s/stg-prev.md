@@ -16,7 +16,7 @@ description: "stg-prev – Print the name of the previous patch"
 <h2>DESCRIPTION</h2>
 <p> Print the name of the previous patch.</p>
 <h2>OPTIONS</h2>
-<p> -b BRANCH, &#8211;branch BRANCH</p>
+<p> -b BRANCH, --branch BRANCH</p>
 <dl>
 <dd> Use BRANCH instead of the default branch.</dd></dl>
 <h2>STGIT</h2>

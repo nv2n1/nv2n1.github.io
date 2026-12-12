@@ -17,21 +17,21 @@ description: "airuncloak-ng – Removes wep cloaked framed from a pcap file."
 <p> Important requirement: The pcap file needs to have all packets (including beacons and all other &quot;useless&quot; packets) for the analysis (and if possible, prism/radiotap headers).</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><i>-h, &#8211;help</i></dt>
+<dt><i>-h, --help</i></dt>
 <dd> Shows the help screen.</dd>
 <dt><i>-i &lt;file&gt;</i></dt>
 <dd> Path to the capture file.</dd>
-<dt><i>&#8211;ssid &lt;ESSID&gt;</i></dt>
+<dt><i>--ssid &lt;ESSID&gt;</i></dt>
 <dd> Essid of the network (not yet implemented) to filter.</dd>
-<dt><i>&#8211;bssid &lt;BSSID&gt;</i></dt>
+<dt><i>--bssid &lt;BSSID&gt;</i></dt>
 <dd> BSSID of the network to filter.</dd>
-<dt><i>&#8211;null-packets</i></dt>
+<dt><i>--null-packets</i></dt>
 <dd> Assume that null packets can be cloaked.</dd>
-<dt><i>&#8211;disable-base-filter</i></dt>
+<dt><i>--disable-base-filter</i></dt>
 <dd> Do not apply base filter.</dd>
-<dt><i>&#8211;drop-frag</i></dt>
+<dt><i>--drop-frag</i></dt>
 <dd> Drop fragmented packets.</dd>
-<dt><i>&#8211;filters &lt;filters&gt;</i></dt>
+<dt><i>--filters &lt;filters&gt;</i></dt>
 <dd> Apply different filters (separated by a comma). See below.</dd></dl>
 <h2>FILTERS</h2>
 <dl>

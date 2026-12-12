@@ -204,7 +204,7 @@ and this content will be tagged as application/x-patch
 <dl>
 <dd>
 To : nobody[at] nowhere.org<br/>
-         cc : Subject : Look and listen to me !&#8211; &#8212; &#8212; &#8211;The first part will be text /<br/>
+         cc : Subject : Look and listen to me !&#8211; &#8212; &#8212; --The first part will be text /<br/>
     plain<br/>
 # &lt;text / enriched<br/>
         The second part will be text /<br/>

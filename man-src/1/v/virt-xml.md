@@ -14,8 +14,8 @@ description: "virt-xml – Edit libvirt XML using command line options."
 <h2>DESCRIPTION</h2>
 <p> <code>virt-xml</code> is a command line tool for editing libvirt XML using explicit command line options. See the EXAMPLES section at the end of this document to jump right in. </p>
 <p> Each <code>virt-xml</code> invocation requires 3 things: name of an existing domain to alter (or XML passed on stdin), an action to on the XML, and an XML change to make. actions are one of: </p>
-<p> &#8211;add-device: Append a new device definition to the XML &#8211;remove-device: Remove an existing device definition &#8211;edit: Edit an existing XML block &#8211;build-xml: Just build the requested XML block and print it (no domain or input XML are required here). </p>
-<p> An XML change is one instance of any of the XML options provided by virt-xml, for example &#8211;disk or &#8211;boot. </p>
+<p> --add-device: Append a new device definition to the XML --remove-device: Remove an existing device definition --edit: Edit an existing XML block --build-xml: Just build the requested XML block and print it (no domain or input XML are required here). </p>
+<p> An XML change is one instance of any of the XML options provided by virt-xml, for example --disk or --boot. </p>
 <p> <code>virt-xml</code> only allows one action and XML pair per invocation. If you need to make multiple edits, invoke the command multiple times.</p>
 <h2>OPTIONS</h2>
 <dl>
@@ -23,59 +23,59 @@ description: "virt-xml – Edit libvirt XML using command line options."
 <dt><code>--connect</code>=URI</dt>
 <dd> Connect to a non-default hypervisor. See <i><a href="/docs/linux/man/1-virt-install/">virt-install</a></i>(1) for details</dd>
 <dt><code>domain</code></dt>
-<dd> domain is the name, UUID, or ID of the existing VM. This can be omitted if using &#8211;build-xml, or if XML is passed on stdin. </dd>
-<p> When a domain is specified, the default output action is &#8211;define, even if the VM is running. To update the running VM configuration, add the &#8211;update option (but not all options/devices support updating the running VM configuration). </p>
-<p> If XML is passed on stdin, the default output is &#8211;print-xml.</dl>
+<dd> domain is the name, UUID, or ID of the existing VM. This can be omitted if using --build-xml, or if XML is passed on stdin. </dd>
+<p> When a domain is specified, the default output action is --define, even if the VM is running. To update the running VM configuration, add the --update option (but not all options/devices support updating the running VM configuration). </p>
+<p> If XML is passed on stdin, the default output is --print-xml.</dl>
 <h2>XML ACTIONS</h2>
 <dl>
 <dt><code>--edit</code> [EDIT-OPTIONS]</dt>
-<dd> Edit the specified XML block. EDIT-OPTIONS tell <code>virt-xml</code> which block to edit. The type of XML that we are editing is decided by XML option that is passed to <code>virt-xml</code>. So if &#8211;disk is passed, EDIT-OPTIONS select which &lt;disk&gt; block to edit. </dd>
-<p> Certain XML options only ever map to a single XML block, like &#8211;cpu, &#8211;security, &#8211;boot, &#8211;clock, and a few others. In those cases, <code>virt-xml</code> will not complain if a corresponding XML block does not already exist, it will create it for you. </p>
-<p> Most XML options support a special value &#8216;clearxml=yes&#8217;. When combined with &#8211;edit, it will completely blank out the XML block being edited before applying the requested changes. This allows completely rebuilding an XML block. See EXAMPLES for some usage. </p>
+<dd> Edit the specified XML block. EDIT-OPTIONS tell <code>virt-xml</code> which block to edit. The type of XML that we are editing is decided by XML option that is passed to <code>virt-xml</code>. So if --disk is passed, EDIT-OPTIONS select which &lt;disk&gt; block to edit. </dd>
+<p> Certain XML options only ever map to a single XML block, like --cpu, --security, --boot, --clock, and a few others. In those cases, <code>virt-xml</code> will not complain if a corresponding XML block does not already exist, it will create it for you. </p>
+<p> Most XML options support a special value &#8216;clearxml=yes&#8217;. When combined with --edit, it will completely blank out the XML block being edited before applying the requested changes. This allows completely rebuilding an XML block. See EXAMPLES for some usage. </p>
 <p> EDIT-OPTIONS examples:</p>
 <dl>
 <dl>
 <dt><code>--edit</code></dt>
-<dd> &#8211;edit without any options implies &#8216;edit the first block&#8217;. So &#8216;&#8211;edit &#8211;disk DISK-OPTIONS&#8216; means &#8216;edit the first &lt;disk&gt;&#8217;. </dd>
-<p> For the single XML block options mentioned above, plain &#8216;&#8211;edit&#8217; without any options is what you always want to use.</p>
+<dd> --edit without any options implies &#8216;edit the first block&#8217;. So &#8216;--edit --disk DISK-OPTIONS&#8216; means &#8216;edit the first &lt;disk&gt;&#8217;. </dd>
+<p> For the single XML block options mentioned above, plain &#8216;--edit&#8217; without any options is what you always want to use.</p>
 <dt><code>--edit</code> #</dt>
-<dd> Select the specified XML block number. So &#8216;&#8211;edit 2 &#8211;disk DISK-OPTS&#8216; means &#8216;edit the second &lt;disk&gt;&#8217;. This option only really applies for device XML.</dd>
+<dd> Select the specified XML block number. So &#8216;--edit 2 --disk DISK-OPTS&#8216; means &#8216;edit the second &lt;disk&gt;&#8217;. This option only really applies for device XML.</dd>
 <dt><code>--edit</code> all</dt>
-<dd> Modify every XML block of the XML option type. So &#8216;&#8211;edit all &#8211;disk DISK-OPTS&#8216; means &#8216;edit ever &lt;disk&gt; block&#8217;. This option only really applies for device XML.</dd>
+<dd> Modify every XML block of the XML option type. So &#8216;--edit all --disk DISK-OPTS&#8216; means &#8216;edit ever &lt;disk&gt; block&#8217;. This option only really applies for device XML.</dd>
 <dt><code>--edit</code> DEVICE-OPTIONS</dt>
 <dd> Modify every XML block that matches the passed device options. The device options are in the same format as would be passed to the XML option. </dd>
-<p> So &#8216;&#8211;edit path=/tmp/foo &#8211;disk DISK-OPTS&#8216; means &#8216;edit every &lt;disk&gt; with path /tmp/foo&#8217;. This option only really applies for device XML.</dl>
+<p> So &#8216;--edit path=/tmp/foo --disk DISK-OPTS&#8216; means &#8216;edit every &lt;disk&gt; with path /tmp/foo&#8217;. This option only really applies for device XML.</dl>
 </dl>
 <dl>
 </dl>
 <dt><code>--add-device</code></dt>
-<dd> Append the specified XML options to the XML &lt;devices&gt; list. Example: &#8216;&#8211;add-device &#8211;disk DISK-OPTIONS&#8216; will create a new &lt;disk&gt; block and add it to the XML. </dd>
-<p> This option will error if specified with a non-device XML option (see &#8211;edit section for a partial list).</p>
+<dd> Append the specified XML options to the XML &lt;devices&gt; list. Example: &#8216;--add-device --disk DISK-OPTIONS&#8216; will create a new &lt;disk&gt; block and add it to the XML. </dd>
+<p> This option will error if specified with a non-device XML option (see --edit section for a partial list).</p>
 <dt><code>--remove-device</code></dt>
-<dd> Remove the specified device from the XML. The device to remove is chosen by the XML option, which takes arguments in the same format as &#8211;edit. Examples</dd>
+<dd> Remove the specified device from the XML. The device to remove is chosen by the XML option, which takes arguments in the same format as --edit. Examples</dd>
 <dl>
 <dl>
-<dt><code>--remove-device</code> &#8211;disk 2</dt>
+<dt><code>--remove-device</code> --disk 2</dt>
 <dd> Remove the second disk device</dd>
-<dt><code>--remove-device</code> &#8211;network all</dt>
+<dt><code>--remove-device</code> --network all</dt>
 <dd> Remove all network devices</dd>
-<dt><code>--remove-device</code> &#8211;sound pcspk</dt>
+<dt><code>--remove-device</code> --sound pcspk</dt>
 <dd> Remove all sound devices with model=&#8217;pcspk&#8217;</dd></dl>
 </dl>
 <dl>
 <dd>
-<p> This option will error if specified with a non-device XML option (see &#8211;edit section for a partial list).</dd></dl>
+<p> This option will error if specified with a non-device XML option (see --edit section for a partial list).</dd></dl>
 <dt><code>--build-xml</code></dt>
-<dd> Just build the specified XML, and print it to stdout. No input domain or input XML is required. Example: &#8216;&#8211;build-xml &#8211;disk DISK-OPTIONS&#8216; will just print the new &lt;disk&gt; device. </dd>
-<p> This option will error if specified with an XML option that does not map cleanly to a specific XML block, like &#8211;vcpus or &#8211;memory.</dl>
+<dd> Just build the specified XML, and print it to stdout. No input domain or input XML is required. Example: &#8216;--build-xml --disk DISK-OPTIONS&#8216; will just print the new &lt;disk&gt; device. </dd>
+<p> This option will error if specified with an XML option that does not map cleanly to a specific XML block, like --vcpus or --memory.</dl>
 <h2>OUTPUT OPTIONS</h2>
 <p> These options decide what action to take after altering the XML. In the common case these do not need to be specified, as &#8216;XML actions&#8217; will imply a default output action, described in detail above. These are only needed if you want to modify the default output.</p>
 <dl>
 <dt><code>--update</code></dt>
-<dd> If the specified domain is running, attempt to alter the running VM configuration. If combined with &#8211;edit, this is an update operation. If combined with &#8211;add-device, this is a device hotplug. If combined with &#8211;remove-device, this is a device hotunplug. </dd>
+<dd> If the specified domain is running, attempt to alter the running VM configuration. If combined with --edit, this is an update operation. If combined with --add-device, this is a device hotplug. If combined with --remove-device, this is a device hotunplug. </dd>
 <p> Keep in mind, most XML properties and devices do not support live update operations, so don&#8217;t expect it to succeed in all cases.</p>
 <dt><code>--define</code></dt>
-<dd> Define the requested XML change. This is typically the default if no output option is specified, but if a &#8211;print option is specified, &#8211;define is required to force the change.</dd>
+<dd> Define the requested XML change. This is typically the default if no output option is specified, but if a --print option is specified, --define is required to force the change.</dd>
 <dt><code>--print-diff</code></dt>
 <dd> Print the generated XML change in unified diff format. If only this output option is specified, all other output options are disabled and no persistent change is made.</dd>
 <dt><code>--print-xml</code></dt>
@@ -116,9 +116,9 @@ description: "virt-xml – Edit libvirt XML using command line options."
 <dt><code>--panic</code></dt>
 <dd> These options alter the XML for a single class of XML elements. More complete documentation is found in <i><a href="/docs/linux/man/1-virt-install/">virt-install</a></i>(1). </dd>
 <p> Generally these options map pretty straightforwardly to the libvirt XML, documented at &lt;<a rel="nofollow" href="http://libvirt.org/formatdomain.html">http://libvirt.org/formatdomain.html</a>&gt; </p>
-<p> Option strings are in the format of: &#8211;option opt=val,opt2=val2,&#8230; example: &#8211;disk path=/tmp/foo,shareable=on. Properties can be used with &#8216;&#8211;option opt=,&#8217;, so to clear a disks cache setting you could use &#8216;&#8211;disk cache=,&#8217; </p>
-<p> For any option, use &#8211;option=? to see a list of all available sub options, example: &#8211;disk=? or &#8211;boot=? </p>
-<p> &#8211;help output also lists a few general examples. See the EXAMPLES section below for some common examples.</dl>
+<p> Option strings are in the format of: --option opt=val,opt2=val2,&#8230; example: --disk path=/tmp/foo,shareable=on. Properties can be used with &#8216;--option opt=,&#8217;, so to clear a disks cache setting you could use &#8216;--disk cache=,&#8217; </p>
+<p> For any option, use --option=? to see a list of all available sub options, example: --disk=? or --boot=? </p>
+<p> --help output also lists a few general examples. See the EXAMPLES section below for some common examples.</dl>
 <h2>MISCELLANEOUS OPTIONS</h2>
 <dl>
 <dt><code>-h</code></dt>
@@ -133,7 +133,7 @@ description: "virt-xml – Edit libvirt XML using command line options."
 <dt><code>--debug</code></dt>
 <dd> Print debugging information</dd></dl>
 <h2>EXAMPLES</h2>
-<p> See a list of all suboptions that &#8211;disk and &#8211;network take </p>
+<p> See a list of all suboptions that --disk and --network take </p>
 <pre>
   # virt-xml --disk=? --network=?
 </pre>

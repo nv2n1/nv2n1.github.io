@@ -12,7 +12,7 @@ description: "cpfind – Feature matching for panoramic stitching"
 <h2>SYNOPSIS</h2>
 <p> <code>cpfind</code> [options] -o <i>output_project</i> <i>project.pto</i> </p>
 <p> <code>cpfind</code> [options] -k i0 -k i1 [&#8230;] <i>project.pto</i> </p>
-<p> <code>cpfind</code> [options] &#8211;kall <i>project.pto</i></p>
+<p> <code>cpfind</code> [options] --kall <i>project.pto</i></p>
 <h2>DESCRIPTION</h2>
 <p> <code>cpfind</code> cpfind is a control-point detector for Hugin. It expects a project file as input and writes a project file with control-points on success. It depends on reasonable lens information in the input project file. </p>
 <p> The first step is the feature description: In this step the images of the project file are loaded and so called keypoints are searched. They describe destinctive features in the image. <code>cpfind</code> uses a gradient based descriptor for the feature description of the keypoints. </p>
@@ -27,7 +27,7 @@ description: "cpfind – Feature matching for panoramic stitching"
 </pre>
 <p> Using cpfind with integrated celeste should be superior against using cpfind and celeste_standalone sequential. When running cpfind with celeste areas of clouds, which often contains keypoints with a high quality measure, are disregarded and areas without clouds are used instead. When running cpfind without celeste also keypoints on clouds are found. When afterwards running celeste_standalone these control points are removed. In the worst case all control points of a certain image pair are removed. </p>
 <p> So running cpfind with celeste leads to a better &#8220;control point quality&#8221; for outdoor panorama (e.g. panorama with clouds). Running cpfind with celeste takes longer than cpfind alone. So for indoor panorama this option does not need to specified (because of longer computation time). </p>
-<p> The celeste step can be fine tuned by the parameters &#8211;celesteRadius and &#8211;celesteThreshold.</p>
+<p> The celeste step can be fine tuned by the parameters --celesteRadius and --celesteThreshold.</p>
 <h3>Matching strategy</h3>
 <p> <i>All pairs</i> </p>
 <p> This is the default matching strategy. Here all image pairs are matched against each other. E.g. if your project contains 5 images then cpfind matches the image pairs: 0-1, 0-2, 0-3, 0-4, 1-2, 1-3, 1-4, 2-3, 2-4 and 3-4 </p>
@@ -37,7 +37,7 @@ description: "cpfind – Feature matching for panoramic stitching"
 <pre>
    cpfind --linearmatch -o output.pto input.pto
 </pre>
-<p> This will only detect matches between adjacent images, e.g. for the 5 image example it will matches images pairs 0-1, 1-2, 2-3 and 3-4. The matching distance can be increased with the switch &#8211;linearmatchlen. E.g. with &#8211;linearmatchlen 2 cpfind will match a image with the next image and the image after next, in our example it would be 0-1, 0-2, 1-2, 1-3, 2-3, 2-4 and 3-4. </p>
+<p> This will only detect matches between adjacent images, e.g. for the 5 image example it will matches images pairs 0-1, 1-2, 2-3 and 3-4. The matching distance can be increased with the switch --linearmatchlen. E.g. with --linearmatchlen 2 cpfind will match a image with the next image and the image after next, in our example it would be 0-1, 0-2, 1-2, 1-3, 2-3, 2-4 and 3-4. </p>
 <p> <i>Multirow matching</i> </p>
 <p> This is an optimized matching strategy for single and multi-row panorama: </p>
 <pre>
@@ -45,13 +45,13 @@ description: "cpfind – Feature matching for panoramic stitching"
 </pre>
 <p> The algorithm is the same as described in multi-row panorama. By integrating this algorithm into cpfind it is faster by using several cores of modern CPUs and don&#8217;t caching the keypoints to disc (which is time consuming). If you want to use this multi-row matching inside hugin set the control point detector type to All images at once. </p>
 <p> <i>Keypoints caching to disc</i> </p>
-<p> The calculation of keypoints takes some time. So cpfind offers the possibility to save the keypoints to a file and reuse them later again. With &#8211;kall the keypoints for all images in the project are saved to disc. If you only want the keypoints of particular image use the parameter -k with the image number: </p>
+<p> The calculation of keypoints takes some time. So cpfind offers the possibility to save the keypoints to a file and reuse them later again. With --kall the keypoints for all images in the project are saved to disc. If you only want the keypoints of particular image use the parameter -k with the image number: </p>
 <pre>
    cpfind --kall input.pto
    cpfind -k 0 -k 1 input.pto
 </pre>
-<p> The keypoint files are saved by default into the same directory as the images with the extension .key. In this case no matching of images occurs and therefore no output project file needs to specified. If cpfind finds keyfiles for an image in the project it will use them automatically and not run the feature descriptor again on this image. If you want to save them to annother directory use the &#8211;keypath switch. </p>
-<p> This procedure can also be automate with the switch &#8211;cache: </p>
+<p> The keypoint files are saved by default into the same directory as the images with the extension .key. In this case no matching of images occurs and therefore no output project file needs to specified. If cpfind finds keyfiles for an image in the project it will use them automatically and not run the feature descriptor again on this image. If you want to save them to annother directory use the --keypath switch. </p>
+<p> This procedure can also be automate with the switch --cache: </p>
 <pre>
    cpfind --cache -o output.pto input.pto
 </pre>
@@ -62,7 +62,7 @@ description: "cpfind – Feature matching for panoramic stitching"
 </pre>
 <h2>EXTENDED OPTIONS</h2>
 <h3>Feature description</h3>
-<p> For speed reasons cpfind is using images, which are scaled to their half width and height, to find keypoints. With the switch &#8211;fullscale cpfind is working on the full scale images. This takes longer but can provide &#8220;better&#8221; and/or more control points. </p>
+<p> For speed reasons cpfind is using images, which are scaled to their half width and height, to find keypoints. With the switch --fullscale cpfind is working on the full scale images. This takes longer but can provide &#8220;better&#8221; and/or more control points. </p>
 <p> The feature description step can be fine-tuned by the parameters:</p>
 <dl>
 <dt><code>--sieve1width</code> &lt;int&gt;</dt>

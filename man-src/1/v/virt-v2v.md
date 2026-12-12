@@ -84,7 +84,7 @@ description: "virt-v2v – Convert a guest to use KVM"
 <dd> Display help.</dd>
 <dt><code>-b</code> &#8230;</dt>
 <dt><code>--bridge</code> &#8230;</dt>
-<dd> See <i>&#8211;network</i> below.</dd>
+<dd> See <i>--network</i> below.</dd>
 <dt><code>--colors</code></dt>
 <dt><code>--colours</code></dt>
 <dd> Use ANSI colour sequences to colourize messages. This is the default when the output is a tty. If the output of the program is redirected to a file, ANSI colour sequences are disabled unless you use this option.</dd>
@@ -134,9 +134,9 @@ description: "virt-v2v – Convert a guest to use KVM"
 <dt><code>--no-trim all</code></dt>
 <dt><code>--no-trim</code> mp[,mp&#8230;]</dt>
 <dd> By default virt-v2v runs <i><a href="/docs/linux/man/8-fstrim/">fstrim</a></i>(8) to reduce the amount of data that needs to be copied. This is known to break some buggy bootloaders causing boot failures after conversion (see for example <a rel="nofollow" href="https://bugzilla.redhat.com/show_bug.cgi?id=1141145#c27">https://bugzilla.redhat.com/show_bug.cgi?id=1141145#c27</a>). </dd>
-<p> You can use <i>&#8211;no-trim all</i> to disable all trimming. Note this will greatly increase the amount of data that has to be copied and can make virt-v2v run much more slowly. </p>
-<p> You can also disable trimming on selected filesystems only (specified by a comma-separated list of their mount point(s) in the guest). Typically you would use <i>&#8211;no-trim /boot</i> to work around the grub bug mentioned above. </p>
-<p> You can also disable trimming on partitions using the libguestfs naming scheme for devices, eg: <i>&#8211;no-trim /dev/sdb2</i> means do not trim the second partition on the second block device. Use <i><a href="/docs/linux/man/1-virt-filesystems/">virt-filesystems</a></i>(1) to list filesystem names in a guest.</p>
+<p> You can use <i>--no-trim all</i> to disable all trimming. Note this will greatly increase the amount of data that has to be copied and can make virt-v2v run much more slowly. </p>
+<p> You can also disable trimming on selected filesystems only (specified by a comma-separated list of their mount point(s) in the guest). Typically you would use <i>--no-trim /boot</i> to work around the grub bug mentioned above. </p>
+<p> You can also disable trimming on partitions using the libguestfs naming scheme for devices, eg: <i>--no-trim /dev/sdb2</i> means do not trim the second partition on the second block device. Use <i><a href="/docs/linux/man/1-virt-filesystems/">virt-filesystems</a></i>(1) to list filesystem names in a guest.</p>
 <dt><code>-o disk</code></dt>
 <dd> This is the same as <i>-o local</i>.</dd>
 <dt><code>-o glance</code></dt>
@@ -160,7 +160,7 @@ description: "virt-v2v – Convert a guest to use KVM"
 <p> where <tt>&quot;name&quot;</tt> is the guest name.</p>
 <dt><code>-o null</code></dt>
 <dd> Set the output method to <i>null</i>. </dd>
-<p> The guest is converted and copied (unless you also specify <i>&#8211;no-copy</i>), but the results are thrown away and no metadata is written.</p>
+<p> The guest is converted and copied (unless you also specify <i>--no-copy</i>), but the results are thrown away and no metadata is written.</p>
 <dt><code>-o ovirt</code></dt>
 <dd> This is the same as <i>-o rhev</i>.</dd>
 <dt><code>-o qemu</code></dt>
@@ -209,16 +209,16 @@ description: "virt-v2v – Convert a guest to use KVM"
 <dt><code>--root</code> /dev/VG/LV</dt>
 <dd> Choose the root filesystem to be converted. </dd>
 <p> In the case where the virtual machine is dual-boot or multi-boot, or where the VM has other filesystems that look like operating systems, this option can be used to select the root filesystem (a.k.a. <tt>&quot;C:&quot;</tt> drive or <i>/</i>) of the operating system that is to be converted. The Windows Recovery Console, certain attached DVD drives, and bugs in libguestfs inspection heuristics, can make a guest look like a multi-boot operating system. </p>
-<p> The default in virt-v2v ≤ 0.7.1 was <i>&#8211;root single</i>, which causes virt-v2v to die if a multi-boot operating system is found. </p>
-<p> Since virt-v2v ≥ 0.7.2 the default is now <i>&#8211;root ask</i>: If the VM is found to be multi-boot, then virt-v2v will stop and list the possible root filesystems and ask the user which to use. This requires that virt-v2v is run interactively. </p>
-<p> <i>&#8211;root first</i> means to choose the first root device in the case of a multi-boot operating system. Since this is a heuristic, it may sometimes choose the wrong one. </p>
-<p> You can also name a specific root device, eg. <i>&#8211;root /dev/sda2</i> would mean to use the second partition on the first hard drive. If the named root device does not exist or was not detected as a root device, then virt-v2v will fail. </p>
+<p> The default in virt-v2v ≤ 0.7.1 was <i>--root single</i>, which causes virt-v2v to die if a multi-boot operating system is found. </p>
+<p> Since virt-v2v ≥ 0.7.2 the default is now <i>--root ask</i>: If the VM is found to be multi-boot, then virt-v2v will stop and list the possible root filesystems and ask the user which to use. This requires that virt-v2v is run interactively. </p>
+<p> <i>--root first</i> means to choose the first root device in the case of a multi-boot operating system. Since this is a heuristic, it may sometimes choose the wrong one. </p>
+<p> You can also name a specific root device, eg. <i>--root /dev/sda2</i> would mean to use the second partition on the first hard drive. If the named root device does not exist or was not detected as a root device, then virt-v2v will fail. </p>
 <p> Note that there is a bug in grub which prevents it from successfully booting a multiboot system if VirtIO is enabled. Grub is only able to boot an operating system from the first VirtIO disk. Specifically, <i>/boot</i> must be on the first VirtIO disk, and it cannot chainload an OS which is not in the first VirtIO disk.</p>
 <dt><code>--vdsm-compat=0.10</code></dt>
 <dt><code>--vdsm-compat=1.1</code></dt>
 <dd> If <i>-o vdsm</i> and the output format is qcow2, then we add the qcow2 <i>compat=0.10</i> option to the output file for compatibility with RHEL 6 (see <a rel="nofollow" href="https://bugzilla.redhat.com/1145582">https://bugzilla.redhat.com/1145582</a>). </dd>
-<p> If <i>&#8211;vdsm-compat=1.1</i> is used then modern qcow2 (<i>compat=1.1</i>) files are generated instead. </p>
-<p> Currently <i>&#8211;vdsm-compat=0.10</i> is the default, but this will change to <i>&#8211;vdsm-compat=1.1</i> in a future version of virt-v2v (when we can assume that everyone is using a modern version of qemu). </p>
+<p> If <i>--vdsm-compat=1.1</i> is used then modern qcow2 (<i>compat=1.1</i>) files are generated instead. </p>
+<p> Currently <i>--vdsm-compat=0.10</i> is the default, but this will change to <i>--vdsm-compat=1.1</i> in a future version of virt-v2v (when we can assume that everyone is using a modern version of qemu). </p>
 <p> <code>Note this option only affects </code>-o vdsm<code> output</code>. All other output modes (including <i>-o rhev</i>) generate modern qcow2 <i>compat=1.1</i> files, always.</p>
 <dt><code>--vdsm-image-uuid</code> UUID</dt>
 <dt><code>--vdsm-vol-uuid</code> UUID</dt>
@@ -228,13 +228,13 @@ description: "virt-v2v – Convert a guest to use KVM"
 <dl>
 <dl>
 <dt>&bull;</dt>
-<dd> the image directory of each guest disk (<i>&#8211;vdsm-image-uuid</i>) (this option is passed once for each guest disk)</dd>
+<dd> the image directory of each guest disk (<i>--vdsm-image-uuid</i>) (this option is passed once for each guest disk)</dd>
 <dt>&bull;</dt>
-<dd> UUIDs for each guest disk (<i>&#8211;vdsm-vol-uuid</i>) (this option is passed once for each guest disk)</dd>
+<dd> UUIDs for each guest disk (<i>--vdsm-vol-uuid</i>) (this option is passed once for each guest disk)</dd>
 <dt>&bull;</dt>
-<dd> the OVF file name (<i>&#8211;vdsm-vm-uuid</i>).</dd>
+<dd> the OVF file name (<i>--vdsm-vm-uuid</i>).</dd>
 <dt>&bull;</dt>
-<dd> the OVF output directory (default current directory) (<i>&#8211;vdsm-ovf-output</i>).</dd></dl>
+<dd> the OVF output directory (default current directory) (<i>--vdsm-ovf-output</i>).</dd></dl>
 </dl>
 <dl>
 <dd>
@@ -363,9 +363,9 @@ RHEL 3 No virtio drivers are available
 <dt>UEFI on RHEV</dt>
 <dd> Not supported.</dd></dl>
 <h2>NETWORKS AND BRIDGES</h2>
-<p> Guests are usually connected to one or more networks, and when converted to the target hypervisor you usually want to reconnect those networks at the destination. The options <i>&#8211;network</i> and <i>&#8211;bridge</i> allow you to do that. </p>
-<p> If you are unsure of what networks and bridges are in use on the source hypervisor, then you can examine the source metadata (libvirt XML, vCenter information, etc.). Or you can run virt-v2v with the <i>&#8211;print-source</i> option which causes virt-v2v to print out the information it has about the guest on the source and then exit. </p>
-<p> In the <i>&#8211;print-source</i> output you will see a section showing the guest&#8217;s Network Interface Cards (NICs): </p>
+<p> Guests are usually connected to one or more networks, and when converted to the target hypervisor you usually want to reconnect those networks at the destination. The options <i>--network</i> and <i>--bridge</i> allow you to do that. </p>
+<p> If you are unsure of what networks and bridges are in use on the source hypervisor, then you can examine the source metadata (libvirt XML, vCenter information, etc.). Or you can run virt-v2v with the <i>--print-source</i> option which causes virt-v2v to print out the information it has about the guest on the source and then exit. </p>
+<p> In the <i>--print-source</i> output you will see a section showing the guest&#8217;s Network Interface Cards (NICs): </p>
 <p>$ virt &#8211; v2v[-i&#8230;]&#8211; print &#8211; source name[&#8230;] NICs : Network &#8220;default&#8221; mac : 52 : 54 : 00 : d0 : cf : 0e</p>
 <p> This is typical of a libvirt guest: It has a single network interface connected to a network called <tt>&quot;default&quot;</tt>. </p>
 <p> To map a specific network to a target network, for example <tt>&quot;default&quot;</tt> on the source to <tt>&quot;rhevm&quot;</tt> on the target, use: </p>
@@ -376,7 +376,7 @@ RHEL 3 No virtio drivers are available
 <pre>
  virt-v2v [...] --network rhevm
 </pre>
-<p> Bridges are handled in the same way, but you have to use the <i>&#8211;bridge</i> option instead. For example: </p>
+<p> Bridges are handled in the same way, but you have to use the <i>--bridge</i> option instead. For example: </p>
 <p>$ virt &#8211; v2v[-i&#8230;]&#8211; print &#8211; source name[&#8230;] NICs : Bridge &#8220;br0&#8221;</p>
 <p>                                                      $ virt &#8211;<br/>
                                                       v2v[&#8230;]&#8211; bridge br0 : targetbr</p>

@@ -46,7 +46,7 @@ description: "ngIRCd – the \"next generation\" IRC daemon"
 <dt><code>HUP</code></dt>
 <dd>Shut down all listening sockets, re-read the configuration file and re-initialize the daemon.</dd></dl>
 <h2>Hints</h2>
-<p>It&#8217;s wise to use &quot;ngircd &#8211;configtest&quot; to validate the configuration file after changing it.</p>
+<p>It&#8217;s wise to use &quot;ngircd --configtest&quot; to validate the configuration file after changing it.</p>
 <h2>Debugging</h2>
 <p>When ngIRCd is compiled with debug code, that is, its source code has been ./configure&#8217;d with &quot;&#8211;enable-debug&quot; and/or &quot;&#8211;enable-sniffer&quot; (witch enables debug mode automatically as well), you can use two more command line options and two more signals to debug problems with the daemon itself or IRC clients: </p>
 <p> <code>Options:</code></p>
@@ -60,7 +60,7 @@ description: "ngIRCd – the \"next generation\" IRC daemon"
 <dt><code>USR1</code></dt>
 <dd>Toggle debug mode on and off during runtime.</dd>
 <dt><code>USR2</code></dt>
-<dd>Dump internal server state to the console/syslog when debug mode is on (use command line option &#8211;debug or signal USR1).</dd></dl>
+<dd>Dump internal server state to the console/syslog when debug mode is on (use command line option --debug or signal USR1).</dd></dl>
 <h2>Authors</h2>
 <p>Alexander Barton, &lt;alex [at] barton.de&gt;<br/>
  Florian Westphal, &lt;fw [at] strlen.de&gt; </p>

@@ -50,9 +50,9 @@ description: "auto.master – Master Map for automounter"
 <dd>Treat errors when mounting file systems as fatal. This is important when multiple file systems should be mounted (`multimounts&#8217;). If this option is given, no file system is mounted at all if at least one file system can&#8217;t be mounted.</dd>
 <dt><i>nosymlink</i></dt>
 <dd>This is an autofs specific option that is a pseudo mount option and so is given without a leading dash. Historically this option was used to prevent symlinking of local NFS mounts. Nowadays it can be used to prevent bind mounting of local NFS filesystems as well. If you need to prevent bind mounting for only specific entrys in a map then this can be done by adding the &quot;port=&quot; mount option to the given entries.</dd>
-<dt><i>-r, &#8211;random-multimount-selection</i></dt>
+<dt><i>-r, --random-multimount-selection</i></dt>
 <dd>Enables the use of ramdom selection when choosing a host from a list of replicated servers. This option is applied to this mount only, overriding the global setting that may be specified on the command line.</dd>
-<dt><i>-n, &#8211;negative-timeout &lt;seconds&gt;</i></dt>
+<dt><i>-n, --negative-timeout &lt;seconds&gt;</i></dt>
 <dd>Set the timeout for caching failed key lookups. This option can be used to override the global default given either on the command line or in the configuration.</dd></dl>
 </dl>
 </dl>

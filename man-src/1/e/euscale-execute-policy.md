@@ -12,8 +12,8 @@ description: "euscale-execute-policy – Manually set an auto-scaling instance's
 <h2>SYNOPSIS</h2>
 <p> euscale-execute-policy [-g ASGROUP] [-h] [-H] [-U URL]</p>
 <dl>
-<dt>[&#8211;region USER [at] REGION] [-I KEY_ID] [-S KEY]</dt>
-<dd> [&#8211;security-token TOKEN] [&#8211;debug] [&#8211;debugger] [&#8211;version] [&#8211;help] POLICY</dd></dl>
+<dt>[--region USER [at] REGION] [-I KEY_ID] [-S KEY]</dt>
+<dd> [--security-token TOKEN] [--debug] [--debugger] [--version] [--help] POLICY</dd></dl>
 <h2>DESCRIPTION</h2>
 <p> Manually set an auto-scaling instance&#8217;s health status</p>
 <h3>positional arguments:</h3>

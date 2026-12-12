@@ -10,7 +10,7 @@ description: "ipsec_pf_key – shows pfkey messages emitted by the kernel when u
 <p>ipsec_pf_key &#8211; shows pfkey messages emitted by the kernel when using the KLIPS or MAST stack.</p>
 <h2>Synopsis</h2>
 <dl>
-<dt> <code>pf_key</code> &#8211;ah &#8211;esp &#8211;ipip &#8211;ipcomp &#8211;daemon <i>filehmac-md5-96</i> | <i>hmac-sha1-96</i></dt></dl>
+<dt> <code>pf_key</code> --ah --esp --ipip --ipcomp --daemon <i>filehmac-md5-96</i> | <i>hmac-sha1-96</i></dt></dl>
 <h2>Stack</h2>
 <dd>Note that pf_key is only supported on the KLIPS and MAST stacks. It is not supported on any other stack.</dd>
 <h2>Description</h2>

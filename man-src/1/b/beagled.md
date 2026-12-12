@@ -31,7 +31,7 @@ description: "beagled – the Beagle desktop search daemon"
 <dt><code>--backend -&lt;name&gt;</code></dt>
 <dd> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>Disable backend &#8216;name&#8217;<tt>&nbsp;&nbsp;</tt></dd>
 <dt><code>--list-backends</code></dt>
-<dd> Retrieve a list of all known backends. This list of backends can then be used with with the &#8211;allow/deny-backend options. Using this argument will print out the list of backends and then exit.</dd>
+<dd> Retrieve a list of all known backends. This list of backends can then be used with with the --allow/deny-backend options. Using this argument will print out the list of backends and then exit.</dd>
 <dt><code>--add-static-backend</code></dt>
 <dd> Add a static backend by path.</dd>
 <dt><code>--version</code></dt>

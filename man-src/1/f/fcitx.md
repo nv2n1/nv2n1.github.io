@@ -29,7 +29,7 @@ description: "fcitx – Free Chinese Input Toy of X – a Chinese IME for XIM"
 <dt><code>--enable</code>[<i>addon A,addon B</i>]</dt>
 <dd> specify a comma separated list for addon that will override the enable option</dd>
 <dt><code>--disable</code>[<i>addon A,addon B</i>]</dt>
-<dd> specify a comma separated list for addon that will explicitly disabled, priority is higher than &#8211;enable</dd>
+<dd> specify a comma separated list for addon that will explicitly disabled, priority is higher than --enable</dd>
 <dt><code>-v</code></dt>
 <dd> display the version information and exit</dd>
 <dt><code>-h</code></dt>

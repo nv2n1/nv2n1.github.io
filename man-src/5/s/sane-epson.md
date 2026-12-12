@@ -43,7 +43,7 @@ CX-5200 USB</pre>
 <p>The options the backend supports can either be selected through command line options to programs like <code><a href="/docs/linux/man/1-scanimage/">scanimage</a></code>(1) or through GUI elements in programs like <code>xscanimage</code>(1) or <code><a href="/docs/linux/man/1-xsane/">xsane</a></code>(1). </p>
 <p> Valid command line options and their syntax can be listed by using: </p>
 <dl>
-<dd>scanimage &#8211;help -d epson</dd></dl>
+<dd>scanimage --help -d epson</dd></dl>
 <p> Not all devices support all options.</p>
 <dl>
 <dt><i>Scan Mode</i></dt>
@@ -60,9 +60,9 @@ CX-5200 USB</pre>
 <p> The <code>--speed</code> option can improve the scan speed in monochrome mode. Valid options are &quot;yes&quot; or &quot;no&quot;, the &quot;yes&quot; option will speed up the scan if this option is supported. </p>
 <p> The <code>--auto-area-segmentation</code> switch activates the automatic area segmentation for monochrome scans. The scanner will try to determine which areas are text and which contain images. The image areas will be halftoned, and the text will be improved. Valid options are &quot;yes&quot; and &quot;no&quot;. The default is &quot;yes&quot;. </p>
 <p> The <code>--gamma-table</code> parameter can be used to download a user defined gamma table. The option takes 256 values from the range 0-255. In color mode this option equally affects the red, green, and blue channel. </p>
-<p> The <code>--red-gamma-table</code> parameter can be used to download a user defined gamma table for the red channel. The valid options are the same as for &#8211;gamma-table. </p>
-<p> The <code>--green-gamma-table</code> parameter can be used to download a user defined gamma table for the green channel. The valid options are the same as for &#8211;gamma-table. </p>
-<p> The <code>--blue-gamma-table</code> parameter can be used to download a user defined gamma table for the blue channel. The valid options are the same as for &#8211;gamma-table. </p>
+<p> The <code>--red-gamma-table</code> parameter can be used to download a user defined gamma table for the red channel. The valid options are the same as for --gamma-table. </p>
+<p> The <code>--green-gamma-table</code> parameter can be used to download a user defined gamma table for the green channel. The valid options are the same as for --gamma-table. </p>
+<p> The <code>--blue-gamma-table</code> parameter can be used to download a user defined gamma table for the blue channel. The valid options are the same as for --gamma-table. </p>
 <p> The color correction coefficients <code>--cct-1 --cct-2 --cct-3 &#8230; --cct-9</code> will install color correction coefficients for the user defined color correction. Values are specified as integers in the range -127..127. </p>
 <p> The <code>--preview</code> option requests a preview scan. The frontend software automatically selects a low resolution. Valid options are &quot;yes&quot; and &quot;no&quot;. The default is &quot;no&quot;. </p>
 <p> The <code>--preview-speed</code> options will increase the scan speed if this is supported by the scanner. Valid options are &quot;yes&quot; and &quot;no&quot;, the default is &quot;no&quot;. </p>

@@ -10,7 +10,7 @@ description: "keyctl – key management facility control"
 
 <p> keyctl &#8211; key management facility control </p>
 <h2>SYNOPSIS</h2>
-<p> <code>keyctl</code> &#8211;version<br/>
+<p> <code>keyctl</code> --version<br/>
  <code>keyctl</code> show [-x] [&lt;keyring&gt;]<br/>
  <code>keyctl</code> add &lt;type&gt; &lt;desc&gt; &lt;data&gt; &lt;keyring&gt;<br/>
  <code>keyctl</code> padd &lt;type&gt; &lt;desc&gt; &lt;keyring&gt;<br/>

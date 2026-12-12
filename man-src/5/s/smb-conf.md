@@ -240,7 +240,7 @@ chmod 1770 /usr/local/samba/lib/usershares</pre>
 <dd>the home directory of the user given by %u.</dd></dl>
 <p> %N</p>
 <dl>
-<dd>the name of your NIS home directory server. This is obtained from your NIS auto.map entry. If you have not compiled Samba with the <i>&#8211;with-automount</i> option, this value will be the same as %L.</dd></dl>
+<dd>the name of your NIS home directory server. This is obtained from your NIS auto.map entry. If you have not compiled Samba with the <i>--with-automount</i> option, this value will be the same as %L.</dd></dl>
 <p> %p</p>
 <dl>
 <dd>the path of the service&#8217;s home directory, obtained from your NIS auto.map entry. The NIS auto.map entry is split up as %N:%p.</dd></dl>
@@ -429,7 +429,7 @@ chmod 1770 /usr/local/samba/lib/usershares</pre>
 <p> Example: <i>admin users</i><i> = </i><i>jason</i><i> </i></dl>
 <p> afs share (S) </p>
 <dl>
-<dd>This parameter controls whether special AFS features are enabled for this share. If enabled, it assumes that the directory exported via the <i>path</i> parameter is a local AFS import. The special AFS features include the attempt to hand-craft an AFS token if you enabled &#8211;with-fake-kaserver in configure. </dd>
+<dd>This parameter controls whether special AFS features are enabled for this share. If enabled, it assumes that the directory exported via the <i>path</i> parameter is a local AFS import. The special AFS features include the attempt to hand-craft an AFS token if you enabled --with-fake-kaserver in configure. </dd>
 <p> Default: <i>afs share</i><i> = </i><i>no</i><i> </i></dl>
 <p> afs token lifetime (G) </p>
 <dl>
@@ -747,7 +747,7 @@ chmod 1770 /usr/local/samba/lib/usershares</pre>
 <p> Normally this option should not be set as the automatic negotiation phase in the SMB protocol takes care of choosing the appropriate protocol unless you connect to a legacy SMB1-only server. </p>
 <p> See Related command: m[blue]<code>client max protocol</code>m[] for a full list of available protocols. </p>
 <p> IPC$ connections for DCERPC e.g. in winbindd, are handled by the m[blue]<code>client ipc min protocol</code>m[] option. </p>
-<p> Note that most command line tools support &#8211;option=&#8217;client min protocol=NT1&#8242;, so it may not be required to enable SMB1 protocols globally in smb.conf. </p>
+<p> Note that most command line tools support --option=&#8217;client min protocol=NT1&#8242;, so it may not be required to enable SMB1 protocols globally in smb.conf. </p>
 <p> Default: <i>client min protocol</i><i> = </i><i>SMB2_02</i><i> </i> </p>
 <p> Example: <i>client min protocol</i><i> = </i><i>NT1</i><i> </i></dl>
 <p> client NTLMv2 auth (G) </p>
@@ -1878,7 +1878,7 @@ df &quot;$1&quot; | tail -1 | awk '{print $(NF-4),$(NF-2)}'</pre>
 <p> Default: <i>ldap server require strong auth</i><i> = </i><i>yes</i><i> </i></dl>
 <p> ldap ssl (G) </p>
 <dl>
-<dd>This option is used to define whether or not Samba should use SSL when connecting to the ldap server This is <i>NOT</i> related to Samba&#8217;s previous SSL support which was enabled by specifying the &#8211;with-ssl option to the configure script. </dd>
+<dd>This option is used to define whether or not Samba should use SSL when connecting to the ldap server This is <i>NOT</i> related to Samba&#8217;s previous SSL support which was enabled by specifying the --with-ssl option to the configure script. </dd>
 <p> LDAP connections should be secured where possible. This may be done setting <i>either</i> this parameter to <i>start tls</i> <i>or</i> by specifying <i>ldaps://</i> in the URL argument of m[blue]<code>passdb backend</code>m[]. </p>
 <p> The m[blue]<code>ldap ssl</code>m[] can be set to one of two values:</p>
 <dl>
@@ -2069,7 +2069,7 @@ df &quot;$1&quot; | tail -1 | awk '{print $(NF-4),$(NF-2)}'</pre>
 <dd>&bull; <i>dsdb_transaction_json_audit</i></dd></dl>
 </dl>
 <p> To configure the logging for specific classes to go into a different file then m[blue]<code>log file</code>m[], you can append <i>@PATH</i> to the class, eg <i>log level = 1 full_audit:1@/var/log/audit.log</i>. </p>
-<p> Authentication and authorization audit information is logged under the auth_audit, and if Samba was not compiled with &#8211;without-json, a JSON representation is logged under auth_json_audit. </p>
+<p> Authentication and authorization audit information is logged under the auth_audit, and if Samba was not compiled with --without-json, a JSON representation is logged under auth_json_audit. </p>
 <p> Support is comprehensive for all authentication and authorisation of user accounts in the Samba Active Directory Domain Controller, as well as the implicit authentication in password changes. In the file server, NTLM authentication, SMB and RPC authorization is covered. </p>
 <p> Log levels for auth_audit and auth_audit_json are:</p>
 <dl>

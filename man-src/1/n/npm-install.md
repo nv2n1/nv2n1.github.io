@@ -133,7 +133,7 @@ npm install ./package.tgz
 </dl>
 <dl>
 <dd>
-`npm install` saves any specified packages into `dependencies` by default.Additionally, you can control where and how they get saved with some additional flags : * `- P, &#8211;save &#8211; prod`: Package will appear in your `dependencies`.This is the default unless `- D` or `- O` are present.* `- D, &#8211;save &#8211; dev`: Package will appear in your `devDependencies`.* `- O, &#8211;save &#8211; optional`: Package will appear in your `optionalDependencies`.* `&#8211;no &#8211; save`: Prevents saving to `dependencies`.When using any of the above options to save dependencies to your package.json, there are two additional, optional flags : * `- E, &#8211;save &#8211; exact`: Saved dependencies will be configured with an exact version rather than using npm&#8217;s default semver range operator.* `- B, &#8211;save &#8211; bundle`: Saved dependencies will also be added to your `bundleDependencies` list.Further, if you have an `npm &#8211; shrinkwrap.json` or `package &#8211; lock.json` then it will be updated as well.<br/>
+`npm install` saves any specified packages into `dependencies` by default.Additionally, you can control where and how they get saved with some additional flags : * `- P, --save &#8211; prod`: Package will appear in your `dependencies`.This is the default unless `- D` or `- O` are present.* `- D, --save &#8211; dev`: Package will appear in your `devDependencies`.* `- O, --save &#8211; optional`: Package will appear in your `optionalDependencies`.* `&#8211;no &#8211; save`: Prevents saving to `dependencies`.When using any of the above options to save dependencies to your package.json, there are two additional, optional flags : * `- E, --save &#8211; exact`: Saved dependencies will be configured with an exact version rather than using npm&#8217;s default semver range operator.* `- B, --save &#8211; bundle`: Saved dependencies will also be added to your `bundleDependencies` list.Further, if you have an `npm &#8211; shrinkwrap.json` or `package &#8211; lock.json` then it will be updated as well.<br/>
 `&lt;scope&gt;` is optional.The package will be downloaded from the registry associated with the specified scope.If no registry is associated with the given scope the default registry is assumed.See npm help `scope`.Note : if you do not include the @-symbol on your scope name, npm will interpret this as a GitHub repository instead, see below.Scopes names must also be followed by a slash.Examples :<br/>
 &#8220;`bash npm install sax npm install githubname / reponame npm install @myorg / privatepackage npm install node &#8211; tap&#8211; save &#8211; dev npm install dtrace &#8211; provider&#8211; save &#8211; optional npm install readable &#8211; stream&#8211; save &#8211; exact npm install ansi &#8211; regex&#8211; save &#8211; bundle<br/>
 &#8220;` **Note ** : If there is a file or folder named `&lt;name&gt;` in the current working directory, then it will try to install that, and only try to fetch the package by name if it is not valid.
@@ -374,8 +374,8 @@ A
 <p> For <code>A{B,C}, B{C,D@1}, C{D@2}</code>, this algorithm produces: </p>
 <dl>
 <dd>
-A + &#8211;B + &#8211;C<br/>
-   `&#8211;D @2 + &#8211;D @1
+A + --B + --C<br/>
+   `&#8211;D @2 + --D @1
 </dd></dl>
 <p> Because B&#8217;s D@1 will be installed in the top level, C now has to install D@2 privately for itself. This algorithm is deterministic, but different trees may be produced if two dependencies are requested for installation in a different order. </p>
 <p> See npm help folders for a more detailed description of the specific folder structures that npm creates.</p>

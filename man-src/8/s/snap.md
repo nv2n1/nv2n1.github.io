@@ -39,7 +39,7 @@ description: "snap – Tool to interact with snaps"
 <p> The <i>aliases</i> command lists all aliases available in the system and their status. </p>
 <p> $ snap aliases &lt;snap&gt; </p>
 <p> Lists only the aliases defined by the specified snap. </p>
-<p> An alias noted as undefined means it was explicitly enabled or disabled but is not defined in the current revision of the snap, possibly temporarily (e.g. because of a revert). This can cleared with &#8216;snap alias &#8211;reset&#8217;.</p>
+<p> An alias noted as undefined means it was explicitly enabled or disabled but is not defined in the current revision of the snap, possibly temporarily (e.g. because of a revert). This can cleared with &#8216;snap alias --reset&#8217;.</p>
 <h3>changes</h3>
 <p>List system changes </p>
 <p> The <i>changes</i> command displays a summary of system changes performed recently. </p>
@@ -75,7 +75,7 @@ description: "snap – Tool to interact with snaps"
 <h3>connections</h3>
 <p>List interface connections </p>
 <p> The <i>connections</i> command lists connections between plugs and slots in the system. </p>
-<p> Unless &lt;snap&gt; is provided, the listing is for connected plugs and slots for all snaps in the system. In this mode, pass &#8211;all to also list unconnected plugs and slots. </p>
+<p> Unless &lt;snap&gt; is provided, the listing is for connected plugs and slots for all snaps in the system. In this mode, pass --all to also list unconnected plugs and slots. </p>
 <p> $ snap connections &lt;snap&gt; </p>
 <p> Lists connected and unconnected plugs and slots for the specified snap. </p>
 <p> <code>Usage</code>: snap [OPTIONS] connections [connections-OPTIONS]</p>
@@ -170,7 +170,7 @@ description: "snap – Tool to interact with snaps"
 <p> Disconnects the specific plug from the specific slot. </p>
 <p> $ snap disconnect &lt;snap&gt;:&lt;slot or plug&gt; </p>
 <p> Disconnects everything from the provided plug or slot. The snap name may be omitted for the core snap. </p>
-<p> When an automatic connection is manually disconnected, its disconnected state is retained after a snap refresh. The &#8211;forget flag can be added to the disconnect command to reset this behaviour, and consequently re-enable an automatic reconnection after a snap refresh. </p>
+<p> When an automatic connection is manually disconnected, its disconnected state is retained after a snap refresh. The --forget flag can be added to the disconnect command to reset this behaviour, and consequently re-enable an automatic reconnection after a snap refresh. </p>
 <p> <code>Usage</code>: snap [OPTIONS] disconnect [disconnect-OPTIONS]</p>
 <dl>
 <dt><code>--no-wait</code></dt>
@@ -213,7 +213,7 @@ description: "snap – Tool to interact with snaps"
 <h3>find</h3>
 <p>Find packages to install </p>
 <p> The <i>find</i> command queries the store for available packages. </p>
-<p> With the &#8211;private flag, which requires the user to be logged-in to the store (see &#8216;snap help login&#8217;), it instead searches for private snaps that the user has developer access to, either directly or through the store&#8217;s collaboration feature. </p>
+<p> With the --private flag, which requires the user to be logged-in to the store (see &#8216;snap help login&#8217;), it instead searches for private snaps that the user has developer access to, either directly or through the store&#8217;s collaboration feature. </p>
 <p> A green check mark (given color and unicode support) after a publisher name indicates that the publisher has been verified. </p>
 <p> <code>Usage</code>: snap [OPTIONS] find [find-OPTIONS]</p>
 <dl>
@@ -291,9 +291,9 @@ description: "snap – Tool to interact with snaps"
 <p> The <i>install</i> command installs the named snaps on the system. </p>
 <p> To install multiple instances of the same snap, append an underscore and a unique identifier (for each instance) to a snap&#8217;s name. </p>
 <p> With no further options, the snaps are installed tracking the stable channel, with strict security confinement. All available channels of a snap are listed in its &#8216;snap info&#8217; output. </p>
-<p> Revision choice via the &#8211;revision override requires the user to have developer access to the snap, either directly or through the store&#8217;s collaboration feature, and to be logged in (see &#8216;snap help login&#8217;). </p>
+<p> Revision choice via the --revision override requires the user to have developer access to the snap, either directly or through the store&#8217;s collaboration feature, and to be logged in (see &#8216;snap help login&#8217;). </p>
 <p> Note that a later refresh will typically undo a revision override, taking the snap back to the current revision of the channel it&#8217;s tracking. </p>
-<p> Use &#8211;name to set the instance name when installing from snap file. </p>
+<p> Use --name to set the instance name when installing from snap file. </p>
 <p> <code>Usage</code>: snap [OPTIONS] install [install-OPTIONS]</p>
 <dl>
 <dt><code>--color</code> &lt;default: <i>&quot;auto&quot;</i>&gt;</dt>
@@ -321,7 +321,7 @@ description: "snap – Tool to interact with snaps"
 <dt><code>--revision</code></dt>
 <dd>Install the given revision of a snap, to which you must have developer access</dd>
 <dt><code>--dangerous</code></dt>
-<dd>Install the given snap file even if there are no pre-acknowledged signatures for it, meaning it was not verified and could be dangerous (&#8211;devmode implies this)</dd>
+<dd>Install the given snap file even if there are no pre-acknowledged signatures for it, meaning it was not verified and could be dangerous (--devmode implies this)</dd>
 <dt><code>--unaliased</code></dt>
 <dd>Install the given snap without enabling its automatic aliases</dd>
 <dt><code>--name</code></dt>
@@ -337,7 +337,7 @@ description: "snap – Tool to interact with snaps"
 <h3>interface</h3>
 <p>Show details of snap interfaces </p>
 <p> The <i>interface</i> command shows details of snap interfaces. </p>
-<p> If no interface name is provided, a list of interface names with at least one connection is shown, or a list of all interfaces if &#8211;all is provided. </p>
+<p> If no interface name is provided, a list of interface names with at least one connection is shown, or a list of all interfaces if --all is provided. </p>
 <p> <code>Usage</code>: snap [OPTIONS] interface [interface-OPTIONS]</p>
 <dl>
 <dt><code>--attrs</code></dt>
@@ -411,8 +411,8 @@ description: "snap – Tool to interact with snaps"
 <h3>pack</h3>
 <p>Pack the given directory as a snap </p>
 <p> The <i>pack</i> command packs the given snap-dir as a snap and writes the result to target-dir. If target-dir is omitted, the result is written to current directory. If both source-dir and target-dir are omitted, the pack command packs the current directory. </p>
-<p> The default file name for a snap can be derived entirely from its snap.yaml, but in some situations it&#8217;s simpler for a script to feed the filename in. In those cases, &#8211;filename can be given to override the default. If this filename is not absolute it will be taken as relative to target-dir. </p>
-<p> When used with &#8211;check-skeleton, pack only checks whether snap-dir contains valid snap metadata and raises an error otherwise. Application commands listed in snap metadata file, but appearing with incorrect permission bits result in an error. Commands that are missing from snap-dir are listed in diagnostic messages. </p>
+<p> The default file name for a snap can be derived entirely from its snap.yaml, but in some situations it&#8217;s simpler for a script to feed the filename in. In those cases, --filename can be given to override the default. If this filename is not absolute it will be taken as relative to target-dir. </p>
+<p> When used with --check-skeleton, pack only checks whether snap-dir contains valid snap metadata and raises an error otherwise. Application commands listed in snap metadata file, but appearing with incorrect permission bits result in an error. Commands that are missing from snap-dir are listed in diagnostic messages. </p>
 <p> <code>Usage</code>: snap [OPTIONS] pack [pack-OPTIONS]</p>
 <dl>
 <dt><code>--check-skeleton</code></dt>
@@ -432,7 +432,7 @@ description: "snap – Tool to interact with snaps"
 <p>Prepare a device image </p>
 <p> The <i>prepare-image</i> command performs some of the steps necessary for creating device images. </p>
 <p> For core images it is not invoked directly but usually via ubuntu-image. </p>
-<p> For preparing classic images it supports a &#8211;classic mode </p>
+<p> For preparing classic images it supports a --classic mode </p>
 <p> <code>Usage</code>: snap [OPTIONS] prepare-image [prepare-image-OPTIONS]</p>
 <dl>
 <dt><code>--classic</code></dt>
@@ -446,7 +446,7 @@ description: "snap – Tool to interact with snaps"
 <dt><code>--sysfs-overlay</code></dt>
 <dd>Optional sysfs overlay to be used when running preseeding steps</dd>
 <dt><code>--arch</code></dt>
-<dd>Specify an architecture for snaps for &#8211;classic when the model does not</dd>
+<dd>Specify an architecture for snaps for --classic when the model does not</dd>
 <dt><code>--channel</code></dt>
 <dd>The channel to use</dd>
 <dt><code>--snap</code> <i>&lt;snap&gt;[=&lt;channel&gt;]</i></dt>
@@ -470,7 +470,7 @@ description: "snap – Tool to interact with snaps"
 <h3>recovery</h3>
 <p>List available recovery systems </p>
 <p> The <i>recovery</i> command lists the available recovery systems. </p>
-<p> With &#8211;show-keys it displays recovery keys that can be used to unlock the encrypted partitions if the device-specific automatic unlocking does not work. </p>
+<p> With --show-keys it displays recovery keys that can be used to unlock the encrypted partitions if the device-specific automatic unlocking does not work. </p>
 <p> <code>Usage</code>: snap [OPTIONS] recovery [recovery-OPTIONS]</p>
 <dl>
 <dt><code>--color</code> &lt;default: <i>&quot;auto&quot;</i>&gt;</dt>
@@ -483,11 +483,11 @@ description: "snap – Tool to interact with snaps"
 <p>Refresh snaps in the system </p>
 <p> The <i>refresh</i> command updates the specified snaps, or all snaps in the system if none are specified. </p>
 <p> With no further options, the snaps are refreshed to the current revision of the channel they&#8217;re tracking, preserving their confinement options. All available channels of a snap are listed in its &#8216;snap info&#8217; output. </p>
-<p> Revision choice via the &#8211;revision override requires the user to have developer access to the snap, either directly or through the store&#8217;s collaboration feature, and to be logged in (see &#8216;snap help login&#8217;). </p>
+<p> Revision choice via the --revision override requires the user to have developer access to the snap, either directly or through the store&#8217;s collaboration feature, and to be logged in (see &#8216;snap help login&#8217;). </p>
 <p> Note a later refresh will typically undo a revision override. </p>
-<p> Hold (&#8211;hold) is used to postpone snap refresh updates for all snaps when no snaps are specified, or for the specified snaps. </p>
-<p> When no snaps are specified &#8211;hold is only effective on auto-refreshes and will not block either general refresh requests from &#8216;snap refresh&#8217; or specific snap requests from &#8216;snap refresh target-snap&#8217;. </p>
-<p> When snaps are specified &#8211;hold is effective on both their auto-refreshes and general refresh requests from &#8216;snap refresh&#8217;. However, specific snap requests from &#8216;snap refresh target-snap&#8217; remain unblocked and will proceed. </p>
+<p> Hold (--hold) is used to postpone snap refresh updates for all snaps when no snaps are specified, or for the specified snaps. </p>
+<p> When no snaps are specified --hold is only effective on auto-refreshes and will not block either general refresh requests from &#8216;snap refresh&#8217; or specific snap requests from &#8216;snap refresh target-snap&#8217;. </p>
+<p> When snaps are specified --hold is effective on both their auto-refreshes and general refresh requests from &#8216;snap refresh&#8217;. However, specific snap requests from &#8216;snap refresh target-snap&#8217; remain unblocked and will proceed. </p>
 <p> <code>Usage</code>: snap [OPTIONS] refresh [refresh-OPTIONS]</p>
 <dl>
 <dt><code>--color</code> &lt;default: <i>&quot;auto&quot;</i>&gt;</dt>
@@ -537,8 +537,8 @@ description: "snap – Tool to interact with snaps"
 <h3>remove</h3>
 <p>Remove snaps from the system </p>
 <p> The <i>remove</i> command removes the named snap instance from the system. </p>
-<p> By default all the snap revisions are removed, including their data and the common data directory. When a &#8211;revision option is passed only the specified revision is removed. </p>
-<p> Unless automatic snapshots are disabled, a snapshot of all data for the snap is saved upon removal, which is then available for future restoration with snap restore. The &#8211;purge option disables automatically creating snapshots. </p>
+<p> By default all the snap revisions are removed, including their data and the common data directory. When a --revision option is passed only the specified revision is removed. </p>
+<p> Unless automatic snapshots are disabled, a snapshot of all data for the snap is saved upon removal, which is then available for future restoration with snap restore. The --purge option disables automatically creating snapshots. </p>
 <p> <code>Usage</code>: snap [OPTIONS] remove [remove-OPTIONS]</p>
 <dl>
 <dt><code>--no-wait</code></dt>
@@ -550,7 +550,7 @@ description: "snap – Tool to interact with snaps"
 <h3>restart</h3>
 <p>Restart services </p>
 <p> The <i>restart</i> command restarts the given services. </p>
-<p> If the &#8211;reload option is given, for each service whose app has a reload command, a reload is performed instead of a restart. </p>
+<p> If the --reload option is given, for each service whose app has a reload command, a reload is performed instead of a restart. </p>
 <p> <code>Usage</code>: snap [OPTIONS] restart [restart-OPTIONS]</p>
 <dl>
 <dt><code>--no-wait</code></dt>
@@ -593,7 +593,7 @@ description: "snap – Tool to interact with snaps"
 <dt><code>--debug-log</code></dt>
 <dd>Enable debug logging during early snap startup phases</dd>
 <dt><code>--strace</code> [<i>=&quot;with-strace&quot;</i>] &lt;default: <i>&quot;no-strace&quot;</i>&gt;</dt>
-<dd>Run the command under strace (useful for debugging). Extra strace options can be specified as well here. Pass &#8211;raw to strace early snap helpers.</dd>
+<dd>Run the command under strace (useful for debugging). Extra strace options can be specified as well here. Pass --raw to strace early snap helpers.</dd>
 <dt><code>--gdbserver</code> [<i>=&quot;:0&quot;</i>] &lt;default: <i>&quot;no-gdbserver&quot;</i>&gt;</dt>
 <dd>Run the command with gdbserver</dd>
 <dt><code>--trace-exec</code></dt>

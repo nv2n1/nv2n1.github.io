@@ -21,9 +21,9 @@ description: "spacewalk-channel – Subscribe to or unsubscribe system from chan
 <dt><code>-L, --available-channels</code></dt>
 <dd>Print a list of all available child channels. </dd>
 <dt><code>-a, --add</code></dt>
-<dd>You are subscribing system to given channel(s). You have to specify &#8211;user and &#8211;password. </dd>
+<dd>You are subscribing system to given channel(s). You have to specify --user and --password. </dd>
 <dt><code>-r, --remove</code></dt>
-<dd>You are unsubscribing system to given channel(s). You have to specify &#8211;user and &#8211;password. </dd>
+<dd>You are unsubscribing system to given channel(s). You have to specify --user and --password. </dd>
 <dt><code>-u, --user</code></dt>
 <dd>Your username used to register the system with and for Red Hat Satellite. If you do not enter this option and it is required, you will be prompted. </dd>
 <dt><code>-p, --password</code></dt>

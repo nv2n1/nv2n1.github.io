@@ -88,7 +88,7 @@ On Windows Server containers, the processor resource controls are mutually exclu
 &nbsp;&nbsp;&nbsp;CPUs in which to allow execution&nbsp;(0-3, 0,1) </p>
 <p> <code>--cpuset-mems</code>=&quot;&quot;<br/>
 &nbsp;&nbsp;&nbsp;Memory nodes&nbsp;(MEMs)&nbsp;in which to allow execution&nbsp;(0-3, 0,1). Only effective on NUMA systems. </p>
-<p> If you have four memory nodes on your system (0-3), use &#8211;cpuset-mems=0,1 then processes in your Docker container will only use memory from the first two memory nodes. </p>
+<p> If you have four memory nodes on your system (0-3), use --cpuset-mems=0,1 then processes in your Docker container will only use memory from the first two memory nodes. </p>
 <p> <code>--cpu-quota</code>=<i>0</i><br/>
 &nbsp;&nbsp;&nbsp;Limit the CPU CFS&nbsp;(Completely Fair Scheduler)&nbsp;quota </p>
 <p> Limit the container&#8217;s CPU usage. By default, containers run with the full CPU resource. This flag tell the kernel to restrict the container&#8217;s CPU usage to the quota you specify. </p>
@@ -118,15 +118,15 @@ On Windows Server containers, the processor resource controls are mutually exclu
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#8211;&nbsp;<i>mode</i>: a composition of&nbsp;<code>r</code>&nbsp;(read),&nbsp;<code>w</code>&nbsp;(write), and&nbsp;<code>m</code>&nbsp;(<code><a href="/docs/linux/man/2-mknod/">mknod</a></code>(2)). </p>
 <p> Example: <code>--device-cgroup-rule &quot;c 1:3 mr&quot;</code>: allow for a character device idendified by <code>1:3</code> to be created and read. </p>
 <p> <code>--device-read-bps</code>=[]<br/>
-&nbsp;&nbsp;&nbsp;Limit read rate from a device&nbsp;(e.g. &#8211;device-read-bps=/dev/sda:1mb) </p>
+&nbsp;&nbsp;&nbsp;Limit read rate from a device&nbsp;(e.g. --device-read-bps=/dev/sda:1mb) </p>
 <p> <code>--device-read-iops</code>=[]<br/>
-&nbsp;&nbsp;&nbsp;Limit read rate from a device&nbsp;(e.g. &#8211;device-read-iops=/dev/sda:1000) </p>
+&nbsp;&nbsp;&nbsp;Limit read rate from a device&nbsp;(e.g. --device-read-iops=/dev/sda:1000) </p>
 <p> <code>--device-write-bps</code>=[]<br/>
-&nbsp;&nbsp;&nbsp;Limit write rate to a device&nbsp;(e.g. &#8211;device-write-bps=/dev/sda:1mb) </p>
+&nbsp;&nbsp;&nbsp;Limit write rate to a device&nbsp;(e.g. --device-write-bps=/dev/sda:1mb) </p>
 <p> <code>--device-write-iops</code>=[]<br/>
-&nbsp;&nbsp;&nbsp;Limit write rate to a device&nbsp;(e.g. &#8211;device-write-iops=/dev/sda:1000) </p>
+&nbsp;&nbsp;&nbsp;Limit write rate to a device&nbsp;(e.g. --device-write-iops=/dev/sda:1000) </p>
 <p> <code>--dns-search</code>=[]<br/>
-&nbsp;&nbsp;&nbsp;Set custom DNS search domains&nbsp;(Use &#8211;dns-search=. if you don&#8217;t wish to set the search domain) </p>
+&nbsp;&nbsp;&nbsp;Set custom DNS search domains&nbsp;(Use --dns-search=. if you don&#8217;t wish to set the search domain) </p>
 <p> <code>--dns-option</code>=[]<br/>
 &nbsp;&nbsp;&nbsp;Set custom DNS options </p>
 <p> <code>--dns</code>=[]<br/>
@@ -145,7 +145,7 @@ On Windows Server containers, the processor resource controls are mutually exclu
 <p> <code>--env-file</code>=[]<br/>
 &nbsp;&nbsp;&nbsp;Read in a line delimited file of environment variables </p>
 <p> <code>--expose</code>=[]<br/>
-&nbsp;&nbsp;&nbsp;Expose a port, or a range of ports&nbsp;(e.g. &#8211;expose=3300-3310)&nbsp;informs Docker that the container listens on the specified network ports at runtime. Docker uses this information to interconnect containers using links and to set up port redirection on the host system. </p>
+&nbsp;&nbsp;&nbsp;Expose a port, or a range of ports&nbsp;(e.g. --expose=3300-3310)&nbsp;informs Docker that the container listens on the specified network ports at runtime. Docker uses this information to interconnect containers using links and to set up port redirection on the host system. </p>
 <p> <code>--group-add</code>=[]<br/>
 &nbsp;&nbsp;&nbsp;Add additional groups to run as </p>
 <p> <code>-h</code>, <code>--hostname</code>=&quot;&quot;<br/>
@@ -371,7 +371,7 @@ On Windows Server containers, the processor resource controls are mutually exclu
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#8216;host&#8217;: use the host&#8217;s PID namespace for the container. Note: the host mode gives the container full access to local PID and is therefore considered insecure. </p>
 <p> <code>--userns</code>=&quot;&quot;<br/>
 &nbsp;&nbsp;&nbsp;Set the usernamespace mode for the container when userns-remap option is enabled.<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<code>host</code>: use the host usernamespace and enable all privileged options&nbsp;(e.g., pid=host or &#8211;privileged). </p>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<code>host</code>: use the host usernamespace and enable all privileged options&nbsp;(e.g., pid=host or --privileged). </p>
 <p> <code>--pids-limit</code>=&quot;&quot;<br/>
 &nbsp;&nbsp;&nbsp;Tune the container&#8217;s pids&nbsp;(process IDs)&nbsp;limit. Set to -1 to have unlimited pids for the container. </p>
 <p> <code>--uts</code>=<i>type</i><br/>
@@ -382,7 +382,7 @@ On Windows Server containers, the processor resource controls are mutually exclu
 <p> When the operator executes <code>docker run --privileged</code>, Docker will enable access to all devices on the host as well as set some configuration in AppArmor to allow the container nearly all the same access to the host as processes running outside of a container on the host. </p>
 <p> <code>--read-only</code>=<code>true</code>|<code>false</code><br/>
 &nbsp;&nbsp;&nbsp;Mount the container&#8217;s root filesystem as read only. </p>
-<p> By default a container will have its root filesystem writable allowing processes to write files anywhere. By specifying the &#8211;read-only flag the container will have its root filesystem mounted as read only prohibiting any writes. </p>
+<p> By default a container will have its root filesystem writable allowing processes to write files anywhere. By specifying the --read-only flag the container will have its root filesystem mounted as read only prohibiting any writes. </p>
 <p> <code>--restart</code> <i>policy</i><br/>
 &nbsp;&nbsp;&nbsp;Restart policy to apply when a container exits. Supported values are: </p>
 <table BORDER>
@@ -433,7 +433,7 @@ On Windows Server containers, the processor resource controls are mutually exclu
 </dd></dl>
 <p> <code>--storage-opt</code><br/>
 &nbsp;&nbsp;&nbsp;Storage driver options per container </p>
-<p> $ docker run -it &#8211;storage-opt size=120G fedora /bin/bash </p>
+<p> $ docker run -it --storage-opt size=120G fedora /bin/bash </p>
 <p> This (size) will allow to set the container rootfs size to 120G at creation time.<br/>
 &nbsp;&nbsp;&nbsp;This option is only available for the devicemapper, btrfs, overlay2&nbsp;&nbsp;and zfs graph drivers.<br/>
 &nbsp;&nbsp;&nbsp;For the devicemapper, btrfs and zfs storage drivers, user cannot pass a size less than the Default BaseFS Size.<br/>
@@ -441,17 +441,17 @@ On Windows Server containers, the processor resource controls are mutually exclu
 &nbsp;&nbsp;&nbsp;Under these conditions, user can pass any size less than the backing fs size. </p>
 <p> <code>--stop-signal</code>=<i>SIGTERM</i><br/>
 &nbsp;&nbsp;&nbsp;Signal to stop the container. Default is SIGTERM. </p>
-<p> The &#8211;stop-signal flag sets the system call signal that will be sent to the<br/>
+<p> The --stop-signal flag sets the system call signal that will be sent to the<br/>
 &nbsp;&nbsp;&nbsp;container to exit. This signal can be a signal name in the format SIG&lt;NAME&gt;,<br/>
 &nbsp;&nbsp;&nbsp;for instance SIGKILL, or an unsigned number that matches a position in the<br/>
 &nbsp;&nbsp;&nbsp;kernel&#8217;s syscall table, for instance 9. </p>
 <p> <code>--stop-timeout</code><br/>
 &nbsp;&nbsp;Timeout&nbsp;(in seconds)&nbsp;to stop a container, or&nbsp;<code>-1</code>&nbsp;to disable timeout. </p>
-<p> The &#8211;stop-timeout flag sets the number of seconds to wait for the container<br/>
-&nbsp;&nbsp;to stop after sending the pre-defined&nbsp;(see &#8211;stop-signal)&nbsp;system call signal.<br/>
+<p> The --stop-timeout flag sets the number of seconds to wait for the container<br/>
+&nbsp;&nbsp;to stop after sending the pre-defined&nbsp;(see --stop-signal)&nbsp;system call signal.<br/>
 &nbsp;&nbsp;If the container does not exit after the timeout elapses, it is forcibly killed<br/>
 &nbsp;&nbsp;with a SIGKILL signal. </p>
-<p> If &#8211;stop-timeout is set to <code>-1</code>, no timeout is applied, and the daemon will<br/>
+<p> If --stop-timeout is set to <code>-1</code>, no timeout is applied, and the daemon will<br/>
 &nbsp;&nbsp;wait indefinitely for the container to exit. </p>
 <p> The default is determined by the daemon, and 10 seconds for Linux containers,<br/>
 &nbsp;&nbsp;and 30 seconds for Windows containers. </p>
@@ -464,10 +464,10 @@ On Windows Server containers, the processor resource controls are mutually exclu
 <p> IPC Namespace &#8211; current sysctls allowed: </p>
 <p> kernel.msgmax, kernel.msgmnb, kernel.msgmni, kernel.sem, kernel.shmall, kernel.shmmax, kernel.shmmni, kernel.shm_rmid_forced<br/>
 &nbsp;&nbsp;Sysctls beginning with fs.mqueue.* </p>
-<p> If you use the &#8211;ipc=host option these sysctls will not be allowed. </p>
+<p> If you use the --ipc=host option these sysctls will not be allowed. </p>
 <p> Network Namespace &#8211; current sysctls allowed:<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Sysctls beginning with net.* </p>
-<p> If you use the &#8211;network=host option these sysctls will not be allowed. </p>
+<p> If you use the --network=host option these sysctls will not be allowed. </p>
 <p> <code>--sig-proxy</code>=<i>true</i>|<i>false</i><br/>
 &nbsp;&nbsp;&nbsp;Proxy received signals to the process&nbsp;(non-TTY mode only). SIGCHLD, SIGSTOP, and SIGKILL are not proxied. The default is&nbsp;<i>true</i>. </p>
 <p> <code>--memory-swappiness</code>=&quot;&quot;<br/>
@@ -478,10 +478,10 @@ On Windows Server containers, the processor resource controls are mutually exclu
 <p> The <code>-t</code> option is incompatible with a redirection of the docker client standard input. </p>
 <p> <code>--tmpfs</code>=[] Create a tmpfs mount </p>
 <p> Mount a temporary filesystem (tmpfs) mount into a container, for example: </p>
-<p> $ docker run -d &#8211;tmpfs /tmp:rw,size=787448k,mode=1777 my_image </p>
+<p> $ docker run -d --tmpfs /tmp:rw,size=787448k,mode=1777 my_image </p>
 <p> This command mounts a tmpfs at /tmp within the container. The supported mount options are the same as the Linux default mount flags. If you do not specify any options, the systems uses the following options: rw,noexec,nosuid,nodev,size=65536k. </p>
-<p> See also &#8211;mount, which is the successor of &#8211;tmpfs and &#8211;volume.<br/>
-&nbsp;&nbsp;&nbsp;Even though there is no plan to deprecate &#8211;tmpfs, usage of &#8211;mount is recommended. </p>
+<p> See also --mount, which is the successor of --tmpfs and --volume.<br/>
+&nbsp;&nbsp;&nbsp;Even though there is no plan to deprecate --tmpfs, usage of --mount is recommended. </p>
 <p> <code>-u</code>, <code>--user</code>=&quot;&quot;<br/>
 &nbsp;&nbsp;&nbsp;Sets the username or UID used and optionally the groupname or GID for the specified command. </p>
 <p> The followings examples are all valid:<br/>
@@ -517,13 +517,13 @@ On Windows Server containers, the processor resource controls are mutually exclu
 <p> By default bind mounted volumes are private. That means any mounts done inside container will not be visible on host and vice-a-versa. One can change this behavior by specifying a volume mount propagation property. Making a volume shared mounts done under that volume inside container will be visible on host and vice-a-versa. Making a volume slave enables only one way mount propagation and that is mounts done on host under that volume will be visible inside container but not the other way around. </p>
 <p> To control mount propagation property of volume one can use :[r]shared, :[r]slave or :[r]private propagation flag. Propagation property can be specified only for bind mounted volumes and not for internal volumes or named volumes. For mount propagation to work source mount point (mount point where source dir is mounted on) has to have right propagation properties. For shared volumes, source mount point has to be shared. And for slave volumes, source mount has to be either shared or slave. </p>
 <p> Use df &lt;source-dir&gt; to figure out the source mount and then use findmnt -o TARGET,PROPAGATION &lt;source-mount-dir&gt; to figure out propagation properties of source mount. If findmnt utility is not available, then one can look at mount entry for source mount point in /proc/self/mountinfo. Look at optional fields and see if any propagation properties are specified. shared:X means mount is shared, master:X means mount is slave and if nothing is there that means mount is private. </p>
-<p> To change propagation properties of a mount point use mount command. For example, if one wants to bind mount source directory /foo one can do mount &#8211;bind /foo /foo and mount &#8211;make-private &#8211;make-shared /foo. This will convert /foo into a shared mount point. Alternatively one can directly change propagation properties of source mount. Say / is source mount for /foo, then use mount &#8211;make-shared / to convert / into a shared mount. </p>
+<p> To change propagation properties of a mount point use mount command. For example, if one wants to bind mount source directory /foo one can do mount --bind /foo /foo and mount --make-private --make-shared /foo. This will convert /foo into a shared mount point. Alternatively one can directly change propagation properties of source mount. Say / is source mount for /foo, then use mount --make-shared / to convert / into a shared mount. </p>
 <dl>
 <dd>
 <p> <code>Note</code>: When using systemd to manage the Docker daemon&#8217;s start and stop, in the systemd unit file there is an option to control mount propagation for the Docker daemon itself, called MountFlags. The value of this setting may cause Docker to not see mount propagation changes made on the mount point. For example, if this value is slave, you may not be able to use the shared or rshared propagation on a volume. </p>
 </dd></dl>
 <p> To disable automatic copying of data from the container path to the volume, use the nocopy flag. The nocopy flag can be set on bind mounts and named volumes. </p>
-<p> See also &#8211;mount, which is the successor of &#8211;tmpfs and &#8211;volume. Even though there is no plan to deprecate &#8211;volume, usage of &#8211;mount is recommended. </p>
+<p> See also --mount, which is the successor of --tmpfs and --volume. Even though there is no plan to deprecate --volume, usage of --mount is recommended. </p>
 <p> <code>--volume-driver</code>=&quot;&quot;<br/>
 &nbsp;&nbsp;&nbsp;Container&#8217;s volume driver. This driver creates volumes specified either from<br/>
 &nbsp;&nbsp;&nbsp;a Dockerfile&#8217;s VOLUME instruction or from the docker run -v flag.<br/>
@@ -552,8 +552,8 @@ On Windows Server containers, the processor resource controls are mutually exclu
 <dd>
 <p>$ docker run&#8211; foo busybox;<br/>
 echo $ ?<br/>
-#flag provided but not defined : &#8211;foo<br/>
-       See &#8216;docker run &#8211;help&#8217;.125
+#flag provided but not defined : --foo<br/>
+       See &#8216;docker run --help&#8217;.125
 </dd></dl>
 <p> <i>126</i> if the <i>contained command</i> cannot be invoked </p>
 <dl>
@@ -585,7 +585,7 @@ $ docker run busybox /bin/sh -c 'exit 3'
 </dd></dl>
 <h2>EXAMPLES</h2>
 <h2>Running container in read-only mode</h2>
-<p> During container image development, containers often need to write to the image content. Installing packages into /usr, for example. In production, applications seldom need to write to the image. Container applications write to volumes if they need to write to file systems at all. Applications can be made more secure by running them in read-only mode using the &#8211;read-only switch. This protects the containers image from modification. Read only containers may still need to write temporary data. The best way to handle this is to mount tmpfs directories on /run and /tmp. </p>
+<p> During container image development, containers often need to write to the image content. Installing packages into /usr, for example. In production, applications seldom need to write to the image. Container applications write to volumes if they need to write to file systems at all. Applications can be made more secure by running them in read-only mode using the --read-only switch. This protects the containers image from modification. Read only containers may still need to write temporary data. The best way to handle this is to mount tmpfs directories on /run and /tmp. </p>
 <dl>
 <dd>
 <pre>
@@ -626,34 +626,34 @@ $ docker run busybox /bin/sh -c 'exit 3'
 </dd></dl>
 <h2>Sharing IPC between containers</h2>
 <p> Using shm_server.c available here: <a rel="nofollow" href="https://www.cs.cf.ac.uk/Dave/C/node27.html">https://www.cs.cf.ac.uk/Dave/C/node27.html</a> </p>
-<p> Testing &#8211;ipc=host mode: </p>
+<p> Testing --ipc=host mode: </p>
 <p> Host shows a shared memory segment with 7 pids attached, happens to be from httpd: </p>
 <dl>
 <dd>
-<p>$ sudo ipcs &#8211; m&#8211; &#8212; &#8211;Shared Memory Segments&#8211; &#8212; &#8212; &#8211;key shmid owner perms bytes nattch status 0x01128e25 0 root 600 1000 7
+<p>$ sudo ipcs &#8211; m&#8211; &#8212; --Shared Memory Segments&#8211; &#8212; &#8212; --key shmid owner perms bytes nattch status 0x01128e25 0 root 600 1000 7
 </dd></dl>
 <p> Now run a regular container, and it correctly does NOT see the shared memory segment from the host: </p>
 <dl>
 <dd>
-<p>$ docker run &#8211; it shm ipcs &#8211; m&#8211; &#8212; &#8211;Shared Memory Segments&#8211; &#8212; &#8212; &#8211;key shmid owner perms bytes nattch status
+<p>$ docker run &#8211; it shm ipcs &#8211; m&#8211; &#8212; --Shared Memory Segments&#8211; &#8212; &#8212; --key shmid owner perms bytes nattch status
 </dd></dl>
-<p> Run a container with the new &#8211;ipc=host option, and it now sees the shared memory segment from the host httpd: </p>
+<p> Run a container with the new --ipc=host option, and it now sees the shared memory segment from the host httpd: </p>
 <dl>
 <dd>
-<p>$ docker run &#8211; it&#8211; ipc = host shm ipcs &#8211; m&#8211; &#8212; &#8211;Shared Memory Segments&#8211; &#8212; &#8212; &#8211;key shmid owner perms bytes nattch status 0x01128e25 0 root 600 1000 7
+<p>$ docker run &#8211; it&#8211; ipc = host shm ipcs &#8211; m&#8211; &#8212; --Shared Memory Segments&#8211; &#8212; &#8212; --key shmid owner perms bytes nattch status 0x01128e25 0 root 600 1000 7
 </dd></dl>
-<p> Testing &#8211;ipc=container:CONTAINERID mode: </p>
+<p> Testing --ipc=container:CONTAINERID mode: </p>
 <p> Start a container with a program to create a shared memory segment: </p>
 <dl>
 <dd>
-<p>$ docker run &#8211; it shm bash $ sudo shm / shm_server &amp;$ sudo ipcs &#8211; m&#8211; &#8212; &#8211;Shared Memory Segments&#8211; &#8212; &#8212; &#8211;key shmid owner perms bytes nattch status 0x0000162e 0 root 666 27 1
+<p>$ docker run &#8211; it shm bash $ sudo shm / shm_server &amp;$ sudo ipcs &#8211; m&#8211; &#8212; --Shared Memory Segments&#8211; &#8212; &#8212; --key shmid owner perms bytes nattch status 0x0000162e 0 root 666 27 1
 </dd></dl>
 <p> Create a 2nd container correctly shows no shared memory segment from 1st container: </p>
 <dl>
 <dd>
-<p>$ docker run shm ipcs &#8211; m&#8211; &#8212; &#8211;Shared Memory Segments&#8211; &#8212; &#8212; &#8211;key shmid owner perms bytes nattch status
+<p>$ docker run shm ipcs &#8211; m&#8211; &#8212; --Shared Memory Segments&#8211; &#8212; &#8212; --key shmid owner perms bytes nattch status
 </dd></dl>
-<p> Create a 3rd container using the new &#8211;ipc=container:CONTAINERID option, now it shows the shared memory segment from the first: </p>
+<p> Create a 3rd container using the new --ipc=container:CONTAINERID option, now it shows the shared memory segment from the first: </p>
 <dl>
 <dd>
 <pre><code>
@@ -663,7 +663,7 @@ $ docker run - it-- ipc = container : ed735b2264ac shm ipcs - m $ sudo ipcs - m-
 <h2>Linking Containers</h2>
 <dl>
 <dd>
-<p> <code>Note</code>: This section describes linking between containers on the default (bridge) network, also known as &quot;legacy links&quot;. Using &#8211;link on user-defined networks uses the DNS-based discovery, which does not add entries to /etc/hosts, and does not set environment variables for discovery. </p>
+<p> <code>Note</code>: This section describes linking between containers on the default (bridge) network, also known as &quot;legacy links&quot;. Using --link on user-defined networks uses the DNS-based discovery, which does not add entries to /etc/hosts, and does not set environment variables for discovery. </p>
 </dd></dl>
 <p> The link feature allows multiple containers to communicate with each other. For example, a container whose Dockerfile has exposed port 80 can be run and named as follows: </p>
 <dl>
@@ -723,7 +723,7 @@ _=/usr/bin/env
 # docker run --volumes-from=data --name=fedora-container1 -i -t fedora bash
 </pre>
 </dd></dl>
-<p> Multiple &#8211;volumes-from parameters will bring together multiple data volumes from multiple containers. And it&#8217;s possible to mount the volumes that came from the DATA container in yet another container via the fedora-container1 intermediary container, allowing to abstract the actual data source from users of that data: </p>
+<p> Multiple --volumes-from parameters will bring together multiple data volumes from multiple containers. And it&#8217;s possible to mount the volumes that came from the DATA container in yet another container via the fedora-container1 intermediary container, allowing to abstract the actual data source from users of that data: </p>
 <dl>
 <dd>
 <pre>
@@ -748,7 +748,7 @@ _=/usr/bin/env
 </dd></dl>
 <p> Now, writing to the /data1 volume in the container will be allowed and the changes will also be reflected on the host in /var/db. </p>
 <h2>Using alternative security labeling</h2>
-<p> You can override the default labeling scheme for each container by specifying the &#8211;security-opt flag. For example, you can specify the MCS/MLS level, a requirement for MLS systems. Specifying the level in the following command allows you to share the same content between containers. </p>
+<p> You can override the default labeling scheme for each container by specifying the --security-opt flag. For example, you can specify the MCS/MLS level, a requirement for MLS systems. Specifying the level in the following command allows you to share the same content between containers. </p>
 <dl>
 <dd>
 <pre>
@@ -762,7 +762,7 @@ _=/usr/bin/env
 # docker run --security-opt label=level:TopSecret -i -t rhel7 bash
 </pre>
 </dd></dl>
-<p> To disable the security labeling for this container versus running with the &#8211;permissive flag, use the following command: </p>
+<p> To disable the security labeling for this container versus running with the --permissive flag, use the following command: </p>
 <dl>
 <dd>
 <pre>
@@ -779,15 +779,15 @@ _=/usr/bin/env
 <p> Note: </p>
 <p> You would have to write policy defining a svirt_apache_t type. </p>
 <h2>Setting device weight</h2>
-<p> If you want to set /dev/sda device weight to 200, you can specify the device weight by &#8211;blkio-weight-device flag. Use the following command: </p>
+<p> If you want to set /dev/sda device weight to 200, you can specify the device weight by --blkio-weight-device flag. Use the following command: </p>
 <dl>
 <dd>
 <pre>
 # docker run -it --blkio-weight-device &quot;/dev/sda:200&quot; ubuntu
 </pre>
 </dd></dl>
-<h2>Specify isolation technology for container (&#8211;isolation)</h2>
-<p> This option is useful in situations where you are running Docker containers on Microsoft Windows. The &#8211;isolation &lt;value&gt; option sets a container&#8217;s isolation technology. On Linux, the only supported is the default option which uses Linux namespaces. These two commands are equivalent on Linux: </p>
+<h2>Specify isolation technology for container (--isolation)</h2>
+<p> This option is useful in situations where you are running Docker containers on Microsoft Windows. The --isolation &lt;value&gt; option sets a container&#8217;s isolation technology. On Linux, the only supported is the default option which uses Linux namespaces. These two commands are equivalent on Linux: </p>
 <dl>
 <dd>
 <pre>
@@ -799,7 +799,7 @@ $ docker run -d --isolation default busybox top
 <dl>
 <dl>
 <dt>&bull;</dt>
-<dd> default: Use the value specified by the Docker daemon&#8217;s &#8211;exec-opt . If the daemon does not specify an isolation technology, Microsoft Windows uses process as its default value.</dd>
+<dd> default: Use the value specified by the Docker daemon&#8217;s --exec-opt . If the daemon does not specify an isolation technology, Microsoft Windows uses process as its default value.</dd>
 <dt>&bull;</dt>
 <dd> process: Namespace isolation only.</dd>
 <dt>&bull;</dt>
@@ -814,7 +814,7 @@ $ docker run -d --isolation default busybox top
 $ docker run -d --isolation process busybox top
 </pre>
 </dd></dl>
-<p> If you have set the &#8211;exec-opt isolation=hyperv option on the Docker daemon, any of these commands also result in hyperv isolation: </p>
+<p> If you have set the --exec-opt isolation=hyperv option on the Docker daemon, any of these commands also result in hyperv isolation: </p>
 <dl>
 <dd>
 <pre>
@@ -823,7 +823,7 @@ $ docker run -d --isolation hyperv busybox top
 </pre>
 </dd></dl>
 <h2>Setting Namespaced Kernel Parameters (Sysctls)</h2>
-<p> The &#8211;sysctl sets namespaced kernel parameters (sysctls) in the container. For example, to turn on IP forwarding in the containers network namespace, run this command: </p>
+<p> The --sysctl sets namespaced kernel parameters (sysctls) in the container. For example, to turn on IP forwarding in the containers network namespace, run this command: </p>
 <dl>
 <dd>
 <pre>
@@ -832,6 +832,6 @@ $ docker run --sysctl net.ipv4.ip_forward=1 someimage
 </dd></dl>
 <p> Note: </p>
 <p> Not all sysctls are namespaced. Docker does not support changing sysctls inside of a container that also modify the host system. As the kernel evolves we expect to see more sysctls become namespaced. </p>
-<p> See the definition of the &#8211;sysctl option above for the current list of supported sysctls. </p>
+<p> See the definition of the --sysctl option above for the current list of supported sysctls. </p>
 <h2>HISTORY</h2>
 <p> April 2014, Originally compiled by William Henry (whenry at redhat dot com) based on docker.com source material and internal work. June 2014, updated by Sven Dowideit SvenDowideit [at] home.org.au &lt;mailto:SvenDowideit [at] home.org.au&gt; July 2014, updated by Sven Dowideit SvenDowideit [at] home.org.au &lt;mailto:SvenDowideit [at] home.org.au&gt; November 2015, updated by Sally O&#8217;Malley somalley [at] redhat.com &lt;mailto:somalley [at] redhat.com&gt; </p>

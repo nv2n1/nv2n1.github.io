@@ -19,11 +19,11 @@ description: "html2ps – convert HTML to PostScript"
 <dl>
 <dt><code>-2 --twoup </code></dt>
 <dd> Two column (2-up) output. The default is one column per page.</dd>
-<dt><code>-b </code><i>URL</i> &#8211;base <i>URL</i></dt>
+<dt><code>-b </code><i>URL</i> --base <i>URL</i></dt>
 <dd> Use <i>URL</i> as a base to expand relative references for in-line images. This is useful if you have downloaded a document to a local file. The <i>URL</i> should then be the <i>URL</i> of the original document.</dd>
 <dt><code>-c --check </code></dt>
 <dd> Check the syntax of the HTML file (using an external syntax checker). The default is to not make a syntax check.</dd>
-<dt><code>-C </code><i>string</i> &#8211;toc <i>string</i></dt>
+<dt><code>-C </code><i>string</i> --toc <i>string</i></dt>
 <dd> Generate a table of contents (ToC). The value should be a string consisting of one of the letters &#8216;f&#8217;, &#8216;h&#8217;, or &#8216;t&#8217;, optionally combined with the letter &#8216;b&#8217;:</dd></dl>
 <dl>
 <dl>
@@ -41,9 +41,9 @@ description: "html2ps – convert HTML to PostScript"
 <dd> Generate debugging information. You should always use this option when reporting problems with html2ps.</dd>
 <dt><code>-D --dsc --DSC </code></dt>
 <dd> Generate DSC compliant PostScript. This requires Ghostscript and can take quite some time to do. Note that a PostScript file generated with this option cannot be used as input to html2ps for reformatting later.</dd>
-<dt><code>-e </code><i>encoding</i> &#8211;encoding <i>encoding</i></dt>
+<dt><code>-e </code><i>encoding</i> --encoding <i>encoding</i></dt>
 <dd> The document encoding. Currently recognized values are ISO-8859-1, EUC-JP, SHIFT-JIS, and ISO-2022-JP (other EUC-xx encodings may also work). The default is ISO-8859-1.</dd>
-<dt><code>-f </code><i>file[:file[:&#8230;]]</i> &#8211;rcfile <i>file[:file[:&#8230;]]</i></dt>
+<dt><code>-f </code><i>file[:file[:&#8230;]]</i> --rcfile <i>file[:file[:&#8230;]]</i></dt>
 <dd> A colon separated list of configuration file names to use instead of the default personal configuration file $HOME/.html2psrc. Definitions made in one file override definitions in previous files (the last file in the list has highest precedence). An empty file name (as in &#8216;:file&#8217;, &#8216;file1::file3&#8217;, or &#8216;file:&#8217;) will expand to the default personal file. The environment variable HTML2PSPATH is used to specify the directories where to search for these files. (Note: this is only supposed to be used on the command line, not in a configuration file.)</dd>
 <dt><code>-F --frame </code></dt>
 <dd> Draw a frame around the text on each page. The default is to not draw a frame.</dd>
@@ -53,23 +53,23 @@ description: "html2ps – convert HTML to PostScript"
 <dd> Show usage information.</dd>
 <dt><code>-H --hyphenate </code></dt>
 <dd> Hyphenate the text. This requires TeX hyphenation pattern files.</dd>
-<dt><code>-i </code><i>num</i> &#8211;scaleimage <i>num</i></dt>
+<dt><code>-i </code><i>num</i> --scaleimage <i>num</i></dt>
 <dd> Scale in-line images with a factor <i>num</i> The default is 1.</dd>
-<dt><code>-k </code><i>file</i> &#8211;cookie <i>file</i></dt>
+<dt><code>-k </code><i>file</i> --cookie <i>file</i></dt>
 <dd> Enable cookie support, using a netscape formatted cookie <i>file</i> (requires libwww-perl).</dd>
-<dt><code>-l </code><i>lang</i> &#8211;language <i>lang</i></dt>
+<dt><code>-l </code><i>lang</i> --language <i>lang</i></dt>
 <dd> Specifies the language of the document (overrides an eventual LANG attribute of the BODY element). The language should be given according to RFC1766 (<a href="ftp://ftp.nordu.net/rfc/rfc1766.txt)">ftp://ftp.nordu.net/rfc/rfc1766.txt)</a> and ISO 639 (<a rel="nofollow" href="http://www.w3.org/WAI/ER/IG/ert/iso639.htm">http://www.w3.org/WAI/ER/IG/ert/iso639.htm</a>).</dd>
 <dt><code>-L --landscape </code></dt>
 <dd> Generate code for printing in landscape mode. The default is portrait mode.</dd>
-<dt><code>-m </code><i>num</i> &#8211;scalemath <i>num</i></dt>
+<dt><code>-m </code><i>num</i> --scalemath <i>num</i></dt>
 <dd> Scale mathematical formulas with a factor <i>num</i> The default is 1.</dd>
-<dt><code>-M </code><i>num</i> &#8211;mainchapter <i>num</i></dt>
+<dt><code>-M </code><i>num</i> --mainchapter <i>num</i></dt>
 <dd> Specifies the start number for automatic numbering of headings (by setting the seq-number parameter), the default is 1.</dd>
 <dt><code>-n --number </code></dt>
 <dd> Insert page numbers. The default is to not number the pages.</dd>
-<dt><code>-N </code><i>num</i> &#8211;startno <i>num</i></dt>
+<dt><code>-N </code><i>num</i> --startno <i>num</i></dt>
 <dd> Specifies the starting page number, the default is 1.</dd>
-<dt><code>-o </code><i>file</i> &#8211;output <i>file</i></dt>
+<dt><code>-o </code><i>file</i> --output <i>file</i></dt>
 <dd> Write the PostScript code to <i>file.</i> The default is to write to standard output.</dd>
 <dt><code>-O --original </code></dt>
 <dd> Use PostScript original images if they exist. For example, if a document contains an image figure.gif, and an encapsulated PostScript file named figure.ps exists in the same directory, that file will be use instead. This only work for documents read as local files. Note: if the PostScript file is large or contains bitmap images, this must be combined with the -D option. In HTML 4.0 this can be achieved in a much better way with:</dd>
@@ -82,13 +82,13 @@ description: "html2ps – convert HTML to PostScript"
 <p> &lt;/OBJECT&gt;</dd></dl>
 </dl>
 <dl>
-<dt><code>-r </code><i>path</i> &#8211;rootdir <i>path</i></dt>
+<dt><code>-r </code><i>path</i> --rootdir <i>path</i></dt>
 <dd> When a document is read from a local file, this value specifies a base directory for resolving relative links starting with &quot;/&quot;. Typically, this should be the directory where your web server&#8217;s home page resides.</dd>
 <dt><code>-R --xref </code></dt>
 <dd> Insert cross references at every link to within the set of converted documents.</dd>
-<dt><code>-s </code><i>num</i> &#8211;scaledoc <i>num</i></dt>
+<dt><code>-s </code><i>num</i> --scaledoc <i>num</i></dt>
 <dd> Scale the entire document with a factor <i>num</i> The default is 1.</dd>
-<dt><code>-S </code><i>string</i> &#8211;style <i>string</i></dt>
+<dt><code>-S </code><i>string</i> --style <i>string</i></dt>
 <dd> This option complements/overrides definitions made in the configuration files. The <i>string</i> must follow the configuration file syntax. (Note: this is only supposed to be used on the command line, not in a configuration file.)</dd>
 <dt><code>-t --titlepage </code></dt>
 <dd> Generate a title page. The default is to not generate one.</dd>
@@ -100,7 +100,7 @@ description: "html2ps – convert HTML to PostScript"
 <dd> Produce colour output for text and background, when specified. The default is black text on white background (mnemonic: coloUr ;-).</dd>
 <dt><code>-v --version </code></dt>
 <dd> Print information about the current version of html2ps.</dd>
-<dt><code>-W </code><i>string</i> &#8211;web <i>string</i></dt>
+<dt><code>-W </code><i>string</i> --web <i>string</i></dt>
 <dd> Process a web of documents by recursively retrieve and convert documents that are referenced with hyperlinks. When dealing with remote documents it will of course be necessary to impose restrictions, to avoid downloading the entire web&#8230; The value should be a string consisting of one of the letters &#8216;a&#8217;, &#8216;b&#8217;, &#8216;l&#8217;, &#8216;r&#8217;, or &#8216;s&#8217;, optionally combined with a combination of the letters &#8216;p&#8217;, &#8216;L&#8217;, and a positive integer:</dd></dl>
 <dl>
 <dl>
@@ -122,7 +122,7 @@ description: "html2ps – convert HTML to PostScript"
 <dd> A positive integer giving the number of recursive levels. The default is 4 (when the option is present).</dd></dl>
 </dl>
 <dl>
-<dt><code>-x </code><i>num</i> &#8211;duplex <i>num</i></dt>
+<dt><code>-x </code><i>num</i> --duplex <i>num</i></dt>
 <dd> Generate postscript code for single or double sided printing. No default, valid values are:</dd></dl>
 <dl>
 <dl>

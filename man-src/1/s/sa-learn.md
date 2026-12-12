@@ -11,7 +11,7 @@ description: "sa-learn – train SpamAssassin's Bayesian classifier"
 <p> sa-learn &#8211; train SpamAssassin&#8217;s Bayesian classifier </p>
 <h2>SYNOPSIS</h2>
 <p> <code>sa-learn</code> [options] [file]&#8230; </p>
-<p> <code>sa-learn</code> [options] &#8211;dump [ all | data | magic ] </p>
+<p> <code>sa-learn</code> [options] --dump [ all | data | magic ] </p>
 <p> Options: </p>
 <pre><code>
  --ham                 Learn messages as ham (non-spam)
@@ -94,7 +94,7 @@ description: "sa-learn – train SpamAssassin's Bayesian classifier"
 <p> WARNING: This is destructive and should be used with care.</p>
 <dt><code>--backup</code></dt>
 <dd> Performs a dump of the Bayes database in machine/human readable format. </dd>
-<p> The dump will include token and seen data. It is suitable for input back into the &#8211;restore command.</p>
+<p> The dump will include token and seen data. It is suitable for input back into the --restore command.</p>
 <dt><code>--restore</code>=<i>filename</i></dt>
 <dd> Performs a restore of the Bayes database defined by <i>filename</i>. </dd>
 <p> WARNING: This is a destructive operation, previous Bayes data will be wiped out.</p>
@@ -112,7 +112,7 @@ description: "sa-learn – train SpamAssassin's Bayesian classifier"
 <dt><code>-p</code> <i>prefs</i>, <code>--prefspath</code>=<i>prefs</i>, <code>--prefs-file</code>=<i>prefs</i></dt>
 <dd> Read user score preferences from <i>prefs</i> (usually <tt>&quot;$HOME/.spamassassin/user_prefs&quot;</tt>).</dd>
 <dt><code>--progress</code></dt>
-<dd> Prints a progress bar (to STDERR) showing the current progress. In the case where no valid terminal is found this option will behave very much like the &#8211;showdots option.</dd>
+<dd> Prints a progress bar (to STDERR) showing the current progress. In the case where no valid terminal is found this option will behave very much like the --showdots option.</dd>
 <dt><code>-D</code> [<i>area,&#8230;</i>], <code>--debug</code> [<i>area,&#8230;</i>]</dt>
 <dd> Produce debugging output. If no areas are listed, all debugging information is printed. Diagnostic output can also be enabled for each area individually; <i>area</i> is the area of the code to instrument. For example, to produce diagnostic output on bayes, learn, and dns, use: </dd>
 <pre>
@@ -125,8 +125,8 @@ description: "sa-learn – train SpamAssassin's Bayesian classifier"
 <p> Higher priority informational messages that are suitable for logging in normal circumstances are available with an area of &#8220;info&#8221;.</p>
 <dt><code>--no-sync</code></dt>
 <dd> Skip the slow synchronization step which normally takes place after changing database entries. If you plan to learn from many folders in a batch, or to learn many individual messages one-by-one, it is faster to use this switch and run <tt>&quot;sa-learn --sync&quot;</tt> once all the folders have been scanned. </dd>
-<p> Clarification: The state of <i>&#8211;no-sync</i> overrides the <i>bayes_learn_to_journal</i> configuration option. If not specified, sa-learn will learn to the database directly. If specified, sa-learn will learn to the journal file. </p>
-<p> Note: <i>&#8211;sync</i> and <i>&#8211;no-sync</i> can be specified on the same commandline, which is slightly confusing. In this case, the <i>&#8211;no-sync</i> option is ignored since there is no learn operation.</p>
+<p> Clarification: The state of <i>--no-sync</i> overrides the <i>bayes_learn_to_journal</i> configuration option. If not specified, sa-learn will learn to the database directly. If specified, sa-learn will learn to the journal file. </p>
+<p> Note: <i>--sync</i> and <i>--no-sync</i> can be specified on the same commandline, which is slightly confusing. In this case, the <i>--no-sync</i> option is ignored since there is no learn operation.</p>
 <dt><code>-L</code>, <code>--local</code></dt>
 <dd> Do not perform any network accesses while learning details about the mail messages. This will speed up the learning process, but may result in a slightly lower accuracy. </dd>
 <p> Note that this is currently ignored, as current versions of SpamAssassin will not perform network access while learning; but future versions may.</p>
@@ -137,17 +137,17 @@ description: "sa-learn – train SpamAssassin's Bayesian classifier"
 <p> There are now multiple backend storage modules available for storing user&#8217;s bayesian data. As such you might want to migrate from one backend to another. Here is a simple procedure for migrating from one backend to another. </p>
 <p> Note that if you have individual user databases you will have to perform a similar procedure for each one of them.</p>
 <dl>
-<dt>sa-learn &#8211;sync</dt>
+<dt>sa-learn --sync</dt>
 <dd> This will sync any outstanding journal entries</dd>
-<dt>sa-learn &#8211;backup &gt; backup.txt</dt>
+<dt>sa-learn --backup &gt; backup.txt</dt>
 <dd> This will save all your Bayes data to a plain text file.</dd>
-<dt>sa-learn &#8211;clear</dt>
+<dt>sa-learn --clear</dt>
 <dd> This is optional, but good to do to clear out the old database.</dd>
 <dt>Repeat!</dt>
 <dd> At this point, if you have multiple databases, you should perform the procedure above for each of them. (i.e. each user&#8217;s database needs to be backed up before continuing.)</dd>
 <dt>Switch backends</dt>
 <dd> Once you have backed up all databases you can update your configuration for the new database backend. This will involve at least the bayes_store_module config option and may involve some additional config options depending on what is required by the module. (For example, you may need to configure an SQL database.)</dd>
-<dt>sa-learn &#8211;restore backup.txt</dt>
+<dt>sa-learn --restore backup.txt</dt>
 <dd> Again, you need to do this for every database.</dd></dl>
 <p> If you are migrating to SQL you can make use of the -u &lt;username&gt; option in sa-learn to populate each user&#8217;s database. Otherwise, you must run sa-learn as the user who database you are restoring.</p>
 <h2>INTRODUCTION TO BAYESIAN FILTERING</h2>
@@ -230,7 +230,7 @@ description: "sa-learn – train SpamAssassin's Bayesian classifier"
 <p> Also, through the use of <tt>&quot;bayes_learn_to_journal&quot;</tt>, or when using the <tt>&quot;--no-sync&quot;</tt> option with sa-learn, the actual learning data will take be placed into the journal for later synchronization. This is typically useful for high-traffic sites to avoid the same contention as stated above.</dl>
 <h2>EXPIRATION</h2>
 <p> Since SpamAssassin can auto-learn messages, the Bayes database files could increase perpetually until they fill your disk. To control this, SpamAssassin performs journal synchronization and bayes expiration periodically when certain criteria (listed below) are met. </p>
-<p> SpamAssassin can sync the journal and expire the DB tokens either manually or opportunistically. A journal sync is due if <i>&#8211;sync</i> is passed to sa-learn (manual), or if the following is true (opportunistic):</p>
+<p> SpamAssassin can sync the journal and expire the DB tokens either manually or opportunistically. A journal sync is due if <i>--sync</i> is passed to sa-learn (manual), or if the following is true (opportunistic):</p>
 <dl>
 <dt>&#8211; bayes_journal_max_size does not equal 0 (means don&#8217;t sync)</dt>
 <dt>&#8211; the journal file exists</dt>
@@ -243,7 +243,7 @@ description: "sa-learn – train SpamAssassin's Bayesian classifier"
 <dl>
 <dt>&#8211; a journal sync has previously occurred, and at least 1 day has passed since that sync</dt>
 </dl>
-<p> Expiry is due if <i>&#8211;force-expire</i> is passed to sa-learn (manual), or if all of the following are true (opportunistic):</p>
+<p> Expiry is due if <i>--force-expire</i> is passed to sa-learn (manual), or if all of the following are true (opportunistic):</p>
 <dl>
 <dt>&#8211; the last expire was attempted at least 12hrs ago</dt>
 <dt>&#8211; bayes_auto_expire does not equal 0</dt>

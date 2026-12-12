@@ -45,7 +45,7 @@ description: "axfer – command-line sound recorder and player for sound devices
 <h3>A string to which arg[0] points</h3>
 <p> When args[0] in run time points to string ended with &#8216;aplay&#8217;, it has the same meaning of <i>playback</i> direction. When it points to string ended with &#8216;arecord&#8217;, it has the same meaning of <i>capture</i> direction. </p>
 <h3>Options acknowledged as list subcommand</h3>
-<p> Options of <i>-l</i> , <i>&#8211;list-devices</i> , <i>-L</i> , <i>&#8211;list-pcms</i> are acknowledged as <i>list</i> subcommand. Without them, the run time performs <i>transfer</i> subcommand. </p>
+<p> Options of <i>-l</i> , <i>--list-devices</i> , <i>-L</i> , <i>--list-pcms</i> are acknowledged as <i>list</i> subcommand. Without them, the run time performs <i>transfer</i> subcommand. </p>
 <h2>REPORTING BUGS</h2>
 <p> Report any bugs to mailing list of ALSA community &lt;alsa-devel [at] alsa-project.org&gt; where the development and maintenance is primarily done. Bug tracking service of alsa-utils repository on github.com is also available. </p>
 <h2>SEE ALSO</h2>

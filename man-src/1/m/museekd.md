@@ -10,14 +10,14 @@ description: "Museekd – C++ Daemon/Client for Soulseek"
 
 <p> <code>Museekd</code> &#8211; C++ Daemon/Client for Soulseek</p>
 <h2>SYNOPSIS</h2>
-<p> <code>museek</code> [-c &lt;<i>filename</i>&gt;] [&#8211;config &lt;<i>filename</i>&gt;] [-V] [&#8211;version] [-h] [&#8211;help]</p>
+<p> <code>museek</code> [-c &lt;<i>filename</i>&gt;] [--config &lt;<i>filename</i>&gt;] [-V] [--version] [-h] [--help]</p>
 <h2>DESCRIPTION</h2>
 <p> Museekd is a headless client (daemon) for the Soulseek P2P network and for Soulfind Servers. It is configured with musetup and can be controlled with variety of interfaces and GUIs, such as Museeq and Mucous. It handles any chatting, transferring files, searching, managing of users or browsing of shares requested by the various interfaces or GUIs. </p>
 <p> Before running, you will need a configure it with <i><a href="/docs/linux/man/1-musetup/">musetup</a></i>(1).</p>
 <h2>OPTIONS</h2>
 <p> Museekd accepts the following options:</p>
 <dl>
-<dt><code>-c &lt;</code><i>filename</i>&gt;, &#8211;config &lt;<i>filename</i>&gt;</dt>
+<dt><code>-c &lt;</code><i>filename</i>&gt;, --config &lt;<i>filename</i>&gt;</dt>
 <dd> Use a different config file.</dd>
 <dt><code>-V, --version</code></dt>
 <dd> Display Version and exit.</dd>
@@ -30,7 +30,7 @@ description: "Museekd – C++ Daemon/Client for Soulseek"
 <p> To run this program the standard way type: </p>
 <p> museekd </p>
 <p> Alternativly you use a different config file with: </p>
-<p> museekd &#8211;config config.xml</p>
+<p> museekd --config config.xml</p>
 <h2>FILES</h2>
 <dl>
 <dt>

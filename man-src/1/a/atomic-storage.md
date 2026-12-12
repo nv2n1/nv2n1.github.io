@@ -27,7 +27,7 @@ description: "atomic-storage – Manage container storage."
 <p> <code>--graph</code> Root of the docker runtime. If you are running docker at the default location (/var/lib/docker), you don&#8217;t need to pass this flag. However if you are running docker at a custom location. This flag must be set. </p>
 <p> <code>--dir</code> Directory in which to temporarily store the files (can be an existing directory, or the command will create one). If no directory is specified, /var/lib/atomic/migrate would be used as default. </p>
 <h2>Note:</h2>
-<p> Atomic &#8211;assumeyes option can be used </p>
+<p> Atomic --assumeyes option can be used </p>
 <p> [<code>-y|--assumeyes</code>]<br/>
 &nbsp;&nbsp;Delete image(s)&nbsp;without conformation from the user </p>
 <h2>import OPTIONS</h2>

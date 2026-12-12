@@ -46,7 +46,7 @@ description: "docker-service-create – Create a new service"
 <p> <code>--limit-pids</code>=0 <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>Limit maximum number of processes (default 0 = unlimited)</p>
 <p> <code>--log-driver</code>=&quot;&quot; <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>Logging driver for service</p>
 <p> <code>--log-opt</code>= <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>Logging driver options</p>
-<p> <code>--max-concurrent</code>= <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>Number of job tasks to run concurrently (default equal to &#8211;replicas)</p>
+<p> <code>--max-concurrent</code>= <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>Number of job tasks to run concurrently (default equal to --replicas)</p>
 <p> <code>--mode</code>=&quot;replicated&quot; <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>Service mode (replicated, global, replicated-job, or global-job)</p>
 <p> <code>--mount</code>= <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>Attach a filesystem mount to the service</p>
 <p> <code>--name</code>=&quot;&quot; <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>Service name</p>

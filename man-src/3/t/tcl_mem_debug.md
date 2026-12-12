@@ -11,7 +11,7 @@ description: "TCL_MEM_DEBUG – Compile-time flag to enable Tcl memory debugging
 <h2>Description</h2>
 <p>When Tcl is compiled with <code>TCL_MEM_DEBUG</code> defined, a powerful set of memory debugging aids is included in the compiled binary. This includes C and Tcl functions which can aid with debugging memory leaks, memory allocation overruns, and other memory related errors.</p>
 <h2>Enabling Memory Debugging</h2>
-<p>To enable memory debugging, Tcl should be recompiled from scratch with <code>TCL_MEM_DEBUG</code> defined (e.g. by passing the <i>&#8211;enable-symbols=mem</i> flag to the <i>configure</i> script when building). This will also compile in a non-stub version of <code>Tcl_InitMemory</code> to add the <code>memory</code> command to Tcl. </p>
+<p>To enable memory debugging, Tcl should be recompiled from scratch with <code>TCL_MEM_DEBUG</code> defined (e.g. by passing the <i>--enable-symbols=mem</i> flag to the <i>configure</i> script when building). This will also compile in a non-stub version of <code>Tcl_InitMemory</code> to add the <code>memory</code> command to Tcl. </p>
 <p> <code>TCL_MEM_DEBUG</code> must be either left defined for all modules or undefined for all modules that are going to be linked together. If they are not, link errors will occur, with either <code>Tcl_DbCkfree</code> and <code>Tcl_DbCkalloc</code> or <code>Tcl_Ckalloc</code> and <code>Tcl_Ckfree</code> being undefined. </p>
 <p> Once memory debugging support has been compiled into Tcl, the C functions <code>Tcl_ValidateAllMemory</code>, and <code>Tcl_DumpActiveMemory</code>, and the Tcl <code>memory</code> command can be used to validate and examine memory usage.</p>
 <h2>Guard Zones</h2>

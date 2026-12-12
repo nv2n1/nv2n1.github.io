@@ -15,7 +15,7 @@ description: "pilot-xfer – Backup, sync, and restore databases from a Palm han
 <p>&nbsp;<i>pilot-xfer</i>&nbsp;[<code>-p</code>&nbsp;&lt;<code>port</code>&gt;]&nbsp;[<code>-e</code>&nbsp;&lt;<i>file</i>&gt;]&nbsp;[<code>-b</code>]&nbsp;[<code>-u</code>]&nbsp;[<code>-s</code>]&nbsp;&lt;<i>directory</i>&gt; </p>
 <p> or </p>
 <p>&nbsp;<i>pilot-xfer</i>&nbsp;[<code>-p</code>&nbsp;&lt;<code>port</code>&gt;]&nbsp;[<code>-r</code>&nbsp;&lt;<code>directory</code>&gt;]&nbsp;[<code>-l</code>]&nbsp;[<code>-L</code>]&nbsp;[<code>-P</code>]&nbsp;[<code>-f</code>&nbsp;&lt;<code>dbname</code>&gt;]&nbsp;[<code>-d</code>&nbsp;&lt;<code>dbname</code>&gt;]&nbsp;[<code>-i</code>&nbsp;&lt;<code>dbname</code>&gt;]&nbsp;[<code>-m</code>&nbsp;&lt;<i>file</i>&gt;]&nbsp;&#8230; </p>
-<p> Use exactly one of -brsudfimlI; mix in -aexDPv, &#8211;rom and with-os. </p>
+<p> Use exactly one of -brsudfimlI; mix in -aexDPv, --rom and with-os. </p>
 <h2>DESCRIPTION</h2>
 <p> This is the swiss-army-knife of the entire pilot-link suite. </p>
 <p>&nbsp;<i>pilot-xfer</i>&nbsp;allows the user to install databases contained in the standard .prc&nbsp;(Palm Resource Database), .pdb&nbsp;(Palm Record Database), and .pqa&nbsp;(Palm Query Application)&nbsp;formats onto a Palm, retrieve databases from the Palm, list the databases contained in a Palm, backup or restore all of the databases at once as well as many other powerful operations performed on a Palm handheld device. </p>
@@ -44,7 +44,7 @@ description: "pilot-xfer – Backup, sync, and restore databases from a Palm han
    <code>-D</code>,
    <code>--vfsdir</code>=<i>dir</i>
 </pre>
-<p> Reads a list of databases from &lt;<i>file</i>&gt; and prevents <code>--backup</code>, <code>--sync</code>, or <code>--update</code> from operating on the listed database(s). A maximum of 100 databases can be excluded. Databases should be specified by name without the extension, as displayed with &#8211;list, in any order. </p>
+<p> Reads a list of databases from &lt;<i>file</i>&gt; and prevents <code>--backup</code>, <code>--sync</code>, or <code>--update</code> from operating on the listed database(s). A maximum of 100 databases can be excluded. Databases should be specified by name without the extension, as displayed with --list, in any order. </p>
 <pre>
    <code>-e</code>, --exclude=
    <i>&lt;</i><code>file</code>&gt;

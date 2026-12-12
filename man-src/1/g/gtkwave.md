@@ -50,7 +50,7 @@ description: "gtkwave – Visualization tool for VCD, LXT, LXT2, VZT, FST, and G
 <dt><code>-S</code>,<code>--script</code> &lt;<i>filename</i>&gt;</dt>
 <dd> Specify Tcl command script file for execution.</dd>
 <dt><code>-T</code>,<code>--tcl_init</code> &lt;<i>filename</i>&gt;</dt>
-<dd> Specify Tcl command script to be loaded on startup. Implies &#8211;wish command flag.</dd>
+<dd> Specify Tcl command script to be loaded on startup. Implies --wish command flag.</dd>
 <dt><code>-W</code>,<code>--wish</code></dt>
 <dd> Enable Tcl command line on stdio. All script commands can be typed in on stdin.</dd>
 <dt><code>-R</code>,<code>--repscript</code> &lt;<i>filename</i>&gt;</dt>
@@ -96,9 +96,9 @@ description: "gtkwave – Visualization tool for VCD, LXT, LXT2, VZT, FST, and G
 <dt>To run interactively using shared memory handle 0x00050003:</dt>
 <dd> gtkwave -I 00050003 dumpfile.gtkw</dd>
 <dt>To pick up a dumpfile automatically from a save file (e.g., when launching from an icon):</dt>
-<dd> gtkwave &#8211;save dumpfile.gtkw</dd>
+<dd> gtkwave --save dumpfile.gtkw</dd>
 <dt>To run from the app bundle gtkwave.app in OSX using /bin/sh:</dt>
-<dd> GTKWAVE_CHDIR=`pwd`;export GTKWAVE_CHDIR;open -n -W -a gtkwave &#8211;args &#8211;chdir dummy &#8211;dump des.vzt &#8211;save des.gtkw</dd>
+<dd> GTKWAVE_CHDIR=`pwd`;export GTKWAVE_CHDIR;open -n -W -a gtkwave --args --chdir dummy --dump des.vzt --save des.gtkw</dd>
 <dt>Alternatively, run the following Perl script gtkwave.app/Contents/Resources/bin/gtkwave to process command line arguments from OSX shell scripts.</dt>
 <dt>Note that to pass non-flag items which start with a dash, that it is required to specify &#8212; in order to turn off flag parsing. A second &#8212; will disable parsing of any following arguments such that they can be passed on to Tcl scripts and retrieved via gtkwave::getArgv.</dt>
 </dl>

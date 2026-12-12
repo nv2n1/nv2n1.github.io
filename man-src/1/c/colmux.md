@@ -26,7 +26,7 @@ description: "colmux – multiplex communications to multiple systems running co
 <dd> One can specify virtually any collectl command here, both in real-time or playback mode. Some switches may only be used during one mode or the other and colmux will usually let you know if you specify an invalid combination or an otherwise restricted switch. Only those directly affecting colmux are listed below: </dd>
 <p> <code>--from, --thru</code></p>
 <dl>
-<dd> Limit the timeframe for data being played back, noting you can include both the from and thru times with the &#8211;from switch if you separate then with a hyphen.</dd></dl>
+<dd> Limit the timeframe for data being played back, noting you can include both the from and thru times with the --from switch if you separate then with a hyphen.</dd></dl>
 <p> <code>-o time-format</code></p>
 <dl>
 <dd> This is a &quot;magic&quot; switch in that it not only tells collectl how to display dates/times (no other options are permitted using -o other than those from the set [dDTm]), it also tells colmux how to display dates/times too. </dd>
@@ -197,7 +197,7 @@ description: "colmux – multiplex communications to multiple systems running co
  <code>colmux -addr n[1-10,15] -command -sm -i2 -oT -cols 6,7 -coltot -colk</code> </p>
 <p> Display most active disks, based on KB written, on nodes n1, n4 and n5. </p>
 <p> <code>colmux -addr n1,n4,n5 -command -sD -column 6</code> </p>
-<p> Here is a cool trick. Collectl currently lets you look at top processes with the &#8211;top switch and even choose a sort column by name. However, if you want to change the column you need to exit, then rerun collectl with a different sort column name. But if you run it like this example, you get the power of colmux to dynamically change the sort columns with the arrow keys! You can also use this technique to have collectl dynamically sort any local multi-line data such as slabs or even detail data like CPU, Disk, Lustre and Networks too! Naturally this technique works just as well with playing back data as well. </p>
+<p> Here is a cool trick. Collectl currently lets you look at top processes with the --top switch and even choose a sort column by name. However, if you want to change the column you need to exit, then rerun collectl with a different sort column name. But if you run it like this example, you get the power of colmux to dynamically change the sort columns with the arrow keys! You can also use this technique to have collectl dynamically sort any local multi-line data such as slabs or even detail data like CPU, Disk, Lustre and Networks too! Naturally this technique works just as well with playing back data as well. </p>
 <p> <code>colmux -command -sZ -i:1</code> </p>
 <h2>RESTRICTIONS</h2>
 <p> colmux requires passwordless ssh between the node it is running on those it is monitoring. also be sure the port you are using for communications, the default is 2655, if open </p>

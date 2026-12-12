@@ -13,8 +13,8 @@ description: "vgextend – Add physical volumes to a volume group"
 <p>&nbsp;&nbsp;&nbsp;&nbsp;[&nbsp;<i>option_args</i>&nbsp;]</p>
 <h2>Description</h2>
 <p>vgextend adds one or more PVs to a VG. This increases the space available for LVs in the VG. </p>
-<p> Also, PVs that have gone missing and then returned, e.g. due to a transient device failure, can be added back to the VG without re-initializing them (see &#8211;restoremissing). </p>
-<p> If the specified PVs have not yet been initialized with pvcreate, vgextend will initialize them. In this case pvcreate options can be used, e.g. &#8211;labelsector, &#8211;metadatasize, &#8211;metadataignore, &#8211;pvmetadatacopies, &#8211;dataalignment, &#8211;dataalignmentoffset.</p>
+<p> Also, PVs that have gone missing and then returned, e.g. due to a transient device failure, can be added back to the VG without re-initializing them (see --restoremissing). </p>
+<p> If the specified PVs have not yet been initialized with pvcreate, vgextend will initialize them. In this case pvcreate options can be used, e.g. --labelsector, --metadatasize, --metadataignore, --pvmetadatacopies, --dataalignment, --dataalignmentoffset.</p>
 <h2>Usage</h2>
 <p><code>vgextend</code> <i>VG</i> <i>PV</i> &#8230; </p>
 <dl>
@@ -56,7 +56,7 @@ description: "vgextend – Add physical volumes to a volume group"
 <dt> <code>--config</code> <i>String</i></dt>
 <dd>Config settings for the command. These override lvm.conf settings. The String arg uses the same format as lvm.conf, or may use section/field syntax. See <code><a href="/docs/linux/man/5-lvm-conf/">lvm.conf</a></code>(5) for more information about config.</dd>
 <dt> <code>--dataalignment</code> <i>Size</i>[k|UNIT]</dt>
-<dd>Align the start of a PV data area with a multiple of this number. To see the location of the first Physical Extent (PE) of an existing PV, use pvs -o +pe_start. In addition, it may be shifted by an alignment offset, see &#8211;dataalignmentoffset. Also specify an appropriate PE size when creating a VG.</dd>
+<dd>Align the start of a PV data area with a multiple of this number. To see the location of the first Physical Extent (PE) of an existing PV, use pvs -o +pe_start. In addition, it may be shifted by an alignment offset, see --dataalignmentoffset. Also specify an appropriate PE size when creating a VG.</dd>
 <dt> <code>--dataalignmentoffset</code> <i>Size</i>[k|UNIT]</dt>
 <dd>Shift the start of the PV data area by this additional offset.</dd>
 <dt> <code>-d</code>|<code>--debug</code> &#8230;</dt>
@@ -82,11 +82,11 @@ description: "vgextend – Add physical volumes to a volume group"
 <dt> <code>--nolocking</code></dt>
 <dd>Disable locking.</dd>
 <dt> <code>--profile</code> <i>String</i></dt>
-<dd>An alias for &#8211;commandprofile or &#8211;metadataprofile, depending on the command.</dd>
+<dd>An alias for --commandprofile or --metadataprofile, depending on the command.</dd>
 <dt> <code>--pvmetadatacopies</code> <code>0</code>|<code>1</code>|<code>2</code></dt>
 <dd>The number of metadata areas to set aside on a PV for storing VG metadata. When 2, one copy of the VG metadata is stored at the front of the PV and a second copy is stored at the end. When 1, one copy of the VG metadata is stored at the front of the PV. When 0, no copies of the VG metadata are stored on the given PV. This may be useful in VGs containing many PVs (this places limitations on the ability to use vgsplit later.)</dd>
 <dt> <code>-q</code>|<code>--quiet</code> &#8230;</dt>
-<dd>Suppress output and log messages. Overrides &#8211;debug and &#8211;verbose. Repeat once to also suppress any prompts with answer &#8216;no&#8217;.</dd>
+<dd>Suppress output and log messages. Overrides --debug and --verbose. Repeat once to also suppress any prompts with answer &#8216;no&#8217;.</dd>
 <dt> <code>--reportformat</code> <code>basic</code>|<code>json</code></dt>
 <dd>Overrides current output format for reports which is defined globally by the report/output_format setting in lvm.conf. <code>basic</code> is the original format with columns and rows. If there is more than one report per command, each report is prefixed with the report name for identification. <code>json</code> produces report output in JSON format. See <code><a href="/docs/linux/man/7-lvmreport/">lvmreport</a></code>(7) for more information.</dd>
 <dt> <code>--restoremissing</code></dt>
@@ -100,7 +100,7 @@ description: "vgextend – Add physical volumes to a volume group"
 <dt> <code>-y</code>|<code>--yes</code></dt>
 <dd>Do not prompt for confirmation interactively but always assume the answer yes. Use with extreme caution. (For automatic no, see -qq.)</dd>
 <dt> <code>-Z</code>|<code>--zero</code> <code>y</code>|<code>n</code></dt>
-<dd>Controls if the first 4 sectors (2048 bytes) of the device are wiped. The default is to wipe these sectors unless either or both of &#8211;restorefile or &#8211;uuid are specified.</dd></dl>
+<dd>Controls if the first 4 sectors (2048 bytes) of the device are wiped. The default is to wipe these sectors unless either or both of --restorefile or --uuid are specified.</dd></dl>
 <h2>Variables</h2>
 <dl>
 <dt> <i>VG</i></dt>
@@ -110,7 +110,7 @@ description: "vgextend – Add physical volumes to a volume group"
 <dt> <i>String</i></dt>
 <dd>See the option description for information about the string content.</dd>
 <dt> <i>Size</i>[UNIT]</dt>
-<dd>Size is an input number that accepts an optional unit. Input units are always treated as base two values, regardless of capitalization, e.g. &#8216;k&#8217; and &#8216;K&#8217; both refer to 1024. The default input unit is specified by letter, followed by |UNIT. UNIT represents other possible input units: <code>bBsSkKmMgGtTpPeE</code>. b|B is bytes, s|S is sectors of 512 bytes, k|K is kilobytes, m|M is megabytes, g|G is gigabytes, t|T is terabytes, p|P is petabytes, e|E is exabytes. (This should not be confused with the output control &#8211;units, where capital letters mean multiple of 1000.)</dd></dl>
+<dd>Size is an input number that accepts an optional unit. Input units are always treated as base two values, regardless of capitalization, e.g. &#8216;k&#8217; and &#8216;K&#8217; both refer to 1024. The default input unit is specified by letter, followed by |UNIT. UNIT represents other possible input units: <code>bBsSkKmMgGtTpPeE</code>. b|B is bytes, s|S is sectors of 512 bytes, k|K is kilobytes, m|M is megabytes, g|G is gigabytes, t|T is terabytes, p|P is petabytes, e|E is exabytes. (This should not be confused with the output control --units, where capital letters mean multiple of 1000.)</dd></dl>
 <h2>Environment Variables</h2>
 <p>See <code><a href="/docs/linux/man/8-lvm/">lvm</a></code>(8) for information about environment variables used by lvm. For example, LVM_VG_NAME can generally be substituted for a required VG parameter.</p>
 <h2>Examples</h2>

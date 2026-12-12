@@ -12,11 +12,11 @@ description: "bt-network – a bluetooth network manager"
 <h2>SYNOPSIS</h2>
 <p> bt-network [OPTION&#8230;] </p>
 <p> Help Options:<br/>
-&nbsp;&nbsp;-h, &#8211;help </p>
+&nbsp;&nbsp;-h, --help </p>
 <p> Application Options:<br/>
-&nbsp;&nbsp;-a, &#8211;adapter=&lt;name|mac&gt;<br/>
-&nbsp;&nbsp;-c, &#8211;connect&nbsp;&lt;name|mac&gt;&nbsp;&lt;uuid&gt;<br/>
-&nbsp;&nbsp;-s, &#8211;server&nbsp;&lt;gn|panu|nap&gt;&nbsp;&lt;brige&gt;</p>
+&nbsp;&nbsp;-a, --adapter=&lt;name|mac&gt;<br/>
+&nbsp;&nbsp;-c, --connect&nbsp;&lt;name|mac&gt;&nbsp;&lt;uuid&gt;<br/>
+&nbsp;&nbsp;-s, --server&nbsp;&lt;gn|panu|nap&gt;&nbsp;&lt;brige&gt;</p>
 <h2>DESCRIPTION</h2>
 <p> This utility is used to manage network services (client/server). All servers will be automatically unregistered when the application terminates.</p>
 <h2>OPTIONS</h2>

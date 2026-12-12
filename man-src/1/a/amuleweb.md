@@ -10,10 +10,10 @@ description: "amuleweb – aMule web server"
 
 <p> amuleweb &#8211; aMule web server </p>
 <h2>SYNOPSIS</h2>
-<p> [<code>-h</code> <i>&lt;host&gt;</i>] [<code>-p</code> <i>&lt;port&gt;</i>] [<code>-P</code> <i>&lt;password&gt;</i>] [<code>-f</code> <i>&lt;path&gt;</i>] _untranslated<code>[</code>-q<code>]</code> _untranslated<code>[</code>-v<code>]</code> [<code>-l</code> <i>&lt;lang&gt;</i>] _untranslated<code>[</code>-w<code>]</code> [<code>-t</code> <i>&lt;name&gt;</i>] [<code>-s</code> <i>&lt;port&gt;</i>] _untranslated<code>[</code>-u<code>]</code> [<code>-U</code> <i>&lt;port&gt;</i>] _untranslated<code>[</code>-z<code>]</code> _untranslated<code>[</code>-Z<code>]</code> [<code>-A</code> <i>&lt;password&gt;</i>] [<code>-G</code> <i>&lt;password&gt;</i>] _untranslated<code>[</code>-a|-d<code>]</code> _untranslated<code>[</code>-L<code>]</code> _untranslated<code>[</code>&#8211;no-php<code>]</code> _untranslated<code>[</code>-N<code>]</code> </p>
+<p> [<code>-h</code> <i>&lt;host&gt;</i>] [<code>-p</code> <i>&lt;port&gt;</i>] [<code>-P</code> <i>&lt;password&gt;</i>] [<code>-f</code> <i>&lt;path&gt;</i>] _untranslated<code>[</code>-q<code>]</code> _untranslated<code>[</code>-v<code>]</code> [<code>-l</code> <i>&lt;lang&gt;</i>] _untranslated<code>[</code>-w<code>]</code> [<code>-t</code> <i>&lt;name&gt;</i>] [<code>-s</code> <i>&lt;port&gt;</i>] _untranslated<code>[</code>-u<code>]</code> [<code>-U</code> <i>&lt;port&gt;</i>] _untranslated<code>[</code>-z<code>]</code> _untranslated<code>[</code>-Z<code>]</code> [<code>-A</code> <i>&lt;password&gt;</i>] [<code>-G</code> <i>&lt;password&gt;</i>] _untranslated<code>[</code>-a|-d<code>]</code> _untranslated<code>[</code>-L<code>]</code> _untranslated<code>[</code>--no-php<code>]</code> _untranslated<code>[</code>-N<code>]</code> </p>
 <p> [<code>--create-config-from</code>=<i>&lt;path&gt;</i>] </p>
-<p> _untranslated<code>[</code>&#8211;help<code>]</code> </p>
-<p> _untranslated<code>[</code>&#8211;version<code>]</code> </p>
+<p> _untranslated<code>[</code>--help<code>]</code> </p>
+<p> _untranslated<code>[</code>--version<code>]</code> </p>
 <p> [<code>--amule-config-file</code>=<i>&lt;path&gt;</i>] </p>
 <h2>DESCRIPTION</h2>
 <p> <code>amuleweb</code> manages your access to amule through a web browser. You can start amuleweb together with <code><a href="/docs/linux/man/1-amule/">amule</a></code>(1), or separately, any time later. Options can be specified via command-line or via config-file. Command-line options take precedence over config-file options.</p>
@@ -72,7 +72,7 @@ description: "amuleweb – aMule web server"
 <p> In addition to the format above, you can also specify full language names in English &#8211; so <code>-l german</code> is also valid and is equal to <code>-l de_DE</code>. </p>
 <p> When no locale is defined, either on command-line or in config file, system default language will be used.</p>
 <h2>SKIN SUPPORT</h2>
-<p> <code>amuleweb</code> is capable of displaying information in different skins. These skins are called templates, and you can make amuleweb load a specific template via the <code>-t</code> command line option. Templates are searched in two places: first in <i>~/.aMule/webserver/</i> and then in <i>/usr/share/amule/webserver/</i> if you installed with &#8211;prefix=/usr. </p>
+<p> <code>amuleweb</code> is capable of displaying information in different skins. These skins are called templates, and you can make amuleweb load a specific template via the <code>-t</code> command line option. Templates are searched in two places: first in <i>~/.aMule/webserver/</i> and then in <i>/usr/share/amule/webserver/</i> if you installed with --prefix=/usr. </p>
 <p> Each template must be in a subdirectory of the template name, and this directory must contain all files the template needs.</p>
 <h2>FILES</h2>
 <p> ~/.aMule/remote.conf<br/>

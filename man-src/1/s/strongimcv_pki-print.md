@@ -7,7 +7,7 @@ url: "/docs/linux/man/1-strongimcv_pki-print/"
 description: "pki –print – Print a credential (key, certificate etc.) in human readable form"
 ---
 
-<p>pki &#8211;print &#8211; Print a credential (key, certificate etc.) in human readable form</p>
+<p>pki --print &#8211; Print a credential (key, certificate etc.) in human readable form</p>
 <h2>Synopsis</h2>
 <p>[ <code>--in </code><i>file</i> ] [ <code>--type </code><i>type</i> ] [ <code>--debug </code><i>level</i> ] <code>--options~</code><i>file</i> <code>-h</code> | <code>--help</code></p>
 <h2>Description</h2>

@@ -134,19 +134,19 @@ Container CPU share Flag
 {<br/>
     C0<br/>
 }<br/>
-100 % &#8211;cpu &#8211; shares 1024 33 %<br/>
+100 % --cpu &#8211; shares 1024 33 %<br/>
 {<br/>
     C1<br/>
 }<br/>
-50 % &#8211;cpu &#8211; shares 512 16.5 %<br/>
+50 % --cpu &#8211; shares 512 16.5 %<br/>
 {<br/>
     C2<br/>
 }<br/>
-50 % &#8211;cpu &#8211; shares 512 16.5 %<br/>
+50 % --cpu &#8211; shares 512 16.5 %<br/>
 {<br/>
     C4<br/>
 }<br/>
-100 % &#8211;cpu &#8211; shares 1024 33 %
+100 % --cpu &#8211; shares 1024 33 %
 </dd></dl>
 <p> On a multi-core system, the shares of CPU time are distributed across the CPU<br/>
 &nbsp;&nbsp;cores. Even if a container is limited to less than 100%&nbsp;of CPU time, it can<br/>
@@ -185,7 +185,7 @@ PID container CPU CPU share 100
 <p> <code>--cpuset-mems</code> <i>CPUSET-MEMS</i><br/>
 &nbsp;&nbsp;Memory nodes&nbsp;(MEMs)&nbsp;in which to allow execution&nbsp;(0-3, 0,1). Only effective on<br/>
 &nbsp;&nbsp;NUMA systems. </p>
-<p> For example, if you have four memory nodes on your system (0-3), use &#8211;cpuset-mems 0,1 to ensure the processes in your Docker container only use memory from the first two memory nodes. </p>
+<p> For example, if you have four memory nodes on your system (0-3), use --cpuset-mems 0,1 to ensure the processes in your Docker container only use memory from the first two memory nodes. </p>
 <p> <code>--cgroup-parent</code> <i>CGROUP-PARENT</i><br/>
 &nbsp;&nbsp;Path to cgroups under which the container&#8217;s cgroup are created. </p>
 <p> If the path is not absolute, the path is considered relative to the cgroups path of the init process. Cgroups are created if they do not already exist. </p>
@@ -203,7 +203,7 @@ PID container CPU CPU share 100
 docker build .
 </pre>
 </dd></dl>
-<p> During the build process Docker creates intermediate images. In order to keep them, you must explicitly set &#8211;rm false. </p>
+<p> During the build process Docker creates intermediate images. In order to keep them, you must explicitly set --rm false. </p>
 <dl>
 <dd>
 <pre>
@@ -271,18 +271,18 @@ docker build -f dev/Dockerfile <a rel="nofollow" href="https://10.10.10.1/docker
 </pre>
 </dd></dl>
 <p> Note: supported compression formats are &#8216;xz&#8217;, &#8216;bzip2&#8217;, &#8216;gzip&#8217; and &#8216;identity&#8217; (no compression). </p>
-<h2>Specify isolation technology for container (&#8211;isolation)</h2>
-<p> This option is useful in situations where you are running Docker containers on Windows. The &#8211;isolation &lt;value&gt; option sets a container&#8217;s isolation technology. On Linux, the only supported is the default option which uses Linux namespaces. On Microsoft Windows, you can specify these values: </p>
+<h2>Specify isolation technology for container (--isolation)</h2>
+<p> This option is useful in situations where you are running Docker containers on Windows. The --isolation &lt;value&gt; option sets a container&#8217;s isolation technology. On Linux, the only supported is the default option which uses Linux namespaces. On Microsoft Windows, you can specify these values: </p>
 <dl>
 <dl>
 <dt>&bull;</dt>
-<dd> default: Use the value specified by the Docker daemon&#8217;s &#8211;exec-opt . If the daemon does not specify an isolation technology, Microsoft Windows uses process as its default value.</dd>
+<dd> default: Use the value specified by the Docker daemon&#8217;s --exec-opt . If the daemon does not specify an isolation technology, Microsoft Windows uses process as its default value.</dd>
 <dt>&bull;</dt>
 <dd> process: Namespace isolation only.</dd>
 <dt>&bull;</dt>
 <dd> hyperv: Hyper-V hypervisor partition-based isolation. </dd>
 </dl>
 </dl>
-<p> Specifying the &#8211;isolation flag without a value is the same as setting &#8211;isolation &quot;default&quot;. </p>
+<p> Specifying the --isolation flag without a value is the same as setting --isolation &quot;default&quot;. </p>
 <h2>HISTORY</h2>
 <p> March 2014, Originally compiled by William Henry (whenry at redhat dot com) based on docker.com source material and internal work. June 2014, updated by Sven Dowideit SvenDowideit [at] home.org.au &lt;mailto:SvenDowideit [at] home.org.au&gt; June 2015, updated by Sally O&#8217;Malley somalley [at] redhat.com &lt;mailto:somalley [at] redhat.com&gt; August 2020, Updated by Des Preston despreston [at] gmail.com &lt;mailto:despreston [at] gmail.com&gt; </p>

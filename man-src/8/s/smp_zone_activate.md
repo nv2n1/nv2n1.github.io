@@ -9,9 +9,9 @@ description: "smp_zone_activate – invoke ZONE ACTIVATE SMP function"
 
 <p>smp_zone_activate &#8211; invoke ZONE ACTIVATE SMP function</p>
 <h2>Synopsis</h2>
-<p><code>smp_zone_activate</code> [<i>&#8211;expected=EX</i>] [<i>&#8211;help</i>] [<i>&#8211;hex</i>] [<i>&#8211;interface=PARAMS</i>] [<i>&#8211;raw</i>] [<i>&#8211;sa=SAS_ADDR</i>] [<i>&#8211;verbose</i>] [<i>&#8211;version</i>] <i>SMP_DEVICE[,N]</i></p>
+<p><code>smp_zone_activate</code> [<i>--expected=EX</i>] [<i>--help</i>] [<i>--hex</i>] [<i>--interface=PARAMS</i>] [<i>--raw</i>] [<i>--sa=SAS_ADDR</i>] [<i>--verbose</i>] [<i>--version</i>] <i>SMP_DEVICE[,N]</i></p>
 <h2>Description</h2>
-<p>Sends a SAS Serial Management Protocol (SMP) ZONE ACTIVATE function request to an SMP target. The SMP target is identified by the <i>SMP_DEVICE</i> and the <i>&#8211;sa=SAS_ADDR</i>. Depending on the interface, the <i>SAS_ADDR</i> may be deduced from the <i>SMP_DEVICE</i>. The mpt interface uses <i>SMP_DEVICE</i> to identify a HBA (an SMP initiator) and needs the additional <i>,N</i> to differentiate between HBAs if there are multiple present. </p>
+<p>Sends a SAS Serial Management Protocol (SMP) ZONE ACTIVATE function request to an SMP target. The SMP target is identified by the <i>SMP_DEVICE</i> and the <i>--sa=SAS_ADDR</i>. Depending on the interface, the <i>SAS_ADDR</i> may be deduced from the <i>SMP_DEVICE</i>. The mpt interface uses <i>SMP_DEVICE</i> to identify a HBA (an SMP initiator) and needs the additional <i>,N</i> to differentiate between HBAs if there are multiple present. </p>
 <p> This function, if successful, will cause various zoning related shadow values (e.g. zone permission table and zone phy information) to be copied to the corresponding current values. If the saving to &quot;saved&quot; values option has been selected then the various zoning related shadow values will also be copied to the corresponding saved values.</p>
 <h2>Options</h2>
 <p>Mandatory arguments to long options are mandatory for short options as well.</p>

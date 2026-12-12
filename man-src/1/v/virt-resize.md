@@ -64,7 +64,7 @@ virt - resize[--resize / dev / sdaN = [+ / -]&lt;size&gt;[%]]
 </pre>
 <dt>3. Look at current sizing</dt>
 <dd> Use <i><a href="/docs/linux/man/1-virt-filesystems/">virt-filesystems</a></i>(1) to display the current partitions and sizes: </dd>
-<p>#virt &#8211; filesystems&#8211; long &#8211;parts&#8211; blkdevs &#8211; h &#8211; a / dev / vg / lv_guest<br/>
+<p>#virt &#8211; filesystems&#8211; long --parts&#8211; blkdevs &#8211; h &#8211; a / dev / vg / lv_guest<br/>
 Name Type Size Parent / dev / sda1 partition 101M / dev / sda / dev / sda2 partition 7.9G / dev / sda / dev / sda device 8.0G &#8211;</p>
 <p> (This example is a virtual machine with an 8 GB disk which we would like to expand up to 10 GB).</p>
 <dt>4. Create output disk</dt>
@@ -90,12 +90,12 @@ Name Type Size Parent / dev / sda1 partition 101M / dev / sda / dev / sda2 parti
 </pre>
 <p> This command just copies disk image <tt>&quot;indisk&quot;</tt> to disk image <tt>&quot;outdisk&quot;</tt> <i>without</i> resizing or changing any existing partitions. If <tt>&quot;outdisk&quot;</tt> is larger, then an extra, empty partition is created at the end of the disk covering the extra space. If <tt>&quot;outdisk&quot;</tt> is smaller, then it will give an error. </p>
 <p> More realistically you&#8217;d want to expand existing partitions in the disk image by passing extra options (for the full list see the &#8220;OPTIONS&#8221; section below). </p>
-<p> &#8220;&#8211;expand&#8221; is the most useful option. It expands the named partition within the disk to fill any extra space: </p>
+<p> &#8220;--expand&#8221; is the most useful option. It expands the named partition within the disk to fill any extra space: </p>
 <pre>
  # virt-resize --expand /dev/sda2 indisk outdisk
 </pre>
 <p> (In this case, an extra partition is <i>not</i> created at the end of the disk, because there will be no unused space). </p>
-<p> &#8220;&#8211;resize&#8221; is the other commonly used option. The following would increase the size of /dev/sda1 by 200M, and expand /dev/sda2 to fill the rest of the available space: </p>
+<p> &#8220;--resize&#8221; is the other commonly used option. The following would increase the size of /dev/sda1 by 200M, and expand /dev/sda2 to fill the rest of the available space: </p>
 <pre>
  # virt-resize --resize /dev/sda1=+200M --expand /dev/sda2 \
      indisk outdisk
@@ -126,7 +126,7 @@ Name Type Size Parent / dev / sda1 partition 101M / dev / sda / dev / sda2 parti
 <p> Firstly virt-resize will not attempt to shrink any partition content (PVs, filesystems). The user has to shrink content before passing the disk image to virt-resize, and virt-resize will check that the content has been shrunk properly. </p>
 <p> (Shrinking can also be done offline using <i><a href="/docs/linux/man/1-guestfish/">guestfish</a></i>(1)) </p>
 <p> After shrinking PVs and filesystems, shut down the guest, and proceed with steps 3 and 4 above to allocate a new disk image. </p>
-<p> Then run virt-resize with any of the <i>&#8211;shrink</i> and/or <i>&#8211;resize</i> options.</p>
+<p> Then run virt-resize with any of the <i>--shrink</i> and/or <i>--resize</i> options.</p>
 <h3>IGNORING OR DELETING PARTITIONS</h3>
 <p> virt-resize also gives a convenient way to ignore or delete partitions when copying from the input disk to the output disk. Ignoring a partition speeds up the copy where you don&#8217;t care about the existing contents of a partition. Deleting a partition removes it completely, but note that it also renumbers any partitions after the one which is deleted, which can leave some guests unbootable.</p>
 <h3>QCOW2 AND NON-SPARSE RAW FORMATS</h3>
@@ -153,22 +153,22 @@ Name Type Size Parent / dev / sda1 partition 101M / dev / sda / dev / sda2 parti
 <dt><code>--align-first auto</code></dt>
 <dt><code>--align-first never</code></dt>
 <dt><code>--align-first always</code></dt>
-<dd> Align the first partition for improved performance (see also the <i>&#8211;alignment</i> option). </dd>
-<p> The default is <i>&#8211;align-first auto</i> which only aligns the first partition if it is safe to do so. That is, only when we know how to fix the bootloader automatically, and at the moment that can only be done for Windows guests. </p>
-<p> <i>&#8211;align-first never</i> means we never move the first partition. This is the safest option. Try this if the guest does not boot after resizing. </p>
-<p> <i>&#8211;align-first always</i> means we always align the first partition (if it needs to be aligned). For some guests this will break the bootloader, making the guest unbootable.</p>
+<dd> Align the first partition for improved performance (see also the <i>--alignment</i> option). </dd>
+<p> The default is <i>--align-first auto</i> which only aligns the first partition if it is safe to do so. That is, only when we know how to fix the bootloader automatically, and at the moment that can only be done for Windows guests. </p>
+<p> <i>--align-first never</i> means we never move the first partition. This is the safest option. Try this if the guest does not boot after resizing. </p>
+<p> <i>--align-first always</i> means we always align the first partition (if it needs to be aligned). For some guests this will break the bootloader, making the guest unbootable.</p>
 <dt><code>--alignment N</code></dt>
 <dd> Set the alignment of partitions to <tt>&quot;N&quot;</tt> sectors. The default in virt-resize &lt; 1.13.19 was 64 sectors, and after that is 128 sectors. </dd>
 <p> Assuming 512 byte sector size inside the guest, here are some suitable values for this:</p>
 <dl>
 <dl>
-<dt><i>&#8211;alignment 1</i> (512 bytes)</dt>
+<dt><i>--alignment 1</i> (512 bytes)</dt>
 <dd> The partitions would be packed together as closely as possible, but would be completely unaligned. In some cases this can cause very poor performance. See <i><a href="/docs/linux/man/1-virt-alignment-scan/">virt-alignment-scan</a></i>(1) for further details.</dd>
-<dt><i>&#8211;alignment 8</i> (4K)</dt>
+<dt><i>--alignment 8</i> (4K)</dt>
 <dd> This would be the minimum acceptable alignment for reasonable performance on modern hosts.</dd>
-<dt><i>&#8211;alignment 128</i> (64K)</dt>
+<dt><i>--alignment 128</i> (64K)</dt>
 <dd> This alignment provides good performance when the host is using high end network storage.</dd>
-<dt><i>&#8211;alignment 2048</i> (1M)</dt>
+<dt><i>--alignment 2048</i> (1M)</dt>
 <dd> This is the standard alignment used by all newly installed guests since around 2008.</dd></dl>
 </dl>
 <dl>
@@ -198,7 +198,7 @@ Name Type Size Parent / dev / sda1 partition 101M / dev / sda / dev / sda2 parti
 <dd> NTFS filesystems, if libguestfs was compiled with support for NTFS. </dd>
 <p> The filesystem must have been shut down consistently last time it was used. Additionally, <i><a href="/docs/linux/man/8-ntfsresize/">ntfsresize</a></i>(8) marks the resized filesystem as requiring a consistency check, so at the first boot after resizing Windows will check the disk.</p>
 <dt>&bull;</dt>
-<dd> LVM PVs (physical volumes). virt-resize does not usually resize anything inside the PV, but see the <i>&#8211;LV-expand</i> option. The user could also resize LVs as desired after boot.</dd>
+<dd> LVM PVs (physical volumes). virt-resize does not usually resize anything inside the PV, but see the <i>--LV-expand</i> option. The user could also resize LVs as desired after boot.</dd>
 <dt>&bull;</dt>
 <dd> Btrfs filesystems, if libguestfs was compiled with support for btrfs.</dd>
 <dt>&bull;</dt>
@@ -206,7 +206,7 @@ Name Type Size Parent / dev / sda1 partition 101M / dev / sda / dev / sda2 parti
 </dl>
 <dl>
 <dd>
-<p> Note that you cannot use <i>&#8211;expand</i> and <i>&#8211;shrink</i> together.</dd></dl>
+<p> Note that you cannot use <i>--expand</i> and <i>--shrink</i> together.</dd></dl>
 <dt><code>--format</code> raw</dt>
 <dd> Specify the format of the input disk image. If this flag is not given then it is auto-detected from the image itself. </dd>
 <p> If working with untrusted raw-format guest disk images, you should ensure the format is always specified. </p>
@@ -221,7 +221,7 @@ Name Type Size Parent / dev / sda1 partition 101M / dev / sda / dev / sda2 parti
    --expand /dev/sda2 --LV-expand /dev/vg_guest/lv_root
 </pre>
 <p> This would first expand the partition (and PV), and then expand the root device to fill the extra space in the PV. </p>
-<p> The contents of the LV are also resized if virt-resize knows how to do that. You can stop virt-resize from trying to expand the content by using the option <i>&#8211;no-expand-content</i>. </p>
+<p> The contents of the LV are also resized if virt-resize knows how to do that. You can stop virt-resize from trying to expand the content by using the option <i>--no-expand-content</i>. </p>
 <p> Use <i><a href="/docs/linux/man/1-virt-filesystems/">virt-filesystems</a></i>(1) to list the filesystems in the guest. </p>
 <p> You can give this option multiple times, <i>but</i> it doesn&#8217;t make sense to do this unless the logical volumes you specify are all in different volume groups.</p>
 <dt><code>--machine-readable</code></dt>
@@ -236,12 +236,12 @@ Name Type Size Parent / dev / sda1 partition 101M / dev / sda / dev / sda2 parti
 <dd> By default, virt-resize creates an extra partition if there is any extra, unused space after all resizing has happened. Use this option to prevent the extra partition from being created. If you do this then the extra space will be inaccessible until you run fdisk, parted, or some other partitioning tool in the guest. </dd>
 <p> Note that if the surplus space is smaller than 10 MB, no extra partition will be created.</p>
 <dt><code>--no-expand-content</code></dt>
-<dd> By default, virt-resize will try to expand the direct contents of partitions, if it knows how (see <i>&#8211;expand</i> option above). </dd>
-<p> If you give the <i>&#8211;no-expand-content</i> option then virt-resize will not attempt this.</p>
+<dd> By default, virt-resize will try to expand the direct contents of partitions, if it knows how (see <i>--expand</i> option above). </dd>
+<p> If you give the <i>--no-expand-content</i> option then virt-resize will not attempt this.</p>
 <dt><code>--no-sparse</code></dt>
 <dd> Turn off sparse copying. See &#8220;SPARSE COPYING&#8221; below.</dd>
 <dt><code>--ntfsresize-force</code></dt>
-<dd> Pass the <i>&#8211;force</i> option to <i><a href="/docs/linux/man/8-ntfsresize/">ntfsresize</a></i>(8), allowing resizing even if the NTFS disk is marked as needing a consistency check. You have to use this option if you want to resize a Windows guest multiple times without booting into Windows between each resize.</dd>
+<dd> Pass the <i>--force</i> option to <i><a href="/docs/linux/man/8-ntfsresize/">ntfsresize</a></i>(8), allowing resizing even if the NTFS disk is marked as needing a consistency check. You have to use this option if you want to resize a Windows guest multiple times without booting into Windows between each resize.</dd>
 <dt><code>--output-format</code> raw</dt>
 <dd> Specify the format of the output disk image. If this flag is not given then it is auto-detected from the image itself. </dd>
 <p> If working with untrusted raw-format guest disk images, you should ensure the format is always specified. </p>
@@ -252,26 +252,26 @@ Name Type Size Parent / dev / sda1 partition 101M / dev / sda / dev / sda2 parti
 <dt><code>--resize part=size</code></dt>
 <dd> Resize the named partition (expanding or shrinking it) so that it has the given size. </dd>
 <p> <tt>&quot;size&quot;</tt> can be expressed as an absolute number followed by b/K/M/G to mean bytes, Kilobytes, Megabytes, or Gigabytes; or as a percentage of the current size; or as a relative number or percentage. For example: </p>
-<p>&#8211;resize / dev / sda2 = 10G &#8211;resize / dev / sda4 = 90 %<br/>
-                                                    &#8211;resize / dev / sda2 = +1G &#8211;resize / dev / sda2 = -200M &#8211;resize / dev / sda1 = +128K &#8211;resize / dev / sda1 = +10 %<br/>
-                                                                                                                                                                    &#8211;resize / dev / sda1 = -10 %</p>
-<p> You can increase the size of any partition. Virt-resize will expand the direct content of the partition if it knows how (see <i>&#8211;expand</i> above). </p>
-<p> You can only <i>decrease</i> the size of partitions that contain filesystems or PVs which have already been shrunk. Virt-resize will check this has been done before proceeding, or else will print an error (see also <i>&#8211;resize-force</i>). </p>
+<p>--resize / dev / sda2 = 10G --resize / dev / sda4 = 90 %<br/>
+                                                    --resize / dev / sda2 = +1G --resize / dev / sda2 = -200M --resize / dev / sda1 = +128K --resize / dev / sda1 = +10 %<br/>
+                                                                                                                                                                    --resize / dev / sda1 = -10 %</p>
+<p> You can increase the size of any partition. Virt-resize will expand the direct content of the partition if it knows how (see <i>--expand</i> above). </p>
+<p> You can only <i>decrease</i> the size of partitions that contain filesystems or PVs which have already been shrunk. Virt-resize will check this has been done before proceeding, or else will print an error (see also <i>--resize-force</i>). </p>
 <p> You can give this option multiple times.</p>
 <dt><code>--resize-force part=size</code></dt>
-<dd> This is the same as <i>&#8211;resize</i> except that it will let you decrease the size of any partition. Generally this means you will lose any data which was at the end of the partition you shrink, but you may not care about that (eg. if shrinking an unused partition, or if you can easily recreate it such as a swap partition). </dd>
-<p> See also the <i>&#8211;ignore</i> option.</p>
+<dd> This is the same as <i>--resize</i> except that it will let you decrease the size of any partition. Generally this means you will lose any data which was at the end of the partition you shrink, but you may not care about that (eg. if shrinking an unused partition, or if you can easily recreate it such as a swap partition). </dd>
+<p> See also the <i>--ignore</i> option.</p>
 <dt><code>--shrink part</code></dt>
 <dd> Shrink the named partition until the overall disk image fits in the destination. The named partition <code>must</code> contain a filesystem or PV which has already been shrunk using another tool (eg. <i><a href="/docs/linux/man/1-guestfish/">guestfish</a></i>(1) or other online tools). Virt-resize will check this and give an error if it has not been done. </dd>
 <p> The amount by which the overall disk must be shrunk (after carrying out all other operations requested by the user) is called the &#8220;deficit&#8221;. For example, a straight copy (assume no other operations) from a 5GB disk image to a 4GB disk image results in a 1GB deficit. In this case, virt-resize would give an error unless the user specified a partition to shrink and that partition had more than a gigabyte of free space. </p>
-<p> Note that you cannot use <i>&#8211;expand</i> and <i>&#8211;shrink</i> together.</p>
+<p> Note that you cannot use <i>--expand</i> and <i>--shrink</i> together.</p>
 <dt><code>--unknown-filesystems ignore</code></dt>
 <dt><code>--unknown-filesystems warn</code></dt>
 <dt><code>--unknown-filesystems error</code></dt>
 <dd> Configure the behaviour of virt-resize when asking to expand a filesystem, and neither libguestfs has the support it, nor virt-resize knows how to expand the content of the filesystem. </dd>
-<p> <i>&#8211;unknown-filesystems ignore</i> will cause virt-resize to silently ignore such filesystems, and nothing is printed about them. </p>
-<p> <i>&#8211;unknown-filesystems warn</i> (the default behaviour) will cause virt-resize to warn for each of the filesystem that cannot be expanded, but still continuing to resize the disk. </p>
-<p> <i>&#8211;unknown-filesystems error</i> will cause virt-resize to error out at the first filesystem that cannot be expanded. </p>
+<p> <i>--unknown-filesystems ignore</i> will cause virt-resize to silently ignore such filesystems, and nothing is printed about them. </p>
+<p> <i>--unknown-filesystems warn</i> (the default behaviour) will cause virt-resize to warn for each of the filesystem that cannot be expanded, but still continuing to resize the disk. </p>
+<p> <i>--unknown-filesystems error</i> will cause virt-resize to error out at the first filesystem that cannot be expanded. </p>
 <p> See also &#8220;unknown/unavailable method for expanding the TYPE filesystem on DEVICE/LV&#8221;.</p>
 <dt><code>-v</code></dt>
 <dt><code>--verbose</code></dt>
@@ -282,7 +282,7 @@ Name Type Size Parent / dev / sda1 partition 101M / dev / sda / dev / sda2 parti
 <dt><code>-x</code></dt>
 <dd> Enable tracing of libguestfs API calls.</dd></dl>
 <h2>MACHINE READABLE OUTPUT</h2>
-<p> The <i>&#8211;machine-readable</i> option can be used to make the output more machine friendly, which is useful when calling virt-resize from other programs, GUIs etc. </p>
+<p> The <i>--machine-readable</i> option can be used to make the output more machine friendly, which is useful when calling virt-resize from other programs, GUIs etc. </p>
 <p> There are two ways to use this option. </p>
 <p> Firstly use the option on its own to query the capabilities of the virt-resize binary. Typical output looks like this: </p>
 <pre>
@@ -306,10 +306,10 @@ Name Type Size Parent / dev / sda1 partition 101M / dev / sda / dev / sda2 parti
 <dd> The calling program should treat messages sent to stdout (except for progress bar messages) as status messages. They can be logged and/or displayed to the user.</dd>
 <dt>3.</dt>
 <dd> The calling program should treat messages sent to stderr as error messages. In addition, virt-resize exits with a non-zero status code if there was a fatal error.</dd></dl>
-<p> Versions of the program prior to 1.13.9 did not support the <i>&#8211;machine-readable</i> option and will return an error.</p>
+<p> Versions of the program prior to 1.13.9 did not support the <i>--machine-readable</i> option and will return an error.</p>
 <h2>NOTES</h2>
 <h3>Partition 1 does not end on cylinder boundary.</h3>
-<p> Virt-resize aligns partitions to multiples of 128 sectors (see the <i>&#8211;alignment</i> parameter). Usually this means the partitions will not be aligned to the ancient CHS geometry. However CHS geometry is meaningless for disks manufactured since the early 1990s, and doubly so for virtual hard drives. Alignment of partitions to cylinders is not required by any modern operating system.</p>
+<p> Virt-resize aligns partitions to multiples of 128 sectors (see the <i>--alignment</i> parameter). Usually this means the partitions will not be aligned to the ancient CHS geometry. However CHS geometry is meaningless for disks manufactured since the early 1990s, and doubly so for virtual hard drives. Alignment of partitions to cylinders is not required by any modern operating system.</p>
 <h3>GUEST BOOT STUCK AT GRUB</h3>
 <p> If a Linux guest does not boot after resizing, and the boot is stuck after printing <tt>&quot;GRUB&quot;</tt> on the console, try reinstalling grub. </p>
 <pre>
@@ -334,7 +334,7 @@ Name Type Size Parent / dev / sda1 partition 101M / dev / sda / dev / sda2 parti
 <p> You should create a fresh, zeroed target disk image for virt-resize to use. </p>
 <p> Virt-resize by default performs sparse copying. This means that it does not copy blocks from the source disk which are all zeroes. This improves speed and efficiency, but will produce incorrect results if the target disk image contains unzeroed data. </p>
 <p> The main time this can be a problem is if the target is a host partition (eg. <tt>&quot;virt-resize source.img /dev/sda4&quot;</tt>) because the usual partitioning tools tend to leave whatever data happened to be on the disk before. </p>
-<p> If you have to reuse a target which contains data already, you should use the <i>&#8211;no-sparse</i> option. Note this can be much slower.</p>
+<p> If you have to reuse a target which contains data already, you should use the <i>--no-sparse</i> option. Note this can be much slower.</p>
 <h3>unknown/unavailable method for expanding the TYPE filesystem on DEVICE/LV</h3>
 <p> Virt-resize was asked to expand a partition or a logical volume containing a filesystem with the type <tt>&quot;TYPE&quot;</tt>, but there is no available nor known expanding method for that filesystem. </p>
 <p> This may be due to either of the following:</p>
@@ -351,11 +351,11 @@ Name Type Size Parent / dev / sda1 partition 101M / dev / sda / dev / sda2 parti
 <dt>2.</dt>
 <dd> Virt-resize has no support for expanding that type of filesystem. </dd>
 <p> In this case, there&#8217;s nothing that can be done to let virt-resize expand that type of filesystem.</dl>
-<p> In both cases, virt-resize will not expand the mentioned filesystem; the result (unless <i>&#8211;unknown-filesystems error</i> is specified) is that the partitions containing such filesystems will be actually bigger as requested, but the filesystems will still be usable at the their older sizes.</p>
+<p> In both cases, virt-resize will not expand the mentioned filesystem; the result (unless <i>--unknown-filesystems error</i> is specified) is that the partitions containing such filesystems will be actually bigger as requested, but the filesystems will still be usable at the their older sizes.</p>
 <h2>ALTERNATIVE TOOLS</h2>
 <p> There are several proprietary tools for resizing partitions. We won&#8217;t mention any here. </p>
 <p> <i><a href="/docs/linux/man/8-parted/">parted</a></i>(8) and its graphical shell gparted can do some types of resizing operations on disk images. They can resize and move partitions, but I don&#8217;t think they can do anything with the contents, and they certainly don&#8217;t understand LVM. </p>
-<p> <i><a href="/docs/linux/man/1-guestfish/">guestfish</a></i>(1) can do everything that virt-resize can do and a lot more, but at a much lower level. You will probably end up hand-calculating sector offsets, which is something that virt-resize was designed to avoid. If you want to see the guestfish-equivalent commands that virt-resize runs, use the <i>&#8211;debug</i> flag. </p>
+<p> <i><a href="/docs/linux/man/1-guestfish/">guestfish</a></i>(1) can do everything that virt-resize can do and a lot more, but at a much lower level. You will probably end up hand-calculating sector offsets, which is something that virt-resize was designed to avoid. If you want to see the guestfish-equivalent commands that virt-resize runs, use the <i>--debug</i> flag. </p>
 <p> <i><a href="/docs/linux/man/8-dracut/">dracut</a></i>(8) includes a module called <tt>&quot;dracut-modules-growroot&quot;</tt> which can be used to grow the root partition when the guest first boots up. There is documentation for this module in an associated README file.</p>
 <h2>EXIT STATUS</h2>
 <p> This program returns 0 if successful, or non-zero if there was an error.</p>

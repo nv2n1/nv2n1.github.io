@@ -16,7 +16,7 @@ description: "uhd_images_downloader – USRP Hardware Driver firmware/FPGA downl
 <p> <code>uhd_images_downloader</code> Usage: uhd_images_downloader.py [options]</p>
 <h2>OPTIONS</h2>
 <p> This program works best without any arguments. </p>
-<p>&nbsp;&nbsp;-h, &#8211;help&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;show this help message and exit </p>
+<p>&nbsp;&nbsp;-h, --help&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;show this help message and exit </p>
 <p>&nbsp;&nbsp;&#8211;download-location=DOWNLOAD_LOCATION<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Set custom download location for images,<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[default=/usr/share/uhd/images] </p>

@@ -10,7 +10,7 @@ description: "euare-releaserole – Release IAM role credentials"
 
 <p> euare-releaserole &#8211; Release IAM role credentials</p>
 <h2>SYNOPSIS</h2>
-<p> euare-releaserole [-c | <code>-s]</code> [&#8211;debug] [&#8211;debugger] [&#8211;version] [-h]</p>
+<p> euare-releaserole [-c | <code>-s]</code> [--debug] [--debugger] [--version] [-h]</p>
 <h2>DESCRIPTION</h2>
 <p> Release IAM role credentials</p>
 <h2>DESCRIPTION</h2>

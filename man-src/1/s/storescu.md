@@ -44,125 +44,125 @@ dcmfile-in  DICOM file or directory to be transmitted
 </code></pre>
 <h3>input options</h3>
 <p>input file format:<br/>
-  +f    &#8211;read-file<br/>
+  +f    --read-file<br/>
           read file format or data set (default)<br/>
-  +fo   &#8211;read-file-only<br/>
+  +fo   --read-file-only<br/>
           read file format only<br/>
-  -f    &#8211;read-dataset<br/>
+  -f    --read-dataset<br/>
           read data set without file meta information<br/>
 input files:<br/>
-  +sd   &#8211;scan-directories<br/>
+  +sd   --scan-directories<br/>
           scan directories for input files (dcmfile-in)<br/>
-  +sp   &#8211;scan-pattern  [p]attern: string (only with &#8211;scan-directories)<br/>
+  +sp   --scan-pattern  [p]attern: string (only with --scan-directories)<br/>
           pattern for filename matching (wildcards)<br/>
 #possibly not available on all systems<br/>
-  -r    &#8211;no-recurse<br/>
+  -r    --no-recurse<br/>
           do not recurse within directories (default)<br/>
-  +r    &#8211;recurse<br/>
+  +r    --recurse<br/>
           recurse within specified directories</p>
 <h3>network options</h3>
 <p>application entity titles:<br/>
-  -aet  &#8211;aetitle  [a]etitle: string<br/>
+  -aet  --aetitle  [a]etitle: string<br/>
           set my calling AE title (default: STORESCU)<br/>
-  -aec  &#8211;call  [a]etitle: string<br/>
+  -aec  --call  [a]etitle: string<br/>
           set called AE title of peer (default: ANY-SCP)<br/>
 association negotiation profile from configuration file:<br/>
-  -xf   &#8211;config-file  [f]ilename, [p]rofile: string<br/>
+  -xf   --config-file  [f]ilename, [p]rofile: string<br/>
           use profile p from config file f<br/>
-proposed transmission transfer syntaxes (not with &#8211;config-file):<br/>
-  -x=   &#8211;propose-uncompr<br/>
+proposed transmission transfer syntaxes (not with --config-file):<br/>
+  -x=   --propose-uncompr<br/>
           propose all uncompressed TS, explicit VR<br/>
           with local byte ordering first (default)<br/>
-  -xe   &#8211;propose-little<br/>
+  -xe   --propose-little<br/>
           propose all uncompressed TS, explicit VR little endian first<br/>
-  -xb   &#8211;propose-big<br/>
+  -xb   --propose-big<br/>
           propose all uncompressed TS, explicit VR big endian first<br/>
-  -xi   &#8211;propose-implicit<br/>
+  -xi   --propose-implicit<br/>
           propose implicit VR little endian TS only<br/>
-  -xs   &#8211;propose-lossless<br/>
+  -xs   --propose-lossless<br/>
           propose default JPEG lossless TS<br/>
           and all uncompressed transfer syntaxes<br/>
-  -xy   &#8211;propose-jpeg8<br/>
+  -xy   --propose-jpeg8<br/>
           propose default JPEG lossy TS for 8 bit data<br/>
           and all uncompressed transfer syntaxes<br/>
-  -xx   &#8211;propose-jpeg12<br/>
+  -xx   --propose-jpeg12<br/>
           propose default JPEG lossy TS for 12 bit data<br/>
           and all uncompressed transfer syntaxes<br/>
-  -xv   &#8211;propose-j2k-lossless<br/>
+  -xv   --propose-j2k-lossless<br/>
           propose JPEG 2000 lossless TS<br/>
           and all uncompressed transfer syntaxes<br/>
-  -xw   &#8211;propose-j2k-lossy<br/>
+  -xw   --propose-j2k-lossy<br/>
           propose JPEG 2000 lossy TS<br/>
           and all uncompressed transfer syntaxes<br/>
-  -xt   &#8211;propose-jls-lossless<br/>
+  -xt   --propose-jls-lossless<br/>
           propose JPEG-LS lossless TS<br/>
           and all uncompressed transfer syntaxes<br/>
-  -xu   &#8211;propose-jls-lossy<br/>
+  -xu   --propose-jls-lossy<br/>
           propose JPEG-LS lossy TS<br/>
           and all uncompressed transfer syntaxes<br/>
-  -xm   &#8211;propose-mpeg2<br/>
+  -xm   --propose-mpeg2<br/>
           propose MPEG2 Main Profile @ Main Level TS only<br/>
-  -xh   &#8211;propose-mpeg2-high<br/>
+  -xh   --propose-mpeg2-high<br/>
           propose MPEG2 Main Profile @ High Level TS only<br/>
-  -xr   &#8211;propose-rle<br/>
+  -xr   --propose-rle<br/>
           propose RLE lossless TS<br/>
           and all uncompressed transfer syntaxes<br/>
-  -R    &#8211;required<br/>
+  -R    --required<br/>
           propose only required presentation contexts<br/>
           (default: propose all supported)<br/>
-  +C    &#8211;combine<br/>
+  +C    --combine<br/>
           combine proposed transfer syntaxes<br/>
           (default: separate presentation context for each TS)<br/>
 post-1993 value representations:<br/>
-  +u    &#8211;enable-new-vr<br/>
+  +u    --enable-new-vr<br/>
           enable support for new VRs (UN/UT) (default)<br/>
-  -u    &#8211;disable-new-vr<br/>
+  -u    --disable-new-vr<br/>
           disable support for new VRs, convert to OB<br/>
-deflate compression level (only with &#8211;propose-deflated or &#8211;config-file):<br/>
-  +cl   &#8211;compression-level  [l]evel: integer (default: 6)<br/>
+deflate compression level (only with --propose-deflated or --config-file):<br/>
+  +cl   --compression-level  [l]evel: integer (default: 6)<br/>
           0=uncompressed, 1=fastest, 9=best compression<br/>
 user identity negotiation:<br/>
-  -usr  &#8211;user  [u]ser name: string<br/>
+  -usr  --user  [u]ser name: string<br/>
           authenticate using user name u<br/>
-  -pwd  &#8211;password  [p]assword: string (only with &#8211;user)<br/>
+  -pwd  --password  [p]assword: string (only with --user)<br/>
           authenticate using password p<br/>
-  -epw  &#8211;empty-password<br/>
-          send empty password (only with &#8211;user)<br/>
-  -kt   &#8211;kerberos  [f]ilename: string<br/>
+  -epw  --empty-password<br/>
+          send empty password (only with --user)<br/>
+  -kt   --kerberos  [f]ilename: string<br/>
           read kerberos ticket from file f<br/>
-        &#8211;saml  [f]ilename: string<br/>
+        --saml  [f]ilename: string<br/>
           read SAML request from file f<br/>
-  -rsp  &#8211;pos-response<br/>
+  -rsp  --pos-response<br/>
           expect positive response<br/>
 other network options:<br/>
-  -to   &#8211;timeout  [s]econds: integer (default: unlimited)<br/>
+  -to   --timeout  [s]econds: integer (default: unlimited)<br/>
           timeout for connection requests<br/>
-  -ta   &#8211;acse-timeout  [s]econds: integer (default: 30)<br/>
+  -ta   --acse-timeout  [s]econds: integer (default: 30)<br/>
           timeout for ACSE messages<br/>
-  -td   &#8211;dimse-timeout  [s]econds: integer (default: unlimited)<br/>
+  -td   --dimse-timeout  [s]econds: integer (default: unlimited)<br/>
           timeout for DIMSE messages<br/>
-  -pdu  &#8211;max-pdu  [n]umber of bytes: integer (4096..131072)<br/>
+  -pdu  --max-pdu  [n]umber of bytes: integer (4096..131072)<br/>
           set max receive pdu to n bytes (default: 16384)<br/>
-        &#8211;max-send-pdu  [n]umber of bytes: integer (4096..131072)<br/>
+        --max-send-pdu  [n]umber of bytes: integer (4096..131072)<br/>
           restrict max send pdu to n bytes<br/>
-        &#8211;repeat  [n]umber: integer<br/>
+        --repeat  [n]umber: integer<br/>
           repeat n times<br/>
-        &#8211;abort<br/>
+        --abort<br/>
           abort association instead of releasing it<br/>
-  -nh   &#8211;no-halt<br/>
+  -nh   --no-halt<br/>
           do not halt if unsuccessful store encountered<br/>
           (default: do halt)<br/>
-  -up   &#8211;uid-padding<br/>
+  -up   --uid-padding<br/>
           silently correct space-padded UIDs<br/>
-  +II   &#8211;invent-instance<br/>
+  +II   --invent-instance<br/>
           invent a new SOP instance UID for every image sent<br/>
-  +IR   &#8211;invent-series  [n]umber: integer (implies &#8211;invent-instance)<br/>
+  +IR   --invent-series  [n]umber: integer (implies --invent-instance)<br/>
           invent a new series UID after n images have been sent<br/>
           (default: 100)<br/>
-  +IS   &#8211;invent-study  [n]umber: integer (implies &#8211;invent-instance)<br/>
+  +IS   --invent-study  [n]umber: integer (implies --invent-instance)<br/>
           invent a new study UID after n series have been sent<br/>
           (default: 50)<br/>
-  +IP   &#8211;invent-patient  [n]umber: integer (implies &#8211;invent-instance)<br/>
+  +IP   --invent-patient  [n]umber: integer (implies --invent-instance)<br/>
           invent a new patient ID and name after n studies have been sent<br/>
           (default: 25)</p>
 <h3>transport layer security (TLS) options</h3>
@@ -280,7 +280,7 @@ RTPlanStorage                                        1.2.840.10008.5.1.4.1.1.481
 RTBrachyTreatmentRecordStorage                       1.2.840.10008.5.1.4.1.1.481.6
 RTTreatmentSummaryRecordStorage                      1.2.840.10008.5.1.4.1.1.481.7
 </pre>
-<p> The default behaviour of <code>storescu</code> is to propose two presentation contexts for each supported SOP class (abstract syntax) &#8211; one with the preferred transfer syntax and one with all other uncompressed transfer syntaxes. The default preferred transfer syntax is explicit VR with byte ordering corresponding to the local byte ordering of the machine on which <code>storescu</code> is running. This behaviour can be changed with the <i>&#8211;propose</i>, <i>&#8211;combine</i> and <i>&#8211;required</i> options, see above. Depending on these options, the following transfer syntaxes are supported: </p>
+<p> The default behaviour of <code>storescu</code> is to propose two presentation contexts for each supported SOP class (abstract syntax) &#8211; one with the preferred transfer syntax and one with all other uncompressed transfer syntaxes. The default preferred transfer syntax is explicit VR with byte ordering corresponding to the local byte ordering of the machine on which <code>storescu</code> is running. This behaviour can be changed with the <i>--propose</i>, <i>--combine</i> and <i>--required</i> options, see above. Depending on these options, the following transfer syntaxes are supported: </p>
 <pre>
 LittleEndianImplicitTransferSyntax                   1.2.840.10008.1.2
 LittleEndianExplicitTransferSyntax                   1.2.840.10008.1.2.1
@@ -302,8 +302,8 @@ RLELosslessTransferSyntax                            1.2.840.10008.1.2.5
 <h3>Association Negotiation Profiles and Configuration Files</h3>
 <p> <code>storescu</code> supports a flexible mechanism for specifying the DICOM network association negotiation behaviour, based on so-called &#8216;association negotiation profiles&#8217; which may be read from a configuration file. The format and semantics of this configuration file are documented in <i>asconfig.txt</i>.</p>
 <h2>LOGGING</h2>
-<p> The level of logging output of the various command line tools and underlying libraries can be specified by the user. By default, only errors and warnings are written to the standard error stream. Using option <i>&#8211;verbose</i> also informational messages like processing details are reported. Option <i>&#8211;debug</i> can be used to get more details on the internal activity, e.g. for debugging purposes. Other logging levels can be selected using option <i>&#8211;log-level</i>. In <i>&#8211;quiet</i> mode only fatal errors are reported. In such very severe error events, the application will usually terminate. For more details on the different logging levels, see documentation of module &#8216;oflog&#8217;. </p>
-<p> In case the logging output should be written to file (optionally with logfile rotation), to syslog (Unix) or the event log (Windows) option <i>&#8211;log-config</i> can be used. This configuration file also allows for directing only certain messages to a particular output stream and for filtering certain messages based on the module or application where they are generated. An example configuration file is provided in <i>&lt;etcdir&gt;/logger.cfg</i>).</p>
+<p> The level of logging output of the various command line tools and underlying libraries can be specified by the user. By default, only errors and warnings are written to the standard error stream. Using option <i>--verbose</i> also informational messages like processing details are reported. Option <i>--debug</i> can be used to get more details on the internal activity, e.g. for debugging purposes. Other logging levels can be selected using option <i>--log-level</i>. In <i>--quiet</i> mode only fatal errors are reported. In such very severe error events, the application will usually terminate. For more details on the different logging levels, see documentation of module &#8216;oflog&#8217;. </p>
+<p> In case the logging output should be written to file (optionally with logfile rotation), to syslog (Unix) or the event log (Windows) option <i>--log-config</i> can be used. This configuration file also allows for directing only certain messages to a particular output stream and for filtering certain messages based on the module or application where they are generated. An example configuration file is provided in <i>&lt;etcdir&gt;/logger.cfg</i>).</p>
 <h2>COMMAND LINE</h2>
 <p> All command line tools use the following notation for parameters: square brackets enclose optional values (0-1), three trailing dots indicate that multiple values are allowed (1-n), a combination of both means 0 to n values. </p>
 <p> Command line options are distinguished from parameters by a leading &#8216;+&#8217; or &#8216;-&#8216; sign, respectively. Usually, order and position of command line options are arbitrary (i.e. they can appear anywhere). However, if options are mutually exclusive the rightmost appearance is used. This behaviour conforms to the standard evaluation rules of common Unix shells. </p>

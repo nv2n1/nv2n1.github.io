@@ -46,15 +46,15 @@ description: "mkwinpeimg – Make a customized bootable image of Windows PE"
 <p> Create a bootable disk image of Windows PE from the Windows (Vista or later) installation media mounted on /media/windows:</p>
 <dl>
 <dd>
-<p> mkwinpeimg &#8211;windows-dir=/media/windows winpe.img</dd></dl>
+<p> mkwinpeimg --windows-dir=/media/windows winpe.img</dd></dl>
 <p> Create a bootable ISO of Windows PE from the WAIK (or WAIK supplement) mounted on /media/waik, and add all the files in &quot;winpe_overlay&quot; to Windows PE&#8217;s filesystem:</p>
 <dl>
 <dd>
-<p> mkwinpeimg &#8211;iso &#8211;waik-dir=/media/waik &#8211;overlay=winpe_overlay winpe.iso</dd></dl>
+<p> mkwinpeimg --iso --waik-dir=/media/waik --overlay=winpe_overlay winpe.iso</dd></dl>
 <p> Create a bootable image of Windows PE from the Windows installation media mounted on /media/windows, add and make it execute &quot;install.cmd&quot; when it starts up. In this example the image is created in the root directory of the TFTP server for network booting.</p>
 <dl>
 <dd>
-<p> mkwinpeimg &#8211;start-script=install.cmd &#8211;windows-dir=/media/windows /var/tftpboot/winpe.img</dd></dl>
+<p> mkwinpeimg --start-script=install.cmd --windows-dir=/media/windows /var/tftpboot/winpe.img</dd></dl>
 <h2>NOTES</h2>
 <p> Microsoft&#8217;s licenses may limit the things that Windows PE can be used for, and they may limit your rights to redistribute customized versions of Windows PE.</p>
 <h2>REPORTING BUGS</h2>

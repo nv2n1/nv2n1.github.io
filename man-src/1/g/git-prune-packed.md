@@ -19,10 +19,10 @@ git prune - packed[-n | --dry - run][-q | --quiet]
 <p> A pack is a collection of objects, individually compressed, with delta compression applied, stored in a single file, with an associated index file. </p>
 <p> Packs are used to reduce the load on mirror systems, backup engines, disk storage, etc.</p>
 <h2>OPTIONS</h2>
-<p> -n, &#8211;dry-run</p>
+<p> -n, --dry-run</p>
 <dl>
 <dd> Don&#8217;t actually remove any objects, only show those that would have been removed.</dd></dl>
-<p> -q, &#8211;quiet</p>
+<p> -q, --quiet</p>
 <dl>
 <dd> Squelch the progress indicator.</dd></dl>
 <h2>SEE ALSO</h2>

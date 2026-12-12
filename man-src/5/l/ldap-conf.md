@@ -166,7 +166,7 @@ description: "ldap.conf, .ldaprc – LDAP configuration file/environment variabl
 <p> To check what ciphers a given spec selects in OpenSSL, use: </p>
 <pre> openssl ciphers -v &lt;cipher-suite-spec&gt;</pre>
 <p>With GnuTLS the available specs can be found in the manual page of <code>gnutls-cli</code>(1) (see the description of the option <code>--priority</code>). </p>
-<p> In older versions of GnuTLS, where gnutls-cli does not support the option &#8211;priority, you can obtain the &#8212; more limited &#8212; list of ciphers by calling: </p>
+<p> In older versions of GnuTLS, where gnutls-cli does not support the option --priority, you can obtain the &#8212; more limited &#8212; list of ciphers by calling: </p>
 <pre> gnutls-cli -l</pre>
 </dl>
 <dt><code>TLS_PROTOCOL_MIN &lt;major&gt;[.&lt;minor&gt;]</code></dt>

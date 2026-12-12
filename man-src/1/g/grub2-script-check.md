@@ -10,12 +10,12 @@ description: "grub-script-check — Check GRUB configuration file for syntax err
 
 <p> <code>grub-script-check</code> &#8212; Check GRUB configuration file for syntax errors. </p>
 <h2>SYNOPSIS</h2>
-<p> <code>grub-script-check</code> [-v | &#8211;verbose] <i>PATH</i> </p>
+<p> <code>grub-script-check</code> [-v | --verbose] <i>PATH</i> </p>
 <h2>DESCRIPTION</h2>
 <p> <code>grub-script-check</code> verifies that a specified GRUB configuration file does not contain syntax errors. </p>
 <h2>OPTIONS</h2>
 <dl>
-<dt>&#8211;verbose</dt>
+<dt>--verbose</dt>
 <dd> Print verbose output. </dd>
 <dt><i>PATH</i></dt>
 <dd> Path of the file to use as input. </dd>

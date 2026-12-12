@@ -17,25 +17,25 @@ description: "gpvo – GNU PIC object file viewer"
 <p> <code>gpvo</code> is an COFF object file viewer for Microchip (TM) PIC (TM) micro-controllers. COFF files are relocatable objects output from gpasm. <code>gpvo</code> is part of gputils. Check the <code><a href="/docs/linux/man/1-gputils/">gputils</a></code>(1) manpage for details on other GNU PIC utilities.</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-b</code>, &#8211;binary</dt>
+<dt><code>-b</code>, --binary</dt>
 <dd> Display binary data.</dd>
-<dt><code>-c</code>, &#8211;mnemonics</dt>
+<dt><code>-c</code>, --mnemonics</dt>
 <dd> Decode special mnemonics.</dd>
-<dt><code>-f</code>, &#8211;file</dt>
+<dt><code>-f</code>, --file</dt>
 <dd> Display file header.</dd>
-<dt><code>-h</code>, &#8211;help</dt>
+<dt><code>-h</code>, --help</dt>
 <dd> Show the usage message and exit.</dd>
-<dt><code>-n</code>, &#8211;no-names</dt>
+<dt><code>-n</code>, --no-names</dt>
 <dd> Suppress filenames.</dd>
-<dt><code>-s</code>, &#8211;section</dt>
+<dt><code>-s</code>, --section</dt>
 <dd> Display sections.</dd>
-<dt><code>-t</code>, &#8211;symbol</dt>
+<dt><code>-t</code>, --symbol</dt>
 <dd> Display symbol table.</dd>
-<dt><code>-v</code>, &#8211;version</dt>
+<dt><code>-v</code>, --version</dt>
 <dd> Show the version information and exit.</dd>
 <dt><code>-x FILE</code>,<code> --export FILE</code></dt>
 <dd> Export the external symbols.</dd>
-<dt><code>-y</code>, &#8211;extended</dt>
+<dt><code>-y</code>, --extended</dt>
 <dd> Enable 18xx extended mode.</dd></dl>
 <h2>SEE ALSO</h2>
 <p> <code><a href="/docs/linux/man/1-gputils/">gputils</a></code>(1)</p>

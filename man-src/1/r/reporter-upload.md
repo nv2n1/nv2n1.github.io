@@ -50,10 +50,10 @@ EVENT=post-create reporter-upload
 <p> -u URL</p>
 <dl>
 <dd> The URL where tarball should be uploaded. URL should have form protocol://[user[:pass]@]host/dir/[file.tar.gz] where protocol can be http(s), ftp, scp, or file. File protocol can&#8217;t have user and host parts: m[blue]<code>file.tar.gz</code>m[][1]. If URL ends with a slash, the archive name will be generated and appended to URL; otherwise, URL will be used as full file name.</dd></dl>
-<p> -b, &#8211;pubkey FILE</p>
+<p> -b, --pubkey FILE</p>
 <dl>
 <dd> Set SSH public key file.</dd></dl>
-<p> -r, &#8211;key FILE</p>
+<p> -r, --key FILE</p>
 <dl>
 <dd> Set SSH private key file.</dd></dl>
 <h2>ENVIRONMENT VARIABLES</h2>

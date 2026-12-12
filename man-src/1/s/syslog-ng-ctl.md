@@ -28,13 +28,13 @@ description: "syslog-ng-ctl – Display message statistics and enable verbose, d
 <p> If you need to use a non-standard control socket to access syslog-ng, use the <code>syslog-ng-ctl &lt;command&gt; --set=on --control=&lt;socket&gt;</code> command to specify the socket to use. </p>
 <p> <code>verbose</code></p>
 <dl>
-<dd> Print verbose messages. If syslog-ng was started with the <i>&#8211;stderr</i> or <i>-e</i> option, the messages will be sent to stderr. If not specified, syslog-ng will log such messages to its internal source.</dd></dl>
+<dd> Print verbose messages. If syslog-ng was started with the <i>--stderr</i> or <i>-e</i> option, the messages will be sent to stderr. If not specified, syslog-ng will log such messages to its internal source.</dd></dl>
 <p> <code>trace</code></p>
 <dl>
-<dd> Print trace messages of how messages are processed. If syslog-ng was started with the <i>&#8211;stderr</i> or <i>-e</i> option, the messages will be sent to stderr. If not specified, syslog-ng will log such messages to its internal source.</dd></dl>
+<dd> Print trace messages of how messages are processed. If syslog-ng was started with the <i>--stderr</i> or <i>-e</i> option, the messages will be sent to stderr. If not specified, syslog-ng will log such messages to its internal source.</dd></dl>
 <p> <code>debug</code></p>
 <dl>
-<dd> Print debug messages. If syslog-ng was started with the <i>&#8211;stderr</i> or <i>-e</i> option, the messages will be sent to stderr. If not specified, syslog-ng will log such messages to its internal source.</dd></dl>
+<dd> Print debug messages. If syslog-ng was started with the <i>--stderr</i> or <i>-e</i> option, the messages will be sent to stderr. If not specified, syslog-ng will log such messages to its internal source.</dd></dl>
 <p> Example: </p>
 <dl>
 <dd>

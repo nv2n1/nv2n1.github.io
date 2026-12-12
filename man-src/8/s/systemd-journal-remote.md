@@ -55,7 +55,7 @@ description: "systemd-journal-remote – Receive journal messages over the netwo
 <p> <code>--seal</code>, <code>--no-seal</code></p>
 <dl>
 <dd>Periodically sign or not, respectively, the data in the journal using Forward Secure Sealing.</dd></dl>
-<p> <code>--getter=</code><i>PROG &#8211;option1 &#8211;option2</i></p>
+<p> <code>--getter=</code><i>PROG --option1 --option2</i></p>
 <dl>
 <dd>Program to invoke to retrieve data. The journal event stream must be generated on standard output. </dd>
 <p> Examples: </p>

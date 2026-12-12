@@ -91,14 +91,14 @@ otepad*
 <dd>
 <p> wimlib-imagex extract boot.wim 1 /Windows/System32/notepad.exe \ </p>
 </dd><dl>
-<dd> &#8211;to-stdout</dd></dl>
+<dd> --to-stdout</dd></dl>
 </dl>
 <p> Extract a file from the first image in &quot;boot.wim&quot; to the specified directory:</p>
 <dl>
 <dd>
 <p> wimlib-imagex extract boot.wim 1 /Windows/System32/notepad.exe \ </p>
 </dd><dl>
-<dd> &#8211;dest-dir=somedir</dd></dl>
+<dd> --dest-dir=somedir</dd></dl>
 </dl>
 <p> Extract the &quot;sources&quot; directory from the first image in &quot;boot.wim&quot; to the current directory:</p>
 <dl>

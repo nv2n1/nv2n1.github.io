@@ -17,15 +17,15 @@ description: "aa-exec – confine a program with the specified AppArmor profile"
 &nbsp;&nbsp;aa-exec -p profile1 &#8212; ls -l</p>
 <h2>OPTIONS <code>aa-exec</code> accepts the following arguments:</h2>
 <dl>
-<dt>-p PROFILE, &#8211;profile=PROFILE</dt>
+<dt>-p PROFILE, --profile=PROFILE</dt>
 <dd> confine <i>&lt;command&gt;</i> with PROFILE. If the PROFILE is not specified use the current profile name (likely unconfined).</dd>
-<dt>-n NAMESPACE, &#8211;namespace=NAMESPACE</dt>
+<dt>-n NAMESPACE, --namespace=NAMESPACE</dt>
 <dd> use profiles in NAMESPACE. This will result in confinement transitioning to using the new profile namespace.</dd>
-<dt>-i, &#8211;immediate</dt>
+<dt>-i, --immediate</dt>
 <dd> transition to PROFILE before doing executing <i>&lt;command&gt;</i>. This subjects the running of <i>&lt;command&gt;</i> to the exec transition rules of the current profile.</dd>
-<dt>-v, &#8211;verbose</dt>
+<dt>-v, --verbose</dt>
 <dd> show commands being performed</dd>
-<dt>-d, &#8211;debug</dt>
+<dt>-d, --debug</dt>
 <dd> show commands and error codes</dd>
 <dt>&#8212;</dt>
 <dd> Signal the end of options and disables further option processing. Any arguments after the &#8212; are treated as arguments of the command. This is useful when passing arguments to the <i>&lt;command&gt;</i> being invoked by aa-exec.</dd></dl>

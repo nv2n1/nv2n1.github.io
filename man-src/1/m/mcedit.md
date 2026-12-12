@@ -99,7 +99,7 @@ l comment selection
 <p> If some keys don&#8217;t work, you can use <code>Learn Keys</code> in the <code>Options</code> menu.</p>
 <h2>CODE NAVIGATION</h2>
 <p> <code>mcedit</code> can be used for navigation through code with tags files created by etags or ctags commands. If there is no TAGS file code navigation will not work. For example, in case of exuberant-ctags for C language command will be: </p>
-<p> ctags -e &#8211;language-force=C -R ./ </p>
+<p> ctags -e --language-force=C -R ./ </p>
 <p> <code>Meta-Enter</code> shows list box to select item under cursor (cursor should stand at the end of the word). </p>
 <p> <code>Meta-Minus</code> where minus is symbol &quot;-&quot; goes to previous function in navigation list (like browser&#8217;s Back button). </p>
 <p> <code>Meta-Equal</code> where equal is symbol &quot;=&quot; goes to next function in navigation list (like browser&#8217;s Forward button). </p>

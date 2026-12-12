@@ -39,60 +39,60 @@ tv_grab_na_dd-- help
 <p> Like many utilities, tv_grab_na_dd tries to exit with a &#8220;0&#8221; on success and something else on error.</p>
 <h2>Stand-alone options</h2>
 <dl>
-<dt>&#8211;help</dt>
+<dt>--help</dt>
 <dd> Print a help message and exit.</dd>
-<dt>&#8211;version</dt>
+<dt>--version</dt>
 <dd> Show the version of the grabber.</dd>
-<dt>&#8211;capabilities</dt>
+<dt>--capabilities</dt>
 <dd> Show which capabilities the grabber supports. For more information, see &lt;<a rel="nofollow" href="http://wiki.xmltv.org/index.php/XmltvCapabilities">http://wiki.xmltv.org/index.php/XmltvCapabilities</a>&gt;</dd></dl>
 <h2>Mode selection (default is grab mode)</h2>
 <dl>
-<dt>&#8211;configure</dt>
+<dt>--configure</dt>
 <dd> Activates configure mode. If a config file already exists the values are used as defaults.</dd>
-<dt>&#8211;gui OPTION</dt>
+<dt>--gui OPTION</dt>
 <dd> Use this option to enable a graphical interface to be used. OPTION may be &#8216;Tk&#8217;, or left blank for the best available choice. Additional allowed values of OPTION are &#8216;Term&#8217; for normal terminal output (default) and &#8216;TermNoProgressBar&#8217; to disable the use of Term::ProgressBar.</dd>
-<dt>&#8211;list-lineups</dt>
-<dd> Lists available lineups. Only requires username in the config file. Used by programs that automate the &#8220;&#8211;configure&#8221; process.</dd></dl>
+<dt>--list-lineups</dt>
+<dd> Lists available lineups. Only requires username in the config file. Used by programs that automate the &#8220;--configure&#8221; process.</dd></dl>
 <h2>General Options</h2>
 <dl>
-<dt>&#8211;config-file <i>file</i></dt>
-<dd> Set the name of the configuration file, the default is <code>~/.xmltv/tv_grab_na_dd.conf</code>. This is the file created during &#8220;&#8211;configure&#8221; mode.</dd>
-<dt>&#8211;dd-data <i>file</i></dt>
+<dt>--config-file <i>file</i></dt>
+<dd> Set the name of the configuration file, the default is <code>~/.xmltv/tv_grab_na_dd.conf</code>. This is the file created during &#8220;--configure&#8221; mode.</dd>
+<dt>--dd-data <i>file</i></dt>
 <dd> Store raw Data Direct data to this file. (default is a temporary file)</dd>
-<dt>&#8211;reprocess</dt>
-<dd> Don&#8217;t get data from Data Direct, but reprocess a file saved with &#8211;dd-data.</dd>
-<dt>&#8211;auto-config <i>add|ignore</i></dt>
-<dd> When used in &#8211;configure mode, updates the config file, removing old channels, and adding or ignoring new channels. Prompts are skipped if defaults are available in the current config file. </dd>
+<dt>--reprocess</dt>
+<dd> Don&#8217;t get data from Data Direct, but reprocess a file saved with --dd-data.</dd>
+<dt>--auto-config <i>add|ignore</i></dt>
+<dd> When used in --configure mode, updates the config file, removing old channels, and adding or ignoring new channels. Prompts are skipped if defaults are available in the current config file. </dd>
 <p> When used in grab mode, appends new channels to the config file.</dl>
 <h2>Grabber Mode options</h2>
 <dl>
-<dt>&#8211;days <i>n</i></dt>
+<dt>--days <i>n</i></dt>
 <dd> Grab <i>n</i> days. The default is 7.</dd>
-<dt>&#8211;offset <i>n</i></dt>
+<dt>--offset <i>n</i></dt>
 <dd> Start N days after the default.</dd>
-<dt>&#8211;quiet</dt>
+<dt>--quiet</dt>
 <dd> Suppress some messages normally written to standard error.</dd>
-<dt>&#8211;notrim</dt>
+<dt>--notrim</dt>
 <dd> Data Direct includes shows in progress at the start time. The default behavior is to filter these shows out so data can be cleanly split between days. This option turns off that filter so you get shows in progress a tthe start time.</dd>
-<dt>&#8211;old-chan-id</dt>
+<dt>--old-chan-id</dt>
 <dd> Use a channel id similar to the one used by the old <code>tv_grab_na</code> grabber.</dd>
-<dt>&#8211;low-mem</dt>
+<dt>--low-mem</dt>
 <dd> Omit all but the most basic program information. Reduces memory usage.</dd>
-<dt>&#8211;output <i>file</i></dt>
+<dt>--output <i>file</i></dt>
 <dd> Write xml to <i>file</i> rather than standard output.</dd>
-<dt>&#8211;list-channel</dt>
+<dt>--list-channel</dt>
 <dd> Same as <code>--days</code> 0</dd>
-<dt>&#8211;share <i></i><i>SHAREDIR</i><i></i></dt>
+<dt>--share <i></i><i>SHAREDIR</i><i></i></dt>
 <dd> tv_grab_na_icons stores icons in <i></i><i>SHAREDIR</i><i></i>/icons. The share directory is set at install time, but there may be times when it needs to be specified. (for example: no write access to the default share directory)</dd>
-<dt>&#8211;list-times</dt>
+<dt>--list-times</dt>
 <dd> Report to STDERR the Schedules Direct blockedTime (not currently enforced) and suggestedTime values to assist automated processes with scheduling.</dd>
-<dt>&#8211;download-only</dt>
+<dt>--download-only</dt>
 <dd> Don&#8217;t generate any output, just fetch the data. Personally I don&#8217;t see the point, but it was requested and easy to add.</dd>
-<dt>&#8211;padd <i>n</i></dt>
+<dt>--padd <i>n</i></dt>
 <dd> Add &lt;n&gt; spaces to the front of the start date. This is normally not needed, but can be helpful in working around a Tribune problem when the request packet spans TCP packets. Recommended initial value is &#8220;20&#8221;. This is only needed if you get &#8220;invalid start time&#8221; messages. If this helps, please post results to the list.</dd>
-<dt>&#8211;dropbadchar</dt>
+<dt>--dropbadchar</dt>
 <dd> DD data is supposed to be in UTF-8 format. Sometimes DD sends bad characters which cause a &#8220;Bad XML from DD&#8221; error. This option causes those bad characters to be deleted.</dd>
-<dt>&#8211;agent NAME</dt>
+<dt>--agent NAME</dt>
 <dd> appends NAME to the http agent string when fetching data. This is a polite way to tell Schedules Direct which application is being used. It helps developers know how many people are using their application and gives applications credit towards free accounts.</dd></dl>
 <h2>Automating configuration</h2>
 <p> Sometimes applications want to call <code>tv_grab_na_dd</code> as a standalone application, but automate the configure process. The best way is to hook in to the XMLTV::Ask module, but if that&#8217;s not available, here is a solution. </p>
@@ -103,10 +103,10 @@ tv_grab_na_dd-- help
 <p> Step4. <tt>&quot;tv_grab_na_dd --dd-data lineups.xml --reprocess --auto-config add --list-channels&quot;</tt> </p>
 <p> Step5. Application edits config file as needed, and deletes lineups.xml.</dl>
 <h2>Grabber Timing</h2>
-<p> Data Direct offers a &#8220;suggested download time&#8221; that can be retrieved with the &#8220;&#8211;list-times&#8221; option. Its use is encouraged.</p>
+<p> Data Direct offers a &#8220;suggested download time&#8221; that can be retrieved with the &#8220;--list-times&#8221; option. Its use is encouraged.</p>
 <h2>Handling Multiple Linups</h2>
 <p> tv_grab_na_dd only outputs a single lineup. If your Schedules Direct account has multiple lineups, they are all downloaded even though only one is output. </p>
-<p> To process multiple lineups, use separate &#8211;config-file. Separate config files are also handy if you need different channel sets for a lineup (common with MythTV). To prevent re-downloading the data on subsequent passes, the &#8220;&#8211;reprocess&#8221; option is recommended. </p>
+<p> To process multiple lineups, use separate --config-file. Separate config files are also handy if you need different channel sets for a lineup (common with MythTV). To prevent re-downloading the data on subsequent passes, the &#8220;--reprocess&#8221; option is recommended. </p>
 <p> Here&#8217;s an example: (the = sign is optional, but helps readability) </p>
 <pre><code>
 tv_grab_na_dd-- config - file = lineup1.dat-- output = lineup1.xml-- dd - data = dd.xml
@@ -149,7 +149,7 @@ tv_grab_na_dd-- config - file = lineup1.dat-- output = lineup1.xml-- dd - data =
 <h2>Notes on passwords</h2>
 <p> If a password is stored in the config file, the config file should be properly protected. Instead of storing the password in the config file, it can be omitted, and will be prompted for.</p>
 <h2>Notes on lineup changes</h2>
-<p> Data Direct currently adds a channel to your lineup automatically when it is available. When <code>tv_grab_na_dd</code> sees the new channel in the Schedules Direct lineup, it prints a message (and potentially adds or ignores it based on &#8211;auto-config). </p>
+<p> Data Direct currently adds a channel to your lineup automatically when it is available. When <code>tv_grab_na_dd</code> sees the new channel in the Schedules Direct lineup, it prints a message (and potentially adds or ignores it based on --auto-config). </p>
 <p> If you are sensitive to bandwidth issues, I would set <code>--auto-config ignore</code> and periodically check your <code>--config-file</code> for ignored channels and remove from your Schedules Direct lineup.</p>
 <h2>Notes on previously-shown</h2>
 <p> Previous releases of tv_grab_na_dd set XMLTV&#8216;s &#8220;date&#8221; field for DD &#8220;original-air-date&#8221; field. The correct place for the data is &#8220;previously-shown-&gt;start&#8221; The OAD is in both places temporarily for compatability reasons. </p>

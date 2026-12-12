@@ -44,7 +44,7 @@ description: "nmcli – command-line tool for controlling NetworkManager"
 <p> If omitted, default is common.</dl>
 <p> <code>-g</code> | <code>--get-values</code> {<i>field1</i>,<i>field2</i>&#8230; | all | common}</p>
 <dl>
-<dd> This option is used to print values from specific fields. It is basically a shortcut for &#8211;mode tabular &#8211;terse &#8211;fields and is a convenient way to retrieve values for particular fields. The values are printed one per line without headers. </dd>
+<dd> This option is used to print values from specific fields. It is basically a shortcut for --mode tabular --terse --fields and is a convenient way to retrieve values for particular fields. The values are printed one per line without headers. </dd>
 <p> If a section is specified instead of a field, the section name will be printed followed by colon separated values of the fields belonging to that section, all on the same line.</dl>
 <p> <code>-h</code> | <code>--help</code></p>
 <dl>
@@ -163,7 +163,7 @@ description: "nmcli – command-line tool for controlling NetworkManager"
 <p> <code>show</code> [<code>--active</code>] [<code>--order</code>&nbsp;[+-]<i>category</i>:&#8230;]</p>
 <dl>
 <dd> List in-memory and on-disk connection profiles, some of which may also be active if a device is using that connection profile. Without a parameter, all profiles are listed. When <code>--active</code> option is specified, only the active profiles are shown. </dd>
-<p> The <code>--order</code> option can be used to get custom ordering of connections. The connections can be ordered by active status (active), name (name), type (type) or D-Bus path (path). If connections are equal according to a sort order category, an additional category can be specified. The default sorting order is equivalent to &#8211;order active:name:path. + or no prefix means sorting in ascending order (alphabetically or in numbers), &#8211; means reverse (descending) order. The category names can be abbreviated (e.g. &#8211;order -a:na).</dl>
+<p> The <code>--order</code> option can be used to get custom ordering of connections. The connections can be ordered by active status (active), name (name), type (type) or D-Bus path (path). If connections are equal according to a sort order category, an additional category can be specified. The default sorting order is equivalent to --order active:name:path. + or no prefix means sorting in ascending order (alphabetically or in numbers), &#8211; means reverse (descending) order. The category names can be abbreviated (e.g. --order -a:na).</dl>
 <p> <code>show</code> [<code>--active</code>] [<code>id</code> | <code>uuid</code> | <code>path</code> | <code>apath</code>] <i>ID</i>&#8230;</p>
 <dl>
 <dd> Show details for specified connections. By default, both static configuration and active connection data are displayed. When <code>--active</code> option is specified, only the active profiles are taken into account. Use global <code>--show-secrets</code> option to display secrets associated with the profile. </dd>

@@ -16,63 +16,63 @@ megals[-e][-h][--header][-l][-R][-n][&lt;remotepaths&gt;...]
 <h2>DESCRIPTION</h2>
 <p> Lists files stored on Mega.co.nz, exports public download links.</p>
 <h2>OPTIONS</h2>
-<p> &#8211;export, -e</p>
+<p> --export, -e</p>
 <dl>
 <dd> For all files that are going to be listed, also display public download link with file key. </dd>
 <p> <code>NOTE</code>: Folders export doesn&#8217;t work yet.</dl>
-<p> &#8211;human, -h</p>
+<p> --human, -h</p>
 <dl>
 <dd> Display file sizes in a human readable format.</dd></dl>
-<p> &#8211;header</p>
+<p> --header</p>
 <dl>
 <dd> For long list format, display header describing all listed columns.</dd></dl>
-<p> &#8211;long, -l</p>
+<p> --long, -l</p>
 <dl>
 <dd> List additional information about listed filesystem nodes. Node handle, owner, node type, file size, and the last modification date.</dd></dl>
-<p> &#8211;recursive, -R</p>
+<p> --recursive, -R</p>
 <dl>
 <dd> List directories recursively. This is the default if no paths are specified.</dd></dl>
-<p> &#8211;names, -n</p>
+<p> --names, -n</p>
 <dl>
 <dd> Show only names of nodes within the directory. This option has effect only if you specified a single path on a command line.</dd></dl>
-<p> -u &lt;email&gt;, &#8211;username &lt;email&gt;</p>
+<p> -u &lt;email&gt;, --username &lt;email&gt;</p>
 <dl>
 <dd> Account username (email)</dd></dl>
-<p> -p &lt;password&gt;, &#8211;password &lt;password&gt;</p>
+<p> -p &lt;password&gt;, --password &lt;password&gt;</p>
 <dl>
 <dd> Account password</dd></dl>
-<p> &#8211;config &lt;path&gt;</p>
+<p> --config &lt;path&gt;</p>
 <dl>
 <dd> Load configuration from a file</dd></dl>
-<p> &#8211;ignore-config-file</p>
+<p> --ignore-config-file</p>
 <dl>
 <dd> Disable loading .megarc</dd></dl>
-<p> &#8211;no-ask-password</p>
+<p> --no-ask-password</p>
 <dl>
 <dd> Never ask interactively for a password</dd></dl>
-<p> &#8211;reload</p>
+<p> --reload</p>
 <dl>
 <dd> Reload filesystem cache</dd></dl>
-<p> &#8211;debug [&lt;options&gt;]</p>
+<p> --debug [&lt;options&gt;]</p>
 <dl>
-<dd> Enable debugging of various aspects of the megatools operation. You may enable multiple debugging options separated by commas. (eg. &#8211;debug api,fs) </dd>
+<dd> Enable debugging of various aspects of the megatools operation. You may enable multiple debugging options separated by commas. (eg. --debug api,fs) </dd>
 <p> Available options are: </p>
 <dl>
 <dd> &bull; </dd>
 <p> api: Dump Mega.co.nz API calls</dl>
 <dl>
 <dd> &bull; </dd>
-<p> fs: Dump Mega.co.nz filesystem (may require &#8211;reload to actually print something)</dl>
+<p> fs: Dump Mega.co.nz filesystem (may require --reload to actually print something)</dl>
 <dl>
 <dd> &bull; </dd>
 <p> cache: Dump cache contents</dl>
 </dl>
-<p> &#8211;version</p>
+<p> --version</p>
 <dl>
 <dd> Show version information</dd></dl>
 <p> &lt;remotepaths&gt;</p>
 <dl>
-<dd> One or more remote filesystem paths to list. If path points to a directory, contents of the directory and the directory itself is listed. When &#8211;names is given, only the contents of the directory is listed. </dd>
+<dd> One or more remote filesystem paths to list. If path points to a directory, contents of the directory and the directory itself is listed. When --names is given, only the contents of the directory is listed. </dd>
 <dl>
 <dd>
 <pre>

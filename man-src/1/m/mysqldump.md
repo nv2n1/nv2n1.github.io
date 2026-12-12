@@ -596,9 +596,9 @@ shell &gt; mysqldump-- xml - u root world City &lt; ? xml version = "1.0" ? &gt;
 <p> To dump large tables, combine the <code>--single-transaction</code> option with the <code>--quick</code> option.</dl>
 <p> Option Groups </p>
 <dl>
-<dd> &bull; The <code>--opt</code> option turns on several settings that work together to perform a fast dump operation. All of these settings are on by default, because <code>--opt</code> is on by default. Thus you rarely if ever specify &#8211;opt. Instead, you can turn these settings off as a group by specifying &#8211;skip-opt, the optionally re-enable certain settings by specifying the associated options later on the command line.</dd></dl>
+<dd> &bull; The <code>--opt</code> option turns on several settings that work together to perform a fast dump operation. All of these settings are on by default, because <code>--opt</code> is on by default. Thus you rarely if ever specify --opt. Instead, you can turn these settings off as a group by specifying --skip-opt, the optionally re-enable certain settings by specifying the associated options later on the command line.</dd></dl>
 <dl>
-<dd> &bull; The <code>--compact</code> option turns off several settings that control whether optional statements and comments appear in the output. Again, you can follow this option with other options that re-enable certain settings, or turn all the settings on by using the &#8211;skip-compact form.</dd></dl>
+<dd> &bull; The <code>--compact</code> option turns off several settings that control whether optional statements and comments appear in the output. Again, you can follow this option with other options that re-enable certain settings, or turn all the settings on by using the --skip-compact form.</dd></dl>
 <p> When you selectively enable or disable the effect of a group option, order is important because options are processed first to last. For example, <code>--disable-keys</code> <code>--lock-tables</code> <code>--skip-opt</code> would not have the intended effect; it is the same as <code>--skip-opt</code> by itself. Examples </p>
 <p> To make a backup of an entire database: </p>
 <dl>

@@ -25,7 +25,7 @@ description: "rhythmbox – music player and library for tagged files using GStr
 <dt><code>-n, --no-registration</code></dt>
 <dd> Do not register the shell</dd>
 <dt><code>--dry-run</code></dt>
-<dd> Don&#8217;t save any data permanently (implies &#8211;no-registration)</dd>
+<dd> Don&#8217;t save any data permanently (implies --no-registration)</dd>
 <dt><code>--rhythmdb-file=file</code></dt>
 <dd> Path for database file to use</dd>
 <dt><code>--playlists-file=file</code></dt>

@@ -59,7 +59,7 @@ description: "lintian – Static analysis tool for Debian packages"
 <dd> Whether to colorize tags in lintian output based on their visibility. The default is &#8220;never&#8221;, which never uses color. &#8220;always&#8221; will always use color, &#8220;auto&#8221; will use color only if the output is going to a terminal, and &#8220;html&#8221; will use HTML &lt;span&gt; tags with a color style attribute (instead of ANSI color escape sequences). </dd>
 <p> This option overrides the <code>color</code> variable in the configuration file.</p>
 <dt><code>--hyperlinks</code> (on|off)</dt>
-<dd> Shows text-based hyperlinks to tag descriptions on lintian.debian.org on terminals that support it. The default is on for terminals that support it, unless the user selected &#8216;&#8211;color never&#8217;. This currently only works in GNOME Terminal. </dd>
+<dd> Shows text-based hyperlinks to tag descriptions on lintian.debian.org on terminals that support it. The default is on for terminals that support it, unless the user selected &#8216;--color never&#8217;. This currently only works in GNOME Terminal. </dd>
 <p> This option overrides the <code>color</code> variable in the configuration file.</p>
 <dt><code>--default-display-level</code></dt>
 <dd> Reset the current display level to the default. Basically, this option behaves exactly like passing the following options to lintian:</dd>
@@ -122,7 +122,7 @@ description: "lintian – Static analysis tool for Debian packages"
 <dt><code>--show-overrides</code>, <code>--hide-overrides</code></dt>
 <dd> Controls whether tags that have been overridden should be shown. </dd>
 <p> The <code>--show-overrides</code> differs from <code>--no-overrides</code> in that shown overridden tags will still be marked as overridden (using an &#8220;O&#8221; code). </p>
-<p> If the overridden tags are shown, the related override comments will also be displayed (unless &#8211;quiet is used). Please refer to the Lintian User Manual for the documentation on how lintian relates comments to a given override. </p>
+<p> If the overridden tags are shown, the related override comments will also be displayed (unless --quiet is used). Please refer to the Lintian User Manual for the documentation on how lintian relates comments to a given override. </p>
 <p> These options override the <code>show-overrides</code> variable in the configuration file.</p>
 <dt><code>--suppress-tags</code> tag1,tag2,&#8230;</dt>
 <dd> Suppress the listed tags. They will not be reported if they occur and will not affect the exit status of Lintian. This option can be given multiple times and can be mixed with <code>--suppress-tags-from-file</code>. </dd>
@@ -160,7 +160,7 @@ description: "lintian – Static analysis tool for Debian packages"
 <dd> By default, <code>lintian</code> will check <i></i>$HOME<i></i> and <i>/etc</i> for files supplied by the user or the local sysadmin (e.g. config files and profiles). This default can be disabled (and re-enabled) by using <code>--no-user-dirs</code> (and <code>--user-dirs</code>, respectively). </dd>
 <p> These options will <i>not</i> affect the inclusion of LINTIAN_ROOT, which is always included. </p>
 <p> These option can appear multiple times, in which case the last of them to appear determines the result. </p>
-<p> Note that if the intention is only to disable the user&#8217;s <i></i>$HOME<i></i>, then unsetting <i></i>$HOME<i></i> and <i>XDG_*_HOME</i> may suffice. Alternatively, <i>/etc</i> can be &#8220;re-added&#8221; by using <i>&#8211;include-dir</i> (caveat: <i>/etc/lintianrc</i> will be ignored by this). </p>
+<p> Note that if the intention is only to disable the user&#8217;s <i></i>$HOME<i></i>, then unsetting <i></i>$HOME<i></i> and <i>XDG_*_HOME</i> may suffice. Alternatively, <i>/etc</i> can be &#8220;re-added&#8221; by using <i>--include-dir</i> (caveat: <i>/etc/lintianrc</i> will be ignored by this). </p>
 <p> If the intention is to avoid (unintentional) side-effects from the calling user, then this option could be combined with <code>--ignore-lintian-env</code>. </p>
 <p> If for some reason <code>--no-user-dirs</code> cannot be used, then consider unsetting <i></i>$HOME<i></i> and all the <i></i>$XDG_<i>*</i> variables (not just the <i></i>$XDG_<i>*_HOME</i> ones). </p>
 <p> <code>Note</code>: This option should be the very first if given.</dl>
@@ -239,10 +239,10 @@ description: "lintian – Static analysis tool for Debian packages"
  opt2 = val2.1  val2.2     val2.3
 </pre>
 <p> Unless otherwise specified, no option may appear more than once. Lintian will ignore empty lines or lines starting with the <code>#</code>-character. </p>
-<p> Generally options will be the long form of the command-line option without the leading dashes. There some exceptions (such as &#8211;profile), where Lintian uses the same name as the environment variable. </p>
+<p> Generally options will be the long form of the command-line option without the leading dashes. There some exceptions (such as --profile), where Lintian uses the same name as the environment variable. </p>
 <p> Lintian only allows a subset of the options specified in the configuration file; please refer to the individual options in &#8220;OPTIONS&#8221;. </p>
-<p> In the configuration file, all options listed must have a value, even if they do not accept a value on command line (e.g. &#8211;pedantic). The values &#8220;yes&#8221;, &#8220;y&#8221;, &#8220;1&#8221;, or &#8220;true&#8221; will enable such an option and &#8220;no&#8221;, &#8220;n&#8221;, &#8220;0&#8221; or &#8220;false&#8221; will disable it. Prior to the 2.5.2 release, these values were case sensitive. </p>
-<p> For other options, they generally take the same values as they do on the command line. Though some options allow a slightly different format (e.g. &#8211;display-level). These exceptions are explained for the relevant options in &#8220;OPTIONS&#8221;. </p>
+<p> In the configuration file, all options listed must have a value, even if they do not accept a value on command line (e.g. --pedantic). The values &#8220;yes&#8221;, &#8220;y&#8221;, &#8220;1&#8221;, or &#8220;true&#8221; will enable such an option and &#8220;no&#8221;, &#8220;n&#8221;, &#8220;0&#8221; or &#8220;false&#8221; will disable it. Prior to the 2.5.2 release, these values were case sensitive. </p>
+<p> For other options, they generally take the same values as they do on the command line. Though some options allow a slightly different format (e.g. --display-level). These exceptions are explained for the relevant options in &#8220;OPTIONS&#8221;. </p>
 <p> Beyond command line options, it is also allowed to specify the environment variable &#8220;TMPDIR&#8221; in the configuration file. </p>
 <p> A sample configuration file could look like: </p>
 <pre><code>
@@ -284,12 +284,12 @@ LINTIAN_PROFILE = debian
 <dd> Used by <code>pbuilder</code>(1) and <code>cowbuilder</code>(1).</dd></dl>
 <p> In each directory, Lintian will attempt to find a <i>.changes</i> file using the following values as architecture (in order):</p>
 <dl>
-<dt><i></i>$DEB_BUILD_ARCH<i></i> (or <i>dpkg &#8211;print-architecture</i>)</dt>
-<dd> The environment variable DEB_BUILD_ARCH (if not set, &#8220;dpkg &#8211;print-architecture&#8221; will be used instead)</dd>
+<dt><i></i>$DEB_BUILD_ARCH<i></i> (or <i>dpkg --print-architecture</i>)</dt>
+<dd> The environment variable DEB_BUILD_ARCH (if not set, &#8220;dpkg --print-architecture&#8221; will be used instead)</dd>
 <dt><i></i>$DEB_HOST_ARCH<i></i></dt>
 <dd> The environment variable DEB_HOST_ARCH.</dd>
-<dt><i>dpkg &#8211;print-foreign-architectures</i></dt>
-<dd> If <code><a href="/docs/linux/man/1-dpkg/">dpkg</a></code>(1) appears to support multi-arch, then any architecture listed by &#8220;dpkg &#8211;print-foreign-architectures&#8221; will be used (in the order returned by dpkg).</dd>
+<dt><i>dpkg --print-foreign-architectures</i></dt>
+<dd> If <code><a href="/docs/linux/man/1-dpkg/">dpkg</a></code>(1) appears to support multi-arch, then any architecture listed by &#8220;dpkg --print-foreign-architectures&#8221; will be used (in the order returned by dpkg).</dd>
 <dt><i>multi</i></dt>
 <dd> Pseudo architecture used by <code>mergechanges</code>(1).</dd>
 <dt><i>all</i></dt>

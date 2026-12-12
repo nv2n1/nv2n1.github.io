@@ -43,7 +43,7 @@ siege[options] siege[options]&lt;URL&gt;
 <p> NOTE: You can turn off color in siege.conf like this: &#8216;color = off&#8217;</p>
 <dt><code>-q</code>, <code>--quiet</code></dt>
 <dd> This directive silences <tt>siege</tt>. It is mostly used for scripting and is often used in conjunction with -g/&#8211;get. You can detect the success or failure of the run with its exit code. </dd>
-<p>  siege &#8211;quiet -g www.joedog.org<br/>
+<p>  siege --quiet -g www.joedog.org<br/>
   if [ $? -eq 0 ] ;<br/>
   then<br/>
       echo &#8220;Success&#8221; else echo &#8220;Failure&#8221; fi</p>
@@ -74,19 +74,19 @@ siege[options] siege[options]&lt;URL&gt;
 <p> For this reason, the default siege configuration is capped at 255 users. You can increase that number inside siege.conf but if you make a mess, then please don&#8217;t complain to us.</p>
 <dt><code>-r </code><code>NUM</code>, <code>--reps=NUM|once</code></dt>
 <dd> This option tells each siege user how times it should run. The value should generally be a number greater than zero but it may be the keyword &#8216;once&#8217;. </dd>
-<p> If &#8211;reps=3 then each siege user will run three times before it exits. However, if &#8211;reps=once, then each user will run through the urls.txt file exactly one time. </p>
-<p> For more information about the urls.txt file, see option -f &lt;file&gt;, &#8211;file=&lt;file&gt;</p>
+<p> If --reps=3 then each siege user will run three times before it exits. However, if --reps=once, then each user will run through the urls.txt file exactly one time. </p>
+<p> For more information about the urls.txt file, see option -f &lt;file&gt;, --file=&lt;file&gt;</p>
 <dt><code>-t NUMm</code>, <code>--time=NUMm</code></dt>
-<dd> This option is similar to &#8211;reps but instead of specifying the number of times each user should run, it specifies the amount of time each should run. </dd>
+<dd> This option is similar to --reps but instead of specifying the number of times each user should run, it specifies the amount of time each should run. </dd>
 <p> The value format is &#8220;NUMm&#8221;, where &#8220;NUM&#8221; is an amount of time and the &#8220;m&#8221; modifier is either S, M, or H for seconds, minutes and hours. To run <tt>siege</tt> for an hour, you could select any one of the following combinations: -t3600S, -t60M, -t1H. The modifier is not case sensitive, but it does require no space between the number and itself.</p>
 <dt><code>-d </code><code>NUM</code>, <code>--delay=NUM</code></dt>
-<dd> This option instructs <tt>siege</tt> how long to delay between each page request. The value NUM represents the number of seconds between each one. This number can be a decimal value. In fact the default is half a second (&#8211;delay=0.5). </dd>
+<dd> This option instructs <tt>siege</tt> how long to delay between each page request. The value NUM represents the number of seconds between each one. This number can be a decimal value. In fact the default is half a second (--delay=0.5). </dd>
 <p> The time between delay requests is NOT applied toward the transaction time. If two 0.1 second transactions have a 2 second delay between them, their average transaction time is run is 0.1 seconds. It is applied toward the total elapsed time. In this scenario, the elapsed time would be 2.2 seconds. </p>
 <p> NOTE: when the parser is enabled (see: -p/&#8211;parser), there is no delay between the page and its elements, i.e., style sheets, javascripts, etc. The delay is only between page requests.</p>
 <dt><code>-b</code>, <code>--benchmark</code></dt>
 <dd> This directive tells siege to go into benchmark mode. This means there is no delay between iterations.</dd>
 <dt><code>-i</code>, <code>--internet</code></dt>
-<dd> This option sets siege into what we call internet mode. It makes requests from the urls.txt file (see: -f &lt;file&gt; / &#8211;file=&lt;file&gt;) in random order.</dd>
+<dd> This option sets siege into what we call internet mode. It makes requests from the urls.txt file (see: -f &lt;file&gt; / --file=&lt;file&gt;) in random order.</dd>
 <dt><code>-f </code><code>FILE</code>, <code>--file=FILE</code></dt>
 <dd> This option tells siege to work with a list of urls inside a text file. The URLs are listed one per line. Unlike URLs that are passed as a command-line argument, the URLs in this file should not be quoted. </dd>
 <p> <tt>siege</tt>&#8216;s urls.txt parser supports comments and variables.</p>

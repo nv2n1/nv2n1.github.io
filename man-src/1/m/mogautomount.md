@@ -18,11 +18,11 @@ mogautomount[--verbose | -v] mogautomount[--help | -h]
 <p> You can do this at runtime without restarting mogstored, assuming you can add new block devices at runtime via your SCSI/SATA/etc controller.</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt>&#8211;help | -h</dt>
+<dt>--help | -h</dt>
 <dd> this help</dd>
-<dt>&#8211;verbose | -verbose</dt>
+<dt>--verbose | -verbose</dt>
 <dd> be verbose</dd>
-<dt>&#8211;chmod-mountpoints</dt>
+<dt>--chmod-mountpoints</dt>
 <dd> If a mogile device isn&#8217;t mounted yet, check to make sure the underlying filesystem has the directory set to be not readable or writable at all (chmod 0). This could help prevent mogstored from accidentally writing to the underlying filesystem.</dd></dl>
 <h2>RETURN CODE</h2>
 <p> 0 on success or inaction because no action needed to happen. </p>

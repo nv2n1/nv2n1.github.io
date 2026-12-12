@@ -23,9 +23,9 @@ description: "dh_python3 – calculates Python dependencies, adds maintainer scr
 <dt>&bull;</dt>
 <dd> build module/application using its standard build system, remember to build extensions for all supported Python 3 versions (loop over <code>py3versions -vr</code>),</dd>
 <dt>&bull;</dt>
-<dd> install files to the <i>standard</i> locations, add <i>&#8211;install-layout=deb</i> to setup.py&#8217;s install command if your package is using distutils,</dd>
+<dd> install files to the <i>standard</i> locations, add <i>--install-layout=deb</i> to setup.py&#8217;s install command if your package is using distutils,</dd>
 <dt>&bull;</dt>
-<dd> add <i>python3</i> to dh&#8217;s &#8211;with option, or:</dd>
+<dd> add <i>python3</i> to dh&#8217;s --with option, or:</dd>
 <dt>&bull;</dt>
 <dd> <i>include /usr/share/cdbs/1/class/python-distutils.mk</i> in debian/rules and depend on <i>cdbs (&gt;= 0.4.90)</i>, or:</dd>
 <dt>&bull;</dt>
@@ -43,9 +43,9 @@ description: "dh_python3 – calculates Python dependencies, adds maintainer scr
 <dd> If the <i>python3-bar</i> source package ships with a <i>debian/python3-bar.pydist</i> file (and uses dh_python3), this file will be included in the binary package as <i>/usr/share/dh-python/dist/cpython3/python3-bar</i>. During the build of <i>python3-foo</i>, dh_python3 will then find and use the file. </dd>
 <p> Both files have the same format described in <i>/usr/share/doc/dh-python/README.PyDist</i>. If all you want is to generate versioned dependencies (and assuming that the <i>python3-bar</i> package provides the <i>pybar</i> Python module), in most cases it will be sufficient to put the line <code>pybar python3-bar; PEP386</code> into either of the above files.</dl>
 <h3>private dirs</h3>
-<p> <i>/usr/share/foo</i>, <i>/usr/share/games/foo</i>, <i>/usr/lib/foo</i> and <i>/usr/lib/games/foo</i> private directories are scanned for Python files by default (where <i>foo</i> is binary package name). If your package is shipping Python files in some other directory, add another dh_python3 call in debian/rules with directory name as an argument &#8211; you can use different set of options in this call. If you need to change options (f.e. a list of supported Python 3 versions) for a private directory that is checked by default, invoke dh_python3 with &#8211;skip-private option and add another call with a path to this directory and new options.</p>
+<p> <i>/usr/share/foo</i>, <i>/usr/share/games/foo</i>, <i>/usr/lib/foo</i> and <i>/usr/lib/games/foo</i> private directories are scanned for Python files by default (where <i>foo</i> is binary package name). If your package is shipping Python files in some other directory, add another dh_python3 call in debian/rules with directory name as an argument &#8211; you can use different set of options in this call. If you need to change options (f.e. a list of supported Python 3 versions) for a private directory that is checked by default, invoke dh_python3 with --skip-private option and add another call with a path to this directory and new options.</p>
 <h3>debug packages</h3>
-<p> In binary packages which name ends with <i>-dbg</i>, all files in <i>/usr/lib/python3/dist-packages/</i> directory that have extensions different than <i>so</i> or <i>h</i> are removed by default. Use &#8211;no-dbg-cleaning option to disable this feature.</p>
+<p> In binary packages which name ends with <i>-dbg</i>, all files in <i>/usr/lib/python3/dist-packages/</i> directory that have extensions different than <i>so</i> or <i>h</i> are removed by default. Use --no-dbg-cleaning option to disable this feature.</p>
 <h3>pyinstall files</h3>
 <p> Files listed in debian/pkg.pyinstall file will be installed as public modules (i.e. into &#8230;/dist-packages/ directory) for all requested Python versions. </p>
 <p> Syntax: <code>path/to/file [VERSION_RANGE] [NAMESPACE]</code> </p>
@@ -104,7 +104,7 @@ description: "dh_python3 – calculates Python dependencies, adds maintainer scr
 <dt><code>-X</code><i>&nbsp;REGEXPR</i>,<code>&nbsp;--exclude=</code><i>REGEXPR</i></dt>
 <dd> exclude items that match given REGEXPR. You may use this option multiple times to build up a list of things to exclude.</dd>
 <dt><code>--compile-all</code></dt>
-<dd> compile all files from given private directory in postinst/rtupdate not just the ones provided by the package (i.e. do not pass the &#8211;package parameter to py3compile/py3clean)</dd>
+<dd> compile all files from given private directory in postinst/rtupdate not just the ones provided by the package (i.e. do not pass the --package parameter to py3compile/py3clean)</dd>
 <dt><code>--accept-upstream-versions</code></dt>
 <dd> accept upstream versions while translating Python dependencies into Debian ones</dd>
 <dt><code>--depends=</code><i>DEPENDS</i></dt>

@@ -18,17 +18,17 @@ description: "uhd_usrp_probe – USRP Hardware Driver Peripheral Report Utility"
 <h2>OPTIONS</h2>
 <dl>
 <dt>Device Address Arguments:</dt>
-<dd> &#8211;args <i>arg</i></dd>
+<dd> --args <i>arg</i></dd>
 <dt>Print a complete property tree:</dt>
-<dd> &#8211;tree</dd>
+<dd> --tree</dd>
 <dt>Query a string value from the properties tree:</dt>
-<dd> &#8211;string <i>arg</i></dd>
+<dd> --string <i>arg</i></dd>
 <dt>Print the version string and exit:</dt>
-<dd> &#8211;version</dd>
+<dd> --version</dd>
 <dt>This help information:</dt>
-<dd> &#8211;help</dd></dl>
+<dd> --help</dd></dl>
 <h2>IDENTIFYING USRP DEVICES</h2>
-<p> Devices are addressed through key/value string pairs. These string pairs can be used to narrow down the search for a specific device or group of devices. Most UHD utility applications and examples have a &#8211;args parameter that takes a device address, where the device address is expressed as a delimited string. See the documentation in types/device_addr.hpp for reference. </p>
+<p> Devices are addressed through key/value string pairs. These string pairs can be used to narrow down the search for a specific device or group of devices. Most UHD utility applications and examples have a --args parameter that takes a device address, where the device address is expressed as a delimited string. See the documentation in types/device_addr.hpp for reference. </p>
 <p> Every device has several ways of identifying it on the host system.</p>
 <h3>Identifying by hardware identifier</h3>
 <p> All USRP devices can be found through their hardware series identifier, which match to USRP devices as follows: </p>

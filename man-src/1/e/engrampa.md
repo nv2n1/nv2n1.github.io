@@ -32,7 +32,7 @@ description: "Engrampa – Archive Manager for MATE"
 <dt><code>-h, --extract-here</code></dt>
 <dd> Extract archives using the archive name as destination folder and quit the program</dd>
 <dt><code>--default-dir=FOLDER</code></dt>
-<dd> Default folder to use for the &#8216;&#8211;add&#8217; and &#8216;&#8211;extract&#8217; commands</dd>
+<dd> Default folder to use for the &#8216;--add&#8217; and &#8216;--extract&#8217; commands</dd>
 <dt><code>--force</code></dt>
 <dd> Create destination folder without asking confirmation</dd>
 <dt><code>--display=DISPLAY</code></dt>

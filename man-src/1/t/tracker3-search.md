@@ -61,7 +61,7 @@ description: "tracker3-search – Search for content by type or across all types
 <dd> Search through bookmarks matching <i>expression</i> (optional). Returns a list titles and links for each bookmark found.</dd></dl>
 <p> <code>-l, --limit=&lt;</code><i>limit</i><code>&gt;</code></p>
 <dl>
-<dd> Limit search to <i>limit</i> results. The default is 10 or 512 with &#8211;disable-snippets.</dd></dl>
+<dd> Limit search to <i>limit</i> results. The default is 10 or 512 with --disable-snippets.</dd></dl>
 <p> <code>-o, --offset=&lt;</code><i>offset</i><code>&gt;</code></p>
 <dl>
 <dd> Offset the search results by <i>offset</i>. For example, start at item number 10 in the results. The default is 0.</dd></dl>
@@ -70,13 +70,13 @@ description: "tracker3-search – Search for content by type or across all types
 <dd> Use OR for search terms instead of AND (the default)</dd></dl>
 <p> <code>-d, --detailed</code></p>
 <dl>
-<dd> Show the unique URN associated with each search result. This does not apply to &#8211;music-albums and &#8211;music-artists.</dd></dl>
+<dd> Show the unique URN associated with each search result. This does not apply to --music-albums and --music-artists.</dd></dl>
 <p> <code>-a, --all</code></p>
 <dl>
 <dd> Show results which might not be available. This might bebecause a removable media is not mounted for example. Without this option, resources are only shown if they exist. This option applies to all command line switches except</dd></dl>
 <p> <code>--disable-snippets</code></p>
 <dl>
-<dd> Results are shown with snippets. Snippets are context around the word that was searched for in the first place. This gives some idea of if the resource found is the right one. Snippets require Full Text Search to be compile time enabled AND to not be disabled with &#8211;disable-fts. Using &#8211;disable-snippets only shows the resources which matched, no context is provided about where the match occurred.</dd></dl>
+<dd> Results are shown with snippets. Snippets are context around the word that was searched for in the first place. This gives some idea of if the resource found is the right one. Snippets require Full Text Search to be compile time enabled AND to not be disabled with --disable-fts. Using --disable-snippets only shows the resources which matched, no context is provided about where the match occurred.</dd></dl>
 <p> <code>--disable-fts</code></p>
 <dl>
 <dd> If Full Text Search (FTS) is available, this option allows it to be disabled for one off searches. This returns results slightly using particular properties to match the search terms (like &quot;nie:title&quot;) instead of looking for the search terms amongst ALL properties. It is more limiting to do this, but sometimes searching without FTS can yield better results if the FTS ranking is off.</dd></dl>

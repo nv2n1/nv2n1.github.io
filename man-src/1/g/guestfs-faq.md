@@ -310,7 +310,7 @@ description: "guestfs-faq – libguestfs Frequently Asked Questions (FAQ)"
  3.6M   test1.img
 </pre>
 <p> (Compare the apparent size <code>100M</code> vs the actual size <code>3.6M</code>) </p>
-<p> If all this confuses you, use a non-sparse output format by specifying the <i>&#8211;convert</i> option, eg: </p>
+<p> If all this confuses you, use a non-sparse output format by specifying the <i>--convert</i> option, eg: </p>
 <pre>
  virt-sparsify --convert qcow2 disk.raw disk.qcow2
 </pre>
@@ -509,19 +509,19 @@ Shell(guestfish) ln - sf target linkname
 <p> The problems are similar to the problems with FUSE. </p>
 <p> GVFS is a better abstraction than POSIX/FUSE. There is an FTP backend for GVFS, which is encouraging because FTP is conceptually similar to the libguestfs API. However the GVFS FTP backend makes multiple simultaneous connections in order to keep interactivity, which we can&#8217;t easily do with libguestfs.</p>
 <h3>Why can I write to the disk, even though I added it read-only?</h3>
-<h3>Why does &#8211;ro appear to have no effect?</h3>
+<h3>Why does --ro appear to have no effect?</h3>
 <p> When you add a disk read-only, libguestfs places a writable overlay on top of the underlying disk. Writes go into this overlay, and are discarded when the handle is closed (or <tt>&quot;guestfish&quot;</tt> etc. exits). </p>
 <p> There are two reasons for doing it this way: Firstly read-only disks aren&#8217;t possible in many cases (eg. IDE simply doesn&#8217;t support them, so you couldn&#8217;t have an IDE-emulated read-only disk, although this is not common in real libguestfs installations). </p>
 <p> Secondly and more importantly, even if read-only disks were possible, you wouldn&#8217;t want them. Mounting any filesystem that has a journal, even <tt>&quot;mount -o ro&quot;</tt>, causes writes to the filesystem because the journal has to be replayed and metadata updated. If the disk was truly read-only, you wouldn&#8217;t be able to mount a dirty filesystem. </p>
 <p> To make it usable, we create the overlay as a place to temporarily store these writes, and then we discard it afterwards. This ensures that the underlying disk is always untouched. </p>
 <p> Note also that there is a regression test for this when building libguestfs (in <tt>&quot;tests/qemu&quot;</tt>). This is one reason why it's important for packagers to run the test suite.</p>
-<h3>Does &#8211;ro make all disks read-only?</h3>
+<h3>Does --ro make all disks read-only?</h3>
 <p> <i>No!</i> The <tt>&quot;--ro&quot;</tt> option only affects disks added on the command line, ie. using <tt>&quot;-a&quot;</tt> and <tt>&quot;-d&quot;</tt> options. </p>
 <p> In guestfish, if you use the <tt>&quot;add&quot;</tt> command, then disk is added read-write (unless you specify the <tt>&quot;readonly:true&quot;</tt> flag explicitly with the command).</p>
-<h3>Can I use guestfish &#8211;ro as a way to backup my virtual machines?</h3>
+<h3>Can I use guestfish --ro as a way to backup my virtual machines?</h3>
 <p> Usually this is <i>not</i> a good idea. The question is answered in more detail in this mailing list posting: <a rel="nofollow" href="https://www.redhat.com/archives/libguestfs/2010-August/msg00024.html">https://www.redhat.com/archives/libguestfs/2010-August/msg00024.html</a> </p>
 <p> See also the next question.</p>
-<h3>Why can't I run fsck on a live filesystem using guestfish &#8211;ro?</h3>
+<h3>Why can't I run fsck on a live filesystem using guestfish --ro?</h3>
 <p> This command will usually <i>not</i> work: </p>
 <pre>
  guestfish --ro -a /dev/vg/my_root_fs run : fsck /dev/sda
@@ -538,7 +538,7 @@ Shell(guestfish) ln - sf target linkname
  $ virt-rescue --ro guest.img
  &gt;&lt;rescue&gt; /sbin/fsck /dev/sda1
 </pre>
-<p> And the related question which then arises is why you can't type in full shell commands with all the &#8211;options in guestfish (but you can in <code><a href="/docs/linux/man/1-virt-rescue/">virt-rescue</a></code>(1)). </p>
+<p> And the related question which then arises is why you can't type in full shell commands with all the --options in guestfish (but you can in <code><a href="/docs/linux/man/1-virt-rescue/">virt-rescue</a></code>(1)). </p>
 <p> <code><a href="/docs/linux/man/1-guestfish/">guestfish</a></code>(1) is a program providing structured access to the <code>guestfs</code>(3) API. It happens to be a nice interactive shell too, but its primary purpose is structured access from shell scripts. Think of it more like a language binding, like Python and other bindings, but for shell. The key differentiating factor of guestfish (and the libguestfs API in general) is the ability to automate changes. </p>
 <p> <code><a href="/docs/linux/man/1-virt-rescue/">virt-rescue</a></code>(1) is a free-for-all freeform way to boot the libguestfs appliance and make arbitrary changes to your VM. It's not structured, you can&#8217;t automate it, but for making quick ad-hoc fixes to your guests, it can be quite useful. </p>
 <p> But, libguestfs also has a &#8220;backdoor&#8221; into the appliance allowing you to send arbitrary shell commands. It's not as flexible as virt-rescue, because you can&#8217;t interact with the shell commands, but here it is anyway: </p>

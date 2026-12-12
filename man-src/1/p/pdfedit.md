@@ -10,12 +10,12 @@ description: "pdfedit – Editor for PDF files"
 
 <p> pdfedit &#8211; Editor for PDF files</p>
 <h2>SYNOPSIS</h2>
-<p> pdfedit [file(s)] [&#8211;help] [&#8211;version] [-d (n)] [-console] [-script (filename)] [-run (filename)] [-eval (code)] [-s (filename)] [&#8211;]</p>
+<p> pdfedit [file(s)] [--help] [--version] [-d (n)] [-console] [-script (filename)] [-run (filename)] [-eval (code)] [-s (filename)] [&#8211;]</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><i>&#8211;help</i></dt>
+<dt><i>--help</i></dt>
 <dd> Print brief help about commandline options to STDOUT and exit</dd>
-<dt><i>&#8211;version</i></dt>
+<dt><i>--version</i></dt>
 <dd> Print version of editor to STDOUT and exit</dd>
 <dt><i>-d (n)</i></dt>
 <dd> Set verbosity of debugging messages reported by editor. Only messages below or equal level specified in parameter will be shown, default is debugging level 1. Also, any of symbolic constants defined below (case insensitive), or starting part of them may be given instead of corresponding number. </dd>

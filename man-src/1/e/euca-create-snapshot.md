@@ -10,10 +10,10 @@ description: "euca-create-snapshot – Create a snapshot of a volume"
 
 <p> euca-create-snapshot &#8211; Create a snapshot of a volume</p>
 <h2>SYNOPSIS</h2>
-<p> euca-create-snapshot [-d DESC] [&#8211;show-empty-fields] [-U URL]</p>
+<p> euca-create-snapshot [-d DESC] [--show-empty-fields] [-U URL]</p>
 <dl>
-<dt>[&#8211;region USER [at] REGION] [-I KEY_ID] [-S KEY]</dt>
-<dd> [&#8211;security-token TOKEN] [&#8211;debug] [&#8211;debugger] [&#8211;version] [-h] VOLUME</dd></dl>
+<dt>[--region USER [at] REGION] [-I KEY_ID] [-S KEY]</dt>
+<dd> [--security-token TOKEN] [--debug] [--debugger] [--version] [-h] VOLUME</dd></dl>
 <h2>DESCRIPTION</h2>
 <p> Create a snapshot of a volume</p>
 <h3>positional arguments:</h3>

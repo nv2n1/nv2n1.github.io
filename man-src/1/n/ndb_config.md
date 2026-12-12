@@ -20,7 +20,7 @@ description: "ndb_config – extract MySQL Cluster configuration information"
 <table BORDER>
 <tr VALIGN=top>
 <td> <code>Command-Line Format</code> </td>
-<td COLSPAN=2> &#8211;help
+<td COLSPAN=2> --help
 </td>
 </tr>
 </table>
@@ -40,7 +40,7 @@ description: "ndb_config – extract MySQL Cluster configuration information"
 <table BORDER>
 <tr VALIGN=top>
 <td> <code>Command-Line Format</code> </td>
-<td COLSPAN=2> &#8211;ndb-connectstring=name
+<td COLSPAN=2> --ndb-connectstring=name
 </td>
 </tr>
 <tr VALIGN=top>
@@ -67,7 +67,7 @@ description: "ndb_config – extract MySQL Cluster configuration information"
 <table BORDER>
 <tr VALIGN=top>
 <td> <code>Command-Line Format</code> </td>
-<td COLSPAN=2> &#8211;query=string
+<td COLSPAN=2> --query=string
 </td>
 </tr>
 <tr VALIGN=top>
@@ -97,7 +97,7 @@ description: "ndb_config – extract MySQL Cluster configuration information"
 <table BORDER>
 <tr VALIGN=top>
 <td> <code>Command-Line Format</code> </td>
-<td COLSPAN=2> &#8211;host=name
+<td COLSPAN=2> --host=name
 </td>
 </tr>
 <tr VALIGN=top>
@@ -129,7 +129,7 @@ description: "ndb_config – extract MySQL Cluster configuration information"
 <table BORDER>
 <tr VALIGN=top>
 <td> <code>Command-Line Format</code> </td>
-<td COLSPAN=2> &#8211;nodes
+<td COLSPAN=2> --nodes
 </td>
 </tr>
 <tr VALIGN=top>
@@ -152,7 +152,7 @@ description: "ndb_config – extract MySQL Cluster configuration information"
 <table BORDER>
 <tr VALIGN=top>
 <td> <code>Command-Line Format</code> </td>
-<td COLSPAN=2> &#8211;type=name
+<td COLSPAN=2> --type=name
 </td>
 </tr>
 <tr VALIGN=top>
@@ -179,7 +179,7 @@ description: "ndb_config – extract MySQL Cluster configuration information"
 <table BORDER>
 <tr VALIGN=top>
 <td> <code>Command-Line Format</code> </td>
-<td COLSPAN=2> &#8211;fields=string
+<td COLSPAN=2> --fields=string
 </td>
 </tr>
 <tr VALIGN=top>
@@ -209,7 +209,7 @@ description: "ndb_config – extract MySQL Cluster configuration information"
 <table BORDER>
 <tr VALIGN=top>
 <td> <code>Command-Line Format</code> </td>
-<td COLSPAN=2> &#8211;rows=string
+<td COLSPAN=2> --rows=string
 </td>
 </tr>
 <tr VALIGN=top>
@@ -284,7 +284,7 @@ Default: 0 (Min: 0, Max: 4294967039)
 </tr>
 <tr VALIGN=top>
 <td> <code>Command-Line Format</code> </td>
-<td COLSPAN=2> &#8211;configinfo &#8211;xml
+<td COLSPAN=2> --configinfo --xml
 </td>
 </tr>
 <tr VALIGN=top>

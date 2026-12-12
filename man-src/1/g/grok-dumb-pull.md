@@ -12,7 +12,7 @@ description: "GROK-DUMB-PULL – Update git repositories not managed by grokmirr
 <h2>SYNOPSIS</h2>
 <p> grok-dumb-pull [options] /path/to/repos</p>
 <h2>DESCRIPTION</h2>
-<p> This is a satellite utility that updates repositories not exported via grokmirror manifest. You will need to manually clone these repositories using &quot;git clone &#8211;mirror&quot; and then define a cronjob to update them as frequently as you require. Grok-dumb-pull will bluntly execute &quot;git remote update&quot; in each of them.</p>
+<p> This is a satellite utility that updates repositories not exported via grokmirror manifest. You will need to manually clone these repositories using &quot;git clone --mirror&quot; and then define a cronjob to update them as frequently as you require. Grok-dumb-pull will bluntly execute &quot;git remote update&quot; in each of them.</p>
 <h2>OPTIONS</h2>
 <dl>
 <dt><code>--version</code></dt>

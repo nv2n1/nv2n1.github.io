@@ -46,7 +46,7 @@ getfattr[-hRLP] - n name[-e en] pathname... getfattr[-hRLP] - d[-e en][-m patter
 <dt><code>-R</code>, <code>--recursive</code></dt>
 <dd> List the attributes of all files and directories recursively.</dd>
 <dt><code>-L</code>, <code>--logical</code></dt>
-<dd> Logical walk, follow symbolic links to directories. The default behaviour is to follow symbolic link arguments unless &#8211;no-dereference is given, and to skip symbolic links encountered in subdirectories. Only effective in combination with -R.</dd>
+<dd> Logical walk, follow symbolic links to directories. The default behaviour is to follow symbolic link arguments unless --no-dereference is given, and to skip symbolic links encountered in subdirectories. Only effective in combination with -R.</dd>
 <dt><code>-P</code>, <code>--physical</code></dt>
 <dd> Physical walk, do not follow symbolic links to directories. This also skips symbolic link arguments. Only effective in combination with -R.</dd>
 <dt><code>--version</code></dt>

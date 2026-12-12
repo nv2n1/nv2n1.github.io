@@ -24,12 +24,12 @@ description: "XMLTV::Grab_XML – Perl extension to fetch raw XMLTV data from a 
 <dd>Called at the start of the program to set up Date::Manip. You might want to override this with a method that sets the timezone.</dd>
 <dt>XMLTV::Grab_XML-&gt;<i>urls_by_date()</i></dt>
 <dd>Returns a hash mapping YYYYMMDD dates to a URL where listings for that date can be downloaded. This method is abstract, you must override it. </dd>
-<p> Arguments: the command line options for &#8211;config-file and &#8211;quiet.</p>
+<p> Arguments: the command line options for --config-file and --quiet.</p>
 <dt>XMLTV::Grab_XML-&gt;xml_from_data(data)</dt>
 <dd>Given page data for a particular day, turn it into XML.  The default implementation just returns the data unchanged, but you might override it if you need to decompress the data or patch it up.</dd>
 <dt>XMLTV::Grab_XML-&gt;<i>configure()</i></dt>
-<dd>Configure the grabber if needed. Arguments are &#8211;config-file option (or undef) and &#8211;quiet flag (or undef). </dd>
-<p> This method is not provided in the base class; if you don&#8217;t provide it then attempts to &#8211;configure will give a message that configuration is not necessary.</p>
+<dd>Configure the grabber if needed. Arguments are --config-file option (or undef) and --quiet flag (or undef). </dd>
+<p> This method is not provided in the base class; if you don&#8217;t provide it then attempts to --configure will give a message that configuration is not necessary.</p>
 <dt>XMLTV::Grab_XML-&gt;nextday(day)</dt>
 <dd>Bump a YYYYMMDD date by one. You probably shouldn&#8217;t override this.</dd>
 <dt>XMLTV::Grab_XML-&gt;<i>country()</i></dt>

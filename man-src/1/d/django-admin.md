@@ -22,7 +22,7 @@ description: "django-admin – Utility script for the Django Web framework"
 <p> <code>django.setup()</code> didn&#8217;t exist in previous versions of Django. </p>
 <p> The <code>django-admin</code> script should be on your system path if you installed Django via its <code>setup.py</code> utility. If it&#8217;s not on your path, you can find it in <code>site-packages/django/bin</code> within your Python installation. Consider symlinking it from some place on your path, such as <code>/usr/local/bin</code>. </p>
 <p> For Windows users, who do not have symlinking functionality available, you can copy <code>django-admin.exe</code> to a location on your existing path or edit the <code>PATH</code> settings (under <code>Settings -- Control Panel -- System -- Advanced -- Environment&#8230;</code>) to point to its installed location. </p>
-<p> Generally, when working on a single Django project, it&#8217;s easier to use <code>manage.py</code> than <code>django-admin</code>. If you need to switch between multiple Django settings files, use <code>django-admin</code> with <code>DJANGO_SETTINGS_MODULE</code> or the <i>&#8211;settings</i> command line option. </p>
+<p> Generally, when working on a single Django project, it&#8217;s easier to use <code>manage.py</code> than <code>django-admin</code>. If you need to switch between multiple Django settings files, use <code>django-admin</code> with <code>DJANGO_SETTINGS_MODULE</code> or the <i>--settings</i> command line option. </p>
 <p> The command-line examples throughout this document use <code>django-admin</code> to be consistent, but any example can use <code>manage.py</code> just as well.</dl>
 <h2>USAGE</h2>
 <pre><code>
@@ -51,7 +51,7 @@ $ django - admin&lt;command&gt;[options] $ manage.py&lt;command&gt;[options]
 </pre>
 </dd></dl>
 <h3>Displaying debug output</h3>
-<p> Use <i>&#8211;verbosity</i> to specify the amount of notification and debug information that <code>django-admin</code> should print to the console. For more details, see the documentation for the <i>&#8211;verbosity</i> option.</p>
+<p> Use <i>--verbosity</i> to specify the amount of notification and debug information that <code>django-admin</code> should print to the console. For more details, see the documentation for the <i>--verbosity</i> option.</p>
 <h2>AVAILABLE COMMANDS</h2>
 <h3>check &lt;appname appname &#8230;&gt;</h3>
 <dl>
@@ -86,8 +86,8 @@ python manage.py check --deploy --settings=production_settings
 <dt><code>django-admin compilemessages</code></dt>
 <dd>
 <p> Compiles .po files created by <i>makemessages</i> to .mo files for use with the builtin gettext support. See <code>/topics/i18n/index</code>. </p>
-<p> Use the <i>&#8211;locale</i> option (or its shorter version <code>-l</code>) to specify the locale(s) to process. If not provided, all locales are processed. </p>
-<p> Use the <i>&#8211;exclude</i> option (or its shorter version <code>-x</code>) to specify the locale(s) to exclude from processing. If not provided, no locales are excluded. </p>
+<p> Use the <i>--locale</i> option (or its shorter version <code>-l</code>) to specify the locale(s) to process. If not provided, all locales are processed. </p>
+<p> Use the <i>--exclude</i> option (or its shorter version <code>-x</code>) to specify the locale(s) to exclude from processing. If not provided, no locales are excluded. </p>
 <p> You can pass <code>--use-fuzzy</code> option (or <code>-f</code>) to include fuzzy translations into compiled files. </p>
 <p> Added <code>--exclude</code> and <code>--use-fuzzy</code> options. </p>
 <p> Example usage: </p>
@@ -104,8 +104,8 @@ python manage.py check --deploy --settings=production_settings
 <dt><code>django-admin createcachetable</code></dt>
 <dd>
 <p> Creates the cache tables for use with the database cache backend. See <code>/topics/cache</code> for more information. </p>
-<p> The <i>&#8211;database</i> option can be used to specify the database onto which the cachetable will be installed. </p>
-<p> It is no longer necessary to provide the cache table name or the <i>&#8211;database</i> option. Django takes this information from your settings file. If you have configured multiple caches or multiple databases, all cache tables are created. </p>
+<p> The <i>--database</i> option can be used to specify the database onto which the cachetable will be installed. </p>
+<p> It is no longer necessary to provide the cache table name or the <i>--database</i> option. Django takes this information from your settings file. If you have configured multiple caches or multiple databases, all cache tables are created. </p>
 </dd></dl>
 <h3>dbshell</h3>
 <dl>
@@ -119,14 +119,14 @@ python manage.py check --deploy --settings=production_settings
 <dt>&bull;</dt>
 <dd> For SQLite, this runs the <code>sqlite3</code> command-line client. </dd>
 <p> This command assumes the programs are on your <code>PATH</code> so that a simple call to the program name (<code>psql</code>, <code>mysql</code>, <code>sqlite3</code>) will find the program in the right place. There&#8217;s no way to specify the location of the program manually. </p>
-<p> The <i>&#8211;database</i> option can be used to specify the database onto which to open a shell.</dl>
+<p> The <i>--database</i> option can be used to specify the database onto which to open a shell.</dl>
 <h3>diffsettings</h3>
 <dl>
 <dt><code>django-admin diffsettings</code></dt>
 <dd>
 <p> Displays differences between the current settings file and Django&#8217;s default settings. </p>
 <p> Settings that don&#8217;t appear in the defaults are followed by <code>&quot;###&quot;</code>. For example, the default settings don&#8217;t define <code>ROOT_URLCONF</code>, so <code>ROOT_URLCONF</code> is followed by <code>&quot;###&quot;</code> in the output of <code>diffsettings</code>. </p>
-<p> The <i>&#8211;all</i> option may be provided to display all settings, even if they have Django&#8217;s default value. Such settings are prefixed by <code>&quot;###&quot;</code>.</dd></dl>
+<p> The <i>--all</i> option may be provided to display all settings, even if they have Django&#8217;s default value. Such settings are prefixed by <code>&quot;###&quot;</code>.</dd></dl>
 <h3>dumpdata &lt;app_label app_label app_label.Model &#8230;&gt;</h3>
 <dl>
 <dt><code>django-admin dumpdata</code></dt>
@@ -135,15 +135,15 @@ python manage.py check --deploy --settings=production_settings
 <p> If no application name is provided, all installed applications will be dumped. </p>
 <p> The output of <code>dumpdata</code> can be used as input for <i>loaddata</i>. </p>
 <p> Note that <code>dumpdata</code> uses the default manager on the model for selecting the records to dump. If you&#8217;re using a <i>custom manager</i> as the default manager and it filters some of the available records, not all of the objects will be dumped. </p>
-<p> The <i>&#8211;all</i> option may be provided to specify that <code>dumpdata</code> should use Django&#8217;s base manager, dumping records which might otherwise be filtered or modified by a custom manager.</p>
+<p> The <i>--all</i> option may be provided to specify that <code>dumpdata</code> should use Django&#8217;s base manager, dumping records which might otherwise be filtered or modified by a custom manager.</p>
 </dd><dt><code>--format &lt;fmt&gt;</code></dt>
 <dd>
 <p> By default, <code>dumpdata</code> will format its output in JSON, but you can use the <code>--format</code> option to specify another format. Currently supported formats are listed in <i>serialization-formats</i>.</p>
 </dd><dt><code>--indent &lt;num&gt;</code></dt>
 <dd>
 <p> By default, <code>dumpdata</code> will output all data on a single line. This isn&#8217;t easy for humans to read, so you can use the <code>--indent</code> option to pretty-print the output with a number of indentation spaces. </p>
-<p> The <i>&#8211;exclude</i> option may be provided to prevent specific applications or models (specified as in the form of <code>app_label.ModelName</code>) from being dumped. If you specify a model name to <code>dumpdata</code>, the dumped output will be restricted to that model, rather than the entire application. You can also mix application names and model names. </p>
-<p> The <i>&#8211;database</i> option can be used to specify the database from which data will be dumped.</p>
+<p> The <i>--exclude</i> option may be provided to prevent specific applications or models (specified as in the form of <code>app_label.ModelName</code>) from being dumped. If you specify a model name to <code>dumpdata</code>, the dumped output will be restricted to that model, rather than the entire application. You can also mix application names and model names. </p>
+<p> The <i>--database</i> option can be used to specify the database from which data will be dumped.</p>
 </dd><dt><code>--natural-foreign</code></dt>
 <dd>
 <p> When this option is specified, Django will use the <code>natural_key()</code> model method to serialize any foreign key and many-to-many relationship to objects of the type that defines the method. If you are dumping <code>contrib.auth</code> <code>Permission</code> objects or <code>contrib.contenttypes</code> <code>ContentType</code> objects, you should probably be using this flag. See the <i>natural keys</i> documentation for more details on this and the next option.</p>
@@ -152,7 +152,7 @@ python manage.py check --deploy --settings=production_settings
 <p> When this option is specified, Django will not provide the primary key in the serialized data of this object since it can be calculated during deserialization.</p>
 </dd><dt><code>--natural</code></dt>
 <dd>
-<p> Deprecated since version 1.7: Equivalent to the <i>&#8211;natural-foreign</i> option; use that instead. </p>
+<p> Deprecated since version 1.7: Equivalent to the <i>--natural-foreign</i> option; use that instead. </p>
 <p> Use <i>natural keys</i> to represent any foreign key and many-to-many relationship with a model that provides a natural key definition.</p>
 </dd><dt><code>--pks</code></dt>
 <dd>
@@ -165,8 +165,8 @@ python manage.py check --deploy --settings=production_settings
 <dt><code>django-admin flush</code></dt>
 <dd>
 <p> Removes all data from the database, re-executes any post-synchronization handlers, and reinstalls any initial data fixtures. </p>
-<p> The <i>&#8211;noinput</i> option may be provided to suppress all user prompts. </p>
-<p> The <i>&#8211;database</i> option may be used to specify the database to flush.</dd></dl>
+<p> The <i>--noinput</i> option may be provided to suppress all user prompts. </p>
+<p> The <i>--database</i> option may be used to specify the database to flush.</dd></dl>
 <h3><code>--no-initial-data</code></h3>
 <p> Use <code>--no-initial-data</code> to avoid loading the initial_data fixture.</p>
 <h3>inspectdb</h3>
@@ -185,7 +185,7 @@ python manage.py check --deploy --settings=production_settings
 <p> <code>inspectdb</code> works with PostgreSQL, MySQL and SQLite. Foreign-key detection only works in PostgreSQL and with certain types of MySQL tables. </p>
 <p> Django doesn&#8217;t create database defaults when a <code>default</code> is specified on a model field. Similarly, database defaults aren&#8217;t translated to model field defaults or detected in any fashion by <code>inspectdb</code>. </p>
 <p> By default, <code>inspectdb</code> creates unmanaged models. That is, <code>managed = False</code> in the model&#8217;s <code>Meta</code> class tells Django not to manage each table&#8217;s creation, modification, and deletion. If you do want to allow Django to manage the table&#8217;s lifecycle, you&#8217;ll need to change the <code>managed</code> option to <code>True</code> (or simply remove it because <code>True</code> is its default value). </p>
-<p> The <i>&#8211;database</i> option may be used to specify the database to introspect. </p>
+<p> The <i>--database</i> option may be used to specify the database to introspect. </p>
 <p> A feature to inspect database views was added. In previous versions, only tables (not views) were inspected. </p>
 </dl>
 <h3>loaddata &lt;fixture fixture &#8230;&gt;</h3>
@@ -193,13 +193,13 @@ python manage.py check --deploy --settings=production_settings
 <dt><code>django-admin loaddata</code></dt>
 <dd>
 <p> Searches for and loads the contents of the named fixture into the database. </p>
-<p> The <i>&#8211;database</i> option can be used to specify the database onto which the data will be loaded.</p>
+<p> The <i>--database</i> option can be used to specify the database onto which the data will be loaded.</p>
 </dd><dt><code>--ignorenonexistent</code></dt>
 <dd>
-<p> The <i>&#8211;ignorenonexistent</i> option can be used to ignore fields and models that may have been removed since the fixture was originally generated.</p>
+<p> The <i>--ignorenonexistent</i> option can be used to ignore fields and models that may have been removed since the fixture was originally generated.</p>
 </dd><dt><code>--app</code></dt>
 <dd>
-<p> The <i>&#8211;app</i> option can be used to specify a single app to look for fixtures in rather than looking through all apps. </p>
+<p> The <i>--app</i> option can be used to specify a single app to look for fixtures in rather than looking through all apps. </p>
 <p> <code>--app</code> was added. </p>
 <p> <code>--ignorenonexistent</code> also ignores non-existent models. </p>
 </dd></dl>
@@ -285,12 +285,12 @@ django-admin makemessages --all
 <pre>
 django-admin makemessages --locale=de --extension xhtml
 </pre>
-<p> Separate multiple extensions with commas or use -e or &#8211;extension multiple times: </p>
+<p> Separate multiple extensions with commas or use -e or --extension multiple times: </p>
 <pre>
 django-admin makemessages --locale=de --extension=html,txt --extension xml
 </pre>
-<p> Use the <i>&#8211;locale</i> option (or its shorter version <code>-l</code>) to specify the locale(s) to process. </p>
-<p> Use the <i>&#8211;exclude</i> option (or its shorter version <code>-x</code>) to specify the locale(s) to exclude from processing. If not provided, no locales are excluded. </p>
+<p> Use the <i>--locale</i> option (or its shorter version <code>-l</code>) to specify the locale(s) to process. </p>
+<p> Use the <i>--exclude</i> option (or its shorter version <code>-x</code>) to specify the locale(s) to exclude from processing. If not provided, no locales are excluded. </p>
 <p> Example usage: </p>
 <pre><code>
 django - admin makemessages-- locale = pt_BR
@@ -328,7 +328,7 @@ django-admin makemessages --locale=en_US --ignore=apps/* --ignore=secret/*.html
 </pre>
 </dd><dt><code>--no-default-ignore</code></dt>
 <dd>
-<p> Use the <code>--no-default-ignore</code> option to disable the default values of <i>&#8211;ignore</i>.</p>
+<p> Use the <code>--no-default-ignore</code> option to disable the default values of <i>--ignore</i>.</p>
 </dd><dt><code>--no-wrap</code></dt>
 <dd>
 <p> Use the <code>--no-wrap</code> option to disable breaking long message lines into several lines in language files.</p>
@@ -353,7 +353,7 @@ django-admin makemessages --locale=en_US --ignore=apps/* --ignore=secret/*.html
 <p> The <code>--dry-run</code> option shows what migrations would be made without actually writing any migrations files to disk. Using this option along with <code>--verbosity 3</code> will also show the complete migrations files that would be written.</p>
 </dd><dt><code>--merge</code></dt>
 <dd>
-<p> The <code>--merge</code> option enables fixing of migration conflicts. The <i>&#8211;noinput</i> option may be provided to suppress user prompts during a merge.</p>
+<p> The <code>--merge</code> option enables fixing of migration conflicts. The <i>--noinput</i> option may be provided to suppress user prompts during a merge.</p>
 </dd><dt><code>--name, -n</code></dt>
 <dd>
 <p> The <code>--name</code> option allows you to give the migration(s) a custom name instead of a generated one.</p>
@@ -373,7 +373,7 @@ django-admin makemessages --locale=en_US --ignore=apps/* --ignore=secret/*.html
 <dt>&bull;</dt>
 <dd> <code>&lt;app_label&gt; &lt;migrationname&gt;</code>: Brings the database schema to a state where the named migration is applied, but no later migrations in the same app are applied. This may involve unapplying migrations if you have previously migrated past the named migration. Use the name <code>zero</code> to unapply all migrations for an app. </dd>
 <p> Unlike <code>syncdb</code>, this command does not prompt you to create a superuser if one doesn&#8217;t exist (assuming you are using <code>django.contrib.auth</code>). Use <i>createsuperuser</i> to do that if you wish. </p>
-<p> The <i>&#8211;database</i> option can be used to specify the database to migrate.</p>
+<p> The <i>--database</i> option can be used to specify the database to migrate.</p>
 <dt><code>--fake</code></dt>
 <dd>
 <p> The <code>--fake</code> option tells Django to mark the migrations as having been applied or unapplied, but without actually running the SQL to change your database schema. </p>
@@ -579,22 +579,22 @@ django-admin shell --plain --no-startup
 <dt><code>django-admin sql</code></dt>
 <dd>
 <p> Prints the CREATE TABLE SQL statements for the given app name(s). </p>
-<p> The <i>&#8211;database</i> option can be used to specify the database for which to print the SQL.</dd></dl>
+<p> The <i>--database</i> option can be used to specify the database for which to print the SQL.</dd></dl>
 <h3>sqlall &lt;app_label app_label &#8230;&gt;</h3>
 <dl>
 <dt><code>django-admin sqlall</code></dt>
 <dd>
 <p> Prints the CREATE TABLE and initial-data SQL statements for the given app name(s). </p>
 <p> Refer to the description of <i>sqlcustom</i> for an explanation of how to specify initial data. </p>
-<p> The <i>&#8211;database</i> option can be used to specify the database for which to print the SQL. </p>
-<p> The <code>sql*</code> management commands now respect the <code>allow_migrate()</code> method of <code>DATABASE_ROUTERS</code>. If you have models synced to non-default databases, use the <i>&#8211;database</i> flag to get SQL for those models (previously they would always be included in the output). </p>
+<p> The <i>--database</i> option can be used to specify the database for which to print the SQL. </p>
+<p> The <code>sql*</code> management commands now respect the <code>allow_migrate()</code> method of <code>DATABASE_ROUTERS</code>. If you have models synced to non-default databases, use the <i>--database</i> flag to get SQL for those models (previously they would always be included in the output). </p>
 </dd></dl>
 <h3>sqlclear &lt;app_label app_label &#8230;&gt;</h3>
 <dl>
 <dt><code>django-admin sqlclear</code></dt>
 <dd>
 <p> Prints the DROP TABLE SQL statements for the given app name(s). </p>
-<p> The <i>&#8211;database</i> option can be used to specify the database for which to print the SQL.</dd></dl>
+<p> The <i>--database</i> option can be used to specify the database for which to print the SQL.</dd></dl>
 <h3>sqlcustom &lt;app_label app_label &#8230;&gt;</h3>
 <dl>
 <dt><code>django-admin sqlcustom</code></dt>
@@ -603,32 +603,32 @@ django-admin shell --plain --no-startup
 <p> For each model in each specified app, this command looks for the file <code>&lt;app_label&gt;/sql/&lt;modelname&gt;.sql</code>, where <code>&lt;app_label&gt;</code> is the given app name and <code>&lt;modelname&gt;</code> is the model&#8217;s name in lowercase. For example, if you have an app <code>news</code> that includes a <code>Story</code> model, <code>sqlcustom</code> will attempt to read a file <code>news/sql/story.sql</code> and append it to the output of this command. </p>
 <p> Each of the SQL files, if given, is expected to contain valid SQL. The SQL files are piped directly into the database after all of the models&#8217; table-creation statements have been executed. Use this SQL hook to make any table modifications, or insert any SQL functions into the database. </p>
 <p> Note that the order in which the SQL files are processed is undefined. </p>
-<p> The <i>&#8211;database</i> option can be used to specify the database for which to print the SQL.</dd></dl>
+<p> The <i>--database</i> option can be used to specify the database for which to print the SQL.</dd></dl>
 <h3>sqldropindexes &lt;app_label app_label &#8230;&gt;</h3>
 <dl>
 <dt><code>django-admin sqldropindexes</code></dt>
 <dd>
 <p> Prints the DROP INDEX SQL statements for the given app name(s). </p>
-<p> The <i>&#8211;database</i> option can be used to specify the database for which to print the SQL.</dd></dl>
+<p> The <i>--database</i> option can be used to specify the database for which to print the SQL.</dd></dl>
 <h3>sqlflush</h3>
 <dl>
 <dt><code>django-admin sqlflush</code></dt>
 <dd>
 <p> Prints the SQL statements that would be executed for the <i>flush</i> command. </p>
-<p> The <i>&#8211;database</i> option can be used to specify the database for which to print the SQL.</dd></dl>
+<p> The <i>--database</i> option can be used to specify the database for which to print the SQL.</dd></dl>
 <h3>sqlindexes &lt;app_label app_label &#8230;&gt;</h3>
 <dl>
 <dt><code>django-admin sqlindexes</code></dt>
 <dd>
 <p> Prints the CREATE INDEX SQL statements for the given app name(s). </p>
-<p> The <i>&#8211;database</i> option can be used to specify the database for which to print the SQL.</dd></dl>
+<p> The <i>--database</i> option can be used to specify the database for which to print the SQL.</dd></dl>
 <h3>sqlmigrate &lt;app_label&gt; &lt;migrationname&gt;</h3>
 <dl>
 <dt><code>django-admin sqlmigrate</code></dt>
 <dd>
 <p> Prints the SQL for the named migration. This requires an active database connection, which it will use to resolve constraint names; this means you must generate the SQL against a copy of the database you wish to later apply it on. </p>
 <p> Note that <code>sqlmigrate</code> doesn&#8217;t colorize its output. </p>
-<p> The <i>&#8211;database</i> option can be used to specify the database for which to generate the SQL.</p>
+<p> The <i>--database</i> option can be used to specify the database for which to generate the SQL.</p>
 </dd><dt><code>--backwards</code></dt>
 <dd>
 <p> By default, the SQL created is for running the migration in the forwards direction. Pass <code>--backwards</code> to generate the SQL for unapplying the migration instead.</dd></dl>
@@ -639,7 +639,7 @@ django-admin shell --plain --no-startup
 <p> Prints the SQL statements for resetting sequences for the given app name(s). </p>
 <p> Sequences are indexes used by some database engines to track the next available number for automatically incremented fields. </p>
 <p> Use this command to generate SQL which will fix cases where a sequence is out of sync with its automatically incremented field data. </p>
-<p> The <i>&#8211;database</i> option can be used to specify the database for which to print the SQL.</dd></dl>
+<p> The <i>--database</i> option can be used to specify the database for which to print the SQL.</dd></dl>
 <h3>squashmigrations &lt;app_label&gt; &lt;migration_name&gt;</h3>
 <dl>
 <dt><code>django-admin squashmigrations</code></dt>
@@ -744,7 +744,7 @@ django-admin startproject --template=<a rel="nofollow" href="https://github.com/
 <p> The <code>--reverse</code> option can be used to sort test cases in the opposite order. This may help in debugging tests that aren&#8217;t properly isolated and have side effects. <i>Grouping by test class</i> is preserved when using this option.</p>
 </dd><dt><code>--debug-sql</code></dt>
 <dd>
-<p> The <code>--debug-sql</code> option can be used to enable <i>SQL logging</i> for failing tests. If <i>&#8211;verbosity</i> is <code>2</code>, then queries in passing tests are also output.</dd></dl>
+<p> The <code>--debug-sql</code> option can be used to enable <i>SQL logging</i> for failing tests. If <i>--verbosity</i> is <code>2</code>, then queries in passing tests are also output.</dd></dl>
 <h3>testserver &lt;fixture fixture &#8230;&gt;</h3>
 <dl>
 <dt><code>django-admin testserver</code></dt>
@@ -781,7 +781,7 @@ django-admin testserver fixture1 fixture2 --addrport 7000
 <pre>
 django-admin testserver --addrport 1.2.3.4:7000 test
 </pre>
-<p> The <i>&#8211;noinput</i> option may be provided to suppress all user prompts.</dd></dl>
+<p> The <i>--noinput</i> option may be provided to suppress all user prompts.</dd></dl>
 <h3>validate</h3>
 <dl>
 <dt><code>django-admin validate</code></dt>

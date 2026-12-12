@@ -26,7 +26,7 @@ description: "mdadm – manage MD devices aka Linux Software RAID"
 <dt><code>Grow</code></dt>
 <dd>Grow (or shrink) an array, or otherwise reshape it in some way. Currently supported growth options including changing the active size of component devices and changing the number of active devices in Linear and RAID levels 0/1/4/5/6, changing the RAID level between 0, 1, 5, and 6, and between 0 and 10, changing the chunk size and layout for RAID 0,4,5,6,10 as well as adding or removing a write-intent bitmap and changing the array&#8217;s consistency policy. </dd>
 <dt><code>Incremental Assembly</code></dt>
-<dd>Add a single device to an appropriate array. If the addition of the device makes the array runnable, the array will be started. This provides a convenient interface to a <i>hot-plug</i> system. As each device is detected, <i>mdadm</i> has a chance to include it in some array as appropriate. Optionally, when the <i>&#8211;fail</i> flag is passed in we will remove the device from any active array instead of adding it. </dd>
+<dd>Add a single device to an appropriate array. If the addition of the device makes the array runnable, the array will be started. This provides a convenient interface to a <i>hot-plug</i> system. As each device is detected, <i>mdadm</i> has a chance to include it in some array as appropriate. Optionally, when the <i>--fail</i> flag is passed in we will remove the device from any active array instead of adding it. </dd>
 <p> If a <code>CONTAINER</code> is passed to <i>mdadm</i> in this mode, then any arrays within that container will be assembled and started. </p>
 <dt><code>Manage</code></dt>
 <dd>This is for doing things to specific components of an array such as adding new spares and removing faulty devices. </dd>
@@ -212,7 +212,7 @@ description: "mdadm – manage MD devices aka Linux Software RAID"
 <dt><code>--write-journal</code></dt>
 <dd>Specify journal device for the RAID-4/5/6 array. The journal device should be a SSD with reasonable lifetime. </dd>
 <dt><code>--symlinks</code></dt>
-<dd>Auto creation of symlinks in /dev to /dev/md, option &#8211;symlinks must be &#8216;no&#8217; or &#8216;yes&#8217; and work with &#8211;create and &#8211;build. </dd>
+<dd>Auto creation of symlinks in /dev to /dev/md, option --symlinks must be &#8216;no&#8217; or &#8216;yes&#8217; and work with --create and --build. </dd>
 <dt><code>-k</code>, <code>--consistency-policy=</code></dt>
 <dd>Specify how the array maintains consistency in case of unexpected shutdown. Only relevant for RAID levels with redundancy. Currently supported options are:</dd>
 <dl>
@@ -226,7 +226,7 @@ description: "mdadm – manage MD devices aka Linux Software RAID"
 <dt><code>ppl</code></dt>
 <dd>For RAID5 only, Partial Parity Log is used to close the write hole and eliminate resync. PPL is stored in the metadata region of RAID member drives, no additional journal drive is needed. </dd>
 </dl>
-<p> Can be used with &#8211;grow to change the consistency policy of an active array in some cases. See CONSISTENCY POLICY CHANGES below.</dl>
+<p> Can be used with --grow to change the consistency policy of an active array in some cases. See CONSISTENCY POLICY CHANGES below.</dl>
 </dl>
 <h2>For assemble:</h2>
 <dl>
@@ -310,7 +310,7 @@ description: "mdadm – manage MD devices aka Linux Software RAID"
 <dt><code>--readwrite</code></dt>
 <dd>Subsequent devices that are added or re-added will have the &#8216;write-mostly&#8217; flag cleared.</dd>
 <dt><code>--cluster-confirm</code></dt>
-<dd>Confirm the existence of the device. This is issued in response to an &#8211;add request by a node in a cluster. When a node adds a device it sends a message to all nodes in the cluster to look for a device with a UUID. This translates to a udev notification with the UUID of the device to be added and the slot number. The receiving node must acknowledge this message with &#8211;cluster-confirm. Valid arguments are &lt;slot&gt;:&lt;devicename&gt; in case the device is found or &lt;slot&gt;:missing in case the device is not found. </dd>
+<dd>Confirm the existence of the device. This is issued in response to an --add request by a node in a cluster. When a node adds a device it sends a message to all nodes in the cluster to look for a device with a UUID. This translates to a udev notification with the UUID of the device to be added and the slot number. The receiving node must acknowledge this message with --cluster-confirm. Valid arguments are &lt;slot&gt;:&lt;devicename&gt; in case the device is found or &lt;slot&gt;:missing in case the device is not found. </dd>
 <dt><code>--add-journal</code></dt>
 <dd>Add journal to an existing array, or recreate journal for RAID-4/5/6 array that lost a journal device. To avoid interrupting on-going write opertions, <code>--add-journal</code> only works for array in Read-Only state. </dd>
 <dt><code>--failfast</code></dt>
@@ -318,7 +318,7 @@ description: "mdadm – manage MD devices aka Linux Software RAID"
 <dt><code>--nofailfast</code></dt>
 <dd>Subsequent devices that are re-added will be re-added without the &#8216;failfast&#8217; flag set. </dd>
 </dl>
-<p> Each of these options requires that the first device listed is the array to be acted upon, and the remainder are component devices to be added, removed, marked as faulty, etc. Several different operations can be specified for different devices, e.g. mdadm /dev/md0 &#8211;add /dev/sda1 &#8211;fail /dev/sdb1 &#8211;remove /dev/sdb1 Each operation applies to all devices listed until the next operation. </p>
+<p> Each of these options requires that the first device listed is the array to be acted upon, and the remainder are component devices to be added, removed, marked as faulty, etc. Several different operations can be specified for different devices, e.g. mdadm /dev/md0 --add /dev/sda1 --fail /dev/sdb1 --remove /dev/sdb1 Each operation applies to all devices listed until the next operation. </p>
 <p> If an array is using a write-intent bitmap, then devices which have been removed can be re-added in a way that avoids a full reconstruction but instead just updates the blocks that have changed since the device was removed. For arrays with persistent metadata (superblocks) this is done automatically. For arrays created with <code>--build</code> mdadm needs to be told that this device we removed recently with <code>--re-add</code>. </p>
 <p> Devices can only be removed from an array if they are not in active use, i.e. that must be spares or failed devices. To remove an active device, it must first be marked as <code>faulty.</code></p>
 <h2>For Misc mode:</h2>
@@ -353,11 +353,11 @@ description: "mdadm – manage MD devices aka Linux Software RAID"
 <dd>mark array as readwrite. </dd>
 <dt><code>--zero-superblock</code></dt>
 <dd>If the device contains a valid md superblock, the block is overwritten with zeros. With <code>--force</code> the block where the superblock would be is overwritten even if it doesn&#8217;t appear to be valid. </dd>
-<p> <code>Note:</code> Be careful to call &#8211;zero-superblock with clustered raid, make sure array isn&#8217;t used or assembled in other cluster node before execute it. </p>
+<p> <code>Note:</code> Be careful to call --zero-superblock with clustered raid, make sure array isn&#8217;t used or assembled in other cluster node before execute it. </p>
 <dt><code>--kill-subarray=</code></dt>
-<dd>If the device is a container and the argument to &#8211;kill-subarray specifies an inactive subarray in the container, then the subarray is deleted. Deleting all subarrays will leave an &#8217;empty-container&#8217; or spare superblock on the drives. See <code>--zero-superblock</code> for completely removing a superblock. Note that some formats depend on the subarray index for generating a UUID, this command will fail if it would change the UUID of an active subarray. </dd>
+<dd>If the device is a container and the argument to --kill-subarray specifies an inactive subarray in the container, then the subarray is deleted. Deleting all subarrays will leave an &#8217;empty-container&#8217; or spare superblock on the drives. See <code>--zero-superblock</code> for completely removing a superblock. Note that some formats depend on the subarray index for generating a UUID, this command will fail if it would change the UUID of an active subarray. </dd>
 <dt><code>--update-subarray=</code></dt>
-<dd>If the device is a container and the argument to &#8211;update-subarray specifies a subarray in the container, then attempt to update the given superblock field in the subarray. See below in <code>MISC MODE</code> for details. </dd>
+<dd>If the device is a container and the argument to --update-subarray specifies a subarray in the container, then attempt to update the given superblock field in the subarray. See below in <code>MISC MODE</code> for details. </dd>
 <dt><code>-t</code>, <code>--test</code></dt>
 <dd>When used with <code>--detail</code>, the exit status of <i>mdadm</i> is set to reflect the status of the device. See below in <code>MISC MODE</code> for details. </dd>
 <dt><code>-W</code>, <code>--wait</code></dt>
@@ -379,7 +379,7 @@ description: "mdadm – manage MD devices aka Linux Software RAID"
 <dt><code>--fail</code>, <code>-f</code></dt>
 <dd>This allows the hot-plug system to remove devices that have fully disappeared from the kernel. It will first fail and then remove the device from any array it belongs to. The device name given should be a kernel device name such as &quot;sda&quot;, not a name in <i>/dev</i>. </dd>
 <dt><code>--path=</code></dt>
-<dd>Only used with &#8211;fail. The &#8216;path&#8217; given will be recorded so that if a new device appears at the same location it can be automatically added to the same array. This allows the failed device to be automatically replaced by a new device without metadata if it appears at specified path. This option is normally only set by a <i>udev</i> script. </dd>
+<dd>Only used with --fail. The &#8216;path&#8217; given will be recorded so that if a new device appears at the same location it can be automatically added to the same array. This allows the failed device to be automatically replaced by a new device without metadata if it appears at specified path. This option is normally only set by a <i>udev</i> script. </dd>
 </dl>
 <h2>For Monitor mode:</h2>
 <dl>
@@ -442,7 +442,7 @@ description: "mdadm – manage MD devices aka Linux Software RAID"
  <code>--raid-devices=</code><i>Z</i> <i>devices</i> </dd>
 </dl>
 <p> This usage will initialise a new md array, associate some devices with it, and activate the array. </p>
-<p> The named device will normally not exist when <i>mdadm &#8211;create</i> is run, but will be created by <i>udev</i> once the array becomes active. </p>
+<p> The named device will normally not exist when <i>mdadm --create</i> is run, but will be created by <i>udev</i> once the array becomes active. </p>
 <p> As devices are added, they are checked to see if they contain RAID superblocks or filesystems. They are also checked to see if the variance in device size exceeds 1%. </p>
 <p> If any discrepancy is found, the array will not automatically be run, though the presence of a <code>--run</code> can override this caution. </p>
 <p> To create a &quot;degraded&quot; array in which some devices are missing, simply give the word &quot;<code>missing</code>&quot; in place of a device name. This will cause <i>mdadm</i> to leave the corresponding slot in the array empty. For a RAID4 or RAID5 array at most one slot can be &quot;<code>missing</code>&quot;; for a RAID6 array at most two slots. For a RAID1 array, only one real device needs to be given. All of the others can be &quot;<code>missing</code>&quot;. </p>
@@ -499,7 +499,7 @@ description: "mdadm – manage MD devices aka Linux Software RAID"
 <dd>metadata failed to find its platform components on this system</dd></dl>
 </dl>
 <dt><code>--update-subarray=</code></dt>
-<dd>If the device is a container and the argument to &#8211;update-subarray specifies a subarray in the container, then attempt to update the given superblock field in the subarray. Similar to updating an array in &quot;assemble&quot; mode, the field to update is selected by <code>-U</code> or <code>--update=</code> option. The supported options are <code>name</code>, <code>ppl</code> and <code>no-ppl</code>. </dd>
+<dd>If the device is a container and the argument to --update-subarray specifies a subarray in the container, then attempt to update the given superblock field in the subarray. Similar to updating an array in &quot;assemble&quot; mode, the field to update is selected by <code>-U</code> or <code>--update=</code> option. The supported options are <code>name</code>, <code>ppl</code> and <code>no-ppl</code>. </dd>
 <p> The <code>name</code> option updates the subarray name in the metadata, it may not affect the device node name or the device node symlink until the subarray is re-assembled. If updating <code>name</code> would change the UUID of an active subarray this operation is blocked, and the command will end in an error. </p>
 <p> The <code>ppl</code> and <code>no-ppl</code> options enable and disable PPL in the metadata. Currently supported only for IMSM subarrays. </p>
 <dt><code>--examine</code></dt>

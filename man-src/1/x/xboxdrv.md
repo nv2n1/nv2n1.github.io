@@ -21,7 +21,7 @@ description: "xboxdrv – A Xbox/Xbox360 gamepad driver that works in userspace"
 <dl>
 <dt><code>-h</code>, <code>--help</code></dt>
 <dd> Display help text and exit.</dd>
-<dt>-V, &#8211;version</dt>
+<dt>-V, --version</dt>
 <dd> Print the version number and exit.</dd>
 <dt><code>-v</code>, <code>--verbose</code></dt>
 <dd> Print verbose messages.</dd>
@@ -63,7 +63,7 @@ description: "xboxdrv – A Xbox/Xbox360 gamepad driver that works in userspace"
 <dl>
 <dt><code>-c</code>, <code>--config</code> <i>FILE</i></dt>
 <dd> Reads configuration information from <i>FILE</i>. Configurations from file are handling as if they would be command line options at the position of <code>--config</code> <i>FILE</i>. </dd>
-<p> The syntax of <i>FILE</i> is the familiar INI syntax used for many configuration files. Regular key/value pairs must go into the [xboxdrv] section. &#8216;#&#8217; and &#8216;;&#8217; can be used for comments. Key names have for most part the same name as command line options. Command line options that take a list of input mappings (&#8211;ui-buttonmap, &#8211;ui-axismap, &#8211;evdev-absmap, &#8230;) can be split of into their own section for better readability. </p>
+<p> The syntax of <i>FILE</i> is the familiar INI syntax used for many configuration files. Regular key/value pairs must go into the [xboxdrv] section. &#8216;#&#8217; and &#8216;;&#8217; can be used for comments. Key names have for most part the same name as command line options. Command line options that take a list of input mappings (--ui-buttonmap, --ui-axismap, --evdev-absmap, &#8230;) can be split of into their own section for better readability. </p>
 <p> The <i>examples/</i> directory contains some example configuration files. </p>
 <pre><code>
 [xboxdrv] silent = true deadzone = 6000 dpad - as - button = true trigger - as - button = true
@@ -100,11 +100,11 @@ xboxdrv --config first.ini --alt-config second.ini --alt-config third.ini
 <dd> Run xboxdrv as daemon. If this option is given xboxdrv will listen to udev for USB connection events and launch driver threads for newly connected controllers. </dd>
 <p> Configuration options can still be supplied as usual. Note however that xboxdrv when run as daemon will not create new uinput devices on demand, instead it will only create devices once at startup for the given configurations and then assign new controllers to these configurations. While this means xboxdrv can&#8217;t support an unlimited number of controllers, it also means that xboxdrv can allow hot plugging even for applications that don&#8217;t support it themselves, as applications will only see the permanent device files, not the controller that xboxdrv will change around under the hood. </p>
 <p> An example configuration that supports three controller would look like this: </p>
-<p>xboxdrv &#8211;daemon \<br/>
+<p>xboxdrv --daemon \<br/>
     # config options for the first controller<br/>
-  &#8211;next-controller \<br/>
+  --next-controller \<br/>
     # config options for the second controller<br/>
-  &#8211;next-controller<br/>
+  --next-controller<br/>
 #config options for the third controller</p>
 <p> The <code>--match</code> option can be used to limit the controller slots to only those controllers that match the given RULE and thus be used to assign configurations only to specific controllers.</p>
 <dt><code>--detach</code></dt>
@@ -419,7 +419,7 @@ $ xboxdrv --buttonmap B=A,X=A,Y=A
 </tr>
 <tr VALIGN=top>
 <td> lt(7), rt(8) </td>
-<td> analog trigger (needs &#8211;trigger-as-button option)
+<td> analog trigger (needs --trigger-as-button option)
 </td>
 </tr>
 <tr VALIGN=top>
@@ -429,7 +429,7 @@ $ xboxdrv --buttonmap B=A,X=A,Y=A
 </tr>
 <tr VALIGN=top>
 <td> du(up), dd(down), dl(left), dr(right) </td>
-<td> dpad directions (needs &#8211;dpad-as-button option)
+<td> dpad directions (needs --dpad-as-button option)
 </td>
 </tr>
 <tr VALIGN=top>
@@ -440,7 +440,7 @@ $ xboxdrv --buttonmap B=A,X=A,Y=A
 </table>
 <p> Just like with <code>--ui-buttonmap</code> you can add button filter to each button.</p>
 <dt><code>--axismap</code> <i>AXIS=MAPPING,&#8230;</i></dt>
-<dd> Axis remapping is available via &#8211;axismap and works the same as button mapping. In addition you can supply a sign to indicate that an axis should be inverted. So if you want to invert the y1 axis start with: </dd>
+<dd> Axis remapping is available via --axismap and works the same as button mapping. In addition you can supply a sign to indicate that an axis should be inverted. So if you want to invert the y1 axis start with: </dd>
 <pre>
 $ xboxdrv --axismap -Y1=Y1
 </pre>
@@ -464,7 +464,7 @@ $ xboxdrv --autofire A=250
 $ xboxdrv --autofire B=250 --buttonmap B=A
 </pre>
 <dt><code>--axis-sensitivty </code><i>AXIS=SENSITIVITY</i>,&#8230;</dt>
-<dd> The sensitive of an axis can be adjusted via &#8211;axis-sensitivty: </dd>
+<dd> The sensitive of an axis can be adjusted via --axis-sensitivty: </dd>
 <pre>
 $ xboxdrv --axis-sensitivty X1=-1.0,Y1=-1.0
 </pre>
@@ -534,7 +534,7 @@ $ xboxdrv --relative-axis y2=64000 --axismap -y2=y2
 <dd> Sets a predefined button and axis mapping for use with guitar controllers. This mainly gets rid of a few unnecessary buttons and axis not used by a guitar controller.</dd>
 <dt><code>-m, --mouse</code></dt>
 <dd> Lets the controller act as a mouse. It is indendical to: </dd>
-<p>$ xboxdrv&#8211; dpad &#8211; as &#8211; button&#8211; deadzone 4000 &#8211;trigger &#8211; as &#8211; zaxis&#8211; axismap &#8220;-y2=y2,-trigger=trigger&#8221; &#8211;ui &#8211; axismap &#8220;x1=REL_X:15:20,y1=REL_Y:15:20,y2=REL_WHEEL:5:100,x2=REL_HWHEEL:5:100,trigger=REL_WHEEL:5:100&#8221; &#8211;ui &#8211; buttonmap &#8220;a=BTN_LEFT,b=BTN_RIGHT,x=BTN_MIDDLE,y=KEY_ENTER,rb=KEY_PAGEDOWN,lb=KEY_PAGEUP,&#8221; &#8211;ui &#8211; buttonmap &#8220;dl=KEY_LEFT,dr=KEY_RIGHT,du=KEY_UP,dd=KEY_DOWN,&#8221; &#8211;ui &#8211; buttonmap &#8220;start=KEY_FORWARD,back=KEY_BACK,guide=KEY_ESC,tl=void,tr=void&#8221;</p>
+<p>$ xboxdrv&#8211; dpad &#8211; as &#8211; button&#8211; deadzone 4000 --trigger &#8211; as &#8211; zaxis&#8211; axismap &#8220;-y2=y2,-trigger=trigger&#8221; --ui &#8211; axismap &#8220;x1=REL_X:15:20,y1=REL_Y:15:20,y2=REL_WHEEL:5:100,x2=REL_HWHEEL:5:100,trigger=REL_WHEEL:5:100&#8221; --ui &#8211; buttonmap &#8220;a=BTN_LEFT,b=BTN_RIGHT,x=BTN_MIDDLE,y=KEY_ENTER,rb=KEY_PAGEDOWN,lb=KEY_PAGEUP,&#8221; --ui &#8211; buttonmap &#8220;dl=KEY_LEFT,dr=KEY_RIGHT,du=KEY_UP,dd=KEY_DOWN,&#8221; --ui &#8211; buttonmap &#8220;start=KEY_FORWARD,back=KEY_BACK,guide=KEY_ESC,tl=void,tr=void&#8221;</p>
 <p> You can customize it by the usual means, just make sure that <code>--mouse</code> comes before your customization options on the command line. </p>
 <p> Note that if you have your mouse buttons switched you must adjust the above to match your mouse configuration or the button events will come out wrong.</p>
 <dt><code>--mimic-xpad</code></dt>
@@ -553,11 +553,11 @@ $ xboxdrv --relative-axis y2=64000 --axismap -y2=y2
 <dd> By default xboxdrv will allocate multiple uinput devices and sort events to each of them. Thus mouse related events like BTN_LEFT or REL_X will go to a virtual mouse device, while ABS_X events would go to a virtual joystick device and KEY_ESC would go to a virtual keyboard device. </dd>
 <p> To make sure sure that a mouse, keyboard or joystick device is properly detected by Xorg, the kernel or libraries such SDL xboxdrv will insert extra dummy events. For example a mouse device needs REL_X and REL_Y events to be detected as such, but a configuration that only wants to emulate the mouse buttons won&#8217;t provide those, thus xboxdrv will add them automatically. The <code>--no-extra-events</code> option will switch this behaviour off.</p>
 <dt><code>--device-name NAME</code></dt>
-<dd> Changes the descriptive name the device will have. This options acts the same as &#8211;device-names <i>CURRENTSLOT</i>.auto=<i>NAME</i></dd>
+<dd> Changes the descriptive name the device will have. This options acts the same as --device-names <i>CURRENTSLOT</i>.auto=<i>NAME</i></dd>
 <dt><code>--device-names TYPE.SLOT=NAME,&#8230;</code></dt>
 <dd> Changes the descriptive name the device will have. <i>TYPE</i> is one of mouse, keyboard, joystick, auto or a number. <i>SLOT</i> is a slot number or auto. The auto name acts as wild card and matches everything.</dd>
 <dt><code>--device-usbid VENDOR:PRODUCT:VERSION:BUS</code></dt>
-<dd> Changes the vendor, product, version and bus id that the device will have. The last two arguments are optional. This options acts the same as &#8211;device-usbids <i>CURRENTSLOT</i>.auto=<i>VENDOR:PRODUCT:VERSION:BUS</i></dd>
+<dd> Changes the vendor, product, version and bus id that the device will have. The last two arguments are optional. This options acts the same as --device-usbids <i>CURRENTSLOT</i>.auto=<i>VENDOR:PRODUCT:VERSION:BUS</i></dd>
 <dt><code>--device-usbids TYPE.SLOT=VENDOR:PRODUCT:VERSION:BUS,&#8230;</code></dt>
 <dd> Changes the vendor, product, version and bus id the device will have. <i>TYPE</i> is one of mouse, keyboard, joystick, auto or a number. <i>SLOT</i> is a slot number or auto. The auto name acts as wild card and matches everything.</dd>
 <dt><code>--ui-clear</code></dt>
@@ -595,7 +595,7 @@ $ xboxdrv --ui-buttonmap X=REL_???:VALUE:REPEAT
 <p> You can also prepend a device_id to the UIBUTTONSPEC which allows you to create multiple uinput devices. By default &#8216;auto&#8217; is assumed as device_id which automatically try to do the right thing, sending keyboard events to a keyboard device and mouse events to a mouse device. Other possible values are &#8216;mouse&#8217; and &#8216;keyboard&#8217;. A device_id of &#8216;0&#8217; refers to the first joystick device, values larger then 0 to the second, third, etc. </p>
 <p> Note that the &#8216;mouse&#8217; and &#8216;keyboard&#8217; device_id names do not give you a mouse or keyboard device, these are just symbolic names for the devices into which xboxdrv will sort events that look like a mouse or keyboard event. The final determination of which device gets handled as what will be done by the Kernel or Xorg depending on what events a device provides. </p>
 <p> An example configuration making use of device_id would look like this: </p>
-<p>xboxdrv &#8211; s&#8211; ui &#8211; clear&#8211; ui &#8211; buttonmap A = JS_0 @0, B = JS_1 @0 &#8211;ui &#8211; axismap X2 = ABS_X @0, Y2 = ABS_Y @0 &#8211;ui &#8211; buttonmap X = JS_0 @0, Y = 1 &#8211; JS_1 @0 &#8211;ui &#8211; axismap X2 = ABS_X @1, Y2 = ABS_Y @1</p>
+<p>xboxdrv &#8211; s&#8211; ui &#8211; clear&#8211; ui &#8211; buttonmap A = JS_0 @0, B = JS_1 @0 --ui &#8211; axismap X2 = ABS_X @0, Y2 = ABS_Y @0 --ui &#8211; buttonmap X = JS_0 @0, Y = 1 &#8211; JS_1 @0 --ui &#8211; axismap X2 = ABS_X @1, Y2 = ABS_Y @1</p>
 <p> In this example the left stick creates a joystick device and the right stick creates a separate joystick device. </p>
 <p> When using multiple controller slots you can additionally append the slot id and thus assign events across controller slot boundaries. The syntax for that is: </p>
 <p>BTN_A @{deviceid}.<br/>
@@ -945,7 +945,7 @@ $ xboxdrv \
 </pre>
 <h3>FIGHTING GAMES:</h3>
 <p> In this configuration the left and right trigger get turned into digital buttons. All axis except the dpad are ignored. RB and RT are mapped to act as if buttons 1,2 and 3 are pressed simultaniously which is useful for some special attacks. Instead of using the native button names, the 1,2,3,&#8230; aliases are used, which makes things a little easier to read: </p>
-<p>$ xboxdrv&#8211; dpad &#8211; only&#8211; trigger &#8211; as &#8211; button&#8211; buttonmap lb = 1, x = 2, y = 3, lt = 4, a = 5, b = 6 &#8211;buttonmap rb = 1, rb = 2, rb = 3 &#8211;buttonmap rt = 4, rt = 5, rt = 6</p>
+<p>$ xboxdrv&#8211; dpad &#8211; only&#8211; trigger &#8211; as &#8211; button&#8211; buttonmap lb = 1, x = 2, y = 3, lt = 4, a = 5, b = 6 --buttonmap rb = 1, rb = 2, rb = 3 --buttonmap rt = 4, rt = 5, rt = 6</p>
 <h3>CH FLIGHTSTICK EMULATION IN DOSBOX:</h3>
 <p> In <i>dosbox.conf</i> set: </p>
 <pre>
@@ -953,7 +953,7 @@ $ xboxdrv \
 joysticktype = ch
 </pre>
 <p> Start xboxdrv with: </p>
-<p>$ xboxdrv &#8211; s&#8211; trigger &#8211; as &#8211; zaxis&#8211; square &#8211; axis&#8211; relative &#8211; axis y2 = 64000 &#8211;axismap &#8211; y2 = x2, x2 = y2</p>
+<p>$ xboxdrv &#8211; s&#8211; trigger &#8211; as &#8211; zaxis&#8211; square &#8211; axis&#8211; relative &#8211; axis y2 = 64000 --axismap &#8211; y2 = x2, x2 = y2</p>
 <p> Your right analog stick will act as trottle control, the trigger as rudder. Using <code>--modifier</code> to install a four-way restrictor might also be worth a consideration to not accidently touch the throttle when the rudder is moved.</p>
 <h3>USING MOUSE EMULATION AND JOYSTICK AT THE SAME TIME</h3>
 <p> To use mouse emulation and joystick at the same time you have to register two configuration with xboxdrv, this works via: </p>
@@ -964,11 +964,11 @@ $ xboxdrv --next-config --mouse
 <h3>MAPPING EVERY BUTTON MULTIPLE</h3>
 <p> Some games might require more buttons then your gamepad has, in those situation it can be useful to map a button twice by using shifted buttons: </p>
 <p>$ xboxdrv \<br/>
-  &#8211;ui-clear \<br/>
-  &#8211;ui-axismap X1=ABS_X,Y1=ABS_Y \<br/>
-  &#8211;ui-buttonmap a=JS_0,b=JS_1,x=JS_2,y=JS_3 \<br/>
-  &#8211;ui-buttonmap lb+a=JS_4,lb+b=JS_5,lb+x=JS_6,lb+y=JS_7 \<br/>
-  &#8211;ui-buttonmap rb+a=JS_8,rb+b=JS_9,rb+x=JS_10,rb+y=JS_11<br/>
+  --ui-clear \<br/>
+  --ui-axismap X1=ABS_X,Y1=ABS_Y \<br/>
+  --ui-buttonmap a=JS_0,b=JS_1,x=JS_2,y=JS_3 \<br/>
+  --ui-buttonmap lb+a=JS_4,lb+b=JS_5,lb+x=JS_6,lb+y=JS_7 \<br/>
+  --ui-buttonmap rb+a=JS_8,rb+b=JS_9,rb+x=JS_10,rb+y=JS_11<br/>
 .fi<br/>
 Here all face buttons are get mapped three times, once when<br/>
 pressed normally, once when pressed while LB is held down and<br/>
@@ -976,10 +976,10 @@ once when RB is held down, thus given you for the six buttons<br/>
 12 virtual ones.</p>
 <h3>SAUERBRATEN</h3>
 <p> First analogstick gets mapped te cursor keys, second analogstick gets mapped to mouse. Note: This is just an incomplete example, not a perfectly playable configuration, you have to do tweaking yourself. </p>
-<p>$ xboxdrv&#8211; ui &#8211; axismap x2 = REL_X : 10, y2 = REL_Y : -10, x1 = KEY_LEFT : KEY_RIGHT, y1 = KEY_UP : KEY_DOWN&#8211; ui &#8211; buttonmap a = BTN_RIGHT, b = BTN_LEFT, x = BTN_EXTRA&#8211; ui &#8211; buttonmap rb = KEY_5, lb = KEY_6, lt = BTN_LEFT, rt = BTN_RIGHT&#8211; ui &#8211; buttonmap y = KEY_ENTER, dl = KEY_4, dr = KEY_2, du = KEY_1, dd = KEY_3, back = KEY_TAB, start = KEY_ESC &#8211; s&#8211; deadzone 6000 &#8211;dpad &#8211; as &#8211; button&#8211; trigger &#8211; as &#8211; button</p>
+<p>$ xboxdrv&#8211; ui &#8211; axismap x2 = REL_X : 10, y2 = REL_Y : -10, x1 = KEY_LEFT : KEY_RIGHT, y1 = KEY_UP : KEY_DOWN&#8211; ui &#8211; buttonmap a = BTN_RIGHT, b = BTN_LEFT, x = BTN_EXTRA&#8211; ui &#8211; buttonmap rb = KEY_5, lb = KEY_6, lt = BTN_LEFT, rt = BTN_RIGHT&#8211; ui &#8211; buttonmap y = KEY_ENTER, dl = KEY_4, dr = KEY_2, du = KEY_1, dd = KEY_3, back = KEY_TAB, start = KEY_ESC &#8211; s&#8211; deadzone 6000 --dpad &#8211; as &#8211; button&#8211; trigger &#8211; as &#8211; button</p>
 <h3>WARSOW</h3>
 <p> Note: This is just an incomplete example, not a perfectly playable configuration, you have to do tweaking yourself. </p>
-<p>$ xboxdrv&#8211; ui &#8211; axismap x2 = REL_X : 10, y2 = REL_Y : -10, x1 = KEY_A : KEY_D, y1 = KEY_W : KEY_S&#8211; ui &#8211; buttonmap a = KEY_LEFTSHIFT, b = BTN_C, x = BTN_EXTRA, y = KEY_C&#8211; ui &#8211; buttonmap lb = BTN_RIGHT, rb = KEY_SPACE&#8211; ui &#8211; buttonmap lt = KEY_Z, rt = BTN_LEFT&#8211; ui &#8211; buttonmap dl = KEY_4, dr = KEY_2, du = REL_WHEEL : -1 : 150, dd = REL_WHEEL : 1 : 150 &#8211;ui &#8211; buttonmap back = KEY_TAB, start = KEY_ESC &#8211; s&#8211; deadzone 6000 &#8211;dpad &#8211; as &#8211; button&#8211; trigger &#8211; as &#8211; button</p>
+<p>$ xboxdrv&#8211; ui &#8211; axismap x2 = REL_X : 10, y2 = REL_Y : -10, x1 = KEY_A : KEY_D, y1 = KEY_W : KEY_S&#8211; ui &#8211; buttonmap a = KEY_LEFTSHIFT, b = BTN_C, x = BTN_EXTRA, y = KEY_C&#8211; ui &#8211; buttonmap lb = BTN_RIGHT, rb = KEY_SPACE&#8211; ui &#8211; buttonmap lt = KEY_Z, rt = BTN_LEFT&#8211; ui &#8211; buttonmap dl = KEY_4, dr = KEY_2, du = REL_WHEEL : -1 : 150, dd = REL_WHEEL : 1 : 150 --ui &#8211; buttonmap back = KEY_TAB, start = KEY_ESC &#8211; s&#8211; deadzone 6000 --dpad &#8211; as &#8211; button&#8211; trigger &#8211; as &#8211; button</p>
 <h2>WRITING START-UP SCRIPTS FOR GAMES</h2>
 <p> When you want full game specific configurability and automatic launching of xboxdrv, it is easiest to write little startup scripts for your games that will launch xboxdrv, launch your game and then when the game is finished tear down xboxdrv: </p>
 <pre>
@@ -1023,7 +1023,7 @@ $ lsusb -v
 XPadDevice xpad_devices[] = {...}
 </code></pre>
 <p> If you have success with that, send a patch to &lt;grumbel [at] gmail.com&gt;, if not, contact me too, I might be able to provide additional help. </p>
-<p> As an alternative you can also use the &#8211;device and &#8211;type option to enforce a USB device as well as a controller type an bypass any auto detection.</p>
+<p> As an alternative you can also use the --device and --type option to enforce a USB device as well as a controller type an bypass any auto detection.</p>
 <h3>&quot;UNKNOWN DATA: BYTES: 3 DATA: &#8230;&quot;</h3>
 <p> This means that your controller is sending data that isn&#8217;t understood by the driver. If your controller still works, you can just ignore it, the Xbox360 controller seems to send out useless data every now and then. If your controller does not work and you get plenty of those lines when you move the sticks or press buttons it means that your controller talks an un-understood protocol and some reverse enginiering is required. Contact &lt;grumbel [at] gmail.com&gt; and include the output of: </p>
 <pre>

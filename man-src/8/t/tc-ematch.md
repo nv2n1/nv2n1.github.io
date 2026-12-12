@@ -79,6 +79,6 @@ description: "ematch – extended matches for use with \"basic\", \"cgroup\" or 
 <p> Check if packet source ip and the interface the packet arrived on is member of &quot;hash:net,iface&quot; set named <code>interactive</code>: </p>
 <p> # &#8216;ipset(interactive src,src)&#8217; </p>
 <p> Check if packet matches an IPSec state with reqid 1: </p>
-<p> # &#8216;ipt(-m policy &#8211;dir in &#8211;pol ipsec &#8211;reqid 1)&#8217;</p>
+<p> # &#8216;ipt(-m policy --dir in --pol ipsec --reqid 1)&#8217;</p>
 <h2>Author</h2>
 <p>The extended match infrastructure was added by Thomas Graf.</p>

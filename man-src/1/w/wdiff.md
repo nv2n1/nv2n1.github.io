@@ -56,7 +56,7 @@ description: "wdiff – display word differences between text files"
 <p> Some options that used to provide some unique functionality are no longer recommended, but still recognized for the sake of backwards compatibility.</p>
 <dl>
 <dt><code>-K</code>, <code>--no-init-term</code></dt>
-<dd> Now synonymous to <i>&#8211;terminal</i>, which never initializes the terminal.</dd></dl>
+<dd> Now synonymous to <i>--terminal</i>, which never initializes the terminal.</dd></dl>
 <h2>AUTHOR</h2>
 <p> Written by Franc,ois Pinard &lt;pinard [at] iro.umontreal.ca&gt;.</p>
 <h2>REPORTING BUGS</h2>

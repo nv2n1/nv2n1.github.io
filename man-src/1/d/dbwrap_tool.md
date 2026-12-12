@@ -11,7 +11,7 @@ description: "dbwrap_tool – low level TDB/CTDB manipulation tool using the dbw
 <p> dbwrap_tool &#8211; low level TDB/CTDB manipulation tool using the dbwrap interface </p>
 <h2>SYNOPSIS</h2>
 <dl>
-<dd>dbwrap_tool [&#8211;persistent] [&#8211;non-persistent] [-d&nbsp;&lt;debug level&gt;] [-s&nbsp;&lt;config file&gt;] [-l&nbsp;&lt;log file base&gt;] [-V] [&#8211;option=&lt;name&gt;=&lt;value&gt;] {&lt;database&gt;} {&lt;operation&gt;} [&lt;key&gt;&nbsp;[&lt;type&gt;&nbsp;[&lt;value&gt;]]]</dd></dl>
+<dd>dbwrap_tool [--persistent] [--non-persistent] [-d&nbsp;&lt;debug level&gt;] [-s&nbsp;&lt;config file&gt;] [-l&nbsp;&lt;log file base&gt;] [-V] [--option=&lt;name&gt;=&lt;value&gt;] {&lt;database&gt;} {&lt;operation&gt;} [&lt;key&gt;&nbsp;[&lt;type&gt;&nbsp;[&lt;value&gt;]]]</dd></dl>
 <h2>DESCRIPTION</h2>
 <p> This tool is part of the <code><a href="/docs/linux/man/7-samba/">samba</a></code>(7) suite. </p>
 <p> The dbwrap_tool program is used to read and manipulate TDB/CTDB databases using the dbwrap interface. </p>
@@ -44,15 +44,15 @@ description: "dbwrap_tool – low level TDB/CTDB manipulation tool using the dbw
 <dd> &bull; hex: hex strings like &quot;68656C6C6F20776F726C6400&quot; (&quot;hello world&quot;)</dd></dl>
 </dl>
 <h2>OPTIONS</h2>
-<p> &#8211;persistent</p>
+<p> --persistent</p>
 <dl>
 <dd> Open the database as a persistent database. </dd>
-<p> Exactly one of &#8211;persistent and &#8211;non-persistent must be specified.</dl>
-<p> &#8211;non-persistent</p>
+<p> Exactly one of --persistent and --non-persistent must be specified.</dl>
+<p> --non-persistent</p>
 <dl>
 <dd> Open the database as a non-persistent database. </dd>
 <p> Caveat: opening a database as non-persistent when there is currently no other opener will wipe the database. </p>
-<p> Exactly one of &#8211;persistent and &#8211;non-persistent must be specified.</dl>
+<p> Exactly one of --persistent and --non-persistent must be specified.</dl>
 <p> -d|&#8211;debuglevel=level</p>
 <dl>
 <dd> <i>level</i> is an integer from 0 to 10. The default value if this parameter is not specified is 1. </dd>
@@ -68,13 +68,13 @@ description: "dbwrap_tool – low level TDB/CTDB manipulation tool using the dbw
 <p> -l|&#8211;log-basename=logdirectory</p>
 <dl>
 <dd> Base directory name for log/debug files. The extension <code>&quot;.progname&quot;</code> will be appended (e.g. log.smbclient, log.smbd, etc&#8230;). The log file is never removed by the client.</dd></dl>
-<p> &#8211;option=&lt;name&gt;=&lt;value&gt;</p>
+<p> --option=&lt;name&gt;=&lt;value&gt;</p>
 <dl>
 <dd> Set the <code><a href="/docs/linux/man/5-smb-conf/">smb.conf</a></code>(5) option &quot;&lt;name&gt;&quot; to value &quot;&lt;value&gt;&quot; from the command line. This overrides compiled-in defaults and options read from the configuration file.</dd></dl>
 <p> -?|&#8211;help</p>
 <dl>
 <dd> Print a summary of command line options.</dd></dl>
-<p> &#8211;usage</p>
+<p> --usage</p>
 <dl>
 <dd> Display brief usage message.</dd></dl>
 <h2>COMMANDS</h2>
@@ -108,16 +108,16 @@ description: "dbwrap_tool – low level TDB/CTDB manipulation tool using the dbw
 <h2>EXAMPLES</h2>
 <p> List all keys from winbindd_idmap.tdb</p>
 <dl>
-<dd> dbwrap_tool &#8211;persistent winbindd_idmap.tdb listkeys</dd></dl>
+<dd> dbwrap_tool --persistent winbindd_idmap.tdb listkeys</dd></dl>
 <p> Fetch record with key &quot;USER HWM&quot; as uint32</p>
 <dl>
-<dd> dbwrap_tool &#8211;persistent winbindd_idmap.tdb fetch &quot;USER HWM&quot; uint32</dd></dl>
+<dd> dbwrap_tool --persistent winbindd_idmap.tdb fetch &quot;USER HWM&quot; uint32</dd></dl>
 <p> Remove record with key &quot;USER HWM&quot;</p>
 <dl>
-<dd> dbwrap_tool &#8211;persistent winbindd_idmap.tdb remove &quot;USER HWM&quot;</dd></dl>
+<dd> dbwrap_tool --persistent winbindd_idmap.tdb remove &quot;USER HWM&quot;</dd></dl>
 <p> Store and overwrite record &quot;USER HWM&quot; with value 214</p>
 <dl>
-<dd> uint32: dbwrap_tool &#8211;persistent winbindd_idmap.tdb store &quot;USER HWM&quot; uint32 214 hex: dbwrap_tool &#8211;persistent winbindd_idmap.tdb store &quot;USER HWM&quot; hex D6000000</dd></dl>
+<dd> uint32: dbwrap_tool --persistent winbindd_idmap.tdb store &quot;USER HWM&quot; uint32 214 hex: dbwrap_tool --persistent winbindd_idmap.tdb store &quot;USER HWM&quot; hex D6000000</dd></dl>
 <h2>NOTES</h2>
 <p> Use with caution!</p>
 <h2>VERSION</h2>

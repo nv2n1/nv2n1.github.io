@@ -17,7 +17,7 @@ description: "ksplice-undo – Undo a Ksplice update that has been applied to th
 <dt><code>--debug</code></dt>
 <dd>Reverses the update with debugging output enabled. Recommended only for debugging.</dd>
 <dt><code>--debugfile=</code><i>filename</i></dt>
-<dd>Sets the location where debugging output should be saved. Implies &#8211;debug.</dd>
+<dd>Sets the location where debugging output should be saved. Implies --debug.</dd>
 <dt><code>--raw-errors</code></dt>
 <dd>Print only raw error information designed to be machine-readable on standard error (standard output is still intended to be human-readable). If <code>ksplice-undo</code> fails due to an error from the Ksplice kernel modules, the first line on standard error will be a Ksplice <code>abort code</code> (see the Ksplice source code for documentation on these codes). Further lines will vary depending on the abort code. If <code>ksplice-undo</code> fails for any other reason, it will output the line <tt>&quot;OTHER
 &quot;</tt>, followed by a human-readable failure message, to standard error.</dd></dl>

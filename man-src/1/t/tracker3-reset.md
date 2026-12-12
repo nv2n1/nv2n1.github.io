@@ -10,7 +10,7 @@ description: "tracker3-reset – Reset the index and configuration"
 
 <p> tracker3-reset &#8211; Reset the index and configuration </p>
 <h2>SYNOPSIS</h2>
-<p> <code>tracker3 reset</code> [&#8211;filesystem | &#8211;rss] [&#8211;file <i>FILE</i>]</p>
+<p> <code>tracker3 reset</code> [--filesystem | --rss] [--file <i>FILE</i>]</p>
 <h2>DESCRIPTION</h2>
 <p> The reset command will change either your configuration or index irreversibly and should be used with care. Other than tags, actual data (e.g. files) should not be affected by this command. </p>
 <p> The &quot;index&quot; is a link between your content (either locally or remotely) and how it can be found quickly using a number of different queries. Under the hood, this is done using a database. </p>

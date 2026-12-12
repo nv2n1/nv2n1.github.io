@@ -13,7 +13,7 @@ description: "euwatch-set-alarm-state – Temporarily set the state of an alarm"
 <p> euwatch-set-alarm-state <code>--state-value</code> {ALARM,INSUFFICIENT_DATA,OK}</p>
 <dl>
 <dt><code>--state-reason</code> REASON</dt>
-<dd> [&#8211;state-reason-data JSON] [&#8211;show-empty-fields] [-U URL] [&#8211;region USER [at] REGION] [-I KEY_ID] [-S KEY] [&#8211;security-token TOKEN] [&#8211;debug] [&#8211;debugger] [&#8211;version] [-h] ALARM</dd></dl>
+<dd> [--state-reason-data JSON] [--show-empty-fields] [-U URL] [--region USER [at] REGION] [-I KEY_ID] [-S KEY] [--security-token TOKEN] [--debug] [--debugger] [--version] [-h] ALARM</dd></dl>
 <h2>DESCRIPTION</h2>
 <p> Temporarily set the state of an alarm</p>
 <h3>positional arguments:</h3>

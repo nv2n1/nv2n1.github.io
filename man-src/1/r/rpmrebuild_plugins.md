@@ -96,7 +96,7 @@ description: "rpmrebuild_plugins – is an engine to expand rpmrebuild functiona
 <dd> For plugins modifying files under buildroot set to buildroot. For other plugins &#8211; empty.</dd></dl>
 </dl>
 <dt>stdin and stdout</dt>
-<dd> Plugins for specfile modification (i.e., invoked with &#8211;spec-hange-*)got &quot;source&quot; spec file from stdin and have to write resulting spec file to stdout.</dd></dl>
+<dd> Plugins for specfile modification (i.e., invoked with --spec-hange-*)got &quot;source&quot; spec file from stdin and have to write resulting spec file to stdout.</dd></dl>
 <h2>PLUGIN&#8217;S EXAMPLES</h2>
 <p> Some plugins are given as examples :</p>
 <dl>

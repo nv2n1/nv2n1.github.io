@@ -208,7 +208,7 @@ Connection closed by foreign host.
 <p> Not documented yet.</p>
 <h2>EXAMPLES</h2>
 <p> <code>1.</code> Example of creating a translated index and running a fast protein2genome search using exonerate-server </p>
-<p> <code>fasta2esd</code> human.genomic.fasta human.genomic.esd <code>esd2esi</code> &#8211;translate yes human.genomic.esd human.genomic.trans.esi <code>exonerate-server</code> &#8211;port 1234 human.genomic.trans.esi <code>exonerate</code> pep.fasta localhost:1234 &#8211;model p2g &#8211;seedrepeat 3 &#8211;geneseed 250 </p>
+<p> <code>fasta2esd</code> human.genomic.fasta human.genomic.esd <code>esd2esi</code> --translate yes human.genomic.esd human.genomic.trans.esi <code>exonerate-server</code> --port 1234 human.genomic.trans.esi <code>exonerate</code> pep.fasta localhost:1234 --model p2g --seedrepeat 3 --geneseed 250 </p>
 <h2>VERSION</h2>
 <p> This documentation accompanies version 2.2.0 of the exonerate package.</p>
 <h2>AUTHOR</h2>

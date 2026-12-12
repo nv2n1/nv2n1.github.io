@@ -18,7 +18,7 @@ description: "pbs_ gpureset – reset GPU error counts"
 <p> The argument, specifies ID of the GPU on the MOM node. </p>
 <p> The argument, specifies whether or not to reset the GPU&#8217;s permanent ECC error count. Value of </i><code>1</code> resets, value of <code>0</code> does not. </p>
 <p> The argument, <i> specifies whether or not to reset the GPU&#8217;s volatile ECC error count. Value of </i><code>1</code> resets, value of <code>0</code> does not. </p>
-<p> This call requires PBS Operator or Manager privilege. It also requires that Torque be configured with &#8211;enable-nvidia-gpu.</p>
+<p> This call requires PBS Operator or Manager privilege. It also requires that Torque be configured with --enable-nvidia-gpu.</p>
 <h2>See Also</h2>
 <p>qgpureset(1B)</p>
 <h2>Diagnostics</h2>

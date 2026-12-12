@@ -19,7 +19,7 @@ description: "git-missing – Show commits missing from another branch"
 <p> &lt;second branch&gt; </p>
 <p> Second branch to compare. </p>
 <p> [&lt;git log options&gt;] </p>
-<p> Any flags that should be passed to &#8216;git log&#8217;, such as &#8211;no-merges.</p>
+<p> Any flags that should be passed to &#8216;git log&#8217;, such as --no-merges.</p>
 <h2>EXAMPLES</h2>
 <p> Show commits on either my current branch or master but not both:</p>
 <dl>

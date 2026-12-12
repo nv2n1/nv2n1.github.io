@@ -31,9 +31,9 @@ description: "genhtml – Generate HTML view from LCOV coverage data files"
  <i>tracefile(s)</i></dd></dl>
 <h2>DESCRIPTION</h2>
 <p> Create an HTML view of coverage data found in <i>tracefile</i>. Note that <i>tracefile</i> may also be a list of filenames. </p>
-<p> HTML output files are created in the current working directory unless the &#8211;output-directory option is used. If <i>tracefile</i> ends with &quot;.gz&quot;, it is assumed to be GZIP-compressed and the gunzip tool will be used to decompress it transparently. </p>
+<p> HTML output files are created in the current working directory unless the --output-directory option is used. If <i>tracefile</i> ends with &quot;.gz&quot;, it is assumed to be GZIP-compressed and the gunzip tool will be used to decompress it transparently. </p>
 <p> Note that all source code files have to be present and readable at the exact file system location they were compiled. </p>
-<p> Use option <i>&#8211;css-file</i> to modify layout and colors of the generated HTML output. Files are marked in different colors depending on the associated coverage rate. By default, the coverage limits for low, medium and high coverage are set to 0-75%, 75-90% and 90-100% percent respectively. To change these values, use configuration file options <i>genhtml_hi_limit</i> and <i>genhtml_med_limit</i>. </p>
+<p> Use option <i>--css-file</i> to modify layout and colors of the generated HTML output. Files are marked in different colors depending on the associated coverage rate. By default, the coverage limits for low, medium and high coverage are set to 0-75%, 75-90% and 90-100% percent respectively. To change these values, use configuration file options <i>genhtml_hi_limit</i> and <i>genhtml_med_limit</i>. </p>
 <p> Also note that when displaying percentages, 0% and 100% are only printed when the values are exactly 0% and 100% respectively. Other values which would conventionally be rounded to 0% or 100% are instead printed as nearest non-boundary value. This behavior is in accordance with that of the <code><a href="/docs/linux/man/1-gcov/">gcov</a></code>(1) tool. </p>
 <h2>OPTIONS</h2>
 <p> <code>-h</code><br/>
@@ -138,7 +138,7 @@ description: "genhtml – Generate HTML view from LCOV coverage data files"
 <p> <code>--highlight</code></p>
 <dl>
 <dd> Highlight lines with converted-only coverage data. </dd>
-<p> Use this option in conjunction with the &#8211;diff option of <code>lcov</code> to highlight those lines which were only covered in data sets which were converted from previous source code versions. </p>
+<p> Use this option in conjunction with the --diff option of <code>lcov</code> to highlight those lines which were only covered in data sets which were converted from previous source code versions. </p>
 <p> This option can also be configured permanently using the configuration file option <i>genhtml_highlight</i>. </p>
 </dl>
 <p> <code>--legend</code></p>
@@ -181,7 +181,7 @@ description: "genhtml – Generate HTML view from LCOV coverage data files"
  <code>--no-sort</code></p>
 <dl>
 <dd> Specify whether to include sorted views of file and directory overviews. </dd>
-<p> Use &#8211;sort to include sorted views or &#8211;no-sort to not include them. Sorted views are <code>enabled</code> by default. </p>
+<p> Use --sort to include sorted views or --no-sort to not include them. Sorted views are <code>enabled</code> by default. </p>
 <p> When sorted views are enabled, each overview page will contain links to views of that page sorted by coverage rate. </p>
 <p> This option can also be configured permanently using the configuration file option <i>genhtml_sort</i>. </p>
 </dl>
@@ -189,7 +189,7 @@ description: "genhtml – Generate HTML view from LCOV coverage data files"
  <code>--no-function-coverage</code></p>
 <dl>
 <dd> Specify whether to display function coverage summaries in HTML output. </dd>
-<p> Use &#8211;function-coverage to enable function coverage summaries or &#8211;no-function-coverage to disable it. Function coverage summaries are <code>enabled</code> by default </p>
+<p> Use --function-coverage to enable function coverage summaries or --no-function-coverage to disable it. Function coverage summaries are <code>enabled</code> by default </p>
 <p> When function coverage summaries are enabled, each overview page will contain the number of functions found and hit per file or directory, together with the resulting coverage rate. In addition, each source code view will contain a link to a page which lists all functions found in that file plus the respective call count for those functions. </p>
 <p> This option can also be configured permanently using the configuration file option <i>genhtml_function_coverage</i>. </p>
 </dl>
@@ -197,7 +197,7 @@ description: "genhtml – Generate HTML view from LCOV coverage data files"
  <code>--no-branch-coverage</code></p>
 <dl>
 <dd> Specify whether to display branch coverage data in HTML output. </dd>
-<p> Use &#8211;branch-coverage to enable branch coverage display or &#8211;no-branch-coverage to disable it. Branch coverage data display is <code>enabled</code> by default </p>
+<p> Use --branch-coverage to enable branch coverage display or --no-branch-coverage to disable it. Branch coverage data display is <code>enabled</code> by default </p>
 <p> When branch coverage display is enabled, each overview page will contain the number of branches found and hit per file or directory, together with the resulting coverage rate. In addition, each source code view will contain an extra column which lists all branches of a line with indications of whether the branch was taken or not. Branches are shown in the following format: </p>
 <p>&nbsp;&#8216;&nbsp;+&nbsp;&#8216;: Branch was taken at least once </p>
 <p>&nbsp;&#8216;&nbsp;&#8211;&nbsp;&#8216;: Branch was not taken </p>

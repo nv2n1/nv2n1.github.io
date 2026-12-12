@@ -78,8 +78,8 @@ yarn install
 </dl>
 <h3>Default Command</h3>
 <p> Running yarn with no command will run yarn install, passing through any provided flags. </p>
-<p> ###Concurrency and &#8211;mutex </p>
-<p> When running multiple instances of yarn as the same user on the same server, you can ensure only one instance runs at any given time (and avoid conflicts) by passing the global flag &#8211;mutex followed by file or network. </p>
+<p> ###Concurrency and --mutex </p>
+<p> When running multiple instances of yarn as the same user on the same server, you can ensure only one instance runs at any given time (and avoid conflicts) by passing the global flag --mutex followed by file or network. </p>
 <p> When using file Yarn will write/read a mutex file .yarn-single-instance in the current working directory by default. You can also specify an alternate or global filename. </p>
 <dl>
 <dd>

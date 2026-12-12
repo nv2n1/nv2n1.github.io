@@ -12,23 +12,23 @@ description: "mpic++ — Open MPI C++ wrapper compiler"
 <p>mpic++ [-showme|-showme:compile|-showme:link] &#8230;</p>
 <h2>Options</h2>
 <dl COMPACT>
-<dt>&#8211;showme</dt>
-<dd>This option comes in several different variants (see below). None of the variants invokes the underlying compiler; they all provide information on how the underlying compiler would have been invoked had <i>&#8211;showme</i> not been used. The basic <i>&#8211;showme</i> option outputs the command line that would be executed to compile the program. <code>NOTE:</code> If a non-filename argument is passed on the command line, the <i>-showme</i> option will <i>not</i> display any additional flags. For example, both &quot;mpic++ &#8211;showme&quot; and &quot;mpic++ &#8211;showme my_source.c&quot; will show all the wrapper-supplied flags. But &quot;mpic++ &#8211;showme -v&quot; will only show the underlying compiler name and &quot;-v&quot;.</dd>
-<dt>&#8211;showme:compile</dt>
+<dt>--showme</dt>
+<dd>This option comes in several different variants (see below). None of the variants invokes the underlying compiler; they all provide information on how the underlying compiler would have been invoked had <i>--showme</i> not been used. The basic <i>--showme</i> option outputs the command line that would be executed to compile the program. <code>NOTE:</code> If a non-filename argument is passed on the command line, the <i>-showme</i> option will <i>not</i> display any additional flags. For example, both &quot;mpic++ --showme&quot; and &quot;mpic++ --showme my_source.c&quot; will show all the wrapper-supplied flags. But &quot;mpic++ --showme -v&quot; will only show the underlying compiler name and &quot;-v&quot;.</dd>
+<dt>--showme:compile</dt>
 <dd>Output the compiler flags that would have been supplied to the C++ compiler.</dd>
-<dt>&#8211;showme:link</dt>
+<dt>--showme:link</dt>
 <dd>Output the linker flags that would have been supplied to the C++ compiler.</dd>
-<dt>&#8211;showme:command</dt>
+<dt>--showme:command</dt>
 <dd>Outputs the underlying C++ compiler command (which may be one or more tokens).</dd>
-<dt>&#8211;showme:incdirs</dt>
+<dt>--showme:incdirs</dt>
 <dd>Outputs a space-delimited (but otherwise undecorated) list of directories that the wrapper compiler would have provided to the underlying C++ compiler to indicate where relevant header files are located.</dd>
-<dt>&#8211;showme:libdirs</dt>
+<dt>--showme:libdirs</dt>
 <dd>Outputs a space-delimited (but otherwise undecorated) list of directories that the wrapper compiler would have provided to the underlying linker to indicate where relevant libraries are located.</dd>
-<dt>&#8211;showme:libs</dt>
+<dt>--showme:libs</dt>
 <dd>Outputs a space-delimited (but otherwise undecorated) list of library names that the wrapper compiler would have used to link an application. For example: &quot;mpi open-rte open-pal util&quot;.</dd>
-<dt>&#8211;showme:version</dt>
+<dt>--showme:version</dt>
 <dd>Outputs the version number of Open MPI.</dd>
-<dt>&#8211;showme:help</dt>
+<dt>--showme:help</dt>
 <dd>Output a brief usage help message.</dd></dl>
 <p> See the man page for your underlying C++ compiler for other options that can be passed through mpic++.</p>
 <h2>Description</h2>

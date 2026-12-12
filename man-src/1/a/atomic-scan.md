@@ -12,8 +12,8 @@ description: "atomic-scan – Scan for CVEs in a container or image"
 <h2>SYNOPSIS</h2>
 <p> <code>atomic scan</code> [<code>-h</code>|<code>--help</code>] [<code>--list</code>] [<code>--scanner</code>] [<code>--scan_type</code>] [<code>--verbose</code>] [<code>--all</code> | <code>--images</code> | <code>--containers</code> | <code>--rootfs</code> rootfs path to scan| IMAGE or CONTAINER names &#8230;] </p>
 <h2>DESCRIPTION</h2>
-<p> <code>atomic scan</code> will scan the a container or image looking for known Common Vulnerabilities and Exposures(CVEs) by default. It can also scan paths on the host filesystem as well using the <i>&#8211;rootfs</i> option. </p>
-<p> The architecture for <i>atomic scan</i> is very plug-in friendly. You can define additional scanners to use via the plug-in interface. To list the available scanners setup on your system, you can use <i>&#8211;list</i>. To use a different scanner, you simple pass its name with the <i>&#8211;scanner</i> switch. You can also select a different scan type using the <i>&#8211;scan_type</i> switch. </p>
+<p> <code>atomic scan</code> will scan the a container or image looking for known Common Vulnerabilities and Exposures(CVEs) by default. It can also scan paths on the host filesystem as well using the <i>--rootfs</i> option. </p>
+<p> The architecture for <i>atomic scan</i> is very plug-in friendly. You can define additional scanners to use via the plug-in interface. To list the available scanners setup on your system, you can use <i>--list</i>. To use a different scanner, you simple pass its name with the <i>--scanner</i> switch. You can also select a different scan type using the <i>--scan_type</i> switch. </p>
 <h2>OPTIONS</h2>
 <p> <code>-h</code> <code>--help</code><br/>
 &nbsp;&nbsp;Print usage statement </p>
@@ -28,8 +28,8 @@ description: "atomic-scan – Scan for CVEs in a container or image"
 <p> <code>--containers</code><br/>
 &nbsp;&nbsp;Scan all containers.&nbsp;&nbsp;Similar to the results of docker ps -a </p>
 <p> <code>--rootfs</code><br/>
-&nbsp;&nbsp;Rootfs path to scan.&nbsp;&nbsp;Can provide&nbsp;<i>&#8211;rootfs</i>&nbsp;multiple times.<br/>
-&nbsp;&nbsp;Note: SELinux separation will be disabled for &#8211;rootfs scans, but all other container<br/>
+&nbsp;&nbsp;Rootfs path to scan.&nbsp;&nbsp;Can provide&nbsp;<i>--rootfs</i>&nbsp;multiple times.<br/>
+&nbsp;&nbsp;Note: SELinux separation will be disabled for --rootfs scans, but all other container<br/>
 &nbsp;&nbsp;separation will still be in place. </p>
 <h2>EXAMPLES</h2>
 <p> List all the scanners atomic knows about and display their default scan types. </p>

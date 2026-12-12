@@ -74,7 +74,7 @@ description: "flatpak-build – Build in a directory"
 <dd> Expose and configure access to the per-app storage directory in $HOME/.var/app. This is not normally useful when building, but helps when testing built apps.</dd></dl>
 <p> <code>--add-policy=SUBSYSTEM.KEY=VALUE</code></p>
 <dl>
-<dd> Add generic policy option. For example, &quot;&#8211;add-policy=subsystem.key=v1 &#8211;add-policy=subsystem.key=v2&quot; would map to this metadata: </dd>
+<dd> Add generic policy option. For example, &quot;&#8211;add-policy=subsystem.key=v1 --add-policy=subsystem.key=v2&quot; would map to this metadata: </dd>
 <dl>
 <dd>
 <pre><code>

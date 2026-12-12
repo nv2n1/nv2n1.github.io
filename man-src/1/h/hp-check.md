@@ -16,25 +16,25 @@ description: "hp-check – Dependency/Version Check Utility"
 <h2>OPTIONS</h2>
 <dl>
 <dt>Compile-time check:</dt>
-<dd> -c or &#8211;compile</dd>
+<dd> -c or --compile</dd>
 <dt>Run-time check:</dt>
-<dd> -r or &#8211;run or &#8211;runtime</dd>
+<dd> -r or --run or --runtime</dd>
 <dt>Compile and run-time checks:</dt>
-<dd> -b or &#8211;both (default)</dd>
+<dd> -b or --both (default)</dd>
 <dt>Set the logging level:</dt>
-<dd> -l&lt;level&gt; or &#8211;logging=&lt;level&gt; &lt;level&gt;: none, info*, error, warn, debug (*default)</dd>
+<dd> -l&lt;level&gt; or --logging=&lt;level&gt; &lt;level&gt;: none, info*, error, warn, debug (*default)</dd>
 <dt>Run in debug mode:</dt>
 <dd> -g (same as option: -ldebug)</dd>
 <dt>Output plain text only:</dt>
 <dd> -t</dd>
 <dt>This help information:</dt>
-<dd> -h or &#8211;help</dd></dl>
+<dd> -h or --help</dd></dl>
 <h2>NOTES</h2>
 <dl>
 <dt>1. For checking for the proper build environment for the HPLIP supplied tarball (.tar.gz or .run),</dt>
-<dt>use the &#8211;compile or &#8211;both switches.</dt>
+<dt>use the --compile or --both switches.</dt>
 <dt>2. For checking for the proper runtime environment for a distro supplied package (.deb, .rpm, etc),</dt>
-<dt>use the &#8211;runtime switch.</dt>
+<dt>use the --runtime switch.</dt>
 </dl>
 <h2>AUTHOR</h2>
 <p> HPLIP (HP Linux Imaging and Printing) is an HP developed solution for printing, scanning, and faxing with HP inkjet and laser based printers in Linux.</p>

@@ -9,7 +9,7 @@ description: "mdmon – monitor MD external metadata arrays"
 
 <p>mdmon &#8211; monitor MD external metadata arrays</p>
 <h2>Synopsis</h2>
-<p><code>mdmon</code><i> [&#8211;all] [&#8211;takeover] [&#8211;foreground] CONTAINER</i> </p>
+<p><code>mdmon</code><i> [--all] [--takeover] [--foreground] CONTAINER</i> </p>
 <h2>Overview</h2>
 <p>The 2.6.27 kernel brings the ability to support external metadata arrays. External metadata implies that user space handles all updates to the metadata. The kernel&#8217;s responsibility is to notify user space when a &quot;metadata event&quot; occurs, like disk failures and clean-to-dirty transitions. The kernel, in important cases, waits for user space to take action on these notifications.</p>
 <h2>Description</h2>
@@ -65,7 +65,7 @@ description: "mdmon – monitor MD external metadata arrays"
 <p>As <i>mdmon</i> needs to be running whenever any filesystem on the monitored device is mounted there are special considerations when the root filesystem is mounted from an <i>mdmon</i> monitored device. Note that in general <i>mdmon</i> is needed even if the filesystem is mounted read-only as some filesystems can still write to the device in those circumstances, for example to replay a journal after an unclean shutdown. </p>
 <p> When the array is assembled by the <code>initramfs</code> code, mdadm will automatically start <i>mdmon</i> as required. This means that <i>mdmon</i> must be installed on the <code>initramfs</code> and there must be a writable filesystem (typically tmpfs) in which <code>mdmon</code> can create a <code>.pid</code> and <code>.sock</code> file. The particular filesystem to use is given to mdmon at compile time and defaults to <code>/run/mdadm</code>. </p>
 <p> This filesystem must persist through to shutdown time. </p>
-<p> After the final root filesystem has be instantiated (usually with <code>pivot_root</code>) <i>mdmon</i> should be run with <i>&#8211;all &#8211;takeover</i> so that the <i>mdmon</i> running from the <code>initramfs</code> can be replaced with one running in the main root, and so the memory used by the initramfs can be released. </p>
+<p> After the final root filesystem has be instantiated (usually with <code>pivot_root</code>) <i>mdmon</i> should be run with <i>--all --takeover</i> so that the <i>mdmon</i> running from the <code>initramfs</code> can be replaced with one running in the main root, and so the memory used by the initramfs can be released. </p>
 <p> At shutdown time, <i>mdmon</i> should not be killed along with other processes. Also as it holds a file (socket actually) open in <code>/dev</code> (by default) it will not be possible to unmount <code>/dev</code> if it is a separate filesystem.</p>
 <h2>Examples</h2>
 <p><code> mdmon --all-active-arrays --takeover</code><br/>

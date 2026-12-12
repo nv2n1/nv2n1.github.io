@@ -12,7 +12,7 @@ description: "od – dump files in octal and other formats"
 <h2>SYNOPSIS</h2>
 <p> <code>od</code> [<i>OPTION</i>]&#8230; [<i>FILE</i>]&#8230;<br/>
  <code>od</code> [<i>-abcdfilosx</i>]&#8230; [<i>FILE</i>] [[<i>+</i>]<i>OFFSET</i>[<i>.</i>][<i>b</i>]]<br/>
- <code>od</code> <i>&#8211;traditional </i>[<i>OPTION</i>]&#8230; [<i>FILE</i>] [[<i>+</i>]<i>OFFSET</i>[<i>.</i>][<i>b</i>] [<i>+</i>][<i>LABEL</i>][<i>.</i>][<i>b</i>]]</p>
+ <code>od</code> <i>--traditional </i>[<i>OPTION</i>]&#8230; [<i>FILE</i>] [[<i>+</i>]<i>OFFSET</i>[<i>.</i>][<i>b</i>] [<i>+</i>][<i>LABEL</i>][<i>.</i>][<i>b</i>]]</p>
 <h2>DESCRIPTION</h2>
 <p> Write an unambiguous representation, octal bytes by default, of FILE to standard output. With more than one FILE argument, concatenate them in the listed order to form the input. </p>
 <p> With no FILE, or when FILE is -, read standard input. </p>

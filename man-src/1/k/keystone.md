@@ -18,15 +18,15 @@ description: "keystone – Client for OpenStack Identity API"
 <p> The <code>keystone</code> command line utility interacts with services providing OpenStack Identity API (e.g. Keystone). </p>
 <p> To communicate with the API, you will need to be authenticated &#8211; and the <code>keystone</code> provides multiple options for this. </p>
 <p> While bootstrapping Keystone the authentication is accomplished with a shared secret token and the location of the Identity API endpoint. The shared secret token is configured in keystone.conf as &quot;admin_token&quot;. </p>
-<p> You can specify those values on the command line with <i>&#8211;os-token</i> and <i>&#8211;os-endpoint</i>, or set them in environment variables:</p>
+<p> You can specify those values on the command line with <i>--os-token</i> and <i>--os-endpoint</i>, or set them in environment variables:</p>
 <dl>
 <dt><code>OS_SERVICE_TOKEN</code></dt>
 <dd> Your Keystone administrative token</dd>
 <dt><code>OS_SERVICE_ENDPOINT</code></dt>
 <dd> Your Identity API endpoint </dd>
 <p> The command line options will override any environment variables set. </p>
-<p> If you already have accounts, you can use your OpenStack username and password. You can do this with the <i>&#8211;os-username</i>, <i>&#8211;os-password</i>. </p>
-<p> Keystone allows a user to be associated with one or more projects which are historically called tenants. To specify the project for which you want to authorize against, you may optionally specify a <i>&#8211;os-tenant-id</i> or <i>&#8211;os-tenant-name</i>. </p>
+<p> If you already have accounts, you can use your OpenStack username and password. You can do this with the <i>--os-username</i>, <i>--os-password</i>. </p>
+<p> Keystone allows a user to be associated with one or more projects which are historically called tenants. To specify the project for which you want to authorize against, you may optionally specify a <i>--os-tenant-id</i> or <i>--os-tenant-name</i>. </p>
 <p> Instead of using options, it is easier to just set them as environment variables:</p>
 <dt><code>OS_USERNAME</code></dt>
 <dd> Your Keystone username.</dd>

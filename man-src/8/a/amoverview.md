@@ -10,7 +10,7 @@ description: "amoverview – display file systems processed by Amanda over time"
 <p>amoverview &#8211; display file systems processed by Amanda over time</p>
 <h2>Synopsis</h2>
 <dl>
-<dt> <code>amoverview</code> [&#8211;hostwidth&nbsp;<i>width</i>] [&#8211;diskwidth&nbsp;<i>width</i>] [&#8211;skipmissed] [&#8211;last] [&#8211;num0] [&#8211;togo0] [&#8211;verbose] [&#8211;config&nbsp;]&nbsp;<i>config</i></dt></dl>
+<dt> <code>amoverview</code> [--hostwidth&nbsp;<i>width</i>] [--diskwidth&nbsp;<i>width</i>] [--skipmissed] [--last] [--num0] [--togo0] [--verbose] [--config&nbsp;]&nbsp;<i>config</i></dt></dl>
 <h2>Description</h2>
 <p><code>Amoverview</code></p>
 <dd>displays a chart showing hosts and file systems processed by Amanda along with the backup level performed each day. </dd>

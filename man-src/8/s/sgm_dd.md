@@ -9,7 +9,7 @@ description: "sgm_dd – copy data to and from files and devices, especially SCS
 
 <p>sgm_dd &#8211; copy data to and from files and devices, especially SCSI devices</p>
 <h2>Synopsis</h2>
-<p><code>sgm_dd</code> [<i>bs=BS</i>] [<i>count=COUNT</i>] [<i>ibs=BS</i>] [<i>if=IFILE</i>] [<i>iflag=FLAGS</i>] [<i>obs=BS</i>] [<i>of=OFILE</i>] [<i>oflag=FLAGS</i>] [<i>seek=SEEK</i>] [<i>skip=SKIP</i>] [<i>&#8211;help</i>] [<i>&#8211;version</i>] </p>
+<p><code>sgm_dd</code> [<i>bs=BS</i>] [<i>count=COUNT</i>] [<i>ibs=BS</i>] [<i>if=IFILE</i>] [<i>iflag=FLAGS</i>] [<i>obs=BS</i>] [<i>of=OFILE</i>] [<i>oflag=FLAGS</i>] [<i>seek=SEEK</i>] [<i>skip=SKIP</i>] [<i>--help</i>] [<i>--version</i>] </p>
 <p> [<i>bpt=BPT</i>] [<i>cdbsz=</i>6|10|12|16] [<i>dio=</i>0|1] [<i>sync=</i>0|1] [<i>time=</i>0|1] [<i>verbose=VERB</i>]</p>
 <h2>Description</h2>
 <p>Copy data to and from any files. Specialized for &quot;files&quot; that are Linux SCSI generic (sg) devices and raw devices. Uses memory mapped transfers on sg devices. Similar syntax and semantics to <code><a href="/docs/linux/man/1-dd/">dd</a>(1)</code> but does not perform any conversions. </p>

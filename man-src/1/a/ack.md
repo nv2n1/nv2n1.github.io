@@ -130,10 +130,10 @@ ack[options] PATTERN[FILE...] ack - f[options][DIRECTORY...]
 <dt><code>-o</code></dt>
 <dd> Show only the part of each line matching PATTERN (turns off text highlighting)</dd>
 <dt><code>--output=</code>expr</dt>
-<dd> Output the evaluation of <i>expr</i> for each line (turns off text highlighting) If PATTERN matches more than once then a line is output for each non-overlapping match. For more information please see the section &quot;Examples of <i>&#8211;output</i>&quot;.</dd>
+<dd> Output the evaluation of <i>expr</i> for each line (turns off text highlighting) If PATTERN matches more than once then a line is output for each non-overlapping match. For more information please see the section &quot;Examples of <i>--output</i>&quot;.</dd>
 <dt><code>--pager=</code>program, <code>--nopager</code></dt>
 <dd> <code>--pager</code> directs ack&#8217;s output through <i>program</i>. This can also be specified via the <tt>&quot;ACK_PAGER&quot;</tt> and <tt>&quot;ACK_PAGER_COLOR&quot;</tt> environment variables. </dd>
-<p> Using &#8211;pager does not suppress grouping and coloring like piping output on the command-line does. </p>
+<p> Using --pager does not suppress grouping and coloring like piping output on the command-line does. </p>
 <p> <code>--nopager</code> cancels any setting in ~/.ackrc, <tt>&quot;ACK_PAGER&quot;</tt> or <tt>&quot;ACK_PAGER_COLOR&quot;</tt>. No output will be sent through a pager.</p>
 <dt><code>--passthru</code></dt>
 <dd> Prints all lines, whether or not they match the expression. Highlighting will still work, though, so it can be used to highlight matches while still seeing the entire file, as in: </dd>
@@ -163,9 +163,9 @@ ack[options] PATTERN[FILE...] ack - f[options][DIRECTORY...]
 <p> Works with <code>-f</code> and <code>-g</code> options.</p>
 <dt><code>--type=[no]TYPE</code></dt>
 <dd> Specify the types of files to include or exclude from a search. TYPE is a filetype, like <i>perl</i> or <i>xml</i>. <code>--type=perl</code> can also be specified as <code>--perl</code>, and <code>--type=noperl</code> can be done as <code>--noperl</code>. </dd>
-<p> If a file is of both type &#8220;foo&#8221; and &#8220;bar&#8221;, specifying &#8211;foo and &#8211;nobar will exclude the file, because an exclusion takes precedence over an inclusion. </p>
+<p> If a file is of both type &#8220;foo&#8221; and &#8220;bar&#8221;, specifying --foo and --nobar will exclude the file, because an exclusion takes precedence over an inclusion. </p>
 <p> Type specifications can be repeated and are ORed together. </p>
-<p> See <i>ack &#8211;help=types</i> for a list of valid types.</p>
+<p> See <i>ack --help=types</i> for a list of valid types.</p>
 <dt><code>--type-add </code>TYPE<code>:</code>FILTER<code>:</code>FILTERARGS</dt>
 <dd> Files with the given FILTERARGS applied to the given FILTER are recognized as being of (the existing) type TYPE. See also &#8220;Defining your own types&#8221;.</dd>
 <dt><code>--type-set </code>TYPE<code>:</code>FILTER<code>:</code>FILTERARGS</dt>
@@ -202,8 +202,8 @@ ack[options] PATTERN[FILE...] ack - f[options][DIRECTORY...]
 <p> <i>ack</i> looks in several locations for <i>.ackrc</i> files; the searching process is detailed in &#8220;ACKRC LOCATION SEMANTICS&#8221;. These files are not considered if <code>--noenv</code> is specified on the command line.</p>
 <h2>Defining your own types</h2>
 <p> ack allows you to define your own types in addition to the predefined types. This is done with command line options that are best put into an <i>.ackrc</i> file &#8211; then you do not have to define your types over and over again. In the following examples the options will always be shown on one command line so that they can be easily copy &amp; pasted. </p>
-<p> <i>ack &#8211;perl foo</i> searches for foo in all perl files. <i>ack &#8211;help=types</i> tells you, that perl files are files ending in .pl, .pm, .pod or .t. So what if you would like to include .xs files as well when searching for &#8211;perl files? <i>ack &#8211;type-add perl:ext:xs &#8211;perl foo</i> does this for you. <code>--type-add</code> appends additional extensions to an existing type. </p>
-<p> If you want to define a new type, or completely redefine an existing type, then use <code>--type-set</code>. <i>ack &#8211;type-set eiffel:ext:e,eiffel</i> defines the type <i>eiffel</i> to include files with the extensions .e or .eiffel. So to search for all eiffel files containing the word Bertrand use <i>ack &#8211;type-set eiffel:ext:e,eiffel &#8211;eiffel Bertrand</i>. As usual, you can also write <code>--type=eiffel</code> instead of <code>--eiffel</code>. Negation also works, so <code>--noeiffel</code> excludes all eiffel files from a search. Redefining also works: <i>ack &#8211;type-set cc:ext:c,h</i> and <i>.xs</i> files no longer belong to the type <i>cc</i>. </p>
+<p> <i>ack --perl foo</i> searches for foo in all perl files. <i>ack --help=types</i> tells you, that perl files are files ending in .pl, .pm, .pod or .t. So what if you would like to include .xs files as well when searching for --perl files? <i>ack --type-add perl:ext:xs --perl foo</i> does this for you. <code>--type-add</code> appends additional extensions to an existing type. </p>
+<p> If you want to define a new type, or completely redefine an existing type, then use <code>--type-set</code>. <i>ack --type-set eiffel:ext:e,eiffel</i> defines the type <i>eiffel</i> to include files with the extensions .e or .eiffel. So to search for all eiffel files containing the word Bertrand use <i>ack --type-set eiffel:ext:e,eiffel --eiffel Bertrand</i>. As usual, you can also write <code>--type=eiffel</code> instead of <code>--eiffel</code>. Negation also works, so <code>--noeiffel</code> excludes all eiffel files from a search. Redefining also works: <i>ack --type-set cc:ext:c,h</i> and <i>.xs</i> files no longer belong to the type <i>cc</i>. </p>
 <p> When defining your own types in the <i>.ackrc</i> file you have to use the following: </p>
 <pre>
   --type-set=eiffel:ext:e,eiffel
@@ -217,8 +217,8 @@ ack[options] PATTERN[FILE...] ack - f[options][DIRECTORY...]
 <pre>
   --type-set eiffel:ext:e,eiffel
 </pre>
-<p> In order to see all currently defined types, use <i>&#8211;help-types</i>, e.g. <i>ack &#8211;type-set backup:ext:bak &#8211;type-add perl:ext:perl &#8211;help-types</i> </p>
-<p> In addition to filtering based on extension (like ack 1.x allowed), ack 2 offers additional filter types. The generic syntax is <i>&#8211;type-set </i><i>TYPE:FILTER:FILTERARGS</i><i></i>; <i></i><i>FILTERARGS</i><i></i> depends on the value of <i></i><i>FILTER</i><i></i>.</p>
+<p> In order to see all currently defined types, use <i>--help-types</i>, e.g. <i>ack --type-set backup:ext:bak --type-add perl:ext:perl --help-types</i> </p>
+<p> In addition to filtering based on extension (like ack 1.x allowed), ack 2 offers additional filter types. The generic syntax is <i>--type-set </i><i>TYPE:FILTER:FILTERARGS</i><i></i>; <i></i><i>FILTERARGS</i><i></i> depends on the value of <i></i><i>FILTER</i><i></i>.</p>
 <dl>
 <dt>is:<i></i><i>FILENAME</i><i></i></dt>
 <dd> <i>is</i> filters match the target filename exactly. It takes exactly one argument, which is the name of the file to match. </dd>
@@ -304,7 +304,7 @@ ack[options] PATTERN[FILE...] ack - f[options][DIRECTORY...]
 <p> This lists the ackrc files that are loaded and the options loaded from them. So for example you can find a list of directories that do not get searched or where filetypes are defined.</p>
 <h2>TIPS</h2>
 <h3>Use the <i>.ackrc</i> file.</h3>
-<p> The <i>.ackrc</i> is the place to put all your options you use most of the time but don&#8217;t want to remember. Put all your &#8211;type-add and &#8211;type-set definitions in it. If you like &#8211;smart-case, set it there, too. I also set &#8211;sort-files there.</p>
+<p> The <i>.ackrc</i> is the place to put all your options you use most of the time but don&#8217;t want to remember. Put all your --type-add and --type-set definitions in it. If you like --smart-case, set it there, too. I also set --sort-files there.</p>
 <h3>Use <i>-f</i> for working with big codesets</h3>
 <p> Ack does more than search files. <tt>&quot;ack -f --perl&quot;</tt> will create a list of all the Perl files in a tree, ideal for sending into <i>xargs</i>. For example: </p>
 <pre>
@@ -323,7 +323,7 @@ ack[options] PATTERN[FILE...] ack - f[options][DIRECTORY...]
     ack -Q aa.bb.cc.dd /path/to/access.log | ack -Q -B5 troublesome.gif
 </pre>
 <p> The first ack finds only the lines in the Apache log for the given IP.  The second finds the match on my troublesome GIF, and shows the previous five lines from the log in each case.</p>
-<h3>Examples of <i>&#8211;output</i></h3>
+<h3>Examples of <i>--output</i></h3>
 <p> Following variables are useful in the expansion string:</p>
 <dl>
 <dt>$&amp;</dt>
@@ -388,7 +388,7 @@ ack[options] PATTERN[FILE...] ack - f[options][DIRECTORY...]
 <h3>Why does ack &#8216;.{40000,}&#8217; fail? Isn&#8217;t that a valid regex?</h3>
 <p> The Perl language limits the repetition quanitifier to 32K. You can search for <tt>&quot;.{32767}&quot;</tt> but not <tt>&quot;.{32768}&quot;</tt>.</p>
 <h2>ACKRC LOCATION SEMANTICS</h2>
-<p> Ack can load its configuration from many sources. This list specifies the sources Ack looks for configuration; each one that is found is loaded in the order specified here, and each one overrides options set in any of the sources preceding it. (For example, if I set &#8211;sort-files in my user ackrc, and &#8211;nosort-files on the command line, the command line takes precedence)</p>
+<p> Ack can load its configuration from many sources. This list specifies the sources Ack looks for configuration; each one that is found is loaded in the order specified here, and each one overrides options set in any of the sources preceding it. (For example, if I set --sort-files in my user ackrc, and --nosort-files on the command line, the command line takes precedence)</p>
 <dl>
 <dt>&bull;</dt>
 <dd> Defaults are loaded from App::Ack::ConfigDefaults. This can be omitted using <tt>&quot;--ignore-ack-defaults&quot;</tt>.</dd>
@@ -402,7 +402,7 @@ ack[options] PATTERN[FILE...] ack - f[options][DIRECTORY...]
 <dd> Project ackrc </dd>
 <p> Options are then loaded from the project ackrc. The project ackrc is the first ackrc file with the name <tt>&quot;.ackrc&quot;</tt> or <tt>&quot;_ackrc&quot;</tt>, first searching in the current directory, then the parent directory, then the grandparent directory, etc. This can be omitted using <tt>&quot;--noenv&quot;</tt>.</p>
 <dt>&bull;</dt>
-<dd> &#8211;ackrc </dd>
+<dd> --ackrc </dd>
 <p> The <tt>&quot;--ackrc&quot;</tt> option may be included on the command line to specify an ackrc file that can override all others. It is consulted even if <tt>&quot;--noenv&quot;</tt> is present.</p>
 <dt>&bull;</dt>
 <dd> ACK_OPTIONS </dd>

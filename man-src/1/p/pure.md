@@ -45,7 +45,7 @@ description: "pure – the Pure interpreter"
 <dt><code>-q</code></dt>
 <dd> Quiet startup (suppresses sign-on message in interactive mode).</dd>
 <dt><code>-T</code><i>filename</i></dt>
-<dd> Tags file to be written by &#8211;ctags or &#8211;etags.</dd>
+<dd> Tags file to be written by --ctags or --etags.</dd>
 <dt><code>-u</code></dt>
 <dd> Do not strip unused functions in batch compilation.</dd>
 <dt><code>-v</code>[<i>level</i>]</dt>

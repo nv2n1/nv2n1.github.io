@@ -9,18 +9,18 @@ description: "sg_get_config – send SCSI GET CONFIGURATION command (MMC-4 +)"
 
 <p>sg_get_config &#8211; send SCSI GET CONFIGURATION command (MMC-4 +)</p>
 <h2>Synopsis</h2>
-<p><code>sg_get_config</code> [<i>&#8211;brief</i>] [<i>&#8211;current</i>] [<i>&#8211;help</i>] [<i>&#8211;hex</i>] [<i>&#8211;inner-hex</i>] [<i>&#8211;list</i>] [<i>&#8211;raw</i>] [<i>&#8211;readonly</i>] [<i>&#8211;rt=RT</i>] [<i>&#8211;starting=FC</i>] [<i>&#8211;verbose</i>] [<i>&#8211;version</i>] <i>DEVICE</i></p>
+<p><code>sg_get_config</code> [<i>--brief</i>] [<i>--current</i>] [<i>--help</i>] [<i>--hex</i>] [<i>--inner-hex</i>] [<i>--list</i>] [<i>--raw</i>] [<i>--readonly</i>] [<i>--rt=RT</i>] [<i>--starting=FC</i>] [<i>--verbose</i>] [<i>--version</i>] <i>DEVICE</i></p>
 <h2>Description</h2>
 <p>Sends a SCSI GET CONFIGURATION command to <i>DEVICE</i> and decodes the response. The response includes the features and profiles of the device. Typically these devices are CD, DVD, HD-DVD and BD players that may (but not necessarily) have media in them. These devices may well be connected via ATAPI, USB or IEEE 1394 transports. In such cases they are &quot;SCSI&quot; devices only in the sense that they use the &quot;Multi-Media command&quot; set (MMC). MMC is a specialized SCSI command set whose definition can be found at <a rel="nofollow" href="http://www.t10.org">http://www.t10.org</a> . </p>
 <p> This utility is based on the MMC-4 and later draft standards. See section 5 on &quot;Features and Profile for Multi_Media devices&quot; for more information on specific feature parameters and profiles. The manufacturer&#8217;s product manual may also be useful. </p>
-<p> Since modern DVD and BD writers support many features and profiles, the decoded output from this utility can be large. There are various ways to cut down the output. If the <i>&#8211;brief</i> option is used only the feature names are shown and the feature parameters are not decoded. Alternatively if only one feature is of interest then this combination of options is appropriate: &quot;&#8211;rt=2 &#8211;starting=<i>FC</i>&quot;. Another possibility is to show only the features that are relevant to the media in the drive (i.e. &quot;current&quot;) with the &quot;&#8211;rt=1&quot; option.</p>
+<p> Since modern DVD and BD writers support many features and profiles, the decoded output from this utility can be large. There are various ways to cut down the output. If the <i>--brief</i> option is used only the feature names are shown and the feature parameters are not decoded. Alternatively if only one feature is of interest then this combination of options is appropriate: &quot;&#8211;rt=2 --starting=<i>FC</i>&quot;. Another possibility is to show only the features that are relevant to the media in the drive (i.e. &quot;current&quot;) with the &quot;&#8211;rt=1&quot; option.</p>
 <h2>Options</h2>
 <p>Arguments to long options are mandatory for short options as well.</p>
 <dl>
 <dt><code>-b</code>, <code>--brief</code></dt>
-<dd>show the feature names but don&#8217;t decode the parameters of those features. When used with <i>&#8211;list</i> outputs known feature names but not known profile names.</dd>
+<dd>show the feature names but don&#8217;t decode the parameters of those features. When used with <i>--list</i> outputs known feature names but not known profile names.</dd>
 <dt><code>-c</code>, <code>--current</code></dt>
-<dd>output features marked as current. This option is equivalent to &#8216;&#8211;rt=1&#8217;.</dd>
+<dd>output features marked as current. This option is equivalent to &#8216;--rt=1&#8217;.</dd>
 <dt><code>-h</code>, <code>--help</code></dt>
 <dd>output the usage message then exit.</dd>
 <dt><code>-H</code>, <code>--hex</code></dt>
@@ -28,11 +28,11 @@ description: "sg_get_config – send SCSI GET CONFIGURATION command (MMC-4 +)"
 <dt><code>-i</code>, <code>--inner-hex</code></dt>
 <dd>decode to the feature name level then output each feature&#8217;s data in hex.</dd>
 <dt><code>-l</code>, <code>--list</code></dt>
-<dd>list all known feature and profile names. Ignore the device name (if given). Simply lists the feature names and profiles (followed by their hex values) that this utility knows about. If <i>&#8211;brief</i> is also given then only feature names are listed.</dd>
+<dd>list all known feature and profile names. Ignore the device name (if given). Simply lists the feature names and profiles (followed by their hex values) that this utility knows about. If <i>--brief</i> is also given then only feature names are listed.</dd>
 <dt><code>-q</code>, <code>--readonly</code></dt>
 <dd>opens the DEVICE read-only rather than read-write which is the default. The Linux sg driver needs read-write access for the SCSI GET CONFIGURATION command but other access methods may require read-only access.</dd>
 <dt><code>-r</code>, <code>--rt</code>=<i>RT</i></dt>
-<dd>where <i>RT</i> is the field of that name in the GET CONFIGURATION cdb. Allowable values are 0, 1, 2, or 3 . The command&#8217;s action also depends on the value given to the <i>&#8211;starting=FC</i> option. The default value is 0. When <i>RT</i> is 0 then all features, regardless of currency, are returned (whose feature code is greater than or equal to <i>FC</i> given to <i>&#8211;starting=</i>). When <i>RT</i> is 1 then all current features are returned (whose feature code is greater than or equal to <i>FC</i>). When <i>RT</i> is 2 then the feature whose feature code is equal to <i>FC</i>, if any, is returned. When <i>RT</i> is 3 the response is reserved (probably yields an &quot;illegal field in cdb&quot; error). To simplify the meanings of the <i>RT</i> values are: </dd>
+<dd>where <i>RT</i> is the field of that name in the GET CONFIGURATION cdb. Allowable values are 0, 1, 2, or 3 . The command&#8217;s action also depends on the value given to the <i>--starting=FC</i> option. The default value is 0. When <i>RT</i> is 0 then all features, regardless of currency, are returned (whose feature code is greater than or equal to <i>FC</i> given to <i>--starting=</i>). When <i>RT</i> is 1 then all current features are returned (whose feature code is greater than or equal to <i>FC</i>). When <i>RT</i> is 2 then the feature whose feature code is equal to <i>FC</i>, if any, is returned. When <i>RT</i> is 3 the response is reserved (probably yields an &quot;illegal field in cdb&quot; error). To simplify the meanings of the <i>RT</i> values are: </dd>
 <p>&nbsp;&nbsp;<code>0</code>&nbsp;: all features, current on not </p>
 <p>&nbsp;&nbsp;<code>1</code>&nbsp;: only current features </p>
 <p>&nbsp;&nbsp;<code>2</code>&nbsp;: only feature whose code is&nbsp;<i>FC</i> </p>
@@ -40,7 +40,7 @@ description: "sg_get_config – send SCSI GET CONFIGURATION command (MMC-4 +)"
 <dt><code>-R</code>, <code>--raw</code></dt>
 <dd>output response in binary (to stdout). Note that the short form is <i>-R</i> unlike most other utilities in this package that use <i>-r</i> for this action.</dd>
 <dt><code>-s</code>, <code>--starting</code>=<i>FC</i></dt>
-<dd>where <i>FC</i> is the feature code value. This option works closely with the <i>&#8211;rt=RT</i> option. The <i>FC</i> value is in the range 0 to 65535 (0xffff) inclusive. Its default value is 0. A value prefixed with &quot;0x&quot; (or a trailing &#8216;h&#8217;) is interpreted as hexadecimal.</dd>
+<dd>where <i>FC</i> is the feature code value. This option works closely with the <i>--rt=RT</i> option. The <i>FC</i> value is in the range 0 to 65535 (0xffff) inclusive. Its default value is 0. A value prefixed with &quot;0x&quot; (or a trailing &#8216;h&#8217;) is interpreted as hexadecimal.</dd>
 <dt><code>-v</code>, <code>--verbose</code></dt>
 <dd>increase the level of verbosity, (i.e. debug output).</dd>
 <dt><code>-V</code>, <code>--version</code></dt>

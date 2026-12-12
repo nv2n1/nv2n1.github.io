@@ -10,7 +10,7 @@ description: "prosodyctl – Manage a Prosody XMPP server"
 
 <p> prosodyctl &#8211; Manage a Prosody XMPP server</p>
 <h2>SYNOPSIS</h2>
-<p> <code>prosodyctl</code> <i>command</i> [<i>&#8211;help</i>] </p>
+<p> <code>prosodyctl</code> <i>command</i> [<i>--help</i>] </p>
 <h2>DESCRIPTION</h2>
 <p> <code>prosodyctl</code> is the control tool for the Prosody XMPP server. It may be used to control the server daemon and manage users. </p>
 <p> <code>prosodyctl</code> needs to be executed with sufficient privileges to perform its commands. This typically means executing <code>prosodyctl</code> as the root user. If a user named &quot;prosody&quot; is found then <code>prosodyctl</code> will change to that user before executing its commands. </p>
@@ -46,7 +46,7 @@ description: "prosodyctl – Manage a Prosody XMPP server"
 </dl>
 <h2>OPTIONS</h2>
 <dl>
-<dt><i>&#8211;help</i></dt>
+<dt><i>--help</i></dt>
 <dd> Display help text for the specified command. </dd>
 </dl>
 <h2>FILES</h2>

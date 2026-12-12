@@ -35,9 +35,9 @@ port  tcp/ip port number to listen on (default: in config file)
     print debug information &#8211; ll&#8211; log &#8211; level[l] evel:string<br/>
                                                        constant(fatal, error, warn, info, debug, trace)<br/>
           use level l for the logger<br/>
-  -lc   &#8211;log-config  [f]ilename: string<br/>
+  -lc   --log-config  [f]ilename: string<br/>
           use config file f for the logger<br/>
-  -c    &#8211;config  [f]ilename: string<br/>
+  -c    --config  [f]ilename: string<br/>
           use specific configuration file<br/>
           (default: /usr/local/etc/dcmtk/dcmqrscp.cfg)<br/>
 #This option allows a specific configuration file to be<br/>
@@ -62,7 +62,7 @@ port  tcp/ip port number to listen on (default: in config file)
 </pre>
 <h3>database options</h3>
 <p>association negotiation:<br/>
-        &#8211;require-find<br/>
+        --require-find<br/>
           reject all MOVE/GET presentation contexts for<br/>
           which no corresponding FIND context is proposed<br/>
 #This option causes dcmqrscp to enforce a restriction about<br/>
@@ -70,7 +70,7 @@ port  tcp/ip port number to listen on (default: in config file)
 #required that a CTN refuse to accept a presentation context for<br/>
 #a MOVE if a FIND presentation context is not also requested.<br/>
 #This option enforces this restriction.<br/>
-        &#8211;no-parallel-store<br/>
+        --no-parallel-store<br/>
           reject multiple simultaneous STORE presentation<br/>
           contexts for one application entity title<br/>
 #This option causes dcmqrscp to refuse storage presentations<br/>
@@ -79,150 +79,150 @@ port  tcp/ip port number to listen on (default: in config file)
 #AE Title.This option should only be needed for debugging<br/>
 #since the dcmqrscp database back &#8211; end sequentialises access via<br/>
 #file &#8211; locking.<br/>
-        &#8211;disable-get<br/>
+        --disable-get<br/>
           disable C-GET support<br/>
-        &#8211;allow-shutdown<br/>
+        --allow-shutdown<br/>
           allow external shutdown via a private SOP class<br/>
 checking identifier validity:<br/>
-  -XF   &#8211;check-find<br/>
+  -XF   --check-find<br/>
           check C-FIND identifier validity<br/>
 #This option causes dcmqrscp database back &#8211; end to perform checks<br/>
 #on the Query Identifiers for a C &#8211; FIND command.With this option,<br/>
 #dcmqrscp will reject any queries which do not conform to the very<br/>
 #strict DICOM rules for Query Identifiers.<br/>
-        &#8211;no-check-find<br/>
+        --no-check-find<br/>
           do not check C-FIND identifier validity (default)<br/>
-  -XM   &#8211;check-move<br/>
+  -XM   --check-move<br/>
           check C-MOVE identifier validity<br/>
 #This option causes dcmqrscp database back &#8211; end to perform checks<br/>
 #on the Query Identifiers for a C &#8211; MOVE command.With this option,<br/>
 #dcmqrscp will reject any queries which do not conform to the very<br/>
 #strict DICOM rules for Query Identifiers.<br/>
-        &#8211;no-check-move<br/>
+        --no-check-move<br/>
           do not check C-MOVE identifier validity (default)<br/>
 restriction of move targets:<br/>
-        &#8211;move-unrestricted<br/>
+        --move-unrestricted<br/>
           do not restrict move destination (default)<br/>
-  -ZA   &#8211;move-aetitle<br/>
+  -ZA   --move-aetitle<br/>
           restrict move destination to requesting AE title<br/>
-  -ZH   &#8211;move-host<br/>
+  -ZH   --move-host<br/>
           restrict move destination to requesting host<br/>
-  -ZV   &#8211;move-vendor<br/>
+  -ZV   --move-vendor<br/>
           restrict move destination to requesting vendor<br/>
 restriction of query/retrieve models:<br/>
-  -QP   &#8211;no-patient-root<br/>
+  -QP   --no-patient-root<br/>
           do not support Patient Root Q/R models<br/>
-  -QS   &#8211;no-study-root<br/>
+  -QS   --no-study-root<br/>
           do not support Study Root Q/R models<br/>
-  -QO   &#8211;no-patient-study<br/>
+  -QO   --no-patient-study<br/>
           do not support Patient/Study Only Q/R models</p>
 <h3>network options</h3>
 <p>preferred network transfer syntaxes (incoming associations):<br/>
-  +x=   &#8211;prefer-uncompr<br/>
+  +x=   --prefer-uncompr<br/>
           prefer explicit VR local byte order (default)<br/>
-  +xe   &#8211;prefer-little<br/>
+  +xe   --prefer-little<br/>
           prefer explicit VR little endian TS<br/>
-  +xb   &#8211;prefer-big<br/>
+  +xb   --prefer-big<br/>
           prefer explicit VR big endian TS<br/>
-  +xs   &#8211;prefer-lossless<br/>
+  +xs   --prefer-lossless<br/>
           prefer default JPEG lossless TS<br/>
-  +xy   &#8211;prefer-jpeg8<br/>
+  +xy   --prefer-jpeg8<br/>
           prefer default JPEG lossy TS for 8 bit data<br/>
-  +xx   &#8211;prefer-jpeg12<br/>
+  +xx   --prefer-jpeg12<br/>
           prefer default JPEG lossy TS for 12 bit data<br/>
-  +xv   &#8211;prefer-j2k-lossless<br/>
+  +xv   --prefer-j2k-lossless<br/>
           prefer JPEG 2000 lossless TS<br/>
-  +xw   &#8211;prefer-j2k-lossy<br/>
+  +xw   --prefer-j2k-lossy<br/>
           prefer JPEG 2000 lossy TS<br/>
-  +xt   &#8211;prefer-jls-lossless<br/>
+  +xt   --prefer-jls-lossless<br/>
           prefer JPEG-LS lossless TS<br/>
-  +xu   &#8211;prefer-jls-lossy<br/>
+  +xu   --prefer-jls-lossy<br/>
           prefer JPEG-LS lossy TS<br/>
-  +xm   &#8211;prefer-mpeg2<br/>
+  +xm   --prefer-mpeg2<br/>
           prefer MPEG2 Main Profile @ Main Level TS<br/>
-  +xh   &#8211;prefer-mpeg2-high<br/>
+  +xh   --prefer-mpeg2-high<br/>
           prefer MPEG2 Main Profile @ High Level TS<br/>
-  +xr   &#8211;prefer-rle<br/>
+  +xr   --prefer-rle<br/>
           prefer RLE lossless TS<br/>
-  +xd   &#8211;prefer-deflated<br/>
+  +xd   --prefer-deflated<br/>
           prefer deflated explicit VR little endian TS<br/>
-  +xi   &#8211;implicit<br/>
+  +xi   --implicit<br/>
           accept implicit VR little endian TS only<br/>
 proposed transmission transfer syntaxes (outgoing associations):<br/>
-  -x=   &#8211;propose-uncompr<br/>
+  -x=   --propose-uncompr<br/>
           propose all uncompressed TS, explicit VR<br/>
           with local byte ordering first (default)<br/>
-  -xe   &#8211;propose-little<br/>
+  -xe   --propose-little<br/>
           propose all uncompressed TS, explicit VR little endian first<br/>
-  -xb   &#8211;propose-big<br/>
+  -xb   --propose-big<br/>
           propose all uncompressed TS, explicit VR big endian first<br/>
-  -xi   &#8211;propose-implicit<br/>
+  -xi   --propose-implicit<br/>
           propose implicit VR little endian TS only<br/>
-  -xs   &#8211;propose-lossless<br/>
+  -xs   --propose-lossless<br/>
           propose default JPEG lossless TS<br/>
           and all uncompressed transfer syntaxes<br/>
-  -xy   &#8211;propose-jpeg8<br/>
+  -xy   --propose-jpeg8<br/>
           propose default JPEG lossy TS for 8 bit data<br/>
           and all uncompressed transfer syntaxes<br/>
-  -xx   &#8211;propose-jpeg12<br/>
+  -xx   --propose-jpeg12<br/>
           propose default JPEG lossy TS for 12 bit data<br/>
           and all uncompressed transfer syntaxes<br/>
-  -xv   &#8211;propose-j2k-lossless<br/>
+  -xv   --propose-j2k-lossless<br/>
           propose JPEG 2000 lossless TS<br/>
           and all uncompressed transfer syntaxes<br/>
-  -xw   &#8211;propose-j2k-lossy<br/>
+  -xw   --propose-j2k-lossy<br/>
           propose JPEG 2000 lossy TS<br/>
           and all uncompressed transfer syntaxes<br/>
-  -xt   &#8211;propose-jls-lossless<br/>
+  -xt   --propose-jls-lossless<br/>
           propose JPEG-LS lossless TS<br/>
           and all uncompressed transfer syntaxes<br/>
-  -xu   &#8211;propose-jls-lossy<br/>
+  -xu   --propose-jls-lossy<br/>
           propose JPEG-LS lossy TS<br/>
           and all uncompressed transfer syntaxes<br/>
-  -xm   &#8211;propose-mpeg2<br/>
+  -xm   --propose-mpeg2<br/>
           propose MPEG2 Main Profile @ Main Level TS only<br/>
-  -xh   &#8211;propose-mpeg2-high<br/>
+  -xh   --propose-mpeg2-high<br/>
           propose MPEG2 Main Profile @ High Level TS only<br/>
-  -xr   &#8211;propose-rle<br/>
+  -xr   --propose-rle<br/>
           propose RLE lossless TS<br/>
           and all uncompressed transfer syntaxes<br/>
-  -xd   &#8211;propose-deflated<br/>
+  -xd   --propose-deflated<br/>
           propose deflated explicit VR little endian TS<br/>
           and all uncompressed transfer syntaxes<br/>
 network host access control (tcp wrapper):<br/>
-  -ac   &#8211;access-full<br/>
+  -ac   --access-full<br/>
           accept connections from any host (default)<br/>
-  +ac   &#8211;access-control<br/>
+  +ac   --access-control<br/>
           enforce host access control rules<br/>
 other network options:<br/>
-  -to   &#8211;timeout  [s]econds: integer (default: unlimited)<br/>
+  -to   --timeout  [s]econds: integer (default: unlimited)<br/>
           timeout for connection requests<br/>
-  -ta   &#8211;acse-timeout  [s]econds: integer (default: 30)<br/>
+  -ta   --acse-timeout  [s]econds: integer (default: 30)<br/>
           timeout for ACSE messages<br/>
-  -td   &#8211;dimse-timeout  [s]econds: integer (default: unlimited)<br/>
+  -td   --dimse-timeout  [s]econds: integer (default: unlimited)<br/>
           timeout for DIMSE messages<br/>
-  -pdu  &#8211;max-pdu  [n]umber of bytes: integer (4096..131072)<br/>
+  -pdu  --max-pdu  [n]umber of bytes: integer (4096..131072)<br/>
           set max receive pdu to n bytes<br/>
           (default: use value from configuration file)<br/>
-  -dhl  &#8211;disable-host-lookup<br/>
+  -dhl  --disable-host-lookup<br/>
           disable hostname lookup<br/>
-        &#8211;refuse<br/>
+        --refuse<br/>
           refuse association<br/>
-        &#8211;reject<br/>
+        --reject<br/>
           reject association if no implementation class UID<br/>
-        &#8211;ignore<br/>
+        --ignore<br/>
           ignore store data, receive but do not store<br/>
 #This option causes dcmqrscp database back &#8211; end to ignore<br/>
 #all images received by the Storage Service Class.All images<br/>
 #will be received from the network but not stored to disk nor<br/>
 #recorded in database.<br/>
-  -up   &#8211;uid-padding<br/>
+  -up   --uid-padding<br/>
           silently correct space-padded UIDs</p>
 <h3>encoding options</h3>
 <p>post-1993 value representations:<br/>
-  +u    &#8211;enable-new-vr<br/>
+  +u    --enable-new-vr<br/>
           enable support for new VRs (UN/UT) (default)<br/>
-  -u    &#8211;disable-new-vr<br/>
+  -u    --disable-new-vr<br/>
           disable support for new VRs, convert to OB<br/>
 #This option disables generation of new VRs(UN / UT) when writing<br/>
 #DICOM encoded data to a file to the network.This option can be<br/>
@@ -381,7 +381,7 @@ LittleEndianImplicitTransferSyntax                   1.2.840.10008.1.2
 LittleEndianExplicitTransferSyntax                   1.2.840.10008.1.2.1
 BigEndianExplicitTransferSyntax                      1.2.840.10008.1.2.2
 </pre>
-<p> This default behaviour can be changed with the <i>&#8211;propose</i> options (see above). Depending on these options, the following transfer syntaxes are supported: </p>
+<p> This default behaviour can be changed with the <i>--propose</i> options (see above). Depending on these options, the following transfer syntaxes are supported: </p>
 <pre>
 LittleEndianImplicitTransferSyntax                   1.2.840.10008.1.2
 LittleEndianExplicitTransferSyntax                   1.2.840.10008.1.2.1
@@ -539,7 +539,7 @@ LittleEndianImplicitTransferSyntax                   1.2.840.10008.1.2
 LittleEndianExplicitTransferSyntax                   1.2.840.10008.1.2.1
 BigEndianExplicitTransferSyntax                      1.2.840.10008.1.2.2
 </pre>
-<p> The <code>dcmqrscp</code> application will prefer transfer syntaxes having an explicit encoding over the default implicit transfer syntax. If <code>dcmqrscp</code> is running on big-endian hardware it will prefer BigEndianExplicit to LittleEndianExplicit transfer syntax (and vice versa). This behaviour can be changed with the <i>&#8211;prefer</i> options (see above). Depending on these options, the following transfer syntaxes are supported: </p>
+<p> The <code>dcmqrscp</code> application will prefer transfer syntaxes having an explicit encoding over the default implicit transfer syntax. If <code>dcmqrscp</code> is running on big-endian hardware it will prefer BigEndianExplicit to LittleEndianExplicit transfer syntax (and vice versa). This behaviour can be changed with the <i>--prefer</i> options (see above). Depending on these options, the following transfer syntaxes are supported: </p>
 <pre>
 LittleEndianImplicitTransferSyntax                   1.2.840.10008.1.2
 LittleEndianExplicitTransferSyntax                   1.2.840.10008.1.2.1
@@ -608,10 +608,10 @@ RLELosslessTransferSyntax                            1.2.840.10008.1.2.5
 <h3>Configuration</h3>
 <p> The <code>dcmqrscp</code> program uses the same configuration file as the <code>dcmqrti</code> program. See the documentation on configuration for more information.</p>
 <h3>Access Control</h3>
-<p> When compiled on Unix platforms with TCP wrapper support, host-based access control can be enabled with the <i>&#8211;access-control</i> command line option. In this case the access control rules defined in the system&#8217;s host access control tables for <code>dcmqrscp</code> are enforced. The default locations of the host access control tables are <i>/etc/hosts.allow</i> and <i>/etc/hosts.deny</i>. Further details are described in <code><a href="/docs/linux/man/5-hosts_access/">hosts_access</a></code>(5).</p>
+<p> When compiled on Unix platforms with TCP wrapper support, host-based access control can be enabled with the <i>--access-control</i> command line option. In this case the access control rules defined in the system&#8217;s host access control tables for <code>dcmqrscp</code> are enforced. The default locations of the host access control tables are <i>/etc/hosts.allow</i> and <i>/etc/hosts.deny</i>. Further details are described in <code><a href="/docs/linux/man/5-hosts_access/">hosts_access</a></code>(5).</p>
 <h2>LOGGING</h2>
-<p> The level of logging output of the various command line tools and underlying libraries can be specified by the user. By default, only errors and warnings are written to the standard error stream. Using option <i>&#8211;verbose</i> also informational messages like processing details are reported. Option <i>&#8211;debug</i> can be used to get more details on the internal activity, e.g. for debugging purposes. Other logging levels can be selected using option <i>&#8211;log-level</i>. In <i>&#8211;quiet</i> mode only fatal errors are reported. In such very severe error events, the application will usually terminate. For more details on the different logging levels, see documentation of module &#8216;oflog&#8217;. </p>
-<p> In case the logging output should be written to file (optionally with logfile rotation), to syslog (Unix) or the event log (Windows) option <i>&#8211;log-config</i> can be used. This configuration file also allows for directing only certain messages to a particular output stream and for filtering certain messages based on the module or application where they are generated. An example configuration file is provided in <i>&lt;etcdir&gt;/logger.cfg</i>).</p>
+<p> The level of logging output of the various command line tools and underlying libraries can be specified by the user. By default, only errors and warnings are written to the standard error stream. Using option <i>--verbose</i> also informational messages like processing details are reported. Option <i>--debug</i> can be used to get more details on the internal activity, e.g. for debugging purposes. Other logging levels can be selected using option <i>--log-level</i>. In <i>--quiet</i> mode only fatal errors are reported. In such very severe error events, the application will usually terminate. For more details on the different logging levels, see documentation of module &#8216;oflog&#8217;. </p>
+<p> In case the logging output should be written to file (optionally with logfile rotation), to syslog (Unix) or the event log (Windows) option <i>--log-config</i> can be used. This configuration file also allows for directing only certain messages to a particular output stream and for filtering certain messages based on the module or application where they are generated. An example configuration file is provided in <i>&lt;etcdir&gt;/logger.cfg</i>).</p>
 <h2>COMMAND LINE</h2>
 <p> All command line tools use the following notation for parameters: square brackets enclose optional values (0-1), three trailing dots indicate that multiple values are allowed (1-n), a combination of both means 0 to n values. </p>
 <p> Command line options are distinguished from parameters by a leading &#8216;+&#8217; or &#8216;-&#8216; sign, respectively. Usually, order and position of command line options are arbitrary (i.e. they can appear anywhere). However, if options are mutually exclusive the rightmost appearance is used. This behaviour conforms to the standard evaluation rules of common Unix shells. </p>

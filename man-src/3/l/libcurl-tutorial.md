@@ -18,13 +18,13 @@ description: "libcurl-tutorial – libcurl programming tutorial"
 <dl>
 <dt>Compiling the Program</dt>
 <dd> Your compiler needs to know where the libcurl headers are located. Therefore you must set your compiler&#8217;s include path to point to the directory where you installed them. The &#8216;curl-config'[3] tool can be used to get this information: </dd>
-<p> $ curl-config &#8211;cflags </p>
+<p> $ curl-config --cflags </p>
 <dt>Linking the Program with libcurl</dt>
 <dd> When having compiled the program, you need to link your object files to create a single executable. For that to succeed, you need to link with libcurl and possibly also with other libraries that libcurl itself depends on. Like the OpenSSL libraries, but even some standard OS libraries may be needed on the command line. To figure out which flags to use, once again the &#8216;curl-config&#8217; tool comes to the rescue: </dd>
-<p> $ curl-config &#8211;libs </p>
+<p> $ curl-config --libs </p>
 <dt>SSL or Not</dt>
 <dd> libcurl can be built and customized in many ways. One of the things that varies from different libraries and builds is the support for SSL-based transfers, like HTTPS and FTPS. If a supported SSL library was detected properly at build-time, libcurl will be built with SSL support. To figure out if an installed libcurl has been built with SSL support enabled, use &#8216;curl-config&#8217; like this: </dd>
-<p> $ curl-config &#8211;feature </p>
+<p> $ curl-config --feature </p>
 <p> And if SSL is supported, the keyword &#8216;SSL&#8217; will be written to stdout, possibly together with a few other features that could be either on or off on for different libcurls. </p>
 <p> See also the &quot;Features libcurl Provides&quot; further down.</p>
 <dt>autoconf macro</dt>
@@ -407,7 +407,7 @@ curl_slist_free_all(headers);  /* free the header list */
 <dt>Arbitrary Headers</dt>
 <dd> User-supplied data must be sanitized when used in options like CURLOPT_USERAGENT, CURLOPT_HTTPHEADER, CURLOPT_POSTFIELDS and others that are used to generate structured data. Characters like embedded carriage returns or ampersands could allow the user to create additional headers or fields that could cause malicious transactions. </dd>
 <dt>Server-supplied Names</dt>
-<dd> A server can supply data which the application may, in some cases, use as a file name. The curl command-line tool does this with &#8211;remote-header-name, using the Content-disposition: header to generate a file name. An application could also use CURLINFO_EFFECTIVE_URL to generate a file name from a server-supplied redirect URL. Special care must be taken to sanitize such names to avoid the possibility of a malicious server supplying one like &quot;/etc/passwd&quot;, &quot;utoexec.bat&quot; or even &quot;.bashrc&quot;. </dd>
+<dd> A server can supply data which the application may, in some cases, use as a file name. The curl command-line tool does this with --remote-header-name, using the Content-disposition: header to generate a file name. An application could also use CURLINFO_EFFECTIVE_URL to generate a file name from a server-supplied redirect URL. Special care must be taken to sanitize such names to avoid the possibility of a malicious server supplying one like &quot;/etc/passwd&quot;, &quot;utoexec.bat&quot; or even &quot;.bashrc&quot;. </dd>
 <dt>Server Certificates</dt>
 <dd> A secure application should never use the CURLOPT_SSL_VERIFYPEER option to disable certificate validation. There are numerous attacks that are enabled by apps that fail to properly validate server TLS/SSL certificates, thus enabling a malicious server to spoof a legitimate one. HTTPS without validated certificates is potentially as insecure as a plain HTTP connection. </dd>
 <dt>Showing What You Do</dt>

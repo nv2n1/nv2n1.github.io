@@ -36,103 +36,103 @@ dcmfile-in  DICOM query file(s)
     print debug information &#8211; ll&#8211; log &#8211; level[l] evel:string<br/>
                                                        constant(fatal, error, warn, info, debug, trace)<br/>
           use level l for the logger<br/>
-  -lc   &#8211;log-config  [f]ilename: string<br/>
+  -lc   --log-config  [f]ilename: string<br/>
           use config file f for the logger</p>
 <h3>network options</h3>
 <p>override matching keys:<br/>
-  -k    &#8211;key  [k]ey: gggg,eeee=&#8221;str&#8221;, path or dictionary name=&#8221;str&#8221;<br/>
+  -k    --key  [k]ey: gggg,eeee=&#8221;str&#8221;, path or dictionary name=&#8221;str&#8221;<br/>
           override matching key<br/>
 query information model:<br/>
-  -W    &#8211;worklist<br/>
+  -W    --worklist<br/>
           use modality worklist information model (default)<br/>
-  -P    &#8211;patient<br/>
+  -P    --patient<br/>
           use patient root information model<br/>
-  -S    &#8211;study<br/>
+  -S    --study<br/>
           use study root information model<br/>
-  -O    &#8211;psonly<br/>
+  -O    --psonly<br/>
           use patient/study only information model<br/>
 application entity titles:<br/>
-  -aet  &#8211;aetitle  [a]etitle: string<br/>
+  -aet  --aetitle  [a]etitle: string<br/>
           set my calling AE title (default: FINDSCU)<br/>
-  -aec  &#8211;call  [a]etitle: string<br/>
+  -aec  --call  [a]etitle: string<br/>
           set called AE title of peer (default: ANY-SCP)<br/>
 post-1993 value representations:<br/>
-  +u    &#8211;enable-new-vr<br/>
+  +u    --enable-new-vr<br/>
           enable support for new VRs (UN/UT) (default)<br/>
-  -u    &#8211;disable-new-vr<br/>
+  -u    --disable-new-vr<br/>
           disable support for new VRs, convert to OB<br/>
 proposed transmission transfer syntaxes:<br/>
-  -x=   &#8211;propose-uncompr<br/>
+  -x=   --propose-uncompr<br/>
           propose all uncompressed TS, explicit VR<br/>
           with local byte ordering first (default)<br/>
-  -xe   &#8211;propose-little<br/>
+  -xe   --propose-little<br/>
           propose all uncompressed TS, explicit VR<br/>
           little endian first<br/>
-  -xb   &#8211;propose-big<br/>
+  -xb   --propose-big<br/>
           propose all uncompressed TS, explicit VR<br/>
           big endian first<br/>
-  -xi   &#8211;propose-implicit<br/>
+  -xi   --propose-implicit<br/>
           propose implicit VR little endian TS only<br/>
 other network options:<br/>
-  -to   &#8211;timeout  [s]econds: integer (default: unlimited)<br/>
+  -to   --timeout  [s]econds: integer (default: unlimited)<br/>
           timeout for connection requests<br/>
-  -ta   &#8211;acse-timeout  [s]econds: integer (default: 30)<br/>
+  -ta   --acse-timeout  [s]econds: integer (default: 30)<br/>
           timeout for ACSE messages<br/>
-  -td   &#8211;dimse-timeout  [s]econds: integer (default: unlimited)<br/>
+  -td   --dimse-timeout  [s]econds: integer (default: unlimited)<br/>
           timeout for DIMSE messages<br/>
-  -pdu  &#8211;max-pdu  [n]umber of bytes: integer (4096..131072)<br/>
+  -pdu  --max-pdu  [n]umber of bytes: integer (4096..131072)<br/>
           set max receive pdu to n bytes (default: 16384)<br/>
-        &#8211;repeat  [n]umber: integer<br/>
+        --repeat  [n]umber: integer<br/>
           repeat n times<br/>
-        &#8211;abort<br/>
+        --abort<br/>
           abort association instead of releasing it<br/>
-        &#8211;cancel  [n]umber: integer<br/>
+        --cancel  [n]umber: integer<br/>
           cancel after n responses (default: never)<br/>
-  -X    &#8211;extract<br/>
+  -X    --extract<br/>
           extract responses to file (rsp0001.dcm, &#8230;)</p>
 <h3>transport layer security (TLS) options</h3>
 <p>transport protocol stack:<br/>
-  -tls  &#8211;disable-tls<br/>
+  -tls  --disable-tls<br/>
           use normal TCP/IP connection (default)<br/>
-  +tls  &#8211;enable-tls  [p]rivate key file, [c]ertificate file: string<br/>
+  +tls  --enable-tls  [p]rivate key file, [c]ertificate file: string<br/>
           use authenticated secure TLS connection<br/>
-  +tla  &#8211;anonymous-tls<br/>
+  +tla  --anonymous-tls<br/>
           use secure TLS connection without certificate<br/>
-private key password (only with &#8211;enable-tls):<br/>
-  +ps   &#8211;std-passwd<br/>
+private key password (only with --enable-tls):<br/>
+  +ps   --std-passwd<br/>
           prompt user to type password on stdin (default)<br/>
-  +pw   &#8211;use-passwd  [p]assword: string<br/>
+  +pw   --use-passwd  [p]assword: string<br/>
           use specified password<br/>
-  -pw   &#8211;null-passwd<br/>
+  -pw   --null-passwd<br/>
           use empty string as password<br/>
 key and certificate file format:<br/>
-  -pem  &#8211;pem-keys<br/>
+  -pem  --pem-keys<br/>
           read keys and certificates as PEM file (default)<br/>
-  -der  &#8211;der-keys<br/>
+  -der  --der-keys<br/>
           read keys and certificates as DER file<br/>
 certification authority:<br/>
-  +cf   &#8211;add-cert-file  [c]ertificate filename: string<br/>
+  +cf   --add-cert-file  [c]ertificate filename: string<br/>
           add certificate file to list of certificates<br/>
-  +cd   &#8211;add-cert-dir  [c]ertificate directory: string<br/>
+  +cd   --add-cert-dir  [c]ertificate directory: string<br/>
           add certificates in d to list of certificates<br/>
 ciphersuite:<br/>
-  +cs   &#8211;cipher  [c]iphersuite name: string<br/>
+  +cs   --cipher  [c]iphersuite name: string<br/>
           add ciphersuite to list of negotiated suites<br/>
-  +dp   &#8211;dhparam  [f]ilename: string<br/>
+  +dp   --dhparam  [f]ilename: string<br/>
           read DH parameters for DH/DSS ciphersuites<br/>
 pseudo random generator:<br/>
-  +rs   &#8211;seed  [f]ilename: string<br/>
+  +rs   --seed  [f]ilename: string<br/>
           seed random generator with contents of f<br/>
-  +ws   &#8211;write-seed<br/>
-          write back modified seed (only with &#8211;seed)<br/>
-  +wf   &#8211;write-seed-file  [f]ilename: string (only with &#8211;seed)<br/>
+  +ws   --write-seed<br/>
+          write back modified seed (only with --seed)<br/>
+  +wf   --write-seed-file  [f]ilename: string (only with --seed)<br/>
           write modified seed to file f<br/>
 peer authentication:<br/>
-  -rc   &#8211;require-peer-cert<br/>
+  -rc   --require-peer-cert<br/>
           verify peer certificate, fail if absent (default)<br/>
-  -vc   &#8211;verify-peer-cert<br/>
+  -vc   --verify-peer-cert<br/>
           verify peer certificate if present<br/>
-  -ic   &#8211;ignore-peer-cert<br/>
+  -ic   --ignore-peer-cert<br/>
           don&#8217;t verify peer certificate</p>
 <h2>NOTES</h2>
 <p> Each file supplied on the command line will be sent to the SCP as part of a C-FIND request. The query file must be a valid DICOM data set containing the dataset part of a C-FIND-RQ message. The query file could, for instance, be created with the <code>dump2dcm</code> utility from a script like the following example: </p>
@@ -156,7 +156,7 @@ findscu -W -k &quot;(0040,0100)[0].Modality=CT&quot; caesar 5678
 </pre>
 <p> This call queries a worklist server at host caesar for any planned procedures for CT modalities by specifing tag (0040,0100) &#8216;Scheduled Procedure Step Sequence&#8217; and an attribute &#8216;Modality&#8217; in the first item of this sequence with value &#8216;CT&#8217;. Details on this path notation can be found in the documentation of <code>dcmodify</code>. </p>
 <p> If no file is specified on the command line, the query must be specified completely with one or more <i>-k</i> options. </p>
-<p> Each set of response identifiers received will be printed to stdout unless option <i>&#8211;extract</i> is used.</p>
+<p> Each set of response identifiers received will be printed to stdout unless option <i>--extract</i> is used.</p>
 <h3>DICOM Conformance</h3>
 <p> The <code>findscu</code> application supports the following SOP Classes as an SCU: </p>
 <pre>
@@ -173,8 +173,8 @@ BigEndianExplicitTransferSyntax                    1.2.840.10008.1.2.2
 </pre>
 <p> The <code>findscu</code> application does not support extended negotiation.</p>
 <h2>LOGGING</h2>
-<p> The level of logging output of the various command line tools and underlying libraries can be specified by the user. By default, only errors and warnings are written to the standard error stream. Using option <i>&#8211;verbose</i> also informational messages like processing details are reported. Option <i>&#8211;debug</i> can be used to get more details on the internal activity, e.g. for debugging purposes. Other logging levels can be selected using option <i>&#8211;log-level</i>. In <i>&#8211;quiet</i> mode only fatal errors are reported. In such very severe error events, the application will usually terminate. For more details on the different logging levels, see documentation of module &#8216;oflog&#8217;. </p>
-<p> In case the logging output should be written to file (optionally with logfile rotation), to syslog (Unix) or the event log (Windows) option <i>&#8211;log-config</i> can be used. This configuration file also allows for directing only certain messages to a particular output stream and for filtering certain messages based on the module or application where they are generated. An example configuration file is provided in <i>&lt;etcdir&gt;/logger.cfg</i>).</p>
+<p> The level of logging output of the various command line tools and underlying libraries can be specified by the user. By default, only errors and warnings are written to the standard error stream. Using option <i>--verbose</i> also informational messages like processing details are reported. Option <i>--debug</i> can be used to get more details on the internal activity, e.g. for debugging purposes. Other logging levels can be selected using option <i>--log-level</i>. In <i>--quiet</i> mode only fatal errors are reported. In such very severe error events, the application will usually terminate. For more details on the different logging levels, see documentation of module &#8216;oflog&#8217;. </p>
+<p> In case the logging output should be written to file (optionally with logfile rotation), to syslog (Unix) or the event log (Windows) option <i>--log-config</i> can be used. This configuration file also allows for directing only certain messages to a particular output stream and for filtering certain messages based on the module or application where they are generated. An example configuration file is provided in <i>&lt;etcdir&gt;/logger.cfg</i>).</p>
 <h2>COMMAND LINE</h2>
 <p> All command line tools use the following notation for parameters: square brackets enclose optional values (0-1), three trailing dots indicate that multiple values are allowed (1-n), a combination of both means 0 to n values. </p>
 <p> Command line options are distinguished from parameters by a leading &#8216;+&#8217; or &#8216;-&#8216; sign, respectively. Usually, order and position of command line options are arbitrary (i.e. they can appear anywhere). However, if options are mutually exclusive the rightmost appearance is used. This behaviour conforms to the standard evaluation rules of common Unix shells. </p>

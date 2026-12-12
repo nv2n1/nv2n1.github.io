@@ -10,17 +10,17 @@ description: "amaddclient – program to add client to an existing Amanda config
 <p>amaddclient &#8211; program to add client to an existing Amanda configuration</p>
 <h2>Synopsis</h2>
 <dl>
-<dt> <code>amaddclient</code> &#8211;config <i>config</i> ||<br/>
+<dt> <code>amaddclient</code> --config <i>config</i> ||<br/>
 &nbsp;&#8211;client&nbsp;<i>client name</i>&nbsp;||<br/>
-&nbsp;&#8211;diskdev&nbsp;<i>directory to backup</i>&nbsp;[&#8211;m]&nbsp;[&#8211;dumptype&nbsp;<i>string</i>]&nbsp;[&#8211;includefile&nbsp;<i>string</i>]&nbsp;[&#8211;includelist&nbsp;<i>string</i>]&nbsp;[&#8211;excludefile&nbsp;<i>string</i>]&nbsp;[&#8211;excludelist&nbsp;<i>string</i>]&nbsp;[&#8211;user&nbsp;<i>string</i>]&nbsp;[&#8211;auth&nbsp;<i>string</i>]&nbsp;[&#8211;gnutar_list_dir&nbsp;<i>string</i>]&nbsp;[&#8211;amandates&nbsp;<i>string</i>]&nbsp;[&#8211;no-client-update]&nbsp;[&#8211;batch]&nbsp;[&#8211;help]</dt></dl>
+&nbsp;&#8211;diskdev&nbsp;<i>directory to backup</i>&nbsp;[--m]&nbsp;[--dumptype&nbsp;<i>string</i>]&nbsp;[--includefile&nbsp;<i>string</i>]&nbsp;[--includelist&nbsp;<i>string</i>]&nbsp;[--excludefile&nbsp;<i>string</i>]&nbsp;[--excludelist&nbsp;<i>string</i>]&nbsp;[--user&nbsp;<i>string</i>]&nbsp;[--auth&nbsp;<i>string</i>]&nbsp;[--gnutar_list_dir&nbsp;<i>string</i>]&nbsp;[--amandates&nbsp;<i>string</i>]&nbsp;[--no-client-update]&nbsp;[--batch]&nbsp;[--help]</dt></dl>
 <h2>Description</h2>
 <dd>After Amanda rpms are successfully installed and <code>amserverconfig</code> is run, <code>amaddclient</code> will add client to the Amanda configuration. <code>amaddclient</code> create or update Amanda <code><a href="/docs/linux/man/5-disklist/">disklist</a></code>(5) file and create or update /var/lib/amanda/.amandahosts file on the server. </dd>
-<p> If &#8211;no-client-update is not specified, <code>amaddclient</code> will attempt to update or create /var/lib/amanda/.amandahost, amanda-client.conf and gnutar-lists on the client. (See <a href="/docs/linux/man/1-ssh-keygen/">ssh-keygen</a>(1) and <a href="/docs/linux/man/1-ssh-add/">ssh-add</a>(1) for detail.) </p>
+<p> If --no-client-update is not specified, <code>amaddclient</code> will attempt to update or create /var/lib/amanda/.amandahost, amanda-client.conf and gnutar-lists on the client. (See <a href="/docs/linux/man/1-ssh-keygen/">ssh-keygen</a>(1) and <a href="/docs/linux/man/1-ssh-add/">ssh-add</a>(1) for detail.) </p>
 <p> <code>amaddclient</code> must be run by user amandabackup. </p>
-<p> &#8211;config, &#8211;client and &#8211;diskdev must be specified.</p>
+<p> --config, --client and --diskdev must be specified.</p>
 <h2>Options</h2>
 <dl>
-<dd>Options may be abbreviated, as long as the abbreviation is not ambiguous. Option argument can either separated by &#8216;=&#8217; or a space. Example: &#8211;conf=v253, &#8211;client client8.zmanda.com</dd></dl>
+<dd>Options may be abbreviated, as long as the abbreviation is not ambiguous. Option argument can either separated by &#8216;=&#8217; or a space. Example: --conf=v253, --client client8.zmanda.com</dd></dl>
 <p> <code>--config config</code></p>
 <dl>
 <dd>Amanda configuration which this program will add the client to.</dd></dl>
@@ -45,7 +45,7 @@ description: "amaddclient – program to add client to an existing Amanda config
 <dd>authentication method to use when running <code>amrecover</code> from the client , default is bsdtcp.</dd></dl>
 <p> <code>--gnutar_list_dir string</code></p>
 <dl>
-<dd>directory where gnutar keep its state file on the client. Absolute path required. Default is /var/lib/amanda/gnutar-lists. If &#8211;no-client-update is not set, this program will attempt to create the directory on the client.</dd></dl>
+<dd>directory where gnutar keep its state file on the client. Absolute path required. Default is /var/lib/amanda/gnutar-lists. If --no-client-update is not set, this program will attempt to create the directory on the client.</dd></dl>
 <p> <code>--amandates string</code></p>
 <dl>
 <dd>file where amanda keep the date of each dumplevel on the client, default is /etc/amandates.</dd></dl>
@@ -65,13 +65,13 @@ description: "amaddclient – program to add client to an existing Amanda config
 <dd>string is a glob expression</dd></dl>
 <p> <code>--includelist string</code></p>
 <dl>
-<dd>string is a file name on the client containing glob expressions. Specify either &#8211;includefile or &#8211;includelist.</dd></dl>
+<dd>string is a file name on the client containing glob expressions. Specify either --includefile or --includelist.</dd></dl>
 <p> <code>--excludefile string</code></p>
 <dl>
 <dd>string is a glob expression</dd></dl>
 <p> <code>--excludelist string</code></p>
 <dl>
-<dd>string is a file name on the client containing glob expressions. Specify either &#8211;excludefile or &#8211;excludelist.</dd></dl>
+<dd>string is a file name on the client containing glob expressions. Specify either --excludefile or --excludelist.</dd></dl>
 <h2>Files</h2>
 <p><code>/var/lib/amanda/template.d</code></p>
 <dl>

@@ -14,7 +14,7 @@ description: "fiascotopnm – Convert compressed FIASCO image to PGM, or PPM"
 <h2>DESCRIPTION</h2>
 <p> <code>fiascotopnm</code> decompresses the named FIASCO files, or the Standard Input if no file is named, and writes the images as PGM, or PPM files, depending on whether the FIASCO image is black and white or color. </p>
 <h2>OPTIONS</h2>
-<p> All option names may be abbreviated; for example, &#8211;output may be written &#8211;outp or &#8211;ou. For all options an one letter short option is provided. Mandatory or optional arguments to long options are mandatory or optional for short options, too. Both short and long options are case sensitive. </p>
+<p> All option names may be abbreviated; for example, --output may be written --outp or --ou. For all options an one letter short option is provided. Mandatory or optional arguments to long options are mandatory or optional for short options, too. Both short and long options are case sensitive. </p>
 <dl>
 <dt><code>-o</code>[<i>name</i>], <code>--output=</code>[<i>name</i>]</dt>
 <dd> Write decompressed image to the file <i>name</i>.ppm (if PPM) or <i>name</i>.pgm (if PGM). If <i>name</i>=- then produce the image file on the standard output. The optional argument <i>name</i> can be omitted, then the input filename is used as basename with the suffix .ppm or .pgm. In case of video streams, the frames are stored in the files <i>name</i>.<code>N</code>.ppm where <code>N</code> is the frame number (of the form 00..0 &#8211; 99..9); output on the standard output is not possible with video streams. </dd>
@@ -40,7 +40,7 @@ description: "fiascotopnm – Convert compressed FIASCO image to PGM, or PPM"
 <p> 1) Global ressource file <code>/etc/system.fiascorc</code> </p>
 <p> 2) $HOME<code>/.fiascorc</code> </p>
 <p> 3) command line </p>
-<p> 4) &#8211;config=<i>name</i> </p>
+<p> 4) --config=<i>name</i> </p>
 <dt><code>-h</code>, <code>--info</dt>
 <dd> Print brief help, then exit. </dd>
 <dt>-H</code>, <code>--help</dt>
@@ -55,7 +55,7 @@ description: "fiascotopnm – Convert compressed FIASCO image to PGM, or PPM"
 <dd> Decompress the FIASCO files &quot;foo1.wfa&quot; and &quot;foo2.wfa&quot; and write the frames to the image files &quot;foo1.wfa.ppm&quot; and &quot;foo2.wfa.ppm&quot;. </dd>
 <dt>fiascotopnm -oimage foo1.wfa</dt>
 <dd> Decompress the FIASCO file &quot;foo1.wfa&quot; and write all 15 frames to the image files &quot;image.00.ppm&quot;, &#8230; , &quot;image.14.ppm&quot;. </dd>
-<dt>fiascotopnm &#8211;fast &#8211;magnify=-1 &#8211;double video.wfa &gt;stream.ppm</dt>
+<dt>fiascotopnm --fast --magnify=-1 --double video.wfa &gt;stream.ppm</dt>
 <dd> Decompress the FIASCO file &quot;video.wfa&quot;. The decompression speed is as fast as possible: the image is decompressed (in 4:2:0 format) at a quarter of its original size; then the image is enlarged again by pixel doubling. </dd>
 </dl>
 <h2>FILES</h2>

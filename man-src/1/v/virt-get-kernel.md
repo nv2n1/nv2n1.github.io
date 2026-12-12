@@ -15,7 +15,7 @@ virt - get - kernel[--options] - d domname virt - get - kernel[--options] - a di
 </code></pre>
 <h2>DESCRIPTION</h2>
 <p> This option extracts the kernel and initramfs from a guest. </p>
-<p> The format of the disk image is automatically detected unless you specify it by using the <i>&#8211;format</i> option. </p>
+<p> The format of the disk image is automatically detected unless you specify it by using the <i>--format</i> option. </p>
 <p> In the case where the guest contains multiple kernels, the one with the highest version number is chosen. To extract arbitrary kernels from the disk image, see <i><a href="/docs/linux/man/1-guestfish/">guestfish</a></i>(1). To extract the entire <tt>&quot;/boot&quot;</tt> directory of a guest, see <i><a href="/docs/linux/man/1-virt-copy-out/">virt-copy-out</a></i>(1).</p>
 <h2>OPTIONS</h2>
 <dl>
@@ -24,7 +24,7 @@ virt - get - kernel[--options] - d domname virt - get - kernel[--options] - a di
 <dt><code>-a</code> file</dt>
 <dt><code>--add</code> file</dt>
 <dd> Add <i>file</i> which should be a disk image from a virtual machine. </dd>
-<p> The format of the disk image is auto-detected. To override this and force a particular format use the <i>&#8211;format</i> option.</p>
+<p> The format of the disk image is auto-detected. To override this and force a particular format use the <i>--format</i> option.</p>
 <dt><code>-a</code> URI</dt>
 <dt><code>--add</code> URI</dt>
 <dd> Add a remote disk. The URI format is compatible with guestfish. See &#8220;ADDING REMOTE STORAGE&#8221; in <i><a href="/docs/linux/man/1-guestfish/">guestfish</a></i>(1).</dd>
@@ -51,14 +51,14 @@ virt - get - kernel[--options] - d domname virt - get - kernel[--options] - a di
 <dt><code>--prefix</code> prefix</dt>
 <dd> This option specifies a prefix for the extracted files. </dd>
 <p> If a prefix is specified, then there will be a dash (<tt>&quot;-&quot;</tt>) after the prefix and before the rest of the file name; for example, a kernel in the guest like <tt>&quot;vmlinuz-3.19.0-20-generic&quot;</tt> is saved as <tt>&quot;mydistro-vmlinuz-3.19.0-20-generic&quot;</tt> when the prefix is <tt>&quot;mydistro&quot;</tt>. </p>
-<p> See also <i>&#8211;unversioned-names</i>.</p>
+<p> See also <i>--unversioned-names</i>.</p>
 <dt><code>-q</code></dt>
 <dt><code>--quiet</code></dt>
 <dd> Don&#8217;t print ordinary progress messages.</dd>
 <dt><code>--unversioned-names</code></dt>
 <dd> This option affects the destination file name of extracted files. </dd>
 <p> If enabled, files will be saved locally just with the base name; for example, kernel and ramdisk in the guest like <tt>&quot;vmlinuz-3.19.0-20-generic&quot;</tt> and <tt>&quot;initrd.img-3.19.0-20-generic&quot;</tt> are saved respectively as <tt>&quot;vmlinuz&quot;</tt> and <tt>&quot;initrd.img&quot;</tt>. </p>
-<p> See also <i>&#8211;prefix</i>.</p>
+<p> See also <i>--prefix</i>.</p>
 <dt><code>-v</code></dt>
 <dt><code>--verbose</code></dt>
 <dd> Enable verbose messages for debugging.</dd>
@@ -68,7 +68,7 @@ virt - get - kernel[--options] - d domname virt - get - kernel[--options] - a di
 <dt><code>-x</code></dt>
 <dd> Enable tracing of libguestfs API calls.</dd></dl>
 <h2>MACHINE READABLE OUTPUT</h2>
-<p> The <i>&#8211;machine-readable</i> option can be used to make the output more machine friendly, which is useful when calling virt-get-kernel from other programs, GUIs etc. </p>
+<p> The <i>--machine-readable</i> option can be used to make the output more machine friendly, which is useful when calling virt-get-kernel from other programs, GUIs etc. </p>
 <p> Use the option on its own to query the capabilities of the virt-get-kernel binary. Typical output looks like this: </p>
 <pre>
  $ virt-get-kernel --machine-readable

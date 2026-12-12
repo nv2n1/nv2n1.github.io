@@ -91,7 +91,7 @@ $ sudo docker network inspect bridge
     &#8220;Options&#8221; : {}<br/>
 }]
 </dd></dl>
-<p> docker network inspect &#8211;verbose for swarm mode overlay networks shows service-specific details such as the service&#8217;s VIP and port mappings. It also shows IPs of service tasks, and the IPs of the nodes where the tasks are running. </p>
+<p> docker network inspect --verbose for swarm mode overlay networks shows service-specific details such as the service&#8217;s VIP and port mappings. It also shows IPs of service tasks, and the IPs of the nodes where the tasks are running. </p>
 <p> Following is an example output for an overlay network ov1 that has one service s1 attached to. service s1 in this case has three replicas. </p>
 <dl>
 <dd>

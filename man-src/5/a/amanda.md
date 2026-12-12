@@ -362,13 +362,13 @@ columnspec &quot;Disk=1:18,HostName=0:10,OutKB=1:7&quot;</pre>
 <p> The value of this parameter may not exceed that of the <code>flush-threshold-scheduled</code> parameter.; <code>autoflush</code> must be set to &#8216;yes&#8217; if <code>taperflush</code> is greater than 0.</dl>
 <p> <code>reserved-udp-port</code> int,int</p>
 <dl>
-<dd>Default: &#8211;with-udpportrange or <i>512,1023</i>. Reserved udp port that will be used (bsd, bsdudp). Range is inclusive.</dd></dl>
+<dd>Default: --with-udpportrange or <i>512,1023</i>. Reserved udp port that will be used (bsd, bsdudp). Range is inclusive.</dd></dl>
 <p> <code>reserved-tcp-port</code> int,int</p>
 <dl>
-<dd>Default: &#8211;with-low-tcpportrange or <i>512,1023</i>. Reserved tcp port that will be used (bsdtcp). Range is inclusive.</dd></dl>
+<dd>Default: --with-low-tcpportrange or <i>512,1023</i>. Reserved tcp port that will be used (bsdtcp). Range is inclusive.</dd></dl>
 <p> <code>unreserved-tcp-port</code> int,int</p>
 <dl>
-<dd>Default: &#8211;with-tcpportrange or <i>1024,65535</i>. Unreserved tcp port that will be used (bsd, bsdudp). Range is inclusive.</dd></dl>
+<dd>Default: --with-tcpportrange or <i>1024,65535</i>. Unreserved tcp port that will be used (bsd, bsdudp). Range is inclusive.</dd></dl>
 <h2>Holdingdisk Section</h2>
 <p>The <code>amanda.conf</code> file may define one or more holding disks used as buffers to hold backup images before they are written to tape. The syntax is: </p>
 <pre>holdingdisk <i>name</i> {
@@ -661,10 +661,10 @@ define dumptype testing {
 <p> Note that this value is only used by <i>Amanda</i> to schedule which backups will be run. Once the backups start, <i>Amanda</i> will continue to write to a tape until it gets an error, regardless of what value is entered for <code>length</code> (but see the section OUTPUT DRIVERS in the <code><a href="/docs/linux/man/8-amanda/">amanda</a></code>(8) manpage for exceptions).</dl>
 <p> <code>blocksize</code> <i> int</i></p>
 <dl>
-<dd>Default: <i>32 kbytes</i>. How much data will be written in each tape record expressed in KiloBytes. The tape record size (= blocksize) can not be reduced below the default 32 KBytes. The parameter blocksize can only be raised if <i>Amanda</i> was compiled with the configure option &#8211;with-maxtapeblocksize=N set with &quot;N&quot; greater than 32 during <code>configure</code>.</dd></dl>
+<dd>Default: <i>32 kbytes</i>. How much data will be written in each tape record expressed in KiloBytes. The tape record size (= blocksize) can not be reduced below the default 32 KBytes. The parameter blocksize can only be raised if <i>Amanda</i> was compiled with the configure option --with-maxtapeblocksize=N set with &quot;N&quot; greater than 32 during <code>configure</code>.</dd></dl>
 <p> <code>readblocksize</code> <i> int</i></p>
 <dl>
-<dd>Default: (<i>from configure &#8211;with-maxtapeblocksize</i>). How much data will be read in each tape record expressed in KiloBytes. Some hardware require a value not too large, and some require it to be equal to the blocksize. It is useful if you configured amanda with a big &#8211;with-maxtapeblocksize and your hardware don&#8217;t work with a value that big.</dd></dl>
+<dd>Default: (<i>from configure --with-maxtapeblocksize</i>). How much data will be read in each tape record expressed in KiloBytes. Some hardware require a value not too large, and some require it to be equal to the blocksize. It is useful if you configured amanda with a big --with-maxtapeblocksize and your hardware don&#8217;t work with a value that big.</dd></dl>
 <p> <code>file-pad</code> <i> boolean</i></p>
 <dl>
 <dd>Default: <i>true</i>. If true, every record, including the last one in the file, will have the same length. This matches the way <i>Amanda</i> wrote tapes prior to the availability of this parameter. It may also be useful on devices that only support a fixed blocksize. </dd>

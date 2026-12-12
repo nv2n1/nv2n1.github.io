@@ -98,28 +98,28 @@ description: "po4a – update both the po files and translated documents in one 
 <p> If two POs have different translations for the same string, po4a will mark this string as fuzzy and will submit both translations in all the POs which contain this string. Then, when a translator updates the translation and removes the fuzzy tag in one PO, the translation of this string will be updated in every POs automatically.</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt>-k, &#8211;keep</dt>
+<dt>-k, --keep</dt>
 <dd> Minimal threshold for translation percentage to keep (ie, write) the resulting file (default: 80). Ie, by default, files have to be translated at at least 80% to get written.</dd>
-<dt>-h, &#8211;help</dt>
+<dt>-h, --help</dt>
 <dd> Show a short help message.</dd>
-<dt>-M, &#8211;master-charset</dt>
+<dt>-M, --master-charset</dt>
 <dd> Charset of the files containing the documents to translate. Note that all master documents must use the same charset for now. This is a known limitation, and we are working on solving this.</dd>
-<dt>-L, &#8211;localized-charset</dt>
+<dt>-L, --localized-charset</dt>
 <dd> Charset of the files containing the localized documents. Note that all translated documents will use the same charset for now. This is a known limitation, and we are working on solving this.</dd>
-<dt>-A, &#8211;addendum-charset</dt>
+<dt>-A, --addendum-charset</dt>
 <dd> Charset of the addenda. Note that all the addenda should be in the same charset.</dd>
-<dt>-V, &#8211;version</dt>
+<dt>-V, --version</dt>
 <dd> Display the version of the script and exit.</dd>
-<dt>-v, &#8211;verbose</dt>
+<dt>-v, --verbose</dt>
 <dd> Increase the verbosity of the program.</dd>
-<dt>-q, &#8211;quiet</dt>
+<dt>-q, --quiet</dt>
 <dd> Decrease the verbosity of the program.</dd>
-<dt>-d, &#8211;debug</dt>
+<dt>-d, --debug</dt>
 <dd> Output some debugging information.</dd>
-<dt>-f, &#8211;force</dt>
+<dt>-f, --force</dt>
 <dd> Always generate the POT and PO files, even if po4a considers it is not necessary. </dd>
-<p> The default behavior (when &#8211;force is not specified) is the following:</p>
-<dt>-o, &#8211;option</dt>
+<p> The default behavior (when --force is not specified) is the following:</p>
+<dt>-o, --option</dt>
 <dd> Extra option(s) to pass to the format plugin. Specify each option in the &#8216;name=value&#8217; format. See the documentation of each plugin for more information about the valid options and their meanings.</dd>
 <dl>
 <dl>
@@ -130,31 +130,31 @@ description: "po4a – update both the po files and translated documents in one 
 <dd>
 <p> If a master document includes files, you should use the <code>--force</code> flag because the modification time of these included files are not taken into account. </p>
 <p> The PO files are always re-generated based on the POT with <code>msgmerge -U</code>.</dd></dl>
-<dt>&#8211;stamp</dt>
+<dt>--stamp</dt>
 <dd> Tells po4a to create stamp files when a translation is not generated because it it does not reach the threshold. These stamp files are named according to the expected translated document, with the <i>.po4a-stamp</i> extension. </dd>
 <p> Note: This only activates the creation of the <i>.po4a-stamp</i> files. The stamp files are always used if they exist, and they are removed with <code>--rm-translations</code> or when the file is finally translated.</p>
-<dt>&#8211;no-translations</dt>
+<dt>--no-translations</dt>
 <dd> Do not generate the translated documents, only update the POT and PO files.</dd>
-<dt>&#8211;rm-translations</dt>
-<dd> Remove the translated files (implies &#8211;no-translations).</dd>
-<dt>&#8211;no-backups</dt>
+<dt>--rm-translations</dt>
+<dd> Remove the translated files (implies --no-translations).</dd>
+<dt>--no-backups</dt>
 <dd> Do not generate the .po~ backup files.</dd>
-<dt>&#8211;rm-backups</dt>
-<dd> Remove the .po~ backup files (implies &#8211;no-backups).</dd>
-<dt>&#8211;variable <i>var</i>=<i>value</i></dt>
+<dt>--rm-backups</dt>
+<dd> Remove the .po~ backup files (implies --no-backups).</dd>
+<dt>--variable <i>var</i>=<i>value</i></dt>
 <dd> Define a variable that will be expanded in the po4a configuration file. Every occurrence of <i>$(var)</i> will be replaced by <i>value</i>. This option can be used multiple times.</dd>
-<dt>&#8211;msgid-bugs-address email [at] address</dt>
+<dt>--msgid-bugs-address email [at] address</dt>
 <dd> Set the report address for msgid bugs. By default, the created POT files have no Report-Msgid-Bugs-To fields.</dd>
-<dt>&#8211;copyright-holder string</dt>
+<dt>--copyright-holder string</dt>
 <dd> Set the copyright holder in the POT header. The default value is &#8220;Free Software Foundation, Inc.&#8221;</dd>
-<dt>&#8211;package-name string</dt>
+<dt>--package-name string</dt>
 <dd> Set the package name for the POT header. The default is &#8220;PACKAGE&#8221;.</dd>
-<dt>&#8211;package-version string</dt>
+<dt>--package-version string</dt>
 <dd> Set the package version for the POT header. The default is &#8220;VERSION&#8221;.</dd>
-<dt>&#8211;msgmerge-opt options</dt>
+<dt>--msgmerge-opt options</dt>
 <dd> Extra options for msgmerge.</dd>
-<dt>&#8211;previous</dt>
-<dd> This option adds &#8216;&#8211;previous&#8217; to the options passed to msgmerge. It requires gettext 0.16 or later.</dd></dl>
+<dt>--previous</dt>
+<dd> This option adds &#8216;--previous&#8217; to the options passed to msgmerge. It requires gettext 0.16 or later.</dd></dl>
 <h2>SHORTCOMINGS</h2>
 <dl>
 <dt>*</dt>

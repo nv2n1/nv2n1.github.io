@@ -52,10 +52,10 @@ description: "setarch – change reported architecture in new program environmen
 <dt><code>-h</code>,<code> --help</code></dt>
 <dd> Display help text and exit.</dd></dl>
 <h2>EXAMPLES</h2>
-<p> setarch &#8211;addr-no-randomize mytestprog<br/>
- setarch ppc32 rpmbuild &#8211;target=ppc &#8211;rebuild foo.src.rpm<br/>
- setarch ppc32 -v -vL3 rpmbuild &#8211;target=ppc &#8211;rebuild bar.src.rpm<br/>
- setarch ppc32 &#8211;32bit rpmbuild &#8211;target=ppc &#8211;rebuild foo.src.rpm</p>
+<p> setarch --addr-no-randomize mytestprog<br/>
+ setarch ppc32 rpmbuild --target=ppc --rebuild foo.src.rpm<br/>
+ setarch ppc32 -v -vL3 rpmbuild --target=ppc --rebuild bar.src.rpm<br/>
+ setarch ppc32 &#8211;32bit rpmbuild --target=ppc --rebuild foo.src.rpm</p>
 <h2>AUTHOR</h2>
 <p> Elliot Lee<br/>
  Jindrich Novy<br/>

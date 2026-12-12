@@ -11,7 +11,7 @@ description: "sharesec – Set or get share ACLs"
 <p> sharesec &#8211; Set or get share ACLs </p>
 <h2>SYNOPSIS</h2>
 <dl>
-<dd>sharesec {sharename} [-r, &#8211;remove=ACL] [-m, &#8211;modify=ACL] [-a, &#8211;add=ACL] [-R, &#8211;replace=ACLs] [-D, &#8211;delete] [-v, &#8211;view] [&#8211;view-all] [-M, &#8211;machine-sid] [-F, &#8211;force] [-d, &#8211;debuglevel=DEBUGLEVEL] [-s, &#8211;configfile=CONFIGFILE] [-l, &#8211;log-basename=LOGFILEBASE] [&#8211;version] [-?, &#8211;help] [&#8211;usage] [-S, &#8211;setsddl=STRING] [-V, &#8211;viewsddl]</dd></dl>
+<dd>sharesec {sharename} [-r, --remove=ACL] [-m, --modify=ACL] [-a, --add=ACL] [-R, --replace=ACLs] [-D, --delete] [-v, --view] [--view-all] [-M, --machine-sid] [-F, --force] [-d, --debuglevel=DEBUGLEVEL] [-s, --configfile=CONFIGFILE] [-l, --log-basename=LOGFILEBASE] [--version] [-?, --help] [--usage] [-S, --setsddl=STRING] [-V, --viewsddl]</dd></dl>
 <h2>DESCRIPTION</h2>
 <p> This tool is part of the <code><a href="/docs/linux/man/7-samba/">samba</a></code>(7) suite. </p>
 <p> The sharesec program manipulates share permissions on SMB file shares.</p>
@@ -41,7 +41,7 @@ description: "sharesec – Set or get share ACLs"
 <p> -v|&#8211;view</p>
 <dl>
 <dd> List a share acl</dd></dl>
-<p> &#8211;view-all</p>
+<p> --view-all</p>
 <dl>
 <dd> List all share acls</dd></dl>
 <p> -S|&#8211;setsddl=STRING</p>
@@ -68,7 +68,7 @@ description: "sharesec – Set or get share ACLs"
 <p> -l|&#8211;log-basename=logdirectory</p>
 <dl>
 <dd> Base directory name for log/debug files. The extension <code>&quot;.progname&quot;</code> will be appended (e.g. log.smbclient, log.smbd, etc&#8230;). The log file is never removed by the client.</dd></dl>
-<p> &#8211;option=&lt;name&gt;=&lt;value&gt;</p>
+<p> --option=&lt;name&gt;=&lt;value&gt;</p>
 <dl>
 <dd> Set the <code><a href="/docs/linux/man/5-smb-conf/">smb.conf</a></code>(5) option &quot;&lt;name&gt;&quot; to value &quot;&lt;value&gt;&quot; from the command line. This overrides compiled-in defaults and options read from the configuration file.</dd></dl>
 <h2>ACL FORMAT</h2>

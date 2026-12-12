@@ -36,7 +36,7 @@ description: "etterlog NG-0.7.3 – Log analyzer for ettercap log files"
 <dd>Display only packets that are sent by the source of the selected CONNECTION. This option makes sense only in conjunction with the -F option. TIP: if you want to save a file transferred in an HTTP or FTP connection, you can use the following command: etterlog -B -s -n -F TCP:10.0.0.1:20:10.0.0.2:35426 logfile.ecp &gt; example.tar.gz<br/>
 &nbsp;&nbsp;</dd>
 <dt><code>-d</code>, <code>--only-dest</code></dt>
-<dd>Same as &#8211;only-source but it filters on the destination host.</dd>
+<dd>Same as --only-source but it filters on the destination host.</dd>
 <dt><code>-n</code>, <code>--no-headers</code></dt>
 <dd>Do not print the header of each packet. This option is useful if you want to save a file in binary format (-B option). Without the headers you can redirect the output to a file and you will get the original stream. NOTE: the time stamp in the header is in the form: Thu Mar 27 23:03:31 2003 [169396], the value in the square brackets is expressed in microseconds</dd>
 <dt><code>-m</code>, <code>--show-mac</code></dt>
@@ -84,7 +84,7 @@ description: "etterlog NG-0.7.3 – Log analyzer for ettercap log files"
 <dt><code>-H</code>, <code>--html</code></dt>
 <dd>Strip all html tags from the text. A tag is every string between &#8216;&lt;&#8216; and &#8216;&gt;&#8217;. example: &lt;title&gt;This is the title&lt;/title&gt;, but the following &lt;string&gt; will not be displayed. This is the title, but the following will not be displayed.</dd>
 <dt><code>-U</code>, <code>--utf8 &lt;encoding&gt;</code></dt>
-<dd>Print the packets in UTF-8 format. The &lt;encoding&gt; parameter specifies the encoding to be used while performing the conversion. Use the `iconv &#8211;list` command to obtain a list of all supported encodings.</dd>
+<dd>Print the packets in UTF-8 format. The &lt;encoding&gt; parameter specifies the encoding to be used while performing the conversion. Use the `iconv --list` command to obtain a list of all supported encodings.</dd>
 <dt><code>-Z</code>, <code>--zero</code></dt>
 <dd>Print always the void string. i.e. print only header information and no packet content will be printed.<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</dd>

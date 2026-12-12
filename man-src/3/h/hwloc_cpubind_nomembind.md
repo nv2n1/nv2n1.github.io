@@ -35,7 +35,7 @@ description: "hwlocality_cpubinding – CPU binding"
 <dl COMPACT>
 <dd>To unbind, just call the binding function with either a full cpuset or a cpuset equal to the system cpuset. </dd>
 <p> On some operating systems, CPU binding may have effects on memory binding, see <code>HWLOC_CPUBIND_NOMEMBIND</code> </p>
-<p> Running lstopo &#8211;top or hwloc-ps can be a very convenient tool to check how binding actually happened.</dl>
+<p> Running lstopo --top or hwloc-ps can be a very convenient tool to check how binding actually happened.</dl>
 <h2>Enumeration Type Documentation</h2>
 <h3>enum <code>hwloc_cpubind_flags_t</code></h3>
 <p>Process/Thread binding flags. These bit flags can be used to refine the binding policy. </p>

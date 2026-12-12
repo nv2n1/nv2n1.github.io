@@ -11,8 +11,8 @@ description: "oggz-chop — Extract the part of an Ogg file between given start 
 <p> oggz-chop &#8212; Extract the part of an Ogg file between given start and/or end times.<br/>
 &nbsp;</p>
 <h2>SYNOPSIS</h2>
-<p> <code>oggz-chop</code> [-o <code>filename</code> | &#8211;output <code>filename</code> ] [-s <code>start_time</code> | &#8211;start <code>start_time</code> ] [-e <code>end_time</code> | &#8211;end <code>end_time</code> ] [-k | &#8211;no-skeleton ] filename </p>
-<p> <code>oggz-chop</code> [-h | &#8211;help ] [-v | &#8211;version ]</p>
+<p> <code>oggz-chop</code> [-o <code>filename</code> | --output <code>filename</code> ] [-s <code>start_time</code> | --start <code>start_time</code> ] [-e <code>end_time</code> | --end <code>end_time</code> ] [-k | --no-skeleton ] filename </p>
+<p> <code>oggz-chop</code> [-h | --help ] [-v | --version ]</p>
 <h2>Description</h2>
 <p> <code>oggz-chop</code> chops a section of an Ogg file. It correctly interprets the granulepos timestamps of Ogg CELT, CMML, Dirac, FLAC, Kate, PCM, Speex, Theora and Vorbis bitstreams. Run <code><a href="/docs/linux/man/1-oggz-known-codecs/">oggz-known-codecs</a></code><code>(1)</code> for a full list of codecs known by the installed version of oggz.<br/>
 &nbsp; </p>
@@ -27,21 +27,21 @@ description: "oggz-chop — Extract the part of an Ogg file between given start 
 &nbsp;</p>
 <h3>Output options</h3>
 <dl>
-<dt>-o <code>filename</code>, &#8211;output <code>filename</code></dt>
+<dt>-o <code>filename</code>, --output <code>filename</code></dt>
 <dd> Write output to the specified <code>filename</code> instead of printing it to standard output.<br/>
 &nbsp;</dd>
-<dt>-s <code>start_time</code>, &#8211;start <code>start_time</code></dt>
+<dt>-s <code>start_time</code>, --start <code>start_time</code></dt>
 <dd> Specify the start time of the chopped section to output.<br/>
 &nbsp;</dd>
-<dt>-e <code>end_time</code>, &#8211;end <code>end_time</code></dt>
+<dt>-e <code>end_time</code>, --end <code>end_time</code></dt>
 <dd> Specify the end time of the chopped section to output.<br/>
 &nbsp;</dd>
-<dt>-k , &#8211;no-skeleton</dt>
+<dt>-k , --no-skeleton</dt>
 <dd> Do NOT include a Skeleton bitstream in the output.<br/>
 &nbsp;</dd>
-<dt>-h, &#8211;help</dt>
+<dt>-h, --help</dt>
 <dd> Display usage information and exit.</dd>
-<dt>-v, &#8211;version</dt>
+<dt>-v, --version</dt>
 <dd> Output version information and exit. </dd>
 </dl>
 <h2>EXAMPLES</h2>

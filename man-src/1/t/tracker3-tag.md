@@ -20,7 +20,7 @@ tracker3 tag FILE1[FILE2...][-l&lt;limit&gt;][-o&lt;offset&gt;][-r] tracker3 tag
 <h2>OPTIONS</h2>
 <p> <code>-t, --list</code></p>
 <dl>
-<dd> List all tags. Results include the number of files associated with that tag and the tag&#8217;s unique identifier. You can show the files associated with each tag by using &#8211;show-files.</dd></dl>
+<dd> List all tags. Results include the number of files associated with that tag and the tag&#8217;s unique identifier. You can show the files associated with each tag by using --show-files.</dd></dl>
 <p> The <i>TAG</i> arguments are optional. If no <i>TAG</i> argument is specified, all tags are listed. If one or more <i>TAG</i>s are given, either matching tags are listed (OR condition). For example, this will match any tags named either <i>foo</i>, <i>bar</i> or <i>baz</i>: </p>
 <dl>
 <dd>

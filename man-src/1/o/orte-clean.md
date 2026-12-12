@@ -16,7 +16,7 @@ orte - clean[--verbose]
     clean[--verbose]
 </code></pre>
 <h2>OPTIONS</h2>
-<p> [-v | &#8211;verbose] This argument will run the command in verbose mode and print out the universes that are getting cleaned up as well as processes that are being killed. </p>
+<p> [-v | --verbose] This argument will run the command in verbose mode and print out the universes that are getting cleaned up as well as processes that are being killed. </p>
 <h2>DESCRIPTION</h2>
 <p> <i>orte-clean</i> attempts to clean up any processes and files left over from Open MPI jobs that were run in the past as well as any currently running jobs. This includes OMPI infrastructure and helper commands, any processes that were spawned as part of the job, and any temporary files. orte-clean will only act upon processes and files that belong to the user running the orte-clean command. If run as root, it will kill off processes belonging to any users. </p>
 <p> When run from the command line, orte-clean will attempt to clean up the local node it is run from. When launched via mpirun, it will clean up the nodes selected by mpirun. </p>

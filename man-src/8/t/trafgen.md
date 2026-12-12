@@ -13,43 +13,43 @@ description: "trafgen – a fast, multithreaded network packet generator"
 <h2>Description</h2>
 <p>trafgen is a fast, zero-copy network traffic generator for debugging, performance evaluation, and fuzz-testing. trafgen utilizes the <a href="/docs/linux/man/7-packet/">packet</a>(7) socket interface of Linux which postpones complete control over packet data and packet headers into the user space. It has a powerful packet configuration language, which is rather low-level and not limited to particular protocols. Thus, trafgen can be used for many purposes. Its only limitation is that it cannot mimic full streams resp. sessions. However, it is very useful for various kinds of load testing in order to analyze and subsequently improve systems behaviour under DoS attack scenarios, for instance. trafgen is Linux specific, meaning there is no support for other operating systems, same as <a href="/docs/linux/man/8-netsniff-ng/">netsniff-ng</a>(8), thus we can keep the code footprint quite minimal and to the point. trafgen makes use of <a href="/docs/linux/man/7-packet/">packet</a>(7) socket&#8217;s TX_RING interface of the Linux kernel, which is a <a href="/docs/linux/man/2-mmap/">mmap</a>(2)&#8217;ed ring buffer shared between user and kernel space. By default, trafgen starts as many processes as available CPUs, pins each of them to their respective CPU and sets up the ring buffer each in their own process space after having compiled a list of packets to transmit. Thus, this is likely the fastest one can get out of the box in terms of transmission performance from user space, without having to load unsupported or non-mainline third-party kernel modules. On Gigabit Ethernet, trafgen has a comparable performance to pktgen, the built-in Linux kernel traffic generator, except that trafgen is more flexible in terms of packet configuration possibilities. On 10-Gigabit-per-second Ethernet, trafgen might be slower than pktgen due to the user/kernel space overhead but still has a fairly high performance for out of the box kernels. trafgen has the potential to do fuzz testing, meaning a packet configuration can be built with random numbers on all or certain packet offsets that are freshly generated each time a packet is sent out. With a built-in IPv4 ping, trafgen can send out an ICMP probe after each packet injection to the remote host in order to test if it is still responsive/alive. Assuming there is no answer from the remote host after a certain threshold of probes, the machine is considered dead and the last sent packet is printed together with the random seed that was used by trafgen. You might not really get lucky fuzz-testing the Linux kernel, but presumably there are buggy closed-source embedded systems or network driver&#8217;s firmware files that are prone to bugs, where trafgen could help in finding them. trafgen&#8217;s configuration language is quite powerful, also due to the fact, that it supports C preprocessor macros. A stddef.h is being shipped with trafgen for this purpose, so that well known defines from Linux kernel or network programming can be reused. After a configuration file has passed the C preprocessor stage, it is processed by the trafgen packet compiler. The language itself supports a couple of features that are useful when assembling packets, such as built-in runtime checksum support for IP, UDP and TCP. Also it has an expression evaluator where arithmetic (basic operations, bit operations, bit shifting, &#8230;) on constant expressions is being reduced to a single constant on compile time. Other features are &#8221;fill&#8221; macros, where a packet can be filled with n bytes by a constant, a compile-time random number or run-time random number (as mentioned with fuzz testing). Also, <a href="/docs/linux/man/8-netsniff-ng/">netsniff-ng</a>(8) is able to convert a pcap file into a trafgen configuration file, thus such a configuration can then be further tweaked for a given scenario. </p>
 <h2>Options</h2>
-<h3>-i &lt;cfg|-&gt;, -c &lt;cfg|i&gt;, &#8211;in &lt;cfg|-&gt;, &#8211;conf &lt;cfg|-&gt;</h3>
+<h3>-i &lt;cfg|-&gt;, -c &lt;cfg|i&gt;, --in &lt;cfg|-&gt;, --conf &lt;cfg|-&gt;</h3>
 <p>Defines the input configuration file that can either be passed as a normal plain text file or via stdin (&#8221;-&#8221;). Note that currently, if a configuration is passed through stdin, only 1 CPU will be used.</p>
-<h3>-o &lt;dev&gt;, -d &lt;dev&gt;, &#8211;out &lt;dev&gt;, &#8211;dev &lt;dev&gt;</h3>
+<h3>-o &lt;dev&gt;, -d &lt;dev&gt;, --out &lt;dev&gt;, --dev &lt;dev&gt;</h3>
 <p>Defines the outgoing networking device such as eth0, wlan0 and others.</p>
-<h3>-p, &#8211;cpp</h3>
+<h3>-p, --cpp</h3>
 <p>Pass the packet configuration to the C preprocessor before reading it into trafgen. This allows #define and #include directives (e.g. to include definitions from system headers) to be used in the trafgen configuration file.</p>
-<h3>-J, &#8211;jumbo-support</h3>
+<h3>-J, --jumbo-support</h3>
 <p>By default trafgen&#8217;s ring buffer frames are of a fixed size of 2048 bytes. This means that if you&#8217;re expecting jumbo frames or even super jumbo frames to pass your line, then you will need to enable support for that with the help of this option. However, this has the disadvantage of a performance regression and a bigger memory footprint for the ring buffer.</p>
-<h3>-R, &#8211;rfraw</h3>
+<h3>-R, --rfraw</h3>
 <p>In case the output networking device is a wireless device, it is possible with trafgen to turn this into monitor mode and create a mon&lt;X&gt; device that trafgen will be transmitting on instead of wlan&lt;X&gt;, for instance. This enables trafgen to inject raw 802.11 frames.</p>
-<h3>-s &lt;ipv4&gt;, &#8211;smoke-test &lt;ipv4&gt;</h3>
+<h3>-s &lt;ipv4&gt;, --smoke-test &lt;ipv4&gt;</h3>
 <p>In case this option is enabled, trafgen will perform a smoke test. In other words, it will probe the remote end, specified by an &lt;ipv4&gt; address, that is being &#8221;attacked&#8221; with trafgen network traffic, if it is still alive and responsive. That means, after each transmitted packet that has been configured, trafgen sends out ICMP echo requests and waits for an answer before it continues. In case the remote end stays unresponsive, trafgen assumes that the machine has crashed and will print out the content of the last packet as a trafgen packet configuration and the random seed that has been used in order to reproduce a possible bug. This might be useful when testing proprietary embedded devices. It is recommended to have a direct link between the host running trafgen and the host being attacked by trafgen.</p>
-<h3>-n &lt;0|uint&gt;, &#8211;num &lt;0|uint&gt;</h3>
+<h3>-n &lt;0|uint&gt;, --num &lt;0|uint&gt;</h3>
 <p>Process a number of packets and then exit. If the number of packets is 0, then this is equivalent to infinite packets resp. processing until interrupted. Otherwise, a number given as an unsigned integer will limit processing.</p>
-<h3>-r, &#8211;rand</h3>
+<h3>-r, --rand</h3>
 <p>Randomize the packet selection of the configuration file. By default, if more than one packet is defined in a packet configuration, packets are scheduled for transmission in a round robin fashion. With this option, they are selected randomly instread.</p>
-<h3>-P &lt;uint&gt;, &#8211;cpus &lt;uint&gt;</h3>
+<h3>-P &lt;uint&gt;, --cpus &lt;uint&gt;</h3>
 <p>Specify the number of processes trafgen shall <a href="/docs/linux/man/2-fork/">fork</a>(2) off. By default trafgen will start as many processes as CPUs that are online and pin them to each, respectively. Allowed value must be within interval [1,CPUs].</p>
-<h3>-t &lt;uint&gt;, &#8211;gap &lt;uint&gt;</h3>
+<h3>-t &lt;uint&gt;, --gap &lt;uint&gt;</h3>
 <p>Specify a static inter-packet timegap in micro-seconds. If this option is given, then instead of <a href="/docs/linux/man/7-packet/">packet</a>(7)&#8217;s TX_RING interface, trafgen will use <a href="/docs/linux/man/2-sendto/">sendto</a>(2) I/O for network packets, even if the &lt;uint&gt; argument is 0. This option is useful for a couple of reasons: i) comparison between <a href="/docs/linux/man/2-sendto/">sendto</a>(2) and TX_RING performance, ii) low-traffic packet probing for a given interval, iii) ping-like debugging with specific payload patterns. Furthermore, the TX_RING interface does not cope with interpacket gaps.</p>
-<h3>-S &lt;size&gt;, &#8211;ring-size &lt;size&gt;</h3>
+<h3>-S &lt;size&gt;, --ring-size &lt;size&gt;</h3>
 <p>Manually define the TX_RING resp. TX_RING size in &#8221;&lt;num&gt;KiB/MiB/GiB&#8221;. On default the size is being determined based on the network connectivity rate.</p>
-<h3>-k &lt;uint&gt;, &#8211;kernel-pull &lt;uint&gt;</h3>
+<h3>-k &lt;uint&gt;, --kernel-pull &lt;uint&gt;</h3>
 <p>Manually define the interval in micro-seconds where the kernel should be triggered to batch process the ring buffer frames. By default, it is every 10us, but it can manually be prolonged, for instance..</p>
-<h3>-E &lt;uint&gt;, &#8211;seed &lt;uint&gt;</h3>
+<h3>-E &lt;uint&gt;, --seed &lt;uint&gt;</h3>
 <p>Manually set the seed for pseudo random number generator (PRNG) in trafgen. By default, a random seed from /dev/urandom is used to feed glibc&#8217;s PRNG. If that fails, it falls back to the unix timestamp. It can be useful to set the seed manually in order to be able to reproduce a trafgen session, e.g. after fuzz testing.</p>
-<h3>-u &lt;uid&gt;, &#8211;user &lt;uid&gt; resp. -g &lt;gid&gt;, &#8211;group &lt;gid&gt;</h3>
+<h3>-u &lt;uid&gt;, --user &lt;uid&gt; resp. -g &lt;gid&gt;, --group &lt;gid&gt;</h3>
 <p>After ring setup, drop privileges to a non-root user/group combination.</p>
-<h3>-V, &#8211;verbose</h3>
+<h3>-V, --verbose</h3>
 <p>Let trafgen be more talkative and let it print the parsed configuration and some ring buffer statistics.</p>
-<h3>-e, &#8211;example</h3>
+<h3>-e, --example</h3>
 <p>Show a built-in packet configuration example. This might be a good starting point for an initial packet configuration scenario.</p>
-<h3>-C, &#8211;no-cpu-stats</h3>
+<h3>-C, --no-cpu-stats</h3>
 <p>Do not print CPU time statistics on exit.</p>
-<h3>-v, &#8211;version</h3>
+<h3>-v, --version</h3>
 <p>Show version information and exit.</p>
-<h3>-h, &#8211;help</h3>
+<h3>-h, --help</h3>
 <p>Show user help and exit.</p>
 <h2>Syntax</h2>
 <p>trafgen&#8217;s packet configuration syntax is fairly simple. The very basic things one needs to know is that a configuration file is a simple plain text file where packets are defined. It can contain one or more packets. Packets are enclosed by opening &#8216;{&#8216; and closing &#8216;}&#8217; braces, for example: </p>
@@ -58,7 +58,7 @@ description: "trafgen – a fast, multithreaded network packet generator"
 <p> When trafgen is started using multiple CPUs (default), then each of those packets will be scheduled for transmission on all CPUs by default. However, it is possible to tell trafgen to schedule a packet only on a particular CPU: </p>
 <p>cpu(1):&nbsp;{&nbsp;/*&nbsp;packet 1 content goes here &#8230;&nbsp;*/&nbsp;}<br/>
 cpu(2-3):&nbsp;{&nbsp;/*&nbsp;packet 2 content goes here &#8230;&nbsp;*/&nbsp;} </p>
-<p> Thus, in case we have a 4 core machine with CPU0-CPU3, packet 1 will be scheduled only on CPU1, packet 2 on CPU2 and CPU3. When using trafgen with &#8211;num option, then these constraints will still be valid and the packet is fairly distributed among those CPUs. </p>
+<p> Thus, in case we have a 4 core machine with CPU0-CPU3, packet 1 will be scheduled only on CPU1, packet 2 on CPU2 and CPU3. When using trafgen with --num option, then these constraints will still be valid and the packet is fairly distributed among those CPUs. </p>
 <p> Packet content is delimited either by a comma or whitespace, or both: </p>
 <p>{&nbsp;0xca, 0xfe, 0xba 0xbe&nbsp;} </p>
 <p> Packet content can be of the following: </p>
@@ -92,7 +92,7 @@ const32(&lt;content&gt;), c32(&lt;content&gt;), const64(&lt;content&gt;), c64(&l
 <p> Furthermore, there are two types of comments in trafgen configuration files: </p>
 <p>&nbsp;&nbsp;1. Multi-line C-style comments:&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;put comment here&nbsp;*/<br/>
 &nbsp;&nbsp;2. Single-line Shell-style comments:&nbsp;&nbsp;&nbsp;#&nbsp;&nbsp;put comment here </p>
-<p> Next to all of this, a configuration can be passed through the C preprocessor before the trafgen compiler gets to see it with option &#8211;cpp. To give you a taste of a more advanced example, run &#8221;trafgen -e&#8221;, fields are commented: </p>
+<p> Next to all of this, a configuration can be passed through the C preprocessor before the trafgen compiler gets to see it with option --cpp. To give you a taste of a more advanced example, run &#8221;trafgen -e&#8221;, fields are commented: </p>
 <p>/*&nbsp;Note: dynamic elements make trafgen slower!&nbsp;*/<br/>
 #include&nbsp;&lt;stddef.h&gt; </p>
 <p>{<br/>
@@ -175,19 +175,19 @@ const32(&lt;content&gt;), c32(&lt;content&gt;), const64(&lt;content&gt;), c64(&l
 } </p>
 <p>[1]&nbsp;<a rel="nofollow" href="http://thread.gmane.org/gmane.linux.network/257155">http://thread.gmane.org/gmane.linux.network/257155</a></p>
 <h2>Usage Example</h2>
-<h3>trafgen &#8211;dev eth0 &#8211;conf trafgen.cfg</h3>
+<h3>trafgen --dev eth0 --conf trafgen.cfg</h3>
 <p>This is the most simple and, probably, the most common use of trafgen. It will generate traffic defined in the configuration file &#8221;trafgen.cfg&#8221; and transmit this via the &#8221;eth0&#8221; networking device. All online CPUs are used.</p>
-<h3>trafgen -e | trafgen -i &#8211; -o lo &#8211;cpp -n 1</h3>
+<h3>trafgen -e | trafgen -i &#8211; -o lo --cpp -n 1</h3>
 <p>This is an example where we send one packet of the built-in example through the loopback device. The example configuration is passed via stdin and also through the C preprocessor before trafgen&#8217;s packet compiler will see it.</p>
-<h3>trafgen &#8211;dev eth0 &#8211;conf fuzzing.cfg &#8211;smoke-test 10.0.0.1</h3>
+<h3>trafgen --dev eth0 --conf fuzzing.cfg --smoke-test 10.0.0.1</h3>
 <p>Read the &#8221;fuzzing.cfg&#8221; packet configuration file (which contains drnd() calls) and send out the generated packets to the &#8221;eth0&#8221; device. After each sent packet, ping probe the attacked host with address 10.0.0.1 to check if it&#8217;s still alive. This also means, that we utilize 1 CPU only, and do not use the TX_RING, but <a href="/docs/linux/man/2-sendto/">sendto</a>(2) packet I/O due to &#8221;slow mode&#8221;.</p>
-<h3>trafgen &#8211;dev wlan0 &#8211;rfraw &#8211;conf beacon-test.txf -V &#8211;cpus 2</h3>
+<h3>trafgen --dev wlan0 --rfraw --conf beacon-test.txf -V --cpus 2</h3>
 <p>As an output device &#8221;wlan0&#8221; is used and put into monitoring mode, thus we are going to transmit raw 802.11 frames through the air. Use the use only 2 CPUs.</p>
-<h3>trafgen &#8211;dev em1 &#8211;conf frag_dos.cfg &#8211;rand &#8211;gap 1000</h3>
+<h3>trafgen --dev em1 --conf frag_dos.cfg --rand --gap 1000</h3>
 <p>Use trafgen in <a href="/docs/linux/man/2-sendto/">sendto</a>(2) mode instead of TX_RING mode and sleep after each sent packet a static timegap for 1000us. Generate packets from &#8221;frag_dos.cfg&#8221; and select next packets to send randomly instead of a round-robin fashion. The output device for packets is &#8221;em1&#8221;.</p>
-<h3>trafgen &#8211;dev eth0 &#8211;conf icmp.cfg &#8211;rand &#8211;num 1400000 -k1000</h3>
+<h3>trafgen --dev eth0 --conf icmp.cfg --rand --num 1400000 -k1000</h3>
 <p>Send only 1400000 packets using the &#8221;icmp.cfg&#8221; configuration file and then exit trafgen. Select packets randomly from that file for transmission and send them out via &#8221;eth0&#8221;. Also, trigger the kernel every 1000us for batching the ring frames from user space (default is 10us).</p>
-<h3>trafgen &#8211;dev eth0 &#8211;conf tcp_syn.cfg -u `id -u bob` -g `id -g bob`</h3>
+<h3>trafgen --dev eth0 --conf tcp_syn.cfg -u `id -u bob` -g `id -g bob`</h3>
 <p>Send out packets generated from the configuration file &#8221;tcp_syn.cfg&#8221; via the &#8221;eth0&#8221; networking device. After setting up the ring for transmission, drop credentials to the non-root user/group bob/bob.</p>
 <h2>Note</h2>
 <p>trafgen can saturate a Gigabit Ethernet link without problems. As always, of course, this depends on your hardware as well. Not everywhere where it says Gigabit Ethernet on the box, will you reach almost physical line rate! Please also read the <a href="/docs/linux/man/8-netsniff-ng/">netsniff-ng</a>(8) man page, section NOTE for further details about tuning your system e.g. with <a href="/docs/linux/man/8-tuned/">tuned</a>(8). </p>

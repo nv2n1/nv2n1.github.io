@@ -14,7 +14,7 @@ description: "atomic-uninstall – Remove/Uninstall container/container image fr
 <h2>DESCRIPTION</h2>
 <p> <code>atomic uninstall</code> attempts to read the LABEL UNINSTALL field in the container IMAGE, if this field does not exist <code>atomic uninstall</code> will just uninstall the image. </p>
 <p> If the container image has a LABEL UNINSTALL instruction like the following: </p>
-<p> LABEL UNINSTALL /usr/bin/docker run -t -i &#8211;rm \${OPT1} &#8211;privileged -v /:/host &#8211;net=host &#8211;ipc=host &#8211;pid=host -e HOST=/host -e NAME=${NAME} -e IMAGE=${IMAGE} -e CONFDIR=\/etc/${NAME} -e LOGDIR=/var/log/\${NAME} -e DATADIR=/var/lib/\${NAME} ${IMAGE} \${OPT2} /bin/uninstall.sh \${OPT3} </p>
+<p> LABEL UNINSTALL /usr/bin/docker run -t -i --rm \${OPT1} --privileged -v /:/host --net=host --ipc=host --pid=host -e HOST=/host -e NAME=${NAME} -e IMAGE=${IMAGE} -e CONFDIR=\/etc/${NAME} -e LOGDIR=/var/log/\${NAME} -e DATADIR=/var/lib/\${NAME} ${IMAGE} \${OPT2} /bin/uninstall.sh \${OPT3} </p>
 <p> atomic uninstall will set the following environment variables for use in the command: </p>
 <p> <code>NAME</code><br/>
 &nbsp;&nbsp;The name specified via the command.&nbsp;&nbsp;NAME will be replaced with IMAGE if it is not specified. </p>

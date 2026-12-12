@@ -18,7 +18,7 @@ description: "nkf – Network Kanji Filter"
 <h2>OPTIONS</h2>
 <dl>
 <dt><code>-J -S -E -W -W16 -W32 -j -s -e -w -w16 -w32</code></dt>
-<dd> Specify input and output encodings. Upper case is input. cf. &#8211;ic and &#8211;oc.</dd>
+<dd> Specify input and output encodings. Upper case is input. cf. --ic and --oc.</dd>
 <dl>
 <dl>
 <dt><code>-J</code></dt>
@@ -199,7 +199,7 @@ description: "nkf – Network Kanji Filter"
 <dl>
 </dl>
 <dt><code>--fb-{skip, html, xml, perl, java, subchar}</code></dt>
-<dd> Specify the way that nkf handles unassigned characters. Without this option, &#8211;fb-skip is assumed.</dd>
+<dd> Specify the way that nkf handles unassigned characters. Without this option, --fb-skip is assumed.</dd>
 <dt><code>--prefix=</code>escape charactertarget character<code>..</code></dt>
 <dd> When nkf converts to Shift_JIS, nkf adds a specified escape character to specified 2nd byte of Shift_JIS characters. 1st byte of argument is the escape character and following bytes are target characters.</dd>
 <dt><code>--no-cp932ext</code></dt>
@@ -215,7 +215,7 @@ description: "nkf – Network Kanji Filter"
 <dd> Decode character reference, such as &#8220;&amp;#&#8230;.;&#8221;.</dd>
 <dt><code>--in-place[=</code><i></i><i>SUFFIX</i><i></i><code>]</code> <code>--overwrite[=</code><i></i><i>SUFFIX</i><i></i><code>]</code></dt>
 <dd> Overwrite <code>original</code> listed files by filtered result. </dd>
-<p> <code>Note</code> &#8211;overwrite preserves timestamps of original files.</p>
+<p> <code>Note</code> --overwrite preserves timestamps of original files.</p>
 <dt><code>--guess=[12]</code></dt>
 <dd> Print guessed encoding and newline. (2 is default, 1 is only encoding)</dd>
 <dt><code>--help</code></dt>

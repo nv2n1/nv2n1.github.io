@@ -15,16 +15,16 @@ stg sink[-t&lt;target patch&gt;][-n][--][&lt;patches&gt;]
 </code></pre>
 <h2>DESCRIPTION</h2>
 <p> This is the opposite operation of <code><a href="/docs/linux/man/1-stg-float/">stg-float</a></code>(1): move the specified patches down the stack. It is for example useful to group stable patches near the bottom of the stack, where they are less likely to be impacted by the push of another patch, and from where they can be more easily committed or pushed. </p>
-<p> If no patch is specified on command-line, the current patch gets sunk. By default patches are sunk to the bottom of the stack, but the <i>&#8211;to</i> option allows one to place them under any applied patch. </p>
-<p> Sinking internally involves popping all patches (or all patches including &lt;target patch&gt;), then pushing the patches to sink, and then (unless <i>&#8211;nopush</i> is also given) pushing back into place the formerly-applied patches.</p>
+<p> If no patch is specified on command-line, the current patch gets sunk. By default patches are sunk to the bottom of the stack, but the <i>--to</i> option allows one to place them under any applied patch. </p>
+<p> Sinking internally involves popping all patches (or all patches including &lt;target patch&gt;), then pushing the patches to sink, and then (unless <i>--nopush</i> is also given) pushing back into place the formerly-applied patches.</p>
 <h2>OPTIONS</h2>
-<p> -n, &#8211;nopush</p>
+<p> -n, --nopush</p>
 <dl>
 <dd> Do not push back on the stack the formerly-applied patches. Only the patches to sink are pushed.</dd></dl>
-<p> -t TARGET, &#8211;to TARGET</p>
+<p> -t TARGET, --to TARGET</p>
 <dl>
 <dd> Specify a target patch to place the patches below, instead of sinking them to the bottom of the stack.</dd></dl>
-<p> -k, &#8211;keep</p>
+<p> -k, --keep</p>
 <dl>
 <dd> Keep the local changes.</dd></dl>
 <h2>STGIT</h2>

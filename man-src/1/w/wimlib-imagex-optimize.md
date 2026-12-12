@@ -56,10 +56,10 @@ description: "wimlib-imagex-optimize – Optimize a WIM archive"
 <p> Rebuild and recompress the WIM file &#8216;install.wim&#8217;:</p>
 <dl>
 <dd>
-<p> wimoptimize install.wim &#8211;recompress</dd></dl>
+<p> wimoptimize install.wim --recompress</dd></dl>
 <p> Rebuild and recompress the WIM file &#8216;install.wim&#8217;, using LZX (&quot;maximum&quot;) compression at a higher-than-default compression level. The compression chunk size remains unchanged. This command will be slow, but it might be useful for optimizing files for distribution. See <i><a rel="nofollow" href="https://wimlib.net/compression.html">https://wimlib.net/compression.html</a></i> for some benchmark results.</p>
 <dl>
 <dd>
-<p> wimoptimize install.wim &#8211;compress=LZX:100</dd></dl>
+<p> wimoptimize install.wim --compress=LZX:100</dd></dl>
 <h2>SEE ALSO</h2>
 <p> <code><a href="/docs/linux/man/1-wimlib-imagex/">wimlib-imagex</a></code>(1) <code><a href="/docs/linux/man/1-wimlib-imagex-export/">wimlib-imagex-export</a></code>(1) <code><a href="/docs/linux/man/1-wimlib-imagex-verify/">wimlib-imagex-verify</a></code>(1) </p>

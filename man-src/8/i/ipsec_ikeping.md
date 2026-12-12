@@ -10,7 +10,7 @@ description: "ipsec_ikeping – send/receive ISAKMP/IKE echo requests/replies"
 <p>ipsec_ikeping &#8211; send/receive ISAKMP/IKE echo requests/replies</p>
 <h2>Synopsis</h2>
 <dl>
-<dt> <code>ipsec</code> <i>ikeping</i> [&#8211;listen] [&#8211;verbose] [&#8211;wait&nbsp;<i>time</i>] [&#8211;exchangenum&nbsp;<i>num</i>] [&#8211;ikeport&nbsp;<i>localport</i>] [&#8211;ikeaddress&nbsp;<i>address</i>] [&#8211;inet] [&#8211;inet6] <i>destaddr</i> [<i>/dstport</i>&#8230;]</dt></dl>
+<dt> <code>ipsec</code> <i>ikeping</i> [--listen] [--verbose] [--wait&nbsp;<i>time</i>] [--exchangenum&nbsp;<i>num</i>] [--ikeport&nbsp;<i>localport</i>] [--ikeaddress&nbsp;<i>address</i>] [--inet] [--inet6] <i>destaddr</i> [<i>/dstport</i>&#8230;]</dt></dl>
 <h2>Description</h2>
 <p><i>Ikeping</i></p>
 <dd>sends and receives ISAKMP/IKE echo request and echo reply packets. These packets are intended for diagnostics purposes, in a manner similar to <code><a href="/docs/linux/man/8-ping/">ping</a></code>(8) does for ICMP echo request/reply packets. </dd>

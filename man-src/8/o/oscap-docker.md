@@ -15,9 +15,9 @@ description: "oscap-docker – Tool for running oscap within docker container or
 <h3>Compliance scan of Docker container</h3>
 <p>Usage: oscap-docker container CONTAINER_NAME [OSCAP_ARGUMENTS] Run any OpenSCAP (oscap) command within chroot of mounted docker container. Result of this command may differ from scanning just an image due to defined mount points.</p>
 <h3>Vulnerability scan of Docker image</h3>
-<p>Usage: oscap-docker image-cve IMAGE_NAME [&#8211;results oval-results-file.xml [&#8211;report report.html]] Attach docker image, determine OS variant/version, download CVE stream applicable to the given OS, and finally run vulnerability scan.</p>
+<p>Usage: oscap-docker image-cve IMAGE_NAME [--results oval-results-file.xml [--report report.html]] Attach docker image, determine OS variant/version, download CVE stream applicable to the given OS, and finally run vulnerability scan.</p>
 <h3>Vulnerability scap of Docker container</h3>
-<p>Usage: oscap-docker container-cve CONTAINER_NAME [&#8211;results oval-results-file.xml [&#8211;report report.html]] Chroot to running container, determine OS variant/version, download CVE stream applicable to the given OS and finally run a vulnerability scan. </p>
+<p>Usage: oscap-docker container-cve CONTAINER_NAME [--results oval-results-file.xml [--report report.html]] Chroot to running container, determine OS variant/version, download CVE stream applicable to the given OS and finally run a vulnerability scan. </p>
 <h2>Security Policies</h2>
 <dl>
 <dt><code> SCAP-Security-Guide</code> package contains multiple configuration policies.</dt>

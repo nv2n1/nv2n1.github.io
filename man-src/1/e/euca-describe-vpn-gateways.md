@@ -10,10 +10,10 @@ description: "euca-describe-vpn-gateways – Show information about virtual priv
 
 <p> euca-describe-vpn-gateways &#8211; Show information about virtual private gateways</p>
 <h2>SYNOPSIS</h2>
-<p> euca-describe-vpn-gateways [&#8211;show-empty-fields] [-U URL]</p>
+<p> euca-describe-vpn-gateways [--show-empty-fields] [-U URL]</p>
 <dl>
-<dt>[&#8211;region USER [at] REGION] [-I KEY_ID] [-S KEY]</dt>
-<dd> [&#8211;security-token TOKEN] [&#8211;filter NAME=VALUE] [&#8211;debug] [&#8211;debugger] [&#8211;version] [-h] [VGATEWAY [VGATEWAY &#8230;]]</dd></dl>
+<dt>[--region USER [at] REGION] [-I KEY_ID] [-S KEY]</dt>
+<dd> [--security-token TOKEN] [--filter NAME=VALUE] [--debug] [--debugger] [--version] [-h] [VGATEWAY [VGATEWAY &#8230;]]</dd></dl>
 <h2>DESCRIPTION</h2>
 <p> Show information about virtual private gateways</p>
 <h3>positional arguments:</h3>

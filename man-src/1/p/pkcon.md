@@ -133,43 +133,43 @@ description: "pkcon – PackageKit console client"
 <dd> Print information about the result of the last offline update.</dd></dl>
 <h2>OPTIONS</h2>
 <p> The following options can be used to influence the behavior of <code>pkcon</code>. </p>
-<p> &#8211;version</p>
+<p> --version</p>
 <dl>
 <dd> Print the program version and exit.</dd></dl>
-<p> -h, &#8211;help</p>
+<p> -h, --help</p>
 <dl>
 <dd> Show help options.</dd></dl>
-<p> &#8211;help-all</p>
+<p> --help-all</p>
 <dl>
 <dd> Show all help options.</dd></dl>
-<p> &#8211;filter <i>FILTER</i></p>
+<p> --filter <i>FILTER</i></p>
 <dl>
 <dd> Set the filter to use.</dd></dl>
-<p> -y, &#8211;noninteractive</p>
+<p> -y, --noninteractive</p>
 <dl>
 <dd> Install packages without asking for confirmation.</dd></dl>
-<p> &#8211;only-download</p>
+<p> --only-download</p>
 <dl>
 <dd> Prepare the transaction by downloading packages only.</dd></dl>
-<p> -n, &#8211;background</p>
+<p> -n, --background</p>
 <dl>
 <dd> Run the command using idle network bandwidth and also using less power.</dd></dl>
-<p> -p, &#8211;plain</p>
+<p> -p, --plain</p>
 <dl>
 <dd> Print to screen a machine-readable output, rather than using animated widgets.</dd></dl>
-<p> -v, &#8211;verbose</p>
+<p> -v, --verbose</p>
 <dl>
 <dd> Show debugging information.</dd></dl>
-<p> -c, &#8211;cache-age <i>AGE</i></p>
+<p> -c, --cache-age <i>AGE</i></p>
 <dl>
 <dd> Set the maximum acceptable age for cached metadata, in seconds. Use -1 for &#8216;never&#8217;.</dd></dl>
-<p> &#8211;allow-untrusted</p>
+<p> --allow-untrusted</p>
 <dl>
 <dd> Allow untrusted packages to be installed.</dd></dl>
-<p> &#8211;allow-downgrade</p>
+<p> --allow-downgrade</p>
 <dl>
 <dd> Allow packages to be downgraded during transaction.</dd></dl>
-<p> &#8211;allow-reinstall</p>
+<p> --allow-reinstall</p>
 <dl>
 <dd> Allow packages to be reinstalled during transaction.</dd></dl>
 <h2>RETURN VALUES</h2>

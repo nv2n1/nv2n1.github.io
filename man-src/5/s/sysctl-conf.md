@@ -33,7 +33,7 @@ token = value</pre>
  <i>/usr/lib/sysctl.d/*.conf</i><br/>
  <i>/lib/sysctl.d/*.conf</i><br/>
  <i>/etc/sysctl.conf</i> </p>
-<p> The paths where <code>sysctl</code> preload files usually exist. See also <code>sysctl</code> option <i>&#8211;system</i>.</p>
+<p> The paths where <code>sysctl</code> preload files usually exist. See also <code>sysctl</code> option <i>--system</i>.</p>
 <h2>See Also</h2>
 <p><code><a href="/docs/linux/man/8-sysctl/">sysctl</a></code>(8)</p>
 <h2>Author</h2>

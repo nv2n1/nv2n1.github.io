@@ -9,7 +9,7 @@ description: "cimtrust – Add, remove or list X509 certificates in a PEM format
 
 <p>cimtrust &#8211; Add, remove or list X509 certificates in a PEM format trust store.</p>
 <h2>Synopsis</h2>
-<p><code>cimtrust</code> -a [ -U certuser ] -f file -T ( a | e | s ) <code>cimtrust </code> -r -i issuer ( -n serialnumber | -S subject ) <code>cimtrust </code> -l [ -i issuer [ -n serialnumber | -S subject ] ] <code>cimtrust </code> &#8211;help <code>cimtrust</code> &#8211;version</p>
+<p><code>cimtrust</code> -a [ -U certuser ] -f file -T ( a | e | s ) <code>cimtrust </code> -r -i issuer ( -n serialnumber | -S subject ) <code>cimtrust </code> -l [ -i issuer [ -n serialnumber | -S subject ] ] <code>cimtrust </code> --help <code>cimtrust</code> --version</p>
 <h3>Remarks</h3>
 <p>The cimtrust command requires that the cimserver is running. This command operates on a truststore on the local system only. </p>
 <h2>Description</h2>

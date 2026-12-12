@@ -35,7 +35,7 @@ description: "freshclam – update virus databases"
 <dt>-l FILE, --log=FILE</code></dt>
 <dd> Log report to FILE.</dd>
 <dt><code>-d, --daemon</code></dt>
-<dd> Run in a daemon mode. Defaults to 12 checks per day unless otherwise specified by &#8211;checks or freshclam.conf.</dd>
+<dd> Run in a daemon mode. Defaults to 12 checks per day unless otherwise specified by --checks or freshclam.conf.</dd>
 <dt><code>-p FILE, --pid=FILE</code></dt>
 <dd> Write daemon&#8217;s pid to FILE.</dd>
 <dt><code>-u USER, --user USER</code></dt>
@@ -78,7 +78,7 @@ description: "freshclam – update virus databases"
 <dd>
 <p> <code>freshclam -d -c 2</code></dd></dl>
 <h2>RETURN CODES</h2>
-<p> Some return codes of freshclam can be overwritten with a built-in command EXIT_n which can be passed to &#8211;on-*-execute, eg. &#8211;on-update-execute=EXIT_1 will force freshclam to always return 1 after successful database update.</p>
+<p> Some return codes of freshclam can be overwritten with a built-in command EXIT_n which can be passed to --on-*-execute, eg. --on-update-execute=EXIT_1 will force freshclam to always return 1 after successful database update.</p>
 <dl>
 <dt>0 : Database is up-to-date or successfully updated.</dt>
 <dt>40: Unknown option passed.</dt>

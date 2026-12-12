@@ -245,7 +245,7 @@ Note: This option is not supported with latency tracer plugins:
 <dd> With the <code>--date</code> option, &quot;trace-cmd&quot; will write timestamps into the trace buffer after it has finished recording. It will then map the timestamp to gettimeofday which will allow wall time output from the timestamps reading the created <i>trace.dat</i> file.</dd></dl>
 <p> <code>--profile</code></p>
 <dl>
-<dd> With the <code>--profile</code> option, &quot;trace-cmd&quot; will enable tracing that can be used with <a href="/docs/linux/man/1-trace-cmd-report/">trace-cmd-report</a>(1) &#8211;profile option. If a tracer <code>-p</code> is not set, and function graph depth is supported by the kernel, then the function_graph tracer will be enabled with a depth of one (only show where userspace enters into the kernel). It will also enable various tracepoints with stack tracing such that the report can show where tasks have been blocked for the longest time. </dd>
+<dd> With the <code>--profile</code> option, &quot;trace-cmd&quot; will enable tracing that can be used with <a href="/docs/linux/man/1-trace-cmd-report/">trace-cmd-report</a>(1) --profile option. If a tracer <code>-p</code> is not set, and function graph depth is supported by the kernel, then the function_graph tracer will be enabled with a depth of one (only show where userspace enters into the kernel). It will also enable various tracepoints with stack tracing such that the report can show where tasks have been blocked for the longest time. </dd>
 <dl>
 <dd>
 <pre>
@@ -255,7 +255,7 @@ See <a href="//www.systutorials.com/docs/linux/man/1-trace-cmd-profile/">trace-c
 </dl>
 <p> <code>-H</code> <i>event-hooks</i></p>
 <dl>
-<dd> Add custom event matching to connect any two events together. When not used with <code>--profile</code>, it will save the parameter and this will be used by trace-cmd report &#8211;profile, too. That is: </dd>
+<dd> Add custom event matching to connect any two events together. When not used with <code>--profile</code>, it will save the parameter and this will be used by trace-cmd report --profile, too. That is: </dd>
 <dl>
 <dd>
 <pre>
@@ -300,10 +300,10 @@ ls &#8211; 13587 [002] 106467.860310 : function : hrtick_start_fair&lt;&#8211;pi
                                                 next_comm = trace &#8211; cmd next_pid = 13583 next_prio = 120 trace &#8211; cmd &#8211; 13585 [001] 106467.860314 : function : native_set_pte_at &lt; &#8211;__do_fault<br/>
                                                                                                                                                                                           trace &#8211;<br/>
                                                                                                                                                                                       cmd &#8211; 13586 [003] 106467.860314 : function : up_read &lt;<br/>
-                                                                                                     &#8211;do_page_fault<br/>
+                                                                                                     --do_page_fault<br/>
                                                                                                              ls &#8211;<br/>
                                                                                                          13587 [002] 106467.860317 : function : __phys_addr &lt;<br/>
-                                                                                                     &#8211;schedule<br/>
+                                                                                                     --schedule<br/>
                                                                                                              trace &#8211;<br/>
                                                                                                          cmd &#8211; 13585 [001] 106467.860318 : function : _raw_spin_unlock &lt;<br/>
                                                                                                      &#8211;__do_fault<br/>
@@ -312,7 +312,7 @@ ls &#8211; 13587 [002] 106467.860310 : function : hrtick_start_fair&lt;&#8211;pi
                                                                                                      &#8211;__switch_to<br/>
                                                                                                              trace &#8211;<br/>
                                                                                                          cmd &#8211; 13586 [003] 106467.860322 : function : down_read_trylock &lt;<br/>
-                                                                                                     &#8211;do_page_fault
+                                                                                                     --do_page_fault
 </dd></dl>
 <p> Here is a nice way to find what interrupts have the highest latency: </p>
 <dl>

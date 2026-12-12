@@ -14,7 +14,7 @@ description: "translate – translate a text or web page"
 <dt> <code>translate</code> {<code>-?</code> | <code>-v</code> | <code>--list-services</code>}</dt>
 <dt> <code>translate</code> [-s&nbsp;<i>services</i>] [-f&nbsp;<i>lang</i>] [-t&nbsp;<i>lang</i>] {-l}</dt>
 <dt> <code>translate</code> [-s&nbsp;<i>services</i>] [-f&nbsp;<i>lang</i>] [-t&nbsp;<i>lang</i>] {<i>http_url</i> | <i>https_url</i>}</dt>
-<dt> <code>translate</code> [-s&nbsp;<i>services</i>] [-f&nbsp;<i>lang</i>] [-t&nbsp;<i>lang</i>] [&#8211;max-threads=<i>n</i>] [&#8211;max-retries=<i>n</i>] [<i>file</i>] </dt>
+<dt> <code>translate</code> [-s&nbsp;<i>services</i>] [-f&nbsp;<i>lang</i>] [-t&nbsp;<i>lang</i>] [--max-threads=<i>n</i>] [--max-retries=<i>n</i>] [<i>file</i>] </dt>
 </dl>
 <h2>DESCRIPTION</h2>
 <p> <code>translate</code> translates a text or web page. </p>

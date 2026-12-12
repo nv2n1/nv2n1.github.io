@@ -31,7 +31,7 @@ description: "gnokii – tool suite for mobile phones"
 <dt><code>--config </code><i>filename</i></dt>
 <dd> reads configuration from <i>filename</i> instead of trying default locations. Normally gnokii looks for config file in <i>$XDG_CONFIG_HOME/gnokii/config</i> (which is usually <i>$HOME/.config/gnokii/config</i>), <i>$HOME/.gnokiirc</i> (legacy), <i>$XDG_CONFIG_DIRS/gnokii/config</i> (which is usually <i>/etc/xdg/gnokii/config</i>) and <i>/etc/gnokiirc</i> (legacy).</dd>
 <dt><code>--phone </code><i>name</i></dt>
-<dd> usees parameters from the given phone section of your config file. A phone section named &#8216;foo&#8217; starts with [phone_foo] and is used as &#8211;phone foo </dd>
+<dd> usees parameters from the given phone section of your config file. A phone section named &#8216;foo&#8217; starts with [phone_foo] and is used as --phone foo </dd>
 </dl>
 <h2>OPTIONS</h2>
 <p> The options that are recognized by <code>gnokii</code> can be divided into several different groups. </p>
@@ -53,22 +53,22 @@ description: "gnokii – tool suite for mobile phones"
 <dt><code>--setspeeddial </code><i>number</i> <i>memory_type</i> <i>location</i></dt>
 <dd> specify speed dial. <i>location</i> number 1 is usually reserved for voice mailbox number and it is unavailable as speed dial.</dd>
 <dt><code>--dialvoice </code><i>number</i></dt>
-<dd> initiate voice call. On success print the <i>callid</i> identifier to be used with the &#8211;hangup command. The &#8211;monitor command can be used to show the <i>callid</i>. </dd>
+<dd> initiate voice call. On success print the <i>callid</i> identifier to be used with the --hangup command. The --monitor command can be used to show the <i>callid</i>. </dd>
 <p> With <i>model = AT</i> direct dialing from phonebooks is supported with careful use of shell quoting, for example:<br/>
-&nbsp;gnokii &#8211;dialvoice&nbsp;&quot;&gt;SM42&quot;&nbsp;&nbsp;&nbsp;#&nbsp;dial the number in location 42 of SM memory<br/>
-&nbsp;gnokii &#8211;dialvoice&nbsp;&#8216;&gt;&quot;Home&quot;&#8217;&nbsp;#&nbsp;dial the number if string matches exactly a contact name&nbsp;(note the use of single and double quotes)</p>
+&nbsp;gnokii --dialvoice&nbsp;&quot;&gt;SM42&quot;&nbsp;&nbsp;&nbsp;#&nbsp;dial the number in location 42 of SM memory<br/>
+&nbsp;gnokii --dialvoice&nbsp;&#8216;&gt;&quot;Home&quot;&#8217;&nbsp;#&nbsp;dial the number if string matches exactly a contact name&nbsp;(note the use of single and double quotes)</p>
 <dt><code>--senddtmf </code><i>string</i></dt>
 <dd> send DTMF sequence.</dd>
 <dt><code>--answercall</code> <i>callid</i></dt>
-<dd> answer an incoming call. <i>callid</i> is a small integer number used to identify one of the incoming calls. The &#8211;monitor command can be used to show the <i>callid</i>.</dd>
+<dd> answer an incoming call. <i>callid</i> is a small integer number used to identify one of the incoming calls. The --monitor command can be used to show the <i>callid</i>.</dd>
 <dt><code>--hangup</code> <i>callid</i></dt>
-<dd> hangup an incoming call or an already established call. <i>callid</i> is a small integer number used to identify one of the incoming calls. If you initiated the call with &#8211;dialvoice this is the number printed by that command. The &#8211;monitor command can be used to show the <i>callid</i>.</dd>
+<dd> hangup an incoming call or an already established call. <i>callid</i> is a small integer number used to identify one of the incoming calls. If you initiated the call with --dialvoice this is the number printed by that command. The --monitor command can be used to show the <i>callid</i>.</dd>
 <dt><code>--divert {--op|-o} {register|enable|query|disable|erasure} {--type|-t} {all|busy|noans|outofreach|notavail} {--call|-c} {all|voice|fax|data} [{--timeout|-m} </code><i>time_in_seconds</i>] [{&#8211;number|-n} <i>number</i>]</dt>
 <dd> Manage call diverting/forwarding. </dd>
 <p> <code>--op</code> specifies one of the operations: <code>register enable query disable erasure </code> </p>
 <p> <code>--type</code> specifies one of the event types: <code>busy noans outofreach notavail unconditional all</code> </p>
 <p> <code>--call</code> specifies one of the call types: <code>voice fax data all</code> </p>
-<p> <code>--timeout</code> is the number of seconds an incoming call will ring before being forwarded to the registered number (use with &#8211;type noans) </p>
+<p> <code>--timeout</code> is the number of seconds an incoming call will ring before being forwarded to the registered number (use with --type noans) </p>
 <p> <code>--number</code> is the phone number to which calls are to be forwarded </p>
 </dl>
 <h3>PHONE SETTINGS</h3>
@@ -94,7 +94,7 @@ description: "gnokii – tool suite for mobile phones"
 <dl>
 <dt><code>--gettodo </code><i>start_number</i> [<i>end_number</i>|<i>end</i>] [-v|&#8211;vCal]</dt>
 <dd> get the notes with numbers from <i>start_number</i> to <i>end_number</i> from ToDo list. <i>end</i> is a keyword that denotes &#8216;everything till the end&#8217;. </dd>
-<p> -v | &#8211;vCal &#8211; output in vCalendar 1.0 format</p>
+<p> -v | --vCal &#8211; output in vCalendar 1.0 format</p>
 <dt><code>--writetodo </code><i>vcalfile</i> <i>start_number</i> [<i>end_number</i>|<i>end</i>]</dt>
 <dd> write the notes with numbers from <i>start_number</i> to <i>end_number</i> from vCalendar file <i>vcalfile</i> to ToDo list. More than one note a time can be saved. <i>end</i> is a keyword that denotes &#8216;everything till the end&#8217;. </dd>
 <p> number &#8211; location of the note in the vCalendar file</p>
@@ -105,7 +105,7 @@ description: "gnokii – tool suite for mobile phones"
 <dl>
 <dt><code>--getcalendarnote </code><i>start_number</i> [<i>end_number</i>|<i>end</i>] [-v|&#8211;vCal]</dt>
 <dd> get the notes with numbers from <i>start_number</i> to <i>end_number</i> from calendar. <i>end</i> is a keyword that denotes &#8216;everything till the end&#8217;. </dd>
-<p> -v | &#8211;vCal &#8211; output in vCalendar 1.0 format</p>
+<p> -v | --vCal &#8211; output in vCalendar 1.0 format</p>
 <dt><code>--writecalendarnote </code><i>vcalfile</i> <i>start_number</i> [<i>end_number</i>|<i>end</i>]</dt>
 <dd> write the notes with numbers from <i>start_number</i> to <i>end_number</i> from vCalendar file <i>vcalfile</i> to a phone calendar. More than one note a time can be saved. <i>end</i> is a keyword that denotes &#8216;everything till the end&#8217;. </dd>
 <p> number &#8211; location of the note in the vCalendar file</p>
@@ -117,39 +117,39 @@ description: "gnokii – tool suite for mobile phones"
 <dt><code>--getsms </code><i>memory_type</i> <i>start</i> [<i>end</i>] [-f|&#8211;file <i>file</i>] [-F|&#8211;force-file <i>file</i>] [-a|&#8211;append-file <i>file</i>] [-d|&#8211;delete]</dt>
 <dd> gets SMS messages from specified <i>memory type</i> starting at entry <i>start</i> and ending at <i>end</i> and print them to stdout by default. <i>end</i> can be a number or the string &#8216;end&#8217;. If <i>end</i> is not specified only one location &#8211; <i>start</i> is read.</dd>
 <dd> For the <i>memory types</i> you usually use <i>IN</i> (Inbox) and <i>OU</i> (Outbox) for Nokias and <i>SM</i> (SIM card) and <i>ME</i> (phone memory) for other brands, except for modern Motorolas that prefer <i>MT</i> (combined SIM and phone memory); in any case the <code>--showsmsfolderstatus</code> command shows the list of <i>memory types</i> available in your phone with their descriptions and message counts (each part of multipart messages is counted separately).</dd>
-<dd> -f | &#8211;file <i>file</i> &#8211; save messages to <i>file</i> in mbox format. If <i>file</i> already exists, user is prompted whether to overwrite it</dd>
-<dd> -F | &#8211;force-file <i>file</i> &#8211; save messages to <i>file</i> in mbox format. If <i>file</i> already exists, it is overwritten without asking</dd>
-<dd> -a | &#8211;append-file <i>file</i> &#8211; save messages to <i>file</i> in mbox format. If <i>file</i> already exists, messages are added to the end</dd>
-<dd> -d | &#8211;delete &#8211; delete message after reading.</dd>
+<dd> -f | --file <i>file</i> &#8211; save messages to <i>file</i> in mbox format. If <i>file</i> already exists, user is prompted whether to overwrite it</dd>
+<dd> -F | --force-file <i>file</i> &#8211; save messages to <i>file</i> in mbox format. If <i>file</i> already exists, it is overwritten without asking</dd>
+<dd> -a | --append-file <i>file</i> &#8211; save messages to <i>file</i> in mbox format. If <i>file</i> already exists, messages are added to the end</dd>
+<dd> -d | --delete &#8211; delete message after reading.</dd>
 <dt><code>--deletesms </code><i>memory_type</i> <i>start</i> [<i>end</i>]</dt>
 <dd> deletes SMS messages from specified <i>memory type</i> starting at entry <i>start</i> and ending at <i>end</i>. If <i>end is not specified only one location &#8211; start</i> is deleted.</dd>
-<dt><code>--sendsms </code><i>destination</i> [&#8211;smsc <i>message_center_number</i> | &#8211;smscno <i>message_center_index</i>] [-r|&#8211;report] [-8|&#8211;8bit] [-C|&#8211;class <i>n</i>] [-v|&#8211;validity <i>n</i>] [-i|&#8211;imelody] [-a|&#8211;animation <i>file;file;file;file</i>] [-o|&#8211;concat <i>this;total;serial</i>] [-w|&#8211;wappush <i>url</i>]</dt>
+<dt><code>--sendsms </code><i>destination</i> [--smsc <i>message_center_number</i> | --smscno <i>message_center_index</i>] [-r|&#8211;report] [-8|&#8211;8bit] [-C|&#8211;class <i>n</i>] [-v|&#8211;validity <i>n</i>] [-i|&#8211;imelody] [-a|&#8211;animation <i>file;file;file;file</i>] [-o|&#8211;concat <i>this;total;serial</i>] [-w|&#8211;wappush <i>url</i>]</dt>
 <dd> sends an SMS message to <i>destination</i> via <i>message_center_number</i> or SMSC number taken from phone memory from address <i>message_center_index</i>. If this argument is omitted SMSC number is taken from phone memory from location 1. Message text is taken from STDIN. Meaning of other optional parameters: </dd>
-<p> -r | &#8211;report &#8211; request for delivery report </p>
+<p> -r | --report &#8211; request for delivery report </p>
 <p> -8 | &#8211;8bit &#8211; set 8bit coding </p>
-<p> -C | &#8211;class <i>n</i> &#8211; Class Message <i>n</i>, where <i>n</i> can be 0..3 </p>
-<p> -v | &#8211;validity <i>n</i> &#8211; validity in minutes </p>
-<p> -i | &#8211;imelody &#8211; send iMelody within SMS </p>
-<p> -a | &#8211;animation <i>file;file;file;file</i> &#8211; send animation message </p>
-<p> -o | &#8211;concat <i>this;total;serial</i> &#8211; send <i>this</i> part of all <i>total</i> parts identified by <i>serial</i> </p>
-<p> -w | &#8211;wappush <i>url</i> &#8211; send wappush to the given <i>url</i></p>
+<p> -C | --class <i>n</i> &#8211; Class Message <i>n</i>, where <i>n</i> can be 0..3 </p>
+<p> -v | --validity <i>n</i> &#8211; validity in minutes </p>
+<p> -i | --imelody &#8211; send iMelody within SMS </p>
+<p> -a | --animation <i>file;file;file;file</i> &#8211; send animation message </p>
+<p> -o | --concat <i>this;total;serial</i> &#8211; send <i>this</i> part of all <i>total</i> parts identified by <i>serial</i> </p>
+<p> -w | --wappush <i>url</i> &#8211; send wappush to the given <i>url</i></p>
 <dt>Sample usage:</dt>
-<dd> echo &quot;This is a test message&quot; | gnokii &#8211;sendsms +48501123456 -r </dd>
-<dt><code>--savesms [--sender </code><i>from</i>] [&#8211;smsc <i>message_center_number</i> | &#8211;smscno <i>message_center_index</i>] [&#8211;folder <i>folder_id</i>] [&#8211;location <i>number</i>] [&#8211;sent | &#8211;read] [&#8211;deliver] [&#8211;datetime <i>YYMMDDHHMMSS</i>]</dt>
+<dd> echo &quot;This is a test message&quot; | gnokii --sendsms +48501123456 -r </dd>
+<dt><code>--savesms [--sender </code><i>from</i>] [--smsc <i>message_center_number</i> | --smscno <i>message_center_index</i>] [--folder <i>folder_id</i>] [--location <i>number</i>] [--sent | --read] [--deliver] [--datetime <i>YYMMDDHHMMSS</i>]</dt>
 <dd> saves SMS messages to phone. Messages are read from STDIN. You can specify the following optional arguments: </dd>
-<p> &#8211;sender &#8211; set the sender number (only <i>&#8211;deliver</i>) </p>
-<p> &#8211;smsc <i>message_center_number</i> &#8211; set the SMSC number (only <i>&#8211;deliver</i>) </p>
-<p> &#8211;smscno <i>message_center_index</i> &#8211; SMSC number taken from phone memory from address <i>message_center_index</i> (only <i>&#8211;deliver</i>) </p>
-<p> &#8211;folder <i>folder_id</i> &#8211; folder ID where to save the SMS to (only valid for newer phones, i.e. 6210/6510 series). For legal values see <i>&#8211;getsms</i>. </p>
-<p> &#8211;location <i>number</i> &#8211; save the message to location <i>number</i> </p>
-<p> &#8211;sent | &#8211;read &#8211; mark the message saved/read depending on <i>&#8211;deliver</i> </p>
-<p> &#8211;deliver &#8211; set the message type to SMS_Deliver </p>
-<p> &#8211;datetime <i>YYMMDDHHMMSS</i> &#8211; sets datetime of delivery, i.e. 031123185713 would set message delivery time to 23rd November 2003, 6:57:13 PM </p>
+<p> --sender &#8211; set the sender number (only <i>--deliver</i>) </p>
+<p> --smsc <i>message_center_number</i> &#8211; set the SMSC number (only <i>--deliver</i>) </p>
+<p> --smscno <i>message_center_index</i> &#8211; SMSC number taken from phone memory from address <i>message_center_index</i> (only <i>--deliver</i>) </p>
+<p> --folder <i>folder_id</i> &#8211; folder ID where to save the SMS to (only valid for newer phones, i.e. 6210/6510 series). For legal values see <i>--getsms</i>. </p>
+<p> --location <i>number</i> &#8211; save the message to location <i>number</i> </p>
+<p> --sent | --read &#8211; mark the message saved/read depending on <i>--deliver</i> </p>
+<p> --deliver &#8211; set the message type to SMS_Deliver </p>
+<p> --datetime <i>YYMMDDHHMMSS</i> &#8211; sets datetime of delivery, i.e. 031123185713 would set message delivery time to 23rd November 2003, 6:57:13 PM </p>
 <dt><code>--getsmsc [</code><i>start_number</i> [<i>end_number</i>]] [-r|&#8211;raw]</dt>
 <dd> show the SMSC parameters from specified location(s) or for all locations. </dd>
-<p> -r | &#8211;raw &#8211; output in a format suitable for &#8211;setsmsc </p>
+<p> -r | --raw &#8211; output in a format suitable for --setsmsc </p>
 <dt><code>--setsmsc</code></dt>
-<dd> set SMSC parameters read from STDIN. See <i>&#8211;raw</i> output of <i>&#8211;getsmsc</i> for syntax. </dd>
+<dd> set SMSC parameters read from STDIN. See <i>--raw</i> output of <i>--getsmsc</i> for syntax. </dd>
 <dt><code>--createsmsfolder </code><i>name</i></dt>
 <dd> create SMS folder with name <i>name</i>. </dd>
 <dt><code>--deletesmsfolder </code><i>number</i></dt>
@@ -162,8 +162,8 @@ description: "gnokii – tool suite for mobile phones"
 <h3>MMS</h3>
 <dl>
 <dt><code>--getmms </code><i>memory_type</i> <i>start</i> [<i>end</i>] [{&#8211;pdu|&#8211;raw} <i>file</i>] [-o|&#8211;overwrite]</dt>
-<dd> gets MMS messages from specified <i>memory type</i> starting at entry <i>start</i> and ending at <i>end</i>. Default output format is human readable, alternative output formats are &#8211;pdu which is the binary format of MMS as received by the phone from the network and &#8211;raw which saves the data as read from the phone. </dd>
-<p> When the -o or &#8211;overwrite option is used, existing files are overwritten without asking. </p>
+<dd> gets MMS messages from specified <i>memory type</i> starting at entry <i>start</i> and ending at <i>end</i>. Default output format is human readable, alternative output formats are --pdu which is the binary format of MMS as received by the phone from the network and --raw which saves the data as read from the phone. </dd>
+<p> When the -o or --overwrite option is used, existing files are overwritten without asking. </p>
 <dt><code>--deletemms </code><i>memory_type</i> <i>start</i> [<i>end</i>]</dt>
 <dd> deletes MMS messages from specified <i>memory type</i> starting at entry <i>start</i> and ending at <i>end</i>. If <i>end is not specified only one location &#8211; start</i> is deleted. </dd>
 </dl>
@@ -206,13 +206,13 @@ description: "gnokii – tool suite for mobile phones"
 <dd> <code>RC</code> Received calls</dd>
 <dd> <code>MC</code> Missed calls</dd>
 <dd> <code>LD</code> Last dialed numbers</dd></dl>
-<p> Normally you get human readable output. Please note, that it is not compatible with expected input by <i>&#8211;writephonebook</i>. You can use <i>-v</i> or <i>&#8211;vcard</i> switch to get output in vCard format or <i>-l</i> or <i>&#8211;ldif</i> switch to get output in ldif format or <i>-r</i> or <i>&#8211;raw</i> switch to get the raw output which is explained below. You can use it then with <i>&#8211;writephonebook</i>.</p>
+<p> Normally you get human readable output. Please note, that it is not compatible with expected input by <i>--writephonebook</i>. You can use <i>-v</i> or <i>--vcard</i> switch to get output in vCard format or <i>-l</i> or <i>--ldif</i> switch to get output in ldif format or <i>-r</i> or <i>--raw</i> switch to get the raw output which is explained below. You can use it then with <i>--writephonebook</i>.</p>
 <dl>
 <dt><code>--writephonebook [</code><i>-o|&#8211;overwrite] [-f|&#8211;find-free] [-m|&#8211;memory-type|&#8211;memory memory_type] [-n|&#8211;memory-location|&#8211;location number] [[-v|&#8211;vcard]|[-l|&#8211;ldif]</i>]</dt>
-<dd> reads data from stdin and writes to phonebook. Uses the format as provided by the output of the getphonebook command using <i>&#8211;raw</i> or <i>&#8211;vcard</i> or <i>&#8211;ldif</i>. Default is raw format (see below for details) and alternate formats are vCard and ldif. Default <i>&#8211;getphonebook</i> output format is not compatible with <i>&#8211;writephonebook</i>.</dd></dl>
-<p> With <i>&#8211;memory-type memory_type</i> and <i>&#8211;memory-location number</i> you can set a memory type and a location if the input data doesn&#8217;t specify them. </p>
-<p> When the -o or &#8211;overwrite option is used, existing entries at a given location are overwritten. </p>
-<p> When the -f or &#8211;find-free option is given, <code>gnokii</code> tries to find a free location. In this case, you can omit the location field in the input data. </p>
+<dd> reads data from stdin and writes to phonebook. Uses the format as provided by the output of the getphonebook command using <i>--raw</i> or <i>--vcard</i> or <i>--ldif</i>. Default is raw format (see below for details) and alternate formats are vCard and ldif. Default <i>--getphonebook</i> output format is not compatible with <i>--writephonebook</i>.</dd></dl>
+<p> With <i>--memory-type memory_type</i> and <i>--memory-location number</i> you can set a memory type and a location if the input data doesn&#8217;t specify them. </p>
+<p> When the -o or --overwrite option is used, existing entries at a given location are overwritten. </p>
+<p> When the -f or --find-free option is given, <code>gnokii</code> tries to find a free location. In this case, you can omit the location field in the input data. </p>
 <p> The raw phonebook format is very simple. Each line represents one entry. Fields are separated by semicolons. Semicolons aren&#8217;t allowed inside a field. The fields have to be in this order (the subentries are optional, ie. you can repeat all subentry field multiple times, but they have to be alltogether in the given order):</p>
 <dl>
 <dd> name</dd>
@@ -291,7 +291,7 @@ description: "gnokii – tool suite for mobile phones"
 <dt><code>--getwapsetting </code><i>number</i> [<i>-r|&#8211;raw</i>]</dt>
 <dd> read WAP setting from phone</dd>
 <dt><code>--writewapsetting</code></dt>
-<dd> reads data from stdin and writes it to phone. Hint: see syntax from <i>&#8211;getwapsetting</i> <i>-r</i> option</dd>
+<dd> reads data from stdin and writes it to phone. Hint: see syntax from <i>--getwapsetting</i> <i>-r</i> option</dd>
 <dt><code>--activatewapsetting </code><i>number</i></dt>
 <dd> activate WAP setting <i>number</i> </dd>
 </dl>
@@ -361,7 +361,7 @@ description: "gnokii – tool suite for mobile phones"
 </dl>
 <dd> Example: to increase volume</dd>
 <dd>
-&nbsp;&nbsp;echo&nbsp;&quot;+&quot;&nbsp;| gnokii &#8211;keysequence</dd>
+&nbsp;&nbsp;echo&nbsp;&quot;+&quot;&nbsp;| gnokii --keysequence</dd>
 <dd> Note: this command isn&#8217;t supported by all phones/drivers. </dd>
 <dt><code>--enterchar</code></dt>
 <dd> emulates typing a character on phone keyboard. By emulating multiple pressions of keys, it can input all characters supported by the phone in use, but to input an SMS predictive text should be disabled. Input is read from stdin, with newline interpreted as the &quot;Menu&quot; key and escape interpreted as the &quot;Names&quot; key.</dd>

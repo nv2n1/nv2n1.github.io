@@ -9,7 +9,7 @@ description: "Rscript – front end for scripting with R"
 
 <p>Rscript &#8211; front end for scripting with R </p>
 <h2>Synopsis</h2>
-<p><code>Rscript</code> [<i>&#8211;options</i>] [<i>-e expr</i>] <i>file </i>[<i>args</i>]</p>
+<p><code>Rscript</code> [<i>--options</i>] [<i>-e expr</i>] <i>file </i>[<i>args</i>]</p>
 <h2>Description</h2>
 <p>A binary front-end to R, for use in scripting applications.</p>
 <dl>

@@ -10,7 +10,7 @@ description: "nepomukservicestub – KDE wrapper around Nepomuk service plugins.
 <p>nepomukservicestub &#8211; KDE wrapper around Nepomuk service plugins.</p>
 <h2>Synopsis</h2>
 <dl>
-<dt> <code>nepomukservicestub</code> [&#8211;help] [Generic options] [Qt(TM)-options] [KDE-options] {servicename}</dt></dl>
+<dt> <code>nepomukservicestub</code> [--help] [Generic options] [Qt(TM)-options] [KDE-options] {servicename}</dt></dl>
 <h2>Description</h2>
 <p><code>nepomukservicestub</code></p>
 <dd>runs a Nepomuk service plugin in its own process. </dd>

@@ -42,67 +42,67 @@ dcmimg-out  DICOM output filename
 </code></pre>
 <h3>LUT creation options</h3>
 <p>LUT type:<br/>
-  +Tm  &#8211;modality<br/>
+  +Tm  --modality<br/>
          create as Modality LUT<br/>
-  +Tp  &#8211;presentation<br/>
+  +Tp  --presentation<br/>
          create as Presentation LUT<br/>
-  +Tv  &#8211;voi<br/>
+  +Tv  --voi<br/>
          create as VOI LUT (default)<br/>
 LUT placement:<br/>
-  +Pa  &#8211;add<br/>
+  +Pa  --add<br/>
          add to existing transform<br/>
-         (default for and only with &#8211;voi)<br/>
-  +Pr  &#8211;replace<br/>
+         (default for and only with --voi)<br/>
+  +Pr  --replace<br/>
          replace existing transform<br/>
-         (default for &#8211;modality and &#8211;presentation)<br/>
+         (default for --modality and --presentation)<br/>
 LUT content:<br/>
-  +Cg  &#8211;gamma  [g]amma: float<br/>
+  +Cg  --gamma  [g]amma: float<br/>
          use gamma value (default: 1.0)<br/>
-  +Cm  &#8211;map-file  [f]ilename: string<br/>
+  +Cm  --map-file  [f]ilename: string<br/>
          read input data from MAP file<br/>
-  +Ct  &#8211;text-file  [f]ilename: string<br/>
+  +Ct  --text-file  [f]ilename: string<br/>
          read input data from text file<br/>
 LUT options:<br/>
-  +Og  &#8211;inverse-gsdf<br/>
+  +Og  --inverse-gsdf<br/>
          apply inverse GSDF (print presentation LUT in OD)<br/>
-       &#8211;min-density  [v]alue: integer (0..65535, default: 20)<br/>
+       --min-density  [v]alue: integer (0..65535, default: 20)<br/>
          set min density to v (in hundreds of OD)<br/>
-       &#8211;max-density  [v]alue: integer (0..65535, default: 300)<br/>
+       --max-density  [v]alue: integer (0..65535, default: 300)<br/>
          set max density to v (in hundreds of OD)<br/>
-  +Oi  &#8211;illumination  [v]alue: integer (0..65535, default: 2000)<br/>
+  +Oi  --illumination  [v]alue: integer (0..65535, default: 2000)<br/>
          set illumination to v (in cd/m^2)<br/>
-  +Or  &#8211;reflection  [v]alue: integer (0..65535, default: 10)<br/>
+  +Or  --reflection  [v]alue: integer (0..65535, default: 10)<br/>
          set reflected ambient light to v (in cd/m^2)<br/>
 LUT structure:<br/>
-  -b   &#8211;bits  [n]umber: integer<br/>
+  -b   --bits  [n]umber: integer<br/>
          create LUT with n bit values (8..16, default: 16)<br/>
-  -e   &#8211;entries  [n]umber: integer<br/>
+  -e   --entries  [n]umber: integer<br/>
          create LUT with n entries (1..65536, default: 256)<br/>
-  -f   &#8211;first-mapped  [n]umber: integer<br/>
+  -f   --first-mapped  [n]umber: integer<br/>
          first input value mapped (-31768..65535, default: 0)<br/>
-  -r   &#8211;random  [n]umber: unsigned integer<br/>
+  -r   --random  [n]umber: unsigned integer<br/>
          perform n randomly selected permutations on the LUT<br/>
-  -rs  &#8211;random-seed  [n]umber: unsigned integer<br/>
+  -rs  --random-seed  [n]umber: unsigned integer<br/>
          initialize the random-number generator with n<br/>
          (default: 0, for reproducible results)<br/>
-  -o   &#8211;order  [n]umber: integer<br/>
+  -o   --order  [n]umber: integer<br/>
          use polynomial curve fitting algorithm with order n<br/>
          (0..99, default: 5)<br/>
-  -E   &#8211;explanation  [n]ame: string<br/>
+  -E   --explanation  [n]ame: string<br/>
          LUT explanation (default: automatically created)<br/>
 LUT data alignment:<br/>
-  -a   &#8211;byte-align<br/>
+  -a   --byte-align<br/>
          create byte-aligned LUT<br/>
          (default for and only with 8 bit values)<br/>
-  +a   &#8211;word-align<br/>
+  +a   --word-align<br/>
          create word-aligned LUT<br/>
          (default for 9-16 bit values)<br/>
 LUT data VR:<br/>
-  +Dw  &#8211;data-ow<br/>
+  +Dw  --data-ow<br/>
          write LUT Data as OW (default)<br/>
-  +Du  &#8211;data-us<br/>
+  +Du  --data-us<br/>
          write LUT Data as US<br/>
-  +Ds  &#8211;data-ss<br/>
+  +Ds  --data-ss<br/>
          write LUT Data as SS (minimal support)</p>
 <h3>file options</h3>
 <pre><code>
@@ -115,8 +115,8 @@ LUT data VR:<br/>
 <h2>NOTES</h2>
 <p> Please check the DICOM standard for further restrictions on the look-up table structure. Especially the number of bits per table entry might be restricted in particular IODs.</p>
 <h2>LOGGING</h2>
-<p> The level of logging output of the various command line tools and underlying libraries can be specified by the user. By default, only errors and warnings are written to the standard error stream. Using option <i>&#8211;verbose</i> also informational messages like processing details are reported. Option <i>&#8211;debug</i> can be used to get more details on the internal activity, e.g. for debugging purposes. Other logging levels can be selected using option <i>&#8211;log-level</i>. In <i>&#8211;quiet</i> mode only fatal errors are reported. In such very severe error events, the application will usually terminate. For more details on the different logging levels, see documentation of module &#8216;oflog&#8217;. </p>
-<p> In case the logging output should be written to file (optionally with logfile rotation), to syslog (Unix) or the event log (Windows) option <i>&#8211;log-config</i> can be used. This configuration file also allows for directing only certain messages to a particular output stream and for filtering certain messages based on the module or application where they are generated. An example configuration file is provided in <i>&lt;etcdir&gt;/logger.cfg</i>).</p>
+<p> The level of logging output of the various command line tools and underlying libraries can be specified by the user. By default, only errors and warnings are written to the standard error stream. Using option <i>--verbose</i> also informational messages like processing details are reported. Option <i>--debug</i> can be used to get more details on the internal activity, e.g. for debugging purposes. Other logging levels can be selected using option <i>--log-level</i>. In <i>--quiet</i> mode only fatal errors are reported. In such very severe error events, the application will usually terminate. For more details on the different logging levels, see documentation of module &#8216;oflog&#8217;. </p>
+<p> In case the logging output should be written to file (optionally with logfile rotation), to syslog (Unix) or the event log (Windows) option <i>--log-config</i> can be used. This configuration file also allows for directing only certain messages to a particular output stream and for filtering certain messages based on the module or application where they are generated. An example configuration file is provided in <i>&lt;etcdir&gt;/logger.cfg</i>).</p>
 <h2>COMMAND LINE</h2>
 <p> All command line tools use the following notation for parameters: square brackets enclose optional values (0-1), three trailing dots indicate that multiple values are allowed (1-n), a combination of both means 0 to n values. </p>
 <p> Command line options are distinguished from parameters by a leading &#8216;+&#8217; or &#8216;-&#8216; sign, respectively. Usually, order and position of command line options are arbitrary (i.e. they can appear anywhere). However, if options are mutually exclusive the rightmost appearance is used. This behaviour conforms to the standard evaluation rules of common Unix shells. </p>

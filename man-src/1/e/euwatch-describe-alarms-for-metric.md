@@ -13,7 +13,7 @@ description: "euwatch-describe-alarms-for-metric – Describe alarms for a singl
 <p> euwatch-describe-alarms-for-metric <code>--metric-name</code> METRIC <code>--namespace</code></p>
 <dl>
 <dt>NAMESPACE</dt>
-<dd> [&#8211;dimensions KEY1=VALUE1,KEY2=VALUE2,&#8230;] [&#8211;period SECONDS] [&#8211;show-long] [&#8211;statistic {Average,Maximum,Minimum,SampleCount,Sum}] [&#8211;unit UNIT] [&#8211;show-empty-fields] [-U URL] [&#8211;region USER [at] REGION] [-I KEY_ID] [-S KEY] [&#8211;security-token TOKEN] [&#8211;debug] [&#8211;debugger] [&#8211;version] [-h]</dd></dl>
+<dd> [--dimensions KEY1=VALUE1,KEY2=VALUE2,&#8230;] [--period SECONDS] [--show-long] [--statistic {Average,Maximum,Minimum,SampleCount,Sum}] [--unit UNIT] [--show-empty-fields] [-U URL] [--region USER [at] REGION] [-I KEY_ID] [-S KEY] [--security-token TOKEN] [--debug] [--debugger] [--version] [-h]</dd></dl>
 <h2>DESCRIPTION</h2>
 <p> Describe alarms for a single metric.</p>
 <h2>DESCRIPTION</h2>

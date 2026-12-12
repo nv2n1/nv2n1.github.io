@@ -9,16 +9,16 @@ description: "run-parts – run scripts or programs in a directory"
 
 <p>run-parts &#8211; run scripts or programs in a directory</p>
 <h2>Synopsis</h2>
-<p><code>run-parts</code> [&#8211;test] [&#8211;verbose] [&#8211;debug] [&#8211;report] [&#8211;lsbsysinit] [&#8211;regex=RE] [&#8211;umask=umask] [&#8211;arg=argument] [&#8211;exit-on-error] [&#8211;help] [&#8211;version] [&#8211;list] [&#8211;reverse] [&#8211;] DIRECTORY </p>
+<p><code>run-parts</code> [--test] [--verbose] [--debug] [--report] [--lsbsysinit] [--regex=RE] [--umask=umask] [--arg=argument] [--exit-on-error] [--help] [--version] [--list] [--reverse] [&#8211;] DIRECTORY </p>
 <p> <code>run-parts</code> -V</p>
 <h2>Description</h2>
-<p><code>run-parts</code> runs all the executable files named within constraints described below, found in directory <i>directory</i>. Other files and directories are silently ignored. If neither the &#8211;lsbsysinit option nor the &#8211;regex option is given then the names must consist entirely of ASCII upper- and lower-case letters, ASCII digits, ASCII underscores, and ASCII minus-hyphens. If the &#8211;lsbsysinit option is given, then the names must not end in .dpkg-old or .dpkg-dist or .dpkg-new or .dpkg-tmp, and must belong to one or more of the following namespaces: the LANANA-assigned namespace (^[a-z0-9]+$); the LSB hierarchical and reserved namespaces (^_?([a-z0-9_.]+-)+[a-z0-9]+$); and the Debian cron script namespace (^[a-zA-Z0-9_-]+$). If the &#8211;regex option is given, the names must match the custom extended regular expression specified as that option&#8217;s argument. Files are run sequentially in the lexical sort order (according to the C/POSIX locale character collation rules) of their names unless the &#8211;reverse option is given, in which case they are run in the opposite order. </p>
+<p><code>run-parts</code> runs all the executable files named within constraints described below, found in directory <i>directory</i>. Other files and directories are silently ignored. If neither the --lsbsysinit option nor the --regex option is given then the names must consist entirely of ASCII upper- and lower-case letters, ASCII digits, ASCII underscores, and ASCII minus-hyphens. If the --lsbsysinit option is given, then the names must not end in .dpkg-old or .dpkg-dist or .dpkg-new or .dpkg-tmp, and must belong to one or more of the following namespaces: the LANANA-assigned namespace (^[a-z0-9]+$); the LSB hierarchical and reserved namespaces (^_?([a-z0-9_.]+-)+[a-z0-9]+$); and the Debian cron script namespace (^[a-zA-Z0-9_-]+$). If the --regex option is given, the names must match the custom extended regular expression specified as that option&#8217;s argument. Files are run sequentially in the lexical sort order (according to the C/POSIX locale character collation rules) of their names unless the --reverse option is given, in which case they are run in the opposite order. </p>
 <h2>Options</h2>
 <dl>
 <dt><code>--test</code></dt>
 <dd>print the names of the scripts which would be run, but don&#8217;t actually run them.</dd>
 <dt><code>--list</code></dt>
-<dd>print the names of the all matching files (not limited to executables), but don&#8217;t actually run them. This option cannot be used with &#8211;test.</dd>
+<dd>print the names of the all matching files (not limited to executables), but don&#8217;t actually run them. This option cannot be used with --test.</dd>
 <dt><code>-v, --verbose</code></dt>
 <dd>print the name of each script to stderr before running.</dd>
 <dt><code>--report</code></dt>
@@ -47,7 +47,7 @@ description: "run-parts – run scripts or programs in a directory"
 <dd>display version and copyright and exit. </dd>
 </dl>
 <h2>Examples</h2>
-<p>Print the names of all files in /etc that start with `p&#8217; and end with `d&#8217;: run-parts &#8211;list &#8211;regex &#8216;^p.*d$&#8217; /etc </p>
+<p>Print the names of all files in /etc that start with `p&#8217; and end with `d&#8217;: run-parts --list --regex &#8216;^p.*d$&#8217; /etc </p>
 <h2>Copyright</h2>
 <p>Copyright (C) 1994 Ian Jackson. </p>
 <p> Copyright (C) 1996 Jeff Noxon. </p>

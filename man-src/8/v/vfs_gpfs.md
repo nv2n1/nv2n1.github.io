@@ -101,7 +101,7 @@ description: "vfs_gpfs – gpfs specific samba extensions like acls and prealloc
 </dl>
 <p> gpfs:dfreequota = [ yes | no ]</p>
 <dl>
-<dd>Adjust reporting of the size and free space of a share according to quotas. If this setting is &quot;yes&quot;, a request for size and free space will also evaluate the user quota of the user requesting the data and the group quota of the primary group of the user. Fileset quotas are not queried, since GPFS already provides the option &#8211;dfreequota to reflect the fileset quota in the free space query. Please use that option to include fileset quotas in the reported disk space. </dd>
+<dd>Adjust reporting of the size and free space of a share according to quotas. If this setting is &quot;yes&quot;, a request for size and free space will also evaluate the user quota of the user requesting the data and the group quota of the primary group of the user. Fileset quotas are not queried, since GPFS already provides the option --dfreequota to reflect the fileset quota in the free space query. Please use that option to include fileset quotas in the reported disk space. </dd>
 <p> If any of the soft or hard quota limits has been reached, the free space will be reported as 0. If a quota is in place, but the limits have not been reached, the free space will be reported according to the space left in the quota. If more than one quota applies the free space will be reported as the smallest space left in those quotas. The size of the share will be reported according to the quota usage. If more than one quota applies, the smallest size will be reported for the share size according to these quotas. </p>
 <dl>
 <dd>&bull; yes &#8211; include the quotas when reporting the share size and free space</dd></dl>

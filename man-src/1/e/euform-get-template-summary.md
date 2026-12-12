@@ -10,10 +10,10 @@ description: "euform-get-template-summary – Summarize a template"
 
 <p> euform-get-template-summary &#8211; Summarize a template</p>
 <h2>SYNOPSIS</h2>
-<p> euform-get-template-summary [&#8211;template-file FILE] [&#8211;template-url URL]</p>
+<p> euform-get-template-summary [--template-file FILE] [--template-url URL]</p>
 <dl>
-<dt>[&#8211;show-empty-fields] [-U URL]</dt>
-<dd> [&#8211;region USER [at] REGION] [-I KEY_ID] [-S KEY] [&#8211;security-token TOKEN] [&#8211;debug] [&#8211;debugger] [&#8211;version] [-h] [STACK]</dd></dl>
+<dt>[--show-empty-fields] [-U URL]</dt>
+<dd> [--region USER [at] REGION] [-I KEY_ID] [-S KEY] [--security-token TOKEN] [--debug] [--debugger] [--version] [-h] [STACK]</dd></dl>
 <h2>DESCRIPTION</h2>
 <p> Summarize a template</p>
 <h3>positional arguments:</h3>

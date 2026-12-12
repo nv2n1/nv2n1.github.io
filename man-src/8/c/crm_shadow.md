@@ -60,19 +60,19 @@ description: "Pacemaker – Part of the Pacemaker cluster resource manager"
 <h2>Examples</h2>
 <p>Create a blank shadow configuration:</p>
 <dl>
-<dd># crm_shadow &#8211;create-empty myShadow</dd></dl>
+<dd># crm_shadow --create-empty myShadow</dd></dl>
 <p> Create a shadow configuration from the running cluster:</p>
 <dl>
-<dd># crm_shadow &#8211;create myShadow</dd></dl>
+<dd># crm_shadow --create myShadow</dd></dl>
 <p> Display the current shadow configuration:</p>
 <dl>
-<dd># crm_shadow &#8211;display</dd></dl>
+<dd># crm_shadow --display</dd></dl>
 <p> Discard the current shadow configuration (named myShadow):</p>
 <dl>
-<dd># crm_shadow &#8211;delete myShadow</dd></dl>
+<dd># crm_shadow --delete myShadow</dd></dl>
 <p> Upload the current shadow configuration (named myShadow) to the running cluster:</p>
 <dl>
-<dd># crm_shadow &#8211;commit myShadow</dd></dl>
+<dd># crm_shadow --commit myShadow</dd></dl>
 <h2>Author</h2>
 <p>Written by Andrew Beekhof</p>
 <h2>Reporting Bugs</h2>

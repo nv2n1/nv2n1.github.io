@@ -329,7 +329,7 @@ spuaa=20
 <dt><code>-list-options</code></dt>
 <dd> Prints all available options.</dd>
 <dt><code>-msgcharset &lt;charset&gt;</code></dt>
-<dd> Convert console messages to the specified character set (default: autodetect). Text will be in the encoding specified with the &#8211;charset configure option. Set this to &quot;noconv&quot; to disable conversion (for e.g. iconv problems).<br/>
+<dd> Convert console messages to the specified character set (default: autodetect). Text will be in the encoding specified with the --charset configure option. Set this to &quot;noconv&quot; to disable conversion (for e.g. iconv problems).<br/>
  <i>NOTE:</i> The option takes effect after command line parsing has finished. The MPLAYER_CHARSET environment variable can help you get rid of the first lines of garbled output.</dd>
 <dt><code>-msgcolor</code></dt>
 <dd> Enable colorful console output on terminals that support ANSI color.</dd>
@@ -415,7 +415,7 @@ spuaa=20
 <dt><code>-correct-pts (EXPERIMENTAL)</code></dt>
 <dd> Switches MPlayer to an experimental mode where timestamps for video frames are calculated differently and video filters which add new frames or modify timestamps of existing ones are supported. The more accurate timestamps can be visible for example when playing subtitles timed to scene changes with the -ass option. Without -correct-pts the subtitle timing will typically be off by some frames. This option does not work correctly with some demuxers and codecs.</dd>
 <dt><code>-crash-debug (DEBUG CODE)</code></dt>
-<dd> Automatically attaches gdb upon crash or SIGTRAP. Support must be compiled in by configuring with &#8211;enable-crash-debug.</dd>
+<dd> Automatically attaches gdb upon crash or SIGTRAP. Support must be compiled in by configuring with --enable-crash-debug.</dd>
 <dt><code>-doubleclick-time</code></dt>
 <dd> Time in milliseconds to recognize two consecutive button presses as a double-click (default: 300). Set to 0 to let your windowing system decide what a double-click is (-vo directx only).<br/>
  <i>NOTE:</i> You will get slightly different behaviour depending on whether you bind MOUSE_BTN0_DBL or MOUSE_BTN0-MOUSE_BTN0_DBL.</dd>

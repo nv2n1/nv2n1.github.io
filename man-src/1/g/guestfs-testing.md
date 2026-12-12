@@ -207,8 +207,8 @@ description: "guestfs-testing – manual testing of libguestfs, you can help!"
  virt-make-fs --partition=mbr --type=vfat /any/tarball.tar.gz output.img
 </pre>
 <p> Add 'output.img' as a raw disk to an existing guest. Check the guest can see the files. This test is particularly useful if you try it with a Windows guest. </p>
-<p> Try other partitioning schemes, eg. <i>&#8211;partition=gpt</i>. </p>
-<p> Try other filesystem formats, eg. <i>&#8211;type=ntfs</i>, <i>&#8211;type=ext2</i>.</p>
+<p> Try other partitioning schemes, eg. <i>--partition=gpt</i>. </p>
+<p> Try other filesystem formats, eg. <i>--type=ntfs</i>, <i>--type=ext2</i>.</p>
 <h3><code>*</code> Run virt-rescue on a <code>shut off</code> disk image or guest.</h3>
 <p> Use <code><a href="/docs/linux/man/1-virt-rescue/">virt-rescue</a></code>(1) to examine, rescue or repair a <code>shut off</code> guest or disk image: </p>
 <pre>

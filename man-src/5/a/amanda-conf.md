@@ -464,13 +464,13 @@ B: largest bandwidth</pre>
 <p> The value of this parameter may not exceed that of the <code>flush-threshold-scheduled</code> parameter.; <code>autoflush</code> must be set to &#8216;yes&#8217; if <code>taperflush</code> is greater than 0.</dl>
 <p> <code>reserved-udp-port</code> <i>int</i>,<i>int</i></p>
 <dl>
-<dd>Default: &#8211;with-udpportrange or <i>512,1023</i>. Reserved udp port that will be used (bsd, bsdudp). Range is inclusive.</dd></dl>
+<dd>Default: --with-udpportrange or <i>512,1023</i>. Reserved udp port that will be used (bsd, bsdudp). Range is inclusive.</dd></dl>
 <p> <code>reserved-tcp-port</code> <i>int</i>,<i>int</i></p>
 <dl>
-<dd>Default: &#8211;with-low-tcpportrange or <i>512,1023</i>. Reserved tcp port that will be used (bsdtcp). Range is inclusive.</dd></dl>
+<dd>Default: --with-low-tcpportrange or <i>512,1023</i>. Reserved tcp port that will be used (bsdtcp). Range is inclusive.</dd></dl>
 <p> <code>unreserved-tcp-port</code> <i>int</i>,<i>int</i></p>
 <dl>
-<dd>Default: &#8211;with-tcpportrange or <i>1024,65535</i>. Unreserved tcp port that will be used (bsd, bsdudp). Range is inclusive.</dd></dl>
+<dd>Default: --with-tcpportrange or <i>1024,65535</i>. Unreserved tcp port that will be used (bsd, bsdudp). Range is inclusive.</dd></dl>
 <p> <code>recovery-limit</code> [ <i>string</i> | <code>same-host</code> | <code>server</code>]</p>
 <dl>
 <dd>Default: none (no limitations). This parameter limits the hosts that may do recoveries. Hosts are identified by their authenticated peer name, as described in <code><a href="/docs/linux/man/7-amanda-auth/">amanda-auth</a></code>(7); if this is not available and the recovery-limit parameter is present, recovery will be denied. The arguments to the parameter are strings giving host match expressions (see <code><a href="/docs/linux/man/7-amanda-match/">amanda-match</a></code>(7)) or the special keywords <code>same-host</code> or <code>server</code>. The <code>same-host</code> keyword requires an exact match to the hostname of the DLE being recovered. The <code>server</code> keyword require the connection come from the fqdn of the server. Specifying no arguments at all will disable all recoveries from any host. </dd>

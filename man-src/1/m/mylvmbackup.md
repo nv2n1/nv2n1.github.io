@@ -22,11 +22,11 @@ description: "mylvmbackup – a utility for creating MySQL backups using LVM sna
 <p> <i>mylvmbackup</i> also provides several methods for logging and reporting the progress and success of a backup run. The log messages can either be printed to the console (STDOUT) or logged via <i>syslog</i>. </p>
 <p> Additionally, a report can be sent to you via email, and you can receive notifications about failures or successes via SNMP.</p>
 <h2>GENERAL HINTS</h2>
-<p> It is required to run <i>mylvmbackup</i> on the same host where the MySQL server runs. If your MySQL daemon is not listening on localhost or using the default socket location, you must specify <i>&#8211;host</i> or <i>&#8211;socket</i>. Even though <i>mylvmbackup</i> communicates with the server through a normal client connection to obtain the read lock and flush data, it performs the actual backup by accessing the file system directly. It is also a requirement that the MySQL server&#8217;s data directory resides on an LVM volume. (It is, however, a good idea to do the LVM backup to a different partition than the one where the data directory resides. Otherwise, there is a good chance that LVM will run out of undo space for LVM snapshot maintenance and the backup will fail.) </p>
+<p> It is required to run <i>mylvmbackup</i> on the same host where the MySQL server runs. If your MySQL daemon is not listening on localhost or using the default socket location, you must specify <i>--host</i> or <i>--socket</i>. Even though <i>mylvmbackup</i> communicates with the server through a normal client connection to obtain the read lock and flush data, it performs the actual backup by accessing the file system directly. It is also a requirement that the MySQL server&#8217;s data directory resides on an LVM volume. (It is, however, a good idea to do the LVM backup to a different partition than the one where the data directory resides. Otherwise, there is a good chance that LVM will run out of undo space for LVM snapshot maintenance and the backup will fail.) </p>
 <p> The user who invokes <i>mylvmbackup</i> must have sufficient filesystem permissions to create the LVM snapshot and mount it. This includes read/write access to the backup directory. </p>
-<p> If you plan to back up InnoDB tables using LVM snapshots, be advised that it is not sufficient to lock the tables and issue the <i></i><i>FLUSH TABLES</i><i></i> command to get the table files into a consistent state. When starting the MySQL server from these restored files, InnoDB will detect these tables as being in an inconsistent state and will perform a log recovery run before the tables can be accessed again. As this can potentially take some time (which you may not want to spend after restoring a server and trying to get it back on its feet as fast as possible), consider using the option <i>&#8211;innodb_recover</i>, which will perform the recovery operation on the backup snapshot prior to archiving it. </p>
-<p> The recovery operation is performed by spawning a second mysqld instance that uses the snapshot volume as the data directory. Note that this functionality currently assumes a default InnoDB configuration in which all InnoDB table spaces and log files are stored inside of the data directory &#8211; it does not work properly if you use options like <i>&#8211;innodb-data-home-dir</i>, <i>&#8211;innodb-data-file-path</i> or <i>&#8211;innodb-log-group-home-dir</i> that modify the default file layout for InnoDB tables. </p>
-<p> If you use InnoDB tables exclusively, you may also want to consider to include the option <i>&#8211;skip_flush_tables</i>, to avoid the probably time-consuming and in this case unnecessary flushing of buffers. But don&#8217;t enable this option when MyISAM tables are involved!</p>
+<p> If you plan to back up InnoDB tables using LVM snapshots, be advised that it is not sufficient to lock the tables and issue the <i></i><i>FLUSH TABLES</i><i></i> command to get the table files into a consistent state. When starting the MySQL server from these restored files, InnoDB will detect these tables as being in an inconsistent state and will perform a log recovery run before the tables can be accessed again. As this can potentially take some time (which you may not want to spend after restoring a server and trying to get it back on its feet as fast as possible), consider using the option <i>--innodb_recover</i>, which will perform the recovery operation on the backup snapshot prior to archiving it. </p>
+<p> The recovery operation is performed by spawning a second mysqld instance that uses the snapshot volume as the data directory. Note that this functionality currently assumes a default InnoDB configuration in which all InnoDB table spaces and log files are stored inside of the data directory &#8211; it does not work properly if you use options like <i>--innodb-data-home-dir</i>, <i>--innodb-data-file-path</i> or <i>--innodb-log-group-home-dir</i> that modify the default file layout for InnoDB tables. </p>
+<p> If you use InnoDB tables exclusively, you may also want to consider to include the option <i>--skip_flush_tables</i>, to avoid the probably time-consuming and in this case unnecessary flushing of buffers. But don&#8217;t enable this option when MyISAM tables are involved!</p>
 <h2>HOOKS</h2>
 <p> It is possible to run arbitrary external programs or scripts (hooks) at various stages of the backup process, to perform additional actions as part of the backup process. </p>
 <p> These scripts or symbolic links to executables should be placed in the directory that the <i>hooksdir</i> configuration option points to (<i>/usr/share/mylvmbackup</i> by default). They should return zero upon successful completion, any non-zero return value will be considered a failure which will be logged. </p>
@@ -55,7 +55,7 @@ description: "mylvmbackup – a utility for creating MySQL backups using LVM sna
 <dd> when an error is logged</dd>
 <dt><code>precleanup</code></dt>
 <dd> before the snapshot is unmounted and discarded</dd></dl>
-<p> These hooks are optional and will only be called if a file for the particular stage exists and is executable. Note that hooks implemented as Perl modules (<i>hookname.pm</i>) have priority over &#8220;plain&#8221; hook scripts (<i>hookname</i>), if both exist, only the first one will be used. The execution of all hooks can be suppressed by passing the <i>&#8211;skip_hooks</i> option or by setting the <i>skip_hooks</i> configuration option to <i>1</i>;</p>
+<p> These hooks are optional and will only be called if a file for the particular stage exists and is executable. Note that hooks implemented as Perl modules (<i>hookname.pm</i>) have priority over &#8220;plain&#8221; hook scripts (<i>hookname</i>), if both exist, only the first one will be used. The execution of all hooks can be suppressed by passing the <i>--skip_hooks</i> option or by setting the <i>skip_hooks</i> configuration option to <i>1</i>;</p>
 <h2>OPTIONS</h2>
 <p> <i>mylvmbackup</i> supports the following command line options. The same options can also be defined in the <i>/etc/mylvmbackup.conf</i> configuration file (omitting the leading dashes, of course). A sample configuration file is included in the distribution.</p>
 <dl>
@@ -80,13 +80,13 @@ description: "mylvmbackup – a utility for creating MySQL backups using LVM sna
 <dd> Run InnoDB recovery on the writable snapshot prior to performing the backup.</dd>
 <dt><code>--recoveryopts</code></dt>
 <dd> Additional values to pass to the startup options of the separate MySQL instance that gets spawned to perform the InnoDB log recovery option. Depending on your MySQL Server version, you may have to modify these startup parameters. </dd>
-<p> The default is <i>&#8211;skip-networking &#8211;skip-grant &#8211;bootstrap &#8211;skip-syslog &#8211;skip-slave-start</i>.</p>
+<p> The default is <i>--skip-networking --skip-grant --bootstrap --skip-syslog --skip-slave-start</i>.</p>
 <dt><code>--skip_flush_tables</code></dt>
 <dd> Don&#8217;t issue a <i></i><i>FLUSH TABLES WITH READ LOCK</i><i></i> command before creating the snapshot. Only use this option when backing up InnoDB tables (as they don&#8217;t support this function anyway and will require recovery in any case). This option skips the (probably time consuming) flushing of buffers.</dd>
 <dt><code>--extra_flush_tables</code></dt>
 <dd> If your database performs a lot of writes, it may help to perform an extra initial <i></i><i>FLUSH TABLES</i><i></i> so that the <i>lvcreate</i> can finish within the interactivity timeout during the read-locked flush.</dd>
 <dt><code>--pidfile=string</code></dt>
-<dd> Specifies the full path and file name to the PID file of the server instance that is spawned to perform the InnoDB recovery (see option <i>&#8211;innodb_recover</i>). Must be different from the PID file that the actual running server uses. The default is <i>/var/tmp/mylvmbackup_recoverserver.pid</i></dd>
+<dd> Specifies the full path and file name to the PID file of the server instance that is spawned to perform the InnoDB recovery (see option <i>--innodb_recover</i>). Must be different from the PID file that the actual running server uses. The default is <i>/var/tmp/mylvmbackup_recoverserver.pid</i></dd>
 <dt><code>--lvcreate=string</code></dt>
 <dd> Specifies the pathname for the <i>lvcreate</i> program. The default is <i>lvcreate</i>.</dd>
 <dt><code>--lvremove=string</code></dt>
@@ -212,19 +212,19 @@ description: "mylvmbackup – a utility for creating MySQL backups using LVM sna
 <dt><code>--tararg=string</code></dt>
 <dd> Specifies the initial arguments for the <i>tar</i> program. The default is <i>cvf</i>.</dd>
 <dt><code>--tarsuffixarg=string</code></dt>
-<dd> Specifies the suffix arguments for the <i>tar</i> program. The default is the empty string. To exclude a database, you would pass <i>&#8211;exclude dbname</i> here.</dd>
+<dd> Specifies the suffix arguments for the <i>tar</i> program. The default is the empty string. To exclude a database, you would pass <i>--exclude dbname</i> here.</dd>
 <dt><code>--tarfilesuffix=string</code></dt>
 <dd> Specifies the suffix for the tarball. This value should be set according to the selected compression method (e.g. <i>.tar.bz2</i> for bzip2 compression). The default is <i>.tar.gz</i>.</dd>
 <dt><code>--compress=string</code></dt>
 <dd> Specifies the name of the compression program. Only used if <i>backuptype</i> is set to <i>tar</i>. Some possibilities are <i>gzip</i>, <i>bzip2</i> or <i>lzma</i>. The program must support reading the to be compressed data from <i>stdin</i> and writing to <i>stdout</i>, without requiring intermediate temporary files (for this reason, 7zip cannot be used). It&#8217;s also possible to use <i>cat</i>. In this case, no compression will be done. Make sure to update the <i>compressarg</i> option and the <i>tarfilesuffix</i> accordingly. The default is <i>gzip</i>. Can be left empty.</dd>
 <dt><code>--compressarg=string</code></dt>
-<dd> Specifies the command line options given to the <i>compress</i> program. For <i>gzip</i>, that would be <i>&#8211;stdout &#8211;verbose &#8211;best</i>, for <i>lzma</i> or <i>bzip2</i> <i>&#8211;stdout &#8211;verbose -7</i> and for <i>cat</i>, it would be empty. The default is <i>&#8211;stdout &#8211;verbose &#8211;best</i>.</dd>
+<dd> Specifies the command line options given to the <i>compress</i> program. For <i>gzip</i>, that would be <i>--stdout --verbose --best</i>, for <i>lzma</i> or <i>bzip2</i> <i>--stdout --verbose -7</i> and for <i>cat</i>, it would be empty. The default is <i>--stdout --verbose --best</i>.</dd>
 <dt><code>--rsnap=string</code></dt>
 <dd> Specifies the pathname for the <i>rsnap</i> program. The default is <i>rsnap</i>.</dd>
 <dt><code>--rsnaparg=string</code></dt>
 <dd> Specifies the arguments for the <i>rsnap</i> program. The default is <i>7</i>, which causes it to keep the last 7 snapshot (useful when running <i>mylvmbackup</i> once per day).</dd>
 <dt><code>--rsnaprsyncarg=string</code></dt>
-<dd> Specifies the arguments for the <i>rsync</i> process that is spawned by <i>rsnap</i>, e.g. <i>&#8211;exclude \*.o &#8211;bwlimit=8</i>. You don&#8217;t need to provide the double dashes usually required by <i>rsnap</i> to separate these arguments. Default value is the empty string.</dd>
+<dd> Specifies the arguments for the <i>rsync</i> process that is spawned by <i>rsnap</i>, e.g. <i>--exclude \*.o --bwlimit=8</i>. You don&#8217;t need to provide the double dashes usually required by <i>rsnap</i> to separate these arguments. Default value is the empty string.</dd>
 <dt><code>--rsync=string</code></dt>
 <dd> Specifies the pathname for the <i>rsync</i> program. The default is <i>rsync</i>.</dd>
 <dt><code>--rsyncarg=string</code></dt>
@@ -232,8 +232,8 @@ description: "mylvmbackup – a utility for creating MySQL backups using LVM sna
 <dt><code>--zbackup=string</code></dt>
 <dd> Specifies the pathname for the <i>zbackup</i> program. The default is <i>zbackup</i>.</dd>
 <dt><code>--zbackuparg=string</code></dt>
-<dd> Specifies the arguments for the <i>zbackup</i> program. The default is <i>&#8211;non-encrypted</i>. </dd>
-<p> You may use <i>&#8211;password-file /path/to/pass</i> to create an encrypted zbackup repository. The backup repository located in <i>backupdir</i> will be initialized automatically by running <i>zbackup init</i> before the first invocation.</p>
+<dd> Specifies the arguments for the <i>zbackup</i> program. The default is <i>--non-encrypted</i>. </dd>
+<p> You may use <i>--password-file /path/to/pass</i> to create an encrypted zbackup repository. The backup repository located in <i>backupdir</i> will be initialized automatically by running <i>zbackup init</i> before the first invocation.</p>
 <dt><code>--xfs</code></dt>
 <dd> Use the <i>nouuid</i> mount option to safely mount snapshot partitions that use the XFS file system.</dd>
 <dt><code>--log_method=string</code></dt>

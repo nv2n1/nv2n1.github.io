@@ -419,7 +419,7 @@ description: "AS – the portable GNU assembler."
 <dl>
 <dt><code>--32 | --x32 | --64</code></dt>
 <dd> Select the word size, either 32 bits or 64 bits. <code>--32</code> implies Intel i386 architecture, while <code>--x32</code> and <code>--64</code> imply AMD x86-64 architecture with 32-bit or 64-bit word-size respectively. </dd>
-<p> These options are only available with the ELF object file format, and require that the necessary BFD support has been included (on a 32-bit platform you have to add &#8211;enable-64-bit-bfd to configure enable 64-bit usage and use x86-64 as target platform).</p>
+<p> These options are only available with the ELF object file format, and require that the necessary BFD support has been included (on a 32-bit platform you have to add --enable-64-bit-bfd to configure enable 64-bit usage and use x86-64 as target platform).</p>
 <dt><code>-n</code></dt>
 <dd> By default, x86 GAS replaces multiple nop instructions used for alignment within code sections with multi-byte nop instructions such as leal 0(%esi,1),%esi. This switch disables the optimization.</dd>
 <dt><code>--divide</code></dt>

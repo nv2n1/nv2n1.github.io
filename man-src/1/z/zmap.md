@@ -35,7 +35,7 @@ description: "zmap – The Fast Internet Scanner"
 <dt><code>-r</code>, <code>--rate=pps</code></dt>
 <dd> Set the send rate in packets/sec</dd>
 <dt><code>-B</code>, <code>--bandwidth=bps</code></dt>
-<dd> Set the send rate in bits/second (supports suffixes G, M, and K (e.g. -B 10M for 10 mbps). Thi s overrides the &#8211;rate flag.</dd>
+<dd> Set the send rate in bits/second (supports suffixes G, M, and K (e.g. -B 10M for 10 mbps). Thi s overrides the --rate flag.</dd>
 <dt><code>-c</code>, <code>--cooldown-time=secs</code></dt>
 <dd> How long to continue receiving after sending has completed (default=8)</dd>
 <dt><code>-e</code>, <code>--seed=n</code></dt>

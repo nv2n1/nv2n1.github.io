@@ -15,12 +15,12 @@ description: "qperf – Measure RDMA and IP performance"
 <h2>DESCRIPTION</h2>
 <p> qperf measures bandwidth and latency between two nodes. It can work over TCP/IP as well as the RDMA transports. On one of the nodes, qperf is typically run with no arguments designating it the server node. One may then run qperf on a client node to obtain measurements such as bandwidth, latency and cpu utilization. </p>
 <p> In its most basic form, qperf is run on one node in server mode by invoking it with no arguments. On the other node, it is run with two arguments: the name of the server node followed by the name of the test. A list of tests can be found in the section, TESTS. A variety of options may also be specified. </p>
-<p> One can get more detailed information on qperf by using the &#8211;help option. Below are examples of using the &#8211;help option: </p>
-<p>&nbsp;qperf &#8211;help examples&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Some examples of using qperf<br/>
-&nbsp;qperf &#8211;help opts&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Summary of options<br/>
-&nbsp;qperf &#8211;help options&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Description of options<br/>
-&nbsp;qperf &#8211;help tests&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Short summary and description of tests<br/>
-&nbsp;qperf &#8211;help TESTNAME&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;More information on test TESTNAME</p>
+<p> One can get more detailed information on qperf by using the --help option. Below are examples of using the --help option: </p>
+<p>&nbsp;qperf --help examples&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Some examples of using qperf<br/>
+&nbsp;qperf --help opts&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Summary of options<br/>
+&nbsp;qperf --help options&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Description of options<br/>
+&nbsp;qperf --help tests&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Short summary and description of tests<br/>
+&nbsp;qperf --help TESTNAME&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;More information on test TESTNAME</p>
 <h2>EXAMPLES</h2>
 <p> In these examples, we first run qperf on a node called myserver in server mode by invoking it with no arguments. In all the subsequent examples, we run qperf on another node and connect to the server which we assume has a hostname of myserver.</p>
 <dl>
@@ -57,7 +57,7 @@ description: "qperf – Measure RDMA and IP performance"
 <dt><code>-f1</code></dt>
 <dd> Cause sender and receiver to play opposite roles.</dd>
 <dt><code>-h</code>, <code>--help</code> <i>Topic</i></dt>
-<dd> Print out information about Topic. To see the list of topics, type qperf &#8211;help</dd>
+<dd> Print out information about Topic. To see the list of topics, type qperf --help</dd>
 <dt><code>-H</code>, <code>--host</code> <i>Host</i></dt>
 <dd> Run test between the current node and the qperf running on node Host. This can also be specified as the first non-option argument.</dd>
 <dt><code>-i</code>, <code>--id</code> <i>Device:Port</i></dt>
@@ -69,11 +69,11 @@ description: "qperf – Measure RDMA and IP performance"
 <dt><code>-lp</code>, <code>--listen_port</code> <i>Port</i></dt>
 <dd> Set the port we listen on to ListenPort. This must be set to the same port on both the server and client machines. The default value is 19765.</dd>
 <dt><code>-oo</code>, <code>--loop</code> <i>Var:Init:Last:Incr</i></dt>
-<dd> Run a test multiple times sequencing through a series of values. Var is the loop variable; Init is the initial value; Last is the value it must not exceed and Incr is the increment. It is useful to set the &#8211;verbose_used (-vu) option in conjunction with this option.</dd>
+<dd> Run a test multiple times sequencing through a series of values. Var is the loop variable; Init is the initial value; Last is the value it must not exceed and Incr is the increment. It is useful to set the --verbose_used (-vu) option in conjunction with this option.</dd>
 <dt><code>-m</code>, <code>--msg_size</code> <i>Size</i></dt>
 <dd> Set the message size to Size. The default value varies by test. It is assumed that the value is specified in bytes however, a trailing kib or K, mib or M, or gib or G indicates that the size is being specified in kibibytes, mebibytes or gibibytes respectively while a trailing kb or k, mb or m, or gb or g indicates kilobytes, megabytes or gigabytes respectively.</dd>
 <dt><code>-mt</code>, <code>--mtu_size</code> <i>Size</i></dt>
-<dd> Set the MTU size. Only relevant to the RDMA UC/RC tests. Units are specified in the same manner as the &#8211;msg_size option.</dd>
+<dd> Set the MTU size. Only relevant to the RDMA UC/RC tests. Units are specified in the same manner as the --msg_size option.</dd>
 <dt><code>-n</code>, <code>--no_msgs</code> <i>N</i></dt>
 <dd> Set test duration by number of messages sent instead of time.</dd>
 <dt><code>-cp</code>, <code>--cq_poll</code> <i>OnOff</i></dt>
@@ -89,7 +89,7 @@ description: "qperf – Measure RDMA and IP performance"
 <dt><code>-rcp1</code></dt>
 <dd> Turn remote polling mode on.</dd>
 <dt><code>-ip</code>, <code>--ip_port</code> <i>Port</i></dt>
-<dd> Use Port to run the socket tests. This is different from &#8211;listen_port which is used for synchronization. This is only relevant for the socket tests and refers to the TCP/UDP/RDS/SCTP port that the test is run on.</dd>
+<dd> Use Port to run the socket tests. This is different from --listen_port which is used for synchronization. This is only relevant for the socket tests and refers to the TCP/UDP/RDS/SCTP port that the test is run on.</dd>
 <dt><code>-e</code>, <code>--precision</code> <i>Digits</i></dt>
 <dd> Set the number of significant digits that are used to report results.</dd>
 <dt><code>-nr</code>, <code>--rd_atomic</code> <i>Max</i></dt>

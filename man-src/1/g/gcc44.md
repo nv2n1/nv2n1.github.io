@@ -274,7 +274,7 @@ description: "gcc – GNU project C and C++ compiler"
 <dt><code>-wrapper</code></dt>
 <dd>Invoke all subcommands under a wrapper program. It takes a single comma separated list as an argument, which will be used to invoke the wrapper: </dd>
 <pre> gcc -c t.c -wrapper gdb,--args</pre>
-<p>This will invoke all subprograms of gcc under &#8220;gdb &#8211;args&#8221;, thus cc1 invocation will be &#8220;gdb &#8211;args cc1 &#8230;&#8221;.</p>
+<p>This will invoke all subprograms of gcc under &#8220;gdb --args&#8221;, thus cc1 invocation will be &#8220;gdb --args cc1 &#8230;&#8221;.</p>
 <dt><code>@</code><i>file</i></dt>
 <dd>Read command-line options from <i>file</i>. The options read are inserted in place of the original @<i>file</i> option. If <i>file</i> does not exist, or cannot be read, then the option will be treated literally, and not removed. </dd>
 <p> Options in <i>file</i> are separated by whitespace. A whitespace character may be included in an option by surrounding the entire option in either single or double quotes. Any character (including a backslash) may be included by prefixing the character to be included with a backslash. The <i>file</i> may itself contain additional @<i>file</i> options; any such options will be processed recursively.</dl>

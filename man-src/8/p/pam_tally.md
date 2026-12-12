@@ -11,7 +11,7 @@ description: "pam_tally – The login counter (tallying) module"
 <h2>Synopsis</h2>
 <dl>
 <dt> <code>pam_tally.so</code> [file=<i>/path/to/counter</i>] [onerr=[<i>fail</i>|<i>succeed</i>]] [magic_root] [even_deny_root_account] [deny=<i>n</i>] [lock_time=<i>n</i>] [unlock_time=<i>n</i>] [per_user] [no_lock_time] [no_reset] [audit] [silent] [no_log_info]</dt>
-<dt> <code>pam_tally</code> [&#8211;file&nbsp;<i>/path/to/counter</i>] [&#8211;user&nbsp;<i>username</i>] [&#8211;reset[=<i>n</i>]] [&#8211;quiet]</dt></dl>
+<dt> <code>pam_tally</code> [--file&nbsp;<i>/path/to/counter</i>] [--user&nbsp;<i>username</i>] [--reset[=<i>n</i>]] [--quiet]</dt></dl>
 <h2>Description</h2>
 <dd>This module maintains a count of attempted accesses, can reset count on success, can deny access if too many attempts fail. </dd>
 <p> pam_tally has several limitations, which are solved with pam_tally2. For this reason pam_tally is deprecated and will be removed in a future release. </p>

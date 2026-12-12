@@ -29,7 +29,7 @@ description: "gnutls_x509_trust_list_verify_named_crt – API function"
 <dt>gnutls_verify_output_function func</dt>
 <dd> If non-null will be called on each chain element verification with the output.</dd></dl>
 <h2>DESCRIPTION</h2>
-<p> This function will try to find a certificate that is associated with the provided name &#8211;see <code>gnutls_x509_trust_list_add_named_crt()</code>. If a match is found the certificate is considered valid. In addition to that this function will also check CRLs. The <i>voutput</i> parameter will hold an OR&#8217;ed sequence of <code>gnutls_certificate_status_t</code> flags. </p>
+<p> This function will try to find a certificate that is associated with the provided name --see <code>gnutls_x509_trust_list_add_named_crt()</code>. If a match is found the certificate is considered valid. In addition to that this function will also check CRLs. The <i>voutput</i> parameter will hold an OR&#8217;ed sequence of <code>gnutls_certificate_status_t</code> flags. </p>
 <p> Additionally a certificate verification profile can be specified from the ones in <code>gnutls_certificate_verification_profiles_t</code> by ORing the result of <code>GNUTLS_PROFILE_TO_VFLAGS()</code> to the verification flags.</p>
 <h2>RETURNS</h2>
 <p> On success, <code>GNUTLS_E_SUCCESS</code> (0) is returned, otherwise a negative error value.</p>

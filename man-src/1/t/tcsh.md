@@ -1310,7 +1310,7 @@ nn. If the tty is not in 8 bit mode, other 8 bit characters are printed by conve
 <dd> Invoked by the <code>run-help</code> editor command. The command name for which help is sought is passed as sole argument. For example, if one does</dd>
 <dl>
 <dl>
-<dd> &gt; alias helpcommand &#8216;\!:1 &#8211;help&#8217;</dd></dl>
+<dd> &gt; alias helpcommand &#8216;\!:1 --help&#8217;</dd></dl>
 <p> then the help display of the command itself will be invoked, using the GNU help calling convention. Currently there is no easy way to account for various calling conventions (e.g., the customary Unix `-h&#8217;), except by using a table of many commands.</dl>
 <dt><code>periodic</code></dt>
 <dd> Runs every <code>tperiod</code> minutes. This provides a convenient means for checking on common but infrequent changes such as new mail. For example, if one does</dd>
@@ -1404,7 +1404,7 @@ nn. If the tty is not in 8 bit mode, other 8 bit characters are printed by conve
 <p>&nbsp;&nbsp;3 &#8230; used for both the first byte and second byte of a multi-byte character. </p>
 <p>&nbsp;&nbsp;Example:<br/>
  If set to `001322&#8242;, the first character (means 0x00 of the ASCII code) and second character (means 0x01 of ASCII code) are set to `0&#8242;. Then, it is not used for multi-byte characters. The 3rd character (0x02) is set to &#8216;1&#8217;, indicating that it is used for the first byte of a multi-byte character. The 4th character(0x03) is set &#8216;3&#8217;. It is used for both the first byte and the second byte of a multi-byte character. The 5th and 6th characters (0x04,0x05) are set to &#8216;2&#8217;, indicating that they are used for the second byte of a multi-byte character. </p>
-<p> The GNU fileutils version of ls cannot display multi-byte filenames without the -N ( &#8211;literal ) option. If you are using this version, set the second word of dspmbyte to &quot;ls&quot;. If not, for example, &quot;ls-F -l&quot; cannot display multi-byte filenames. </p>
+<p> The GNU fileutils version of ls cannot display multi-byte filenames without the -N ( --literal ) option. If you are using this version, set the second word of dspmbyte to &quot;ls&quot;. If not, for example, &quot;ls-F -l&quot; cannot display multi-byte filenames. </p>
 <p>&nbsp;&nbsp;Note:<br/>
  This variable can only be used if KANJI and DSPMBYTE has been defined at compile time.</dl>
 <dt><code>dunique </code>(+)</dt>

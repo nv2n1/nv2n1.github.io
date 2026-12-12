@@ -27,7 +27,7 @@ description: "irunner – interactive runner interface"
 <dt><code>--sage</code></dt>
 <dd> SAGE interactive runner.</dd></dl>
 <h2>EXAMPLE</h2>
-<p> irunner.py &#8211;python &#8212; &#8211;help will pass &#8211;help to the python runner. Similarly, irunner.py &#8211;ipython &#8212; &#8211;interact script.ipy</p>
+<p> irunner.py --python &#8212; --help will pass --help to the python runner. Similarly, irunner.py --ipython &#8212; --interact script.ipy</p>
 <h2>SEE ALSO</h2>
 <p> <code><a href="/docs/linux/man/1-ipython/">ipython</a>(1)</code> </p>
 <h2>AUTHOR</h2>

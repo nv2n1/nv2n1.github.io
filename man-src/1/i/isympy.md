@@ -62,7 +62,7 @@ description: "isympy – interactive shell for SymPy"
 <dd> These options will be passed on to <i>ipython (1)</i> shell. Only supported when ipython is being used (standard python shell not supported). </dd>
 <p> Two dashes (&#8211;) are required to separate <i>PYTHONOPTIONS</i> from the other isympy options. </p>
 <p> For example, to run iSymPy without startup banner and colors: </p>
-<p> isympy -q -c ipython &#8212; &#8211;colors=NoColor</p>
+<p> isympy -q -c ipython &#8212; --colors=NoColor</p>
 <dt><code>-h</code>, <code>--help</code></dt>
 <dd> Print help output and exit.</dd>
 <dt><code>-v</code>, <code>--version</code></dt>

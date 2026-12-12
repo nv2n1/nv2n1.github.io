@@ -33,7 +33,7 @@ git -c fsck.extraHeaderEntry=ignore mktag &lt;my-tag-with-headers
 </pre>
 </dd></dl>
 <h2>OPTIONS</h2>
-<p> &#8211;strict</p>
+<p> --strict</p>
 <dl>
 <dd> By default mktag turns on the equivalent of <code><a href="/docs/linux/man/1-git-fsck/">git-fsck</a></code>(1) <code>--strict</code> mode. Use <code>--no-strict</code> to disable it.</dd></dl>
 <h2>TAG FORMAT</h2>

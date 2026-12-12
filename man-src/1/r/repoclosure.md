@@ -36,7 +36,7 @@ description: "repoclosure – display a list of unresolved dependencies for a yu
 <dt><code>-n, --newest</code></dt>
 <dd> Check only the newest packages in the repos.</dd>
 <dt><code>--repofrompath=REPOID,PATH/URL</code></dt>
-<dd> Specify a path or url to a repository (same path as in a baseurl) to add to the repositories for this query. This option can be used multiple times. If you want to view only the pkgs from this repository combine this with &#8211;repoid. The repoid for the repository is specified by REPOID.</dd>
+<dd> Specify a path or url to a repository (same path as in a baseurl) to add to the repositories for this query. This option can be used multiple times. If you want to view only the pkgs from this repository combine this with --repoid. The repoid for the repository is specified by REPOID.</dd>
 <dt><code>-p PKG, --pkg=PKG</code></dt>
 <dd> Check closure for this package only</dd>
 <dt><code>-g GROUP, --group=GROUP</code></dt>

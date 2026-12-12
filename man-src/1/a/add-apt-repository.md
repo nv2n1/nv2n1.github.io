@@ -23,8 +23,8 @@ description: "add-apt-repository – Adds a repository into the /etc/apt/sources
 <dt><code>-r, --remove</code></dt>
 <dd> Remove the specified repository. </dd>
 <p> This first will disable (comment out) the matching line(s), and then any modified file(s) under sources.list.d/ will be removed if they contain only empty and commented lines. </p>
-<p> Note that this performs differently when used with the <i>&#8211;enable-source</i> and/or <i>&#8211;component</i> parameters. Without either of those parameters, this removes the specified repository, including any <code>deb-src</code> line(s), and all components. If <i>&#8211;enable-source</i> is used, this disables <code>only</code> the &#8216;deb-src&#8217; line(s). If <i>&#8211;component</i> is used, this removes <code>only</code> the specified component(s), and only removes the repository if no components remain. </p>
-<p> If both <i>&#8211;enable-source</i> and <i>&#8211;component</i> are used with <i>&#8211;remove</i>, the actions are performed separately: the specified component(s) will be removed from both <code>deb</code> and <code>deb-src</code> lines, and <code>deb-src</code> lines will be disabled.</p>
+<p> Note that this performs differently when used with the <i>--enable-source</i> and/or <i>--component</i> parameters. Without either of those parameters, this removes the specified repository, including any <code>deb-src</code> line(s), and all components. If <i>--enable-source</i> is used, this disables <code>only</code> the &#8216;deb-src&#8217; line(s). If <i>--component</i> is used, this removes <code>only</code> the specified component(s), and only removes the repository if no components remain. </p>
+<p> If both <i>--enable-source</i> and <i>--component</i> are used with <i>--remove</i>, the actions are performed separately: the specified component(s) will be removed from both <code>deb</code> and <code>deb-src</code> lines, and <code>deb-src</code> lines will be disabled.</p>
 <dt><code>-y, --yes</code></dt>
 <dd> Assume yes to all queries.</dd>
 <dt><code>-n, --no-update</code></dt>
@@ -49,24 +49,24 @@ description: "add-apt-repository – Adds a repository into the /etc/apt/sources
 <dt><code>-L, --list</code></dt>
 <dd> List currently configured repositories. </dd>
 <p> This will only list enabled repositories; it will not show disabled repository lines. </p>
-<p> By default, this shows only binary (<i>deb</i>) repositories. If <i>&#8211;enable-source</i> is also used, this will also show source (<i>deb-src</i>) repositories.</p>
+<p> By default, this shows only binary (<i>deb</i>) repositories. If <i>--enable-source</i> is also used, this will also show source (<i>deb-src</i>) repositories.</p>
 <dt><code>-P, --ppa</code></dt>
 <dd> Add an Ubuntu Launchpad Personal Package Archive. </dd>
 <p> Must be in the format <code>ppa:USER/PPA</code>, <code>USER/PPA</code>, or <code>USER</code>. </p>
 <p> The <code>USER</code> parameter should be the Launchpad team or person that owns the PPA. The <code>PPA</code> parameter should be the name of the PPA; if not provided, it defaults to &#8216;ppa&#8217;. </p>
 <p> The GPG public key of the PPA will also be downloaded and added to apt&#8217;s keyring. </p>
-<p> To add a private PPA, you must also use the <i>&#8211;login</i> parameter, and of course you must also be subscribed to the private PPA.</p>
+<p> To add a private PPA, you must also use the <i>--login</i> parameter, and of course you must also be subscribed to the private PPA.</p>
 <dt><code>-C, --cloud</code></dt>
 <dd> Add an Ubuntu Cloud Archive. </dd>
 <p> Must be in the format <code>cloud-archive:CANAME</code>, <code>uca:CANAME</code>, or <code>CANAME</code>. </p>
 <p> The <code>CANAME</code> parameter should be the name of the Cloud Archive. The <code>CANAME</code> parameter may optionally be suffixed with the pocket, as either <code>-updates</code> or <code>-proposed</code>. If not specified, the pocket defaults to <code>-updates</code>.</p>
 <dt><code>-U, --uri</code></dt>
 <dd> Add an archive, specified as a single URI. </dd>
-<p> If the URI provided is detected to be a PPA, this will operate as if the <i>&#8211;ppa</i> parameter was used.</p>
+<p> If the URI provided is detected to be a PPA, this will operate as if the <i>--ppa</i> parameter was used.</p>
 <dt><code>-S, --sourceslist</code></dt>
 <dd> Add an archive, specified as a full source entry line in one-line sources.list format. </dd>
 <p> This must follow the <i>ONE-LINE-STYLE</i> format as described in the <code>sources.list</code> manpage. </p>
-<p> If the URI provided is detected to be a PPA, this will operate as if the <i>&#8211;ppa</i> parameter was used. </p>
+<p> If the URI provided is detected to be a PPA, this will operate as if the <i>--ppa</i> parameter was used. </p>
 </dl>
 <h2>LINE</h2>
 <p> <i>LINE</i> is a deprecated method to specify the repository to add/remove, provided only for backwards compatibility. It can be specified in any of the supported formats: sources.list line, plain uri, ppa shortcut, or cloud-archive shortcut. It can also be specified as one or more valid component(s). The script will attempt to detect which format is provided. </p>

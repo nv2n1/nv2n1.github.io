@@ -43,7 +43,7 @@ description: "xvfb-run – run specified X client or command in a virtual X serv
 <dt><code>TMPDIR</code></dt>
 <dd> specifies the directory in which to place <code>xvfb-run</code>&#8216;s temporary directory for storage of the X authority file; only used if the <code>-f</code> or <code>--auth-file</code> options are not specified.</dd></dl>
 <h2>OUTPUT FILES</h2>
-<p> Unless the <code>-f</code> or <code>--auth-file</code> options are specified, a temporary directory and file within it are created (and deleted) to store the X authority cookies used by the <code>Xvfb</code> server and client(s) run under it. See <code><a href="/docs/linux/man/1-tempfile/">tempfile</a></code>(1). If -f or &#8211;auth-file are used, then the specified X authority file is only written to, not created or deleted (though <code>xauth</code> creates an authority file itself if told to use use that does not already exist). </p>
+<p> Unless the <code>-f</code> or <code>--auth-file</code> options are specified, a temporary directory and file within it are created (and deleted) to store the X authority cookies used by the <code>Xvfb</code> server and client(s) run under it. See <code><a href="/docs/linux/man/1-tempfile/">tempfile</a></code>(1). If -f or --auth-file are used, then the specified X authority file is only written to, not created or deleted (though <code>xauth</code> creates an authority file itself if told to use use that does not already exist). </p>
 <p> An error file with a user-specified name is also created if the <code>-e</code> or <code>--error-file</code> options are specifed; see above.</p>
 <h2>EXIT STATUS</h2>
 <p> <code>xvfb-run</code> uses its exit status as well as output to standard error to communicate diagnostics.</p>

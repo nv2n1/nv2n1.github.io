@@ -20,7 +20,7 @@ description: "diffindex-download – Download utility for Debian Contents files"
 <dt><code> -k </code></dt>
 <dd> Don&#8217;t verify the peer certificate when using https.</dd>
 <dt><code> -c cacert </code></dt>
-<dd> If cacert is a directory: Use cacert as CA certificate path. Otherwise use cacert as CA certificate bundle. See the &#8211;capath and &#8211;cacert options in the <code><a href="/docs/linux/man/1-curl/">curl</a></code>(1) man page.</dd>
+<dd> If cacert is a directory: Use cacert as CA certificate path. Otherwise use cacert as CA certificate bundle. See the --capath and --cacert options in the <code><a href="/docs/linux/man/1-curl/">curl</a></code>(1) man page.</dd>
 <dt><code> -i </code></dt>
 <dd> Don&#8217;t exit with errror if the URL does not exist. This is useful as some archives don&#8217;t provide Contents files.</dd>
 <dt><code> -q </code></dt>

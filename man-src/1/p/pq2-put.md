@@ -44,9 +44,9 @@ description: "pq2-put – Register one or more datasets in a dataset meta-reposi
 <dt><code>--trust</code></dt>
 <dd> Alternative to &#8216;-o T&#8217;.</dd>
 <dt><code>--tree=</code>&lt;<i>default-tree-name</i>&gt;</dt>
-<dd> Set the name of the default tree name to &#8216;default-tree-name&#8217; (option &#8216;T&#8217; or &#8211;trust only); this allows to skip the tree name specification during Process when more TTree (or derivative) objects are available in the files.</dd>
+<dd> Set the name of the default tree name to &#8216;default-tree-name&#8217; (option &#8216;T&#8217; or --trust only); this allows to skip the tree name specification during Process when more TTree (or derivative) objects are available in the files.</dd>
 <dt><code>--staged</code></dt>
-<dd> Assume all files online or staged (option &#8216;T&#8217; or &#8211;trust only).</dd>
+<dd> Assume all files online or staged (option &#8216;T&#8217; or --trust only).</dd>
 <dt><code>-u</code> &lt;<i>serverurl</i>&gt;, <code>--url</code>=&lt;<i>serverurl</i>&gt;</dt>
 <dd> URL of the PROOF master or data server providing the information; for data servers, it must include the directory. Can also be specified via the environment variables PQ2PROOFURL or PQ2DSSRVURL (see ENVIRONMENT VARIABLES).&quot;</dd>
 <dt><code>-t</code> &lt;<i>dir</i>&gt;, <code>--tmpdir</code>=&lt;<i>dir</i>&gt;</dt>

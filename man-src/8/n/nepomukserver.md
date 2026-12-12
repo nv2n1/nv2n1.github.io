@@ -10,7 +10,7 @@ description: "nepomukserver – KDE daemon – The Nepomuk server application."
 <p>nepomukserver &#8211; KDE daemon &#8211; The Nepomuk server application.</p>
 <h2>Synopsis</h2>
 <dl>
-<dt> <code>nepomukserver</code> [&#8211;help] [Generic options] [Qt(TM)-options] [KDE-options]</dt></dl>
+<dt> <code>nepomukserver</code> [--help] [Generic options] [Qt(TM)-options] [KDE-options]</dt></dl>
 <h2>Description</h2>
 <p><code>nepomukserver</code></p>
 <dd>starts the Nepomuk server which manages all Nepomuk services and provides a DBus API. </dd>

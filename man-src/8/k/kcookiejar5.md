@@ -10,7 +10,7 @@ description: "kcookiejar5 – Command line interface to the KDE HTTP cookie daem
 <p>kcookiejar5 &#8211; Command line interface to the KDE HTTP cookie daemon</p>
 <h2>Synopsis</h2>
 <dl>
-<dt> <code>kcookiejar5</code> [-h, &#8211;help] [-v, &#8211;version] [&#8211;shutdown] [&#8211;remove<i>&nbsp;domain</i>] [&#8211;remove-all] [&#8211;reload-config]</dt></dl>
+<dt> <code>kcookiejar5</code> [-h, --help] [-v, --version] [--shutdown] [--remove<i>&nbsp;domain</i>] [--remove-all] [--reload-config]</dt></dl>
 <h2>Description</h2>
 <p><code>kcookiejar5</code></p>
 <dd>is a command line interface to the HTTP cookie store used by KDE, a D-BUS service to store/retrieve/clean cookies.</dd>

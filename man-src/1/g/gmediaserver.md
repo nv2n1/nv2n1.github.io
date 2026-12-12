@@ -24,10 +24,10 @@ description: "GMediaServer – A UPnP compatible media server"
 <dd> Do not scan files for tags.</dd>
 <dt><code>--fs-charset</code>=<i>CHARSET</i></dt>
 <dd> Specify character set used in file names. If the environment variable `G_BROKEN_FILENAMES&#8217; (1) is set, this is if possible identified automaticly from the current locale (usually the environment variable `LC_CTYPE&#8217; affects this). Otherwise UTF-8 is assumed. Use this option to specify character set manually. </dd>
-<p> Run `iconv &#8211;list&#8217; for a list of accepted character encoding names.</p>
+<p> Run `iconv --list&#8217; for a list of accepted character encoding names.</p>
 <dt><code>--device-charset</code>=<i>CHARSET</i></dt>
 <dd> Specify character set used in the data passed to the control point (the player device). If this option is not specified, no translation will occur. </dd>
-<p> Run `iconv &#8211;list&#8217; for a list of accepted character encoding set names.</p>
+<p> Run `iconv --list&#8217; for a list of accepted character encoding set names.</p>
 <dt><code>--log-charset</code>=<i>CHARSET</i></dt>
 <dd> Specify character set used in messages printed to standard out and to the log file (if applicable). If this option is not specified, it is if possible identified automaticly from the current locale.</dd>
 <dt><code>-v</code>, <code>--verbose</code>[=<i>LEVEL</i>]</dt>
@@ -47,26 +47,26 @@ description: "GMediaServer – A UPnP compatible media server"
 <dt><code>--timestamp</code>[=<i>FORMAT</i>]</dt>
 <dd> Prepend timestamp with optional time format.</dd>
 <dt><code>--profile</code>=<i>NAME</i></dt>
-<dd> Specify which profile to use. Profiles control what settings are enabled for a certain control point (the player device). See <code>PROFILES</code> below for a list of valid values for &#8211;profile. The default is &quot;generic&quot;.</dd>
+<dd> Specify which profile to use. Profiles control what settings are enabled for a certain control point (the player device). See <code>PROFILES</code> below for a list of valid values for --profile. The default is &quot;generic&quot;.</dd>
 <dt><code>--expire-time</code>=<i>SECONDS</i></dt>
 <dd> Set UPnP advertisement expire time. This may be necessary for some devices. The default is 100 seconds.</dd>
 <dt><code>--file-types</code>=<i>TYPE</i>[,..]</dt>
-<dd> Specify which types of files are accepted by the control point. The argument is a comma separated list of accepted types. File types are identified by contents and not file name (i.e. the extension). See <code>FILE TYPES</code> below for a list of valid types for &#8211;file-types. The default is &quot;mp3,wma,m3u,pls&quot;.</dd>
+<dd> Specify which types of files are accepted by the control point. The argument is a comma separated list of accepted types. File types are identified by contents and not file name (i.e. the extension). See <code>FILE TYPES</code> below for a list of valid types for --file-types. The default is &quot;mp3,wma,m3u,pls&quot;.</dd>
 <dt><code>--help</code></dt>
 <dd> Display this help and exit.</dd>
 <dt><code>--version</code></dt>
 <dd> Output version information and exit.</dd></dl>
 <h2>PROFILES</h2>
-<p> The following values are valid for &#8211;profile:</p>
+<p> The following values are valid for --profile:</p>
 <dl>
 <dt><code>mp101</code></dt>
-<dd> Netgear MP101. Implies &#8211;file-types=mp3,wma,m3u,pls.</dd>
+<dd> Netgear MP101. Implies --file-types=mp3,wma,m3u,pls.</dd>
 <dt><code>dms1</code></dt>
-<dd> Omnify DMS1. Implies &#8211;expire-time=600 &#8211;file-types=mp3,wma,m3u,pls.</dd>
+<dd> Omnify DMS1. Implies --expire-time=600 --file-types=mp3,wma,m3u,pls.</dd>
 <dt><code>generic</code></dt>
 <dd> All other devices. Implies no custom settings.</dd></dl>
 <h2>FILE TYPES</h2>
-<p> The following types can be specified for &#8211;file-types:</p>
+<p> The following types can be specified for --file-types:</p>
 <dl>
 <dt><code>mp3</code></dt>
 <dd> The regular MP3 files, or to be more specific `MPEG ADTS, layer III, v1&#8242;. At the moment this does also include MP3 files beginning with an ID3 tag.</dd>

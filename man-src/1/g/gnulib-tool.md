@@ -10,22 +10,22 @@ description: "gnulib-tool – program for authors or maintainers which want to i
 
 <p> gnulib-tool &#8211; program for authors or maintainers which want to import modules from gnulib into their packages.</p>
 <h2>SYNOPSIS</h2>
-<p> <code>gnulib-tool</code> &#8211;list </p>
-<p> <code>gnulib-tool</code> &#8211;import [module1 &#8230; moduleN] </p>
-<p> <code>gnulib-tool</code> &#8211;update </p>
-<p> <code>gnulib-tool</code> &#8211;create-testdir &#8211;dir=directory module1 &#8230; moduleN </p>
-<p> <code>gnulib-tool</code> &#8211;create-megatestdir &#8211;dir=directory [module1 &#8230; moduleN] </p>
-<p> <code>gnulib-tool</code> &#8211;test &#8211;dir=directory module1 &#8230; moduleN </p>
-<p> <code>gnulib-tool</code> &#8211;megatest &#8211;dir=directory [module1 &#8230; moduleN] </p>
-<p> <code>gnulib-tool</code> &#8211;extract-description module </p>
-<p> <code>gnulib-tool</code> &#8211;extract-filelist module </p>
-<p> <code>gnulib-tool</code> &#8211;extract-dependencies module </p>
-<p> <code>gnulib-tool</code> &#8211;extract-autoconf-snippet module </p>
-<p> <code>gnulib-tool</code> &#8211;extract-automake-snippet module </p>
-<p> <code>gnulib-tool</code> &#8211;extract-include-directive module </p>
-<p> <code>gnulib-tool</code> &#8211;extract-license module </p>
-<p> <code>gnulib-tool</code> &#8211;extract-maintainer module </p>
-<p> <code>gnulib-tool</code> &#8211;extract-tests-module module </p>
+<p> <code>gnulib-tool</code> --list </p>
+<p> <code>gnulib-tool</code> --import [module1 &#8230; moduleN] </p>
+<p> <code>gnulib-tool</code> --update </p>
+<p> <code>gnulib-tool</code> --create-testdir --dir=directory module1 &#8230; moduleN </p>
+<p> <code>gnulib-tool</code> --create-megatestdir --dir=directory [module1 &#8230; moduleN] </p>
+<p> <code>gnulib-tool</code> --test --dir=directory module1 &#8230; moduleN </p>
+<p> <code>gnulib-tool</code> --megatest --dir=directory [module1 &#8230; moduleN] </p>
+<p> <code>gnulib-tool</code> --extract-description module </p>
+<p> <code>gnulib-tool</code> --extract-filelist module </p>
+<p> <code>gnulib-tool</code> --extract-dependencies module </p>
+<p> <code>gnulib-tool</code> --extract-autoconf-snippet module </p>
+<p> <code>gnulib-tool</code> --extract-automake-snippet module </p>
+<p> <code>gnulib-tool</code> --extract-include-directive module </p>
+<p> <code>gnulib-tool</code> --extract-license module </p>
+<p> <code>gnulib-tool</code> --extract-maintainer module </p>
+<p> <code>gnulib-tool</code> --extract-tests-module module </p>
 <h2>DESCRIPTION</h2>
 <p> The GNU portability library is a macro system and C declarations and definitions for commonly-used API elements and abstracted system behaviors. It can be used to improve portability and other functionality in your programs. </p>
 <h2>OPTIONS</h2>
@@ -66,17 +66,17 @@ description: "gnulib-tool – program for authors or maintainers which want to i
 <p> Options:</p>
 <dl>
 <dt><code>--dir=DIRECTORY</code></dt>
-<dd> specify the target directory. For &#8211;import, this specifies where your configure.ac can be found. Defaults to current directory.</dd>
+<dd> specify the target directory. For --import, this specifies where your configure.ac can be found. Defaults to current directory.</dd>
 <dt><code>--lib=LIBRARY</code></dt>
 <dd> Specify the library name. Defaults to &#8216;libgnu&#8217;.</dd>
 <dt><code>--source-base=DIRECTORY</code></dt>
-<dd> Directory relative &#8211;dir where source code is placed (default &quot;lib&quot;), for &#8211;import.</dd>
+<dd> Directory relative --dir where source code is placed (default &quot;lib&quot;), for --import.</dd>
 <dt><code>--m4-base=DIRECTORY</code></dt>
-<dd> Directory relative &#8211;dir where *.m4 macros are placed (default &quot;m4&quot;), for &#8211;import.</dd>
+<dd> Directory relative --dir where *.m4 macros are placed (default &quot;m4&quot;), for --import.</dd>
 <dt><code>--tests-base=DIRECTORY</code></dt>
-<dd> Directory relative &#8211;dir where unit tests are placed (default &quot;tests&quot;), for &#8211;import.</dd>
+<dd> Directory relative --dir where unit tests are placed (default &quot;tests&quot;), for --import.</dd>
 <dt><code>--aux-dir=DIRECTORY</code></dt>
-<dd> Directory relative &#8211;dir where auxiliary build tools are placed (default &quot;build-aux&quot;).</dd>
+<dd> Directory relative --dir where auxiliary build tools are placed (default &quot;build-aux&quot;).</dd>
 <dt><code>--with-tests</code></dt>
 <dd> Include unit tests for the included modules.</dd>
 <dt><code>--avoid=MODULE</code></dt>
@@ -84,13 +84,13 @@ description: "gnulib-tool – program for authors or maintainers which want to i
 <dt><code>--lgpl</code></dt>
 <dd> Abort if modules aren&#8217;t available under the LGPL. Also modify license template from GPL to LGPL.</dd>
 <dt><code>--libtool</code></dt>
-<dd> Use libtool rules, for &#8211;import.</dd>
+<dd> Use libtool rules, for --import.</dd>
 <dt><code>--macro-prefix=PREFIX</code></dt>
 <dd> Specify the prefix of the macros &#8216;gl_EARLY&#8217; and &#8216;gl_INIT&#8217;. Default is &#8216;gl&#8217;.</dd>
 <dt><code>--no-changelog</code></dt>
 <dd> don&#8217;t update or create ChangeLog files.</dd>
 <dt><code>--dry-run</code></dt>
-<dd> For &#8211;import, only print what would have been done.</dd>
+<dd> For --import, only print what would have been done.</dd>
 <dt><code>-s, --symbolic, --symlink</code></dt>
 <dd> Make symbolic links instead of copying files.</dd></dl>
 <dl>

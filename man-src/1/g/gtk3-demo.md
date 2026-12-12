@@ -11,7 +11,7 @@ description: "gtk3-demo – Demonstrate GTK+ widgets"
 <p> gtk3-demo &#8211; Demonstrate GTK+ widgets </p>
 <h2>SYNOPSIS</h2>
 <dl>
-<dt> <code>gtk3-demo</code> [&#8211;help] [&#8211;list] [&#8211;run&nbsp;<i>EXAMPLE</i>] [&#8211;autoquit]</dt></dl>
+<dt> <code>gtk3-demo</code> [--help] [--list] [--run&nbsp;<i>EXAMPLE</i>] [--autoquit]</dt></dl>
 <h2>DESCRIPTION</h2>
 <p> <code>gtk3-demo</code></p>
 <dd>is a collection of examples. Its purpose is to demonstrate many GTK+ widgets in a form that is useful to application developers. </dd>

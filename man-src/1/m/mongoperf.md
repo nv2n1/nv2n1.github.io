@@ -89,7 +89,7 @@ mongoperf &lt; config
 <dt><code>mongoperf.syncDelay</code></dt>
 <dd> <i>Type:</i> Integer. </dd>
 <p> <i>Default:</i> 0 </p>
-<p> Seconds between disk flushes. <code>mongoperf.syncDelay</code> is similar to <i>&#8211;syncdelay</i> for <code>mongod</code>. </p>
+<p> Seconds between disk flushes. <code>mongoperf.syncDelay</code> is similar to <i>--syncdelay</i> for <code>mongod</code>. </p>
 <p> The <code>syncDelay</code> controls how frequently <code>mongoperf</code> performs an asynchronous disk flush of the memory mapped file used for testing. By default, <code>mongod</code> performs this operation every 60 seconds. Use <code>syncDelay</code> to test basic system performance of this type of operation. </p>
 <p> Only use <code>syncDelay</code> in conjunction with <code>mmf</code> set to <code>true</code>. </p>
 <p> The default value of <code>0</code> disables this.</dl>

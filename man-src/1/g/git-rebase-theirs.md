@@ -14,9 +14,9 @@ description: "git-rebase-theirs – Resolve rebase conflicts and failed cherry-p
 <h2>DESCRIPTION</h2>
 <p> Resolve git rebase conflicts in FILE(s) by favoring &#8216;theirs&#8217; version. </p>
 <p> When using git rebase, conflicts are usually wanted to be resolved by favoring the &lt;working branch&gt; version (the branch being rebased, &#8216;theirs&#8217; side in a rebase), instead of the &lt;upstream&gt; version (the base branch, &#8216;ours&#8217; side) </p>
-<p> But git rebase &#8211;strategy -X theirs is only available from git 1.7.3 For older versions, git-rebase-theirs is the solution. And Despite the name, it&#8217;s also useful for fixing failed cherry-picks. </p>
+<p> But git rebase --strategy -X theirs is only available from git 1.7.3 For older versions, git-rebase-theirs is the solution. And Despite the name, it&#8217;s also useful for fixing failed cherry-picks. </p>
 <p> It works by discarding all lines between &#8216;&lt;&lt;&lt;&lt;&lt;&lt;&lt; &#8216; and &#8216;========&#8217; inclusive, and also the the &#8216;&gt;&gt;&gt;&gt;&gt;&gt; commit&#8217; marker. </p>
-<p> By default it outputs to stdout, but files can be edited in-place using &#8211;in-place, which, unlike sed, creates a backup by default.</p>
+<p> By default it outputs to stdout, but files can be edited in-place using --in-place, which, unlike sed, creates a backup by default.</p>
 <h2>OPTIONS</h2>
 <dl>
 <dt><code>-h</code>,<code>&nbsp;--help</code></dt>

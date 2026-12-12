@@ -9,7 +9,7 @@ description: "pbs_server – start a pbs batch server"
 
 <p>pbs_server &#8211; start a pbs batch server</p>
 <h2>Synopsis</h2>
-<p>pbs_server&nbsp;[-a active] [-c] [-d config_path]&nbsp;[-e] [-f] [-h] [-l port] [-p port] [-t type] [-v] [-A acctfile] [-D] [-H hostname] [-L logfile] [-M mom_port] [-R momRPP_port] [-S scheduler_port] [&#8211;about] [&#8211;ha] [&#8211;help] [&#8211;version]</p>
+<p>pbs_server&nbsp;[-a active] [-c] [-d config_path]&nbsp;[-e] [-f] [-h] [-l port] [-p port] [-t type] [-v] [-A acctfile] [-D] [-H hostname] [-L logfile] [-M mom_port] [-R momRPP_port] [-S scheduler_port] [--about] [--ha] [--help] [--version]</p>
 <h2>Description</h2>
 <p>The <code>pbs_server</code> command starts the operation of a batch server on the local host. Typically, this command will be in a local boot file such as <i>/etc/rc.local .</i> If the batch server is already in execution, <code>pbs_server</code> will exit with an error. To insure that the <code>pbs_server</code> command is not runnable by the general user community, the server will only execute if its real and effective uid is zero. </p>
 <p> The server will record a diagnostic message in a log file for any error occurrence. The log files are maintained in the server_logs directory below the home directory of the server. If the log file cannot be opened, the diagnostic message is written to the system console.</p>
@@ -61,13 +61,13 @@ description: "pbs_server – start a pbs batch server"
 <dd>Specifies the port number on which the the server should query the up/down status of Mom. See the -R option for <a href="/docs/linux/man/8-pbs_mom/">pbs_mom</a>(8).</dd>
 <dt>-S scheduler_port</dt>
 <dd>Specifies the port number to which the server should connect when contacting the Scheduler. By default pbs_server looks for the scheduler on the loopback address at port 15004. The -S option changes the default to the value given in the option argument. The option argument, is of the same syntax as under the -M option.</dd>
-<dt>&#8211;about</dt>
+<dt>--about</dt>
 <dd>Shows information about </i><code>pbs_server.</code></dd>
-<dt>&#8211;ha</dt>
+<dt>--ha</dt>
 <dd>Enables high availability mode.</dd>
-<dt>&#8211;help</dt>
+<dt>--help</dt>
 <dd>Prints help information.</dd>
-<dt>&#8211;version</dt>
+<dt>--version</dt>
 <dd>Shows version and commit information.</dd></dl>
 <p> </p>
 <h2>Files</h2>

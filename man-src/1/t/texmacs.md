@@ -20,7 +20,7 @@ description: "GNU TeXmacs – a WYSIWYG mathematical text editor"
 <dt><code>-b [file]</code>, <code>--initialize-buffer [file]</code></dt>
 <dd> Uses [file] as a guile/scheme initialization file for TeXmacs buffers.</dd>
 <dt><code>-c [in] [out]</code>, <code>--convert [in] [out]</code></dt>
-<dd> Convert input file [in] into output file [out]. The file formats are determined automatically from the suffixes and as a function of the contents of [in]. The argument list may contain several conversion instructions and you will usually want to use this option in combination with &#8211;quit.</dd>
+<dd> Convert input file [in] into output file [out]. The file formats are determined automatically from the suffixes and as a function of the contents of [in]. The argument list may contain several conversion instructions and you will usually want to use this option in combination with --quit.</dd>
 <dt><code>-d</code>, <code>--debug</code></dt>
 <dd> Display most important debugging information.</dd>
 <dt><code>--debug-events</code></dt>
@@ -32,13 +32,13 @@ description: "GNU TeXmacs – a WYSIWYG mathematical text editor"
 <dt><code>--delete-cache</code></dt>
 <dd> This option deletes all files in the TeXmacs cache. TeXmacs uses several caches for speeding up font, file, directory and style file loading. However, these optimizations may be incorrect when the user manually changes files in the TeXmacs distribution or when new fonts are added. This is rarely the case for normal users, but sometimes necessary for TeXmacs developers.</dd>
 <dt><code>--delete-doc-cache</code></dt>
-<dd> This option is similar to &#8211;delete-cache, but only deletes the cache for accelerated help file loading.</dd>
+<dd> This option is similar to --delete-cache, but only deletes the cache for accelerated help file loading.</dd>
 <dt><code>--delete-file-cache</code></dt>
-<dd> This option is similar to &#8211;delete-cache, but only deletes the cache for accelerated file loading.</dd>
+<dd> This option is similar to --delete-cache, but only deletes the cache for accelerated file loading.</dd>
 <dt><code>--delete-font-cache</code></dt>
-<dd> This option is similar to &#8211;delete-cache, but only deletes the cache for accelerated font loading.</dd>
+<dd> This option is similar to --delete-cache, but only deletes the cache for accelerated font loading.</dd>
 <dt><code>--delete-style-cache</code></dt>
-<dd> This option is similar to &#8211;delete-cache, but only deletes the cache for accelerated style file loading.</dd>
+<dd> This option is similar to --delete-cache, but only deletes the cache for accelerated style file loading.</dd>
 <dt><code>-fn [font]</code>, <code>--font [font]</code></dt>
 <dd> Sets the default TeX fonts for menus and so to [font]. The [font] is of the form [name], [name][size] or [name][size]@[dpi]. For instance, ecss11@400 would give a sans serif font at 400 dpi. By default, the [size] is 11 and the [dpi] 300.</dd>
 <dt><code>-g [geom]</code>, <code>--geometry [geom]</code></dt>

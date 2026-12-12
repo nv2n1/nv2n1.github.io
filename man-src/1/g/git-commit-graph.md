@@ -16,7 +16,7 @@ git commit - graph verify[--object - dir&lt;dir&gt;][--shallow][--[no - ] progre
 <h2>DESCRIPTION</h2>
 <p> Manage the serialized commit-graph file.</p>
 <h2>OPTIONS</h2>
-<p> &#8211;object-dir</p>
+<p> --object-dir</p>
 <dl>
 <dd> Use given directory for the location of packfiles and commit-graph file. This parameter exists to specify the location of an alternate that only has the objects directory, not a full <code>.git</code> directory. The commit-graph file is expected to be in the <code>&lt;dir&gt;/info</code> directory and the packfiles are expected to be in <code>&lt;dir&gt;/pack</code>. If the directory could not be made into an absolute path, or does not match any known object directory, <code>git commit-graph &#8230;</code> will exit with non-zero status.</dd></dl>
 <p> &#8211;[no-]progress</p>

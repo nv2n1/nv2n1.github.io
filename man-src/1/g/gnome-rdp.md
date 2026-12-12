@@ -16,11 +16,11 @@ description: "gnome-rdp – Remote Desktop Client for the GNOME Desktop"
 <p> <code>Gnome-RDP</code> is a front-end to rdesktop, tightvnc and ssh. Supported protocols: RDP, VNC and SSH. The above-mentioned applications are required for running. Gnome-RDP can be run with Mono runtime. </p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-m</code><i> &#8211;start-hidden</i></dt>
+<dt><code>-m</code><i> --start-hidden</i></dt>
 <dd> Start minimized to tray.</dd>
-<dt><code>-v</code><i> &#8211;version</i></dt>
+<dt><code>-v</code><i> --version</i></dt>
 <dd> Displays the version of the program.</dd>
-<dt><code>-h</code><i> &#8211;help</i></dt>
+<dt><code>-h</code><i> --help</i></dt>
 <dd> Displays the help screen of program.</dd></dl>
 <h2>FILES</h2>
 <p> <i>~/.gnome-rdp.db</i> </p>

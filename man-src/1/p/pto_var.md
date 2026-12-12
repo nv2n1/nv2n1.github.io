@@ -10,7 +10,7 @@ description: "pto_var – change image variables inside Hugin .pto project files
 
 <p> pto_var &#8211; change image variables inside Hugin .pto project files </p>
 <h2>SYNOPSIS</h2>
-<p> <code>pto_var</code> [options] &#8211;opt|&#8211;link|&#8211;unlink|&#8211;set &quot;image variables list input.pto</p>
+<p> <code>pto_var</code> [options] --opt|&#8211;link|&#8211;unlink|&#8211;set &quot;image variables list input.pto</p>
 <h2>DESCRIPTION</h2>
 <p> <code>pto_var</code> is a command line tool, suitable for inclusion in shell scripts, and allows the change of image variables inside a Hugin .pto project file. Optimisation variables can be set, altered, linked and unlinked, The following image variables are allowed: </p>
 <pre>
@@ -57,8 +57,8 @@ description: "pto_var – change image variables inside Hugin .pto project files
 </dd><dt><code>--unlink varlist</code></dt>
 <dd>
    Examples:<br/>
-   &#8211;unlink v5        Unlink hfov for image 5<br/>
-   &#8211;unlink a2,b2,c2  Unlink distortions parameters for image 2</dd>
+   --unlink v5        Unlink hfov for image 5<br/>
+   --unlink a2,b2,c2  Unlink distortions parameters for image 2</dd>
 <dt><code>--set varlist</code></dt>
 <dd>
 <pre><code>

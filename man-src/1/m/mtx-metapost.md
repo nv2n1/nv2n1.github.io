@@ -20,7 +20,7 @@ description: "mtx-metapost – MetaPost to PDF processor"
 <dt><code>--metafun</code></dt>
 <dd> use metafun instead of plain</dd>
 <dt><code>--latex</code></dt>
-<dd> force &#8211;tex=latex</dd>
+<dd> force --tex=latex</dd>
 <dt><code>--texexec</code></dt>
 <dd> force texexec usage (mkii)</dd>
 <dt><code>--split</code></dt>

@@ -39,12 +39,12 @@ $ git checkout &lt;branch&gt;
 </pre>
 </dd></dl>
 <p> that is to say, the branch is not reset/created unless &quot;git checkout&quot; is successful.</dl>
-<p> <i>git checkout</i> &#8211;detach [&lt;branch&gt;], <i>git checkout</i> [&#8211;detach] &lt;commit&gt;</p>
+<p> <i>git checkout</i> --detach [&lt;branch&gt;], <i>git checkout</i> [--detach] &lt;commit&gt;</p>
 <dl>
 <dd> Prepare to work on top of <code>&lt;commit&gt;</code>, by detaching <code>HEAD</code> at it (see &quot;DETACHED HEAD&quot; section), and updating the index and the files in the working tree. Local modifications to the files in the working tree are kept, so that the resulting working tree will be the state recorded in the commit plus the local modifications. </dd>
 <p> When the <code>&lt;commit&gt;</code> argument is a branch name, the <code>--detach</code> option can be used to detach <code>HEAD</code> at the tip of the branch (<code>git checkout &lt;branch&gt;</code> would check out that branch without detaching <code>HEAD</code>). </p>
 <p> Omitting <code>&lt;branch&gt;</code> detaches <code>HEAD</code> at the tip of the current branch.</dl>
-<p> <i>git checkout</i> [-f|&#8211;ours|&#8211;theirs|-m|&#8211;conflict=&lt;style&gt;] [&lt;tree-ish&gt;] [&#8211;] &lt;pathspec&gt;&#8230;, <i>git checkout</i> [-f|&#8211;ours|&#8211;theirs|-m|&#8211;conflict=&lt;style&gt;] [&lt;tree-ish&gt;] &#8211;pathspec-from-file=&lt;file&gt; [&#8211;pathspec-file-nul]</p>
+<p> <i>git checkout</i> [-f|&#8211;ours|&#8211;theirs|-m|&#8211;conflict=&lt;style&gt;] [&lt;tree-ish&gt;] [&#8211;] &lt;pathspec&gt;&#8230;, <i>git checkout</i> [-f|&#8211;ours|&#8211;theirs|-m|&#8211;conflict=&lt;style&gt;] [&lt;tree-ish&gt;] --pathspec-from-file=&lt;file&gt; [--pathspec-file-nul]</p>
 <dl>
 <dd> Overwrite the contents of the files that match the pathspec. When the <code>&lt;tree-ish&gt;</code> (most often a commit) is not given, overwrite working tree with the contents in the index. When the <code>&lt;tree-ish&gt;</code> is given, overwrite both the index and the working tree with the contents at the <code>&lt;tree-ish&gt;</code>. </dd>
 <p> The index may contain unmerged entries because of a previous failed merge. By default, if you try to check out such an entry from the index, the checkout operation will fail and nothing will be checked out. Using <code>-f</code> will ignore these unmerged entries. The contents from a specific side of the merge can be checked out of the index by using <code>--ours</code> or <code>--theirs</code>. With <code>-m</code>, changes made to the working tree file can be discarded to re-create the original conflicted merge result.</dl>
@@ -52,17 +52,17 @@ $ git checkout &lt;branch&gt;
 <dl>
 <dd> This is similar to the previous mode, but lets you use the interactive interface to show the &quot;diff&quot; output and choose which hunks to use in the result. See below for the description of <code>--patch</code> option.</dd></dl>
 <h2>OPTIONS</h2>
-<p> -q, &#8211;quiet</p>
+<p> -q, --quiet</p>
 <dl>
 <dd> Quiet, suppress feedback messages.</dd></dl>
-<p> &#8211;progress, &#8211;no-progress</p>
+<p> --progress, --no-progress</p>
 <dl>
 <dd> Progress status is reported on the standard error stream by default when it is attached to a terminal, unless <code>--quiet</code> is specified. This flag enables progress reporting even if not attached to a terminal, regardless of <code>--quiet</code>.</dd></dl>
-<p> -f, &#8211;force</p>
+<p> -f, --force</p>
 <dl>
 <dd> When switching branches, proceed even if the index or the working tree differs from <code>HEAD</code>, and even if there are untracked files in the way. This is used to throw away local changes and any untracked files or directories that are in the way. </dd>
 <p> When checking out paths from the index, do not fail upon unmerged entries; instead, unmerged entries are ignored.</dl>
-<p> &#8211;ours, &#8211;theirs</p>
+<p> --ours, --theirs</p>
 <dl>
 <dd> When checking out paths from the index, check out stage #2 (<i>ours</i>) or #3 (<i>theirs</i>) for unmerged paths. </dd>
 <p> Note that during <code>git rebase</code> and <code>git pull --rebase</code>, <i>ours</i> and <i>theirs</i> may appear swapped; <code>--ours</code> gives the version from the branch the changes are rebased onto, while <code>--theirs</code> gives the version from the branch that holds your work that is being rebased. </p>
@@ -73,14 +73,14 @@ $ git checkout &lt;branch&gt;
 <p> -B &lt;new_branch&gt;</p>
 <dl>
 <dd> Creates the branch <code>&lt;new_branch&gt;</code> and start it at <code>&lt;start_point&gt;</code>; if it already exists, then reset it to <code>&lt;start_point&gt;</code>. This is equivalent to running &quot;git branch&quot; with &quot;-f&quot;; see <code><a href="/docs/linux/man/1-git-branch/">git-branch</a></code>(1) for details.</dd></dl>
-<p> -t, &#8211;track</p>
+<p> -t, --track</p>
 <dl>
 <dd> When creating a new branch, set up &quot;upstream&quot; configuration. See &quot;&#8211;track&quot; in <code><a href="/docs/linux/man/1-git-branch/">git-branch</a></code>(1) for details. </dd>
 <p> If no <code>-b</code> option is given, the name of the new branch will be derived from the remote-tracking branch, by looking at the local part of the refspec configured for the corresponding remote, and then stripping the initial part up to the &quot;*&quot;. This would tell us to use <code>hack</code> as the local branch when branching off of <code>origin/hack</code> (or <code>remotes/origin/hack</code>, or even <code>refs/remotes/origin/hack</code>). If the given name has no slash, or the above guessing results in an empty name, the guessing is aborted. You can explicitly give a name with <code>-b</code> in such a case.</dl>
-<p> &#8211;no-track</p>
+<p> --no-track</p>
 <dl>
 <dd> Do not set up &quot;upstream&quot; configuration, even if the <code>branch.autoSetupMerge</code> configuration variable is true.</dd></dl>
-<p> &#8211;guess, &#8211;no-guess</p>
+<p> --guess, --no-guess</p>
 <dl>
 <dd> If <code>&lt;branch&gt;</code> is not found but there does exist a tracking branch in exactly one remote (call it <code>&lt;remote&gt;</code>) with a matching name, treat as equivalent to </dd>
 <dl>
@@ -95,48 +95,48 @@ $ git checkout -b &lt;branch&gt; --track &lt;remote&gt;/&lt;branch&gt;
 <p> -l</p>
 <dl>
 <dd> Create the new branch&#8217;s reflog; see <code><a href="/docs/linux/man/1-git-branch/">git-branch</a></code>(1) for details.</dd></dl>
-<p> -d, &#8211;detach</p>
+<p> -d, --detach</p>
 <dl>
 <dd> Rather than checking out a branch to work on it, check out a commit for inspection and discardable experiments. This is the default behavior of <code>git checkout &lt;commit&gt;</code> when <code>&lt;commit&gt;</code> is not a branch name. See the &quot;DETACHED HEAD&quot; section below for details.</dd></dl>
-<p> &#8211;orphan &lt;new_branch&gt;</p>
+<p> --orphan &lt;new_branch&gt;</p>
 <dl>
 <dd> Create a new <i>orphan</i> branch, named <code>&lt;new_branch&gt;</code>, started from <code>&lt;start_point&gt;</code> and switch to it. The first commit made on this new branch will have no parents and it will be the root of a new history totally disconnected from all the other branches and commits. </dd>
 <p> The index and the working tree are adjusted as if you had previously run <code>git checkout &lt;start_point&gt;</code>. This allows you to start a new history that records a set of paths similar to <code>&lt;start_point&gt;</code> by easily running <code>git commit -a</code> to make the root commit. </p>
 <p> This can be useful when you want to publish the tree from a commit without exposing its full history. You might want to do this to publish an open source branch of a project whose current tree is &quot;clean&quot;, but whose full history contains proprietary or otherwise encumbered bits of code. </p>
 <p> If you want to start a disconnected history that records a set of paths that is totally different from the one of <code>&lt;start_point&gt;</code>, then you should clear the index and the working tree right after creating the orphan branch by running <code>git rm -rf .</code> from the top level of the working tree. Afterwards you will be ready to prepare your new files, repopulating the working tree, by copying them from elsewhere, extracting a tarball, etc.</dl>
-<p> &#8211;ignore-skip-worktree-bits</p>
+<p> --ignore-skip-worktree-bits</p>
 <dl>
 <dd> In sparse checkout mode, <code>git checkout &#8212; &lt;paths&gt;</code> would update only entries matched by <code>&lt;paths&gt;</code> and sparse patterns in <code>$GIT_DIR/info/sparse-checkout</code>. This option ignores the sparse patterns and adds back any files in <code>&lt;paths&gt;</code>.</dd></dl>
-<p> -m, &#8211;merge</p>
+<p> -m, --merge</p>
 <dl>
 <dd> When switching branches, if you have local modifications to one or more files that are different between the current branch and the branch to which you are switching, the command refuses to switch branches in order to preserve your modifications in context. However, with this option, a three-way merge between the current branch, your working tree contents, and the new branch is done, and you will be on the new branch. </dd>
 <p> When a merge conflict happens, the index entries for conflicting paths are left unmerged, and you need to resolve the conflicts and mark the resolved paths with <code>git add</code> (or <code>git rm</code> if the merge should result in deletion of the path). </p>
 <p> When checking out paths from the index, this option lets you recreate the conflicted merge in the specified paths. </p>
 <p> When switching branches with <code>--merge</code>, staged changes may be lost.</dl>
-<p> &#8211;conflict=&lt;style&gt;</p>
+<p> --conflict=&lt;style&gt;</p>
 <dl>
 <dd> The same as <code>--merge</code> option above, but changes the way the conflicting hunks are presented, overriding the <code>merge.conflictStyle</code> configuration variable. Possible values are &quot;merge&quot; (default) and &quot;diff3&quot; (in addition to what is shown by &quot;merge&quot; style, shows the original contents).</dd></dl>
-<p> -p, &#8211;patch</p>
+<p> -p, --patch</p>
 <dl>
 <dd> Interactively select hunks in the difference between the <code>&lt;tree-ish&gt;</code> (or the index, if unspecified) and the working tree. The chosen hunks are then applied in reverse to the working tree (and if a <code>&lt;tree-ish&gt;</code> was specified, the index). </dd>
 <p> This means that you can use <code>git checkout -p</code> to selectively discard edits from your current working tree. See the &#8220;Interactive Mode&#8221; section of <code><a href="/docs/linux/man/1-git-add/">git-add</a></code>(1) to learn how to operate the <code>--patch</code> mode. </p>
 <p> Note that this option uses the no overlay mode by default (see also <code>--overlay</code>), and currently doesn&#8217;t support overlay mode.</dl>
-<p> &#8211;ignore-other-worktrees</p>
+<p> --ignore-other-worktrees</p>
 <dl>
 <dd> <code>git checkout</code> refuses when the wanted ref is already checked out by another worktree. This option makes it check the ref out anyway. In other words, the ref can be held by more than one worktree.</dd></dl>
-<p> &#8211;overwrite-ignore, &#8211;no-overwrite-ignore</p>
+<p> --overwrite-ignore, --no-overwrite-ignore</p>
 <dl>
 <dd> Silently overwrite ignored files when switching branches. This is the default behavior. Use <code>--no-overwrite-ignore</code> to abort the operation when the new branch contains ignored files.</dd></dl>
-<p> &#8211;recurse-submodules, &#8211;no-recurse-submodules</p>
+<p> --recurse-submodules, --no-recurse-submodules</p>
 <dl>
 <dd> Using <code>--recurse-submodules</code> will update the content of all active submodules according to the commit recorded in the superproject. If local modifications in a submodule would be overwritten the checkout will fail unless <code>-f</code> is used. If nothing (or <code>--no-recurse-submodules</code>) is used, submodules working trees will not be updated. Just like <code><a href="/docs/linux/man/1-git-submodule/">git-submodule</a></code>(1), this will detach <code>HEAD</code> of the submodule.</dd></dl>
-<p> &#8211;overlay, &#8211;no-overlay</p>
+<p> --overlay, --no-overlay</p>
 <dl>
 <dd> In the default overlay mode, <code>git checkout</code> never removes files from the index or the working tree. When specifying <code>--no-overlay</code>, files that appear in the index and working tree, but not in <code>&lt;tree-ish&gt;</code> are removed, to make them match <code>&lt;tree-ish&gt;</code> exactly.</dd></dl>
-<p> &#8211;pathspec-from-file=&lt;file&gt;</p>
+<p> --pathspec-from-file=&lt;file&gt;</p>
 <dl>
 <dd> Pathspec is passed in <code>&lt;file&gt;</code> instead of commandline args. If <code>&lt;file&gt;</code> is exactly <code>--</code> then standard input is used. Pathspec elements are separated by LF or CR/LF. Pathspec elements can be quoted as explained for the configuration variable <code>core.quotePath</code> (see <code><a href="/docs/linux/man/1-git-config/">git-config</a></code>(1)). See also <code>--pathspec-file-nul</code> and global <code>--literal-pathspecs</code>.</dd></dl>
-<p> &#8211;pathspec-file-nul</p>
+<p> --pathspec-file-nul</p>
 <dl>
 <dd> Only meaningful with <code>--pathspec-from-file</code>. Pathspec elements are separated with NUL character and all other characters are taken literally (including newlines and quotes).</dd></dl>
 <p> &lt;branch&gt;</p>

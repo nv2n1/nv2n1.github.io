@@ -56,7 +56,7 @@ SP-600C/620C fi-5015C
 <p> swdespeck X</p>
 <dl>
 <dd>Requests the driver to find and remove dots of X diameter or smaller from the image, and fill the space with the average surrounding color.</dd></dl>
-<p> Use <i>&#8216;scanimage &#8211;help&#8217;</i> to get a list, but be aware that some options may be settable only when another option has been set, and that advanced options may be hidden by some frontend programs.</p>
+<p> Use <i>&#8216;scanimage --help&#8217;</i> to get a list, but be aware that some options may be settable only when another option has been set, and that advanced options may be hidden by some frontend programs.</p>
 <h2>Configuration File</h2>
 <p>The configuration file <i>fujitsu.conf</i> is used to tell the backend how to look for scanners, and provide options controlling the operation of the backend. This file is read each time the frontend asks the backend for a list of scanners, generally only when the frontend starts. If the configuration file is missing, the backend will be unable to locate any scanners. </p>
 <p> Scanners can be specified in the configuration file in 4 ways: </p>

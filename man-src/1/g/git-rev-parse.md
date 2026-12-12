@@ -18,40 +18,40 @@ description: "git-rev-parse – Pick out and massage parameters"
 <h2>OPTIONS</h2>
 <h3>Operation Modes</h3>
 <p> Each of these options must appear first on the command line. </p>
-<p> &#8211;parseopt</p>
+<p> --parseopt</p>
 <dl>
 <dd> Use <i>git rev-parse</i> in option parsing mode (see PARSEOPT section below).</dd></dl>
-<p> &#8211;sq-quote</p>
+<p> --sq-quote</p>
 <dl>
 <dd> Use <i>git rev-parse</i> in shell quoting mode (see SQ-QUOTE section below). In contrast to the <code>--sq</code> option below, this mode does only quoting. Nothing else is done to command input.</dd></dl>
-<h3>Options for &#8211;parseopt</h3>
-<p> &#8211;keep-dashdash</p>
+<h3>Options for --parseopt</h3>
+<p> --keep-dashdash</p>
 <dl>
 <dd> Only meaningful in <code>--parseopt</code> mode. Tells the option parser to echo out the first <code>&#8212;</code> met instead of skipping it.</dd></dl>
-<p> &#8211;stop-at-non-option</p>
+<p> --stop-at-non-option</p>
 <dl>
 <dd> Only meaningful in <code>--parseopt</code> mode. Lets the option parser stop at the first non-option argument. This can be used to parse sub-commands that take options themselves.</dd></dl>
-<p> &#8211;stuck-long</p>
+<p> --stuck-long</p>
 <dl>
 <dd> Only meaningful in <code>--parseopt</code> mode. Output the options in their long form if available, and with their arguments stuck.</dd></dl>
 <h3>Options for Filtering</h3>
-<p> &#8211;revs-only</p>
+<p> --revs-only</p>
 <dl>
 <dd> Do not output flags and parameters not meant for <i>git rev-list</i> command.</dd></dl>
-<p> &#8211;no-revs</p>
+<p> --no-revs</p>
 <dl>
 <dd> Do not output flags and parameters meant for <i>git rev-list</i> command.</dd></dl>
-<p> &#8211;flags</p>
+<p> --flags</p>
 <dl>
 <dd> Do not output non-flag parameters.</dd></dl>
-<p> &#8211;no-flags</p>
+<p> --no-flags</p>
 <dl>
 <dd> Do not output flag parameters.</dd></dl>
 <h3>Options for Output</h3>
-<p> &#8211;default &lt;arg&gt;</p>
+<p> --default &lt;arg&gt;</p>
 <dl>
 <dd> If there is no parameter given by the user, use <code>&lt;arg&gt;</code> instead.</dd></dl>
-<p> &#8211;prefix &lt;arg&gt;</p>
+<p> --prefix &lt;arg&gt;</p>
 <dl>
 <dd> Behave as if <i>git rev-parse</i> was invoked from the <code>&lt;arg&gt;</code> subdirectory of the working tree. Any relative filenames are resolved as if they are prefixed by <code>&lt;arg&gt;</code> and will be printed in that form. </dd>
 <p> This can be used to convert arguments to a command run in a subdirectory so that they can still be used after moving to the top-level of the repository. For example: </p>
@@ -65,113 +65,113 @@ prefix = $(git rev - parse-- show - prefix)
 </code></pre>
 </dd></dl>
 </dl>
-<p> &#8211;verify</p>
+<p> --verify</p>
 <dl>
 <dd> Verify that exactly one parameter is provided, and that it can be turned into a raw 20-byte SHA-1 that can be used to access the object database. If so, emit it to the standard output; otherwise, error out. </dd>
 <p> If you want to make sure that the output actually names an object in your object database and/or can be used as a specific type of object you require, you can add the <code>^{type}</code> peeling operator to the parameter. For example, <code>git rev-parse &quot;$VAR^{commit}&quot;</code> will make sure <code>$VAR</code> names an existing object that is a commit-ish (i.e. a commit, or an annotated tag that points at a commit). To make sure that <code>$VAR</code> names an existing object of any type, <code>git rev-parse &quot;$VAR^{object}&quot;</code> can be used. </p>
 <p> Note that if you are verifying a name from an untrusted source, it is wise to use <code>--end-of-options</code> so that the name argument is not mistaken for another option.</dl>
-<p> -q, &#8211;quiet</p>
+<p> -q, --quiet</p>
 <dl>
 <dd> Only meaningful in <code>--verify</code> mode. Do not output an error message if the first argument is not a valid object name; instead exit with non-zero status silently. SHA-1s for valid object names are printed to stdout on success.</dd></dl>
-<p> &#8211;sq</p>
+<p> --sq</p>
 <dl>
 <dd> Usually the output is made one line per flag and parameter. This option makes output a single line, properly quoted for consumption by shell. Useful when you expect your parameter to contain whitespaces and newlines (e.g. when using pickaxe <code>-S</code> with <i>git diff-*</i>). In contrast to the <code>--sq-quote</code> option, the command input is still interpreted as usual.</dd></dl>
-<p> &#8211;short[=length]</p>
+<p> --short[=length]</p>
 <dl>
 <dd> Same as <code>--verify</code> but shortens the object name to a unique prefix with at least <code>length</code> characters. The minimum length is 4, the default is the effective value of the <code>core.abbrev</code> configuration variable (see <code><a href="/docs/linux/man/1-git-config/">git-config</a></code>(1)).</dd></dl>
-<p> &#8211;not</p>
+<p> --not</p>
 <dl>
 <dd> When showing object names, prefix them with <i>^</i> and strip <i>^</i> prefix from the object names that already have one.</dd></dl>
-<p> &#8211;abbrev-ref[=(strict|loose)]</p>
+<p> --abbrev-ref[=(strict|loose)]</p>
 <dl>
 <dd> A non-ambiguous short name of the objects name. The option core.warnAmbiguousRefs is used to select the strict abbreviation mode.</dd></dl>
-<p> &#8211;symbolic</p>
+<p> --symbolic</p>
 <dl>
 <dd> Usually the object names are output in SHA-1 form (with possible <i>^</i> prefix); this option makes them output in a form as close to the original input as possible.</dd></dl>
-<p> &#8211;symbolic-full-name</p>
+<p> --symbolic-full-name</p>
 <dl>
-<dd> This is similar to &#8211;symbolic, but it omits input that are not refs (i.e. branch or tag names; or more explicitly disambiguating &quot;heads/master&quot; form, when you want to name the &quot;master&quot; branch when there is an unfortunately named tag &quot;master&quot;), and show them as full refnames (e.g. &quot;refs/heads/master&quot;).</dd></dl>
+<dd> This is similar to --symbolic, but it omits input that are not refs (i.e. branch or tag names; or more explicitly disambiguating &quot;heads/master&quot; form, when you want to name the &quot;master&quot; branch when there is an unfortunately named tag &quot;master&quot;), and show them as full refnames (e.g. &quot;refs/heads/master&quot;).</dd></dl>
 <h3>Options for Objects</h3>
-<p> &#8211;all</p>
+<p> --all</p>
 <dl>
 <dd> Show all refs found in <code>refs/</code>.</dd></dl>
-<p> &#8211;branches[=pattern], &#8211;tags[=pattern], &#8211;remotes[=pattern]</p>
+<p> --branches[=pattern], --tags[=pattern], --remotes[=pattern]</p>
 <dl>
 <dd> Show all branches, tags, or remote-tracking branches, respectively (i.e., refs found in <code>refs/heads</code>, <code>refs/tags</code>, or <code>refs/remotes</code>, respectively). </dd>
 <p> If a <code>pattern</code> is given, only refs matching the given shell glob are shown. If the pattern does not contain a globbing character (<code>?</code>, <code>*</code>, or <code>[</code>), it is turned into a prefix match by appending <code>/*</code>.</dl>
-<p> &#8211;glob=pattern</p>
+<p> --glob=pattern</p>
 <dl>
 <dd> Show all refs matching the shell glob pattern <code>pattern</code>. If the pattern does not start with <code>refs/</code>, this is automatically prepended. If the pattern does not contain a globbing character (<code>?</code>, <code>*</code>, or <code>[</code>), it is turned into a prefix match by appending <code>/*</code>.</dd></dl>
-<p> &#8211;exclude=&lt;glob-pattern&gt;</p>
+<p> --exclude=&lt;glob-pattern&gt;</p>
 <dl>
 <dd> Do not include refs matching <i>&lt;glob-pattern&gt;</i> that the next <code>--all</code>, <code>--branches</code>, <code>--tags</code>, <code>--remotes</code>, or <code>--glob</code> would otherwise consider. Repetitions of this option accumulate exclusion patterns up to the next <code>--all</code>, <code>--branches</code>, <code>--tags</code>, <code>--remotes</code>, or <code>--glob</code> option (other options or arguments do not clear accumulated patterns). </dd>
 <p> The patterns given should not begin with <code>refs/heads</code>, <code>refs/tags</code>, or <code>refs/remotes</code> when applied to <code>--branches</code>, <code>--tags</code>, or <code>--remotes</code>, respectively, and they must begin with <code>refs/</code> when applied to <code>--glob</code> or <code>--all</code>. If a trailing <i>/*</i> is intended, it must be given explicitly.</dl>
-<p> &#8211;disambiguate=&lt;prefix&gt;</p>
+<p> --disambiguate=&lt;prefix&gt;</p>
 <dl>
 <dd> Show every object whose name begins with the given prefix. The &lt;prefix&gt; must be at least 4 hexadecimal digits long to avoid listing each and every object in the repository by mistake.</dd></dl>
 <h3>Options for Files</h3>
-<p> &#8211;local-env-vars</p>
+<p> --local-env-vars</p>
 <dl>
 <dd> List the GIT_* environment variables that are local to the repository (e.g. GIT_DIR or GIT_WORK_TREE, but not GIT_EDITOR). Only the names of the variables are listed, not their value, even if they are set.</dd></dl>
-<p> &#8211;path-format=(absolute|relative)</p>
+<p> --path-format=(absolute|relative)</p>
 <dl>
 <dd> Controls the behavior of certain other options. If specified as absolute, the paths printed by those options will be absolute and canonical. If specified as relative, the paths will be relative to the current working directory if that is possible. The default is option specific. </dd>
 <p> This option may be specified multiple times and affects only the arguments that follow it on the command line, either to the end of the command line or the next instance of this option.</dl>
 <p> The following options are modified by <code>--path-format</code>: </p>
-<p> &#8211;git-dir</p>
+<p> --git-dir</p>
 <dl>
 <dd> Show <code>$GIT_DIR</code> if defined. Otherwise show the path to the .git directory. The path shown, when relative, is relative to the current working directory. </dd>
 <p> If <code>$GIT_DIR</code> is not defined and the current directory is not detected to lie in a Git repository or work tree print a message to stderr and exit with nonzero status.</dl>
-<p> &#8211;git-common-dir</p>
+<p> --git-common-dir</p>
 <dl>
 <dd> Show <code>$GIT_COMMON_DIR</code> if defined, else <code>$GIT_DIR</code>.</dd></dl>
-<p> &#8211;resolve-git-dir &lt;path&gt;</p>
+<p> --resolve-git-dir &lt;path&gt;</p>
 <dl>
 <dd> Check if &lt;path&gt; is a valid repository or a gitfile that points at a valid repository, and print the location of the repository. If &lt;path&gt; is a gitfile then the resolved path to the real repository is printed.</dd></dl>
-<p> &#8211;git-path &lt;path&gt;</p>
+<p> --git-path &lt;path&gt;</p>
 <dl>
-<dd> Resolve &quot;$GIT_DIR/&lt;path&gt;&quot; and takes other path relocation variables such as $GIT_OBJECT_DIRECTORY, $GIT_INDEX_FILE&#8230; into account. For example, if $GIT_OBJECT_DIRECTORY is set to /foo/bar then &quot;git rev-parse &#8211;git-path objects/abc&quot; returns /foo/bar/abc.</dd></dl>
-<p> &#8211;show-toplevel</p>
+<dd> Resolve &quot;$GIT_DIR/&lt;path&gt;&quot; and takes other path relocation variables such as $GIT_OBJECT_DIRECTORY, $GIT_INDEX_FILE&#8230; into account. For example, if $GIT_OBJECT_DIRECTORY is set to /foo/bar then &quot;git rev-parse --git-path objects/abc&quot; returns /foo/bar/abc.</dd></dl>
+<p> --show-toplevel</p>
 <dl>
 <dd> Show the (by default, absolute) path of the top-level directory of the working tree. If there is no working tree, report an error.</dd></dl>
-<p> &#8211;show-superproject-working-tree</p>
+<p> --show-superproject-working-tree</p>
 <dl>
 <dd> Show the absolute path of the root of the superproject&#8217;s working tree (if exists) that uses the current repository as its submodule. Outputs nothing if the current repository is not used as a submodule by any project.</dd></dl>
-<p> &#8211;shared-index-path</p>
+<p> --shared-index-path</p>
 <dl>
 <dd> Show the path to the shared index file in split index mode, or empty if not in split-index mode.</dd></dl>
 <p> The following options are unaffected by <code>--path-format</code>: </p>
-<p> &#8211;absolute-git-dir</p>
+<p> --absolute-git-dir</p>
 <dl>
 <dd> Like <code>--git-dir</code>, but its output is always the canonicalized absolute path.</dd></dl>
-<p> &#8211;is-inside-git-dir</p>
+<p> --is-inside-git-dir</p>
 <dl>
 <dd> When the current working directory is below the repository directory print &quot;true&quot;, otherwise &quot;false&quot;.</dd></dl>
-<p> &#8211;is-inside-work-tree</p>
+<p> --is-inside-work-tree</p>
 <dl>
 <dd> When the current working directory is inside the work tree of the repository print &quot;true&quot;, otherwise &quot;false&quot;.</dd></dl>
-<p> &#8211;is-bare-repository</p>
+<p> --is-bare-repository</p>
 <dl>
 <dd> When the repository is bare print &quot;true&quot;, otherwise &quot;false&quot;.</dd></dl>
-<p> &#8211;is-shallow-repository</p>
+<p> --is-shallow-repository</p>
 <dl>
 <dd> When the repository is shallow print &quot;true&quot;, otherwise &quot;false&quot;.</dd></dl>
-<p> &#8211;show-cdup</p>
+<p> --show-cdup</p>
 <dl>
 <dd> When the command is invoked from a subdirectory, show the path of the top-level directory relative to the current directory (typically a sequence of &quot;../&quot;, or an empty string).</dd></dl>
-<p> &#8211;show-prefix</p>
+<p> --show-prefix</p>
 <dl>
 <dd> When the command is invoked from a subdirectory, show the path of the current directory relative to the top-level directory.</dd></dl>
-<p> &#8211;show-object-format[=(storage|input|output)]</p>
+<p> --show-object-format[=(storage|input|output)]</p>
 <dl>
 <dd> Show the object format (hash algorithm) used for the repository for storage inside the <code>.git</code> directory, input, or output. For input, multiple algorithms may be printed, space-separated. If not specified, the default is &quot;storage&quot;.</dd></dl>
 <h3>Other Options</h3>
-<p> &#8211;since=datestring, &#8211;after=datestring</p>
+<p> --since=datestring, --after=datestring</p>
 <dl>
-<dd> Parse the date string, and output the corresponding &#8211;max-age= parameter for <i>git rev-list</i>.</dd></dl>
-<p> &#8211;until=datestring, &#8211;before=datestring</p>
+<dd> Parse the date string, and output the corresponding --max-age= parameter for <i>git rev-list</i>.</dd></dl>
+<p> --until=datestring, --before=datestring</p>
 <dl>
-<dd> Parse the date string, and output the corresponding &#8211;min-age= parameter for <i>git rev-list</i>.</dd></dl>
+<dd> Parse the date string, and output the corresponding --min-age= parameter for <i>git rev-list</i>.</dd></dl>
 <p> &lt;args&gt;&#8230;</p>
 <dl>
 <dd> Flags and parameters to be parsed.</dd></dl>
@@ -312,7 +312,7 @@ J = F^2  = B^3^2   = A^^3^2
 <dd> The <i>^r1 r2</i> set operation appears so often that there is a shorthand for it. When you have two commits <i>r1</i> and <i>r2</i> (named according to the syntax explained in SPECIFYING REVISIONS above), you can ask for commits that are reachable from r2 excluding those that are reachable from r1 by <i>^r1 r2</i> and it can be written as <i>r1..r2</i>.</dd></dl>
 <p> The <i>&#8230;</i> (three-dot) Symmetric Difference Notation</p>
 <dl>
-<dd> A similar notation <i>r1&#8230;r2</i> is called symmetric difference of <i>r1</i> and <i>r2</i> and is defined as <i>r1 r2 &#8211;not $(git merge-base &#8211;all r1 r2)</i>. It is the set of commits that are reachable from either one of <i>r1</i> (left side) or <i>r2</i> (right side) but not from both.</dd></dl>
+<dd> A similar notation <i>r1&#8230;r2</i> is called symmetric difference of <i>r1</i> and <i>r2</i> and is defined as <i>r1 r2 --not $(git merge-base --all r1 r2)</i>. It is the set of commits that are reachable from either one of <i>r1</i> (left side) or <i>r2</i> (right side) but not from both.</dd></dl>
 <p> In these two shorthand notations, you can omit one end and let it default to HEAD. For example, <i>origin..</i> is a shorthand for <i>origin..HEAD</i> and asks &quot;What did I do since I forked from the origin branch?&quot; Similarly, <i>..origin</i> is a shorthand for <i>HEAD..origin</i> and asks &quot;What did the origin do since I forked from them?&quot; Note that <i>..</i> would mean <i>HEAD..HEAD</i> which is an empty range that is both reachable and unreachable from HEAD. </p>
 <p> Commands that are specifically designed to take two distinct ranges (e.g. &quot;git range-diff R1 R2&quot; to compare two ranges) do exist, but they are exceptions. Unless otherwise noted, all &quot;git&quot; commands that operate on a set of commits work on a single revision range. In other words, writing two &quot;two-dot range notation&quot; next to each other, e.g. </p>
 <dl>
@@ -388,7 +388,7 @@ $ git log A..B C..D
 <p> It takes on the standard input the specification of the options to parse and understand, and echoes on the standard output a string suitable for <code><a href="/docs/linux/man/1-sh/">sh</a>(1)</code> <code>eval</code> to replace the arguments with normalized ones. In case of error, it outputs usage on the standard error stream, and exits with code 129. </p>
 <p> Note: Make sure you quote the result when passing it to <code>eval</code>. See below for an example.</p>
 <h3>Input Format</h3>
-<p> <i>git rev-parse &#8211;parseopt</i> input format is fully text based. It has two parts, separated by a line that contains only <code>&#8212;</code>. The lines before the separator (should be one or more) are used for the usage. The lines after the separator describe the options. </p>
+<p> <i>git rev-parse --parseopt</i> input format is fully text based. It has two parts, separated by a line that contains only <code>&#8212;</code>. The lines before the separator (should be one or more) are used for the usage. The lines after the separator describe the options. </p>
 <p> Each line of options has this format: </p>
 <dl>
 <dd>
@@ -433,13 +433,13 @@ some-command [&lt;options&gt;] &lt;args&gt;&#8230;<br/>
           An option group Header<br/>
               C<br/>
     ? option C with an optional argument &#8221;<br/>
-    eval &#8220;$(echo &#8221; $OPTS_SPEC &#8221; | git rev-parse &#8211;parseopt &#8212; &#8221; $ @&#8221; || echo exit $?)&#8221;
+    eval &#8220;$(echo &#8221; $OPTS_SPEC &#8221; | git rev-parse --parseopt &#8212; &#8221; $ @&#8221; || echo exit $?)&#8221;
 </dd></dl>
 <h3>Usage text</h3>
 <p> When <code>&quot;$@&quot;</code> is <code>-h</code> or <code>--help</code> in the above example, the following usage text would be shown: </p>
 <dl>
 <dd>
-usage : some &#8211; command[&lt;options&gt;]&lt;args&gt;&#8230; some &#8211; command does foo and bar !-h, &#8211;help show the help&#8211; foo some nifty option&#8211; foo&#8211; bar&#8230; some cool option&#8211; bar with an argument&#8211; baz&lt;arg&gt; another cool option&#8211; baz with a named argument&#8211; qux[=&lt;path&gt;] qux may take a path argument but has meaning by itself<br/>
+usage : some &#8211; command[&lt;options&gt;]&lt;args&gt;&#8230; some &#8211; command does foo and bar !-h, --help show the help&#8211; foo some nifty option&#8211; foo&#8211; bar&#8230; some cool option&#8211; bar with an argument&#8211; baz&lt;arg&gt; another cool option&#8211; baz with a named argument&#8211; qux[=&lt;path&gt;] qux may take a path argument but has meaning by itself<br/>
                                                                                         An option group Header &#8211;<br/>
                                                                                     C[&#8230;] option C with an optional argument
 </dd></dl>

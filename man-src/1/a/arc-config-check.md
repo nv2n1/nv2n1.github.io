@@ -10,7 +10,7 @@ description: "arc-config-check – checks the arc.conf for inconsistencies, know
 
 <p> arc-config-check &#8211; checks the arc.conf for inconsistencies, known problems or (in a future development) just general bad taste.</p>
 <h2>SYNOPSIS</h2>
-<p> arc-config-check &#8211;printall </p>
+<p> arc-config-check --printall </p>
 <h2>DESCRIPTION</h2>
 <p> The motivation behind this little script was to have a repository for automated tests on issues that came up on the NorduGrid developers mailing list. As such this script indicates directories that are not present, checks host certificates, CA certificates and CRLs, validates the sanity of ARC configuration and tests for clock skew. </p>
 <p> BECAUSE EVERY INSTALLATION OF ARC IS DIFFERENT THIS UTILITY ONLY SUGGESTS WHAT COULD BE WRONG. SOMETIMES IT IS OVERRESTRICTIVE. AND SOMETIMES IT CAN MISS SOME MISCONFIGURATION. NEVER TREAT RESULTS PRODUCED BY IT AS ULTIMATE TRUTH. </p>

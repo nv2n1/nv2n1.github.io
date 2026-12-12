@@ -86,34 +86,34 @@ description: "Pacemaker – Part of the Pacemaker cluster resource manager"
 <h2>Examples</h2>
 <p>Query the configuration from the local node:</p>
 <dl>
-<dd># cibadmin &#8211;query &#8211;local</dd></dl>
+<dd># cibadmin --query --local</dd></dl>
 <p> Query just the cluster options configuration:</p>
 <dl>
-<dd># cibadmin &#8211;query &#8211;scope crm_config</dd></dl>
+<dd># cibadmin --query --scope crm_config</dd></dl>
 <pre><code>Query all 'target-role' settings:
 # cibadmin --query --xpath &quot;//nvpair[@name='target-role']&quot;
 Remove all 'is-managed' settings:
 # cibadmin --delete-all --xpath &quot;//nvpair[@name='is-managed']&quot;</code></pre>
 <p> Remove the resource named &#8216;old&#8217;:</p>
 <dl>
-<dd># cibadmin &#8211;delete &#8211;xml-text &#8216;&lt;primitive id=&quot;old&quot;/&gt;&#8217;</dd></dl>
+<dd># cibadmin --delete --xml-text &#8216;&lt;primitive id=&quot;old&quot;/&gt;&#8217;</dd></dl>
 <p> Remove all resources from the configuration:</p>
 <dl>
-<dd># cibadmin &#8211;replace &#8211;scope resources &#8211;xml-text &#8216;&lt;resources/&gt;&#8217;</dd></dl>
+<dd># cibadmin --replace --scope resources --xml-text &#8216;&lt;resources/&gt;&#8217;</dd></dl>
 <p> Replace the complete configuration with the contents of $HOME/pacemaker.xml:</p>
 <dl>
-<dd># cibadmin &#8211;replace &#8211;xml-file $HOME/pacemaker.xml</dd></dl>
+<dd># cibadmin --replace --xml-file $HOME/pacemaker.xml</dd></dl>
 <p> Replace the constraints section of the configuration with the contents of $HOME/constraints.xml:</p>
 <dl>
-<dd># cibadmin &#8211;replace &#8211;scope constraints &#8211;xml-file $HOME/constraints.xml</dd></dl>
+<dd># cibadmin --replace --scope constraints --xml-file $HOME/constraints.xml</dd></dl>
 <p> Increase the configuration version to prevent old configurations from being loaded accidentally:</p>
 <dl>
-<dd># cibadmin &#8211;modify &#8211;xml-text &#8216;&lt;cib admin_epoch=&quot;admin_epoch++&quot;/&gt;&#8217;</dd></dl>
+<dd># cibadmin --modify --xml-text &#8216;&lt;cib admin_epoch=&quot;admin_epoch++&quot;/&gt;&#8217;</dd></dl>
 <p> Edit the configuration with your favorite $EDITOR:</p>
 <dl>
-<dd># cibadmin &#8211;query &gt; $HOME/local.xml</dd>
+<dd># cibadmin --query &gt; $HOME/local.xml</dd>
 <dd># $EDITOR $HOME/local.xml</dd>
-<dd># cibadmin &#8211;replace &#8211;xml-file $HOME/local.xml</dd></dl>
+<dd># cibadmin --replace --xml-file $HOME/local.xml</dd></dl>
 <h3>See Also:</h3>
 <dl>
 <dd>crm(8), <a href="/docs/linux/man/8-pcs/">pcs</a>(8), <a href="/docs/linux/man/8-crm_shadow/">crm_shadow</a>(8), <a href="/docs/linux/man/8-crm_diff/">crm_diff</a>(8)</dd></dl>

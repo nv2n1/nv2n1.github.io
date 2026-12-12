@@ -67,9 +67,9 @@ description: "megatools – Mega.co.nz command line tools"
 <dd>Mount remote filesystem locally.</dd></dl>
 <h2>Configuration Files</h2>
 <p>See <code><a href="/docs/linux/man/5-megarc/">megarc</a></code>(5) for information about mega configuration file. </p>
-<p> Each of the individual tools have help that can be accessed using &#8211;help parameter.</p>
+<p> Each of the individual tools have help that can be accessed using --help parameter.</p>
 <h2>Session Cache</h2>
-<p>If you modify cloud filesystem from the Mega.co.nz website or from another computer, you&#8217;ll need to refresh your session cache. This can be done by using the &#8211;reload option to any tool, or by waiting for a cache timeout (default timeout is set to 10 minutes).</p>
+<p>If you modify cloud filesystem from the Mega.co.nz website or from another computer, you&#8217;ll need to refresh your session cache. This can be done by using the --reload option to any tool, or by waiting for a cache timeout (default timeout is set to 10 minutes).</p>
 <h2>Remote Filesystem</h2>
 <p>Mega.co.nz filesystem is represented as a tree of nodes of various types. Nodes are identified by a 8 character node handles (eg. 7Fdi3ZjC). Structure of the filesystem is not encrypted. </p>
 <p> Megatools maps node tree structure to a traditional filesystem paths (eg. /Root/SomeFile.DAT). </p>

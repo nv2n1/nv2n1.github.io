@@ -44,7 +44,7 @@ description: "KMyMoney – the personal finances manager for KDE"
 <dt><code>--icon</code><i>&nbsp;icon</i></dt>
 <dd> Use <i>icon</i> as the application icon. <i>icon</i> is the name of the icon, which can either be an absolute filename path, or otherwise the icon is sought for in places according to the normal KDE rules.</dd>
 <dt><code>--miniicon</code><i>&nbsp;icon</i></dt>
-<dd> Use <i>icon</i> as the icon in the titlebar. <i>icon</i> is the filename of the icon, according to the same rules as for the &#8211;icon parameter.</dd>
+<dd> Use <i>icon</i> as the icon in the titlebar. <i>icon</i> is the filename of the icon, according to the same rules as for the --icon parameter.</dd>
 <dt><code>--config</code><i>&nbsp;filename</i></dt>
 <dd> Use an alternative configuration file, instead of the default, which is normally located in <i>/usr/share/config</i> or in $<code>KDEHOME</code><i>/share/config</i></dd>
 <dt><code>--dcopserver</code><i>&nbsp;server</i></dt>
@@ -78,7 +78,7 @@ description: "KMyMoney – the personal finances manager for KDE"
 <dd> Running under a debugger can cause an implicit <code>-nograb</code>, use <code>-dograb</code> to override.</dd>
 <dt><code>--sync</code></dt>
 <dd> switches to synchronous mode for debugging.</dd>
-<dt><code>--fn</code>, &#8211;font<i>&nbsp;fontname</i></dt>
+<dt><code>--fn</code>, --font<i>&nbsp;fontname</i></dt>
 <dd> Defines the default application font. The <i>fontname</i> should be in the X logical font name description format XLFD. For a full description of the format see <i>/usr/X11R6/lib/X11/doc/xlfd.TXT</i> Note that the application might override the font specified with its own font.</dd>
 <dt><code>--bg</code>, <code>--background</code><i>&nbsp;color</i></dt>
 <dd> Sets the default background color and an application palette (light and dark shades are calculated).</dd>

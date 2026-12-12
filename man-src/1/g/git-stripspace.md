@@ -28,10 +28,10 @@ git stripspace[-s | --strip - comments] git stripspace[-c | --comment - lines]
 <p> In the case where the input consists entirely of whitespace characters, no output will be produced. </p>
 <p> <code>NOTE</code>: This is intended for cleaning metadata, prefer the <code>--whitespace=fix</code> mode of <code><a href="/docs/linux/man/1-git-apply/">git-apply</a></code>(1) for correcting whitespace of patches or files in the repository.</p>
 <h2>OPTIONS</h2>
-<p> -s, &#8211;strip-comments</p>
+<p> -s, --strip-comments</p>
 <dl>
 <dd> Skip and remove all lines starting with comment character (default <i>#</i>).</dd></dl>
-<p> -c, &#8211;comment-lines</p>
+<p> -c, --comment-lines</p>
 <dl>
 <dd> Prepend comment character and blank to each line. Lines will automatically be terminated with a newline. On empty lines, only the comment character will be prepended.</dd></dl>
 <h2>EXAMPLES</h2>
@@ -67,7 +67,7 @@ git stripspace[-s | --strip - comments] git stripspace[-c | --comment - lines]
 |The end.$
 </pre>
 </dd></dl>
-<p> Use <i>git stripspace &#8211;strip-comments</i> to obtain: </p>
+<p> Use <i>git stripspace --strip-comments</i> to obtain: </p>
 <dl>
 <dd>
 <pre>

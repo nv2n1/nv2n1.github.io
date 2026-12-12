@@ -112,7 +112,7 @@ description: "cclive – command line video download tool"
 <dt>cclive -f best Youtube_URL</dt>
 <dd> Download best available format from Youtube_URL.</dd>
 <dt>cclive -F %t.%s URL</dt>
-<dd> Use video titles in filenames. cclive uses &#8220;%i_%h.%s&#8221; by default. Note that cclive will apply &#8211;regexp pattern, if any, to the title before using it. For the supported specifiers, see the <tt>&quot;--filename-format&quot;</tt> description.</dd>
+<dd> Use video titles in filenames. cclive uses &#8220;%i_%h.%s&#8221; by default. Note that cclive will apply --regexp pattern, if any, to the title before using it. For the supported specifiers, see the <tt>&quot;--filename-format&quot;</tt> description.</dd>
 <dt>cclive -F %t.%s -r /(\w+)/ URL</dt>
 <dd> Match a string of &#8220;word&#8221; character from the video title and use it in the filename replacing the &#8220;%t&#8221; specifier. cclive replaces the &#8220;%s&#8221; specifier with appropriate file suffix string (e.g. &#8220;flv&#8221;).</dd>
 <dt>cclive -F %t.%s -r /(\w|\s)/g URL</dt>
@@ -121,9 +121,9 @@ description: "cclive – command line video download tool"
 <dd> Replace all occurences of &#8220;old&#8221; with &#8220;new&#8221; in the output filename. Note the use of &#8220;i&#8221; (case-insensitive).</dd>
 <dt>cclive -S s/old/new/i s/:/_/g URL</dt>
 <dd> Same but replaces also &#8216;:&#8217; with &#8216;_&#8217;. Note the use of &#8220;g&#8221; (global, find all) and the use of a whitespace to separate the used regular expressions.</dd>
-<dt>cclive &#8211;exec=mplayer -really-quiet %i; -e URL</dt>
+<dt>cclive --exec=mplayer -really-quiet %i; -e URL</dt>
 <dd> Play the downloaded video with <tt><a href="/docs/linux/man/1-mplayer/">mplayer</a>(1)</tt> when download finishes.</dd>
-<dt>cclive &#8211;exec=ffmpeg -i %i -acodec libvorbis %i.ogg; -e URL</dt>
+<dt>cclive --exec=ffmpeg -i %i -acodec libvorbis %i.ogg; -e URL</dt>
 <dd> Similar but re-encode audio from the downloaded video to a vorbis audio file, using <tt><a href="/docs/linux/man/1-ffmpeg/">ffmpeg</a>(1)</tt>.</dd>
 <dt>echo &#8216;stream-exec = mplayer -really-quiet %i&#8217; &gt;&gt; ~/.ccliverc</dt>
 <dd> Adds <tt>&quot;--stream-exec&quot;</tt> to the config file for permanent use. Saves typing as shown below:</dd>
@@ -132,7 +132,7 @@ description: "cclive – command line video download tool"
 <p> Note that cclive itself does not stream or play the media, it only parses and passes the video link to <tt><a href="/docs/linux/man/1-mplayer/">mplayer</a>(1)</tt>. </p>
 <p> You can use the above as an alternative to the Adobe flash player if you cannot view the streamed videos otherwise, or if you want to play them in an external player while streaming. </p>
 <p> The above should work with other player software, like <tt><a href="/docs/linux/man/1-vlc/">vlc</a>(1)</tt> and <tt><a href="/docs/linux/man/1-totem/">totem</a>(1)</tt>.</p>
-<dt>cclive -s URL &#8211;stream-exec=wget %i -O %f</dt>
+<dt>cclive -s URL --stream-exec=wget %i -O %f</dt>
 <dd> Use <tt><a href="/docs/linux/man/1-wget/">wget</a>(1)</tt> to download the video. Note the use of the &#8220;%f&#8221; specifier which is unique to <tt>&quot;--pass-stream, -s&quot;</tt>.</dd>
 <dt>cat &gt; url.lst</dt>
 <dd>
@@ -150,7 +150,7 @@ description: "cclive – command line video download tool"
 <dt>echo &#8216;format-map = youtube:best|dailymotion:hq&#8217; &gt;&gt; ~/.ccliverc</dt>
 <dd> Save <tt>&quot;--format-map&quot;</tt> to config file for permanent use.</dd>
 <dt>cclive Youtube_URL Dailymotion_URL</dt>
-<dd> Would set &#8211;format=best for Youtube_URL and &#8211;format=hq for Dailymotion_URL. Note that the use of <tt>&quot;--format&quot;</tt> overrides &#8211;format-map setting.</dd></dl>
+<dd> Would set --format=best for Youtube_URL and --format=hq for Dailymotion_URL. Note that the use of <tt>&quot;--format&quot;</tt> overrides --format-map setting.</dd></dl>
 <h2>FORMATS</h2>
 <p> cclive uses libquvi &lt;<a rel="nofollow" href="http://quvi.googlecode.com">http://quvi.googlecode.com</a>&gt; to parse the video download links. You can get a complete list of the supported formats with the <tt>&quot;--hosts&quot;</tt> option. </p>
 <p> If you have any additional info regarding the formats, report them to the quvi project (see above link) as this is strictly quvi territory.</p>
@@ -185,7 +185,7 @@ agent = JBond / 1.0 #--agent
 <h2>DEBUGGING</h2>
 <p> The following lists some of the cclive options that may be useful while debugging. Other tools, like <tt><a href="/docs/linux/man/1-strace/">strace</a>(1)</tt>, <tt><a href="/docs/linux/man/1-gdb/">gdb</a>(1)</tt> and <tt><a href="/docs/linux/man/1-valgrind/">valgrind</a>(1)</tt> may also prove helpful.</p>
 <dl>
-<dt>cclive &#8211;debug URL</dt>
+<dt>cclive --debug URL</dt>
 <dd> Enable libcurl verbose mode.</dd>
 <dt>cclive -n URL</dt>
 <dd> Simulate only. Fetch, parse but skip get.</dd>

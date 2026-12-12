@@ -12,14 +12,14 @@ description: "PCRE2 – Perl-compatible regular expressions (revised API)"
 <p>Just-in-time compiling is a heavyweight optimization that can greatly speed up pattern matching. However, it comes at the cost of extra processing before the match is performed, so it is of most benefit when the same pattern is going to be matched many times. This does not necessarily mean many calls of a matching function; if the pattern is not anchored, matching attempts may take place many times at various positions in the subject, even for a single call. Therefore, if the subject string is very long, it may still pay to use JIT even for one-off matches. JIT support is available for all of the 8-bit, 16-bit and 32-bit PCRE2 libraries. </p>
 <p> JIT support applies only to the traditional Perl-compatible matching function. It does not apply when the DFA matching function is being used. The code for this support was written by Zoltan Herczeg.</p>
 <h2>Availability Of Jit Support</h2>
-<p>JIT support is an optional feature of PCRE2. The &quot;configure&quot; option &#8211;enable-jit (or equivalent CMake option) must be set when PCRE2 is built if you want to use JIT. The support is limited to the following hardware platforms: </p>
+<p>JIT support is an optional feature of PCRE2. The &quot;configure&quot; option --enable-jit (or equivalent CMake option) must be set when PCRE2 is built if you want to use JIT. The support is limited to the following hardware platforms: </p>
 <p>&nbsp;&nbsp;ARM 32-bit&nbsp;(v5, v7, and Thumb2)<br/>
 &nbsp;&nbsp;ARM 64-bit<br/>
 &nbsp;&nbsp;Intel x86 32-bit and 64-bit<br/>
 &nbsp;&nbsp;MIPS 32-bit and 64-bit<br/>
 &nbsp;&nbsp;Power PC 32-bit and 64-bit<br/>
 &nbsp;&nbsp;SPARC 32-bit </p>
-<p> If &#8211;enable-jit is set on an unsupported platform, compilation fails. </p>
+<p> If --enable-jit is set on an unsupported platform, compilation fails. </p>
 <p> A program can tell if JIT support is available by calling <code>pcre2_config()</code> with the PCRE2_CONFIG_JIT option. The result is 1 when JIT is available, and 0 otherwise. However, a simple program does not need to check this in order to use JIT. The API is implemented in a way that falls back to the interpretive code if JIT is not available. For programs that need the best possible performance, there is also a &quot;fast path&quot; API that is JIT-specific.</p>
 <h2>Simple Use Of Jit</h2>
 <p>To make use of the JIT support in the simplest way, all you have to do is to call <code>pcre2_jit_compile()</code> after successfully compiling a pattern with <code>pcre2_compile()</code>. This function has two arguments: the first is the compiled pattern pointer that was returned by <code>pcre2_compile()</code>, and the second is zero or more of the following option bits: PCRE2_JIT_COMPLETE, PCRE2_JIT_PARTIAL_HARD, or PCRE2_JIT_PARTIAL_SOFT. </p>

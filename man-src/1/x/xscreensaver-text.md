@@ -10,13 +10,13 @@ description: "xscreensaver-text – prints some text to stdout, for use by scree
 
 <p> xscreensaver-text &#8211; prints some text to stdout, for use by screen savers. </p>
 <h2>SYNOPSIS</h2>
-<p> <code>xscreensaver-text</code> [&#8211;verbose] [&#8211;columns <i>N</i>] [&#8211;text <i>STRING</i>] [&#8211;file <i>PATH</i>] [&#8211;program <i>CMD</i>] [&#8211;url <i>URL</i>]</p>
+<p> <code>xscreensaver-text</code> [--verbose] [--columns <i>N</i>] [--text <i>STRING</i>] [--file <i>PATH</i>] [--program <i>CMD</i>] [--url <i>URL</i>]</p>
 <h2>DESCRIPTION</h2>
 <p> The <i>xscreensaver-text</i> script prints out some text for use by various screensavers, according to the options set in the ~/.xscreensaver file. This may dump the contents of a file, run a program, or load a URL.</p>
 <h2>OPTIONS</h2>
 <p> <i>xscreensaver-text</i> accepts the following options:</p>
 <dl>
-<dt><code>--columns </code><i>N</i> or &#8211;cols <i>N</i></dt>
+<dt><code>--columns </code><i>N</i> or --cols <i>N</i></dt>
 <dd> Where to wrap lines; default 72 columns.</dd>
 <dt><code>--verbose </code>or -v</dt>
 <dd> Print diagnostics to stderr. Multiple <i>-v</i> switches increase the amount of output.</dd></dl>
@@ -25,9 +25,9 @@ description: "xscreensaver-text – prints some text to stdout, for use by scree
 <dt><code>--string </code><i>STRING</i></dt>
 <dd> Print the given string. It may contain % escape sequences as per <code>strftime</code>(2).</dd>
 <dt><code>--file </code><i>PATH</i></dt>
-<dd> Print the contents of the given file. If &#8211;cols is specified, re-wrap the lines; otherwise, print them as-is.</dd>
+<dd> Print the contents of the given file. If --cols is specified, re-wrap the lines; otherwise, print them as-is.</dd>
 <dt><code>--program </code><i>CMD</i></dt>
-<dd> Run the given program and print its output. If &#8211;cols is specified, re-wrap the output.</dd>
+<dd> Run the given program and print its output. If --cols is specified, re-wrap the output.</dd>
 <dt><code>--url </code><i>HTTP-URL</i></dt>
 <dd> Download and print the contents of the HTTP document. If it contains HTML, RSS, or Atom, it will be converted to plain-text. </dd>
 <p> Note: this re-downloads the document every time it is run! It might be considered abusive for you to point this at a web server that you do not control!</dl>

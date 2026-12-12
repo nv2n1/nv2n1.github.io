@@ -15,9 +15,9 @@ description: "git-ignore – Add .gitignore patterns"
 <p> Adds the given _pattern_s to a .gitignore file if it doesn&#8217;t already exist.</p>
 <h2>OPTIONS</h2>
 <p> &lt;context&gt; </p>
-<p> -l, &#8211;local </p>
+<p> -l, --local </p>
 <p> Sets the context to the .gitignore file in the current working directory. (default) </p>
-<p> -g, &#8211;global </p>
+<p> -g, --global </p>
 <p> Sets the context to the global gitignore file for the current user. </p>
 <p> &lt;pattern&gt; </p>
 <p> A space delimited list of patterns to append to the file in context.</p>
@@ -63,7 +63,7 @@ $ git ignore
                                                                                            nbproject
 </code></pre>
 </dd></dl>
-<p> If you only want to see the global context use the &#8211;global argument (for local use &#8211;local):</p>
+<p> If you only want to see the global context use the --global argument (for local use --local):</p>
 <dl>
 <dd>
 <pre>

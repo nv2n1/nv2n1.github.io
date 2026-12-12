@@ -51,7 +51,7 @@ description: "musixtex – processes MusiXTeX files, using pre-processors prepmx
 <dt><code>-P ps2pdf</code></dt>
 <dd> use <code>ps2pdf</code> as the Postscript processor; e.g., -P &quot;ps2pdf -sPAPERSIZE=a4&quot;</dd>
 <dt><code>-F fmt</code></dt>
-<dd> use <code>fmt</code> as the TeX processor; e.g., -F &quot;luatex &#8211;output-format=dvi&quot;</dd>
+<dd> use <code>fmt</code> as the TeX processor; e.g., -F &quot;luatex --output-format=dvi&quot;</dd>
 <dt><code>-m</code></dt>
 <dd> stop processing at the pmx file</dd>
 <dt><code>-M mtxx</code></dt>
@@ -89,8 +89,8 @@ description: "musixtex – processes MusiXTeX files, using pre-processors prepmx
 &nbsp;&nbsp;&nbsp;&nbsp;pdflatex&nbsp;&nbsp;-l -p</dd>
 <dt>If the -F option is used, options -l and -p need to be set if the engine name does not contain &quot;latex&quot; and &quot;pdf&quot; respectively. For example, the above four engines can be replaced by:</dt>
 <dd>
-&nbsp;&nbsp;-F&nbsp;&quot;luatex &#8211;output-format=dvi&quot;&nbsp;<br/>
-&nbsp;&nbsp;-F&nbsp;&quot;lualatex &#8211;output-format=dvi&quot;<br/>
+&nbsp;&nbsp;-F&nbsp;&quot;luatex --output-format=dvi&quot;&nbsp;<br/>
+&nbsp;&nbsp;-F&nbsp;&quot;lualatex --output-format=dvi&quot;<br/>
 &nbsp;&nbsp;-F&nbsp;&quot;luatex&quot;&nbsp;-p<br/>
 &nbsp;&nbsp;-F&nbsp;&quot;lualatex&quot;&nbsp;-p </dd>
 </dl>

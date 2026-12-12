@@ -15,9 +15,9 @@ description: "msmtp – An SMTP client"
 <dd> <code>msmtp</code> [option&#8230;] [&#8211;] recipient&#8230;<br/>
  <code>msmtp</code> [option&#8230;] -t [&#8211;] [recipient&#8230;]</dd>
 <dt>Server information mode:</dt>
-<dd> <code>msmtp</code> [option&#8230;] &#8211;serverinfo</dd>
+<dd> <code>msmtp</code> [option&#8230;] --serverinfo</dd>
 <dt>Remote Message Queue Starting mode:</dt>
-<dd> <code>msmtp</code> [option&#8230;] &#8211;rmqs=<i>host</i>|<i>@domain</i>|<i>#queue</i></dd></dl>
+<dd> <code>msmtp</code> [option&#8230;] --rmqs=<i>host</i>|<i>@domain</i>|<i>#queue</i></dd></dl>
 <h2>DESCRIPTION</h2>
 <p> In the default sendmail mode, msmtp reads a mail from standard input and sends it to an SMTP server for delivery.<br/>
  In server information mode, msmtp prints information about an SMTP server.<br/>
@@ -31,94 +31,94 @@ description: "msmtp – An SMTP client"
 <dt><code>General options</code></dt>
 <dl>
 <dl>
-<dt>&#8211;version</dt>
+<dt>--version</dt>
 <dd> Print version information. This includes information about the library used for TLS/SSL support (if any), the library used for authentication, the authentication mechanisms supported by this library, and the default locations of the system and user configuration files.</dd>
-<dt>&#8211;help</dt>
+<dt>--help</dt>
 <dd> Print help.</dd>
-<dt>-P, &#8211;pretend</dt>
+<dt>-P, --pretend</dt>
 <dd> Print the configuration settings that would be used, but do not take further action. An asterisk (`*&#8217;) will be printed instead of your password.</dd>
-<dt>-v, -d, &#8211;debug</dt>
+<dt>-v, -d, --debug</dt>
 <dd> Print lots of debugging information, including the whole conversation with the SMTP server. Be careful with this option: the (potentially dangerous) output will not be sanitized, and your password may get printed in an easily decodable format!</dd></dl>
 </dl>
 <dt><code>Changing the mode of operation</code></dt>
 <dl>
 <dl>
-<dt>-S, &#8211;serverinfo</dt>
+<dt>-S, --serverinfo</dt>
 <dd> Print information about the SMTP server and exit. This includes information about supported features (mail size limit, authentication, TLS, DSN, &#8230;) and about the TLS certificate (if TLS is active).</dd>
-<dt>&#8211;rmqs=(<i>host</i>|<i>@domain</i>|<i>#queue</i>)</dt>
+<dt>--rmqs=(<i>host</i>|<i>@domain</i>|<i>#queue</i>)</dt>
 <dd> Send a Remote Message Queue Starting request for the given host, domain, or queue to the SMTP server and exit.</dd></dl>
 </dl>
 <dt><code>Configuration options</code></dt>
 <dl>
 <dl>
-<dt>-C, &#8211;file=<i>filename</i></dt>
+<dt>-C, --file=<i>filename</i></dt>
 <dd> Use the given file instead of ~/.msmtprc as the user configuration file.</dd>
-<dt>-a, &#8211;account=<i>account_name</i></dt>
+<dt>-a, --account=<i>account_name</i></dt>
 <dd> Use the given account instead of the account named &quot;default&quot;. The settings of this account may be changed with command line options. This option cannot be used together with the <code>--host</code> option.</dd>
-<dt>&#8211;host=<i>hostname</i></dt>
+<dt>--host=<i>hostname</i></dt>
 <dd> Use this SMTP server with settings from the command line; do not use any configuration file data. This option cannot be used together with the <code>--account</code> option.</dd>
-<dt>&#8211;port=<i>number</i></dt>
+<dt>--port=<i>number</i></dt>
 <dd> Set the port number to connect to. See the <code>port</code> command below.</dd>
-<dt>&#8211;timeout=(<i>off</i>|<i>seconds</i>)</dt>
-<dd> Set a network timeout. See the <code>timeout</code> command below. For compatibility with older versions, &#8211;connect-timeout is accepted as an alias for this option.</dd>
-<dt>&#8211;protocol=(<i>smtp</i>|<i>lmtp</i>)</dt>
+<dt>--timeout=(<i>off</i>|<i>seconds</i>)</dt>
+<dd> Set a network timeout. See the <code>timeout</code> command below. For compatibility with older versions, --connect-timeout is accepted as an alias for this option.</dd>
+<dt>--protocol=(<i>smtp</i>|<i>lmtp</i>)</dt>
 <dd> Set the protocol to use. See the <code>protocol</code> command below.</dd>
-<dt>&#8211;auth[=(<i>on</i>|<i>off</i>|<i>method</i>)]</dt>
+<dt>--auth[=(<i>on</i>|<i>off</i>|<i>method</i>)]</dt>
 <dd> Enable or disable authentication. You can optionally choose the method. See the <code>auth</code> command below.</dd>
-<dt>&#8211;user=<i>[username]</i></dt>
+<dt>--user=<i>[username]</i></dt>
 <dd> Set or unset the user name for authentication. See the <code>user</code> command below.</dd>
-<dt>&#8211;passwordeval=[<i>eval</i>]</dt>
+<dt>--passwordeval=[<i>eval</i>]</dt>
 <dd> Set your password for SMTP authentication to the output (stdout) of the execution of <i>eval</i>.</dd>
-<dt>&#8211;tls[=(<i>on</i>|<i>off</i>)]</dt>
+<dt>--tls[=(<i>on</i>|<i>off</i>)]</dt>
 <dd> Enable or disable TLS/SSL encryption. See the <code>tls</code> command below.</dd>
-<dt>&#8211;tls-starttls[=(<i>on</i>|<i>off</i>)]</dt>
+<dt>--tls-starttls[=(<i>on</i>|<i>off</i>)]</dt>
 <dd> Enable or disable STARTTLS for TLS encryption. See the <code>tls_starttls</code> command below.</dd>
-<dt>&#8211;tls-trust-file=[<i>file</i>]</dt>
+<dt>--tls-trust-file=[<i>file</i>]</dt>
 <dd> Set or unset a trust file for TLS encryption. See the <code>tls_trust_file</code> command below.</dd>
-<dt>&#8211;tls-crl-file=[<i>file</i>]</dt>
+<dt>--tls-crl-file=[<i>file</i>]</dt>
 <dd> Set or unset a certificate revocation list (CRL) file for TLS. See the <code>tls_crl_file</code> command below.</dd>
-<dt>&#8211;tls-fingerprint=[<i>fingerprint</i>]</dt>
+<dt>--tls-fingerprint=[<i>fingerprint</i>]</dt>
 <dd> Set ot unset the fingerprint of a trusted TLS certificate. See the <code>tls_fingerprint</code> command below.</dd>
-<dt>&#8211;tls-key-file=[<i>file</i>]</dt>
+<dt>--tls-key-file=[<i>file</i>]</dt>
 <dd> Set or unset a key file for TLS encryption. See the <code>tls_key_file</code> command below.</dd>
-<dt>&#8211;tls-cert-file=[<i>file</i>]</dt>
+<dt>--tls-cert-file=[<i>file</i>]</dt>
 <dd> Set or unset a cert file for TLS encryption. See the <code>tls_cert_file</code> command below.</dd>
-<dt>&#8211;tls-certcheck[=(<i>on</i>|<i>off</i>)]</dt>
+<dt>--tls-certcheck[=(<i>on</i>|<i>off</i>)]</dt>
 <dd> Enable or disable server certificate checks for TLS encryption. See the <code>tls_certcheck</code> command below.</dd>
-<dt>&#8211;tls-force-sslv3[=(<i>on</i>|<i>off</i>)]</dt>
+<dt>--tls-force-sslv3[=(<i>on</i>|<i>off</i>)]</dt>
 <dd> Force TLS/SSL version SSLv3. See the <code>tls_force_sslv3</code> command below.</dd>
-<dt>&#8211;tls-min-dh-prime-bits=[<i>bits</i>]</dt>
+<dt>--tls-min-dh-prime-bits=[<i>bits</i>]</dt>
 <dd> Set or unset minimum bit size of the Diffie-Hellman (DH) prime. See the <code>tls_min_dh_prime_bits</code> command below.</dd>
-<dt>&#8211;tls-priorities=[<i>priorities</i>]</dt>
+<dt>--tls-priorities=[<i>priorities</i>]</dt>
 <dd> Set or unset TLS priorities. See the <code>tls_priorities</code> command below.</dd>
-<dt>&#8211;domain=[<i>string</i>]</dt>
+<dt>--domain=[<i>string</i>]</dt>
 <dd> Set the argument of the SMTP EHLO (or LMTP LHLO) command. See the <code>domain</code> command below.</dd></dl>
 </dl>
 <dt><code>Options specific to sendmail mode</code></dt>
 <dl>
 <dl>
-<dt>&#8211;auto-from[=(<i>on</i>|<i>off</i>)]</dt>
+<dt>--auto-from[=(<i>on</i>|<i>off</i>)]</dt>
 <dd> Enable or disable automatic envelope-from addresses. The default is off. See the <code>auto_from</code> command below.</dd>
-<dt>-f, &#8211;from=<i>address</dt>
+<dt>-f, --from=<i>address</dt>
 <dd> Set the envelope-from address. It is only used when auto_from</i> is off.<br/>
  If no account was chosen yet (with <code>--account</code> or <code>--host</code>), this option will choose the first account that has the given envelope-from address (set with the <code>from</code> command). If no such account is found, &quot;default&quot; is used.</dd>
-<dt>&#8211;maildomain=[<i>domain</i>]</dt>
+<dt>--maildomain=[<i>domain</i>]</dt>
 <dd> Set the domain part for generated envelope-from addresses. It is only used when <i>auto_from</i> is on. See the <code>maildomain</code> command below.</dd>
-<dt>-N, &#8211;dsn-notify=(<i>off</i>|<i>cond</i>)</dt>
+<dt>-N, --dsn-notify=(<i>off</i>|<i>cond</i>)</dt>
 <dd> Set or unset DSN notification conditions. See the <code>dsn_notify</code> command below.</dd>
-<dt>-R, &#8211;dsn-return=(<i>off</i>|<i>ret</i>)</dt>
+<dt>-R, --dsn-return=(<i>off</i>|<i>ret</i>)</dt>
 <dd> Set or unset the DSN notification amount. See the <code>dsn_return</code> command below. Note that <i>hdrs</i> is accepted as an alias for <i>headers</i> to be compatible with sendmail.</dd>
-<dt>&#8211;keepbcc[=(<i>on</i>|<i>off</i>)]</dt>
+<dt>--keepbcc[=(<i>on</i>|<i>off</i>)]</dt>
 <dd> Enable or disable the preservation of the Bcc header. See the <code>keepbcc</code> command below.</dd>
-<dt>-X, &#8211;logfile=[<i>file</i>]</dt>
+<dt>-X, --logfile=[<i>file</i>]</dt>
 <dd> Set or unset the log file. See the <code>logfile</code> command below.</dd>
-<dt>&#8211;syslog[=(<i>on</i>|<i>off</i>|<i>facility</i>)]</dt>
+<dt>--syslog[=(<i>on</i>|<i>off</i>|<i>facility</i>)]</dt>
 <dd> Enable or disable syslog logging. See the <code>syslog</code> command below.</dd>
-<dt>-t, &#8211;read-recipients</dt>
+<dt>-t, --read-recipients</dt>
 <dd> Read recipient addresses from the To, Cc, and Bcc headers of the mail in addition to the recipients given on the command line. If any Resent- headers are present, then the addresses from any Resent-To, Resent-Cc, and Resent-Bcc headers in the first block of Resent- headers are used instead.</dd>
-<dt>&#8211;read-envelope-from</dt>
+<dt>--read-envelope-from</dt>
 <dd> Read the envelope from address from the From header of the mail. Currently this header must be on a single line for this option to work correctly.</dd>
-<dt>&#8211;aliases=[<i>file</i>]</dt>
+<dt>--aliases=[<i>file</i>]</dt>
 <dd> Set or unset an aliases file. See the <code>aliases</code> command below.</dd>
 <dt>&#8212;</dt>
 <dd> This marks the end of options. All following arguments will be treated as recipient addresses, even if they start with a `-&#8216;.</dd></dl>
@@ -132,11 +132,11 @@ description: "msmtp – An SMTP client"
 <p> In sendmail mode, an envelope-from address is necessary to send mail. This is the mail address that will be presented to the SMTP server as the originator of the mail. Envelope-from addresses can be generated automatically (when <i>auto_from</i> is enabled) or set explicitly with the <code>from</code> command or <code>--from</code> option. When <i>auto_from</i> is enabled, an envelope-from address of the form user [at] domain will be generated. The local part will be set to <code>USER</code> or, if that fails, to <code>LOGNAME</code> or, if that fails, to the login name of the current user. The domain part can be set with the <code>maildomain</code> command. If the maildomain is empty, the envelope-from address will only consist of the user name and not have a domain part. </p>
 <p> The user can choose which account to use in one of three ways:</p>
 <dl>
-<dt>&#8211;account=<i>id</i></dt>
+<dt>--account=<i>id</i></dt>
 <dd> Use the given account. Command line settings override configuration file settings.</dd>
-<dt>&#8211;host=<i>hostname</i></dt>
+<dt>--host=<i>hostname</i></dt>
 <dd> Use only the settings from the command line; do not use any configuration file data.</dd>
-<dt>&#8211;from=<i>address</i> or &#8211;read-envelope-from</dt>
+<dt>--from=<i>address</i> or --read-envelope-from</dt>
 <dd> Choose the first account from the system or user configuration file that has a matching envelope-from address as specified by a <code>from</code> command. This works only when neither <code>--account</code> nor <code>--host</code> is used.</dd></dl>
 <p> If none of the above options is used (or if no account has a matching <code>from</code> command), then the account &quot;default&quot; is used. </p>
 <p> Skip to the EXAMPLES section for a quick start.</p>

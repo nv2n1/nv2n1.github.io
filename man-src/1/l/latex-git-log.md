@@ -19,7 +19,7 @@ description: "latex-git-log – Generates the version history of a git project a
 <dl>
 <dt><code>--width</code></dt>
 <dd> Set the width in cm of the commit message field in the LaTeX table. If this parameter is not set then the table is not vertically limited. That means that if you have a very long commit message then the table will probably not fit on the page and you will get a &#8220;Overfull&#8221; error message from TeX. </dd>
-<p> In this case you should specify the width of the column containing the commit messages. I normally use something like &#8211;width=14 for DIN A4 in landscape.</p>
+<p> In this case you should specify the width of the column containing the commit messages. I normally use something like --width=14 for DIN A4 in landscape.</p>
 <dt><code>--git-c-add</code></dt>
 <dd> Set an base URL to link to a commit. This script will automatically try to use the base URL for github.</dd>
 <dt><code>--lang</code></dt>

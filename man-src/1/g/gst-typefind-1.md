@@ -19,11 +19,11 @@ description: "gst-typefind – print Media type of file"
 <dt><code>--help</code></dt>
 <dd> Print help synopsis and available FLAGS</dd>
 <dt><code>--gst-info-mask=FLAGS</code></dt>
-<dd> <i>GStreamer</i> info flags to set (list with &#8211;help)</dd>
+<dd> <i>GStreamer</i> info flags to set (list with --help)</dd>
 <dt><code>--gst-debug-mask=FLAGS</code></dt>
-<dd> <i>GStreamer</i> debugging flags to set (list with &#8211;help)</dd>
+<dd> <i>GStreamer</i> debugging flags to set (list with --help)</dd>
 <dt><code>--gst-mask=FLAGS</code></dt>
-<dd> <i>GStreamer</i> info and debugging flags to set (list with &#8211;help)</dd>
+<dd> <i>GStreamer</i> info and debugging flags to set (list with --help)</dd>
 <dt><code>--gst-plugin-spew</code></dt>
 <dd> <i>GStreamer</i> info flags to set Enable printout of errors while loading <i>GStreamer</i> plugins</dd>
 <dt><code>--gst-plugin-path=PATH</code></dt>

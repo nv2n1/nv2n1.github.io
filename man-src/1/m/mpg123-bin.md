@@ -28,7 +28,7 @@ description: "mpg123 – play audio MPEG 1.0/2.0/2.5 stream (layers 1, 2 and 3)"
 <dt><code>--fuzzy</code></dt>
 <dd>Enable fuzzy seeks (guessing byte offsets or using approximate seek points from Xing TOC). Without that, seeks need a first scan through the file before they can jump at positions. You can decide here: sample-accurate operation with gapless features or faster (fuzzy) seeking.</dd>
 <dt><code>-y</code>, <code>--no-resync</code></dt>
-<dd>Do NOT try to resync and continue decoding if an error occurs in the input file. Normally, <code>mpg123</code> tries to keep the playback alive at all costs, including skipping invalid material and searching new header when something goes wrong. With this switch you can make it bail out on data errors (and perhaps spare your ears a bad time). Note that this switch has been renamed from &#8211;resync. The old name still works, but is not advertised or recommened to use (subject to removal in future).</dd>
+<dd>Do NOT try to resync and continue decoding if an error occurs in the input file. Normally, <code>mpg123</code> tries to keep the playback alive at all costs, including skipping invalid material and searching new header when something goes wrong. With this switch you can make it bail out on data errors (and perhaps spare your ears a bad time). Note that this switch has been renamed from --resync. The old name still works, but is not advertised or recommened to use (subject to removal in future).</dd>
 <dt><code>--resync-limit </code><i>bytes</i></dt>
 <dd>Set number of bytes to search for valid MPEG data once lost in stream; &lt;0 means search whole stream. If you know there are huge chunks of invalid data in your files&#8230; here is your hammer. Note: Only since version 1.14 this also increases the amount of junk skipped on beginning.</dd>
 <dt><code>-p </code><i>URL </i>| <code>none</code>, <code>--proxy </code><i>URL </i>| <code>none</dt>
@@ -46,7 +46,7 @@ description: "mpg123 – play audio MPEG 1.0/2.0/2.5 stream (layers 1, 2 and 3)"
 <dt><code>--continue</dt>
 <dd>Enable playlist continuation mode. This changes frame skipping to apply only to the first track and also continues to play following tracks in playlist after the selected one. Also, the option to play a number of frames only applies to the whole playlist. Basically, this tries to treat the playlist more like one big stream (like, an audio book). The current track number in list (1-based) and frame number (0-based) are printed at exit (useful if you interrupted playback and want to continue later). Note that the continuation info is printed to standard output unless the switch for piping audio data to standard out is used. Also, it really makes sense to work with actual playlist files instead of lists of file names as arguments, to keep track positions consistent.</dd>
 <dt>--loop </code><i>times</i></dt>
-<dd>for looping track(s) a certain number of times, &lt; 0 means infinite loop (not with &#8211;random!).</dd>
+<dd>for looping track(s) a certain number of times, &lt; 0 means infinite loop (not with --random!).</dd>
 <dt><code>--keep-open</code></dt>
 <dd>For remote control mode: Keep loaded file open after reaching end.</dd>
 <dt><code>--timeout </code><i>seconds</i></dt>
@@ -66,7 +66,7 @@ description: "mpg123 – play audio MPEG 1.0/2.0/2.5 stream (layers 1, 2 and 3)"
 </dl>
 <h2>OUTPUT and PROCESSING OPTIONS</h2>
 <dl COMPACT>
-<dt><code>-o </code><i>module</i>, &#8211;output <i>module</i></dt>
+<dt><code>-o </code><i>module</i>, --output <i>module</i></dt>
 <dd>Select audio output module. You can provide a comma-separated list to use the first one that works.</dd>
 <dt><code>--list-modules</dt>
 <dd>List the available modules.</dd>
@@ -77,7 +77,7 @@ description: "mpg123 – play audio MPEG 1.0/2.0/2.5 stream (layers 1, 2 and 3)"
 <dt><code>-O </code><i>file</i>, <code>--outfile</dt>
 <dd>Write raw output into a file (instead of simply redirecting standard output to a file with the shell).</dd>
 <dt>-w </code><i>file</i>, <code>--wav</dt>
-<dd>Write output as WAV file. This will cause the MPEG stream to be decoded and saved as file </code><i>file</i> , or standard output if <i>&#8211;</i> is used as file name. You can also use <i>&#8211;au</i> and <i>&#8211;cdr</i> for AU and CDR format, respectively. Note that WAV/AU writing to non-seekable files, or redirected stdout, needs some thought. Since 1.16.0, the logic changed to writing the header with the first actual data. This avoids spurious WAV headers in a pipe, for example. The result of decoding nothing to WAV/AU is a file consisting just of the header when it is seekable and really nothing when not (not even a header). Correctly writing data with prophetic headers to stdout is no easy business.</dd>
+<dd>Write output as WAV file. This will cause the MPEG stream to be decoded and saved as file </code><i>file</i> , or standard output if <i>&#8211;</i> is used as file name. You can also use <i>--au</i> and <i>--cdr</i> for AU and CDR format, respectively. Note that WAV/AU writing to non-seekable files, or redirected stdout, needs some thought. Since 1.16.0, the logic changed to writing the header with the first actual data. This avoids spurious WAV headers in a pipe, for example. The result of decoding nothing to WAV/AU is a file consisting just of the header when it is seekable and really nothing when not (not even a header). Correctly writing data with prophetic headers to stdout is no easy business.</dd>
 <dt><code>--au </code><i>file</dt>
 <dd>Does not play the MPEG file but writes it to file</i> in SUN audio format. If &#8211; is used as the filename, the AU file is written to stdout. See paragraph about WAV writing for header fun with non-seekable streams.</dd>
 <dt><code>--cdr </code><i>file</dt>
@@ -87,7 +87,7 @@ description: "mpg123 – play audio MPEG 1.0/2.0/2.5 stream (layers 1, 2 and 3)"
 <dt><code>--cpu&nbsp;</code><i>decoder-type</i></dt>
 <dd>Selects a certain decoder (optimized for specific CPU), for example i586 or MMX. The list of available decoders can vary; depending on the build and what your CPU supports. This options is only availabe when the build actually includes several optimized decoders.</dd>
 <dt><code>--test-cpu</code></dt>
-<dd>Tests your CPU and prints a list of possible choices for &#8211;cpu.</dd>
+<dd>Tests your CPU and prints a list of possible choices for --cpu.</dd>
 <dt><code>--list-cpu</code></dt>
 <dd>Lists all available decoder choices, regardless of support by your CPU.</dd>
 <dt><code>-g </code><i>gain</i>, <code>--gain </code><i>gain</dt>
@@ -105,7 +105,7 @@ description: "mpg123 – play audio MPEG 1.0/2.0/2.5 stream (layers 1, 2 and 3)"
 <dt><code>--stereo</code></dt>
 <dd>Force stereo output</dd>
 <dt><code>-r </code><i>rate</i>, <code>--rate </code><i>rate</dt>
-<dd>Set sample rate (default: automatic). You may want to change this if you need a constant bitrate independent of the mpeg stream rate. mpg123 automagically converts the rate. You should then combine this with &#8211;stereo or &#8211;mono.</dd>
+<dd>Set sample rate (default: automatic). You may want to change this if you need a constant bitrate independent of the mpeg stream rate. mpg123 automagically converts the rate. You should then combine this with --stereo or --mono.</dd>
 <dt></i><code>-2</code>, <code>--2to1</code>; <code>-4</code>, <code>--4to1</code></dt>
 <dd>Performs a downsampling of ratio 2:1 (22 kHz) or 4:1 (11 kHz) on the output stream, respectively. Saves some CPU cycles, but at least the 4:1 ratio sounds ugly.</dd>
 <dt><code>--pitch&nbsp;</code><i>value</i></dt>

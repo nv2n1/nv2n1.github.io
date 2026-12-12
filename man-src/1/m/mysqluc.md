@@ -41,13 +41,13 @@ show variables          Display list of variables.
 </dd></dl>
 <p> One of the most helpful base commands is the ability to see the options for a given utility by typing &#8216;help &lt;utility&gt;&#8217;. When the user types this command and presses ENTER, the console will display a list of all of the options for the utility. </p>
 <p> The console provides tab completion for all commands, options for utilities, and user-defined variables. Tab completion for commands allows users to specify the starting N characters of a command and press TAB to complete the command. If there are more than one command that matches the prefix, and the user presses TAB twice, a list of all possible matches is displayed. </p>
-<p> Tab completion for options is similar. The user must first type a valid MySQL Utility command then types the first N characters of a command and presses TAB, for example &#8211;verb&lt;TAB&gt;. In this case, the console will complete the option. For the cases where an option requires a value, the console will complete the option name and append the &#8216;=&#8217; character. Tab completion for options works for both the full name and the alias (if available). If the user presses TAB twice, the console will display a list of matching options. Pressing TAB twice immediately after typing the name of a MySQL Utility will display a list of all options for that utility. </p>
-<p> Tab completion for variables works the same as that for options. In this case, the user must first type the &#8216;$&#8217; character then press TAB. For example, if a variable $SERVER1 exists, when the user types &#8211;server=$SER&lt;TAB&gt;, the console will complete the $SERVER variable name. For cases where there are multiple variables, pressing TAB twice will display a list of all matches to the first $+N characters. Pressing TAB twice after typing only the $ character will display a list of all variables. </p>
+<p> Tab completion for options is similar. The user must first type a valid MySQL Utility command then types the first N characters of a command and presses TAB, for example --verb&lt;TAB&gt;. In this case, the console will complete the option. For the cases where an option requires a value, the console will complete the option name and append the &#8216;=&#8217; character. Tab completion for options works for both the full name and the alias (if available). If the user presses TAB twice, the console will display a list of matching options. Pressing TAB twice immediately after typing the name of a MySQL Utility will display a list of all options for that utility. </p>
+<p> Tab completion for variables works the same as that for options. In this case, the user must first type the &#8216;$&#8217; character then press TAB. For example, if a variable $SERVER1 exists, when the user types --server=$SER&lt;TAB&gt;, the console will complete the $SERVER variable name. For cases where there are multiple variables, pressing TAB twice will display a list of all matches to the first $+N characters. Pressing TAB twice after typing only the $ character will display a list of all variables. </p>
 <p> Note: the console does not require typing the &#8216;mysql&#8217; prefix for the utility. For example, if the user types &#8216;disku&lt;TAB&gt;&#8217; the console will complete the command with &#8216;diskusage &#8216;. </p>
 <p> Executing utilities is accomplished by typing the complete command and pressing ENTER. The user does not have to type &#8216;python&#8217; or provide the &#8216;.py&#8217; file extension. The console will add these if needed. </p>
 <p> The user can also run commands using the option <code>--execute</code>. The value for this option is a semi-colon separated list of commands to execute. These can be base commands or MySQL Utility commands. The console will execute each command and display the output. All commands to be run by the console must appear inside a quoted string and separated by semi-colons. Commands outside of the quoted string will be treated as arguments for the mysqluc utility itself and thus ignored for execution. </p>
 <p> Note: if there is an error in the console or related code, the console will stop executing commands at the point of failure. Commands may also be piped into the console using a mechanism like &#8216;echo &#8220;&lt;commands&gt;&#8221; | mysqluc&#8221;. </p>
-<p> The console also allows users to set user-defined variables for commonly used values in options. The syntax is simply &#8216;set VARNAME=VALUE&#8217;. The user can see a list of all variables by entering the &#8216;show variables&#8217; command. To use the values of these variables in utility commands, the user must prefix the value with a &#8216;$&#8217;. For example, &#8211;server=$SERVER1 will substitute the value of the SERVER1 user-defined variable when the utility is executed. </p>
+<p> The console also allows users to set user-defined variables for commonly used values in options. The syntax is simply &#8216;set VARNAME=VALUE&#8217;. The user can see a list of all variables by entering the &#8216;show variables&#8217; command. To use the values of these variables in utility commands, the user must prefix the value with a &#8216;$&#8217;. For example, --server=$SERVER1 will substitute the value of the SERVER1 user-defined variable when the utility is executed. </p>
 <p> Note: user-defined variables have a session lifetime. They are not saved from one execution to another of the users console. </p>
 <p> User-defined variables may also be set by passing them as arguments to the mysqluc command. For example, to set the SERVER1 variable and launch the console, the user can launch the console using this command.: </p>
 <dl>
@@ -59,25 +59,25 @@ $ mysqluc SERVER1=root [at] localhost
 <p> The user can provide any number of user-defined variables but they must contain a value and no spaces around the &#8216;=&#8217; character. Once the console is launched, the user can see all variables using the &#8216;show variables&#8217; command.<br/>
 OPTIONS </p>
 <dl>
-<dd> &bull; &#8211;version </dd>
+<dd> &bull; --version </dd>
 <p> show program&#8217;s version number and exit</dl>
 <dl>
-<dd> &bull; &#8211;help </dd>
+<dd> &bull; --help </dd>
 <p> show the program&#8217;s help page</dl>
 <dl>
-<dd> &bull; &#8211;verbose, -v </dd>
+<dd> &bull; --verbose, -v </dd>
 <p> control how much information is displayed. For example, <code>-v</code> = verbose, <code>-vv</code> = more verbose, <code>-vvv</code> = debug</dl>
 <dl>
-<dd> &bull; &#8211;quiet </dd>
+<dd> &bull; --quiet </dd>
 <p> suppress all informational messages</dl>
 <dl>
-<dd> &bull; &#8211;execute &lt;commands&gt;, -e &lt;commands&gt; </dd>
+<dd> &bull; --execute &lt;commands&gt;, -e &lt;commands&gt; </dd>
 <p> Execute commands and exit. Multiple commands are separated with semi-colons. Note: some platforms may require double quotes around command list.</dl>
 <dl>
-<dd> &bull; &#8211;utildir &lt;path&gt; </dd>
+<dd> &bull; --utildir &lt;path&gt; </dd>
 <p> location of utilities</dl>
 <dl>
-<dd> &bull; &#8211;width &lt;number&gt; </dd>
+<dd> &bull; --width &lt;number&gt; </dd>
 <p> Display width</dl>
 <p>NOTES </p>
 <p> Using the <code>--execute</code> option or piping commands to the console may require quotes or double quotes (for example, on Windows).<br/>
@@ -111,10 +111,10 @@ mysqldiskusage    show disk usage for databases<br/>
 mysqlserverinfo   show server information<br/>
 mysqlserverclone  start another instance of a running server
 </dd></dl>
-<p> The following demonstrates launching the console to run several commands using the &#8211;execute option to including setting a variable for a server connection and executing a utility using variable substitution. Note: it may be necessary to escape the &#8216;$&#8217; on some platforms (for example, Linux). Output below is an excerpt and is representational only.: </p>
+<p> The following demonstrates launching the console to run several commands using the --execute option to including setting a variable for a server connection and executing a utility using variable substitution. Note: it may be necessary to escape the &#8216;$&#8217; on some platforms (for example, Linux). Output below is an excerpt and is representational only.: </p>
 <dl>
 <dd>
-$ mysqluc &#8211; e &#8220;set SERVER=root [at] host123; mysqldiskusage &#8211;server=\$SERVER&#8221;<br/>
+$ mysqluc &#8211; e &#8220;set SERVER=root [at] host123; mysqldiskusage --server=\$SERVER&#8221;<br/>
 #Source on host123 : &#8230; connected.<br/>
             NOTICE : Your user account does not have read access to the datadir.Data sizes will be calculated and actual file sizes may be omitted.Some features may be unavailable.<br/>
 #Database totals:<br/>
@@ -128,7 +128,7 @@ $ mysqluc &#8211; e &#8220;set SERVER=root [at] host123; mysqldiskusage &#8211;s
 <p> The following demonstrates launching the console using the commands shown above but piped into the console on the command line. The results are the same as above.: </p>
 <dl>
 <dd>
-$ echo &#8220;set SERVER=root [at] host123; mysqldiskusage &#8211;server=\$SERVER&#8221; | mysqluc
+$ echo &#8220;set SERVER=root [at] host123; mysqldiskusage --server=\$SERVER&#8221; | mysqluc
 </dd></dl>
 <p> The following demonstrates launching the console and setting variables via the command line.: </p>
 <dl>

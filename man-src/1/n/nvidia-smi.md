@@ -19,50 +19,50 @@ description: "nvidia-smi – NVIDIA System Management Interface program"
 <p> <code>Python bindings:</code> <i><a rel="nofollow" href="http://pypi.python.org/pypi/nvidia-ml-py/">http://pypi.python.org/pypi/nvidia-ml-py/</a></i> </p>
 <h2>OPTIONS</h2>
 <h3>GENERAL OPTIONS</h3>
-<h3>-h, &#8211;help</h3>
+<h3>-h, --help</h3>
 <p> Print usage information and exit. </p>
 <h3>SUMMARY OPTIONS</h3>
-<h3>-L, &#8211;list-gpus</h3>
+<h3>-L, --list-gpus</h3>
 <p> List each of the NVIDIA GPUs in the system, along with their UUIDs.</p>
-<h3>-B, &#8211;list-excluded-gpus</h3>
+<h3>-B, --list-excluded-gpus</h3>
 <p> List each of the excluded NVIDIA GPUs in the system, along with their UUIDs. </p>
 <h3>QUERY OPTIONS</h3>
-<h3>-q, &#8211;query</h3>
+<h3>-q, --query</h3>
 <p> Display GPU or Unit info. Displayed info includes all data listed in the (<i>GPU ATTRIBUTES</i>) or (<i>UNIT ATTRIBUTES</i>) sections of this document. Some devices and/or environments don&#8217;t support all possible information. Any unsupported data is indicated by a &quot;N/A&quot; in the output. By default information for all available GPUs or Units is displayed. Use the <code>-i</code> option to restrict the output to a single GPU or Unit. </p>
 <h3>[plus optional]</h3>
-<h3>-u, &#8211;unit</h3>
+<h3>-u, --unit</h3>
 <p> Display Unit data instead of GPU data. Unit data is only available for NVIDIA S-class Tesla enclosures. </p>
-<h3>-i, &#8211;id=ID</h3>
+<h3>-i, --id=ID</h3>
 <p> Display data for a single specified GPU or Unit. The specified id may be the GPU/Unit&#8217;s 0-based index in the natural enumeration returned by the driver, the GPU&#8217;s board serial number, the GPU&#8217;s UUID, or the GPU&#8217;s PCI bus ID (as domain:bus:device.function in hex). It is recommended that users desiring consistency use either UUID or PCI bus ID, since device enumeration ordering is not guaranteed to be consistent between reboots and board serial number might be shared between multiple GPUs on the same board. </p>
-<h3>-f FILE, &#8211;filename=FILE</h3>
+<h3>-f FILE, --filename=FILE</h3>
 <p> Redirect query output to the specified file in place of the default stdout. The specified file will be overwritten. </p>
-<h3>-x, &#8211;xml-format</h3>
+<h3>-x, --xml-format</h3>
 <p> Produce XML output in place of the default human-readable format. Both GPU and Unit query outputs conform to corresponding DTDs. These are available via the <code>--dtd</code> flag. </p>
-<h3>&#8211;dtd</h3>
+<h3>--dtd</h3>
 <p> Use with <code>-x</code>. Embed the DTD in the XML output. </p>
-<h3>&#8211;debug=FILE</h3>
+<h3>--debug=FILE</h3>
 <p> Produces an encrypted debug log for use in submission of bugs back to NVIDIA. </p>
-<h3>-d TYPE, &#8211;display=TYPE</h3>
+<h3>-d TYPE, --display=TYPE</h3>
 <p> Display only selected information: MEMORY, UTILIZATION, ECC, TEMPERATURE, POWER, CLOCK, COMPUTE, PIDS, PERFORMANCE, SUPPORTED_CLOCKS, PAGE_RETIREMENT, ACCOUNTING, ENCODER_STATS, ROW_REMAPPER, VOLTAGE. Flags can be combined with comma e.g. &quot;MEMORY,ECC&quot;. Sampling data with max, min and avg is also returned for POWER, UTILIZATION and CLOCK display types. Doesn&#8217;t work with -u/&#8211;unit or -x/&#8211;xml-format flags. </p>
-<h3>-l SEC, &#8211;loop=SEC</h3>
+<h3>-l SEC, --loop=SEC</h3>
 <p> Continuously report query data at the specified interval, rather than the default of just once. The application will sleep in-between queries. Note that on Linux ECC error or XID error events will print out during the sleep period if the <i>-x</i> flag was not specified. Pressing Ctrl+C at any time will abort the loop, which will otherwise run indefinitely. If no argument is specified for the <code>-l</code> form a default interval of 5 seconds is used. </p>
 <h3>SELECTIVE QUERY OPTIONS</h3>
 <p> Allows the caller to pass an explicit list of properties to query. </p>
 <h3>[one of]</h3>
-<h3>&#8211;query-gpu=</h3>
-<p> Information about GPU. Pass comma separated list of properties you want to query. e.g. &#8211;query-gpu=pci.bus_id,persistence_mode. Call &#8211;help-query-gpu for more info. </p>
-<h3>&#8211;query-supported-clocks=</h3>
-<p> List of supported clocks. Call &#8211;help-query-supported-clocks for more info. </p>
-<h3>&#8211;query-compute-apps=</h3>
-<p> List of currently active compute processes. Call &#8211;help-query-compute-apps for more info.</p>
-<h3>&#8211;query-accounted-apps=</h3>
-<p> List of accounted compute processes. Call &#8211;help-query-accounted-apps for more info. This query is not supported on vGPU host. </p>
-<h3>&#8211;query-retired-pages=</h3>
-<p> List of GPU device memory pages that have been retired. Call &#8211;help-query-retired-pages for more info. </p>
-<h3>&#8211;query-remapped-rows=</h3>
-<p> Information about remapped rows. Call &#8211;help-query-remapped-rows for more info. </p>
+<h3>--query-gpu=</h3>
+<p> Information about GPU. Pass comma separated list of properties you want to query. e.g. --query-gpu=pci.bus_id,persistence_mode. Call --help-query-gpu for more info. </p>
+<h3>--query-supported-clocks=</h3>
+<p> List of supported clocks. Call --help-query-supported-clocks for more info. </p>
+<h3>--query-compute-apps=</h3>
+<p> List of currently active compute processes. Call --help-query-compute-apps for more info.</p>
+<h3>--query-accounted-apps=</h3>
+<p> List of accounted compute processes. Call --help-query-accounted-apps for more info. This query is not supported on vGPU host. </p>
+<h3>--query-retired-pages=</h3>
+<p> List of GPU device memory pages that have been retired. Call --help-query-retired-pages for more info. </p>
+<h3>--query-remapped-rows=</h3>
+<p> Information about remapped rows. Call --help-query-remapped-rows for more info. </p>
 <h3>[mandatory]</h3>
-<h3>&#8211;format=</h3>
+<h3>--format=</h3>
 <p> Comma separated list of format options:</p>
 <dl>
 <dt>&bull;</dt>
@@ -73,30 +73,30 @@ description: "nvidia-smi – NVIDIA System Management Interface program"
 <dd> nounits &#8211; don&#8217;t print units for numerical values </dd>
 </dl>
 <h3>[plus any of]</h3>
-<h3>-i, &#8211;id=ID</h3>
+<h3>-i, --id=ID</h3>
 <p> Display data for a single specified GPU. The specified id may be the GPU&#8217;s 0-based index in the natural enumeration returned by the driver, the GPU&#8217;s board serial number, the GPU&#8217;s UUID, or the GPU&#8217;s PCI bus ID (as domain:bus:device.function in hex). It is recommended that users desiring consistency use either UUID or PCI bus ID, since device enumeration ordering is not guaranteed to be consistent between reboots and board serial number might be shared between multiple GPUs on the same board. </p>
-<h3>-f FILE, &#8211;filename=FILE</h3>
+<h3>-f FILE, --filename=FILE</h3>
 <p> Redirect query output to the specified file in place of the default stdout. The specified file will be overwritten. </p>
-<h3>-l SEC, &#8211;loop=SEC</h3>
+<h3>-l SEC, --loop=SEC</h3>
 <p> Continuously report query data at the specified interval, rather than the default of just once. The application will sleep in-between queries. Note that on Linux ECC error or XID error events will print out during the sleep period if the <i>-x</i> flag was not specified. Pressing Ctrl+C at any time will abort the loop, which will otherwise run indefinitely. If no argument is specified for the <code>-l</code> form a default interval of 5 seconds is used. </p>
-<h3>-lms ms, &#8211;loop-ms=ms</h3>
+<h3>-lms ms, --loop-ms=ms</h3>
 <p> Same as -l,&#8211;loop but in milliseconds. </p>
 <h3>DEVICE MODIFICATION OPTIONS</h3>
 <h3>[any one of]</h3>
-<h3>-pm, &#8211;persistence-mode=MODE</h3>
+<h3>-pm, --persistence-mode=MODE</h3>
 <p> Set the persistence mode for the target GPUs. See the (<i>GPU ATTRIBUTES</i>) section for a description of persistence mode. Requires root. Will impact all GPUs unless a single GPU is specified using the <i>-i</i> argument. The effect of this operation is immediate. However, it does not persist across reboots. After each reboot persistence mode will default to &quot;Disabled&quot;. Available on Linux only. </p>
-<h3>-e, &#8211;ecc-config=CONFIG</h3>
+<h3>-e, --ecc-config=CONFIG</h3>
 <p> Set the ECC mode for the target GPUs. See the (<i>GPU ATTRIBUTES</i>) section for a description of ECC mode. Requires root. Will impact all GPUs unless a single GPU is specified using the <i>-i</i> argument. This setting takes effect after the next reboot and is persistent. </p>
-<h3>-p, &#8211;reset-ecc-errors=TYPE</h3>
+<h3>-p, --reset-ecc-errors=TYPE</h3>
 <p> Reset the ECC error counters for the target GPUs. See the (<i>GPU ATTRIBUTES</i>) section for a description of ECC error counter types. Available arguments are 0|VOLATILE or 1|AGGREGATE. Requires root. Will impact all GPUs unless a single GPU is specified using the <i>-i</i> argument. The effect of this operation is immediate. </p>
-<h3>-c, &#8211;compute-mode=MODE</h3>
+<h3>-c, --compute-mode=MODE</h3>
 <p> Set the compute mode for the target GPUs. See the (<i>GPU ATTRIBUTES</i>) section for a description of compute mode. Requires root. Will impact all GPUs unless a single GPU is specified using the <i>-i</i> argument. The effect of this operation is immediate. However, it does not persist across reboots. After each reboot compute mode will reset to &quot;DEFAULT&quot;. </p>
-<h3>-dm TYPE, &#8211;driver-model=TYPE</h3>
-<h3>-fdm TYPE, &#8211;force-driver-model=TYPE</h3>
+<h3>-dm TYPE, --driver-model=TYPE</h3>
+<h3>-fdm TYPE, --force-driver-model=TYPE</h3>
 <p> Enable or disable TCC driver model. For Windows only. Requires administrator privileges. <i>-dm</i> will fail if a display is attached, but <i>-fdm</i> will force the driver model to change. Will impact all GPUs unless a single GPU is specified using the <i>-i</i> argument. A reboot is required for the change to take place. See <code>Driver Model</code> for more information on Windows driver models. </p>
-<h3> &#8211;gom=MODE</h3>
+<h3> --gom=MODE</h3>
 <p> Set GPU Operation Mode: 0/ALL_ON, 1/COMPUTE, 2/LOW_DP Supported on GK110 M-class and X-class Tesla products from the Kepler family. Not supported on Quadro and Tesla C-class products. LOW_DP and ALL_ON are the only modes supported on GeForce Titan devices. Requires administrator privileges. See <i>GPU Operation Mode</i> for more information about GOM. GOM changes take effect after reboot. The reboot requirement might be removed in the future. Compute only GOMs don&#8217;t support WDDM (Windows Display Driver Model) </p>
-<h3>-r, &#8211;gpu-reset</h3>
+<h3>-r, --gpu-reset</h3>
 <p> Trigger a reset of one or more GPUs. Can be used to clear GPU HW and SW state in situations that would otherwise require a machine reboot. Typically useful if a double bit ECC error has occurred. Optional <i>-i</i> switch can be used to target one or more specific devices. Without this option, all GPUs are reset. Requires root. There can&#8217;t be any applications using these devices (e.g. CUDA application, graphics application like X server, monitoring application like other instance of nvidia-smi). There also can&#8217;t be any compute applications running on any other GPU in the system. </p>
 <p> Starting with the NVIDIA Ampere architecture, GPUs with NVLink connections can be individually reset. On NVSwitch systems, Fabric Manager is required to facilitate reset. </p>
 <p> If Fabric Manager is not running, or if any of the GPUs being reset are based on an architecture preceding the NVIDIA Ampere architecture, any GPUs with NVLink connections to a GPU being reset must also be reset in the same command. This can be done either by omitting the <i>-i</i> switch, or using the <i>-i</i> switch to specify the GPUs to be reset. If the <i>-i</i> option does not specify a complete set of NVLink GPUs to reset, this command will issue an error identifying the additional GPUs that must be included in the reset command. </p>
@@ -104,46 +104,46 @@ description: "nvidia-smi – NVIDIA System Management Interface program"
 <p> Following a reset, it is recommended that the health of each reset GPU be verified before further use. If any GPU is not healthy a complete reset should be instigated by power cycling the node. </p>
 <p> GPU reset operation will not be supported on MIG enabled vGPU guests. </p>
 <p> Visit <i><a rel="nofollow" href="http://developer.nvidia.com/gpu-deployment-kit">http://developer.nvidia.com/gpu-deployment-kit</a></i> to download the GDK. </p>
-<h3>-lgc, &#8211;lock-gpu-clocks=MIN_GPU_CLOCK,MAX_GPU_CLOCK</h3>
+<h3>-lgc, --lock-gpu-clocks=MIN_GPU_CLOCK,MAX_GPU_CLOCK</h3>
 <p> Specifies &lt;minGpuClock,maxGpuClock&gt; clocks as a pair (e.g. 1500,1500) that defines closest desired locked GPU clock speed in MHz. Input can also use be a singular desired clock value (e.g. &lt;GpuClockValue&gt;). Supported on Volta+. Requires root </p>
-<h3>-rgc, &#8211;reset-gpu-clocks</h3>
+<h3>-rgc, --reset-gpu-clocks</h3>
 <p> Resets the GPU clocks to the default value. Supported on Volta+. Requires root. </p>
-<h3>-ac, &#8211;applications-clocks=MEM_CLOCK,GRAPHICS_CLOCK</h3>
+<h3>-ac, --applications-clocks=MEM_CLOCK,GRAPHICS_CLOCK</h3>
 <p> Specifies maximum &lt;memory,graphics&gt; clocks as a pair (e.g. 2000,800) that defines GPU&#8217;s speed while running applications on a GPU. Supported on Maxwell-based GeForce and from the Kepler+ family in Tesla/Quadro/Titan devices. Requires root. </p>
-<h3>-rac, &#8211;reset-applications-clocks</h3>
+<h3>-rac, --reset-applications-clocks</h3>
 <p> Resets the applications clocks to the default value. Supported on Maxwell-based GeForce and from the Kepler+ family in Tesla/Quadro/Titan devices. Requires root. </p>
-<h3>-pl, &#8211;power-limit=POWER_LIMIT</h3>
+<h3>-pl, --power-limit=POWER_LIMIT</h3>
 <p> Specifies maximum power limit in watts. Accepts integer and floating point numbers. Only on supported devices from Kepler family. Requires administrator privileges. Value needs to be between Min and Max Power Limit as reported by nvidia-smi. </p>
-<h3>-cc, &#8211;cuda-clocks=MODE</h3>
+<h3>-cc, --cuda-clocks=MODE</h3>
 <p> Overrides or restores default CUDA clocks Available arguments are 0|RESTORE_DEFAULT or 1|OVERRIDE. </p>
-<h3>-am, &#8211;accounting-mode=MODE</h3>
+<h3>-am, --accounting-mode=MODE</h3>
 <p> Enables or disables GPU Accounting. With GPU Accounting one can keep track of usage of resources throughout lifespan of a single process. Only on supported devices from Kepler family. Requires administrator privileges. Available arguments are 0|DISABLED or 1|ENABLED. </p>
-<h3>-caa, &#8211;clear-accounted-apps</h3>
+<h3>-caa, --clear-accounted-apps</h3>
 <p> Clears all processes accounted so far. Only on supported devices from Kepler family. Requires administrator privileges. </p>
-<h3> &#8211;auto-boost-default=MODE</h3>
+<h3> --auto-boost-default=MODE</h3>
 <p> Set the default auto boost policy to 0/DISABLED or 1/ENABLED, enforcing the change only after the last boost client has exited. Only on certain Tesla devices from the Kepler+ family and Maxwell-based GeForce devices. Requires root. </p>
-<h3> &#8211;auto-boost-default-force=MODE</h3>
+<h3> --auto-boost-default-force=MODE</h3>
 <p> Set the default auto boost policy to 0/DISABLED or 1/ENABLED, enforcing the change immediately. Only on certain Tesla devices from the Kepler+ family and Maxwell-based GeForce devices. Requires root. </p>
-<h3> &#8211;auto-boost-permission=MODE</h3>
+<h3> --auto-boost-permission=MODE</h3>
 <p> Allow non-admin/root control over auto boost mode. Available arguments are 0|UNRESTRICTED, 1|RESTRICTED. Only on certain Tesla devices from the Kepler+ family and Maxwell-based GeForce devices. Requires root. </p>
-<h3>-mig, &#8211;multi-instance-gpu=MODE</h3>
+<h3>-mig, --multi-instance-gpu=MODE</h3>
 <p> Enables or disables Multi Instance GPU mode. Only supported on devices based on the NVIDIA Ampere architecture. Requires root. Available arguments are 0|DISABLED or 1|ENABLED. </p>
 <h3>[plus optional]</h3>
-<h3>-i, &#8211;id=ID</h3>
+<h3>-i, --id=ID</h3>
 <p> Modify a single specified GPU. The specified id may be the GPU/Unit&#8217;s 0-based index in the natural enumeration returned by the driver, the GPU&#8217;s board serial number, the GPU&#8217;s UUID, or the GPU&#8217;s PCI bus ID (as domain:bus:device.function in hex). It is recommended that users desiring consistency use either UUID or PCI bus ID, since device enumeration ordering is not guaranteed to be consistent between reboots and board serial number might be shared between multiple GPUs on the same board. </p>
 <h3>UNIT MODIFICATION OPTIONS</h3>
-<h3>-t, &#8211;toggle-led=STATE</h3>
+<h3>-t, --toggle-led=STATE</h3>
 <p> Set the LED indicator state on the front and back of the unit to the specified color. See the (<i>UNIT ATTRIBUTES</i>) section for a description of the LED states. Allowed colors are 0|GREEN and 1|AMBER. Requires root. </p>
 <h3>[plus optional]</h3>
-<h3>-i, &#8211;id=ID</h3>
+<h3>-i, --id=ID</h3>
 <p> Modify a single specified Unit. The specified id is the Unit&#8217;s 0-based index in the natural enumeration returned by the driver. </p>
 <h3>SHOW DTD OPTIONS</h3>
-<h3>&#8211;dtd</h3>
+<h3>--dtd</h3>
 <p> Display Device or Unit DTD. </p>
 <h3>[plus optional]</h3>
-<h3>-f FILE, &#8211;filename=FILE</h3>
+<h3>-f FILE, --filename=FILE</h3>
 <p> Redirect query output to the specified file in place of the default stdout. The specified file will be overwritten. </p>
-<h3>-u, &#8211;unit</h3>
+<h3>-u, --unit</h3>
 <p> Display Unit DTD instead of device DTD. </p>
 <h3>stats</h3>
 <p> Display statistics information about the GPU. Use &quot;nvidia-smi stats -h&quot; for more information. Linux only. </p>
@@ -154,7 +154,7 @@ description: "nvidia-smi – NVIDIA System Management Interface program"
 <h3>nvlink</h3>
 <p> Display nvlink information. Use &quot;nvidia-smi nvlink -h&quot; for more information. </p>
 <h3>clocks</h3>
-<p> Query and control clocking behavior. Currently, this only pertains to synchronized boost. Use &quot;nvidia-smi clocks &#8211;help&quot; for more information. </p>
+<p> Query and control clocking behavior. Currently, this only pertains to synchronized boost. Use &quot;nvidia-smi clocks --help&quot; for more information. </p>
 <h3>vgpu</h3>
 <p> Display information on GRID virtual GPUs. Use &quot;nvidia-smi vgpu -h&quot; for more information. </p>
 <h3>mig</h3>
@@ -210,7 +210,7 @@ description: "nvidia-smi – NVIDIA System Management Interface program"
 <h3>Persistence Mode</h3>
 <p> A flag that indicates whether persistence mode is enabled for the GPU. Value is either &quot;Enabled&quot; or &quot;Disabled&quot;. When persistence mode is enabled the NVIDIA driver remains loaded even when no active clients, such as X11 or nvidia-smi, exist. This minimizes the driver load latency associated with running dependent apps, such as CUDA programs. For all CUDA-capable products. Linux only. </p>
 <h3>Accounting Mode</h3>
-<p> A flag that indicates whether accounting mode is enabled for the GPU Value is either When accounting is enabled statistics are calculated for each compute process running on the GPU. Statistics can be queried during the lifetime or after termination of the process. The execution time of process is reported as 0 while the process is in running state and updated to actual execution time after the process has terminated. See &#8211;help-query-accounted-apps for more info. </p>
+<p> A flag that indicates whether accounting mode is enabled for the GPU Value is either When accounting is enabled statistics are calculated for each compute process running on the GPU. Statistics can be queried during the lifetime or after termination of the process. The execution time of process is reported as 0 while the process is in running state and updated to actual execution time after the process has terminated. See --help-query-accounted-apps for more info. </p>
 <h3>Accounting Mode Buffer Size</h3>
 <p> Returns the size of the circular buffer that holds list of processes that can be queried for accounting stats. This is the maximum number of processes that accounting information will be stored for before information about oldest processes will get overwritten by information about new processes. </p>
 <h3>Driver Model</h3>
@@ -252,7 +252,7 @@ description: "nvidia-smi – NVIDIA System Management Interface program"
 <p> In &quot;All On&quot; mode everything is enabled and running at full speed. </p>
 <p> The &quot;Compute&quot; mode is designed for running only compute tasks. Graphics operations are not allowed. </p>
 <p> The &quot;Low Double Precision&quot; mode is designed for running graphics applications that don&#8217;t require high bandwidth double precision. </p>
-<p> GOM can be changed with the (<i>&#8211;gom</i>) flag. </p>
+<p> GOM can be changed with the (<i>--gom</i>) flag. </p>
 <p> Supported on GK110 M-class and X-class Tesla products from the Kepler family. Not supported on Quadro and Tesla C-class products. Low Double Precision and All On modes are the only modes available for supported GeForce Titan products. </p>
 <dl>
 <dt><code>Current</code></dt>
@@ -310,9 +310,9 @@ description: "nvidia-smi – NVIDIA System Management Interface program"
 <dt><code>Idle</code></dt>
 <dd> Nothing is running on the GPU and the clocks are dropping to Idle state. This limiter may be removed in a later release. </dd>
 <dt><code>Application Clocks Setting</code></dt>
-<dd> GPU clocks are limited by applications clocks setting. E.g. can be changed using nvidia-smi &#8211;applications-clocks= </dd>
+<dd> GPU clocks are limited by applications clocks setting. E.g. can be changed using nvidia-smi --applications-clocks= </dd>
 <dt><code>SW Power Cap</code></dt>
-<dd> SW Power Scaling algorithm is reducing the clocks below requested clocks because the GPU is consuming too much power. E.g. SW power cap limit can be changed with nvidia-smi &#8211;power-limit= </dd>
+<dd> SW Power Scaling algorithm is reducing the clocks below requested clocks because the GPU is consuming too much power. E.g. SW power cap limit can be changed with nvidia-smi --power-limit= </dd>
 <dt><code>HW Slowdown</code></dt>
 <dd> HW Slowdown (reducing the core clocks by a factor of 2 or more) is engaged. HW Thermal Slowdown and HW Power Brake will be displayed on Pascal+. </dd>
 <p> This is an indicator of:<br/>
@@ -445,7 +445,7 @@ description: "nvidia-smi – NVIDIA System Management Interface program"
 <dd> Current frequency of video (encoder + decoder) clocks. </dd>
 </dl>
 <h3>Applications Clocks</h3>
-<p> User specified frequency at which applications will be running at. Can be changed with [-ac | &#8211;applications-clocks] switches. </p>
+<p> User specified frequency at which applications will be running at. Can be changed with [-ac | --applications-clocks] switches. </p>
 <dl>
 <dt><code>Graphics</code></dt>
 <dd> User specified frequency of graphics (shader) clock. </dd>
@@ -453,7 +453,7 @@ description: "nvidia-smi – NVIDIA System Management Interface program"
 <dd> User specified frequency of memory clock. </dd>
 </dl>
 <h3>Default Applications Clocks</h3>
-<p> Default frequency at which applications will be running at. Application clocks can be changed with [-ac | &#8211;applications-clocks] switches. Application clocks can be set to default using [-rac | &#8211;reset-applications-clocks] switches. </p>
+<p> Default frequency at which applications will be running at. Application clocks can be changed with [-ac | --applications-clocks] switches. Application clocks can be set to default using [-rac | --reset-applications-clocks] switches. </p>
 <dl>
 <dt><code>Graphics</code></dt>
 <dd> Default frequency of applications graphics (shader) clock. </dd>
@@ -482,7 +482,7 @@ description: "nvidia-smi – NVIDIA System Management Interface program"
 <dd> Indicates the default setting for auto boost mode, either enabled (On) or disabled (Off). Shows (N/A) if boost is not supported. Apps will run in the default mode if they have not explicitly requested a particular mode. Note: Auto Boost settings can only be modified if &quot;Persistence Mode&quot; is enabled, which is NOT by default. </dd>
 </dl>
 <h3>Supported clocks</h3>
-<p> List of possible memory and graphics clocks combinations that the GPU can operate on (not taking into account HW brake reduced clocks). These are the only clock combinations that can be passed to &#8211;applications-clocks flag. Supported Clocks are listed only when -q -d SUPPORTED_CLOCKS switches are provided or in XML format. </p>
+<p> List of possible memory and graphics clocks combinations that the GPU can operate on (not taking into account HW brake reduced clocks). These are the only clock combinations that can be passed to --applications-clocks flag. Supported Clocks are listed only when -q -d SUPPORTED_CLOCKS switches are provided or in XML format. </p>
 <h3>Voltage</h3>
 <p> Current voltage reported by the GPU. All units are in mV. </p>
 <dl>
@@ -710,10 +710,10 @@ description: "nvidia-smi – NVIDIA System Management Interface program"
 <dt>Reports summary for all the vGPUs currently active on the devices selected by comma-separated device list.</dt>
 <dt><code>5) Display supported vGPUs</code></dt>
 <dt><i>nvidia-smi vgpu -s</i></dt>
-<dt>Displays vGPU types supported on each device. Use the -v / &#8211;verbose option to show detailed info on each vGPU type.</dt>
+<dt>Displays vGPU types supported on each device. Use the -v / --verbose option to show detailed info on each vGPU type.</dt>
 <dt><code>6) Display creatable vGPUs</code></dt>
 <dt><i>nvidia-smi vgpu -c</i></dt>
-<dt>Displays vGPU types creatable on each device. This varies dynamically, depending on the vGPUs already active on the device. Use the -v / &#8211;verbose option to show detailed info on each vGPU type.</dt>
+<dt>Displays vGPU types creatable on each device. This varies dynamically, depending on the vGPUs already active on the device. Use the -v / --verbose option to show detailed info on each vGPU type.</dt>
 <dt><code>7) Report utilization for currently active vGPUs.</code></dt>
 <dt><i>nvidia-smi vgpu -u</i></dt>
 <dt>Reports average utilization (SM, Memory, Encoder and Decoder) for each active vGPU since last monitoring cycle. The default cycle time is 1 second, and the command runs until terminated with ^C. If a device has no active vGPUs, its metrics are reported as &quot;-&quot;.</dt>
@@ -730,9 +730,9 @@ description: "nvidia-smi – NVIDIA System Management Interface program"
 <dt><i>nvidia-smi vgpu -es</i></dt>
 <dt>Display the information about encoder sessions for currently running vGPUs.</dt>
 <dt><code>12) Display accounting statistics.</code></dt>
-<dt><i>nvidia-smi vgpu &#8211;query-accounted-apps=[input parameters]</i></dt>
+<dt><i>nvidia-smi vgpu --query-accounted-apps=[input parameters]</i></dt>
 <dt>Display accounting stats for compute/graphics processes.</dt>
-<dt>To find list of properties which can be queried, run &#8211; &#8216;nvidia-smi &#8211;help-query-accounted-apps&#8217;.</dt>
+<dt>To find list of properties which can be queried, run &#8211; &#8216;nvidia-smi --help-query-accounted-apps&#8217;.</dt>
 <dt><code>13) Display Nvidia Frame Buffer Capture session info.</code></dt>
 <dt><i>nvidia-smi vgpu -fs</i></dt>
 <dt>Display the information about FBC sessions for currently running vGPUs.</dt>
@@ -747,54 +747,54 @@ description: "nvidia-smi – NVIDIA System Management Interface program"
 <dt>Displays help menu for using the command-line.</dt>
 <dt><code>2) Select one or more GPUs</code></dt>
 <dt><i>nvidia-smi mig -i &lt;GPU IDs&gt;</i></dt>
-<dt><i>nvidia-smi mig &#8211;id &lt;GPU IDs&gt;</i></dt>
+<dt><i>nvidia-smi mig --id &lt;GPU IDs&gt;</i></dt>
 <dt>Selects one or more GPUs using the given comma-separated GPU indexes, PCI bus IDs or UUIDs. If not used, the given command-line option applies to all of the supported GPUs.</dt>
 <dt><code>3) Select one or more GPU instances</code></dt>
 <dt><i>nvidia-smi mig -gi &lt;GPU instance IDs&gt;</i></dt>
-<dt><i>nvidia-smi mig &#8211;gpu-instance-id &lt;GPU instance IDs&gt;</i></dt>
+<dt><i>nvidia-smi mig --gpu-instance-id &lt;GPU instance IDs&gt;</i></dt>
 <dt>Selects one or more GPU instances using the given comma-separated GPU instance IDs. If not used, the given command-line option applies to all of the GPU instances.</dt>
 <dt><code>4) Select one or more compute instances</code></dt>
 <dt><i>nvidia-smi mig -ci &lt;compute instance IDs&gt;</i></dt>
-<dt><i>nvidia-smi mig &#8211;compute-instance-id &lt;compute instance IDs&gt;</i></dt>
+<dt><i>nvidia-smi mig --compute-instance-id &lt;compute instance IDs&gt;</i></dt>
 <dt>Selects one or more compute instances using the given comma-separated compute instance IDs. If not used, the given command-line option applies to all of the compute instances.</dt>
 <dt><code>5) List GPU instance profiles</code></dt>
 <dt><i>nvidia-smi mig -lgip -i &lt;GPU IDs&gt;</i></dt>
-<dt><i>nvidia-smi mig &#8211;list-gpu-instance-profiles &#8211;id &lt;GPU IDs&gt;</i></dt>
+<dt><i>nvidia-smi mig --list-gpu-instance-profiles --id &lt;GPU IDs&gt;</i></dt>
 <dt>Lists GPU instance profiles, their availability and IDs. Profiles describe the supported types of GPU instances, including all of the GPU resources they exclusively control.</dt>
 <dt><code>6) List GPU instance possible placements</code></dt>
 <dt><i>nvidia-smi mig -lgipp -i &lt;GPU IDs&gt;</i></dt>
-<dt><i>nvidia-smi mig &#8211;list-gpu-instance-possible-placements &#8211;id &lt;GPU IDs&gt;</i></dt>
+<dt><i>nvidia-smi mig --list-gpu-instance-possible-placements --id &lt;GPU IDs&gt;</i></dt>
 <dt>Lists GPU instance possible placements. Possible placements describe the locations of the supported types of GPU instances within the GPU.</dt>
 <dt><code>7) Create GPU instance</code></dt>
 <dt><i>nvidia-smi mig -cgi &lt;GPU instance specifiers&gt; -i &lt;GPU IDs&gt;</i></dt>
-<dt><i>nvidia-smi mig &#8211;create-gpu-instance &lt;GPU instance specifiers&gt; &#8211;id &lt;GPU IDs&gt;</i></dt>
+<dt><i>nvidia-smi mig --create-gpu-instance &lt;GPU instance specifiers&gt; --id &lt;GPU IDs&gt;</i></dt>
 <dt>Creates GPU instances for the given GPU instance specifiers. A GPU instance specifier comprises a GPU instance profile name or ID and an optional placement specifier consisting of a colon and a placement start index. The command fails if the GPU resources required to allocate the requested GPU instances are not available, or if the placement index is not valid for the given profile.</dt>
 <dt><code>8) Create a GPU instance along with the default compute instance</code></dt>
 <dt><i>nvidia-smi mig -cgi &lt;GPU instance profile IDs or names&gt; -i &lt;GPU IDs&gt; -C</i></dt>
-<dt><i>nvidia-smi mig &#8211;create-gpu-instance &lt;GPU instance profile IDs or names&gt; &#8211;id &lt;GPU IDs&gt; &#8211;default-compute-instance</i></dt>
+<dt><i>nvidia-smi mig --create-gpu-instance &lt;GPU instance profile IDs or names&gt; --id &lt;GPU IDs&gt; --default-compute-instance</i></dt>
 <dt><code>9) List GPU instances</code></dt>
 <dt><i>nvidia-smi mig -lgi -i &lt;GPU IDs&gt;</i></dt>
-<dt><i>nvidia-smi mig &#8211;list-gpu-instances &#8211;id &lt;GPU IDs&gt;</i></dt>
+<dt><i>nvidia-smi mig --list-gpu-instances --id &lt;GPU IDs&gt;</i></dt>
 <dt>Lists GPU instances and their IDs.</dt>
 <dt><code>10) Destroy GPU instance</code></dt>
 <dt><i>nvidia-smi mig -dgi -gi &lt;GPU instance IDs&gt; -i &lt;GPU IDs&gt;</i></dt>
-<dt><i>nvidia-smi mig &#8211;destroy-gpu-instances &#8211;gpu-instance-id &lt;GPU instance IDs&gt; &#8211;id &lt;GPU IDs&gt;</i></dt>
+<dt><i>nvidia-smi mig --destroy-gpu-instances --gpu-instance-id &lt;GPU instance IDs&gt; --id &lt;GPU IDs&gt;</i></dt>
 <dt>Destroys GPU instances. The command fails if the requested GPU instance is in use by an application.</dt>
 <dt><code>11) List compute instance profiles</code></dt>
 <dt><i>nvidia-smi mig -lcip -gi &lt;GPU instance IDs&gt; -i &lt;GPU IDs&gt;</i></dt>
-<dt><i>nvidia-smi mig &#8211;list-compute-instance-profiles &#8211;gpu-instance-id &lt;GPU instance IDs&gt; &#8211;id &lt;GPU IDs&gt;</i></dt>
+<dt><i>nvidia-smi mig --list-compute-instance-profiles --gpu-instance-id &lt;GPU instance IDs&gt; --id &lt;GPU IDs&gt;</i></dt>
 <dt>Lists compute instance profiles, their availability and IDs. Profiles describe the supported types of compute instances, including all of the GPU resources they share or exclusively control.</dt>
 <dt><code>12) Create compute instance</code></dt>
 <dt><i>nvidia-smi mig -cci &lt;compute instance profile IDs or names&gt; -gi &lt;GPU instance IDs&gt; -i &lt;GPU IDs&gt;</i></dt>
-<dt><i>nvidia-smi mig &#8211;create-compute-instance &lt;compute instance profile IDs or names&gt; &#8211;gpu-instance-id &lt;GPU instance IDs&gt; &#8211;id &lt;GPU IDs&gt;</i></dt>
+<dt><i>nvidia-smi mig --create-compute-instance &lt;compute instance profile IDs or names&gt; --gpu-instance-id &lt;GPU instance IDs&gt; --id &lt;GPU IDs&gt;</i></dt>
 <dt>Creates compute instances for the given compute instance profile IDs or names. The command fails if the GPU resources required to allocate the requested compute instances are not available.</dt>
 <dt><code>13) List compute instances</code></dt>
 <dt><i>nvidia-smi mig -lci -gi &lt;GPU instance IDs&gt; -i &lt;GPU IDs&gt;</i></dt>
-<dt><i>nvidia-smi mig &#8211;list-compute-instances &#8211;gpu-instance-id &lt;GPU instance IDs&gt; &#8211;id &lt;GPU IDs&gt;</i></dt>
+<dt><i>nvidia-smi mig --list-compute-instances --gpu-instance-id &lt;GPU instance IDs&gt; --id &lt;GPU IDs&gt;</i></dt>
 <dt>Lists compute instances and their IDs.</dt>
 <dt><code>14) Destroy compute instance</code></dt>
 <dt><i>nvidia-smi mig -dci -ci &lt;compute instance IDs&gt; -gi &lt;GPU instance IDs&gt; -i &lt;GPU IDs&gt;</i></dt>
-<dt><i>nvidia-smi mig &#8211;destroy-compute-instance &#8211;compute-instance-id &lt;compute instance IDs&gt; &#8211;gpu-instance-id &lt;GPU instance IDs&gt; &#8211;id &lt;GPU IDs&gt;</i></dt>
+<dt><i>nvidia-smi mig --destroy-compute-instance --compute-instance-id &lt;compute instance IDs&gt; --gpu-instance-id &lt;GPU instance IDs&gt; --id &lt;GPU IDs&gt;</i></dt>
 <dt>Destroys compute instances. The command fails if the requested compute instance is in use by an application.</dt>
 </dl>
 <h3>Boost Slider</h3>
@@ -806,14 +806,14 @@ description: "nvidia-smi – NVIDIA System Management Interface program"
 <dt>Displays help menu for using the command-line.</dt>
 <dt><code>2) List one or more GPUs</code></dt>
 <dt><i>nvidia-smi boost-slider -i &lt;GPU IDs&gt;</i></dt>
-<dt><i>nvidia-smi boost-slider &#8211;id &lt;GPU IDs&gt;</i></dt>
+<dt><i>nvidia-smi boost-slider --id &lt;GPU IDs&gt;</i></dt>
 <dt>Selects one or more GPUs using the given comma-separated GPU indexes, PCI bus IDs or UUIDs. If not used, the given command-line option applies to all of the supported GPUs.</dt>
 <dt><code>3) List boost sliders</code></dt>
 <dt><i>nvidia-smi boost-slider -l</i></dt>
-<dt><i>nvidia-smi boost-slider &#8211;list</i></dt>
+<dt><i>nvidia-smi boost-slider --list</i></dt>
 <dt>List all boost sliders for the selected devices.</dt>
 <dt><code>4) Set video boost slider</code></dt>
-<dt><i>nvidia-smi boost-slider &#8211;vboost &lt;value&gt;</i></dt>
+<dt><i>nvidia-smi boost-slider --vboost &lt;value&gt;</i></dt>
 <dt>Set the video boost slider for the selected devices.</dt>
 </dl>
 <h3>Power Hint</h3>
@@ -825,19 +825,19 @@ description: "nvidia-smi – NVIDIA System Management Interface program"
 <dt>Displays help menu for using the command-line.</dt>
 <dt><code>2) List one or more GPUs</code></dt>
 <dt><i>nvidia-smi boost-slider -i &lt;GPU IDs&gt;</i></dt>
-<dt><i>nvidia-smi boost-slider &#8211;id &lt;GPU IDs&gt;</i></dt>
+<dt><i>nvidia-smi boost-slider --id &lt;GPU IDs&gt;</i></dt>
 <dt>Selects one or more GPUs using the given comma-separated GPU indexes, PCI bus IDs or UUIDs. If not used, the given command-line option applies to all of the supported GPUs.</dt>
 <dt><code>3) List power hint info</code></dt>
 <dt><i>nvidia-smi boost-slider -l</i></dt>
-<dt><i>nvidia-smi boost-slider &#8211;list-info</i></dt>
+<dt><i>nvidia-smi boost-slider --list-info</i></dt>
 <dt>List all boost sliders for the selected devices.</dt>
 <dt><code>4) Query power hint</code></dt>
 <dt><i>nvidia-smi boost-slider -gc &lt;value&gt; -t &lt;value&gt; -p &lt;profile ID&gt;</i></dt>
-<dt><i>nvidia-smi boost-slider &#8211;graphics-clock &lt;value&gt; &#8211;temperature &lt;value&gt; &#8211;profile &lt;profile ID&gt;</i></dt>
+<dt><i>nvidia-smi boost-slider --graphics-clock &lt;value&gt; --temperature &lt;value&gt; --profile &lt;profile ID&gt;</i></dt>
 <dt>Query power hint with graphics clock, temperature and profile id.</dt>
 <dt><code>5) Query power hint</code></dt>
 <dt><i>nvidia-smi boost-slider -gc &lt;value&gt; -mc &lt;value&gt; -t &lt;value&gt; -p &lt;profile ID&gt;</i></dt>
-<dt><i>nvidia-smi boost-slider &#8211;graphics-clock &lt;value&gt; &#8211;memory-clock &lt;value&gt; &#8211;temperature &lt;value&gt; &#8211;profile &lt;profile ID&gt;</i></dt>
+<dt><i>nvidia-smi boost-slider --graphics-clock &lt;value&gt; --memory-clock &lt;value&gt; --temperature &lt;value&gt; --profile &lt;profile ID&gt;</i></dt>
 <dt>Query power hint with graphics clock, memory clock, temperature and profile id.</dt>
 </dl>
 <h2>UNIT ATTRIBUTES</h2>
@@ -906,19 +906,19 @@ description: "nvidia-smi – NVIDIA System Management Interface program"
 <h2>EXAMPLES</h2>
 <h3>nvidia-smi -q</h3>
 <p> Query attributes for all GPUs once, and display in plain text to stdout.</p>
-<h3>nvidia-smi &#8211;format=csv,noheader &#8211;query-gpu=uuid,persistence_mode</h3>
+<h3>nvidia-smi --format=csv,noheader --query-gpu=uuid,persistence_mode</h3>
 <p> Query UUID and persistence mode of all GPUs in the system.</p>
 <h3>nvidia-smi -q -d ECC,POWER -i 0 -l 10 -f out.log</h3>
 <p> Query ECC errors and power consumption for GPU 0 at a frequency of 10 seconds, indefinitely, and record to the file out.log.</p>
 <h3>nvidia-smi -c 1 -i GPU-b2f5f1b745e3d23d-65a3a26d-097db358-7303e0b6-149642ff3d219f8587cde3a8</h3>
 <p> Set the compute mode to &quot;PROHIBITED&quot; for GPU with UUID &quot;GPU-b2f5f1b745e3d23d-65a3a26d-097db358-7303e0b6-149642ff3d219f8587cde3a8&quot;.</p>
-<h3>nvidia-smi -q -u -x &#8211;dtd</h3>
+<h3>nvidia-smi -q -u -x --dtd</h3>
 <p> Query attributes for all Units once, and display in XML format with embedded DTD to stdout.</p>
-<h3>nvidia-smi &#8211;dtd -u -f nvsmi_unit.dtd</h3>
+<h3>nvidia-smi --dtd -u -f nvsmi_unit.dtd</h3>
 <p> Write the Unit DTD to nvsmi_unit.dtd.</p>
 <h3>nvidia-smi -q -d SUPPORTED_CLOCKS</h3>
 <p> Display supported clocks of all GPUs.</p>
-<h3>nvidia-smi -i 0 &#8211;applications-clocks 2500,745</h3>
+<h3>nvidia-smi -i 0 --applications-clocks 2500,745</h3>
 <p> Set applications clocks to 2500 MHz memory, and 745 MHz graphics.</p>
 <h3>nvidia-smi mig -cgi 19</h3>
 <p> Create a MIG GPU instance on profile ID 19.</p>
@@ -926,7 +926,7 @@ description: "nvidia-smi – NVIDIA System Management Interface program"
 <p> Create a MIG GPU instance on profile ID 19 at placement start index 2.</p>
 <h3>nvidia-smi boost-slider -l</h3>
 <p> List all boost sliders for all GPUs.</p>
-<h3>nvidia-smi boost-slider &#8211;vboost 1</h3>
+<h3>nvidia-smi boost-slider --vboost 1</h3>
 <p> Set vboost to value 1 for all GPUs.</p>
 <h3>nvidia-smi power-hint -l</h3>
 <p> List clock range, temperature range and supported profiles of power hint.</p>
@@ -951,7 +951,7 @@ description: "nvidia-smi – NVIDIA System Management Interface program"
 <p>&nbsp;&nbsp;*&nbsp;Added support to query and control boost slider </p>
 <p>&nbsp; </p>
 <p>&nbsp;&nbsp;*&nbsp;&nbsp;===&nbsp;Changes between nvidia-smi v445 Update and v450&nbsp;=== </p>
-<p>&nbsp;&nbsp;*&nbsp;Added &#8211;lock-memory-clock and &#8211;reset-memory-clock command to lock to closest min/max Memory clock provided and ability to reset Memory clock </p>
+<p>&nbsp;&nbsp;*&nbsp;Added --lock-memory-clock and --reset-memory-clock command to lock to closest min/max Memory clock provided and ability to reset Memory clock </p>
 <p>&nbsp;&nbsp;*&nbsp;Allow fan speeds greater than 100%&nbsp;to be reported </p>
 <p>&nbsp;&nbsp;*&nbsp;Added topo support to display NUMA node affinity for GPU devices </p>
 <p>&nbsp;&nbsp;*&nbsp;Added support to create MIG instances using profile names </p>
@@ -977,8 +977,8 @@ description: "nvidia-smi – NVIDIA System Management Interface program"
 <p>&nbsp;&nbsp;*&nbsp;Removed support for exclusive thread compute mode </p>
 <p>&nbsp;&nbsp;*&nbsp;Added Video&nbsp;(encoder/decode)&nbsp;clocks to the Clocks and Max Clocks display of nvidia-smi -q </p>
 <p>&nbsp;&nbsp;*&nbsp;Added memory temperature output to nvidia-smi dmon </p>
-<p>&nbsp;&nbsp;*&nbsp;Added &#8211;lock-gpu-clock and &#8211;reset-gpu-clock command to lock to closest min/max GPU clock provided and reset clock </p>
-<p>&nbsp;&nbsp;*&nbsp;Added &#8211;cuda-clocks to override or restore default CUDA clocks </p>
+<p>&nbsp;&nbsp;*&nbsp;Added --lock-gpu-clock and --reset-gpu-clock command to lock to closest min/max GPU clock provided and reset clock </p>
+<p>&nbsp;&nbsp;*&nbsp;Added --cuda-clocks to override or restore default CUDA clocks </p>
 <p>&nbsp; </p>
 <p>&nbsp;&nbsp;===&nbsp;Changes between nvidia-smi v346 Update and v352&nbsp;=== </p>
 <p>&nbsp;&nbsp;*&nbsp;Added topo support to display affinities per GPU </p>
@@ -1016,37 +1016,37 @@ description: "nvidia-smi – NVIDIA System Management Interface program"
 <p>&nbsp; </p>
 <p>&nbsp;&nbsp;===&nbsp;Changes between nvidia-smi v4.319 Production and v4.319 Update&nbsp;=== </p>
 <p>&nbsp; </p>
-<p>&nbsp;&nbsp;*&nbsp;Added new &#8211;applications-clocks-permission switch to change permission requirements for setting and resetting applications clocks. </p>
+<p>&nbsp;&nbsp;*&nbsp;Added new --applications-clocks-permission switch to change permission requirements for setting and resetting applications clocks. </p>
 <p>&nbsp; </p>
 <p>&nbsp;&nbsp;===&nbsp;Changes between nvidia-smi v4.304 and v4.319 Production&nbsp;=== </p>
 <p>&nbsp; </p>
 <p>&nbsp;&nbsp;*&nbsp;Added reporting of Display Active state and updated documentation to clarify how it differs from Display Mode and Display Active state </p>
 <p>&nbsp;&nbsp;*&nbsp;For consistency on multi-GPU boards nvidia-smi -L always displays UUID instead of serial number </p>
 <p>&nbsp;&nbsp;*&nbsp;Added machine readable selective reporting. See SELECTIVE QUERY OPTIONS section of nvidia-smi -h </p>
-<p>&nbsp;&nbsp;*&nbsp;Added queries for page retirement information.&nbsp;&nbsp;See &#8211;help-query-retired-pages and -d PAGE_RETIREMENT </p>
+<p>&nbsp;&nbsp;*&nbsp;Added queries for page retirement information.&nbsp;&nbsp;See --help-query-retired-pages and -d PAGE_RETIREMENT </p>
 <p>&nbsp;&nbsp;*&nbsp;Renamed Clock Throttle Reason User Defined Clocks to Applications Clocks Setting </p>
 <p>&nbsp;&nbsp;*&nbsp;On error, return codes have distinct non zero values for each error class. See RETURN VALUE section </p>
 <p>&nbsp;&nbsp;*&nbsp;nvidia-smi -i can now query information from healthy GPU when there is a problem with other GPU in the system </p>
 <p>&nbsp;&nbsp;*&nbsp;All messages that point to a problem with a GPU print pci bus id of a GPU at fault </p>
-<p>&nbsp;&nbsp;*&nbsp;New flag &#8211;loop-ms for querying information at higher rates than once a second&nbsp;(can have negative impact on system performance) </p>
-<p>&nbsp;&nbsp;*&nbsp;Added queries for accounting procsses.&nbsp;&nbsp;See &#8211;help-query-accounted-apps and -d ACCOUNTING </p>
+<p>&nbsp;&nbsp;*&nbsp;New flag --loop-ms for querying information at higher rates than once a second&nbsp;(can have negative impact on system performance) </p>
+<p>&nbsp;&nbsp;*&nbsp;Added queries for accounting procsses.&nbsp;&nbsp;See --help-query-accounted-apps and -d ACCOUNTING </p>
 <p>&nbsp;&nbsp;*&nbsp;Added the enforced power limit to the query output </p>
 <p>&nbsp; </p>
 <p>&nbsp;&nbsp;===&nbsp;Changes between nvidia-smi v4.304 RC and v4.304 Production&nbsp;=== </p>
 <p>&nbsp; </p>
 <p>&nbsp;&nbsp;*&nbsp;Added reporting of GPU Operation Mode&nbsp;(GOM) </p>
-<p>&nbsp;&nbsp;*&nbsp;Added new &#8211;gom switch to set GPU Operation Mode </p>
+<p>&nbsp;&nbsp;*&nbsp;Added new --gom switch to set GPU Operation Mode </p>
 <p>&nbsp; </p>
 <p>&nbsp;&nbsp;===&nbsp;Changes between nvidia-smi v3.295 and v4.304 RC&nbsp;=== </p>
 <p>&nbsp; </p>
 <p>&nbsp;&nbsp;*&nbsp;Reformatted non-verbose output due to user feedback.&nbsp;&nbsp;Removed pending information from table. </p>
 <p>&nbsp;&nbsp;*&nbsp;Print out helpful message if initialization fails due to kernel module not receiving interrupts </p>
 <p>&nbsp;&nbsp;*&nbsp;Better error handling when NVML shared library is not present in the system </p>
-<p>&nbsp;&nbsp;*&nbsp;Added new &#8211;applications-clocks switch </p>
-<p>&nbsp;&nbsp;*&nbsp;Added new filter to &#8211;display switch. Run with -d SUPPORTED_CLOCKS to list possible clocks on a GPU </p>
+<p>&nbsp;&nbsp;*&nbsp;Added new --applications-clocks switch </p>
+<p>&nbsp;&nbsp;*&nbsp;Added new filter to --display switch. Run with -d SUPPORTED_CLOCKS to list possible clocks on a GPU </p>
 <p>&nbsp;&nbsp;*&nbsp;When reporting free memory, calculate it from the rounded total and used memory so that values add up </p>
 <p>&nbsp;&nbsp;*&nbsp;Added reporting of power management limit constraints and default limit </p>
-<p>&nbsp;&nbsp;*&nbsp;Added new &#8211;power-limit switch </p>
+<p>&nbsp;&nbsp;*&nbsp;Added new --power-limit switch </p>
 <p>&nbsp;&nbsp;*&nbsp;Added reporting of texture memory ECC errors </p>
 <p>&nbsp;&nbsp;*&nbsp;Added reporting of Clock Throttle Reasons </p>
 <p>&nbsp; </p>
@@ -1065,7 +1065,7 @@ description: "nvidia-smi – NVIDIA System Management Interface program"
 <p>&nbsp;&nbsp;*&nbsp;Updated docs to indicate we support M2075 and C2075 </p>
 <p>&nbsp;&nbsp;*&nbsp;Report HIC HWBC firmware version with -u switch </p>
 <p>&nbsp;&nbsp;*&nbsp;Report max(P0)&nbsp;clocks next to current clocks </p>
-<p>&nbsp;&nbsp;*&nbsp;Added &#8211;dtd flag to print the device or unit DTD </p>
+<p>&nbsp;&nbsp;*&nbsp;Added --dtd flag to print the device or unit DTD </p>
 <p>&nbsp;&nbsp;*&nbsp;Added message when NVIDIA driver is not running </p>
 <p>&nbsp;&nbsp;*&nbsp;Added reporting of PCIe link generation&nbsp;(max and current), and link width&nbsp;(max and current). </p>
 <p>&nbsp;&nbsp;*&nbsp;Getting pending driver model works on non-admin </p>
@@ -1077,7 +1077,7 @@ description: "nvidia-smi – NVIDIA System Management Interface program"
 <p>&nbsp;&nbsp;*&nbsp;Changed versioning scheme to also include&nbsp;&quot;driver version&quot; </p>
 <p>&nbsp;&nbsp;*&nbsp;XML format always conforms to DTD, even when error conditions occur </p>
 <p>&nbsp;&nbsp;*&nbsp;Added support for single and double bit ECC events and XID errors&nbsp;(enabled by default with -l flag disabled for -x flag) </p>
-<p>&nbsp;&nbsp;*&nbsp;Added device reset -r &#8211;gpu-reset flags </p>
+<p>&nbsp;&nbsp;*&nbsp;Added device reset -r --gpu-reset flags </p>
 <p>&nbsp;&nbsp;*&nbsp;Added listing of compute running processes&nbsp; </p>
 <p>&nbsp;&nbsp;*&nbsp;Renamed power state to performance state. Deprecated support exists in XML output only. </p>
 <p>&nbsp;&nbsp;*&nbsp;Updated DTD version number to 2.0 to match the updated XML output </p>

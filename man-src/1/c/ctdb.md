@@ -48,16 +48,16 @@ description: "ctdb – CTDB management utility"
 <p> -T <i>TIMELIMIT</i></p>
 <dl>
 <dd> Indicates that TIMELIMIT is the maximum run time (in seconds) for the ctdb command. When TIMELIMIT is exceeded the ctdb command will terminate with an error. The default is 120 seconds.</dd></dl>
-<p> -? &#8211;help</p>
+<p> -? --help</p>
 <dl>
 <dd> Print some help text to the screen.</dd></dl>
-<p> &#8211;usage</p>
+<p> --usage</p>
 <dl>
 <dd> Print useage information to the screen.</dd></dl>
-<p> -d &#8211;debug=<i>DEBUGLEVEL</i></p>
+<p> -d --debug=<i>DEBUGLEVEL</i></p>
 <dl>
 <dd> Change the debug level for the command. Default is NOTICE (2).</dd></dl>
-<p> &#8211;socket=<i>FILENAME</i></p>
+<p> --socket=<i>FILENAME</i></p>
 <dl>
 <dd> Specify that FILENAME is the name of the Unix domain socket to use when connecting to the local CTDB daemon. The default is /var/run/ctdb/ctdbd.socket.</dd></dl>
 <h2>ADMINISTRATIVE COMMANDS</h2>
@@ -458,7 +458,7 @@ DB Statistics: locking.tdb
 <h3>setreclock [<i>FILE</i>]</h3>
 <p> FILE specifies the name of the recovery lock file. If the recovery lock file is changed at run-time then this will cause a recovery, which in turn causes the recovery lock to be retaken. </p>
 <p> If no FILE is specified then a recovery lock file will no longer be used. </p>
-<p> This command only affects the run-time setting of a single CTDB node. This setting <i>must</i> be changed on all nodes simultaneously. For information about configuring the recovery lock file please see the CTDB_RECOVERY_LOCK entry in <code><a href="/docs/linux/man/5-ctdbd-conf/">ctdbd.conf</a></code>(5) and the &#8211;reclock entry in <code><a href="/docs/linux/man/1-ctdbd/">ctdbd</a></code>(1). For information about the recovery lock please see the RECOVERY LOCK section in <code><a href="/docs/linux/man/7-ctdb/">ctdb</a></code>(7).</p>
+<p> This command only affects the run-time setting of a single CTDB node. This setting <i>must</i> be changed on all nodes simultaneously. For information about configuring the recovery lock file please see the CTDB_RECOVERY_LOCK entry in <code><a href="/docs/linux/man/5-ctdbd-conf/">ctdbd.conf</a></code>(5) and the --reclock entry in <code><a href="/docs/linux/man/1-ctdbd/">ctdbd</a></code>(1). For information about the recovery lock please see the RECOVERY LOCK section in <code><a href="/docs/linux/man/7-ctdb/">ctdb</a></code>(7).</p>
 <h3>getdebug</h3>
 <p> Get the current debug level for the node. the debug level controls what information is written to the log file. </p>
 <p> The debug levels are mapped to the corresponding syslog levels. When a debug level is set, only those messages at that level and higher levels will be printed. </p>
@@ -615,19 +615,19 @@ RUNNING
 <h2>DEBUGGING COMMANDS</h2>
 <p> These commands are primarily used for CTDB development and testing and should not be used for normal administration.</p>
 <h3>OPTIONS</h3>
-<p> &#8211;print-emptyrecords</p>
+<p> --print-emptyrecords</p>
 <dl>
 <dd> This enables printing of empty records when dumping databases with the catdb, cattbd and dumpdbbackup commands. Records with empty data segment are considered deleted by ctdb and cleaned by the vacuuming mechanism, so this switch can come in handy for debugging the vacuuming behaviour.</dd></dl>
-<p> &#8211;print-datasize</p>
+<p> --print-datasize</p>
 <dl>
 <dd> This lets database dumps (catdb, cattdb, dumpdbbackup) print the size of the record data instead of dumping the data contents.</dd></dl>
-<p> &#8211;print-lmaster</p>
+<p> --print-lmaster</p>
 <dl>
 <dd> This lets catdb print the lmaster for each record.</dd></dl>
-<p> &#8211;print-hash</p>
+<p> --print-hash</p>
 <dl>
 <dd> This lets database dumps (catdb, cattdb, dumpdbbackup) print the hash for each record.</dd></dl>
-<p> &#8211;print-recordflags</p>
+<p> --print-recordflags</p>
 <dl>
 <dd> This lets catdb and dumpdbbackup print the record flags for each record. Note that cattdb always prints the flags.</dd></dl>
 <h3>process-exists <i>PID</i></h3>

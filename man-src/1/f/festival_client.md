@@ -27,7 +27,7 @@ description: "festival_client – client access to festiva; text-to-speech serve
 <dt><code>--passwd </code><i>&lt;string&gt;</i></dt>
 <dd> server passwd in plain text (optional)</dd>
 <dt><code>--prolog </code><i>&lt;string&gt;</i></dt>
-<dd> filename containing commands to be sent to the server before standard commands (useful when using &#8211;ttw)</dd>
+<dd> filename containing commands to be sent to the server before standard commands (useful when using --ttw)</dd>
 <dt><code>--async </code></dt>
 <dd> Asynchronous mode, server may send back multiple waveforms per text file</dd>
 <dt><code>--ttw </code></dt>

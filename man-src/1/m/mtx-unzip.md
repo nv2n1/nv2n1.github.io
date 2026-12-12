@@ -18,7 +18,7 @@ description: "mtx-unzip – Simple Unzipper"
 <dt><code>--list</code></dt>
 <dd> list files in archive</dd>
 <dt><code>--extract</code></dt>
-<dd> extract files [&#8211;silent &#8211;steps]</dd></dl>
+<dd> extract files [--silent --steps]</dd></dl>
 <h2>AUTHOR</h2>
 <p> More information about ConTeXt and the tools that come with it can be found at: </p>
 <p> <code>maillist:</code> ntg-context [at] ntg.nl / <a rel="nofollow" href="http://www.ntg.nl/mailman/listinfo/ntg-context">http://www.ntg.nl/mailman/listinfo/ntg-context</a> </p>

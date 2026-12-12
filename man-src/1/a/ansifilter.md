@@ -10,68 +10,68 @@ description: "Ansifilter – ANSI escape code processor and converter"
 
 <p> Ansifilter &#8211; ANSI escape code processor and converter</p>
 <h2>SYNOPSIS</h2>
-<p> <code>ansifilter</code> [d:i:F:o:s:e:fhptvHRT] [-i input file] [-o output file] [&#8211;text] [&#8211;html] [&#8211;latex] [&#8211;tex] [&#8211;rtf] [input files] </p>
+<p> <code>ansifilter</code> [d:i:F:o:s:e:fhptvHRT] [-i input file] [-o output file] [--text] [--html] [--latex] [--tex] [--rtf] [input files] </p>
 <h2>DESCRIPTION</h2>
 <p> <code>Ansifilter</code> is a small utility to handle text files containing ANSI terminal escape codes. The command sequences may be stripped or be interpreted to generate formatted output (HTML, LaTeX, TeX, RTF). </p>
 <p> See the README file for details.</p>
 <h2>File options</h2>
 <dl>
-<dt>-i, &#8211;input=&lt;file&gt;</dt>
+<dt>-i, --input=&lt;file&gt;</dt>
 <dd> name of input file</dd>
-<dt>-o, &#8211;output=&lt;file&gt;</dt>
+<dt>-o, --output=&lt;file&gt;</dt>
 <dd> name of output file</dd>
-<dt>-O, &#8211;outdir=&lt;dir&gt;</dt>
+<dt>-O, --outdir=&lt;dir&gt;</dt>
 <dd> name of output directory</dd>
-<dt>-t, &#8211;tail</dt>
+<dt>-t, --tail</dt>
 <dd> Continue reading after end-of-file (like tail -f). Use system tail if available. </dd>
 </dl>
 <h2>Output formats</h2>
 <dl>
-<dt>-T, &#8211;text</dt>
+<dt>-T, --text</dt>
 <dd> Output text (default)</dd>
-<dt>-H, &#8211;html</dt>
+<dt>-H, --html</dt>
 <dd> Output HTML</dd>
-<dt>-M, &#8211;pango</dt>
+<dt>-M, --pango</dt>
 <dd> Output Pango markup</dd>
-<dt>-L, &#8211;latex</dt>
+<dt>-L, --latex</dt>
 <dd> Output LaTeX</dd>
-<dt>-P, &#8211;tex</dt>
+<dt>-P, --tex</dt>
 <dd> Output Plain TeX</dd>
-<dt>-R, &#8211;rtf</dt>
+<dt>-R, --rtf</dt>
 <dd> Output RTF</dd>
-<dt>-B, &#8211;bbcode</dt>
+<dt>-B, --bbcode</dt>
 <dd> Output BBCode </dd>
 </dl>
 <h2>Format options</h2>
 <dl>
-<dt> -a, &#8211;anchors</dt>
+<dt> -a, --anchors</dt>
 <dd> Add HTML line anchors (assumes -l)</dd>
-<dt>-d, &#8211;doc-title</dt>
+<dt>-d, --doc-title</dt>
 <dd> Set HTML/LaTeX document title</dd>
-<dt>-f, &#8211;fragment</dt>
+<dt>-f, --fragment</dt>
 <dd> Omit HTML header and footer</dd>
-<dt>-F, &#8211;font=&lt;font&gt;</dt>
+<dt>-F, --font=&lt;font&gt;</dt>
 <dd> Set HTML/RTF font face</dd>
-<dt>-l, &#8211;line-numbers</dt>
+<dt>-l, --line-numbers</dt>
 <dd> Print line numbers in output file</dd>
-<dt>-r, &#8211;style-ref=&lt;rf&gt;</dt>
+<dt>-r, --style-ref=&lt;rf&gt;</dt>
 <dd> Set HTML/TeX/LaTeX stylesheet path</dd>
-<dt>-s, &#8211;font-size=&lt;num?&gt;</dt>
+<dt>-s, --font-size=&lt;num?&gt;</dt>
 <dd> Set HTML/RTF font size</dd>
-<dt>-e, &#8211;encoding=&lt;enc&gt;</dt>
+<dt>-e, --encoding=&lt;enc&gt;</dt>
 <dd> Set HTML encoding (must match input file encoding); omit encoding information if enc=NONE</dd>
-<dt>-p, &#8211;plain</dt>
+<dt>-p, --plain</dt>
 <dd> Ignore ANSI formatting information</dd>
-<dt>-w, &#8211;wrap=&lt;len&gt;</dt>
+<dt>-w, --wrap=&lt;len&gt;</dt>
 <dd> Wrap long lines</dd>
-<dt>&#8211;wrap-no-numbers</dt>
+<dt>--wrap-no-numbers</dt>
 <dd> Omit line numbers of wrapped lines (assumes -l) </dd>
 </dl>
 <h2>OTHER OPTIONS</h2>
 <dl>
-<dt>-h, &#8211;help</dt>
+<dt>-h, --help</dt>
 <dd> print help</dd>
-<dt>-v, &#8211;version</dt>
+<dt>-v, --version</dt>
 <dd> print version and license info </dd>
 </dl>
 <p> If no in- or output files are specified, stdin and stdout will be used for in- or output. Plain text will be generated, if no output format is given. </p>

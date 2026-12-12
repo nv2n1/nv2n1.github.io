@@ -62,7 +62,7 @@ description: "yubico-piv-tool – Yubico PIV tool"
 <dt><code>--touch-policy</code>=<i>ENUM</i></dt>
 <dd> Set touch policy for action generate, import-key or set-mgm-key (possible values=&quot;never&quot;, &quot;always&quot;)</dd></dl>
 <h2>EXAMPLES</h2>
-<p> For more information about what&#8217;s happening &#8211;verbose can be added to any command. For much more information &#8211;verbose=2 may be used. </p>
+<p> For more information about what&#8217;s happening --verbose can be added to any command. For much more information --verbose=2 may be used. </p>
 <p> Display what version of the application is running on the YubiKey: </p>
 <p>yubico-piv-tool -a version </p>
 <p> Generate a new ECC-P256 key on device in slot 9a, will print the public key on stdout: </p>

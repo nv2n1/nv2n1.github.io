@@ -10,12 +10,12 @@ description: "advzip – AdvanceCOMP ZIP Compression Utility"
 
 <p> advzip &#8211; AdvanceCOMP ZIP Compression Utility</p>
 <h2>SYNOPSIS</h2>
-<p> advzip [-a, &#8211;add] [-x, &#8211;extract] [-l, &#8211;list] </p>
-<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>[-z, &#8211;recompress] [-t, &#8211;test] [-0, &#8211;shrink-store]</p>
-<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>[-1, &#8211;shrink-fast] [-2, &#8211;shrink-normal] [-3, &#8211;shrink-extra]</p>
-<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>[-4, &#8211;shrink-insane] [-i, &#8211;iter N]</p>
-<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>[-k, &#8211;keep-file-time] [-p, &#8211;pedantic] [-q, &#8211;quiet]</p>
-<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>[-h, &#8211;help] [-V, &#8211;version] ARCHIVES&#8230; [FILES&#8230;]</p>
+<p> advzip [-a, --add] [-x, --extract] [-l, --list] </p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>[-z, --recompress] [-t, --test] [-0, --shrink-store]</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>[-1, --shrink-fast] [-2, --shrink-normal] [-3, --shrink-extra]</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>[-4, --shrink-insane] [-i, --iter N]</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>[-k, --keep-file-time] [-p, --pedantic] [-q, --quiet]</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>[-h, --help] [-V, --version] ARCHIVES&#8230; [FILES&#8230;]</p>
 <h2>DESCRIPTION</h2>
 <p> The main purpose of this utility is to recompress and test the zip archives to get the smallest possible size. </p>
 <p> For recompression the 7-Zip (<a rel="nofollow" href="http://www.7-zip.com">www.7-zip.com</a>) Deflate implementation is used. This implementation generally gives 5-10% more compression than the zLib Deflate implementation. </p>
@@ -43,9 +43,9 @@ description: "advzip – AdvanceCOMP ZIP Compression Utility"
 <dt><code>-2, --shrink-normal</code></dt>
 <dd> Set the compression level to &quot;normal&quot; using the 7z compressor. This is the default level of compression.</dd>
 <dt><code>-3, --shrink-extra</code></dt>
-<dd> Set the compression level to &quot;extra&quot; using the 7z compressor. You can define the compressor iterations with the -i, &#8211;iter option.</dd>
+<dd> Set the compression level to &quot;extra&quot; using the 7z compressor. You can define the compressor iterations with the -i, --iter option.</dd>
 <dt><code>-4, --shrink-insane</code></dt>
-<dd> Set the compression level to &quot;insane&quot; using the zopfli compressor. You can define the compressor iterations with the -i, &#8211;iter option.</dd>
+<dd> Set the compression level to &quot;insane&quot; using the zopfli compressor. You can define the compressor iterations with the -i, --iter option.</dd>
 <dt><code>-i, --iter N</code></dt>
 <dd> Define an additional numer of iterations for the 7z and zopfli compressors for modes -3 and -4. More iterations usually give a better compression, but may require a lot more time. Try for example with 10, 15, 20, and so on.</dd></dl>
 <h2>COPYRIGHT</h2>

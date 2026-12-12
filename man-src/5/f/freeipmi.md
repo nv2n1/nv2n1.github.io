@@ -11,7 +11,7 @@ description: "freeipmi.conf – specify default values to FreeIPMI"
 <h2>Description</h2>
 <p>The <code>FreeIPMI</code> configuration file can be used to set alternate default values to many <code>FreeIPMI</code> tools so values don&#8217;t have to be configured on the command line. This allows users to avoid typing in a long list of command line options everytime a command is executed. It can also be used to hide usernames, passwords, and other sensitive information from the <code><a href="/docs/linux/man/1-ps/">ps</a>(1)</code> command. </p>
 <p> Currently, the tools that can be configured with the configuration file are: <code><a href="/docs/linux/man/8-bmc-config/">bmc-config</a>(8),</code> <code><a href="/docs/linux/man/8-bmc-device/">bmc-device</a>(8),</code> <code><a href="/docs/linux/man/8-bmc-info/">bmc-info</a>(8),</code> <code><a href="/docs/linux/man/8-bmc-watchdog/">bmc-watchdog</a>(8),</code> <code><a href="/docs/linux/man/8-ipmi-chassis/">ipmi-chassis</a>(8),</code> <code><a href="/docs/linux/man/8-ipmi-chassis-config/">ipmi-chassis-config</a>(8),</code> <code><a href="/docs/linux/man/8-ipmi-fru/">ipmi-fru</a>(8),</code> <code><a href="/docs/linux/man/8-ipmi-oem/">ipmi-oem</a>(8),</code> <code><a href="/docs/linux/man/8-ipmi-raw/">ipmi-raw</a>(8),</code> <code><a href="/docs/linux/man/8-ipmi-sel/">ipmi-sel</a>(8),</code> <code><a href="/docs/linux/man/8-ipmi-sensors/">ipmi-sensors</a>(8),</code> <code><a href="/docs/linux/man/8-ipmi-sensors-config/">ipmi-sensors-config</a>(8),</code> <code><a href="/docs/linux/man/8-ipmiconsole/">ipmiconsole</a>(8),</code> <code><a href="/docs/linux/man/8-ipmimonitoring/">ipmimonitoring</a>(8),</code> <code><a href="/docs/linux/man/8-ipmipower/">ipmipower</a>(8),</code> and <code><a href="/docs/linux/man/8-pef-config/">pef-config</a>(8).</code> </p>
-<p> By default, the configuration file is stored at /etc/freeipmi.conf. But users may select a different configuration file at the command line with the &#8211;config-file option. </p>
+<p> By default, the configuration file is stored at /etc/freeipmi.conf. But users may select a different configuration file at the command line with the --config-file option. </p>
 <p> Values specified on the command line override the configuration values specified in the configuration file.</p>
 <h2>Format</h2>
 <p>The configuration options that can be specified in the configuration file are listed below. Each configuration option must be listed on a separate line. Arguments for an option are separated by any amount of whitespace. Multiple arguments are also separated by whitespace. Comments can be marked by using the pound sign (&quot;#&quot;) character, and lines can be continued on the next using backslash (&quot;\&quot;). </p>
@@ -264,7 +264,7 @@ description: "freeipmi.conf – specify default values to FreeIPMI"
 <dt><code>ipmi-sensors-quiet-readings</code> <i>ENABLE|DISABLE</i></dt>
 <dd>Specify if sensor reading values and thresholds should not be output by default.</dd>
 <dt><code>ipmi-sensors-groups</code> <i>GROUP-LIST</i></dt>
-<dd>Specify default groups to show sensor outputs for. Multiple groups can be specified separated by whitespace. Please run <code><a href="/docs/linux/man/8-ipmi-sensors/">ipmi-sensors</a>(8)&#8217;s</code> <i>&#8211;list-groups</i> option to see possible groups.</dd>
+<dd>Specify default groups to show sensor outputs for. Multiple groups can be specified separated by whitespace. Please run <code><a href="/docs/linux/man/8-ipmi-sensors/">ipmi-sensors</a>(8)&#8217;s</code> <i>--list-groups</i> option to see possible groups.</dd>
 <dt><code>ipmi-sensors-bridge-sensors</code> <i>ENABLE|DISABLE</i></dt>
 <dd>Specify if non-BMC sensors should be bridged by default or not. </dd>
 </dl>
@@ -330,7 +330,7 @@ description: "freeipmi.conf – specify default values to FreeIPMI"
 <dt><code>ipmimonitoring-quiet-readings</code> <i>ENABLE|DISABLE</i></dt>
 <dd>Specify if sensor reading values and thresholds should not be output by default.</dd>
 <dt><code>ipmimonitoring-groups</code> <i>GROUP-LIST</i></dt>
-<dd>Specify default groups to show sensor outputs for. Multiple groups can be specified separated by whitespace. Please run <code><a href="/docs/linux/man/8-ipmimonitoring/">ipmimonitoring</a>(8)&#8217;s</code> <i>&#8211;list-groups</i> option to see possible groups.</dd>
+<dd>Specify default groups to show sensor outputs for. Multiple groups can be specified separated by whitespace. Please run <code><a href="/docs/linux/man/8-ipmimonitoring/">ipmimonitoring</a>(8)&#8217;s</code> <i>--list-groups</i> option to see possible groups.</dd>
 <dt><code>ipmimonitoring-bridge-sensors</code> <i>ENABLE|DISABLE</i></dt>
 <dd>Specify if non-BMC sensors should be bridged by default or not.</dd>
 <dt><code>ipmimonitoring-sensor-config-file</code> <i>FILE</i></dt>

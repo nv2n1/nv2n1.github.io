@@ -16,7 +16,7 @@ description: "git-relink – Hardlink common objects in local repositories"
 <h2>DESCRIPTION</h2>
 <p> This will scan 1 or more object repositories and look for objects in common with a master repository. Objects not already hardlinked to the master repository will be replaced with a hardlink to the master repository.</p>
 <h2>OPTIONS</h2>
-<p> &#8211;safe</p>
+<p> --safe</p>
 <dl>
 <dd> Stops if two objects with the same hash exist but have different sizes. Default is to warn and continue.</dd></dl>
 <p> &lt;dir&gt;</p>

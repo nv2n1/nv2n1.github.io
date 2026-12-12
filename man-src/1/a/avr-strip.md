@@ -103,11 +103,11 @@ description: "strip – Discard symbols from object files."
 <dl>
 <dt>1.&lt;Link the executable as normal. Assuming that is is called&gt;</dt>
 <dd> <tt>&quot;foo&quot;</tt> then&#8230;</dd>
-<dt>1.&lt;Run &quot;objcopy &#8211;only-keep-debug foo foo.dbg&quot; to&gt;</dt>
+<dt>1.&lt;Run &quot;objcopy --only-keep-debug foo foo.dbg&quot; to&gt;</dt>
 <dd> create a file containing the debugging info.</dd>
-<dt>1.&lt;Run &quot;objcopy &#8211;strip-debug foo&quot; to create a&gt;</dt>
+<dt>1.&lt;Run &quot;objcopy --strip-debug foo&quot; to create a&gt;</dt>
 <dd> stripped executable.</dd>
-<dt>1.&lt;Run &quot;objcopy &#8211;add-gnu-debuglink=foo.dbg foo&quot;&gt;</dt>
+<dt>1.&lt;Run &quot;objcopy --add-gnu-debuglink=foo.dbg foo&quot;&gt;</dt>
 <dd> to add a link to the debugging info into the stripped executable.</dd></dl>
 </dl>
 <dl>
@@ -116,8 +116,8 @@ description: "strip – Discard symbols from object files."
 </dd><dl>
 <dt>1.&lt;Link the executable as normal.&gt;</dt>
 <dt>1.&lt;Copy &quot;foo&quot; to &quot;foo.full&quot;&gt;</dt>
-<dt>1.&lt;Run &quot;strip &#8211;strip-debug foo&quot;&gt;</dt>
-<dt>1.&lt;Run &quot;objcopy &#8211;add-gnu-debuglink=foo.full foo&quot;&gt;</dt>
+<dt>1.&lt;Run &quot;strip --strip-debug foo&quot;&gt;</dt>
+<dt>1.&lt;Run &quot;objcopy --add-gnu-debuglink=foo.full foo&quot;&gt;</dt>
 </dl>
 </dl>
 <dl>

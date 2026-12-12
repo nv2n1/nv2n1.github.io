@@ -16,31 +16,31 @@ git show - ref[-q | --quiet][--verify][--head][-d | --dereference][-s | --hash[=
 <h2>DESCRIPTION</h2>
 <p> Displays references available in a local repository along with the associated commit IDs. Results can be filtered using a pattern and tags can be dereferenced into object IDs. Additionally, it can be used to test whether a particular ref exists. </p>
 <p> By default, shows the tags, heads, and remote refs. </p>
-<p> The &#8211;exclude-existing form is a filter that does the inverse. It reads refs from stdin, one ref per line, and shows those that don&#8217;t exist in the local repository. </p>
+<p> The --exclude-existing form is a filter that does the inverse. It reads refs from stdin, one ref per line, and shows those that don&#8217;t exist in the local repository. </p>
 <p> Use of this utility is encouraged in favor of directly accessing files under the <code>.git</code> directory.</p>
 <h2>OPTIONS</h2>
-<p> &#8211;head</p>
+<p> --head</p>
 <dl>
 <dd> Show the HEAD reference, even if it would normally be filtered out.</dd></dl>
-<p> &#8211;heads, &#8211;tags</p>
+<p> --heads, --tags</p>
 <dl>
 <dd> Limit to &quot;refs/heads&quot; and &quot;refs/tags&quot;, respectively. These options are not mutually exclusive; when given both, references stored in &quot;refs/heads&quot; and &quot;refs/tags&quot; are displayed.</dd></dl>
-<p> -d, &#8211;dereference</p>
+<p> -d, --dereference</p>
 <dl>
 <dd> Dereference tags into object IDs as well. They will be shown with &quot;^{}&quot; appended.</dd></dl>
-<p> -s, &#8211;hash[=&lt;n&gt;]</p>
+<p> -s, --hash[=&lt;n&gt;]</p>
 <dl>
-<dd> Only show the SHA-1 hash, not the reference name. When combined with &#8211;dereference the dereferenced tag will still be shown after the SHA-1.</dd></dl>
-<p> &#8211;verify</p>
+<dd> Only show the SHA-1 hash, not the reference name. When combined with --dereference the dereferenced tag will still be shown after the SHA-1.</dd></dl>
+<p> --verify</p>
 <dl>
 <dd> Enable stricter reference checking by requiring an exact ref path. Aside from returning an error code of 1, it will also print an error message if <code>--quiet</code> was not specified.</dd></dl>
-<p> &#8211;abbrev[=&lt;n&gt;]</p>
+<p> --abbrev[=&lt;n&gt;]</p>
 <dl>
 <dd> Abbreviate the object name. When using <code>--hash</code>, you do not have to say <code>--hash --abbrev</code>; <code>--hash=n</code> would do.</dd></dl>
-<p> -q, &#8211;quiet</p>
+<p> -q, --quiet</p>
 <dl>
 <dd> Do not print any results to stdout. When combined with <code>--verify</code> this can be used to silently check if a reference exists.</dd></dl>
-<p> &#8211;exclude-existing[=&lt;pattern&gt;]</p>
+<p> --exclude-existing[=&lt;pattern&gt;]</p>
 <dl>
 <dd> Make <i>git show-ref</i> act as a filter that reads refs from stdin of the form &quot;<code>^(?:&lt;anything&gt;\s)?&lt;refname&gt;(?:\^{})?$</code>&quot; and performs the following actions on each: (1) strip &quot;^{}&quot; at the end of line if any; (2) ignore if pattern is provided and does not head-match refname; (3) warn if refname is not a well-formed refname and skip; (4) ignore if refname is a ref that exists in the local repository; (5) otherwise output the line.</dd></dl>
 <p> &lt;pattern&gt;&#8230;</p>
@@ -52,7 +52,7 @@ git show - ref[-q | --quiet][--verify][--head][-d | --dereference][-s | --hash[=
 <dd>
 $ git show &#8211; ref&#8211; head&#8211; dereference 832e76a9899f560a90ffd62ae2ce83bbeff58f54 HEAD 832e76a9899f560a90ffd62ae2ce83bbeff58f54 refs / heads / master 832e76a9899f560a90ffd62ae2ce83bbeff58f54 refs / heads / origin 3521017556c5de4159da4615a39fa4d5d2c279b5 refs / tags / v0 .99.9c 6ddc0964034342519a87fe013781abf31c6db6ad refs / tags / v0 .99.9c ^ {} 055e4ae3ae6eb344cbabf2a5256a49ea66040131 refs / tags / v1 .0rc4 423325a2d24638ddcc82ce47be5e40be550f4507 refs / tags / v1 .0rc4 ^ {}&#8230;
 </dd></dl>
-<p> When using &#8211;hash (and not &#8211;dereference) the output format is: <i>&lt;SHA-1 ID&gt;</i> </p>
+<p> When using --hash (and not --dereference) the output format is: <i>&lt;SHA-1 ID&gt;</i> </p>
 <dl>
 <dd>
 <pre>

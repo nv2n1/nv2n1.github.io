@@ -43,24 +43,24 @@ dcmfile-in  DICOM input filename(s) to be modified
     print debug information &#8211; ll&#8211; log &#8211; level[l] evel:string<br/>
                                                        constant(fatal, error, warn, info, debug, trace)<br/>
           use level l for the logger<br/>
-  -lc   &#8211;log-config  [f]ilename: string<br/>
+  -lc   --log-config  [f]ilename: string<br/>
           use config file f for the logger<br/>
-  -ie   &#8211;ignore-errors<br/>
+  -ie   --ignore-errors<br/>
           continue with file, if modify error occurs<br/>
-  -nb   &#8211;no-backup<br/>
+  -nb   --no-backup<br/>
           don&#8217;t backup files (DANGEROUS)</p>
 <h3>input options</h3>
 <p>input file format : +f&#8211; read &#8211; file<br/>
                                     read file format or<br/>
     data set(default) + fo&#8211; read &#8211; file &#8211; only read file format only<br/>
-        &#8211; f&#8211; read &#8211; dataset read data set without file meta information input transfer syntax : -t = &#8211;read &#8211; xfer &#8211; auto use TS recognition(default) &#8211; td&#8211; read &#8211; xfer &#8211; detect ignore TS specified in the file meta header<br/>
+        &#8211; f&#8211; read &#8211; dataset read data set without file meta information input transfer syntax : -t = --read &#8211; xfer &#8211; auto use TS recognition(default) &#8211; td&#8211; read &#8211; xfer &#8211; detect ignore TS specified in the file meta header<br/>
                                                                                                       &#8211; te&#8211; read &#8211; xfer &#8211; little read with explicit VR little endian TS<br/>
                                                                                                       &#8211; tb&#8211; read &#8211; xfer &#8211; big read with explicit VR big endian TS<br/>
                                                                                                       &#8211; ti&#8211; read &#8211; xfer &#8211; implicit read with implicit VR little endian TS parsing of odd &#8211; length attributes : +ao&#8211; accept &#8211; odd &#8211; length accept odd length attributes(default) + ae&#8211; assume &#8211; even &#8211; length assume real length is one byte larger automatic data correction : +dc&#8211; enable &#8211; correction enable automatic data correction(default) &#8211; dc&#8211; disable &#8211; correction disable automatic data correction bitstream format of deflated input : +bd&#8211; bitstream &#8211; deflated expect deflated bitstream(default) + bz&#8211; bitstream &#8211; zlib expect deflated zlib bitstream</p>
 <h3>processing options</h3>
 <p>insert mode : -i&#8211; insert &#8220;[t]ag-path=[v]alue&#8221; insert(or overwrite) path at position t with value v<br/>
               &#8211;<br/>
-              if &#8211;insert &#8211; from &#8211; file &#8220;[t]ag-path=[f]ilename&#8221; insert(or overwrite) path at position t with value from file f<br/>
+              if --insert &#8211; from &#8211; file &#8220;[t]ag-path=[f]ilename&#8221; insert(or overwrite) path at position t with value from file f<br/>
               &#8211;<br/>
               nrc&#8211; no &#8211; reserv &#8211; check do not check private reservations modify mode : -m&#8211; modify &#8220;[t]ag-path=[v]alue&#8221; modify tag at position t to value v<br/>
                                                                                         &#8211;<br/>
@@ -81,42 +81,42 @@ dcmfile-in  DICOM input filename(s) to be modified
            &#8211; iun&#8211; ignore &#8211; un &#8211; values do not try writing any values to elements having VR of UN</p>
 <h3>output options</h3>
 <p>output file format:<br/>
-  +F    &#8211;write-file<br/>
+  +F    --write-file<br/>
           write file format (default)<br/>
-  -F    &#8211;write-dataset<br/>
+  -F    --write-dataset<br/>
           write data set without file meta information<br/>
 output transfer syntax:<br/>
-  +t=   &#8211;write-xfer-same<br/>
+  +t=   --write-xfer-same<br/>
           write with same TS as input (default)<br/>
-  +te   &#8211;write-xfer-little<br/>
+  +te   --write-xfer-little<br/>
           write with explicit VR little endian TS<br/>
-  +tb   &#8211;write-xfer-big<br/>
+  +tb   --write-xfer-big<br/>
           write with explicit VR big endian TS<br/>
-  +ti   &#8211;write-xfer-implicit<br/>
+  +ti   --write-xfer-implicit<br/>
           write with implicit VR little endian TS<br/>
 post-1993 value representations:<br/>
-  +u    &#8211;enable-new-vr<br/>
+  +u    --enable-new-vr<br/>
           enable support for new VRs (UN/UT) (default)<br/>
-  -u    &#8211;disable-new-vr<br/>
+  -u    --disable-new-vr<br/>
           disable support for new VRs, convert to OB<br/>
 group length encoding:<br/>
-  +g=   &#8211;group-length-recalc<br/>
+  +g=   --group-length-recalc<br/>
           recalculate group lengths if present (default)<br/>
-  +g    &#8211;group-length-create<br/>
+  +g    --group-length-create<br/>
           always write with group length elements<br/>
-  -g    &#8211;group-length-remove<br/>
+  -g    --group-length-remove<br/>
           always write without group length elements<br/>
 length encoding in sequences and items:<br/>
-  +le   &#8211;length-explicit<br/>
+  +le   --length-explicit<br/>
           write with explicit lengths (default)<br/>
-  -le   &#8211;length-undefined<br/>
+  -le   --length-undefined<br/>
           write with undefined lengths<br/>
-data set trailing padding (not with &#8211;write-dataset):<br/>
-  -p=   &#8211;padding-retain<br/>
-          do not change padding (default if not &#8211;write-dataset)<br/>
-  -p    &#8211;padding-off<br/>
-          no padding (implicit if &#8211;write-dataset)<br/>
-  +p    &#8211;padding-create  [f]ile-pad [i]tem-pad: integer<br/>
+data set trailing padding (not with --write-dataset):<br/>
+  -p=   --padding-retain<br/>
+          do not change padding (default if not --write-dataset)<br/>
+  -p    --padding-off<br/>
+          no padding (implicit if --write-dataset)<br/>
+  +p    --padding-create  [f]ile-pad [i]tem-pad: integer<br/>
           align file on multiple of f bytes and items on<br/>
           multiple of i bytes</p>
 <h2>PRIVATE TAGS</h2>
@@ -231,11 +231,11 @@ data set trailing padding (not with &#8211;write-dataset):<br/>
        MediaStorageSOPInstanceUID in the metaheader, too.
 </code></pre>
 <h2>ERROR HANDLING</h2>
-<p> <code>dcmodify</code> tries executing each modify operation given on command line: If one returns an error, the others are being performed anyway. However in case of any error, the modified file is not saved, unless the <i>&#8211;ignore-errors</i> option is specified. If that option is selected, <code>dcmodify</code> also continues modifying further files specified on commandline; otherwise <code>dcmodify</code> exits after the first file that had modification errors. </p>
-<p> If the <i>&#8211;ignore-missing-tags</i> option is enabled, any modify or erase operations (i.e. not <i>&#8211;insert</i>) that fails because of a non-existing tag is treated as being successful. That does make sense if someone wants to be sure that specific tags are not present in the file or that &#8211; if they exist &#8211; that they are set to a specific value.</p>
+<p> <code>dcmodify</code> tries executing each modify operation given on command line: If one returns an error, the others are being performed anyway. However in case of any error, the modified file is not saved, unless the <i>--ignore-errors</i> option is specified. If that option is selected, <code>dcmodify</code> also continues modifying further files specified on commandline; otherwise <code>dcmodify</code> exits after the first file that had modification errors. </p>
+<p> If the <i>--ignore-missing-tags</i> option is enabled, any modify or erase operations (i.e. not <i>--insert</i>) that fails because of a non-existing tag is treated as being successful. That does make sense if someone wants to be sure that specific tags are not present in the file or that &#8211; if they exist &#8211; that they are set to a specific value.</p>
 <h2>LOGGING</h2>
-<p> The level of logging output of the various command line tools and underlying libraries can be specified by the user. By default, only errors and warnings are written to the standard error stream. Using option <i>&#8211;verbose</i> also informational messages like processing details are reported. Option <i>&#8211;debug</i> can be used to get more details on the internal activity, e.g. for debugging purposes. Other logging levels can be selected using option <i>&#8211;log-level</i>. In <i>&#8211;quiet</i> mode only fatal errors are reported. In such very severe error events, the application will usually terminate. For more details on the different logging levels, see documentation of module &#8216;oflog&#8217;. </p>
-<p> In case the logging output should be written to file (optionally with logfile rotation), to syslog (Unix) or the event log (Windows) option <i>&#8211;log-config</i> can be used. This configuration file also allows for directing only certain messages to a particular output stream and for filtering certain messages based on the module or application where they are generated. An example configuration file is provided in <i>&lt;etcdir&gt;/logger.cfg</i>).</p>
+<p> The level of logging output of the various command line tools and underlying libraries can be specified by the user. By default, only errors and warnings are written to the standard error stream. Using option <i>--verbose</i> also informational messages like processing details are reported. Option <i>--debug</i> can be used to get more details on the internal activity, e.g. for debugging purposes. Other logging levels can be selected using option <i>--log-level</i>. In <i>--quiet</i> mode only fatal errors are reported. In such very severe error events, the application will usually terminate. For more details on the different logging levels, see documentation of module &#8216;oflog&#8217;. </p>
+<p> In case the logging output should be written to file (optionally with logfile rotation), to syslog (Unix) or the event log (Windows) option <i>--log-config</i> can be used. This configuration file also allows for directing only certain messages to a particular output stream and for filtering certain messages based on the module or application where they are generated. An example configuration file is provided in <i>&lt;etcdir&gt;/logger.cfg</i>).</p>
 <h2>COMMAND LINE</h2>
 <p> All command line tools use the following notation for parameters: square brackets enclose optional values (0-1), three trailing dots indicate that multiple values are allowed (1-n), a combination of both means 0 to n values. </p>
 <p> Command line options are distinguished from parameters by a leading &#8216;+&#8217; or &#8216;-&#8216; sign, respectively. Usually, order and position of command line options are arbitrary (i.e. they can appear anywhere). However, if options are mutually exclusive the rightmost appearance is used. This behaviour conforms to the standard evaluation rules of common Unix shells. </p>

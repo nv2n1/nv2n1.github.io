@@ -26,7 +26,7 @@ description: "write-mime-multipart – utilty for creating mime-multipart files,
 <dd> use delimiter DELIM [default is &#8216;:&#8217;] </dd>
 </dl>
 <h2>EXAMPLES</h2>
-<p>&nbsp;&nbsp;write-mime-multipart &#8211;gzip &#8211;output=combined-userdata.txt boothook.txt:text/cloud-boothook include-file.txt:text/x-include-url </p>
+<p>&nbsp;&nbsp;write-mime-multipart --gzip --output=combined-userdata.txt boothook.txt:text/cloud-boothook include-file.txt:text/x-include-url </p>
 <h2>AUTHOR</h2>
 <p> This manpage and the utility was written by Scott Moser &lt;scott.moser [at] canonical.com&gt;. Permission is granted to copy, distribute and/or modify this document under the terms of the GNU General Public License, Version 3 published by the Free Software Foundation. </p>
 <p> On Debian systems, the complete text of the GNU General Public License can be found in /usr/share/common-licenses/GPL. </p>

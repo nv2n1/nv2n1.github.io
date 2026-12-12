@@ -59,9 +59,9 @@ Sharp JX-325</pre>
 <dt><code>-l</code>, <code>-t</code>, <code>-x</code>, <code>-y</code></dt>
 <dd>Scan Window. Top-left x position of scan area (<code>-l</code>), top-left y position of scan area (<code>-t</code>), bottom right x position of scan area (<code>-x</code>) and bottom right y position of scan area (<code>-y</code>). The possible settings depend on the scanner model and, for the JX-250 and the JX-350, also on the usage of the automatic document feeder resp. the transparency adapter. Please refer to the values allowed by <code>xscanimage</code>(1), or <code><a href="/docs/linux/man/1-xsane/">xsane</a></code>(1). With <code><a href="/docs/linux/man/1-scanimage/">scanimage</a></code>(1), enter one of the following commands in order to see the allowed parameter values for the scan window: </dd>
 <dl>
-<dd>scanimage -d sharp &#8211;source &quot;Automatic Document Feeder&quot; &#8211;help </dd>
-<p> scanimage -d sharp &#8211;source Flatbed &#8211;help </p>
-<p> scanimage -d sharp &#8211;source &quot;Transparency Adapter&quot; &#8211;help</dl>
+<dd>scanimage -d sharp --source &quot;Automatic Document Feeder&quot; --help </dd>
+<p> scanimage -d sharp --source Flatbed --help </p>
+<p> scanimage -d sharp --source &quot;Transparency Adapter&quot; --help</dl>
 <dt><code>--edge emphasis</code></dt>
 <dd>Edge emphasis. This option is not available for the JX-250 and the JX-350. Possible settings: <i>None</i>, <i>Middle</i>, <i>Strong</i>, and <i>Blur</i>. The default value is <i>None</i>. </dd>
 <dt><code>--threshold</code></dt>

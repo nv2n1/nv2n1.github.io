@@ -52,11 +52,11 @@ description: "pmempool-create – Create Persistent Memory Pool of specified typ
 <dd> # Create a blk pool file of minimum allowed size and block size 512 bytes</dd>
 <dt>pmempool create log -M pool.log</dt>
 <dd> # Create a log pool file of maximum allowed size</dd>
-<dt>pmempool create blk &#8211;size=4G &#8211;write-layout 1K pool.blk</dt>
+<dt>pmempool create blk --size=4G --write-layout 1K pool.blk</dt>
 <dd> # Create a blk pool file of size 4G, block size 1K and write the BTT layout</dd>
-<dt>pmempool create &#8211;layout my_layout obj pool.obj</dt>
+<dt>pmempool create --layout my_layout obj pool.obj</dt>
 <dd> # Create an obj pool file of minimum allowed size and layout &#8216;my_layout&#8217;</dd>
-<dt>pmempool create &#8211;inherit=pool.log new_pool.log</dt>
+<dt>pmempool create --inherit=pool.log new_pool.log</dt>
 <dd> # Create a pool file based on pool.log file</dd></dl>
 <h2>SEE ALSO</h2>
 <p> <code>libpmemblk(3) libpmemlog(3) <a href="/docs/linux/man/1-pmempool/">pmempool</a>(1)</code></p>

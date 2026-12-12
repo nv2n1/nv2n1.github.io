@@ -16,10 +16,10 @@ description: "git-verify-commit – Check the GPG signature of commits"
 <h2>DESCRIPTION</h2>
 <p> Validates the GPG signature created by <i>git commit -S</i>.</p>
 <h2>OPTIONS</h2>
-<p> &#8211;raw</p>
+<p> --raw</p>
 <dl>
 <dd> Print the raw gpg status output to standard error instead of the normal human-readable output.</dd></dl>
-<p> -v, &#8211;verbose</p>
+<p> -v, --verbose</p>
 <dl>
 <dd> Print the contents of the commit object before validating it.</dd></dl>
 <p> &lt;commit&gt;&#8230;</p>

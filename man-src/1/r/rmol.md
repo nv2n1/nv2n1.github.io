@@ -13,7 +13,7 @@ description: "rmol –"
       Command-line utility for the C++ Revenue Management Optimisation Library
 </pre>
 <h2>SYNOPSIS</h2>
-<p> <code>rmol</code> [&#8211;prefix] [-v|&#8211;version] [-h|&#8211;help] [-b|&#8211;builtin] [-i|&#8211;input &lt;path-to-input&gt;] [-l|&#8211;log &lt;path-to-output-log-file&gt;]</p>
+<p> <code>rmol</code> [--prefix] [-v|&#8211;version] [-h|&#8211;help] [-b|&#8211;builtin] [-i|&#8211;input &lt;path-to-input&gt;] [-l|&#8211;log &lt;path-to-output-log-file&gt;]</p>
 <h2>DESCRIPTION</h2>
 <p> <i>rmol</i> is a small program showing how to use the RMOL library. </p>
 <p> <i>rmol</i> accepts the following options: </p>
@@ -35,7 +35,7 @@ description: "rmol –"
 <p>&nbsp;Path&nbsp;(absolute or relative)&nbsp;of the&nbsp;(CSV)&nbsp;input file specifying the demand distribution parameters and resource&nbsp;(leg-cabin)&nbsp;capacities. </p>
 <p> <code>-l</code>, <code>--log</code> &lt;path-to-output-log-file&gt; </p>
 <p>&nbsp;Path&nbsp;(absolute or relative)&nbsp;of the output log file. </p>
-<p> See the output of the `rmol &#8211;help&#8217; command for default options.</p>
+<p> See the output of the `rmol --help&#8217; command for default options.</p>
 <h2>SEE ALSO</h2>
 <p> <code><a href="/docs/linux/man/1-rmol-config/">rmol-config</a></code>(1), <code><a href="/docs/linux/man/3-rmol-library/">rmol-library</a></code>(3)</p>
 <h2>SUPPORT</h2>

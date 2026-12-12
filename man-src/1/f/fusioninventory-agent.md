@@ -10,7 +10,7 @@ description: "fusioninventory-agent – FusionInventory agent For Linux/UNIX, Wi
 
 <p> fusioninventory-agent &#8211; FusionInventory agent For Linux/UNIX, Windows and MacOSX </p>
 <h2>SYNOPSIS</h2>
-<p> <code>fusioninventory-agent</code> [options] [&#8211;server server|&#8211;local path] </p>
+<p> <code>fusioninventory-agent</code> [options] [--server server|&#8211;local path] </p>
 <pre><code>
   Target definition options:
     -s --server=URI                send tasks result to a server
@@ -131,15 +131,15 @@ description: "fusioninventory-agent – FusionInventory agent For Linux/UNIX, Wi
 <dd> List all available tasks, tasks planned for execution and exit</dd>
 <dt><code>--no-task</code>=<i></i><i>TASK</i><i></i></dt>
 <dd> Do not run given task. </dd>
-<p> Multiple values can be specified, using comma as a separator. See option <i>&#8211;list-tasks</i> for the list of available tasks.</p>
+<p> Multiple values can be specified, using comma as a separator. See option <i>--list-tasks</i> for the list of available tasks.</p>
 <dt><code>--tasks</code>=<i></i><i>TASK</i><i></i></dt>
 <dd> Run given tasks in given order. </dd>
 <p> Multiple tasks can be specified, using comma as a separator. A task can be specified several times. if &#8216;&#8230;&#8217; is given as last element, all other available tasks are executed. </p>
-<p> See option <i>&#8211;list-tasks</i> for the list of available tasks. </p>
-<p> Examples : * &#8211;tasks=inventory,deploy,inventory<br/>
+<p> See option <i>--list-tasks</i> for the list of available tasks. </p>
+<p> Examples : * --tasks=inventory,deploy,inventory<br/>
 &nbsp;&nbsp;First task executed is&nbsp;&#8216;inventory&#8217;, second task is&nbsp;&#8216;deploy&#8217;, third and last<br/>
 &nbsp;&nbsp;task is&nbsp;&#8216;inventory&#8217;. </p>
-<p> * &#8211;tasks=inventory,deploy,&#8230;<br/>
+<p> * --tasks=inventory,deploy,&#8230;<br/>
 &nbsp;&nbsp;First executed task is&nbsp;&#8216;inventory&#8217;, second task is&nbsp;&#8216;deploy&#8217;&nbsp;and then all<br/>
 &nbsp;&nbsp;other available tasks are executed.</dl>
 <h3>Inventory task specific options</h3>

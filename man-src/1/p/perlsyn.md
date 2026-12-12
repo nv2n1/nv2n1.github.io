@@ -132,7 +132,7 @@ if (EXPR) BLOCK else BLOCK<br/>
     LABEL BLOCK continue BLOCK<br/>
     PHASE BLOCK</p>
 <p> The experimental <tt>&quot;given&quot;</tt> statement is <i>not automatically enabled</i>; see &#8220;Switch Statements&#8221; below for how to do so, and the attendant caveats. </p>
-<p> Unlike in C and Pascal, in Perl these are all defined in terms of BLOCKs, not statements. This means that the curly brackets are <i>required</i>&#8211;no dangling statements allowed. If you want to write conditionals without curly brackets, there are several other ways to do it. The following all do the same thing: </p>
+<p> Unlike in C and Pascal, in Perl these are all defined in terms of BLOCKs, not statements. This means that the curly brackets are <i>required</i>--no dangling statements allowed. If you want to write conditionals without curly brackets, there are several other ways to do it. The following all do the same thing: </p>
 <p>if (!open(FOO)) {<br/>
     die &#8220;Can&#8217;t open $FOO: $!&#8221;<br/>
 }<br/>

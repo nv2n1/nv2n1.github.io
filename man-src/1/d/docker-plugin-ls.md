@@ -12,7 +12,7 @@ description: "docker-plugin-ls – List plugins"
 <h2>SYNOPSIS</h2>
 <p> <code>docker plugin ls [OPTIONS]</code> </p>
 <h2>DESCRIPTION</h2>
-<p> Lists all the plugins that are currently installed. You can install plugins using the docker plugin install command. You can also filter using the -f or &#8211;filter flag. </p>
+<p> Lists all the plugins that are currently installed. You can install plugins using the docker plugin install command. You can also filter using the -f or --filter flag. </p>
 <h2>Filters</h2>
 <p> Filter output based on these conditions:<br/>
 &nbsp;&nbsp;&nbsp;&#8211; enabled=(true|false)&nbsp;&#8211; plugins that are enabled or not<br/>

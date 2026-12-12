@@ -10,7 +10,7 @@ description: "slrnpull – Pull a small newsfeed for offline reading."
 
 <p> slrnpull &#8211; Pull a small newsfeed for offline reading. </p>
 <h2>SYNOPSIS</h2>
-<p> <code>slrnpull</code> [-d&nbsp;<i>spooldir</i>] [-h&nbsp;<i>server</i>] [&#8211;debug&nbsp;<i>file</i>] [&#8211;expire] [&#8211;fetch-score <i>n</i>] [&#8211;help] [&#8211;kill-log&nbsp;<i>file</i>] [&#8211;kill-score <i>n</i>] [&#8211;logfile&nbsp;<i>file</i>] [&#8211;marked-bodies] [&#8211;new-groups] [&#8211;no-post] [&#8211;post] [&#8211;post-only] [&#8211;rebuild] [&#8211;version] </p>
+<p> <code>slrnpull</code> [-d&nbsp;<i>spooldir</i>] [-h&nbsp;<i>server</i>] [--debug&nbsp;<i>file</i>] [--expire] [--fetch-score <i>n</i>] [--help] [--kill-log&nbsp;<i>file</i>] [--kill-score <i>n</i>] [--logfile&nbsp;<i>file</i>] [--marked-bodies] [--new-groups] [--no-post] [--post] [--post-only] [--rebuild] [--version] </p>
 <h2>DESCRIPTION</h2>
 <p> <i>slrnpull</i> pulls a small newsfeed from an NNTP server. It puts the articles into a spool directory from which <i>slrn</i> can later read them, even if the server is unreachable at that time. Typically, this is useful if you do not have a permanent network connection.</p>
 <h2>OPTIONS</h2>
@@ -20,33 +20,33 @@ description: "slrnpull – Pull a small newsfeed for offline reading."
 <dd> Set slrnpull&#8217;s root directory for this run to <i>spooldir</i>, overriding the <i>$SLRNPULL_ROOT</i> environment variable.</dd>
 <dt>-h <i>host[:port]</i></dt>
 <dd> Connect to the NNTP server on <i>host</i>, overriding the <i>$NNTPSERVER</i> environment variable. If no <i>port</i> is given, the default NNTP port (119) will be used.</dd>
-<dt>&#8211;debug <i>file</i></dt>
+<dt>--debug <i>file</i></dt>
 <dd> Write dialogue with the server and some additional debugging output to <i>file</i>.</dd>
-<dt>&#8211;expire</dt>
+<dt>--expire</dt>
 <dd> Expire (remove) old messages from the spool, but do not fetch news.</dd>
-<dt>&#8211;fetch-score <i>n</i></dt>
+<dt>--fetch-score <i>n</i></dt>
 <dd> Fetch article bodies with a score of at least <i>n</i> automatically (in true offline mode, the default is to fetch only bodies that were explicitly marked by the user).</dd>
-<dt>&#8211;help</dt>
+<dt>--help</dt>
 <dd> Show help for command line switches.</dd>
-<dt>&#8211;kill-log <i>file</i></dt>
+<dt>--kill-log <i>file</i></dt>
 <dd> Keep a log of all articles that were killed by the scorefile in <i>file</i>. By default, no such logfile is created.</dd>
-<dt>&#8211;kill-score <i>n</i></dt>
+<dt>--kill-score <i>n</i></dt>
 <dd> Kill all articles with a score below <i>n</i>. The default value for this is 0.</dd>
-<dt>&#8211;logfile <i>file</i></dt>
+<dt>--logfile <i>file</i></dt>
 <dd> Log the messages and errors that slrnpull prints to the screen to <i>file</i>. By default, they get written to the file log in slrnpull&#8217;s root directory.</dd>
-<dt>&#8211;marked-bodies</dt>
+<dt>--marked-bodies</dt>
 <dd> Only fetch bodies that were marked for download within slrn.</dd>
-<dt>&#8211;new-groups</dt>
+<dt>--new-groups</dt>
 <dd> Check for new groups, appending them to the file new.groups in the data directory.</dd>
-<dt>&#8211;no-post</dt>
+<dt>--no-post</dt>
 <dd> Do not post any articles to the server.</dd>
-<dt>&#8211;post</dt>
-<dd> Obsolete version of <i>&#8211;post-only</i>.</dd>
-<dt>&#8211;post-only</dt>
+<dt>--post</dt>
+<dd> Obsolete version of <i>--post-only</i>.</dd>
+<dt>--post-only</dt>
 <dd> Post outgoing articles, but do not fetch news.</dd>
-<dt>&#8211;rebuild</dt>
-<dd> Like &#8211;expire, but also rebuild the overview information. To be used when the overview information is damaged.</dd>
-<dt>&#8211;version</dt>
+<dt>--rebuild</dt>
+<dd> Like --expire, but also rebuild the overview information. To be used when the overview information is damaged.</dd>
+<dt>--version</dt>
 <dd> Print the version number. </dd>
 </dl>
 <h2>ENVIRONMENT</h2>

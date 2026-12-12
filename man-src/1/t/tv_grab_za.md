@@ -10,9 +10,9 @@ description: "tv_grab_za – Grab TV listings for South Africa."
 
 <p> tv_grab_za &#8211; Grab TV listings for South Africa. </p>
 <h2>SYNOPSIS</h2>
-<p> tv_grab_za &#8211;help </p>
-<p> tv_grab_za [&#8211;config-file FILE] &#8211;configure [&#8211;gui OPTION] </p>
-<p> tv_grab_za [&#8211;config-file FILE] [&#8211;output FILE] [&#8211;days N] <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt> [&#8211;quiet] [&#8211;retries N]</p>
+<p> tv_grab_za --help </p>
+<p> tv_grab_za [--config-file FILE] --configure [--gui OPTION] </p>
+<p> tv_grab_za [--config-file FILE] [--output FILE] [--days N] <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt> [--quiet] [--retries N]</p>
 <h2>DESCRIPTION</h2>
 <p> Output TV listings for DSTV channels available in South Africa. The data comes from <a rel="nofollow" href="http://www.dstv.com">www.dstv.com</a>. The grabber relies on parsing HTML so it might stop working at any time. </p>
 <p> First run <code>tv_grab_za --configure</code> to choose, which channels you want to download. Then running <code>tv_grab_za</code> with no arguments will output listings in XML format to standard output. </p>

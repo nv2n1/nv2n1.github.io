@@ -19,7 +19,7 @@ description: "gsettings – GSettings configuration tool"
 <dt> <code>gsettings</code> set <i>SCHEMA</i>&nbsp;[:<i>PATH</i>] <i>KEY</i> <i>VALUE</i></dt>
 <dt> <code>gsettings</code> reset <i>SCHEMA</i>&nbsp;[:<i>PATH</i>] <i>KEY</i></dt>
 <dt> <code>gsettings</code> reset-recursively <i>SCHEMA</i>&nbsp;[:<i>PATH</i>]</dt>
-<dt> <code>gsettings</code> list-schemas [&#8211;print-paths]</dt>
+<dt> <code>gsettings</code> list-schemas [--print-paths]</dt>
 <dt> <code>gsettings</code> list-relocatable-schemas</dt>
 <dt> <code>gsettings</code> list-keys <i>SCHEMA</i>&nbsp;[:<i>PATH</i>]</dt>
 <dt> <code>gsettings</code> list-children <i>SCHEMA</i>&nbsp;[:<i>PATH</i>]</dt>

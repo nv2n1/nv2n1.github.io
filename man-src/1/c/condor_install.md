@@ -17,7 +17,7 @@ description: "condor_install Configure or install HTCondor"
 <p> <i>condor_configure</i> (and <i>condor_install</i> ) are designed to be run more than one time where required. It can install HTCondor when invoked with a correct configuration via </p>
 <p> condor_install </p>
 <p> or </p>
-<p> condor_configure &#8211;install </p>
+<p> condor_configure --install </p>
 <p> or, it can change the configuration files when invoked via </p>
 <p> condor_configure </p>
 <p> Note that changes in the configuration files do not result in changes while HTCondor is running. To effect changes while HTCondor is running, it is necessary to further use the <i>condor_reconfig</i> or <i>condor_restart</i> command. <i>condor_reconfig</i> is required where the currently executing daemons need to be informed of configuration changes. <i>condor_restart</i> is required where the options &#8212; <code>make-personal-condor</code> or &#8212; <code>type</code> are used, since these affect which daemons are running. </p>
@@ -47,7 +47,7 @@ description: "condor_install Configure or install HTCondor"
 <p> <code>--local-dir=&lt;path&gt;</code></p>
 <dl>
 <dd> Specifies the location of the local directory, which is the directory that generally contains the local (machine-specific) configuration file as well as the directories where HTCondor daemons write their run-time information ( spool , log , execute ). This location is indicated by the LOCAL_DIR variable in the configuration file. When installing (that is, if <code>-install</code> is specified), <i>condor_configure</i> will properly create the local directory in the location specified. If none is specified, the default value is given by the evaluation of $(RELEASE_DIR)/local.$(HOSTNAME) .</dd>
-<dd> During subsequent invocations of <i>condor_configure</i> (that is, without the &#8211;install option), if the &#8211;local-dir option is specified, the new directory will be created and the log , spool and execute directories will be moved there from their current location.</dd>
+<dd> During subsequent invocations of <i>condor_configure</i> (that is, without the --install option), if the --local-dir option is specified, the new directory will be created and the log , spool and execute directories will be moved there from their current location.</dd>
 </dl>
 <p> <code>--make-personal-condor</code></p>
 <dl>
@@ -117,12 +117,12 @@ description: "condor_install Configure or install HTCondor"
 <p> <i>condor_configure</i> will exit with a status value of 0 (zero) upon success, and it will exit with a nonzero value upon failure. </p>
 <h2>Examples</h2>
 <p> Install HTCondor on the machine (machine1 [at] cs.wisc.edu) to be the pool&#8217;s central manager. On machine1, within the directory that contains the unzipped HTCondor distribution directories: </p>
-<p> % condor_install &#8211;type=submit,execute,manager </p>
+<p> % condor_install --type=submit,execute,manager </p>
 <p> This will allow the machine to submit and execute HTCondor jobs, in addition to being the central manager of the pool. </p>
 <p> To change the configuration such that machine2 [at] cs.wisc.edu is an execute-only machine (that is, a dedicated computing node) within a pool with central manager on machine1 [at] cs.wisc.edu, issue the command on that machine2 [at] cs.wisc.edu from within the directory where HTCondor is installed: </p>
-<p> % condor_configure &#8211;central-manager=machine1 [at] cs.wisc.edu &#8211;type=execute </p>
+<p> % condor_configure --central-manager=machine1 [at] cs.wisc.edu --type=execute </p>
 <p> To change the location of the LOCAL_DIR directory in the configuration file, do (from the directory where HTCondor is installed): </p>
-<p> % condor_configure &#8211;local-dir=/path/to/new/local/directory </p>
+<p> % condor_configure --local-dir=/path/to/new/local/directory </p>
 <p> This will move the log , spool , execute directories to /path/to/new/local/directory from the current local directory. </p>
 <h2>Author</h2>
 <p> Center for High Throughput Computing, University of Wisconsin-Madison</p>

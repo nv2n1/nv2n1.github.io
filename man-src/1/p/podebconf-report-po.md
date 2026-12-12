@@ -164,7 +164,7 @@ description: "podebconf-report-po – send outdated debconf PO files to the last
 <p> The <i>/usr/share/po-debconf/templates</i> directory contains the default templates.</p>
 <h2>EXAMPLES</h2>
 <p> The recommended usage is to call <code>podebconf-report-po</code> from the <i>po</i> directory to be updated: </p>
-<p> podebconf-report-po &#8211;call </p>
+<p> podebconf-report-po --call </p>
 <p> This will send a call for new translations to the &lt;debian-i18n [at] lists.debian.org&gt; mailing list and will ask translation updates to the previous translators. The language teams will also be notified and should be able to react if the assigned translator is known to be MIA. </p>
 <p> A prompt will ask a deadline to the user (the default is to request translations and updates within 10 days). </p>
 <p> Then an editor will display the message to be sent to the mailing list. When this editor exits, <code>podebconf-report-po</code> will ask confirmation to send the mail to the mailing list. </p>

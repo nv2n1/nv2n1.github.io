@@ -25,7 +25,7 @@ description: "zarafa-dagent – Deliver mails to Zarafa."
 <p> Default: <i>/etc/zarafa/dagent.cfg</i></dl>
 <p> <code>--deamonize</code>, <code>-d</code></p>
 <dl>
-<dd> Daemonize after starting. This implies &#8211;listen and is only used when LMTP is active.</dd></dl>
+<dd> Daemonize after starting. This implies --listen and is only used when LMTP is active.</dd></dl>
 <p> <code>--junk</code>, <code>-j</code></p>
 <dl>
 <dd> Deliver in the Junk mail folder of the specified user.</dd></dl>
@@ -63,14 +63,14 @@ description: "zarafa-dagent – Deliver mails to Zarafa."
 <dd> Do not send a new mail notification to othere connected clients. This option can be usefull when you have connected Outlook 2000 clients, which will also process rules when the mail is delivered. This is a bug workaround, and this option may disappear in the future.</dd></dl>
 <p> <code>--folder</code>, <code>-F</code> <i>path	oolder</i></p>
 <dl>
-<dd> Deliver the incoming email to a specified subfolder of the store. Eg. &#8211;folder &#8216;Inbox\important&#8217;. Note that the &#8216;Inbox&#8217; folder is language specific. If the folder does not exist, delivery is reverted to the normal Inbox of the user, or use the &#8211;create flag.</dd></dl>
+<dd> Deliver the incoming email to a specified subfolder of the store. Eg. --folder &#8216;Inbox\important&#8217;. Note that the &#8216;Inbox&#8217; folder is language specific. If the folder does not exist, delivery is reverted to the normal Inbox of the user, or use the --create flag.</dd></dl>
 <p> <code>--public</code>, <code>-P</code> <i>path	oolder</i></p>
 <dl>
-<dd> Deliver the incoming email to a specified subfolder of the public store. Eg. &#8211;public &#8216;sales\incoming&#8217;. If the folder does not exist, delivery is reverted to the normal Inbox of the user, or use the &#8211;create flag. </dd>
+<dd> Deliver the incoming email to a specified subfolder of the public store. Eg. --public &#8216;sales\incoming&#8217;. If the folder does not exist, delivery is reverted to the normal Inbox of the user, or use the --create flag. </dd>
 <p> Note that before 6.20 you&#8217;d need to add &#8216;Public Folders&#8217; to the folder name. This is not needed anymore.</dl>
 <p> <code>-p</code> <i>&lt;path separator&gt;</i></p>
 <dl>
-<dd> Use a different path separator. The default is &#8216;\&#8217;. If your delivery path contains a \ character, you can use this to alter the separator. Eg. -p _ &#8211;folder &#8216;Inbox_resellers\dealers&#8217;. The mail will now be delivered in a folder called &#8216;resellers\dealers&#8217; as a subfolder of the Inbox.</dd></dl>
+<dd> Use a different path separator. The default is &#8216;\&#8217;. If your delivery path contains a \ character, you can use this to alter the separator. Eg. -p _ --folder &#8216;Inbox_resellers\dealers&#8217;. The mail will now be delivered in a folder called &#8216;resellers\dealers&#8217; as a subfolder of the Inbox.</dd></dl>
 <p> <code>--create</code>, <code>-C</code></p>
 <dl>
 <dd> Create the folder that was requested to deliver in. If there are no sufficient rights to create the folder, delivery is reverted to the normal Inbox of the user.</dd></dl>

@@ -79,9 +79,9 @@ description: "ipraytime – An Islamic Prayer Times Calculator"
 &nbsp;&nbsp;Used in&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;: Egypt</dd></dl>
 </dl>
 <dt><code>-fa, --fajrangle </code><i>[real_num]</i></dt>
-<dd> Specify which angle to use for Fajr. Will override the one set by the &#8211;anglemethod.</dd>
+<dd> Specify which angle to use for Fajr. Will override the one set by the --anglemethod.</dd>
 <dt><code>-ia, --ishaangle </code><i>[real_num]</i></dt>
-<dd> Specify which angle to use for Isha. Will override the one set by the &#8211;anglemethod.</dd>
+<dd> Specify which angle to use for Isha. Will override the one set by the --anglemethod.</dd>
 <dt><code>-s, --dst </code><i>[int_num]</i></dt>
 <dd> By default, <code>ipraytime</code> uses the host&#8217;s machine timezone information to determine whether daylight saving time is in effect or not. If this information is unavailable or not accurate, this option provides the means to explicitly set the DST status. Set this to 0 to completely disable daylight saving time. Set it to 1 to always add one hour to the computed prayer times.</dd></dl>
 <p> <code>-ss, --dst-start </code><i>yyyymmdd</i><br/>
@@ -90,7 +90,7 @@ description: "ipraytime – An Islamic Prayer Times Calculator"
 <dd> Specify a range of dates where day light saving time is in effect for your location. For example:</dd></dl>
 <dl>
 <dl>
-<dt>ipraytime &#8211;dst-start 20040328 &#8211;dst-end 20041029</dt>
+<dt>ipraytime --dst-start 20040328 --dst-end 20041029</dt>
 </dl>
 </dl>
 <dl>
@@ -160,7 +160,7 @@ description: "ipraytime – An Islamic Prayer Times Calculator"
 </dl>
 </dl>
 <h2>CONFIGURATION</h2>
-<p> <code>ipraytime</code> is capable of loading settings from a configuration file (<i>~/.iprayrc</i>). The default location of the configuration file can be changed using the &#8211;file option. The content of the file should be in the following syntax, `variable_string: value&#8217;. See the EXAMPLES section for usage examples. Below is a list of all supported settings which can be used in the configuration file:</p>
+<p> <code>ipraytime</code> is capable of loading settings from a configuration file (<i>~/.iprayrc</i>). The default location of the configuration file can be changed using the --file option. The content of the file should be in the following syntax, `variable_string: value&#8217;. See the EXAMPLES section for usage examples. Below is a list of all supported settings which can be used in the configuration file:</p>
 <h3>Location Settings</h3>
 <dl>
 <dt><code>City</code></dt>
@@ -180,7 +180,7 @@ description: "ipraytime – An Islamic Prayer Times Calculator"
 <h3>Calculation Method Settings</h3>
 <dl>
 <dt><code>AngleMethod</code></dt>
-<dd> Specify which angle method calculation to use. The value needs to be a positive integer of one of the supported methods. See the &#8211;anglemethod option for more information.</dd>
+<dd> Specify which angle method calculation to use. The value needs to be a positive integer of one of the supported methods. See the --anglemethod option for more information.</dd>
 <dt><code>Mathhab</code></dt>
 <dd> Specify which mathhab to use in one&#8217;s calculations. The current supported value are 1 for Shaf&#8217;i and 2 for Hanafi</dd>
 <dt><code>OffsetList</code></dt>
@@ -198,15 +198,15 @@ description: "ipraytime – An Islamic Prayer Times Calculator"
 <dt><code>ImsaakInterval</code></dt>
 <dd> Specify a difference in minutes between imsaak and fajr. The default Imsaak interval from fajr is 10 minutes if the FajrInterval is set.</dd>
 <dt><code>ExtremeMethod</code></dt>
-<dd> Specify which method to use for high and extreme latitudes. The value needs to be an integer of one of the supported extreme methods. See descriptions of the &#8211;extreme option for a list of the supported methods.</dd>
+<dd> Specify which method to use for high and extreme latitudes. The value needs to be an integer of one of the supported extreme methods. See descriptions of the --extreme option for a list of the supported methods.</dd>
 <dt><code>NearestLatitude</code></dt>
 <dd> Specify the latitude Used for the `Nearest Latitude&#8217; extreme methods. The default is at 48.5 degrees.</dd>
 <dt><code>RoundMethod</code></dt>
-<dd> Specify which method to use for rounding seconds. The value needs to be an integer of one of the supported rounding methods. See the &#8211;round option for a list of the supported methods.</dd></dl>
+<dd> Specify which method to use for rounding seconds. The value needs to be an integer of one of the supported rounding methods. See the --round option for a list of the supported methods.</dd></dl>
 <h3>Daylight Saving Time Settings</h3>
 <dl>
 <dt><code>DST</code></dt>
-<dd> Specify the current DST status. Set this to 0 to completely disable daylight saving time. Or set it to 1 to always add one hour to the computed prayer times. See the &#8211;dst option for more information.</dd>
+<dd> Specify the current DST status. Set this to 0 to completely disable daylight saving time. Or set it to 1 to always add one hour to the computed prayer times. See the --dst option for more information.</dd>
 <dt><code>DST-Start</code></dt>
 <dd> Specify the start date when daylight saving time adjustment is in effect for your location. This value should be a valid date in yyyymmdd form</dd>
 <dt><code>DST-End</code></dt>

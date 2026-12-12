@@ -52,7 +52,7 @@ git notes[list[&lt;object&gt;]] git notes add[-f][--allow - empty][-F&lt;file&gt
 <p> merge</p>
 <dl>
 <dd> Merge the given notes ref into the current notes ref. This will try to merge the changes made by the given notes ref (called &quot;remote&quot;) since the merge-base (if any) into the current notes ref (called &quot;local&quot;). </dd>
-<p> If conflicts arise and a strategy for automatically resolving conflicting notes (see the &quot;NOTES MERGE STRATEGIES&quot; section) is not given, the &quot;manual&quot; resolver is used. This resolver checks out the conflicting notes in a special worktree (<code>.git/NOTES_MERGE_WORKTREE</code>), and instructs the user to manually resolve the conflicts there. When done, the user can either finalize the merge with <i>git notes merge &#8211;commit</i>, or abort the merge with <i>git notes merge &#8211;abort</i>.</dl>
+<p> If conflicts arise and a strategy for automatically resolving conflicting notes (see the &quot;NOTES MERGE STRATEGIES&quot; section) is not given, the &quot;manual&quot; resolver is used. This resolver checks out the conflicting notes in a special worktree (<code>.git/NOTES_MERGE_WORKTREE</code>), and instructs the user to manually resolve the conflicts there. When done, the user can either finalize the merge with <i>git notes merge --commit</i>, or abort the merge with <i>git notes merge --abort</i>.</dl>
 <p> remove</p>
 <dl>
 <dd> Remove the notes for given objects (defaults to HEAD). When giving zero or one object from the command line, this is equivalent to specifying an empty note message to the <code>edit</code> subcommand.</dd></dl>
@@ -63,49 +63,49 @@ git notes[list[&lt;object&gt;]] git notes add[-f][--allow - empty][-F&lt;file&gt
 <dl>
 <dd> Print the current notes ref. This provides an easy way to retrieve the current notes ref (e.g. from scripts).</dd></dl>
 <h2>OPTIONS</h2>
-<p> -f, &#8211;force</p>
+<p> -f, --force</p>
 <dl>
 <dd> When adding notes to an object that already has notes, overwrite the existing notes (instead of aborting).</dd></dl>
-<p> -m &lt;msg&gt;, &#8211;message=&lt;msg&gt;</p>
+<p> -m &lt;msg&gt;, --message=&lt;msg&gt;</p>
 <dl>
 <dd> Use the given note message (instead of prompting). If multiple <code>-m</code> options are given, their values are concatenated as separate paragraphs. Lines starting with <code>#</code> and empty lines other than a single line between paragraphs will be stripped out.</dd></dl>
-<p> -F &lt;file&gt;, &#8211;file=&lt;file&gt;</p>
+<p> -F &lt;file&gt;, --file=&lt;file&gt;</p>
 <dl>
 <dd> Take the note message from the given file. Use <i>&#8211;</i> to read the note message from the standard input. Lines starting with <code>#</code> and empty lines other than a single line between paragraphs will be stripped out.</dd></dl>
-<p> -C &lt;object&gt;, &#8211;reuse-message=&lt;object&gt;</p>
+<p> -C &lt;object&gt;, --reuse-message=&lt;object&gt;</p>
 <dl>
 <dd> Take the given blob object (for example, another note) as the note message. (Use <code>git notes copy &lt;object&gt;</code> instead to copy notes between objects.)</dd></dl>
-<p> -c &lt;object&gt;, &#8211;reedit-message=&lt;object&gt;</p>
+<p> -c &lt;object&gt;, --reedit-message=&lt;object&gt;</p>
 <dl>
 <dd> Like <i>-C</i>, but with <code>-c</code> the editor is invoked, so that the user can further edit the note message.</dd></dl>
-<p> &#8211;allow-empty</p>
+<p> --allow-empty</p>
 <dl>
 <dd> Allow an empty note object to be stored. The default behavior is to automatically remove empty notes.</dd></dl>
-<p> &#8211;ref &lt;ref&gt;</p>
+<p> --ref &lt;ref&gt;</p>
 <dl>
 <dd> Manipulate the notes tree in &lt;ref&gt;. This overrides <code>GIT_NOTES_REF</code> and the &quot;core.notesRef&quot; configuration. The ref specifies the full refname when it begins with <code>refs/notes/</code>; when it begins with <code>notes/</code>, <code>refs/</code> and otherwise <code>refs/notes/</code> is prefixed to form a full name of the ref.</dd></dl>
-<p> &#8211;ignore-missing</p>
+<p> --ignore-missing</p>
 <dl>
 <dd> Do not consider it an error to request removing notes from an object that does not have notes attached to it.</dd></dl>
-<p> &#8211;stdin</p>
+<p> --stdin</p>
 <dl>
 <dd> Also read the object names to remove notes from the standard input (there is no reason you cannot combine this with object names from the command line).</dd></dl>
-<p> -n, &#8211;dry-run</p>
+<p> -n, --dry-run</p>
 <dl>
 <dd> Do not remove anything; just report the object names whose notes would be removed.</dd></dl>
-<p> -s &lt;strategy&gt;, &#8211;strategy=&lt;strategy&gt;</p>
+<p> -s &lt;strategy&gt;, --strategy=&lt;strategy&gt;</p>
 <dl>
 <dd> When merging notes, resolve notes conflicts using the given strategy. The following strategies are recognized: &quot;manual&quot; (default), &quot;ours&quot;, &quot;theirs&quot;, &quot;union&quot; and &quot;cat_sort_uniq&quot;. This option overrides the &quot;notes.mergeStrategy&quot; configuration setting. See the &quot;NOTES MERGE STRATEGIES&quot; section below for more information on each notes merge strategy.</dd></dl>
-<p> &#8211;commit</p>
+<p> --commit</p>
 <dl>
 <dd> Finalize an in-progress <i>git notes merge</i>. Use this option when you have resolved the conflicts that <i>git notes merge</i> stored in .git/NOTES_MERGE_WORKTREE. This amends the partial merge commit created by <i>git notes merge</i> (stored in .git/NOTES_MERGE_PARTIAL) by adding the notes in .git/NOTES_MERGE_WORKTREE. The notes ref stored in the .git/NOTES_MERGE_REF symref is updated to the resulting commit.</dd></dl>
-<p> &#8211;abort</p>
+<p> --abort</p>
 <dl>
 <dd> Abort/reset an in-progress <i>git notes merge</i>, i.e. a notes merge with conflicts. This simply removes all files related to the notes merge.</dd></dl>
-<p> -q, &#8211;quiet</p>
+<p> -q, --quiet</p>
 <dl>
 <dd> When merging notes, operate quietly.</dd></dl>
-<p> -v, &#8211;verbose</p>
+<p> -v, --verbose</p>
 <dl>
 <dd> When merging notes, be more verbose. When pruning notes, report all object names whose notes are removed.</dd></dl>
 <h2>DISCUSSION</h2>
@@ -113,7 +113,7 @@ git notes[list[&lt;object&gt;]] git notes add[-f][--allow - empty][-F&lt;file&gt
 <p> Every notes change creates a new commit at the specified notes ref. You can therefore inspect the history of the notes by invoking, e.g., <code>git log -p notes/commits</code>. Currently the commit message only records which operation triggered the update, and the commit authorship is determined according to the usual rules (see <code><a href="/docs/linux/man/1-git-commit/">git-commit</a></code>(1)). These details may change in the future. </p>
 <p> It is also permitted for a notes ref to point directly to a tree object, in which case the history of the notes can be read with <code>git log -p -g &lt;refname&gt;</code>.</p>
 <h2>NOTES MERGE STRATEGIES</h2>
-<p> The default notes merge strategy is &quot;manual&quot;, which checks out conflicting notes in a special work tree for resolving notes conflicts (<code>.git/NOTES_MERGE_WORKTREE</code>), and instructs the user to resolve the conflicts in that work tree. When done, the user can either finalize the merge with <i>git notes merge &#8211;commit</i>, or abort the merge with <i>git notes merge &#8211;abort</i>. </p>
+<p> The default notes merge strategy is &quot;manual&quot;, which checks out conflicting notes in a special work tree for resolving notes conflicts (<code>.git/NOTES_MERGE_WORKTREE</code>), and instructs the user to resolve the conflicts in that work tree. When done, the user can either finalize the merge with <i>git notes merge --commit</i>, or abort the merge with <i>git notes merge --abort</i>. </p>
 <p> Users may select an automated merge strategy from among the following using either -s/&#8211;strategy option or configuring notes.mergeStrategy accordingly: </p>
 <p> &quot;ours&quot; automatically resolves conflicting notes in favor of the local version (i.e. the current notes ref). </p>
 <p> &quot;theirs&quot; automatically resolves notes conflicts in favor of the remote version (i.e. the given notes ref being merged into the current notes ref). </p>

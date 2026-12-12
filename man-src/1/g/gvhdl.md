@@ -53,7 +53,7 @@ description: "gvhdl – Frontend to the VHDL compiler/simulator FreeHDL."
 <p> to build an object file for adder.vhdl. Note that adder.vhdl may contain several VHDL models. </p>
 <p>&nbsp;gvhdl adder.vhdl </p>
 <p> will generate a simulator for the <code>last</code> VHDL model found in adder.vhdl. However, in this case, all VHDL components that area required to build the simulator must be included in the VHDL source file. </p>
-<p>&nbsp;gvhdl top.vhdl adder.o &#8211;libieee </p>
+<p>&nbsp;gvhdl top.vhdl adder.o --libieee </p>
 <p> generates a simulator for the last VHDL model found in top.vhdl by compiling all models in top.vhdl and linking (the previously generated) adder.o object file and the IEEE standard libraries to the executable. </p>
 <p>&nbsp;gvhdl -c -l mylib adder.vhdl </p>
 <p> will build an object file including all components provided in adder.vhdl. However, in this case the components will be associated with library mylib instead of the default library name work. Note that option -l does only effect the generated C++ source code but does not alter the place where the object files or executables are stored.</p>

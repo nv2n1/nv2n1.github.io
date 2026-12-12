@@ -68,13 +68,13 @@ description: "auto.master – Master Map for automounter"
 <dd>This is an autofs specific option that is a pseudo mount option and so is given without a leading dash. It may be used either in the master map entry (so it effects all the map entries) or with individual map entries to prevent bind mounting of local NFS filesystems. For direct mount maps the option is only effective if specified on the first direct map entry and is applied to all direct mount maps in the master map. It is ignored if given on subsequent direct map entries. It may be used on individual map entries of both types. Bind mounting of NFS file systems can also be prevented for specific map entrys by adding the &quot;port=&quot; mount option to the entries.</dd>
 <dt><i>symlink</i></dt>
 <dd>This option makes bind mounting use a symlink instead of an actual bind mount. It is an autofs specific option that is a pseudo mount option and so is given without a leading dash. It may be used with indirect map entries only, either in the master map (so it effects all map entries) or with individual map entries. The option is ignored for direct mounts and non-root offest mount entries.</dd>
-<dt><i>-r, &#8211;random-multimount-selection</i></dt>
+<dt><i>-r, --random-multimount-selection</i></dt>
 <dd>Enables the use of ramdom selection when choosing a host from a list of replicated servers. This option is applied to this mount only, overriding the global setting that may be specified on the command line.</dd>
-<dt><i>-w, &#8211;use-weight-only</i></dt>
+<dt><i>-w, --use-weight-only</i></dt>
 <dd>Use only specified weights for server selection where more than one server is specified in the map entry. If no server weights are given then each available server will be tried in the order listed, within proximity.</dd>
-<dt><i>-t, &#8211;timeout &lt;seconds&gt;</i></dt>
+<dt><i>-t, --timeout &lt;seconds&gt;</i></dt>
 <dd>Set the expire timeout for map entries. This option can be used to override the global default given either on the command line or in the configuration.</dd>
-<dt><i>-n, &#8211;negative-timeout &lt;seconds&gt;</i></dt>
+<dt><i>-n, --negative-timeout &lt;seconds&gt;</i></dt>
 <dd>Set the timeout for caching failed key lookups. This option can be used to override the global default given either on the command line or in the configuration.</dd></dl>
 </dl>
 </dl>

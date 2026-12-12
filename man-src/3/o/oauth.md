@@ -232,7 +232,7 @@ description: "src/oauth.h –"
 <h3>char* oauth_http_post (const char * u, const char * p)</h3>
 <p> do a HTTP POST request, wait for it to finish and return the content of the reply. (requires libcurl or a command-line HTTP client) </p>
 <p> If compiled <code>without</code> libcurl this function calls a command-line executable defined in the environment variable OAUTH_HTTP_CMD &#8211; it defaults to curl -sA &#8216;liboauth-agent/0.1&#8217; -d &#8216;%p&#8217; &#8216;%u&#8217; where %p is replaced with the postargs and %u is replaced with the URL. </p>
-<p> bash &amp; wget example: export OAUTH_HTTP_CMD=&#8217;wget -q -U &#8216;liboauth-agent/0.1&#8242; &#8211;post-data=&#8217;%p&#8217; &#8216;%u&#8217; &#8216; </p>
+<p> bash &amp; wget example: export OAUTH_HTTP_CMD=&#8217;wget -q -U &#8216;liboauth-agent/0.1&#8242; --post-data=&#8217;%p&#8217; &#8216;%u&#8217; &#8216; </p>
 <p> NOTE: This function uses the curl&#8217;s default HTTP-POST Content-Type: application/x-www-form-urlencoded which is the only option allowed by oauth core 1.0 spec. Experimental code can use the Environment variable to transmit custom HTTP headers or parameters. </p>
 <p> WARNING: this is a tentative function. it&#8217;s convenient and handy for testing or developing OAuth code. But don&#8217;t rely on this function to become a stable part of this API. It does not do much error checking for one thing.. </p>
 <p> <code>Parameters:</code></p>

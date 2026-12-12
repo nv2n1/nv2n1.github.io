@@ -32,9 +32,9 @@ description: "llvmc – The LLVM Compiler Driver (WIP)"
 <dt><code>--write-graph</code></dt>
 <dd> Write a <i>compilation-graph.dot</i> file in the current directory with the compilation graph description in Graphviz format (identical to the file used by the <code>--view-graph</code> option). The <code>-o</code> option can be used to set the output file name. Hidden option, useful for debugging LLVMC plugins.</dd>
 <dt><code>--save-temps</code></dt>
-<dd> Write temporary files to the current directory and do not delete them on exit. This option can also take an argument: the <i>&#8211;save-temps=obj</i> switch will write files into the directory specified with the <i>-o</i> option. The <i>&#8211;save-temps=cwd</i> and <i>&#8211;save-temps</i> switches are both synonyms for the default behaviour.</dd>
+<dd> Write temporary files to the current directory and do not delete them on exit. This option can also take an argument: the <i>--save-temps=obj</i> switch will write files into the directory specified with the <i>-o</i> option. The <i>--save-temps=cwd</i> and <i>--save-temps</i> switches are both synonyms for the default behaviour.</dd>
 <dt><code>--temp-dir</code> <i>directory</i></dt>
-<dd> Store temporary files in the given directory. This directory is deleted on exit unless <i>&#8211;save-temps</i> is specified. If <i>&#8211;save-temps=obj</i> is also specified, <i>&#8211;temp-dir</i> is given the precedence.</dd>
+<dd> Store temporary files in the given directory. This directory is deleted on exit unless <i>--save-temps</i> is specified. If <i>--save-temps=obj</i> is also specified, <i>--temp-dir</i> is given the precedence.</dd>
 <dt><code>-help</code></dt>
 <dd> Print a summary of command-line options and exit.</dd>
 <dt><code>-help-hidden</code></dt>

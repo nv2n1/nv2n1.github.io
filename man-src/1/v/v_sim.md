@@ -36,7 +36,7 @@ description: "v_sim – a GTK program for 3D visualisation of atomic systems"
 <dt><code>-u, --use-column l:m:n (from v3.1.0)</code></dt>
 <dd> it specifies the columns to use from the data file for the three colour channels [l;m;n]. Columns are counted from 1. Use -3, -2, -1 and 0 to use the special values, constant 1, coord. x, coord. y, and coord. z, respectively. </dd>
 <dt><code>-d, --color-preset id (from v3.1.0)</code></dt>
-<dd> this option can be used with the &#8216;&#8211;colorize&#8217; one or the &#8216;&#8211;build-map&#8217; one. It chooses a preset color scheme. The id argument is an integer that corresponds to a defined color shade (ranging from 0). </dd>
+<dd> this option can be used with the &#8216;--colorize&#8217; one or the &#8216;--build-map&#8217; one. It chooses a preset color scheme. The id argument is an integer that corresponds to a defined color shade (ranging from 0). </dd>
 <dt><code>-t, --translate x:y:z (from v3.3.0)</code></dt>
 <dd> a file must be loaded. It applies the given translations to the loaded file. The units are those of the file. This is available for periodic file formats only. </dd>
 <dt><code>-x, --expand x:y:z (from v3.4.0)</code></dt>
@@ -46,11 +46,11 @@ description: "v_sim – a GTK program for 3D visualisation of atomic systems"
 <dt><code>-f, --scalar-field file (from v3.3.0)</code></dt>
 <dd> the argument fileToRender must be called, then the given file of the option is parsed as a scalar field and loaded. </dd>
 <dt><code>-v, --iso-values v[:v] (from v3.3.0)</code></dt>
-<dd> must be used with the &#8216;&#8211;scalar-field&#8217; option, then the given surfaces are built and rendered. If a name is appended to a value using &#8216;#&#8217; as a separator, this name is used as the name for the iso-surface (i.e. 0.25#Blue). </dd>
+<dd> must be used with the &#8216;--scalar-field&#8217; option, then the given surfaces are built and rendered. If a name is appended to a value using &#8216;#&#8217; as a separator, this name is used as the name for the iso-surface (i.e. 0.25#Blue). </dd>
 <dt><code>-i, --iso-surfaces file (from v3.2.0)</code></dt>
 <dd> the argument fileToRender must be given, then the given file of the option is parsed and surfaces are rendered. </dd>
 <dt><code>-b, --build-map id[:id] (from v3.4.0)</code></dt>
-<dd> the argument fileToRender must be given, as the &#8216;&#8211;planes&#8217;, &#8216;&#8211;color-preset&#8217; and &#8216;&#8211;scalar-field&#8217; options used, then the given plane &#8216;id&#8217; is replaced by a coloured map using given scalar field and shade. &#8216;id&#8217; ranges from 0. If several ids are given, several maps are built. </dd>
+<dd> the argument fileToRender must be given, as the &#8216;--planes&#8217;, &#8216;--color-preset&#8217; and &#8216;--scalar-field&#8217; options used, then the given plane &#8216;id&#8217; is replaced by a coloured map using given scalar field and shade. &#8216;id&#8217; ranges from 0. If several ids are given, several maps are built. </dd>
 <dt><code>--log-scale id (from v3.4.0)</code></dt>
 <dd> select the scaling method to use with gradients (0: linear, 1: log scaled and 2 is zero-centred log scale), default is linear scale. </dd>
 <dt><code>-n, --n-iso-lines val (from v3.4.0)</code></dt>
@@ -68,7 +68,7 @@ description: "v_sim – a GTK program for 3D visualisation of atomic systems"
 <dt><code>--i-set i (from v3.5.0)</code></dt>
 <dd> this flag is used to choose the id of the loaded file if the format has support for multiple ids in one file (see XYZ format or -posi.d3 ones). (Default value: 0) </dd>
 <dt><code>--value-file file (from v3.5.0)</code></dt>
-<dd> specify an XML file with some value information for V_Sim, like a list of planes, highlighted nodes&#8230; It replaces and extend the previous &#8211;planes option. </dd>
+<dd> specify an XML file with some value information for V_Sim, like a list of planes, highlighted nodes&#8230; It replaces and extend the previous --planes option. </dd>
 <dt><code>--map-precision prec (from v3.5.0)</code></dt>
 <dd> Give the precision in percent to render the coloured map. (Default value: 100) </dd>
 <dt><code>--map-clamp min:max or auto (from v3.6.0)</code></dt>

@@ -17,15 +17,15 @@ description: "cadaver – A command-line WebDAV client for Unix."
 <p> <code>cadaver</code> supports automatically logging in to servers requiring authentication via a .netrc file (similar to <code><a href="/docs/linux/man/1-ftp/">ftp</a></code>(1) &#8211; see section &quot;THE .netrc FILE&quot; below).</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt>-t, &#8211;tolerant</dt>
+<dt>-t, --tolerant</dt>
 <dd> Allow cd/open into non-WebDAV enabled collection; use if the server or proxy server has WebDAV compliance problems.</dd>
-<dt>-r, &#8211;rcfile=file</dt>
+<dt>-r, --rcfile=file</dt>
 <dd> Use this rcfile rather than the default of <i>~/.cadaverrc</i></dd>
-<dt>-p, &#8211;proxy=host[:port]</dt>
+<dt>-p, --proxy=host[:port]</dt>
 <dd> Connect using the proxy host &quot;host&quot; and optional proxy port &quot;port&quot;.</dd>
-<dt>-V, &#8211;version</dt>
+<dt>-V, --version</dt>
 <dd> Display version information and exit.</dd>
-<dt>-h, &#8211;help</dt>
+<dt>-h, --help</dt>
 <dd> Display this help message and exit.</dd></dl>
 <h2>COMMAND REFERENCE</h2>
 <dl>

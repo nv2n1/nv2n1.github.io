@@ -17,65 +17,65 @@ description: "bro – passive network traffic analyzer"
 <dl>
 <dt><code>&lt;file&gt;</code></dt>
 <dd>policy file, or read stdin</dd>
-<dt><code>-a</code>, &#8211;parse-only</dt>
+<dt><code>-a</code>, --parse-only</dt>
 <dd>exit immediately after parsing scripts</dd>
-<dt><code>-b</code>, &#8211;bare-mode</dt>
+<dt><code>-b</code>, --bare-mode</dt>
 <dd>don&#8217;t load scripts from the base/ directory</dd>
-<dt><code>-d</code>, &#8211;debug-policy</dt>
+<dt><code>-d</code>, --debug-policy</dt>
 <dd>activate policy file debugging</dd>
-<dt><code>-e</code>, &#8211;exec &lt;bro code&gt;</dt>
+<dt><code>-e</code>, --exec &lt;bro code&gt;</dt>
 <dd>augment loaded policies by given code</dd>
-<dt><code>-f</code>, &#8211;filter &lt;filter&gt;</dt>
+<dt><code>-f</code>, --filter &lt;filter&gt;</dt>
 <dd>tcpdump filter</dd>
-<dt><code>-g</code>, &#8211;dump-config</dt>
+<dt><code>-g</code>, --dump-config</dt>
 <dd>dump current config into .state dir</dd>
-<dt><code>-h</code>, &#8211;help|-?</dt>
+<dt><code>-h</code>, --help|-?</dt>
 <dd>command line help</dd>
-<dt><code>-i</code>, &#8211;iface &lt;interface&gt;</dt>
+<dt><code>-i</code>, --iface &lt;interface&gt;</dt>
 <dd>read from given interface</dd>
-<dt><code>-p</code>, &#8211;prefix &lt;prefix&gt;</dt>
+<dt><code>-p</code>, --prefix &lt;prefix&gt;</dt>
 <dd>add given prefix to policy file resolution</dd>
-<dt><code>-r</code>, &#8211;readfile &lt;readfile&gt;</dt>
+<dt><code>-r</code>, --readfile &lt;readfile&gt;</dt>
 <dd>read from given tcpdump file</dd>
-<dt><code>-s</code>, &#8211;rulefile &lt;rulefile&gt;</dt>
+<dt><code>-s</code>, --rulefile &lt;rulefile&gt;</dt>
 <dd>read rules from given file</dd>
-<dt><code>-t</code>, &#8211;tracefile &lt;tracefile&gt;</dt>
+<dt><code>-t</code>, --tracefile &lt;tracefile&gt;</dt>
 <dd>activate execution tracing</dd>
-<dt><code>-w</code>, &#8211;writefile &lt;writefile&gt;</dt>
+<dt><code>-w</code>, --writefile &lt;writefile&gt;</dt>
 <dd>write to given tcpdump file</dd>
-<dt><code>-v</code>, &#8211;version</dt>
+<dt><code>-v</code>, --version</dt>
 <dd>print version and exit</dd>
-<dt><code>-x</code>, &#8211;print-state &lt;file.bst&gt;</dt>
+<dt><code>-x</code>, --print-state &lt;file.bst&gt;</dt>
 <dd>print contents of state file</dd>
-<dt><code>-z</code>, &#8211;analyze &lt;analysis&gt;</dt>
+<dt><code>-z</code>, --analyze &lt;analysis&gt;</dt>
 <dd>run the specified policy file analysis</dd>
-<dt><code>-C</code>, &#8211;no-checksums</dt>
+<dt><code>-C</code>, --no-checksums</dt>
 <dd>ignore checksums</dd>
-<dt><code>-F</code>, &#8211;force-dns</dt>
+<dt><code>-F</code>, --force-dns</dt>
 <dd>force DNS</dd>
-<dt><code>-I</code>, &#8211;print-id &lt;ID name&gt;</dt>
+<dt><code>-I</code>, --print-id &lt;ID name&gt;</dt>
 <dd>print out given ID</dd>
-<dt><code>-J</code>, &#8211;set-seed &lt;seed&gt;</dt>
+<dt><code>-J</code>, --set-seed &lt;seed&gt;</dt>
 <dd>set the random number seed</dd>
-<dt><code>-K</code>, &#8211;md5-hashkey &lt;hashkey&gt;</dt>
+<dt><code>-K</code>, --md5-hashkey &lt;hashkey&gt;</dt>
 <dd>set key for MD5-keyed hashing</dd>
-<dt><code>-N</code>, &#8211;print-plugins</dt>
+<dt><code>-N</code>, --print-plugins</dt>
 <dd>print available plugins and exit (<code>-NN</code> for verbose)</dd>
-<dt><code>-P</code>, &#8211;prime-dns</dt>
+<dt><code>-P</code>, --prime-dns</dt>
 <dd>prime DNS</dd>
-<dt><code>-Q</code>, &#8211;time</dt>
+<dt><code>-Q</code>, --time</dt>
 <dd>print execution time summary to stderr</dd>
-<dt><code>-R</code>, &#8211;replay &lt;events.bst&gt;</dt>
+<dt><code>-R</code>, --replay &lt;events.bst&gt;</dt>
 <dd>replay events</dd>
-<dt><code>-S</code>, &#8211;debug-rules</dt>
+<dt><code>-S</code>, --debug-rules</dt>
 <dd>enable rule debugging</dd>
-<dt><code>-T</code>, &#8211;re-level &lt;level&gt;</dt>
+<dt><code>-T</code>, --re-level &lt;level&gt;</dt>
 <dd>set &#8216;RE_level&#8217; for rules</dd>
-<dt><code>-U</code>, &#8211;status-file &lt;file&gt;</dt>
+<dt><code>-U</code>, --status-file &lt;file&gt;</dt>
 <dd>Record process status in file</dd>
-<dt><code>-W</code>, &#8211;watchdog</dt>
+<dt><code>-W</code>, --watchdog</dt>
 <dd>activate watchdog timer</dd>
-<dt><code>-X</code>, &#8211;broxygen &lt;cfgfile&gt;</dt>
+<dt><code>-X</code>, --broxygen &lt;cfgfile&gt;</dt>
 <dd>generate documentation based on config file</dd>
 <dt><code>--pseudo-realtime[=</code>&lt;speedup&gt;]</dt>
 <dd>enable pseudo-realtime for performance evaluation (default 1)</dd>
@@ -83,13 +83,13 @@ description: "bro – passive network traffic analyzer"
 <dd>load seeds from given file</dd>
 <dt><code>--save-seeds</code> &lt;file&gt;</dt>
 <dd>save seeds to given file</dd>
-<dt>The following option is available only when Bro is built with the &#8211;enable-debug configure option:</dt>
-<dt><code>-B</code>, &#8211;debug &lt;dbgstreams&gt;</dt>
+<dt>The following option is available only when Bro is built with the --enable-debug configure option:</dt>
+<dt><code>-B</code>, --debug &lt;dbgstreams&gt;</dt>
 <dd>Enable debugging output for selected streams (&#8216;-B help&#8217; for help)</dd>
-<dt>The following options are available only when Bro is built with gperftools support (use the &#8211;enable-perftools and &#8211;enable-perftools-debug configure options):</dt>
-<dt><code>-m</code>, &#8211;mem-leaks</dt>
+<dt>The following options are available only when Bro is built with gperftools support (use the --enable-perftools and --enable-perftools-debug configure options):</dt>
+<dt><code>-m</code>, --mem-leaks</dt>
 <dd>show leaks</dd>
-<dt><code>-M</code>, &#8211;mem-profile</dt>
+<dt><code>-M</code>, --mem-profile</dt>
 <dd>record heap</dd></dl>
 <h2>Environment</h2>
 <dl>

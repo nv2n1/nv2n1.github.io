@@ -261,11 +261,11 @@ Preset Frame Size Interlace SAR Subsampling-- -- -- -- -- -- -- -- -- -- -- -- -
 <p> Often, the source and target active regions do not match exactly. This happens when, using the given or calculated scaling ratios, the source region scales to a different size or shape than the target region. In this case, the source and target regions are mutually clipped, so that only the portion of the source which fits will be scaled into the target. </p>
 <p> Before any clipping or padding, the source and target regions are aligned so that the points specified via the &quot;align=aa&quot; parameter coincide. The &quot;aa&quot; code specifies an anchor point as described above. </p>
 <p> For example, &quot;align=BC&quot; specifies that the bottom-center of the source region should get mapped to the bottom-center of the target region. In other words, the source region will be horizontally centered and vertically aligned to the bottom of the target region before clipping: </p>
-<p>&#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8211;source | abcdefghijklmn |<br/>
+<p>&#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; --source | abcdefghijklmn |<br/>
     &#8212; &#8211; | opqrstuvwxyz01 | &#8212; -target&#8211; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; | | 234567890ABCDE | | | 234567890ABCDE |<br/>
     | | FGHIJKLMNOPQRS | | | FGHIJKLMNOPQRS |<br/>
     | | TUVWXYZabcdefg | | | TUVWXYZabcdefg |<br/>
-    &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8211;Before Mutually Clipped</p>
+    &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; --Before Mutually Clipped</p>
 <p> If instead &quot;align=TR&quot; were centered, the source would be clipped in a different place, and scaled into a different region of the target frame: </p>
 <pre><code>
 -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- | | abcdefghijklmn | | abcdefghijklmn |

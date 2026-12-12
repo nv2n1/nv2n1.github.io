@@ -11,8 +11,8 @@ description: "docker – Docker image and container command line interface"
 <p> docker &#8211; Docker image and container command line interface </p>
 <h2>SYNOPSIS</h2>
 <p> <code>docker</code> [OPTIONS] COMMAND [arg&#8230;] </p>
-<p> <code>docker</code> daemon [&#8211;help|&#8230;] </p>
-<p> <code>docker</code> [&#8211;help|-v|&#8211;version] </p>
+<p> <code>docker</code> daemon [--help|&#8230;] </p>
+<p> <code>docker</code> [--help|-v|&#8211;version] </p>
 <h2>DESCRIPTION</h2>
 <p> is a client for interacting with the daemon (see <code><a href="/docs/linux/man/8-dockerd/">dockerd</a>(8)</code>) through the CLI. </p>
 <p> The Docker CLI has over 30 commands. The commands are listed below and each has its own man page which explain usage and arguments. </p>
@@ -28,11 +28,11 @@ description: "docker – Docker image and container command line interface"
 &nbsp;&nbsp;The socket(s)&nbsp;to bind to in daemon mode specified using one or more<br/>
 &nbsp;&nbsp;<a href="tcp://host:port/path,">tcp://host:port/path,</a>&nbsp;<a href="unix:///path/to/socket,">unix:///path/to/socket,</a>&nbsp;fd://*&nbsp;or fd://socketfd.<br/>
 &nbsp;&nbsp;If the tcp port is not specified, then it will default to either 2375 when<br/>
-&nbsp;&nbsp;&#8211;tls is off, or 2376 when &#8211;tls is on, or &#8211;tlsverify is specified. </p>
+&nbsp;&nbsp;&#8211;tls is off, or 2376 when --tls is on, or --tlsverify is specified. </p>
 <p> <code>-l</code>, <code>--log-level</code>=&quot;<i>debug</i>|<i>info</i>|<i>warn</i>|<i>error</i>|<i>fatal</i>&quot;<br/>
 &nbsp;&nbsp;Set the logging level. Default is info. </p>
 <p> <code>--tls</code>=<i>true</i>|<i>false</i><br/>
-&nbsp;&nbsp;Use TLS;&nbsp;implied by &#8211;tlsverify. Default is false. </p>
+&nbsp;&nbsp;Use TLS;&nbsp;implied by --tlsverify. Default is false. </p>
 <p> <code>--tlscacert</code>=<i>~/.docker/ca.pem</i><br/>
 &nbsp;&nbsp;Trust certs signed only by this CA. </p>
 <p> <code>--tlscert</code>=<i>~/.docker/cert.pem</i><br/>

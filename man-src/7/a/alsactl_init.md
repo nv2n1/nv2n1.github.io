@@ -11,7 +11,7 @@ description: "alsactl_init – alsa control management – initialization"
 <h2>Description</h2>
 <p>&quot;alsactl init&quot; provides soundcard specific initialization.</p>
 <h2>Configuration</h2>
-<p>All &quot;alsactl init&quot; configuration files are placed in /usr/share/alsa/init/ directory. The top level configuration file is /usr/share/alsa/init/00main. The default top-level file can be also specified using -i or &#8211;initfile parameter for the alsactl tool. Every file consists of a set of lines of text. All empty lines or lines beginning with &#8216;#&#8217; will be ignored.</p>
+<p>All &quot;alsactl init&quot; configuration files are placed in /usr/share/alsa/init/ directory. The top level configuration file is /usr/share/alsa/init/00main. The default top-level file can be also specified using -i or --initfile parameter for the alsactl tool. Every file consists of a set of lines of text. All empty lines or lines beginning with &#8216;#&#8217; will be ignored.</p>
 <h3>Rules files</h3>
 <p>The &quot;alsactl init&quot; rules are read from the files located in the /usr/share/alsa/init/*. The top level configuration file is /usr/share/alsa/init/00main. Every line in the rules file contains at least one key value pair. There are two kind of keys, match and assignment keys. If all match keys are matching against its value, the rule gets applied and the assign keys get the specified value assigned. </p>
 <p> A rule may consists of a list of one or more key value pairs separated by a comma. Each key has a distinct operation, depending on the used operator. Valid operators are: </p>

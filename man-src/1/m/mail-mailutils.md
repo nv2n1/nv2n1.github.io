@@ -11,8 +11,8 @@ description: "mail.mailutils – process mail messages"
 <h2>Synopsis</h2>
 <p><code>mail.mailutils</code> [<i>OPTION</i>&#8230;] [<i>address</i>&#8230;]<br/>
  <code>mail.mailutils</code> [<i>OPTION</i>&#8230;] [<i>OPTION</i>&#8230;] [<i>file</i>]<br/>
- <code>mail.mailutils</code> [<i>OPTION</i>&#8230;] <i>&#8211;file </i>[<i>OPTION</i>&#8230;] [<i>file</i>]<br/>
- <code>mail.mailutils</code> [<i>OPTION</i>&#8230;] <i>&#8211;file=file </i>[<i>OPTION</i>&#8230;]</p>
+ <code>mail.mailutils</code> [<i>OPTION</i>&#8230;] <i>--file </i>[<i>OPTION</i>&#8230;] [<i>file</i>]<br/>
+ <code>mail.mailutils</code> [<i>OPTION</i>&#8230;] <i>--file=file </i>[<i>OPTION</i>&#8230;]</p>
 <h2>Description</h2>
 <p>GNU mail <code>&#8212;</code> process mail messages. If <code>-f</code> or <code>--file</code> is given, mail operates on the mailbox named by the first argument, or the user&#8217;s mbox, if no argument given.</p>
 <dl COMPACT>

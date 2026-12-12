@@ -35,24 +35,24 @@ git mailinfo[-k | -b][-u | --encoding = &lt;encoding&gt; | -n]
 <dl>
 <dd> The commit log message, author name and author email are taken from the e-mail, and after minimally decoding MIME transfer encoding, re-coded in the charset specified by <code>i18n.commitEncoding</code> (defaulting to UTF-8) by transliterating them. This used to be optional but now it is the default. </dd>
 <p> Note that the patch is always used as-is without charset conversion, even with this flag.</dl>
-<p> &#8211;encoding=&lt;encoding&gt;</p>
+<p> --encoding=&lt;encoding&gt;</p>
 <dl>
 <dd> Similar to -u. But when re-coding, the charset specified here is used instead of the one specified by <code>i18n.commitEncoding</code> or UTF-8.</dd></dl>
 <p> -n</p>
 <dl>
 <dd> Disable all charset re-coding of the metadata.</dd></dl>
-<p> -m, &#8211;message-id</p>
+<p> -m, --message-id</p>
 <dl>
 <dd> Copy the Message-ID header at the end of the commit message. This is useful in order to associate commits with mailing list discussions.</dd></dl>
-<p> &#8211;scissors</p>
+<p> --scissors</p>
 <dl>
 <dd> Remove everything in body before a scissors line (e.g. &quot;&#8211; &gt;8 &#8211;&quot;). The line represents scissors and perforation marks, and is used to request the reader to cut the message at that line. If that line appears in the body of the message before the patch, everything before it (including the scissors line itself) is ignored when this option is used. </dd>
 <p> This is useful if you want to begin your message in a discussion thread with comments and suggestions on the message you are responding to, and to conclude it with a patch submission, separating the discussion and the beginning of the proposed commit log message with a scissors line. </p>
 <p> This can be enabled by default with the configuration option mailinfo.scissors.</dl>
-<p> &#8211;no-scissors</p>
+<p> --no-scissors</p>
 <dl>
 <dd> Ignore scissors lines. Useful for overriding mailinfo.scissors settings.</dd></dl>
-<p> &#8211;quoted-cr=&lt;action&gt;</p>
+<p> --quoted-cr=&lt;action&gt;</p>
 <dl>
 <dd> Action when processes email messages sent with base64 or quoted-printable encoding, and the decoded lines end with a CRLF instead of a simple LF. </dd>
 <p> The valid actions are: </p>

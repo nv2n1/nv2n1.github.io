@@ -32,7 +32,7 @@ description: "sshuttle – sshuttle documentation"
 <dt><code>--dns</code></dt>
 <dd> Capture local DNS requests and forward to the remote DNS server. All queries to any of the local system's DNS servers (/etc/resolv.conf) will be intercepted and resolved on the remote side of the tunnel instead, there using the DNS specified via the <code>--to-ns=</code> option, if specified.</dd>
 <dt><code>--ns-hosts=server1[,server2[,server3[&#8230;]]]</code></dt>
-<dd> Capture local DNS requests to the specified server(s) and forward to the remote DNS server. Contrary to the <i>&#8211;dns</i> option, this flag allows to specify the DNS server(s) the queries to which to intercept, instead of intercepting all DNS traffic on the local machine. This can be useful when only certain DNS requests should be resolved on the remote side of the tunnel, e.g. in combination with dnsmasq.</dd>
+<dd> Capture local DNS requests to the specified server(s) and forward to the remote DNS server. Contrary to the <i>--dns</i> option, this flag allows to specify the DNS server(s) the queries to which to intercept, instead of intercepting all DNS traffic on the local machine. This can be useful when only certain DNS requests should be resolved on the remote side of the tunnel, e.g. in combination with dnsmasq.</dd>
 <dt><code>--to-ns=server</code></dt>
 <dd> The DNS to forward requests to when remote DNS resolution is enabled. If not given, sshuttle will simply resolve using the system configured resolver on the remote side (via /etc/resolv.conf on the remote side).</dd>
 <dt><code>--python</code></dt>
@@ -48,22 +48,22 @@ description: "sshuttle – sshuttle documentation"
 <dt><code>-e, --ssh-cmd</code></dt>
 <dd> The command to use to connect to the remote server. The default is just <code>ssh</code>. Use this if your ssh client is in a non-standard location or you want to provide extra options to the ssh command, for example, <code>-e &#8216;ssh -v&#8217;</code>.</dd>
 <dt><code>--seed-hosts</code></dt>
-<dd> A comma-separated list of hostnames to use to initialize the <i>&#8211;auto-hosts</i> scan algorithm. <i>&#8211;auto-hosts</i> does things like poll local SMB servers for lists of local hostnames, but can speed things up if you use this option to give it a few names to start from. </dd>
-<p> If this option is used <i>without</i> <i>&#8211;auto-hosts</i>, then the listed hostnames will be scanned and added, but no further hostnames will be added.</p>
+<dd> A comma-separated list of hostnames to use to initialize the <i>--auto-hosts</i> scan algorithm. <i>--auto-hosts</i> does things like poll local SMB servers for lists of local hostnames, but can speed things up if you use this option to give it a few names to start from. </dd>
+<p> If this option is used <i>without</i> <i>--auto-hosts</i>, then the listed hostnames will be scanned and added, but no further hostnames will be added.</p>
 <dt><code>--no-latency-control</code></dt>
 <dd> Sacrifice latency to improve bandwidth benchmarks. ssh uses really big socket buffers, which can overload the connection if you start doing large file transfers, thus making all your other sessions inside the same tunnel go slowly. Normally, <code>sshuttle</code> tries to avoid this problem using a "fullness check" that allows only a certain amount of outstanding data to be buffered at a time. But on high-bandwidth links, this can leave a lot of your bandwidth underutilized. It also makes <code>sshuttle</code> seem slow in bandwidth benchmarks (benchmarks rarely test ping latency, which is what <code>sshuttle</code> is trying to control). This option disables the latency control feature, maximizing bandwidth usage. Use at your own risk.</dd>
 <dt><code>-D, --daemon</code></dt>
-<dd> Automatically fork into the background after connecting to the remote server. Implies <i>&#8211;syslog</i>.</dd>
+<dd> Automatically fork into the background after connecting to the remote server. Implies <i>--syslog</i>.</dd>
 <dt><code>--syslog</code></dt>
-<dd> after connecting, send all log messages to the <code><a href="/docs/linux/man/3-syslog/">syslog</a>(3)</code> service instead of stderr. This is implicit if you use <i>&#8211;daemon</i>.</dd>
+<dd> after connecting, send all log messages to the <code><a href="/docs/linux/man/3-syslog/">syslog</a>(3)</code> service instead of stderr. This is implicit if you use <i>--daemon</i>.</dd>
 <dt><code>--pidfile=pidfilename</code></dt>
-<dd> when using <i>&#8211;daemon</i>, save <code>sshuttle</code>'s pid to <i>pidfilename</i>. The default is <code>sshuttle.pid</code> in the current directory.</dd>
+<dd> when using <i>--daemon</i>, save <code>sshuttle</code>'s pid to <i>pidfilename</i>. The default is <code>sshuttle.pid</code> in the current directory.</dd>
 <dt><code>--disable-ipv6</code></dt>
 <dd> If using tproxy or pf methods, this will disable IPv6 support.</dd>
 <dt><code>--firewall</code></dt>
 <dd> (internal use only) run the firewall manager. This is the only part of <code>sshuttle</code> that must run as root. If you start <code>sshuttle</code> as a non-root user, it will automatically run <code>sudo</code> or <code>su</code> to start the firewall manager, but the core of <code>sshuttle</code> still runs as a normal user.</dd>
 <dt><code>--hostwatch</code></dt>
-<dd> (internal use only) run the hostwatch daemon. This process runs on the server side and collects hostnames for the <i>&#8211;auto-hosts</i> option. Using this option by itself makes it a lot easier to debug and test the <i>&#8211;auto-hosts</i> feature.</dd>
+<dd> (internal use only) run the hostwatch daemon. This process runs on the server side and collects hostnames for the <i>--auto-hosts</i> option. Using this option by itself makes it a lot easier to debug and test the <i>--auto-hosts</i> feature.</dd>
 <dt><code>--version</code></dt>
 <dd> Print program version.</dd></dl>
 <h2>CONFIGURATION FILE</h2>

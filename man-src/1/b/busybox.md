@@ -167,7 +167,7 @@ busybox&lt;applet&gt;[arguments...] # or
 </pre>
 <dt><code>blockdev</code></dt>
 <dd> blockdev OPTION BLOCKDEV </dd>
-<p>&#8211;setro Set ro&#8211; setrw Set rw&#8211; getro Get ro&#8211; getss Get sector size&#8211; getbsz Get block size&#8211; setbsz BYTES Set block size&#8211; getsz Get device size in 512 &#8211; byte sectors&#8211; getsize64 Get device size in bytes&#8211; flushbufs Flush buffers&#8211; rereadpt Reread partition table</p>
+<p>--setro Set ro&#8211; setrw Set rw&#8211; getro Get ro&#8211; getss Get sector size&#8211; getbsz Get block size&#8211; setbsz BYTES Set block size&#8211; getsz Get device size in 512 &#8211; byte sectors&#8211; getsize64 Get device size in bytes&#8211; flushbufs Flush buffers&#8211; rereadpt Reread partition table</p>
 <dt><code>brctl</code></dt>
 <dd> brctl COMMAND [BRIDGE [INTERFACE]] </dd>
 <p> Manage ethernet bridges </p>
@@ -254,9 +254,9 @@ busybox&lt;applet&gt;[arguments...] # or
         -f      Hide errors
 </pre>
 <dt><code>chpasswd</code></dt>
-<dd> chpasswd [&#8211;md5|&#8211;encrypted|&#8211;crypt-method|&#8211;root] </dd>
+<dd> chpasswd [--md5|&#8211;encrypted|&#8211;crypt-method|&#8211;root] </dd>
 <p> Read user:password from stdin and update /etc/passwd </p>
-<p>&#8211; e, &#8211;encrypted Supplied passwords are in encrypted form &#8211; m, &#8211;md5 Encrypt using md5, not des &#8211; c, &#8211;crypt &#8211; method ALG des, md5, sha256 / 512(default sha256) &#8211; R, &#8211;root DIR Directory to chroot into</p>
+<p>&#8211; e, --encrypted Supplied passwords are in encrypted form &#8211; m, --md5 Encrypt using md5, not des &#8211; c, --crypt &#8211; method ALG des, md5, sha256 / 512(default sha256) &#8211; R, --root DIR Directory to chroot into</p>
 <dt><code>chroot</code></dt>
 <dd> chroot NEWROOT [PROG ARGS] </dd>
 <p> Run PROG with root directory set to NEWROOT</p>
@@ -470,13 +470,13 @@ Options:
 <p> Install, remove and manage Debian packages </p>
 <p>        -i,&#8211;install    Install the package<br/>
         -l,&#8211;list       List of installed packages<br/>
-        &#8211;configure     Configure an unpackaged package<br/>
+        --configure     Configure an unpackaged package<br/>
         -P,&#8211;purge      Purge all files of a package<br/>
         -r,&#8211;remove     Remove all but the configuration files for a package<br/>
-        &#8211;unpack        Unpack a package, but don&#8217;t configure it<br/>
-        &#8211;force-depends Ignore dependency problems<br/>
-        &#8211;force-confnew Overwrite existing config files when installing<br/>
-        &#8211;force-confold Keep old config files when installing</p>
+        --unpack        Unpack a package, but don&#8217;t configure it<br/>
+        --force-depends Ignore dependency problems<br/>
+        --force-confnew Overwrite existing config files when installing<br/>
+        --force-confold Keep old config files when installing</p>
 <dt><code>dpkg-deb</code></dt>
 <dd> dpkg-deb [-cefxX] FILE [DIR] </dd>
 <p> Perform actions on Debian packages (.deb) </p>
@@ -509,7 +509,7 @@ Options:
 <dt><code>dumpleases</code></dt>
 <dd> dumpleases [-r|-a] [-d] [-f LEASEFILE] </dd>
 <p> Display DHCP leases granted by udhcpd </p>
-<p>&#8211; f, &#8211;file FILE Lease file &#8211; r, &#8211;remaining Show remaining time &#8211; a, &#8211;absolute Show expiration time &#8211; d, &#8211;decimal Show time in seconds</p>
+<p>&#8211; f, --file FILE Lease file &#8211; r, --remaining Show remaining time &#8211; a, --absolute Show expiration time &#8211; d, --decimal Show time in seconds</p>
 <dt><code>echo</code></dt>
 <dd> echo [-neE] [ARG]&#8230; </dd>
 <p> Print the specified ARGs to stdout </p>
@@ -649,7 +649,7 @@ If none of the following actions is specified, -print is assumed<br/>
 <p> Flush and halt writes to MOUNTPOINT</p>
 <dt><code>fstrim</code></dt>
 <dd> fstrim [OPTIONS] MOUNTPOINT </dd>
-<p>&#8211; o, &#8211;offset OFFSET Offset in bytes to discard from &#8211; l, &#8211;length LEN Bytes to discard &#8211; m, &#8211;minimum MIN Minimum extent length &#8211; v, &#8211;verbose Print number of discarded bytes</p>
+<p>&#8211; o, --offset OFFSET Offset in bytes to discard from &#8211; l, --length LEN Bytes to discard &#8211; m, --minimum MIN Minimum extent length &#8211; v, --verbose Print number of discarded bytes</p>
 <dt><code>ftpget</code></dt>
 <dd> ftpget [OPTIONS] HOST [LOCAL_FILE] REMOTE_FILE </dd>
 <p> Download a file via FTP </p>
@@ -818,7 +818,7 @@ If none of the following actions is specified, -print is assumed<br/>
         -e STRING       HTML encode STRING<br/>
         -d STRING       URL decode STRING</p>
 <dt><code>hwclock</code></dt>
-<dd> hwclock [-r|&#8211;show] [-s|&#8211;hctosys] [-w|&#8211;systohc] [&#8211;systz] [&#8211;localtime] [-u|&#8211;utc] [-f|&#8211;rtc FILE] </dd>
+<dd> hwclock [-r|&#8211;show] [-s|&#8211;hctosys] [-w|&#8211;systohc] [--systz] [--localtime] [-u|&#8211;utc] [-f|&#8211;rtc FILE] </dd>
 <p> Query and set hardware clock (RTC) </p>
 <pre>
         -r      Show hardware clock time
@@ -1306,7 +1306,7 @@ TYPE:
 <dd> nologin </dd>
 <p> Politely refuse a login</p>
 <dt><code>nproc</code></dt>
-<dd> nproc &#8211;all &#8211;ignore=N </dd>
+<dd> nproc --all --ignore=N </dd>
 <p> Print number of available CPUs </p>
 <pre>
         --all           Number of installed CPUs
@@ -1314,7 +1314,7 @@ TYPE:
 </pre>
 <dt><code>nsenter</code></dt>
 <dd> nsenter [OPTIONS] [PROG [ARGS]] </dd>
-<p>&#8211; t PID Target process to get namespaces from &#8211; m[FILE] Enter mount namespace &#8211; u[FILE] Enter UTS namespace(hostname etc) &#8211; i[FILE] Enter System V IPC namespace &#8211; n[FILE] Enter network namespace &#8211; p[FILE] Enter pid namespace &#8211; U[FILE] Enter user namespace &#8211; S UID Set uid in entered namespace &#8211; G GID Set gid in entered namespace &#8211;preserve &#8211; credentials Don&#8217;t touch uids or gids &#8211; r[DIR] Set root directory<br/>
+<p>&#8211; t PID Target process to get namespaces from &#8211; m[FILE] Enter mount namespace &#8211; u[FILE] Enter UTS namespace(hostname etc) &#8211; i[FILE] Enter System V IPC namespace &#8211; n[FILE] Enter network namespace &#8211; p[FILE] Enter pid namespace &#8211; U[FILE] Enter user namespace &#8211; S UID Set uid in entered namespace &#8211; G GID Set gid in entered namespace --preserve &#8211; credentials Don&#8217;t touch uids or gids &#8211; r[DIR] Set root directory<br/>
     &#8211; w[DIR] Set working directory<br/>
     &#8211; F Don &#8216;t fork before exec&#8217; ing PROG</p>
 <dt><code>nslookup</code></dt>
@@ -1524,7 +1524,7 @@ TYPE:
         -n      Dry run
 </pre>
 <dt><code>run-parts</code></dt>
-<dd> run-parts [-a ARG]&#8230; [-u UMASK] [&#8211;reverse] [&#8211;test] [&#8211;exit-on-error] DIRECTORY </dd>
+<dd> run-parts [-a ARG]&#8230; [-u UMASK] [--reverse] [--test] [--exit-on-error] DIRECTORY </dd>
 <p> Run a bunch of scripts in DIRECTORY </p>
 <p>&#8211; a ARG Pass ARG as argument to scripts &#8211; u UMASK Set UMASK before running scripts&#8211; reverse Reverse execution order&#8211; test Dry run&#8211; exit &#8211; on &#8211; error Exit if a script exits with non &#8211; zero</p>
 <dt><code>sed</code></dt>
@@ -1553,9 +1553,9 @@ TYPE:
 <dd> setpriv [OPTIONS] PROG [ARGS] </dd>
 <p> Run PROG with different privilege settings </p>
 <p> -d,&#8211;dump<tt>&nbsp;&nbsp;&nbsp;&nbsp;</tt><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>Show current capabilities<br/>
- &#8211;nnp,&#8211;no-new-privs<tt>&nbsp;&nbsp;&nbsp;&nbsp;</tt>Ignore setuid/setgid bits and file capabilities<br/>
- &#8211;inh-caps CAP,CAP<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>Set inheritable capabilities<br/>
- &#8211;ambient-caps CAP,CAP<tt>&nbsp;&nbsp;</tt>Set ambient capabilities</p>
+ --nnp,&#8211;no-new-privs<tt>&nbsp;&nbsp;&nbsp;&nbsp;</tt>Ignore setuid/setgid bits and file capabilities<br/>
+ --inh-caps CAP,CAP<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>Set inheritable capabilities<br/>
+ --ambient-caps CAP,CAP<tt>&nbsp;&nbsp;</tt>Set ambient capabilities</p>
 <dt><code>setsid</code></dt>
 <dd> setsid [-c] PROG ARGS </dd>
 <p> Run PROG in a new session. PROG will have no controlling terminal and will not be affected by keyboard signals (^C etc). </p>
@@ -2081,7 +2081,7 @@ Signals:<br/>
 </pre>
 <dt><code>unshare</code></dt>
 <dd> unshare [OPTIONS] [PROG [ARGS]] </dd>
-<p>&#8211; m, &#8211;mount[= FILE] Unshare mount namespace &#8211; u, &#8211;uts[= FILE] Unshare UTS namespace(hostname etc.) &#8211; i, &#8211;ipc[= FILE] Unshare System V IPC namespace &#8211; n, &#8211;net[= FILE] Unshare network namespace &#8211; p, &#8211;pid[= FILE] Unshare PID namespace &#8211; U, &#8211;user[= FILE] Unshare user namespace &#8211; f, &#8211;fork Fork before execing PROG &#8211; r, &#8211;map &#8211; root &#8211; user Map current user to root(implies &#8211; U)&#8211; mount &#8211; proc[= DIR] Mount / proc filesystem first(implies &#8211; m)&#8211; propagation slave | shared | private | unchanged Modify mount propagation in mount namespace &#8211;setgroups allow | deny Control the setgroups syscall in user namespaces</p>
+<p>&#8211; m, --mount[= FILE] Unshare mount namespace &#8211; u, --uts[= FILE] Unshare UTS namespace(hostname etc.) &#8211; i, --ipc[= FILE] Unshare System V IPC namespace &#8211; n, --net[= FILE] Unshare network namespace &#8211; p, --pid[= FILE] Unshare PID namespace &#8211; U, --user[= FILE] Unshare user namespace &#8211; f, --fork Fork before execing PROG &#8211; r, --map &#8211; root &#8211; user Map current user to root(implies &#8211; U)&#8211; mount &#8211; proc[= DIR] Mount / proc filesystem first(implies &#8211; m)&#8211; propagation slave | shared | private | unchanged Modify mount propagation in mount namespace --setgroups allow | deny Control the setgroups syscall in user namespaces</p>
 <dt><code>unxz</code></dt>
 <dd> unxz [-cfk] [FILE]&#8230; </dd>
 <p> Decompress FILE (or stdin) </p>
@@ -2167,11 +2167,11 @@ Signals:<br/>
         -L      Print longest line length
 </pre>
 <dt><code>wget</code></dt>
-<dd> wget [-c|&#8211;continue] [&#8211;spider] [-q|&#8211;quiet] [-O|&#8211;output-document FILE] <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>[&#8211;header &#8216;header: value&#8217;] [-Y|&#8211;proxy on/off] [-P DIR]<br/>
- <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>[&#8211;no-check-certificate]<br/>
+<dd> wget [-c|&#8211;continue] [--spider] [-q|&#8211;quiet] [-O|&#8211;output-document FILE] <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>[--header &#8216;header: value&#8217;] [-Y|&#8211;proxy on/off] [-P DIR]<br/>
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>[--no-check-certificate]<br/>
  <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>[-S|&#8211;server-response] [-U|&#8211;user-agent AGENT] URL&#8230;</dd>
 <p> Retrieve files via HTTP or FTP </p>
-<p>&#8211;spider Only check URL existence : $ ? is 0 if exists&#8211; no &#8211; check &#8211; certificate Don &#8216;t validate the server&#8217; s certificate &#8211; c Continue retrieval of aborted transfer &#8211; q Quiet &#8211; P DIR Save to DIR(default.) &#8211; S Show server response<br/>
+<p>--spider Only check URL existence : $ ? is 0 if exists&#8211; no &#8211; check &#8211; certificate Don &#8216;t validate the server&#8217; s certificate &#8211; c Continue retrieval of aborted transfer &#8211; q Quiet &#8211; P DIR Save to DIR(default.) &#8211; S Show server response<br/>
                                             &#8211; O FILE Save to FILE(&#8216;-&#8216; for stdout) &#8211; U STR Use STR for User &#8211; Agent header &#8211; Y on / off Use proxy</p>
 <dt><code>which</code></dt>
 <dd> which [COMMAND]&#8230; </dd>

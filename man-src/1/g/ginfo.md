@@ -86,7 +86,7 @@ description: "ginfo – fetch service information"
 <h2>EXAMPLES</h2>
 <dl>
 <dt>1) List all information for all Endpoint attributes</dt>
-<dd> ginfo &#8211;host bdii.example.com Endpoint </dd>
+<dd> ginfo --host bdii.example.com Endpoint </dd>
 <dt>2) Use the host from the LCG_GFAL_INFOSYS environment variable and list all Location countries</dt>
 <dd> export LCG_GFAL_INFOSYS=bdii.example.com:2170<br/>
  ginfo Location country </dd>
@@ -99,7 +99,7 @@ description: "ginfo – fetch service information"
 <dt>6) Show all available information about these Endpoints</dt>
 <dd> ginfo Endpoint InterfaceName=org.glite.FileTransfer </dd>
 <dt>7) Export to CSV</dt>
-<dd> ginfo &#8211;csv Endpoint InterfaceName=org.glite.FileTransfer </dd>
+<dd> ginfo --csv Endpoint InterfaceName=org.glite.FileTransfer </dd>
 </dl>
 <h2>AUTHOR</h2>
 <p> Ivan Calvet &lt;ivan.calvet at cern dot ch&gt; </p>

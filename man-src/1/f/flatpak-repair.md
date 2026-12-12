@@ -39,7 +39,7 @@ description: "flatpak-repair – Repair a flatpak installation"
 <dd> Repair system-wide installation.</dd></dl>
 <p> <code>--installation=NAME</code></p>
 <dl>
-<dd> Repair the system-wide installation specified by NAME among those defined in /etc/flatpak/installations.d/. Using &#8211;installation=default is equivalent to using &#8211;system.</dd></dl>
+<dd> Repair the system-wide installation specified by NAME among those defined in /etc/flatpak/installations.d/. Using --installation=default is equivalent to using --system.</dd></dl>
 <p> <code>--dry-run</code></p>
 <dl>
 <dd> Only report inconsistencies, don&#8217;t make any changes</dd></dl>

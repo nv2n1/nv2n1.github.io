@@ -9,7 +9,7 @@ description: "bundle-check – Verifies if dependencies are satisfied by install
 
 <p><code>bundle-check</code> &#8211; Verifies if dependencies are satisfied by installed gems </p>
 <h2>Synopsis</h2>
-<p><code>bundle check</code> [&#8211;dry-run] [&#8211;gemfile=FILE] [&#8211;path=PATH]</p>
+<p><code>bundle check</code> [--dry-run] [--gemfile=FILE] [--path=PATH]</p>
 <h2>Description</h2>
 <p><code>check</code> searches the local machine for each of the gems requested in the Gemfile. If all gems are found, Bundler prints a success message and exits with a status of 0. </p>
 <p> If not, the first missing gem is listed and Bundler exits status 1.</p>

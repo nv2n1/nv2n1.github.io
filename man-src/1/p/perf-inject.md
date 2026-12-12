@@ -17,22 +17,22 @@ description: "perf-inject – Filter to augment the events stream with additiona
 <p> perf-inject reads a perf-record event stream and repipes it to stdout. At any point the processing code can inject other events into the event stream &#8211; in this case build-ids (-b option) are read and injected as needed into the event stream. </p>
 <p> Build-ids are just the first user of perf-inject &#8211; potentially anything that needs userspace processing to augment the events stream with additional information could make use of this facility.</p>
 <h2>OPTIONS</h2>
-<p> -b, &#8211;build-ids=</p>
+<p> -b, --build-ids=</p>
 <dl>
 <dd> Inject build-ids into the output stream</dd></dl>
-<p> -v, &#8211;verbose</p>
+<p> -v, --verbose</p>
 <dl>
 <dd> Be more verbose.</dd></dl>
-<p> -i, &#8211;input=</p>
+<p> -i, --input=</p>
 <dl>
 <dd> Input file name. (default: stdin)</dd></dl>
-<p> -o, &#8211;output=</p>
+<p> -o, --output=</p>
 <dl>
 <dd> Output file name. (default: stdout)</dd></dl>
-<p> -s, &#8211;sched-stat</p>
+<p> -s, --sched-stat</p>
 <dl>
 <dd> Merge sched_stat and sched_switch for getting events where and how long tasks slept. sched_switch contains a callchain where a task slept and sched_stat contains a timeslice how long a task slept.</dd></dl>
-<p> &#8211;kallsyms=&lt;file&gt;</p>
+<p> --kallsyms=&lt;file&gt;</p>
 <dl>
 <dd> kallsyms pathname</dd></dl>
 <h2>SEE ALSO</h2>

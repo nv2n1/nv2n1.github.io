@@ -59,7 +59,7 @@ description: "btrfs-device – manage devices of btrfs filesystems"
 <dl>
 <dd>Scan devices for a btrfs filesystem and register them with the kernel module. This allows mounting multiple-device filesystem by specifying just one from the whole group. </dd>
 <p> If no devices are passed, all block devices that blkid reports to contain btrfs are scanned. </p>
-<p> The options <i>&#8211;all-devices</i> or <i>-d</i> can be used as a fallback in case blkid is not available. If used, behavior is the same as if no devices are passed. </p>
+<p> The options <i>--all-devices</i> or <i>-d</i> can be used as a fallback in case blkid is not available. If used, behavior is the same as if no devices are passed. </p>
 <p> The command can be run repeatedly. Devices that have been already registered remain as such. Reloading the kernel module will drop this information. There&#8217;s an alternative way of mounting multiple-device filesystem without the need for prior scanning. See the mount option <i>device</i>. </p>
 <p> <code>Options</code> </p>
 <p> -d|&#8211;all-devices</p>
@@ -93,24 +93,24 @@ description: "btrfs-device – manage devices of btrfs filesystems"
 <p> -H</p>
 <dl>
 <dd>print human friendly numbers, base 1000</dd></dl>
-<p> &#8211;iec</p>
+<p> --iec</p>
 <dl>
 <dd>select the 1024 base for the following options, according to the IEC standard</dd></dl>
-<p> &#8211;si</p>
+<p> --si</p>
 <dl>
 <dd>select the 1000 base for the following options, according to the SI standard</dd></dl>
 <p> -k|&#8211;kbytes</p>
 <dl>
-<dd>show sizes in KiB, or kB with &#8211;si</dd></dl>
+<dd>show sizes in KiB, or kB with --si</dd></dl>
 <p> -m|&#8211;mbytes</p>
 <dl>
-<dd>show sizes in MiB, or MB with &#8211;si</dd></dl>
+<dd>show sizes in MiB, or MB with --si</dd></dl>
 <p> -g|&#8211;gbytes</p>
 <dl>
-<dd>show sizes in GiB, or GB with &#8211;si</dd></dl>
+<dd>show sizes in GiB, or GB with --si</dd></dl>
 <p> -t|&#8211;tbytes</p>
 <dl>
-<dd>show sizes in TiB, or TB with &#8211;si</dd></dl>
+<dd>show sizes in TiB, or TB with --si</dd></dl>
 </dl>
 <p> If conflicting options are passed, the last one takes precedence.</p>
 <h2>Typical Usecases</h2>

@@ -10,25 +10,25 @@ description: "grub-mkrescue — Generate a GRUB rescue image using GNU Xorriso."
 
 <p> grub-mkrescue &#8212; Generate a GRUB rescue image using GNU Xorriso. </p>
 <h2>SYNOPSIS</h2>
-<p> <code>grub-mkrescue</code> [-o | &#8211;output=<i>FILE</i>] [&#8211;modules=<i>MODULES</i>]</p>
+<p> <code>grub-mkrescue</code> [-o | --output=<i>FILE</i>] [--modules=<i>MODULES</i>]</p>
 <dl>
-<dd> [&#8211;install-modules=<i>MODULES</i>] [&#8211;themes=<i>THEMES</i>]</dd></dl>
+<dd> [--install-modules=<i>MODULES</i>] [--themes=<i>THEMES</i>]</dd></dl>
 <dl>
-<dd> [&#8211;fonts=<i>FONTS</i>] [&#8211;locales=<i>LOCALES</i>]</dd></dl>
+<dd> [--fonts=<i>FONTS</i>] [--locales=<i>LOCALES</i>]</dd></dl>
 <dl>
-<dd> [&#8211;compress[=<i>no</i>,<i>xz</i>,<i>gz</i>,<i>lzo</i>]] [-d | &#8211;directory=<i>DIR</i>]</dd></dl>
+<dd> [--compress[=<i>no</i>,<i>xz</i>,<i>gz</i>,<i>lzo</i>]] [-d | --directory=<i>DIR</i>]</dd></dl>
 <dl>
-<dd> [&#8211;grub-mkimage=<i>FILE</i>] [&#8211;rom-directory=<i>DIR</i>]</dd></dl>
+<dd> [--grub-mkimage=<i>FILE</i>] [--rom-directory=<i>DIR</i>]</dd></dl>
 <dl>
-<dd> [&#8211;xorriso=<i>FILE</i>] [&#8211;grub-glue-efi=<i>FILE</i>]</dd></dl>
+<dd> [--xorriso=<i>FILE</i>] [--grub-glue-efi=<i>FILE</i>]</dd></dl>
 <dl>
-<dd> [&#8211;grub-render-label=<i>FILE</i>] [&#8211;label-font=<i>FILE</i>]</dd></dl>
+<dd> [--grub-render-label=<i>FILE</i>] [--label-font=<i>FILE</i>]</dd></dl>
 <dl>
-<dd> [&#8211;label-color=<i>COLOR</i>] [&#8211;label-bgcolor=<i>FILE</i>]</dd></dl>
+<dd> [--label-color=<i>COLOR</i>] [--label-bgcolor=<i>FILE</i>]</dd></dl>
 <dl>
-<dd> [&#8211;product-name=<i>STRING</i>] [&#8211;product-version=<i>STRING</i>]</dd></dl>
+<dd> [--product-name=<i>STRING</i>] [--product-version=<i>STRING</i>]</dd></dl>
 <dl>
-<dd> [&#8211;sparc-boot] [&#8211;arcs-boot] </dd>
+<dd> [--sparc-boot] [--arcs-boot] </dd>
 </dl>
 <h2>DESCRIPTION</h2>
 <p> <code>grub-mkrescue</code> can be used to generate a rescue image with the GRUB bootloader. </p>

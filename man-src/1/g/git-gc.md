@@ -18,27 +18,27 @@ git gc[--aggressive][--auto][--quiet][--prune = &lt;date&gt; | --no - prune][--f
 <p> When common porcelain operations that create objects are run, they will check whether the repository has grown substantially since the last maintenance, and if so run <code>git gc</code> automatically. See <code>gc.auto</code> below for how to disable this behavior. </p>
 <p> Running <code>git gc</code> manually should only be needed when adding objects to a repository without regularly running such porcelain commands, to do a one-off repository optimization, or e.g. to clean up a suboptimal mass-import. See the &quot;PACKFILE OPTIMIZATION&quot; section in <code><a href="/docs/linux/man/1-git-fast-import/">git-fast-import</a></code>(1) for more details on the import case.</p>
 <h2>OPTIONS</h2>
-<p> &#8211;aggressive</p>
+<p> --aggressive</p>
 <dl>
 <dd> Usually <i>git gc</i> runs very quickly while providing good disk space utilization and performance. This option will cause <i>git gc</i> to more aggressively optimize the repository at the expense of taking much more time. The effects of this optimization are mostly persistent. See the &quot;AGGRESSIVE&quot; section below for details.</dd></dl>
-<p> &#8211;auto</p>
+<p> --auto</p>
 <dl>
 <dd> With this option, <i>git gc</i> checks whether any housekeeping is required; if not, it exits without performing any work. </dd>
 <p> See the <code>gc.auto</code> option in the &quot;CONFIGURATION&quot; section below for how this heuristic works. </p>
 <p> Once housekeeping is triggered by exceeding the limits of configuration options such as <code>gc.auto</code> and <code>gc.autoPackLimit</code>, all other housekeeping tasks (e.g. rerere, working trees, reflog&#8230;) will be performed as well.</dl>
-<p> &#8211;prune=&lt;date&gt;</p>
+<p> --prune=&lt;date&gt;</p>
 <dl>
-<dd> Prune loose objects older than date (default is 2 weeks ago, overridable by the config variable <code>gc.pruneExpire</code>). &#8211;prune=now prunes loose objects regardless of their age and increases the risk of corruption if another process is writing to the repository concurrently; see &quot;NOTES&quot; below. &#8211;prune is on by default.</dd></dl>
-<p> &#8211;no-prune</p>
+<dd> Prune loose objects older than date (default is 2 weeks ago, overridable by the config variable <code>gc.pruneExpire</code>). --prune=now prunes loose objects regardless of their age and increases the risk of corruption if another process is writing to the repository concurrently; see &quot;NOTES&quot; below. --prune is on by default.</dd></dl>
+<p> --no-prune</p>
 <dl>
 <dd> Do not prune any loose objects.</dd></dl>
-<p> &#8211;quiet</p>
+<p> --quiet</p>
 <dl>
 <dd> Suppress all progress reports.</dd></dl>
-<p> &#8211;force</p>
+<p> --force</p>
 <dl>
 <dd> Force <code>git gc</code> to run even if there may be another <code>git gc</code> instance running on this repository.</dd></dl>
-<p> &#8211;keep-largest-pack</p>
+<p> --keep-largest-pack</p>
 <dl>
 <dd> All packs except the largest pack and those marked with a <code>.keep</code> files are consolidated into a single pack. When this option is used, <code>gc.bigPackThreshold</code> is ignored.</dd></dl>
 <h2>AGGRESSIVE</h2>
@@ -50,11 +50,11 @@ git gc[--aggressive][--auto][--quiet][--prune = &lt;date&gt; | --no - prune][--f
 <p> The below documentation is the same as what&#8217;s found in <code><a href="/docs/linux/man/1-git-config/">git-config</a></code>(1): </p>
 <p> gc.aggressiveDepth</p>
 <dl>
-<dd> The depth parameter used in the delta compression algorithm used by <i>git gc &#8211;aggressive</i>. This defaults to 50, which is the default for the <code>--depth</code> option when <code>--aggressive</code> isn&#8217;t in use. </dd>
+<dd> The depth parameter used in the delta compression algorithm used by <i>git gc --aggressive</i>. This defaults to 50, which is the default for the <code>--depth</code> option when <code>--aggressive</code> isn&#8217;t in use. </dd>
 <p> See the documentation for the <code>--depth</code> option in <code><a href="/docs/linux/man/1-git-repack/">git-repack</a></code>(1) for more details.</dl>
 <p> gc.aggressiveWindow</p>
 <dl>
-<dd> The window size parameter used in the delta compression algorithm used by <i>git gc &#8211;aggressive</i>. This defaults to 250, which is a much more aggressive window size than the default <code>--window</code> of 10. </dd>
+<dd> The window size parameter used in the delta compression algorithm used by <i>git gc --aggressive</i>. This defaults to 250, which is a much more aggressive window size than the default <code>--window</code> of 10. </dd>
 <p> See the documentation for the <code>--window</code> option in <code><a href="/docs/linux/man/1-git-repack/">git-repack</a></code>(1) for more details.</dl>
 <p> gc.auto</p>
 <dl>
@@ -83,10 +83,10 @@ git gc[--aggressive][--auto][--quiet][--prune = &lt;date&gt; | --no - prune][--f
 <dd> Running <code>git pack-refs</code> in a repository renders it unclonable by Git versions prior to 1.5.1.2 over dumb transports such as HTTP. This variable determines whether <i>git gc</i> runs <code>git pack-refs</code>. This can be set to <code>notbare</code> to enable it within all non-bare repos or it can be set to a boolean value. The default is <code>true</code>.</dd></dl>
 <p> gc.pruneExpire</p>
 <dl>
-<dd> When <i>git gc</i> is run, it will call <i>prune &#8211;expire 2.weeks.ago</i>. Override the grace period with this config variable. The value &quot;now&quot; may be used to disable this grace period and always prune unreachable objects immediately, or &quot;never&quot; may be used to suppress pruning. This feature helps prevent corruption when <i>git gc</i> runs concurrently with another process writing to the repository; see the &quot;NOTES&quot; section of <code><a href="/docs/linux/man/1-git-gc/">git-gc</a></code>(1).</dd></dl>
+<dd> When <i>git gc</i> is run, it will call <i>prune --expire 2.weeks.ago</i>. Override the grace period with this config variable. The value &quot;now&quot; may be used to disable this grace period and always prune unreachable objects immediately, or &quot;never&quot; may be used to suppress pruning. This feature helps prevent corruption when <i>git gc</i> runs concurrently with another process writing to the repository; see the &quot;NOTES&quot; section of <code><a href="/docs/linux/man/1-git-gc/">git-gc</a></code>(1).</dd></dl>
 <p> gc.worktreePruneExpire</p>
 <dl>
-<dd> When <i>git gc</i> is run, it calls <i>git worktree prune &#8211;expire 3.months.ago</i>. This config variable can be used to set a different grace period. The value &quot;now&quot; may be used to disable the grace period and prune <code>$GIT_DIR/worktrees</code> immediately, or &quot;never&quot; may be used to suppress pruning.</dd></dl>
+<dd> When <i>git gc</i> is run, it calls <i>git worktree prune --expire 3.months.ago</i>. This config variable can be used to set a different grace period. The value &quot;now&quot; may be used to disable the grace period and prune <code>$GIT_DIR/worktrees</code> immediately, or &quot;never&quot; may be used to suppress pruning.</dd></dl>
 <p> gc.reflogExpire, gc.&lt;pattern&gt;.reflogExpire</p>
 <dl>
 <dd> <i>git reflog expire</i> removes reflog entries older than this time; defaults to 90 days. The value &quot;now&quot; expires all entries immediately, and &quot;never&quot; suppresses expiration altogether. With &quot;&lt;pattern&gt;&quot; (e.g. &quot;refs/stash&quot;) in the middle the setting applies only to the refs that match the &lt;pattern&gt;.</dd></dl>
@@ -109,7 +109,7 @@ git gc[--aggressive][--auto][--quiet][--prune = &lt;date&gt; | --no - prune][--f
 <dd> 2. Most operations that add an object to the database update the modification time of the object if it is already present so that #1 applies.</dd></dl>
 <p> However, these features fall short of a complete solution, so users who run commands concurrently have to live with some risk of corruption (which seems to be low in practice).</p>
 <h2>HOOKS</h2>
-<p> The <i>git gc &#8211;auto</i> command will run the <i>pre-auto-gc</i> hook. See <code><a href="/docs/linux/man/5-githooks/">githooks</a></code>(5) for more information.</p>
+<p> The <i>git gc --auto</i> command will run the <i>pre-auto-gc</i> hook. See <code><a href="/docs/linux/man/5-githooks/">githooks</a></code>(5) for more information.</p>
 <h2>SEE ALSO</h2>
 <p> <code><a href="/docs/linux/man/1-git-prune/">git-prune</a></code>(1) <code><a href="/docs/linux/man/1-git-reflog/">git-reflog</a></code>(1) <code><a href="/docs/linux/man/1-git-repack/">git-repack</a></code>(1) <code><a href="/docs/linux/man/1-git-rerere/">git-rerere</a></code>(1)</p>
 <h2>GIT</h2>

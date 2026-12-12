@@ -13,7 +13,7 @@ description: "opagenswitches"
 <p>opagenswitches [-t portsfile] [-p ports] [-R] [-L switches_file] [-o output_file] [-T topology_file] [-X snapshot_file] [-s] [-v level] [-K]</p>
 <h2>Options</h2>
 <dl>
-<dt>&#8211;help</dt>
+<dt>--help</dt>
 <dd>Produces full help text.</dd>
 <dt>-t <i>portsfile</i></dt>
 <dd>File with list of local HFI ports used to access fabric(s) for analysis. Default is /etc/sysconfig/opa/ports file.</dd>

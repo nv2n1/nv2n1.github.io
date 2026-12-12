@@ -29,7 +29,7 @@ description: "ipa-server-install – Configure an IPA server"
 <dt><code>--hostname</code>=<i>HOST_NAME</i></dt>
 <dd> The fully-qualified DNS name of this server. If the hostname does not match system hostname, the system hostname will be updated accordingly to prevent service failures.</dd>
 <dt><code>--ip-address</code>=<i>IP_ADDRESS</i></dt>
-<dd> The IP address of this server. If this address does not match the address the host resolves to and &#8211;setup-dns is not selected the installation will fail. If the server hostname is not resolvable, a record for the hostname and IP_ADDRESS is added to /etc/hosts. This this option can be used multiple times to specify more IP addresses of the server (e.g. multihomed and/or dualstacked server).</dd>
+<dd> The IP address of this server. If this address does not match the address the host resolves to and --setup-dns is not selected the installation will fail. If the server hostname is not resolvable, a record for the hostname and IP_ADDRESS is added to /etc/hosts. This this option can be used multiple times to specify more IP addresses of the server (e.g. multihomed and/or dualstacked server).</dd>
 <dt><code>-N</code>, <code>--no-ntp</code></dt>
 <dd> Do not configure NTP</dd>
 <dt><code>--idstart</code>=<i>IDSTART</i></dt>
@@ -80,7 +80,7 @@ description: "ipa-server-install – Configure an IPA server"
 <dt><code>--subject</code>=<i>SUBJECT</i></dt>
 <dd> The certificate subject base (default O=REALM.NAME)</dd>
 <dt><code>--ca-signing-algorithm</code>=<i>ALGORITHM</i></dt>
-<dd> Signing algorithm of the IPA CA certificate. Possible values are SHA1withRSA, SHA256withRSA, SHA512withRSA. Default value is SHA256withRSA. Use this option with &#8211;external-ca if the external CA does not support the default signing algorithm. </dd>
+<dd> Signing algorithm of the IPA CA certificate. Possible values are SHA1withRSA, SHA256withRSA, SHA512withRSA. Default value is SHA256withRSA. Use this option with --external-ca if the external CA does not support the default signing algorithm. </dd>
 </dl>
 <h3>DNS OPTIONS</h3>
 <dl>

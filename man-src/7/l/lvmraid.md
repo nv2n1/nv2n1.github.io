@@ -32,7 +32,7 @@ description: "lvmraid — LVM RAID"
 <p> <code>lvcreate --type raid1</code> [<code>--mirrors</code> <i>Number</i>] <i>VG</i> [<i>PVs</i>] </p>
 <dl>
 <dt> <code>--mirrors</code></dt>
-<dd>specifies the number of mirror images in addition to the original LV image, e.g. &#8211;mirrors 1 means there are two images of the data, the original and one mirror image.</dd></dl>
+<dd>specifies the number of mirror images in addition to the original LV image, e.g. --mirrors 1 means there are two images of the data, the original and one mirror image.</dd></dl>
 <p> <i>PVs</i> specifies the devices to use. If not specified, lvm will choose <i>Number</i> devices, one for each image.</p>
 <h3>raid4</h3>
 <p>raid4 is a form of striping that uses an extra, first device dedicated to storing parity blocks. The LV data remains available if one device fails. The parity is used to recalculate data that is lost from a single device. The minimum number of devices required is 3. </p>
@@ -73,7 +73,7 @@ description: "lvmraid — LVM RAID"
  <i>VG</i> [<i>PVs</i>]</dd></dl>
 <dl>
 <dt> <code>--mirrors</code></dt>
-<dd>specifies the number of mirror images within each stripe. e.g. &#8211;mirrors 1 means there are two images of the data, the original and one mirror image. </dd>
+<dd>specifies the number of mirror images within each stripe. e.g. --mirrors 1 means there are two images of the data, the original and one mirror image. </dd>
 <dt> <code>--stripes</code></dt>
 <dd>specifies the total number of devices to use in all raid1 images (not the number of raid1 devices to spread the LV across, even though that is the effective result). The number of devices in each raid1 mirror will be NumberStripes/(NumberMirrors+1), e.g. mirrors 1 and stripes 4 will stripe data across two raid1 mirrors, where each mirror is devices. </dd>
 <dt> <code>--stripesize</code></dt>
@@ -116,7 +116,7 @@ description: "lvmraid — LVM RAID"
  lv vg raid1 Rwi-a-r-m-</pre>
 <h3>Scrubbing Limitations</h3>
 <p>The <code>check</code> mode can only report the number of inconsistent blocks, it cannot report which blocks are inconsistent. This makes it impossible to know which device has errors, or if the errors affect file system data, metadata or nothing at all. </p>
-<p> The <code>repair</code> mode can make the RAID LV data consistent, but it does not know which data is correct. The result may be consistent but incorrect data. When two different blocks of data must be made consistent, it chooses the block from the device that would be used during RAID intialization. However, if the PV holding corrupt data is known, lvchange &#8211;rebuild can be used in place of scrubbing to reconstruct the data on the bad device. </p>
+<p> The <code>repair</code> mode can make the RAID LV data consistent, but it does not know which data is correct. The result may be consistent but incorrect data. When two different blocks of data must be made consistent, it chooses the block from the device that would be used during RAID intialization. However, if the PV holding corrupt data is known, lvchange --rebuild can be used in place of scrubbing to reconstruct the data on the bad device. </p>
 <p> Future developments might include: </p>
 <p> Allowing a user to choose the correct version of data during repair. </p>
 <p> Using a majority of devices to determine the correct version of data to use in a 3-way RAID1 or RAID6 LV. </p>
@@ -253,7 +253,7 @@ description: "lvmraid — LVM RAID"
 <p> The default value is printed by: </p>
 <pre>lvmconfig --type default activation/activation_mode</pre>
 <h3>Replacing Devices</h3>
-<p>Devices in a RAID LV can be replaced by other devices in the VG. When replacing devices that are no longer visible on the system, use lvconvert &#8211;repair. When replacing devices that are still visible, use lvconvert &#8211;replace. The repair command will attempt to restore the same number of data LVs that were previously in the LV. The replace option can be repeated to replace multiple PVs. Replacement devices can be optionally listed with either option. </p>
+<p>Devices in a RAID LV can be replaced by other devices in the VG. When replacing devices that are no longer visible on the system, use lvconvert --repair. When replacing devices that are still visible, use lvconvert --replace. The repair command will attempt to restore the same number of data LVs that were previously in the LV. The replace option can be repeated to replace multiple PVs. Replacement devices can be optionally listed with either option. </p>
 <p> <code>lvconvert --repair</code> <i>LV</i> [<i>NewPVs</i>] </p>
 <p> <code>lvconvert --replace</code> <i>OldPV</i> <i>LV</i> [<i>NewPV</i>] </p>
 <p> <code>lvconvert</code> <code>--replace</code> <i>OldPV1</i> <code>--replace</code> <i>OldPV2</i> <i>LV</i> [<i>NewPVs</i>] </p>
@@ -356,11 +356,11 @@ description: "lvmraid — LVM RAID"
  4. convert to raid6 (internally raid6_ls_6)<br/>
  5. convert to raid6 (internally raid6_zr, reshape) </p>
 <p> The commands to perform the steps above are:<br/>
- 1. lvconvert &#8211;type raid1 &#8211;mirrors 1 LV<br/>
- 2. lvconvert &#8211;type raid5 LV<br/>
- 3. lvconvert &#8211;stripes 3 LV<br/>
- 4. lvconvert &#8211;type raid6 LV<br/>
- 5. lvconvert &#8211;type raid6 LV </p>
+ 1. lvconvert --type raid1 --mirrors 1 LV<br/>
+ 2. lvconvert --type raid5 LV<br/>
+ 3. lvconvert --stripes 3 LV<br/>
+ 4. lvconvert --type raid6 LV<br/>
+ 5. lvconvert --type raid6 LV </p>
 <p> The final conversion from raid6_ls_6 to raid6_zr is done to avoid the potential write/recovery performance reduction in raid6_ls_6 because of the dedicated parity device. raid6_zr rotates data and parity blocks to avoid this. </p>
 <p> <code>linear to striped</code> </p>
 <p> To convert an LV from linear to striped:<br/>
@@ -369,10 +369,10 @@ description: "lvmraid — LVM RAID"
  3. convert to raid5_n with five 128k stripes (reshape)<br/>
  4. convert raid5_n to striped </p>
 <p> The commands to perform the steps above are:<br/>
- 1. lvconvert &#8211;type raid1 &#8211;mirrors 1 LV<br/>
- 2. lvconvert &#8211;type raid5_n LV<br/>
- 3. lvconvert &#8211;stripes 5 &#8211;stripesize 128k LV<br/>
- 4. lvconvert &#8211;type striped LV </p>
+ 1. lvconvert --type raid1 --mirrors 1 LV<br/>
+ 2. lvconvert --type raid5_n LV<br/>
+ 3. lvconvert --stripes 5 --stripesize 128k LV<br/>
+ 4. lvconvert --type striped LV </p>
 <p> The raid5_n type in step 2 is used because it has dedicated parity SubLVs at the end, and can be converted to striped directly. The stripe size is increased in step 3 to add extra space for the conversion process. This step grows the LV size by a factor of five. After conversion, this extra space can be reduced (or used to grow the file system using the LV). </p>
 <p> Reversing these steps will convert a striped LV to linear. </p>
 <p> <code>raid6 to striped</code> </p>
@@ -380,8 +380,8 @@ description: "lvmraid — LVM RAID"
  1. convert to raid6_n_6<br/>
  2. convert to striped </p>
 <p> The commands to perform the steps above are:<br/>
- 1. lvconvert &#8211;type raid6_n_6 LV<br/>
- 2. lvconvert &#8211;type striped LV</p>
+ 1. lvconvert --type raid6_n_6 LV<br/>
+ 2. lvconvert --type striped LV</p>
 <h3>Examples</h3>
 <p>Converting an LV from <code>linear</code> to <code>raid1</code>. </p>
 <pre># lvs -a -o name,segtype,size vg
@@ -580,7 +580,7 @@ description: "lvmraid — LVM RAID"
  lv_rimage_2:0-33 ... \
  lv_rimage_5:0-33 \
  lv_rimage_6:0-33 8192</pre>
-<p>This is achieved by repeating the command (&quot;lvconvert &#8211;stripes 4 vg/lv&quot; would be sufficient). </p>
+<p>This is achieved by repeating the command (&quot;lvconvert --stripes 4 vg/lv&quot; would be sufficient). </p>
 <pre># lvconvert --stripes 4 vg/lv
  Using default stripesize 64.00 KiB.
  Logical volume vg/lv successfully converted.
@@ -800,7 +800,7 @@ Are you sure you want to convert raid6_nr LV vg/lv? [y/n]: y
  /dev/sdhu(1)</pre>
 <p>Reversing these steps will convert a given striped LV to linear. </p>
 <p> Mind the facts that stripes are removed thus the capacity of the RaidLV will shrink and that changing the RaidLV layout will influence its performance. </p>
-<p> &quot;lvconvert &#8211;stripes 1 vg/lv&quot; for converting to 1 stripe will inform upfront about the reduced size to allow for resizing the content or growing the RaidLV before actually converting to 1 stripe. The <code>--force</code> option is needed to allow stripe removing conversions to prevent data loss. </p>
+<p> &quot;lvconvert --stripes 1 vg/lv&quot; for converting to 1 stripe will inform upfront about the reduced size to allow for resizing the content or growing the RaidLV before actually converting to 1 stripe. The <code>--force</code> option is needed to allow stripe removing conversions to prevent data loss. </p>
 <p> Of course any interim step can be the intended last one (e.g. striped-&gt; raid1).</p>
 <h2>RAID5 Variants</h2>
 <p>raid5_ls<br/>

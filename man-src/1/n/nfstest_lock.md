@@ -10,139 +10,139 @@ description: "nfstest_lock – Locking tests"
 
 <p> nfstest_lock &#8211; Locking tests</p>
 <h2>SYNOPSIS</h2>
-<p> nfstest_lock &#8211;server &lt;server&gt; [&#8211;client &lt;client&gt;] [options]</p>
+<p> nfstest_lock --server &lt;server&gt; [--client &lt;client&gt;] [options]</p>
 <h2>DESCRIPTION</h2>
 <p> Basic locking tests verify that a lock is granted using various arguments to fcntl. These include blocking and non-blocking locks, read or write locks, where the file is opened either for reading, writing or both. It also checks different ranges including limit conditions. </p>
 <p> Non-overlapping tests verity that locks are granted on both the client under test and a second process or a remote client when locking the same file. </p>
 <p> Overlapping tests verity that a lock is granted on the client under test and a second process or a remote client trying to lock the same file will be denied if a non-blocking lock is issue or will be blocked if a blocking lock is issue on the second process or remote client. </p>
 <h2>OPTIONS</h2>
 <dl>
-<dt>&#8211;version</dt>
+<dt>--version</dt>
 <dd> show program&#8217;s version number and exit</dd>
-<dt>-h, &#8211;help</dt>
+<dt>-h, --help</dt>
 <dd> show this help message and exit</dd>
-<dt>-f FILE, &#8211;file=FILE</dt>
+<dt>-f FILE, --file=FILE</dt>
 <dd> File where options are specified besides the system wide file /etc/nfstest, user wide file $HOME/.nfstest or in the current directory .nfstest file </dd>
 </dl>
 <h3>NFS specific options:</h3>
 <dl>
-<dt>-s SERVER, &#8211;server=SERVER</dt>
+<dt>-s SERVER, --server=SERVER</dt>
 <dd> Server name or IP address</dd>
-<dt>-e EXPORT, &#8211;export=EXPORT</dt>
+<dt>-e EXPORT, --export=EXPORT</dt>
 <dd> Exported file system to mount [default: &#8216;/&#8217;]</dd>
-<dt>&#8211;nfsversion=NFSVERSION</dt>
+<dt>--nfsversion=NFSVERSION</dt>
 <dd> NFS version, e.g., 3, 4, 4.1, etc. [default: 4.1]</dd>
-<dt>-m MTPOINT, &#8211;mtpoint=MTPOINT</dt>
+<dt>-m MTPOINT, --mtpoint=MTPOINT</dt>
 <dd> Mount point [default: &#8216;/mnt/t&#8217;]</dd>
-<dt>-p PORT, &#8211;port=PORT</dt>
+<dt>-p PORT, --port=PORT</dt>
 <dd> NFS server port [default: 2049]</dd>
-<dt>&#8211;proto=PROTO</dt>
+<dt>--proto=PROTO</dt>
 <dd> NFS protocol name [default: &#8216;tcp&#8217;]</dd>
-<dt>&#8211;sec=SEC</dt>
+<dt>--sec=SEC</dt>
 <dd> Security flavor [default: &#8216;sys&#8217;]</dd>
-<dt>-o MTOPTS, &#8211;mtopts=MTOPTS</dt>
+<dt>-o MTOPTS, --mtopts=MTOPTS</dt>
 <dd> Mount options [default: &#8216;hard,rsize=4096,wsize=4096&#8217;]</dd>
-<dt>&#8211;datadir=DATADIR</dt>
+<dt>--datadir=DATADIR</dt>
 <dd> Data directory where files are created, directory is created on the mount point [default: &#8221;] </dd>
 </dl>
 <h3>Logging options:</h3>
 <dl>
-<dt>-v VERBOSE, &#8211;verbose=VERBOSE</dt>
+<dt>-v VERBOSE, --verbose=VERBOSE</dt>
 <dd> Verbose level for debug messages [default: &#8216;none&#8217;]</dd>
-<dt>&#8211;tverbose=TVERBOSE</dt>
+<dt>--tverbose=TVERBOSE</dt>
 <dd> Verbose level for test messages [default: &#8216;1&#8217;]</dd>
-<dt>&#8211;createlog</dt>
+<dt>--createlog</dt>
 <dd> Create log file</dd>
-<dt>&#8211;warnings</dt>
+<dt>--warnings</dt>
 <dd> Display warnings</dd>
-<dt>&#8211;tag=TAG</dt>
+<dt>--tag=TAG</dt>
 <dd> Informational tag, it is displayed as an INFO message [default: &#8221;] </dd>
 </dl>
 <h3>Packet trace options:</h3>
 <dl>
-<dt>&#8211;createtraces</dt>
+<dt>--createtraces</dt>
 <dd> Create a packet trace for each test</dd>
-<dt>&#8211;tbsize=TBSIZE</dt>
+<dt>--tbsize=TBSIZE</dt>
 <dd> Capture buffer size for tcpdump [default: &#8216;50000&#8217;]</dd>
-<dt>&#8211;trcdelay=TRCDELAY</dt>
+<dt>--trcdelay=TRCDELAY</dt>
 <dd> Seconds to delay before stopping packet trace [default: 0.0]</dd>
-<dt>&#8211;keeptraces</dt>
+<dt>--keeptraces</dt>
 <dd> Do not remove any trace files [default: remove trace files if no errors]</dd>
-<dt>&#8211;rmtraces</dt>
+<dt>--rmtraces</dt>
 <dd> Remove trace files [default: remove trace files if no errors]</dd>
-<dt>-i INTERFACE, &#8211;interface=INTERFACE</dt>
+<dt>-i INTERFACE, --interface=INTERFACE</dt>
 <dd> Device interface [default: automatically selected]</dd>
-<dt>&#8211;subtraces</dt>
-<dd> Create a packet trace for each sub-test. Use it with caution since it will create a lot of packet traces. Use &#8211;createtraces instead unless trying to get a packet trace for a specific sub-test. Best if it is used in combination with the &#8211;runtest option. </dd>
+<dt>--subtraces</dt>
+<dd> Create a packet trace for each sub-test. Use it with caution since it will create a lot of packet traces. Use --createtraces instead unless trying to get a packet trace for a specific sub-test. Best if it is used in combination with the --runtest option. </dd>
 </dl>
 <h3>File options:</h3>
 <dl>
-<dt>&#8211;nfiles=NFILES</dt>
+<dt>--nfiles=NFILES</dt>
 <dd> Number of files to create [default: 2]</dd>
-<dt>&#8211;filesize=FILESIZE</dt>
+<dt>--filesize=FILESIZE</dt>
 <dd> File size to use for test files [default: 65536]</dd>
-<dt>&#8211;rsize=RSIZE</dt>
+<dt>--rsize=RSIZE</dt>
 <dd> Read size to use when reading files [default: 4096]</dd>
-<dt>&#8211;wsize=WSIZE</dt>
+<dt>--wsize=WSIZE</dt>
 <dd> Write size to use when writing files [default: 4096]</dd>
-<dt>&#8211;iodelay=IODELAY</dt>
+<dt>--iodelay=IODELAY</dt>
 <dd> Seconds to delay I/O operations [default: 0.1]</dd>
-<dt>&#8211;offset-delta=OFFSET_DELTA</dt>
+<dt>--offset-delta=OFFSET_DELTA</dt>
 <dd> Read/Write offset delta [default: 4096] </dd>
 </dl>
 <h3>Path options:</h3>
 <dl>
-<dt>&#8211;sudo=SUDO</dt>
+<dt>--sudo=SUDO</dt>
 <dd> Full path of binary for sudo [default: &#8216;/usr/bin/sudo&#8217;]</dd>
-<dt>&#8211;tcpdump=TCPDUMP</dt>
+<dt>--tcpdump=TCPDUMP</dt>
 <dd> Full path of binary for tcpdump [default: &#8216;/usr/sbin/tcpdump&#8217;]</dd>
-<dt>&#8211;iptables=IPTABLES</dt>
+<dt>--iptables=IPTABLES</dt>
 <dd> Full path of binary for iptables [default: &#8216;/sbin/iptables&#8217;]</dd>
-<dt>&#8211;messages=MESSAGES</dt>
+<dt>--messages=MESSAGES</dt>
 <dd> Full path of log messages file [default: &#8216;/var/log/messages&#8217;]</dd>
-<dt>&#8211;tmpdir=TMPDIR</dt>
+<dt>--tmpdir=TMPDIR</dt>
 <dd> Temporary directory [default: &#8216;/tmp&#8217;] </dd>
 </dl>
 <h3>Debug options:</h3>
 <dl>
-<dt>&#8211;nocleanup</dt>
+<dt>--nocleanup</dt>
 <dd> Do not cleanup created files</dd>
-<dt>&#8211;bugmsgs=BUGMSGS</dt>
+<dt>--bugmsgs=BUGMSGS</dt>
 <dd> File containing test messages to mark as bugs if they failed</dd>
-<dt>&#8211;ignore</dt>
+<dt>--ignore</dt>
 <dd> Ignore all bugs given by bugmsgs</dd>
-<dt>&#8211;nomount</dt>
+<dt>--nomount</dt>
 <dd> Do not mount server and run the tests on local disk space</dd>
-<dt>&#8211;basename=BASENAME</dt>
+<dt>--basename=BASENAME</dt>
 <dd> Base name for all files and logs [default: automatically generated]</dd>
-<dt>&#8211;nfsdebug=NFSDEBUG</dt>
+<dt>--nfsdebug=NFSDEBUG</dt>
 <dd> Set NFS kernel debug flags and save log messages [default: &#8221;]</dd>
-<dt>&#8211;rpcdebug=RPCDEBUG</dt>
+<dt>--rpcdebug=RPCDEBUG</dt>
 <dd> Set RPC kernel debug flags and save log messages [default: &#8221;] </dd>
 </dl>
 <h3>Test options:</h3>
 <dl>
-<dt>&#8211;runtest=RUNTEST</dt>
+<dt>--runtest=RUNTEST</dt>
 <dd> Comma separated list of tests to run, if list starts with a &#8216;^&#8217; then all tests are run except the ones listed [default: &#8216;all&#8217;]</dd>
-<dt>&#8211;client=CLIENT</dt>
+<dt>--client=CLIENT</dt>
 <dd> Remote NFS client used for conflicting lock tests</dd>
-<dt>&#8211;offset=OFFSET</dt>
+<dt>--offset=OFFSET</dt>
 <dd> Offset of first lock granted [default: 4096]</dd>
-<dt>&#8211;length=LENGTH</dt>
+<dt>--length=LENGTH</dt>
 <dd> Length of first lock granted [default: 4096]</dd>
-<dt>&#8211;unlock-delay=UNLOCK_DELAY</dt>
+<dt>--unlock-delay=UNLOCK_DELAY</dt>
 <dd> Time in seconds to unlock first lock [default: 2.0]</dd>
-<dt>&#8211;lockw-timeout=LOCKW_TIMEOUT</dt>
+<dt>--lockw-timeout=LOCKW_TIMEOUT</dt>
 <dd> Time in seconds to wait for blocked lock after conflicting lock has been released [default: 30]</dd>
-<dt>&#8211;opentype=OPENTYPE</dt>
+<dt>--opentype=OPENTYPE</dt>
 <dd> List of open types to test [default: read,write,rdwr]</dd>
-<dt>&#8211;locktype=LOCKTYPE</dt>
+<dt>--locktype=LOCKTYPE</dt>
 <dd> List of lock types to test [default: read,write]</dd>
-<dt>&#8211;opentype2=OPENTYPE2</dt>
+<dt>--opentype2=OPENTYPE2</dt>
 <dd> List of open types to test on remote client [default: read,write,rdwr]</dd>
-<dt>&#8211;locktype2=LOCKTYPE2</dt>
+<dt>--locktype2=LOCKTYPE2</dt>
 <dd> List of lock types to test on remote client [default: read,write]</dd>
-<dt>&#8211;setlock=SETLOCK</dt>
+<dt>--setlock=SETLOCK</dt>
 <dd> List of set lock types to test [default: immediate,block]</dd></dl>
 <h2>TESTS</h2>
 <h3>btest01</h3>
@@ -299,7 +299,7 @@ Locking overlapping range from a second client where start2 == end1
                                                                              client2 : | -- -- -- -- -- -- -- -- -- |
 </code></pre>
 <h2>NOTES</h2>
-<p> The user id in the local host and the host specified by &#8211;client must have access to run commands as root using the &#8216;sudo&#8217; command without the need for a password. </p>
+<p> The user id in the local host and the host specified by --client must have access to run commands as root using the &#8216;sudo&#8217; command without the need for a password. </p>
 <p> The user id must be able to &#8216;ssh&#8217; to remote host without the need for a password.</p>
 <h2>SEE ALSO</h2>
 <p> <code><a href="/docs/linux/man/3-nfstest-rexec/">nfstest.rexec</a>(3),</code> <code><a href="/docs/linux/man/3-nfstest-test_util/">nfstest.test_util</a>(3),</code> <code><a href="/docs/linux/man/1-nfstest_alloc/">nfstest_alloc</a>(1),</code> <code><a href="/docs/linux/man/1-nfstest_cache/">nfstest_cache</a>(1),</code> <code><a href="/docs/linux/man/1-nfstest_delegation/">nfstest_delegation</a>(1),</code> <code><a href="/docs/linux/man/1-nfstest_dio/">nfstest_dio</a>(1),</code> <code><a href="/docs/linux/man/1-nfstest_file/">nfstest_file</a>(1),</code> <code><a href="/docs/linux/man/1-nfstest_interop/">nfstest_interop</a>(1),</code> <code><a href="/docs/linux/man/1-nfstest_io/">nfstest_io</a>(1),</code> <code><a href="/docs/linux/man/1-nfstest_pkt/">nfstest_pkt</a>(1),</code> <code><a href="/docs/linux/man/1-nfstest_pnfs/">nfstest_pnfs</a>(1),</code> <code><a href="/docs/linux/man/1-nfstest_posix/">nfstest_posix</a>(1),</code> <code><a href="/docs/linux/man/1-nfstest_sparse/">nfstest_sparse</a>(1),</code> <code><a href="/docs/linux/man/1-nfstest_xid/">nfstest_xid</a>(1)</code> </p>

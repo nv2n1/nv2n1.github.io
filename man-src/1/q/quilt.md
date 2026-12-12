@@ -39,17 +39,17 @@ description: "quilt – tool to manage series of patches"
 </dd><dt><code>applied</code> [patch]</dt>
 <dd>
 <p> Print a list of applied patches, or all patches up to and including the specified patch in the file series. </p>
-</dd><dt><code>delete</code> [-r] [&#8211;backup] [patch|-n]</dt>
+</dd><dt><code>delete</code> [-r] [--backup] [patch|-n]</dt>
 <dd>
 <p> Remove the specified or topmost patch from the series file. If the patch is applied, quilt will attempt to remove it first. (Only the topmost patch can be removed right now.) </p>
 </dd><dt> -n</dt>
 <dd> Delete the next patch after topmost, rather than the specified or topmost patch. </dd>
 <dt> -r</dt>
 <dd> Remove the deleted patch file from the patches directory as well. </dd>
-<dt> &#8211;backup</dt>
+<dt> --backup</dt>
 <dd>
 <p> Rename the patch file to patch~ rather than deleting it. Ignored if not used with `-r&#8217;. </p>
-</dd><dt><code>diff</code> [-p n|-p ab] [-u|-U num|-c|-C num] [&#8211;combine patch|-z] [-R] [-P patch] [&#8211;snapshot] [&#8211;diff=utility] [&#8211;no-timestamps] [&#8211;no-index] [&#8211;sort] [&#8211;color[=always|auto|never]] [file &#8230;]</dt>
+</dd><dt><code>diff</code> [-p n|-p ab] [-u|-U num|-c|-C num] [--combine patch|-z] [-R] [-P patch] [--snapshot] [--diff=utility] [--no-timestamps] [--no-index] [--sort] [--color[=always|auto|never]] [file &#8230;]</dt>
 <dd>
 <p> Produces a diff of the specified file(s) in the topmost or specified patch. If no files are specified, all files that are modified are included. </p>
 </dd><dt> -p n</dt>
@@ -59,10 +59,10 @@ description: "quilt – tool to manage series of patches"
 <dt> -u, -U num, -c, -C num</dt>
 <dd>
 <p> Create a unified diff (-u, -U) with num lines of context. Create a context diff (-c, -C) with num lines of context. The number of context lines defaults to 3. </p>
-</dd><dt> &#8211;no-timestamps</dt>
+</dd><dt> --no-timestamps</dt>
 <dd>
 <p> Do not include file timestamps in patch headers. </p>
-</dd><dt> &#8211;no-index</dt>
+</dd><dt> --no-index</dt>
 <dd>
 <p> Do not output Index: lines. </p>
 </dd><dt> -z</dt>
@@ -72,24 +72,24 @@ description: "quilt – tool to manage series of patches"
 <dt> -P patch</dt>
 <dd>
 <p> Create a diff for the specified patch. (Defaults to the topmost patch.) </p>
-</dd><dt> &#8211;combine patch</dt>
+</dd><dt> --combine patch</dt>
 <dd>
 <p> Create a combined diff for all patches between this patch and the patch specified with -P. A patch name of `-&#8216; is equivalent to specifying the first applied patch. </p>
-</dd><dt> &#8211;snapshot</dt>
+</dd><dt> --snapshot</dt>
 <dd>
 <p> Diff against snapshot (see `quilt snapshot -h&#8217;). </p>
-</dd><dt> &#8211;diff=utility</dt>
+</dd><dt> --diff=utility</dt>
 <dd>
 <p> Use the specified utility for generating the diff. The utility is invoked with the original and new file name as arguments. </p>
-</dd><dt> &#8211;color[=always|auto|never]</dt>
+</dd><dt> --color[=always|auto|never]</dt>
 <dd>
 <p> Use syntax coloring (auto activates it only if the output is a tty). </p>
-</dd><dt> &#8211;sort</dt>
+</dd><dt> --sort</dt>
 <dd> Sort files by their name instead of preserving the original order. </dd>
 <dt><code>edit</code> file &#8230;</dt>
 <dd>
 <p> Edit the specified file(s) in $EDITOR after adding it (them) to the topmost patch. </p>
-</dd><dt><code>files</code> [-v] [-a] [-l] [&#8211;combine patch] [patch]</dt>
+</dd><dt><code>files</code> [-v] [-a] [-l] [--combine patch] [patch]</dt>
 <dd>
 <p> Print the list of files that the topmost or specified patch changes. </p>
 </dd><dt> -a</dt>
@@ -98,7 +98,7 @@ description: "quilt – tool to manage series of patches"
 <dd> Add patch name to output. </dd>
 <dt> -v</dt>
 <dd> Verbose, more user friendly output. </dd>
-<dt> &#8211;combine patch</dt>
+<dt> --combine patch</dt>
 <dd>
 <p> Create a listing for all patches between this patch and the topmost or specified patch. A patch name of `-&#8216; is equivalent to specifying the first applied patch. </p>
 </dd><dt><code>fold</code> [-R] [-q] [-f] [-p strip-level]</dt>
@@ -117,18 +117,18 @@ description: "quilt – tool to manage series of patches"
 <dd>
 <p> Fork the topmost patch. Forking a patch means creating a verbatim copy of it under a new name, and use that new name instead of the original one in the current series. This is useful when a patch has to be modified, but the original version of it should be preserved, e.g. because it is used in another series, or for the history. A typical sequence of commands would be: fork, edit, refresh. </p>
 <p> If new_name is missing, the name of the forked patch will be the current patch name, followed by `-2&#8242;. If the patch name already ends in a dash-and-number, the number is further incremented (e.g., patch.diff, patch-2.diff, patch-3.diff). </p>
-</dd><dt><code>graph</code> [&#8211;all] [&#8211;reduce] [&#8211;lines[=num]] [&#8211;edge-labels=files] [-T ps] [patch]</dt>
+</dd><dt><code>graph</code> [--all] [--reduce] [--lines[=num]] [--edge-labels=files] [-T ps] [patch]</dt>
 <dd>
-<p> Generate a <a href="/docs/linux/man/1-dot/">dot</a>(1) directed graph showing the dependencies between applied patches. A patch depends on another patch if both touch the same file or, with the &#8211;lines option, if their modifications overlap. Unless otherwise specified, the graph includes all patches that the topmost patch depends on. When a patch name is specified, instead of the topmost patch, create a graph for the specified patch. The graph will include all other patches that this patch depends on, as well as all patches that depend on this patch. </p>
-</dd><dt> &#8211;all</dt>
+<p> Generate a <a href="/docs/linux/man/1-dot/">dot</a>(1) directed graph showing the dependencies between applied patches. A patch depends on another patch if both touch the same file or, with the --lines option, if their modifications overlap. Unless otherwise specified, the graph includes all patches that the topmost patch depends on. When a patch name is specified, instead of the topmost patch, create a graph for the specified patch. The graph will include all other patches that this patch depends on, as well as all patches that depend on this patch. </p>
+</dd><dt> --all</dt>
 <dd> Generate a graph including all applied patches and their dependencies. (Unapplied patches are not included.) </dd>
-<dt> &#8211;reduce</dt>
+<dt> --reduce</dt>
 <dd>
 <p> Eliminate transitive edges from the graph. </p>
-</dd><dt> &#8211;lines[=num]</dt>
+</dd><dt> --lines[=num]</dt>
 <dd>
 <p> Compute dependencies by looking at the lines the patches modify. Unless a different num is specified, two lines of context are included. </p>
-</dd><dt> &#8211;edge-labels=files</dt>
+</dd><dt> --edge-labels=files</dt>
 <dd>
 <p> Label graph edges with the file names that the adjacent patches modify. </p>
 </dd><dt> -T ps</dt>
@@ -138,19 +138,19 @@ description: "quilt – tool to manage series of patches"
 <p> Grep through the source files, recursively, skipping patches and quilt meta-information. If no filename argument is given, the whole source tree is searched. Please see the <a href="/docs/linux/man/1-grep/">grep</a>(1) manual page for options. </p>
 </dd><dt> -h</dt>
 <dd> Print this help. The grep -h option can be passed after a double-dash (&#8211;). Search expressions that start with a dash can be passed after a second double-dash (&#8211; &#8211;). </dd>
-<dt><code>header</code> [-a|-r|-e] [&#8211;backup] [&#8211;strip-diffstat] [&#8211;strip-trailing-whitespace] [patch]</dt>
+<dt><code>header</code> [-a|-r|-e] [--backup] [--strip-diffstat] [--strip-trailing-whitespace] [patch]</dt>
 <dd>
 <p> Print or change the header of the topmost or specified patch. </p>
 </dd><dt> -a, -r, -e</dt>
 <dd>
 <p> Append to (-a) or replace (-r) the exiting patch header, or edit (-e) the header in $EDITOR. If none of these options is given, print the patch header. </p>
-</dd><dt> &#8211;strip-diffstat</dt>
+</dd><dt> --strip-diffstat</dt>
 <dd>
 <p> Strip diffstat output from the header. </p>
-</dd><dt> &#8211;strip-trailing-whitespace</dt>
+</dd><dt> --strip-trailing-whitespace</dt>
 <dd>
 <p> Strip trailing whitespace at the end of lines of the header. </p>
-</dd><dt> &#8211;backup</dt>
+</dd><dt> --backup</dt>
 <dd>
 <p> Create a backup copy of the old version of a patch as patch~. </p>
 </dd><dt><code>import</code> [-p num] [-R] [-P patch] [-f] [-d {o|a|n}] patchfile &#8230;</dt>
@@ -170,7 +170,7 @@ description: "quilt – tool to manage series of patches"
 <dt> -d {o|a|n}</dt>
 <dd>
 <p> When overwriting in existing patch, keep the old (o), all (a), or new (n) patch header. If both patches include headers, this option must be specified. This option is only effective when -f is used. </p>
-</dd><dt><code>mail</code> {&#8211;mbox file|&#8211;send} [-m text] [-M file] [&#8211;prefix prefix] [&#8211;sender &#8230;] [&#8211;from &#8230;] [&#8211;to &#8230;] [&#8211;cc &#8230;] [&#8211;bcc &#8230;] [&#8211;subject &#8230;] [&#8211;reply-to message] [first_patch [last_patch]]</dt>
+</dd><dt><code>mail</code> {&#8211;mbox file|&#8211;send} [-m text] [-M file] [--prefix prefix] [--sender &#8230;] [--from &#8230;] [--to &#8230;] [--cc &#8230;] [--bcc &#8230;] [--subject &#8230;] [--reply-to message] [first_patch [last_patch]]</dt>
 <dd>
 <p> Create mail messages from a specified range of patches, or all patches in the series file, and either store them in a mailbox file, or send them immediately. The editor is opened with a template for the introduction. Please see /usr/share/doc/quilt-0.63/README.MAIL for details. When specifying a range of patches, a first patch name of `-&#8216; denotes the first, and a last patch name of `-&#8216; denotes the last patch in the series. </p>
 </dd><dt> -m text</dt>
@@ -179,28 +179,28 @@ description: "quilt – tool to manage series of patches"
 </dd><dt> -M file</dt>
 <dd>
 <p> Like the -m option, but read the introduction from file. </p>
-</dd><dt> &#8211;prefix prefix</dt>
+</dd><dt> --prefix prefix</dt>
 <dd>
 <p> Use an alternate prefix in the bracketed part of the subjects generated. Defaults to `patch&#8217;. </p>
-</dd><dt> &#8211;mbox file</dt>
+</dd><dt> --mbox file</dt>
 <dd>
 <p> Store all messages in the specified file in mbox format. The mbox can later be sent using formail, for example. </p>
-</dd><dt> &#8211;send</dt>
+</dd><dt> --send</dt>
 <dd>
 <p> Send the messages directly. </p>
-</dd><dt> &#8211;sender</dt>
+</dd><dt> --sender</dt>
 <dd>
 <p> The envelope sender address to use. The address must be of the form `user [at] domain.name&#8217;. No display name is allowed. </p>
-</dd><dt> &#8211;from, &#8211;subject</dt>
+</dd><dt> --from, --subject</dt>
 <dd>
-<p> The values for the From and Subject headers to use. If no &#8211;from option is given, the value of the &#8211;sender option is used. </p>
-</dd><dt> &#8211;to, &#8211;cc, &#8211;bcc</dt>
+<p> The values for the From and Subject headers to use. If no --from option is given, the value of the --sender option is used. </p>
+</dd><dt> --to, --cc, --bcc</dt>
 <dd>
 <p> Append a recipient to the To, Cc, or Bcc header. </p>
-</dd><dt> &#8211;signature file</dt>
+</dd><dt> --signature file</dt>
 <dd>
 <p> Append the specified signature to messages (defaults to ~/.signature if found; use `-&#8216; for no signature). </p>
-</dd><dt> &#8211;reply-to message</dt>
+</dd><dt> --reply-to message</dt>
 <dd>
 <p> Add the appropriate headers to reply to the specified message. </p>
 </dd><dt><code>new</code> [-p n|-p ab] {patchname}</dt>
@@ -214,12 +214,12 @@ description: "quilt – tool to manage series of patches"
 <dt><code>next</code> [patch]</dt>
 <dd>
 <p> Print the name of the next patch after the specified or topmost patch in the series file. </p>
-</dd><dt><code>patches</code> [-v] [&#8211;color[=always|auto|never]] {file} [files&#8230;]</dt>
+</dd><dt><code>patches</code> [-v] [--color[=always|auto|never]] {file} [files&#8230;]</dt>
 <dd>
 <p> Print the list of patches that modify any of the specified files. (Uses a heuristic to determine which files are modified by unapplied patches. Note that this heuristic is much slower than scanning applied patches.) </p>
 </dd><dt> -v</dt>
 <dd> Verbose, more user friendly output. </dd>
-<dt> &#8211;color[=always|auto|never]</dt>
+<dt> --color[=always|auto|never]</dt>
 <dd>
 <p> Use syntax coloring (auto activates it only if the output is a tty). </p>
 </dd><dt><code>pop</code> [-afRqv] [num|patch]</dt>
@@ -238,7 +238,7 @@ description: "quilt – tool to manage series of patches"
 <dt><code>previous</code> [patch]</dt>
 <dd>
 <p> Print the name of the previous patch before the specified or topmost patch in the series file. </p>
-</dd><dt><code>push</code> [-afqv] [&#8211;merge[=merge|diff3]] [&#8211;leave-rejects] [&#8211;color[=always|auto|never]] [num|patch]</dt>
+</dd><dt><code>push</code> [-afqv] [--merge[=merge|diff3]] [--leave-rejects] [--color[=always|auto|never]] [num|patch]</dt>
 <dd>
 <p> Apply patch(es) from the series file. Without options, the next patch in the series file is applied. When a number is specified, apply the specified number of patches. When a patch name is specified, apply all patches up to and including the specified patch. Patch names may include the patches/ prefix, which means that filename completion can be used. </p>
 </dd><dt> -a</dt>
@@ -249,19 +249,19 @@ description: "quilt – tool to manage series of patches"
 <dd> Force apply, even if the patch has rejects. Unless in quiet mode, apply the patch interactively: the patch utility may ask questions. </dd>
 <dt> -v</dt>
 <dd> Verbose operation. </dd>
-<dt> &#8211;fuzz=N</dt>
+<dt> --fuzz=N</dt>
 <dd>
 <p> Set the maximum fuzz factor (default: 2). </p>
-</dd><dt> -m, &#8211;merge[=merge|diff3]</dt>
+</dd><dt> -m, --merge[=merge|diff3]</dt>
 <dd>
 <p> Merge the patch file into the original files (see <a href="/docs/linux/man/1-patch/">patch</a>(1)). </p>
-</dd><dt> &#8211;leave-rejects</dt>
+</dd><dt> --leave-rejects</dt>
 <dd>
 <p> Leave around the reject files patch produced, even if the patch is not actually applied. </p>
-</dd><dt> &#8211;color[=always|auto|never]</dt>
+</dd><dt> --color[=always|auto|never]</dt>
 <dd>
 <p> Use syntax coloring (auto activates it only if the output is a tty). </p>
-</dd><dt><code>refresh</code> [-p n|-p ab] [-u|-U num|-c|-C num] [-z[new_name]] [-f] [&#8211;no-timestamps] [&#8211;no-index] [&#8211;diffstat] [&#8211;sort] [&#8211;backup] [&#8211;strip-trailing-whitespace] [patch]</dt>
+</dd><dt><code>refresh</code> [-p n|-p ab] [-u|-U num|-c|-C num] [-z[new_name]] [-f] [--no-timestamps] [--no-index] [--diffstat] [--sort] [--backup] [--strip-trailing-whitespace] [patch]</dt>
 <dd>
 <p> Refreshes the specified patch, or the topmost patch by default. Documentation that comes before the actual patch in the patch file is retained. </p>
 <p> It is possible to refresh patches that are not on top. If any patches on top of the patch to refresh modify the same files, the script aborts by default. Patches can still be refreshed with -f. In that case this script will print a warning for each shadowed file, changes by more recent patches will be ignored, and only changes in files that have not been modified by any more recent patches will end up in the specified patch. </p>
@@ -275,23 +275,23 @@ description: "quilt – tool to manage series of patches"
 </dd><dt> -z[new_name]</dt>
 <dd>
 <p> Create a new patch containing the changes instead of refreshing the topmost patch. If no new name is specified, `-2&#8242; is added to the original patch name, etc. (See the fork command.) </p>
-</dd><dt> &#8211;no-timestamps</dt>
+</dd><dt> --no-timestamps</dt>
 <dd>
 <p> Do not include file timestamps in patch headers. </p>
-</dd><dt> &#8211;no-index</dt>
+</dd><dt> --no-index</dt>
 <dd>
 <p> Do not output Index: lines. </p>
-</dd><dt> &#8211;diffstat</dt>
+</dd><dt> --diffstat</dt>
 <dd>
 <p> Add a diffstat section to the patch header, or replace the existing diffstat section. </p>
 </dd><dt> -f</dt>
 <dd> Enforce refreshing of a patch that is not on top. </dd>
-<dt> &#8211;backup</dt>
+<dt> --backup</dt>
 <dd>
 <p> Create a backup copy of the old version of a patch as patch~. </p>
-</dd><dt> &#8211;sort</dt>
+</dd><dt> --sort</dt>
 <dd> Sort files by their name instead of preserving the original order. </dd>
-<dt> &#8211;strip-trailing-whitespace</dt>
+<dt> --strip-trailing-whitespace</dt>
 <dd>
 <p> Strip trailing whitespace at the end of lines. </p>
 </dd><dt><code>remove</code> [-P patch] {file} &#8230;</dt>
@@ -312,30 +312,30 @@ description: "quilt – tool to manage series of patches"
 </dd><dt> -P patch</dt>
 <dd>
 <p> Revert changes in the named patch. </p>
-</dd><dt><code>series</code> [&#8211;color[=always|auto|never]] [-v]</dt>
+</dd><dt><code>series</code> [--color[=always|auto|never]] [-v]</dt>
 <dd>
 <p> Print the names of all patches in the series file. </p>
-</dd><dt> &#8211;color[=always|auto|never]</dt>
+</dd><dt> --color[=always|auto|never]</dt>
 <dd>
 <p> Use syntax coloring (auto activates it only if the output is a tty). </p>
 </dd><dt> -v</dt>
 <dd> Verbose, more user friendly output. </dd>
-<dt><code>setup</code> [-d path-prefix] [-v] [&#8211;sourcedir dir] [&#8211;fuzz=N] {specfile|seriesfile}</dt>
+<dt><code>setup</code> [-d path-prefix] [-v] [--sourcedir dir] [--fuzz=N] {specfile|seriesfile}</dt>
 <dd>
 <p> Initializes a source tree from an rpm spec file or a quilt series file. </p>
 </dd><dt> -d</dt>
 <dd> Optional path prefix for the resulting source tree. </dd>
-<dt> &#8211;sourcedir</dt>
+<dt> --sourcedir</dt>
 <dd>
 <p> Directory that contains the package sources. Defaults to `.&#8217;. </p>
 </dd><dt> -v</dt>
 <dd> Verbose debug output. </dd>
-<dt> &#8211;fuzz=N</dt>
+<dt> --fuzz=N</dt>
 <dd>
 <p> Set the maximum fuzz factor (needs rpm 4.6 or later). </p>
 </dd><dt><code>snapshot</code> [-d]</dt>
 <dd>
-<p> Take a snapshot of the current working state. After taking the snapshot, the tree can be modified in the usual ways, including pushing and popping patches. A diff against the tree at the moment of the snapshot can be generated with `quilt diff &#8211;snapshot&#8217;. </p>
+<p> Take a snapshot of the current working state. After taking the snapshot, the tree can be modified in the usual ways, including pushing and popping patches. A diff against the tree at the moment of the snapshot can be generated with `quilt diff --snapshot&#8217;. </p>
 </dd><dt> -d</dt>
 <dd> Only remove current snapshot. </dd>
 <dt><code>top</code></dt>
@@ -389,7 +389,7 @@ work/
 <h2>EXAMPLE</h2>
 <p> Please refer to the pdf documentation for a full example of use. </p>
 <h2>CONFIGURATION FILE</h2>
-<p> Upon startup, quilt evaluates the file .quiltrc in the user&#8217;s home directory, or the file specified with the &#8211;quiltrc option. This file is a regular bash script. Default options can be passed to any COMMAND by defining a QUILT_${COMMAND}_ARGS variable. For example, QUILT_DIFF_ARGS=&quot;&#8211;color=auto&quot; causes the output of quilt diff to be syntax colored when writing to a terminal. </p>
+<p> Upon startup, quilt evaluates the file .quiltrc in the user&#8217;s home directory, or the file specified with the --quiltrc option. This file is a regular bash script. Default options can be passed to any COMMAND by defining a QUILT_${COMMAND}_ARGS variable. For example, QUILT_DIFF_ARGS=&quot;&#8211;color=auto&quot; causes the output of quilt diff to be syntax colored when writing to a terminal. </p>
 <p> In addition to that, quilt recognizes the following variables: </p>
 <dl>
 <dt>EDITOR</dt>
@@ -419,10 +419,10 @@ work/
 <p> If set to anything, quilt will prefix patch names it prints with their directory (QUILT_PATCHES). </p>
 </dd><dt>QUILT_NO_DIFF_INDEX</dt>
 <dd>
-<p> By default, quilt prepends an Index: line to the patches it generates. If this variable is set to anything, no line is prepended. This is a shortcut to adding &#8211;no-index to both QUILT_DIFF_ARGS and QUILT_REFRESH_ARGS. </p>
+<p> By default, quilt prepends an Index: line to the patches it generates. If this variable is set to anything, no line is prepended. This is a shortcut to adding --no-index to both QUILT_DIFF_ARGS and QUILT_REFRESH_ARGS. </p>
 </dd><dt>QUILT_NO_DIFF_TIMESTAMPS</dt>
 <dd>
-<p> By default, quilt includes timestamps in headers when generating patches. If this variable is set to anything, no timestamp will be included. This is a shortcut to adding &#8211;no-timestamps to both QUILT_DIFF_ARGS and QUILT_REFRESH_ARGS. </p>
+<p> By default, quilt includes timestamps in headers when generating patches. If this variable is set to anything, no timestamp will be included. This is a shortcut to adding --no-timestamps to both QUILT_DIFF_ARGS and QUILT_REFRESH_ARGS. </p>
 </dd><dt>QUILT_PAGER</dt>
 <dd>
 <p> The pager quilt shall use for commands which produce paginated output. If unset, the values of GIT_PAGER or PAGER is used. If none of these variables is set, &quot;less -R&quot; is used. An empty value indicates that no pager should be used. </p>
@@ -444,7 +444,7 @@ work/
 <dt><code>diff_hunk</code></dt>
 <dd> Used in &#8216;quilt diff&#8217; to color hunk header. Defaults to 33 (brown/orange). </dd>
 <dt><code>diff_ctx</code></dt>
-<dd> Used in &#8216;quilt diff&#8217; to color the text after end of hunk header (diff &#8211;show-c-function generates this). Defaults to 35 (purple). </dd>
+<dd> Used in &#8216;quilt diff&#8217; to color the text after end of hunk header (diff --show-c-function generates this). Defaults to 35 (purple). </dd>
 <dt><code>diff_cctx</code></dt>
 <dd> Used in &#8216;quilt diff&#8217; to color the 15-asterisk sequence before or after a hunk. Defaults to 33 (brown/orange). </dd>
 <dt><code>patch_fuzz</code></dt>

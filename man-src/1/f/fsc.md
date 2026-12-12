@@ -46,7 +46,7 @@ description: "fsc – Fast offline compiler for the Scala 2 language"
 <dt><code>JAVA_OPTS</code></dt>
 <dd> Specify the options to be passed to the <code>java</code> command defined by <code>JAVACMD</code>.</dd>
 <dd> With Java 1.5 (or newer) one may for example configure the memory usage of the JVM as follows: JAVA_OPTS=&quot;-Xmx512M -Xms16M -Xss16M&quot;</dd>
-<dd> With GNU Java one may configure the memory usage of the GIJ as follows: JAVA_OPTS=&quot;&#8211;mx512m &#8211;ms16m&quot;</dd>
+<dd> With GNU Java one may configure the memory usage of the GIJ as follows: JAVA_OPTS=&quot;&#8211;mx512m --ms16m&quot;</dd>
 </dl>
 <h2>EXIT STATUS</h2>
 <p> <code>fsc</code> returns a zero exit status if it succeeds to compile the specified input files. Non zero is returned in case of failure.</p>

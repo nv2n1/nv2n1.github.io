@@ -77,7 +77,7 @@ SNMPv2 - MIB::sysDescr sysDescr OBJECT - TYPE-- FROM SNMPv2 - MIB-- TEXTUAL CONV
 <dd> snmptranslate -Tp -OS system<br/>
  will print the following tree:</dd>
 <dd>
-+ &#8211;system(1) |<br/>
++ --system(1) |<br/>
     +&#8211; -R&#8211; String sysDescr(1) | Textual Convention:DisplayString<br/>
                                                      |<br/>
                                                 Size:0..255 + &#8212; -R&#8211; ObjID sysObjectID(2) + &#8212; -R&#8211; TimeTicks sysUpTime(3) + &#8212; -RW &#8211; String sysContact(4) | Textual Convention:DisplayString<br/>
@@ -90,7 +90,7 @@ SNMPv2 - MIB::sysDescr sysDescr OBJECT - TYPE-- FROM SNMPv2 - MIB-- TEXTUAL CONV
                                                                                                                                                          |<br/>
                                                                                                                                                          +&#8211;sysORTable(9) |<br/>
                                                                                                                                                          +&#8211;sysOREntry(1) |<br/>
-                                                                                                                                                         +&#8211; &#8212; &#8211;Integer sysORIndex(1) + &#8212; -R&#8211; ObjID sysORID(2) + &#8212; -R&#8211; String sysORDescr(3) | Textual<br/>
+                                                                                                                                                         +&#8211; &#8212; --Integer sysORIndex(1) + &#8212; -R&#8211; ObjID sysORID(2) + &#8212; -R&#8211; String sysORDescr(3) | Textual<br/>
                                           Convention:DisplayString<br/>
                                                      |<br/>
                                                 Size:0..255 + &#8212; -R&#8211; TimeTicks sysORUpTime(4)<br/>

@@ -15,29 +15,29 @@ description: "Gendarme – Rule-based code analysis for Mono::"
 <p> <i>Gendarme</i> is a extensible rule-based tool to find problems in .NET applications and libraries. Gendarme inspects programs and libraries that contain code in ECMA CIL format (Mono and .NET) and looks for common problems with the code, problems that compiler do not typically check or have not historically checked.</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><i>&#8211;config configfile</i></dt>
+<dt><i>--config configfile</i></dt>
 <dd> Specify the configuration file. Default is &#8216;rules.xml&#8217;.</dd>
-<dt><i>&#8211;set ruleset</i></dt>
+<dt><i>--set ruleset</i></dt>
 <dd> Specify the set of rules to verify. Default is &#8216;*&#8217;.</dd>
-<dt><i>&#8211;log file</i></dt>
+<dt><i>--log file</i></dt>
 <dd> Save the text output to the specified file.</dd>
-<dt><i>&#8211;xml file</i></dt>
+<dt><i>--xml file</i></dt>
 <dd> Save the output, formatted as XML, to the specified file.</dd>
-<dt><i>&#8211;html file</i></dt>
+<dt><i>--html file</i></dt>
 <dd> Save the output, formatted as HTML, to the specified file.</dd>
-<dt><i>&#8211;ignore ignore-file</i></dt>
+<dt><i>--ignore ignore-file</i></dt>
 <dd> Do not report the known defects that are part of the specified file.</dd>
-<dt><i>&#8211;limit N</i></dt>
+<dt><i>--limit N</i></dt>
 <dd> Stop reporting after N defects are found.</dd>
-<dt><i>&#8211;severity [all | audit[+] | low[+|-] | medium[+|-] | high[+|-] | critical[-]],&#8230;</i></dt>
+<dt><i>--severity [all | audit[+] | low[+|-] | medium[+|-] | high[+|-] | critical[-]],&#8230;</i></dt>
 <dd> Filter the reported defects to include the specified severity levels. Default is &#8216;medium+&#8217; (i.e. low and audit levels are ignored).</dd>
-<dt><i>&#8211;confidence [all | low[+] | normal[+|-] | high[+|-] | total[-]],&#8230;</i></dt>
+<dt><i>--confidence [all | low[+] | normal[+|-] | high[+|-] | total[-]],&#8230;</i></dt>
 <dd> Filter the reported defects to include the specified confidence levels. Default is &#8216;normal+&#8217; (i.e. low level is ignored).</dd>
-<dt><i>&#8211;quiet</i></dt>
+<dt><i>--quiet</i></dt>
 <dd> Display minimal output (results) from the runner.</dd>
-<dt><i>&#8211;v|verbose</i></dt>
+<dt><i>--v|verbose</i></dt>
 <dd> Enable debugging output. You can supply several -v to augment debugging verbosity.</dd>
-<dt><i>&#8211;version</i></dt>
+<dt><i>--version</i></dt>
 <dd> Display Gendarme&#8217;s version number. This number match the Mono release where it was released.</dd>
 <dt><i>assemblies &#8230;</i></dt>
 <dd> Specify the assemblies to verify. You can specify multiple filenames, including masks (? and *). You can also provide a file that list several assemblies (one by line) by prefixing the filename with @ on the command line.</dd></dl>

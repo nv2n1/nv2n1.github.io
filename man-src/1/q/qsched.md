@@ -26,13 +26,13 @@ description: "qsched, process-scheduler-log – show scheduling information on r
 <dd> Print all available data for each job.</dd>
 <dt><code>-h&nbsp;</code>|&nbsp;<code>--help</code></dt>
 <dd> Print help information.</dd>
-<dt><code>-j&nbsp;</code><i>jid_list&nbsp;</i>| &#8211;jid=<i>jid_list</i></dt>
+<dt><code>-j&nbsp;</code><i>jid_list&nbsp;</i>| --jid=<i>jid_list</i></dt>
 <dd> <i>jid_list</i> is a comma-separated list of job ids to view.</dd>
 <dt><code>-q | --queues</code></dt>
 <dd> Sort output by queue.</dd>
-<dt><code>-s j&nbsp;</code>| &#8211;sort=j</dt>
+<dt><code>-s j&nbsp;</code>| --sort=j</dt>
 <dd> Sort output by job id.</dd>
-<dt><code>-u user&nbsp;</code>| &#8211;user=<i>user</i></dt>
+<dt><code>-u user&nbsp;</code>| --user=<i>user</i></dt>
 <dd> View jobs belonging to <i>user</i>.</dd>
 <dt><code>-v</code></dt>
 <dd> Print information on standard output. <code>-u *</code>).</dd></dl>

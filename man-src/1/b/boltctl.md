@@ -46,20 +46,20 @@ description: "boltctl – control the thunderbolt device manager"
 <dd> If a integer <i>N</i> is specified, all UUIDs are truncated to only show up to <i>N</i>.</dd></dl>
 </dl>
 <h2>COMMANDS</h2>
-<h3>authorize [-F | &#8211;first-time] <i>DEVICE</i></h3>
+<h3>authorize [-F | --first-time] <i>DEVICE</i></h3>
 <p> Authorize a currently unauthorized device identified via its unique id (uuid) <i>DEVICE</i>. If a key is stored in the database it will be used, given the security level of the domain supports secure device connection. Use <i>boltctl list</i> to find out the uuid of a device. </p>
 <p> <code>-F | --first-time</code></p>
 <dl>
 <dd> Normally, when attempting to authorize an already authorized device <code>boltctl</code> will do nothing and return a successful status code. When using this option, the attempt will fail and result in a negative exit code if the device is already authorized.</dd></dl>
-<h3>config &#8211;describe [global|domain|device]</h3>
+<h3>config --describe [global|domain|device]</h3>
 <p> List global, domain, or all (if nothing is specified) properties. The format is 3 columns: permission, name, description. Permission indicates if the property is only readable or can also be written.</p>
 <h3>config <i>KEY</i> [<i>VALUE</i>]</h3>
 <p> Get or set, if <i>VALUE</i> is specified, a global property.</p>
 <h3>config <i>&lt;domain|device&gt;.KEY</i> <i>TARGET</i> [<i>VALUE</i>]</h3>
 <p> Get or set, if <i>VALUE</i> is specified, a domain or device property, where <i>TARGET</i> is the unique id of the domain or the device.</p>
-<h3>domains [-v | &#8211;verbose]</h3>
+<h3>domains [-v | --verbose]</h3>
 <p> List all currently active Thunderbolt domains. A Thunderbolt domain represents the Thunderbolt controller hardware. There will be one domain (and host device) for each Thunderbolt controller present in the system. The <i>security</i> property shows the security level of the controller. If <i>iommu</i> support is active (see the <code>boltd</code> man page) it will be indicated by a <i>+iommu</i> suffix for &quot;secure&quot; or &quot;user&quot; mode, or just plain <i>iommu</i> in case the security level is &quot;none&quot; (sl0). <i>bootacl</i> shows the used and total slots of the boot access control list (BootACL) and the content of all non-empty entries. NB: if BootACL is unsupported it will show 0 for both (0/0). The <i>online</i> property shows if the thunderbolt controller is currently powered by the firmware. <code>NB</code>: if the controller is currently offline the BootACL list will reflect what <i>boltd</i> estimates the list will look like once the controller is back online and local changes have been synchronized to the controller. This might not be accurate if the list was modified in the meantime, e.g. from a different installation or OS.</p>
-<h3>enroll [&#8211;policy <i>policy</i>] <i>DEVICE</i></h3>
+<h3>enroll [--policy <i>policy</i>] <i>DEVICE</i></h3>
 <p> Authorize and record the device with the unique id <i>DEVICE</i> in the database. If the domain supports secure connection a new key will be generated and stored in the database alongside the device name and vendor name. The key, if created, will be used in the future to securely authorize the device. </p>
 <p> <code>--policy {</code><i>default</i><code> | </code><i>auto</i><code> | </code><i>manual</i><code>}</code></p>
 <dl>
@@ -75,17 +75,17 @@ description: "boltctl – control the thunderbolt device manager"
 <dd> Do <code>not</code> automatically authorize the device; instead require manual authorization via <code>boltctl authorize</code>.</dd></dl>
 </dl>
 <h3>forget <i>DEVICE</i></h3>
-<p> Remove the information about the device with the unique id <i>DEVICE</i> from the database. This includes the key, if one was previously generated. If you pass <i>&#8211;all</i> instead of the <i>DEVICE</i> all devices are removed instead of just one.</p>
+<p> Remove the information about the device with the unique id <i>DEVICE</i> from the database. This includes the key, if one was previously generated. If you pass <i>--all</i> instead of the <i>DEVICE</i> all devices are removed instead of just one.</p>
 <h3>info <i>DEVICE</i></h3>
 <p> Display information about the device with the unique id <i>DEVICE</i>.</p>
-<h3>list [-a | &#8211;all]</h3>
+<h3>list [-a | --all]</h3>
 <p> List and print information about all connected and stored devices. </p>
 <p> <code>-a | --all</code></p>
 <dl>
 <dd> Normally, the only the device type that will be shown is peripherals. Therefore the device that represents the host itself will be omitted. Using this option will instead include all device types in the list.</dd></dl>
 <h3>monitor</h3>
 <p> Listen for and show changes in connected devices.</p>
-<h3>power [-t | &#8211;timeout <i>seconds</i>] [-q | &#8211;query]</h3>
+<h3>power [-t | --timeout <i>seconds</i>] [-q | --query]</h3>
 <p> Power up the Thunderbolt controller. If the Thunderbolt controller is not in &quot;native enumeration mode&quot; it can be completely powered down by the host firmware/BIOS. On supported systems there is an interface to &quot;force&quot; power the thunderbolt controller. If supported this command will request the daemon to do so. The daemon will keep track of all client requests and will release the force power override when the last request is released. </p>
 <p> <code>-t | --timeout </code><i>seconds</i></p>
 <dl>

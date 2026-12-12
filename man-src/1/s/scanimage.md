@@ -19,13 +19,13 @@ description: "scanimage – scan an image"
 <p> To scan with default settings to the file image.pnm: </p>
 <p>&nbsp;&nbsp;scanimage&nbsp;&gt;image.pnm </p>
 <p> To scan 100&#215;100 mm to the file image.tiff (-x and -y may not be available with all devices): </p>
-<p>&nbsp;&nbsp;scanimage -x 100 -y 100 &#8211;format=tiff&nbsp;&gt;image.tiff </p>
+<p>&nbsp;&nbsp;scanimage -x 100 -y 100 --format=tiff&nbsp;&gt;image.tiff </p>
 <p> To print all available options: </p>
 <p>&nbsp;&nbsp;scanimage -h </p>
 <h2>OPTIONS</h2>
 <p> There are two sets of options available when running <code>scanimage</code>. </p>
 <p> The options that are provided by <code>scanimage</code> itself are listed below. In addition, each backend offers its own set of options and these can also be specified. Note that the options available from the backend may vary depending on the scanning device that is selected. </p>
-<p> Often options that are similar in function may be implemented differently across backends. An example of this difference is <i>&#8211;mode Gray</i> and <i>&#8211;mode Grayscale</i>. This may be due to differing backend author preferences. At other times, options are defined by the scanning device itself and therefore out of the control of the backend code. </p>
+<p> Often options that are similar in function may be implemented differently across backends. An example of this difference is <i>--mode Gray</i> and <i>--mode Grayscale</i>. This may be due to differing backend author preferences. At other times, options are defined by the scanning device itself and therefore out of the control of the backend code. </p>
 <p> Parameters are separated by a blank from single-character options (e.g. <code>-d </code><i>epson</i><code>)</code> and by a &quot;=&quot; from multi-character options (e.g. <code>--device-name</code>=<i>epsonFR</i><code>).</code> </p>
 <dl>
 <dt><code>-d</code><i> dev</i>, <code>--device-name</code>=<i>dev</i></dt>
@@ -83,7 +83,7 @@ description: "scanimage – scan an image"
 <dd> requests that <code>scanimage</code> prints the program and package name, the version number of the <code>SANE</code> distribution that it came with and the version of the backend that it loads. If more information about the version numbers of the backends are necessary, the <code>DEBUG</code> variable for the dll layer can be used. Example: <i>SANE_DEBUG_DLL=3 scanimage -L .</i></dd></dl>
 <p> As you might imagine, much of the power of <code>scanimage</code> comes from the fact that it can control any <code>SANE</code> backend. Thus, the exact set of command-line options depends on the capabilities of the selected device. To see the options for a device named <i>dev</i>, invoke <code>scanimage</code> via a command-line of the form: </p>
 <dl>
-<dd> scanimage &#8211;help &#8211;device-name <i>dev</i></dd></dl>
+<dd> scanimage --help --device-name <i>dev</i></dd></dl>
 <p> The documentation for the device-specific options printed by <code>--help</code> is best explained with a few examples: </p>
 <p> <code>-l 0..218mm [0]</code></p>
 <dl>

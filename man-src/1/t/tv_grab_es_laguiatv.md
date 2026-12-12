@@ -10,13 +10,13 @@ description: "tv_grab_es_laguiatv – Alternative TV grabber for Spain."
 
 <p> tv_grab_es_laguiatv &#8211; Alternative TV grabber for Spain. </p>
 <h2>SYNOPSIS</h2>
-<p> tv_grab_es_laguiatv &#8211;help </p>
-<p> tv_grab_es_laguiatv [&#8211;config-file FILE] &#8211;configure [&#8211;gui OPTION] </p>
-<p> tv_grab_es_laguiatv [&#8211;config-file FILE] [&#8211;output FILE] [&#8211;days N]<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[&#8211;offset N]&nbsp;[&#8211;quiet] </p>
-<p> tv_grab_es_laguiatv &#8211;list-channels </p>
-<p> tv_grab_es_laguiatv &#8211;capabilities </p>
-<p> tv_grab_es_laguiatv &#8211;version</p>
+<p> tv_grab_es_laguiatv --help </p>
+<p> tv_grab_es_laguiatv [--config-file FILE] --configure [--gui OPTION] </p>
+<p> tv_grab_es_laguiatv [--config-file FILE] [--output FILE] [--days N]<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[--offset N]&nbsp;[--quiet] </p>
+<p> tv_grab_es_laguiatv --list-channels </p>
+<p> tv_grab_es_laguiatv --capabilities </p>
+<p> tv_grab_es_laguiatv --version</p>
 <h2>DESCRIPTION</h2>
 <p> Output TV listings for spanish channels from <a rel="nofollow" href="http://www.laguiatv.com">www.laguiatv.com</a>. Supports analogue and digital (D+) channels. The grabber relies on parsing HTML so it might stop working at any time. </p>
 <p> First run <code>tv_grab_es_laguiatv --configure</code> to choose, which channels you want to download. Then running <code>tv_grab_es_laguiatv</code> with no arguments will output listings in XML format to standard output. </p>

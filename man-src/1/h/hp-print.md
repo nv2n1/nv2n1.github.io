@@ -16,17 +16,17 @@ description: "hp-print – Print Utility"
 <h2>PRINTER|DEVICE-URI</h2>
 <dl>
 <dt>To specify a device-URI:</dt>
-<dd> -d&lt;device-uri&gt; or &#8211;device=&lt;device-uri&gt;</dd>
+<dd> -d&lt;device-uri&gt; or --device=&lt;device-uri&gt;</dd>
 <dt>To specify a CUPS printer:</dt>
-<dd> -p&lt;printer&gt; or &#8211;printer=&lt;printer&gt;</dd></dl>
+<dd> -p&lt;printer&gt; or --printer=&lt;printer&gt;</dd></dl>
 <h2>OPTIONS</h2>
 <dl>
 <dt>Set the logging level:</dt>
-<dd> -l&lt;level&gt; or &#8211;logging=&lt;level&gt; &lt;level&gt;: none, info*, error, warn, debug (*default)</dd>
+<dd> -l&lt;level&gt; or --logging=&lt;level&gt; &lt;level&gt;: none, info*, error, warn, debug (*default)</dd>
 <dt>Run in debug mode:</dt>
 <dd> -g (same as option: -ldebug)</dd>
 <dt>This help information:</dt>
-<dd> -h or &#8211;help</dd></dl>
+<dd> -h or --help</dd></dl>
 <h2>SEE ALSO</h2>
 <p> hp-printsettings</p>
 <h2>AUTHOR</h2>

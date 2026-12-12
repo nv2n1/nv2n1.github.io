@@ -114,7 +114,7 @@ description: "corosync-qdevice – QDevice daemon"
 <dt><code>net_max_connect_timeout</code></dt>
 <dd>Maximum connection timeout accepted by client in ms. (120000)</dd>
 <dt><code>net_test_algorithm_enabled</code></dt>
-<dd>Enable test algorithm. (if built with &#8211;enable-debug on, otherwise off)</dd></dl>
+<dd>Enable test algorithm. (if built with --enable-debug on, otherwise off)</dd></dl>
 <h2>See Also</h2>
 <p><code><a href="/docs/linux/man/8-corosync-qdevice-tool/">corosync-qdevice-tool</a></code>(8) <code><a href="/docs/linux/man/8-corosync-qdevice-net-certutil/">corosync-qdevice-net-certutil</a></code>(8) <code><a href="/docs/linux/man/8-corosync-qnetd/">corosync-qnetd</a></code>(8) <code><a href="/docs/linux/man/5-corosync-conf/">corosync.conf</a></code>(5)</p>
 <h2>Author</h2>

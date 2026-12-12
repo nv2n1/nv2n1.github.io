@@ -12,8 +12,8 @@ description: "euscale-create-launch-config – Create a new auto-scaling instanc
 <h2>SYNOPSIS</h2>
 <p> euscale-create-launch-config <code>-i</code> IMAGE <code>-t</code> TYPE</p>
 <dl>
-<dt>[&#8211;associate-public-ip-address {true,false}]</dt>
-<dd> [&#8211;block-device-mapping DEVICE1=MAPPED1,DEVICE2=MAPPED2,&#8230;] [&#8211;ebs-optimized] [&#8211;group GROUP1,GROUP2,&#8230;] [&#8211;iam-instance-profile PROFILE] [&#8211;kernel KERNEL] [&#8211;key KEYPAIR] [&#8211;monitoring-enabled] [&#8211;monitoring-disabled] [&#8211;ramdisk RAMDISK] [&#8211;spot-price PRICE] [-d DATA | <code>--user-data-force</code> DATA | <code>-f</code> FILE] [-U URL] [&#8211;region USER [at] REGION] [-I KEY_ID] [-S KEY] [&#8211;security-token TOKEN] [&#8211;debug] [&#8211;debugger] [&#8211;version] [-h] LAUNCHCONFIG</dd></dl>
+<dt>[--associate-public-ip-address {true,false}]</dt>
+<dd> [--block-device-mapping DEVICE1=MAPPED1,DEVICE2=MAPPED2,&#8230;] [--ebs-optimized] [--group GROUP1,GROUP2,&#8230;] [--iam-instance-profile PROFILE] [--kernel KERNEL] [--key KEYPAIR] [--monitoring-enabled] [--monitoring-disabled] [--ramdisk RAMDISK] [--spot-price PRICE] [-d DATA | <code>--user-data-force</code> DATA | <code>-f</code> FILE] [-U URL] [--region USER [at] REGION] [-I KEY_ID] [-S KEY] [--security-token TOKEN] [--debug] [--debugger] [--version] [-h] LAUNCHCONFIG</dd></dl>
 <h2>DESCRIPTION</h2>
 <p> Create a new auto-scaling instance launch configuration</p>
 <h3>positional arguments:</h3>

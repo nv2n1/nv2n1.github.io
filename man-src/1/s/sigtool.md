@@ -44,13 +44,13 @@ description: "sigtool – signature and database management tool"
 <dt><code>-i, --info</code></dt>
 <dd> Print a CVD information and verify MD5 and a digital signature.</dd>
 <dt><code>-b, --build</code></dt>
-<dd> Build a CVD file. -s, &#8211;server is required.</dd>
+<dd> Build a CVD file. -s, --server is required.</dd>
 <dt><code>--max-bad-sigs=NUMBER</code></dt>
 <dd> Maximum number of mismatched signatures when building a CVD. Default: 3000</dd>
 <dt><code>--flevel</code></dt>
 <dd> Specify a custom flevel. Default: 77</dd>
 <dt><code>--cvd-version</code></dt>
-<dd> Specify the version number to use for the build. Default is to use the value+1 from the current CVD in &#8211;datadir. If no datafile is found the default behaviour is to prompt for a version number, this switch will prevent the prompt. NOTE: If a CVD is found in the &#8211;datadir its version+1 is used and this value is ignored.</dd>
+<dd> Specify the version number to use for the build. Default is to use the value+1 from the current CVD in --datadir. If no datafile is found the default behaviour is to prompt for a version number, this switch will prevent the prompt. NOTE: If a CVD is found in the --datadir its version+1 is used and this value is ignored.</dd>
 <dt><code>--no-cdiff</code></dt>
 <dd> Don&#8217;t create a .cdiff file when building a new database file.</dd>
 <dt><code>--unsigned</code></dt>
@@ -76,7 +76,7 @@ description: "sigtool – signature and database management tool"
 <dt><code>-fREGEX, --find-sigs=REGEX</code></dt>
 <dd> Find and display signatures from the local database directory which match the given REGEX. The whole signature body (name, hex string, etc.) is checked.</dd>
 <dt><code>--decode-sigs=REGEX</code></dt>
-<dd> Decode signatures read from the standard input (eg. piped from &#8211;find-sigs)</dd>
+<dd> Decode signatures read from the standard input (eg. piped from --find-sigs)</dd>
 <dt><code>--test-sigs=DATABASE TARGET_FILE</code></dt>
 <dd> Test all signatures from DATABASE against TARGET_FILE. This option will only give valid results if the target file is the final one (after unpacking, normalization, etc.) for which the signatures were created.</dd>
 <dt><code>--print-certs=FILE</code></dt>

@@ -27,7 +27,7 @@ description: "lircd – LIRC daemon decodes infrared signals and provides them o
 <dd>Select the character device which lircd should read from. The default is currently /dev/lirc0 on most systems.</dd>
 <dd>If you&#8217;re using the devinput driver, you can use <i>name=STRING</i> or <i>phys=STRING</i> to select the device; lircd will look in /dev/input to find a device with a matching description. This is useful in case the device name isn&#8217;t fixed. <i>STRING</i> may contain the &#8216;*&#8217; and &#8216;?&#8217; wildcards and &#8216;\&#8217; to mark them as literal. Use <a href="/docs/linux/man/1-dmesg/">dmesg</a>(1) to find the name and bus address (the names used under /dev/input/by-id are not always usable).</dd>
 <dt><code>-H, --driver &lt;driver&gt;</code></dt>
-<dd>The driver to use. Using <i>&#8211;driver help</i> lists all available drivers, see DRIVER LOADING below.</dd>
+<dd>The driver to use. Using <i>--driver help</i> lists all available drivers, see DRIVER LOADING below.</dd>
 <dt><code>-h, --help</code></dt>
 <dd>Displays short thelp message.</dd>
 <dd>Other options:</dd>
@@ -47,11 +47,11 @@ description: "lircd – LIRC daemon decodes infrared signals and provides them o
 <dt><code>-o, --output &lt;output socket&gt;</code></dt>
 <dd>Select Unix domain socket, which lircd will write remote key codes to. The default currently is /var/run/lirc/lircd.</dd>
 <dt><code>-p, --permission</code></dt>
-<dd>Gives the file permission of /var/run/lirc/lircd if it has to be created in octal representation. See <a href="/docs/linux/man/1-chmod/">chmod</a>(1). If no &#8211;permission option is given when the socket is initially created the default is to give all users read and write permissions (0666 in octal representation). If /var/run/lirc/lircd already exists this option has no effect.</dd>
+<dd>Gives the file permission of /var/run/lirc/lircd if it has to be created in octal representation. See <a href="/docs/linux/man/1-chmod/">chmod</a>(1). If no --permission option is given when the socket is initially created the default is to give all users read and write permissions (0666 in octal representation). If /var/run/lirc/lircd already exists this option has no effect.</dd>
 <dt><code>-p, --pidfile &lt;path&gt;</code></dt>
 <dd>Select the lircd daemon pid file, defaults to /var/run/lirc/lircd.pid.</dd>
 <dt><code>-U --plugindir</code></dt>
-<dd>The &#8211;plugindir option sets the directory from which lircd loads it&#8217;s userspace drivers. These are *.so files, by default found as described under DRIVER LOADING.</dd>
+<dd>The --plugindir option sets the directory from which lircd loads it&#8217;s userspace drivers. These are *.so files, by default found as described under DRIVER LOADING.</dd>
 <dt><code>-r, --release [suffix]</code></dt>
 <dd>Enables automatic generation of release events for each button press. lircd will append the given suffix to the button name for each release event. If no suffix is given the default suffix is &#8216;_UP&#8217;.</dd>
 <dt><code>-R, --repeat-max &lt;limit&gt;</code></dt>
@@ -75,14 +75,14 @@ description: "lircd – LIRC daemon decodes infrared signals and provides them o
 <dt><code>LIRC_OPTIONS_PATH</code></dt>
 <dd>Plugin load path, se DRIVER LOADING</dd>
 <dt><code>LIRC_DEBUG_OPTIONS</code></dt>
-<dd>If set, enables debugging in early stages when the &#8211;debug parameter is yet not parsed. </dd>
+<dd>If set, enables debugging in early stages when the --debug parameter is yet not parsed. </dd>
 </dl>
 <h2>Driver Loading</h2>
 <p>Drivers are loaded dynamically. This is done from a traditional *ux &#8216;:&#8217;-separated path where each component in the path is searched (leading part first, trailing last). </p>
 <p> The path used for this is determined by (falling priority):</p>
 <dl>
 <dt>&#8211;</dt>
-<dd>The &#8211;plugindir option.</dd>
+<dd>The --plugindir option.</dd>
 <dt>&#8211;</dt>
 <dd>The &#8216;plugindir&#8217; entry in the [lircd] section of the lirc_options.conf file.</dd>
 <dt>&#8211;</dt>

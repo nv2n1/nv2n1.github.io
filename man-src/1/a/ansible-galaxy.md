@@ -10,7 +10,7 @@ description: "ansible-galaxy – manage roles using galaxy.ansible.com"
 
 <p> ansible-galaxy &#8211; manage roles using galaxy.ansible.com </p>
 <h2>SYNOPSIS</h2>
-<p> ansible-galaxy [delete|import|info|init|install|list|login|remove|search|setup] [&#8211;help] [options] &#8230;</p>
+<p> ansible-galaxy [delete|import|info|init|install|list|login|remove|search|setup] [--help] [options] &#8230;</p>
 <h2>DESCRIPTION</h2>
 <p> <code>Ansible Galaxy</code> is a shared repository for Ansible roles. The ansible-galaxy command can be used to manage these roles, or for creating a skeleton framework for roles you&#8217;d like to upload to Galaxy.</p>
 <h2>COMMON OPTIONS</h2>
@@ -164,10 +164,10 @@ description: "ansible-galaxy – manage roles using galaxy.ansible.com"
 <p> <code>-s</code>, <code>--server</code></p>
 <dl>
 <dd> Override the default server <a rel="nofollow" href="https://galaxy.ansible.com.">https://galaxy.ansible.com.</a></dd></dl>
-<p> &#8211;list</p>
+<p> --list</p>
 <dl>
 <dd> Show your configured integrations. Provides the ID of each integration which can be used with the remove option.</dd></dl>
-<p> &#8211;remove</p>
+<p> --remove</p>
 <dl>
 <dd> Remove a specific integration. Provide the ID of the integration to be removed.</dd></dl>
 <h2>AUTHOR</h2>

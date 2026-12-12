@@ -13,7 +13,7 @@ description: "simfqt –"
   Command-line interpreter for the C++ Simulated Fare Quote System Library
 </pre>
 <h2>SYNOPSIS</h2>
-<p> <code>simfqt</code> [&#8211;prefix] [-v|&#8211;version] [-h|&#8211;help] [-b|&#8211;builtin] [-i|&#8211;input &lt;path-to-input&gt;] [-l|&#8211;log &lt;path-to-output-log-file&gt;]</p>
+<p> <code>simfqt</code> [--prefix] [-v|&#8211;version] [-h|&#8211;help] [-b|&#8211;builtin] [-i|&#8211;input &lt;path-to-input&gt;] [-l|&#8211;log &lt;path-to-output-log-file&gt;]</p>
 <h2>DESCRIPTION</h2>
 <p> <i>simfqt</i> is a small program showing how to use the SimFQT library. </p>
 <p> <i>simfqt</i> accepts the following options: </p>
@@ -29,7 +29,7 @@ description: "simfqt –"
 <p>&nbsp;Path&nbsp;(absolute or relative)&nbsp;of the&nbsp;(CSV)&nbsp;input file specifying the fare rules. </p>
 <p> <code>-l</code>, <code>--log</code> &lt;path-to-output-log-file&gt; </p>
 <p>&nbsp;Path&nbsp;(absolute or relative)&nbsp;of the output log file. </p>
-<p> See the output of the `simfqt &#8211;help&#8217; command for default options.</p>
+<p> See the output of the `simfqt --help&#8217; command for default options.</p>
 <h2>SEE ALSO</h2>
 <p> <code><a href="/docs/linux/man/1-simfqt-config/">simfqt-config</a></code>(1), <code>simfqt-parseFareRules</code>(1), <code><a href="/docs/linux/man/3-simfqt-library/">simfqt-library</a></code>(3)</p>
 <h2>SUPPORT</h2>

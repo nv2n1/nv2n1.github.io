@@ -35,22 +35,22 @@ description: "tp-magic-config — Helps creating 'Magic' tool plugins for Tux Pa
 <dd> Outputs the user directory where the installed copy of <i>Tux Paint</i> expects plugins to install their local data files. (e.g., &quot;/home/username/.tuxpaint/plugins/data&quot;). This is the same value that plugins installed locally will receive in the &quot;data_directory&quot; string within the &quot;magic_api&quot; structure sent to the plugins&#8217; functions. </dd>
 </dl>
 <h2>SYSTEM-WIDE SHELL EXAMPLES</h2>
-<p> $ gcc -shared `tp-magic-config &#8211;cflags` my_plugin.c -o my_plugin.so<br/>
- # cp my_plugin.so `tp-magic-config &#8211;pluginprefix`<br/>
- # cp my_plugin_icon.png `tp-magic-config &#8211;dataprefix`/images/magic<br/>
- # cp my_plugin.html `tp-magic-config &#8211;plugindocrefix`/html<br/>
- # cp my_plugin.txt `tp-magic-config &#8211;plugindocrefix` </p>
+<p> $ gcc -shared `tp-magic-config --cflags` my_plugin.c -o my_plugin.so<br/>
+ # cp my_plugin.so `tp-magic-config --pluginprefix`<br/>
+ # cp my_plugin_icon.png `tp-magic-config --dataprefix`/images/magic<br/>
+ # cp my_plugin.html `tp-magic-config --plugindocrefix`/html<br/>
+ # cp my_plugin.txt `tp-magic-config --plugindocrefix` </p>
 <h2>LOCAL SHELL EXAMPLES</h2>
-<p> $ gcc -shared `tp-magic-config &#8211;cflags` my_plugin.c -o my_plugin.so<br/>
- $ mkdir -p `tp-magic-config &#8211;localpluginprefix`<br/>
- $ cp my_plugin.so `tp-magic-config &#8211;localpluginprefix`<br/>
- $ mkdir -p `tp-magic-config &#8211;localdataprefix`/images/magic<br/>
- $ cp my_plugin_icon.png `tp-magic-config &#8211;localdataprefix`/images/magic </p>
+<p> $ gcc -shared `tp-magic-config --cflags` my_plugin.c -o my_plugin.so<br/>
+ $ mkdir -p `tp-magic-config --localpluginprefix`<br/>
+ $ cp my_plugin.so `tp-magic-config --localpluginprefix`<br/>
+ $ mkdir -p `tp-magic-config --localdataprefix`/images/magic<br/>
+ $ cp my_plugin_icon.png `tp-magic-config --localdataprefix`/images/magic </p>
 <h2>SYSTEM-WIDE MAKEFILE EXAMPLE</h2>
-<p> MAGIC_CFLAGS=$(shell tp-magic-config &#8211;cflags)<br/>
- MAGIC_PREFIX=$(shell tp-magic-config &#8211;pluginprefix)<br/>
- MAGIC_DOC_PREFIX=$(shell tp-magic-config &#8211;plugindocprefix)<br/>
- DATA_PREFIX=$(shell tp-magic-config &#8211;dataprefix) </p>
+<p> MAGIC_CFLAGS=$(shell tp-magic-config --cflags)<br/>
+ MAGIC_PREFIX=$(shell tp-magic-config --pluginprefix)<br/>
+ MAGIC_DOC_PREFIX=$(shell tp-magic-config --plugindocprefix)<br/>
+ DATA_PREFIX=$(shell tp-magic-config --dataprefix) </p>
 <p> all: my_plugin.so </p>
 <p> my_plugin.so: my_plugin.c </p>
 <p> install: install-so install-data install-docs </p>

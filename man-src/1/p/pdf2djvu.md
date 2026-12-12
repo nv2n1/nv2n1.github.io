@@ -41,7 +41,7 @@ description: "pdf2djvu – creates DjVu files from PDF files"
 </dl>
 <p> <code>--pageid-prefix=</code><i>prefix</i></p>
 <dl>
-<dd> Equivalent to &#8220;&#8211;pageid-template=<i>prefix</i>{page:04*}.djvu&#8221;.</dd></dl>
+<dd> Equivalent to &#8220;--pageid-template=<i>prefix</i>{page:04*}.djvu&#8221;.</dd></dl>
 <p> <code>--page-title-template=</code><i>template</i></p>
 <dl>
 <dd> Specifies the template for page titles. Consult the &#8220;TEMPLATE LANGUAGE&#8221; section for the template language description. </dd>

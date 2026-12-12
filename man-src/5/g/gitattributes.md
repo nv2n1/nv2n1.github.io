@@ -181,7 +181,7 @@ $ git commit -m &quot;Introduce end-of-line normalization&quot;</pre>
 <p> Another use of the content filtering is to store the content that cannot be directly used in the repository (e.g. a UUID that refers to the true content stored outside Git, or an encrypted content) and turn it into a usable form upon checkout (e.g. download the external content, or decrypt the encrypted content). </p>
 <p> These two filters behave differently, and by default, a filter is taken as the former, massaging the contents into more convenient shape. A missing filter driver definition in the config, or a filter driver that exits with a non-zero status, is not an error but makes the filter a no-op passthru. </p>
 <p> You can declare that a filter turns a content that by itself is unusable into a usable content by setting the filter.&lt;driver&gt;.required configuration variable to <code>true</code>. </p>
-<p> Note: Whenever the clean filter is changed, the repo should be renormalized: $ git add &#8211;renormalize . </p>
+<p> Note: Whenever the clean filter is changed, the repo should be renormalized: $ git add --renormalize . </p>
 <p> For example, in .gitattributes, you would assign the <code>filter</code> attribute for paths. </p>
 <dl>
 

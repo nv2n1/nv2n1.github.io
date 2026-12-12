@@ -7,7 +7,7 @@ url: "/docs/linux/man/1-strongimcv_pki-gen/"
 description: "pki –gen – Generate a new RSA or ECDSA private key"
 ---
 
-<p>pki &#8211;gen &#8211; Generate a new RSA or ECDSA private key</p>
+<p>pki --gen &#8211; Generate a new RSA or ECDSA private key</p>
 <h2>Synopsis</h2>
 <p>[ <code>--type </code><i>type</i> ] [ <code>--size </code><i>bits</i> ] [ <code>--safe-primes</code> ] [ <code>--shares </code><i>n</i> ] [ <code>--threshold </code><i>l</i> ] [ <code>--outform </code><i>encoding</i> ] [ <code>--debug </code><i>level</i> ] <code>--options~</code><i>file</i> <code>-h</code> | <code>--help</code></p>
 <h2>Description</h2>

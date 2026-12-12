@@ -15,7 +15,7 @@ description: "opaxmlextract"
  [-s <i>suppress_element</i>][-X <i>input_file</i>] [-P <i>param_file</i>]</p>
 <h2>Options</h2>
 <dl>
-<dt>&#8211;help</dt>
+<dt>--help</dt>
 <dd>Produces full help text. </dd>
 <dt>-e/&#8211;extract <i>extract_element</i></dt>
 <dd>Name of the XML element to extract. Elements can be nested in any order, but are output in the order specified. Elements can be specified multiple times, with a different attribute name or attribute value. An optional attribute (or attribute and value) can also be specified with elements: </dd>

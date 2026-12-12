@@ -46,9 +46,9 @@ description: "remmina – Remmina the GTK+ Remote Desktop Client"
 <dt><code>-v, -version</code></dt>
 <dd> Show the application&#8217;s version</dd>
 <dt><code>--update-profile</code></dt>
-<dd> Modify connection profile, require also &#8211;set-option</dd>
+<dd> Modify connection profile, require also --set-option</dd>
 <dt><code>--set-option </code><i>OPTION[=VALUE]</i></dt>
-<dd> Set one or more profile settings, to be used with &#8211;update-profile</dd>
+<dd> Set one or more profile settings, to be used with --update-profile</dd>
 <dt><code>--encrypt-password</code></dt>
 <dd> Encrypt a password</dd>
 <dt><code>--display</code>=<i>DISPLAY</i></dt>

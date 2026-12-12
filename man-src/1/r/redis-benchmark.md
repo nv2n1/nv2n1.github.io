@@ -56,7 +56,7 @@ description: "redis-benchmark – Redis benchmark"
 <dt>Fill 127.0.0.1:6379 with about 1 million keys only using the SET test:</dt>
 <dd> $ redis-benchmark -t set -n 1000000 -r 100000000</dd>
 <dt>Benchmark 127.0.0.1:6379 for a few commands producing CSV output:</dt>
-<dd> $ redis-benchmark -t ping,set,get -n 100000 &#8211;csv</dd>
+<dd> $ redis-benchmark -t ping,set,get -n 100000 --csv</dd>
 <dt>Benchmark a specific command line:</dt>
 <dd> $ redis-benchmark -r 10000 -n 10000 eval &#8216;return redis.call(&quot;ping&quot;)&#8217; 0</dd>
 <dt>Fill a list with 10000 random elements:</dt>

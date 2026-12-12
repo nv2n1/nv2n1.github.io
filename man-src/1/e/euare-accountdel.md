@@ -10,10 +10,10 @@ description: "euare-accountdel – [Eucalyptus cloud admin only] Delete an accou
 
 <p> euare-accountdel &#8211; [Eucalyptus cloud admin only] Delete an account</p>
 <h2>SYNOPSIS</h2>
-<p> euare-accountdel [-r] [-U URL] [&#8211;region USER [at] REGION] [-I KEY_ID]</p>
+<p> euare-accountdel [-r] [-U URL] [--region USER [at] REGION] [-I KEY_ID]</p>
 <dl>
-<dt>[-S KEY] [&#8211;security-token TOKEN] [&#8211;debug]</dt>
-<dd> [&#8211;debugger] [&#8211;version] [-h] ACCOUNT</dd></dl>
+<dt>[-S KEY] [--security-token TOKEN] [--debug]</dt>
+<dd> [--debugger] [--version] [-h] ACCOUNT</dd></dl>
 <h2>DESCRIPTION</h2>
 <p> [Eucalyptus cloud admin only] Delete an account</p>
 <h3>positional arguments:</h3>

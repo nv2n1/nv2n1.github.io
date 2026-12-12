@@ -78,7 +78,7 @@ description: "usbhid-ups – Driver for USB/HID UPS equipment"
 <dl>
 <dd>With this option, the driver activates a tweak to workaround buggy firmware returning invalid HID report length. Some APC Back-UPS units are known to have this bug.</dd></dl>
 <h2>Installation</h2>
-<p>This driver is not built by default. You can build it by using &quot;configure &#8211;with-usb=yes&quot;. Note that it will also install other USB drivers. </p>
+<p>This driver is not built by default. You can build it by using &quot;configure --with-usb=yes&quot;. Note that it will also install other USB drivers. </p>
 <p> You also need to install manually the legacy hotplug files (libhidups and libhid.usermap, generally in /etc/hotplug/usb/), or the udev file (nut-usbups.rules, generally in /etc/udev/rules.d/) to address the permission settings problem. For more information, refer to the README file in nut/scripts/hotplug or nut/scripts/udev. </p>
 <p> On Linux with MGE equipment, you will need at least a 2.4.25 or 2.6.2 kernel as well as libusb-0.1.8 or later to disable hiddev support and avoid conflict.</p>
 <h2>Implementation</h2>

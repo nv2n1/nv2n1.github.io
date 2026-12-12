@@ -19,7 +19,7 @@ description: "docker-network-connect – connect a container to a network"
 $ docker network connect multi-host-network container1
 </pre>
 </dd></dl>
-<p> You can also use the docker run &#8211;net=&lt;network-name&gt; option to start a container and immediately connect it to a network. </p>
+<p> You can also use the docker run --net=&lt;network-name&gt; option to start a container and immediately connect it to a network. </p>
 <dl>
 <dd>
 <pre>
@@ -27,7 +27,7 @@ $ docker run -itd --net=multi-host-network --ip 172.20.88.22 --ip6 2001:db8::882
 </pre>
 </dd></dl>
 <p> You can pause, restart, and stop containers that are connected to a network. A container connects to its configured networks when it runs. </p>
-<p> If specified, the container&#8217;s IP address(es) is reapplied when a stopped container is restarted. If the IP address is no longer available, the container fails to start. One way to guarantee that the IP address is available is to specify an &#8211;ip-range when creating the network, and choose the static IP address(es) from outside that range. This ensures that the IP address is not given to another container while this container is not on the network. </p>
+<p> If specified, the container&#8217;s IP address(es) is reapplied when a stopped container is restarted. If the IP address is no longer available, the container fails to start. One way to guarantee that the IP address is available is to specify an --ip-range when creating the network, and choose the static IP address(es) from outside that range. This ensures that the IP address is not given to another container while this container is not on the network. </p>
 <dl>
 <dd>
 <pre>

@@ -58,17 +58,17 @@ description: "metaflac – program to list, add, remove, or edit metadata in one
 <dt><code>--set-tag=field</code></dt>
 <dd> Add a tag. The field must comply with the Vorbis comment spec, of the form &quot;NAME=VALUE&quot;. If there is currently no tag block, one will be created.</dd>
 <dt><code>--set-tag-from-file=field</code></dt>
-<dd> Like &#8211;set-tag, except the VALUE is a filename whose contents will be read verbatim to set the tag value. Unless &#8211;no-utf8-convert is specified, the contents will be converted to UTF-8 from the local charset. This can be used to store a cuesheet in a tag (e.g. &#8211;set-tag-from-file=&quot;CUESHEET=image.cue&quot;). Do not try to store binary data in tag fields! Use APPLICATION blocks for that.</dd>
+<dd> Like --set-tag, except the VALUE is a filename whose contents will be read verbatim to set the tag value. Unless --no-utf8-convert is specified, the contents will be converted to UTF-8 from the local charset. This can be used to store a cuesheet in a tag (e.g. --set-tag-from-file=&quot;CUESHEET=image.cue&quot;). Do not try to store binary data in tag fields! Use APPLICATION blocks for that.</dd>
 <dt><code>--import-tags-from=file</code></dt>
-<dd> Import tags from a file. Use &#8216;-&#8216; for stdin. Each line should be of the form NAME=VALUE. Multi-line comments are currently not supported. Specify &#8211;remove-all-tags and/or &#8211;no-utf8-convert before &#8211;import-tags-from if necessary. If FILE is &#8216;-&#8216; (stdin), only one FLAC file may be specified.</dd>
+<dd> Import tags from a file. Use &#8216;-&#8216; for stdin. Each line should be of the form NAME=VALUE. Multi-line comments are currently not supported. Specify --remove-all-tags and/or --no-utf8-convert before --import-tags-from if necessary. If FILE is &#8216;-&#8216; (stdin), only one FLAC file may be specified.</dd>
 <dt><code>--export-tags-to=file</code></dt>
-<dd> Export tags to a file. Use &#8216;-&#8216; for stdout. Each line will be of the form NAME=VALUE. Specify &#8211;no-utf8-convert if necessary.</dd>
+<dd> Export tags to a file. Use &#8216;-&#8216; for stdout. Each line will be of the form NAME=VALUE. Specify --no-utf8-convert if necessary.</dd>
 <dt><code>--import-cuesheet-from=file</code></dt>
-<dd> Import a cuesheet from a file. Use &#8216;-&#8216; for stdin. Only one FLAC file may be specified. A seekpoint will be added for each index point in the cuesheet to the SEEKTABLE unless &#8211;no-cued-seekpoints is specified.</dd>
+<dd> Import a cuesheet from a file. Use &#8216;-&#8216; for stdin. Only one FLAC file may be specified. A seekpoint will be added for each index point in the cuesheet to the SEEKTABLE unless --no-cued-seekpoints is specified.</dd>
 <dt><code>--export-cuesheet-to=file</code></dt>
 <dd> Export CUESHEET block to a cuesheet file, suitable for use by CD authoring software. Use &#8216;-&#8216; for stdout. Only one FLAC file may be specified on the command line.</dd>
 <dt><code>--import-picture-from={</code><i>FILENAME</i><code>|</code><i>SPECIFICATION</i><code>}</code></dt>
-<dd> Import a picture and store it in a PICTURE metadata block. More than one &#8211;import-picture-from command can be specified. Either a filename for the picture file or a more complete specification form can be used. The SPECIFICATION is a string whose parts are separated by | (pipe) characters. Some parts may be left empty to invoke default values. FILENAME is just shorthand for &quot;||||FILENAME&quot;. The format of SPECIFICATION is </dd>
+<dd> Import a picture and store it in a PICTURE metadata block. More than one --import-picture-from command can be specified. Either a filename for the picture file or a more complete specification form can be used. The SPECIFICATION is a string whose parts are separated by | (pipe) characters. Some parts may be left empty to invoke default values. FILENAME is just shorthand for &quot;||||FILENAME&quot;. The format of SPECIFICATION is </dd>
 <p> [TYPE]|[MIME-TYPE]|[DESCRIPTION]|[WIDTHxHEIGHTxDEPTH[/COLORS]]|FILE </p>
 <p> TYPE is optional; it is a number from one of: </p>
 <p> 0: Other </p>
@@ -100,13 +100,13 @@ description: "metaflac – program to list, add, remove, or edit metadata in one
 <p> For example, &quot;|image/jpeg|||../cover.jpg&quot; will embed the JPEG file at ../cover.jpg, defaulting to type 3 (front cover) and an empty description. The resolution and color info will be retrieved from the file itself. </p>
 <p> The specification &quot;4|&#8211;&gt;|CD|320x300x24/173|<a rel="nofollow" href="http://blah.blah/backcover.tiff">http://blah.blah/backcover.tiff</a>&quot; will embed the given URL, with type 4 (back cover), description &quot;CD&quot;, and a manually specified resolution of 320&#215;300, 24 bits-per-pixel, and 173 colors. The file at the URL will not be fetched; the URL itself is stored in the PICTURE metadata block.</p>
 <dt><code>--export-picture-to=file</code></dt>
-<dd> Export PICTURE block to a file. Use &#8216;-&#8216; for stdout. Only one FLAC file may be specified on the command line. The first PICTURE block will be exported unless &#8211;export-picture-to is preceded by a &#8211;block-number=# option to specify the exact metadata block to extract. Note that the block number is the one shown by &#8211;list.</dd>
+<dd> Export PICTURE block to a file. Use &#8216;-&#8216; for stdout. Only one FLAC file may be specified on the command line. The first PICTURE block will be exported unless --export-picture-to is preceded by a --block-number=# option to specify the exact metadata block to extract. Note that the block number is the one shown by --list.</dd>
 <dt><code>--add-replay-gain</code></dt>
 <dd> Calculates the title and album gains/peaks of the given FLAC files as if all the files were part of one album, then stores them as FLAC tags. The tags are the same as those used by vorbisgain. Existing ReplayGain tags will be replaced. If only one FLAC file is given, the album and title gains will be the same. Since this operation requires two passes, it is always executed last, after all other operations have been completed and written to disk. All FLAC files specified must have the same resolution, sample rate, and number of channels. The sample rate must be one of 8, 11.025, 12, 16, 18.9, 22.05, 24, 28, 32, 37.8, 44.1, 48, 56, 64, 88.2, 96, 112, 128, 144, 176.4, or 192kHz.</dd>
 <dt><code>--remove-replay-gain</code></dt>
 <dd> Removes the ReplayGain tags.</dd>
 <dt><code>--add-seekpoint={</code><i>#</i><code>|</code><i>X</i><code>|</code><i>#x</i><code>|</code><i>#s</i><code>}</code></dt>
-<dd> Add seek points to a SEEKTABLE block. Using #, a seek point at that sample number is added. Using X, a placeholder point is added at the end of a the table. Using #x, # evenly spaced seek points will be added, the first being at sample 0. Using #s, a seekpoint will be added every # seconds (# does not have to be a whole number; it can be, for example, 9.5, meaning a seekpoint every 9.5 seconds). If no SEEKTABLE block exists, one will be created. If one already exists, points will be added to the existing table, and any duplicates will be turned into placeholder points. You may use many &#8211;add-seekpoint options; the resulting SEEKTABLE will be the unique-ified union of all such values. Example: &#8211;add-seekpoint=100x &#8211;add-seekpoint=3.5s will add 100 evenly spaced seekpoints and a seekpoint every 3.5 seconds.</dd>
+<dd> Add seek points to a SEEKTABLE block. Using #, a seek point at that sample number is added. Using X, a placeholder point is added at the end of a the table. Using #x, # evenly spaced seek points will be added, the first being at sample 0. Using #s, a seekpoint will be added every # seconds (# does not have to be a whole number; it can be, for example, 9.5, meaning a seekpoint every 9.5 seconds). If no SEEKTABLE block exists, one will be created. If one already exists, points will be added to the existing table, and any duplicates will be turned into placeholder points. You may use many --add-seekpoint options; the resulting SEEKTABLE will be the unique-ified union of all such values. Example: --add-seekpoint=100x --add-seekpoint=3.5s will add 100 evenly spaced seekpoints and a seekpoint every 3.5 seconds.</dd>
 <dt><code>--add-padding=length</code></dt>
 <dd> Add a padding block of the given length (in bytes). The overall length of the new block will be 4 + length; the extra 4 bytes is for the metadata block header.</dd></dl>
 <h2>MAJOR OPERATIONS</h2>
@@ -119,27 +119,27 @@ description: "metaflac – program to list, add, remove, or edit metadata in one
 <dd> An optional comma-separated list of block numbers to display. The first block, the STREAMINFO block, is block 0.</dd>
 <dt><code>--block-type=type[,type[&#8230;]]</code></dt>
 <dt><code>--except-block-type=type[,type[&#8230;]]</code></dt>
-<dd> An optional comma-separated list of block types to be included or ignored with this option. Use only one of &#8211;block-type or &#8211;except-block-type. The valid block types are: STREAMINFO, PADDING, APPLICATION, SEEKTABLE, VORBIS_COMMENT, PICTURE. You may narrow down the types of APPLICATION blocks displayed as follows: </dd>
+<dd> An optional comma-separated list of block types to be included or ignored with this option. Use only one of --block-type or --except-block-type. The valid block types are: STREAMINFO, PADDING, APPLICATION, SEEKTABLE, VORBIS_COMMENT, PICTURE. You may narrow down the types of APPLICATION blocks displayed as follows: </dd>
 <p> APPLICATION:abcd The APPLICATION block(s) whose textual repre- sentation of the 4-byte ID is &quot;abcd&quot; APPLICATION:0xXXXXXXXX The APPLICATION block(s) whose hexadecimal big- endian representation of the 4-byte ID is &quot;0xXXXXXXXX&quot;. For the example &quot;abcd&quot; above the hexadecimal equivalalent is 0x61626364 </p>
 <dl>
-<dd> <code>Note:</code> if both &#8211;block-number and &#8211;[except-]block-type are specified, the result is the logical AND of both arguments.</dd></dl>
+<dd> <code>Note:</code> if both --block-number and &#8211;[except-]block-type are specified, the result is the logical AND of both arguments.</dd></dl>
 <dt><code>--application-data-format=hexdump|text</code></dt>
-<dd> If the application block you are displaying contains binary data but your &#8211;data-format=text, you can display a hex dump of the application data contents instead using &#8211;application-data-format=hexdump.</dd></dl>
+<dd> If the application block you are displaying contains binary data but your --data-format=text, you can display a hex dump of the application data contents instead using --application-data-format=hexdump.</dd></dl>
 </dl>
 <dt><code>--remove</code></dt>
-<dd> Remove one or more metadata blocks from the metadata. Unless &#8211;dont-use-padding is specified, the blocks will be replaced with padding. You may not remove the STREAMINFO block.</dd>
+<dd> Remove one or more metadata blocks from the metadata. Unless --dont-use-padding is specified, the blocks will be replaced with padding. You may not remove the STREAMINFO block.</dd>
 <dl>
 <dl>
 <dt><code>--block-number=#[,#[&#8230;]]</code></dt>
 <dt><code>--block-type=type[,type[&#8230;]]</code></dt>
 <dt><code>--except-block-type=type[,type[&#8230;]]</code></dt>
-<dd> See &#8211;list above for usage. </dd>
+<dd> See --list above for usage. </dd>
 <dl>
-<dd> <code>Note:</code> if both &#8211;block-number and &#8211;[except-]block-type are specified, the result is the logical AND of both arguments.</dd></dl>
+<dd> <code>Note:</code> if both --block-number and &#8211;[except-]block-type are specified, the result is the logical AND of both arguments.</dd></dl>
 </dl>
 </dl>
 <dt><code>--remove-all</code></dt>
-<dd> Remove all metadata blocks (except the STREAMINFO block) from the metadata. Unless &#8211;dont-use-padding is specified, the blocks will be replaced with padding.</dd>
+<dd> Remove all metadata blocks (except the STREAMINFO block) from the metadata. Unless --dont-use-padding is specified, the blocks will be replaced with padding.</dd>
 <dt><code>--merge-padding</code></dt>
 <dd> Merge adjacent PADDING blocks into single blocks.</dd>
 <dt><code>--sort-padding</code></dt>

@@ -206,7 +206,7 @@ dc1n[1 - 2] dc1n[4 - 5] dc3n[1 - 2] dc3n[4 - 5]
 </code></pre>
 </dd></dl>
 <h2>HISTORY</h2>
-<p> Command syntax has been changed since <code>nodeset</code> command available with ClusterShell v1.1. Operations, like <i>&#8211;intersection</i> or <i>-x</i>, are now specified between nodesets in the command line.</p>
+<p> Command syntax has been changed since <code>nodeset</code> command available with ClusterShell v1.1. Operations, like <i>--intersection</i> or <i>-x</i>, are now specified between nodesets in the command line.</p>
 <dl>
 <dt><code>ClusterShell v1.1:</code></dt>
 <dt><code>$ nodeset -f -x node[3,5-6,9] node[1-9]</code></dt>

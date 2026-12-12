@@ -10,10 +10,10 @@ description: "euform-delete-stack – Delete a stack"
 
 <p> euform-delete-stack &#8211; Delete a stack</p>
 <h2>SYNOPSIS</h2>
-<p> euform-delete-stack [&#8211;show-empty-fields] [-U URL]</p>
+<p> euform-delete-stack [--show-empty-fields] [-U URL]</p>
 <dl>
-<dt>[&#8211;region USER [at] REGION] [-I KEY_ID] [-S KEY]</dt>
-<dd> [&#8211;security-token TOKEN] [&#8211;debug] [&#8211;debugger] [&#8211;version] [-h] STACK</dd></dl>
+<dt>[--region USER [at] REGION] [-I KEY_ID] [-S KEY]</dt>
+<dd> [--security-token TOKEN] [--debug] [--debugger] [--version] [-h] STACK</dd></dl>
 <h2>DESCRIPTION</h2>
 <p> Delete a stack</p>
 <h3>positional arguments:</h3>

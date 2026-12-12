@@ -17,7 +17,7 @@ description: "barcode – a stand alone program to run the barcode library"
 <h2>OPTIONS</h2>
 <p> <code>barcode</code> accepts the following options:</p>
 <dl>
-<dt>&#8211;help or -h</dt>
+<dt>--help or -h</dt>
 <dd> Print a usage summary and exit.</dd>
 <dt>-i filename</dt>
 <dd> Identify a file where strings to be encoded are read from. If missing (and if -b is not used) it defaults to standard input. Each data line of the input file will be used to create one barcode output.</dd>

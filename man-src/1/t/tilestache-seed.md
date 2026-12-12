@@ -34,7 +34,7 @@ description: "tilestache-seed – seed a single layer in your TileStache configu
 <dt><code>-f</code>, <code>--progress-file</code> <i>file</i></dt>
 <dd> Optional JSON progress file that gets written on each iteration, so you don&#8217;t have to pay close attention.</dd>
 <dt><code>-q</code></dt>
-<dd> Suppress chatty output, &#8211;progress-file works well with this.</dd>
+<dd> Suppress chatty output, --progress-file works well with this.</dd>
 <dt><code>-i, --include-path</code></dt>
 <dd> Add the following colon-separated list of paths to Python&#8217;s include path (aka sys.path).</dd>
 <dt><code>-d, --output-directory</code></dt>
@@ -44,11 +44,11 @@ description: "tilestache-seed – seed a single layer in your TileStache configu
 <dt><code>--to-mbtiles</code></dt>
 <dd> Optional output file for tiles, will be created as an MBTiles 1.1 tileset. See <a rel="nofollow" href="http://mbtiles.org">http://mbtiles.org</a> for more information.</dd>
 <dt><code>--from-mbtiles</code></dt>
-<dd> Optional input file for tiles, will be read as an MBTiles 1.1 tileset. See <a rel="nofollow" href="http://mbtiles.org">http://mbtiles.org</a> for more information. Overrides &#8211;extension, &#8211;bbox and &#8211;padding (this may change).</dd>
+<dd> Optional input file for tiles, will be read as an MBTiles 1.1 tileset. See <a rel="nofollow" href="http://mbtiles.org">http://mbtiles.org</a> for more information. Overrides --extension, --bbox and --padding (this may change).</dd>
 <dt><code>--to-s3</code></dt>
 <dd> Optional output bucket for tiles, will be populated with tiles in a standard Z/X/Y layout. Three required arguments: AWS access-key, secret, and bucket name.</dd>
 <dt><code>--tile-list</code></dt>
-<dd> Optional file of tile coordinates, a simple text list of Z/X/Y coordinates. Overrides &#8211;bbox and &#8211;padding.</dd>
+<dd> Optional file of tile coordinates, a simple text list of Z/X/Y coordinates. Overrides --bbox and --padding.</dd>
 <dt><code>--error-list</code></dt>
 <dd> Optional file of failed tile coordinates, a simple text list of Z/X/Y coordinates. If provided, failed tiles will be logged to this file instead of stopping tilestache-seed.</dd>
 <dt><code>--enable-retries</code></dt>

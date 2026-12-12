@@ -10,10 +10,10 @@ description: "euca-describe-vpn-connections – Show information about VPN conne
 
 <p> euca-describe-vpn-connections &#8211; Show information about VPN connections</p>
 <h2>SYNOPSIS</h2>
-<p> euca-describe-vpn-connections [&#8211;format FORMAT]</p>
+<p> euca-describe-vpn-connections [--format FORMAT]</p>
 <dl>
-<dt>[&#8211;stylesheet STYLESHEET]</dt>
-<dd> [&#8211;show-empty-fields] [-U URL] [&#8211;region USER [at] REGION] [-I KEY_ID] [-S KEY] [&#8211;security-token TOKEN] [&#8211;filter NAME=VALUE] [&#8211;debug] [&#8211;debugger] [&#8211;version] [-h] [VPNCONN [VPNCONN &#8230;]]</dd></dl>
+<dt>[--stylesheet STYLESHEET]</dt>
+<dd> [--show-empty-fields] [-U URL] [--region USER [at] REGION] [-I KEY_ID] [-S KEY] [--security-token TOKEN] [--filter NAME=VALUE] [--debug] [--debugger] [--version] [-h] [VPNCONN [VPNCONN &#8230;]]</dd></dl>
 <h2>DESCRIPTION</h2>
 <p> Show information about VPN connections</p>
 <h3>positional arguments:</h3>

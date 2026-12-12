@@ -17,21 +17,21 @@ description: "mdassembler – Compile documentation for use in monodoc browser"
 <p> The <i>.tree</i> and <i>.zip</i> files are copied into monodoc&#8217;s <i>sources</i> directory, and reside with a <i>.source</i> file which is used by <code>monodoc</code> to specify where the documentation should be displayed. The <i>.source</i> file&#8217;s <i>/monodoc/source/@basefile</i> attribute specifies the filename prefix for the documentation files. This must be the same prefix as used with the <code>--out</code> parameter. </p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><i>&#8211;ecma</i></dt>
+<dt><i>--ecma</i></dt>
 <dd> The documentation found within <i>DIRS</i> is in the Mono ECMA documentation format. See the <code>Mono ECMA Documentation Format</code> section below.</dd>
-<dt><i>&#8211;ecmaspec</i></dt>
+<dt><i>--ecmaspec</i></dt>
 <dd> The documentation found within <i>DIRS</i> is in the ECMA Specification documentation format. See the <code>Mono ECMA Specification Documentation Format</code> section below.</dd>
-<dt><i>&#8211;error</i></dt>
+<dt><i>--error</i></dt>
 <dd> The documentation found within <i>DIRS</i> is in &quot;error&quot; format. See the <code>Error Documentation Format</code> section below.</dd>
-<dt><i>&#8211;help</i></dt>
+<dt><i>--help</i></dt>
 <dd> Show program argument information.</dd>
-<dt><i>&#8211;man</i></dt>
+<dt><i>--man</i></dt>
 <dd> The documentation found within <i>DIRS</i> is in man page format. See the <code>Man Page Documentation Format</code> section below.</dd>
-<dt><i>-o, &#8211;out PREFIX</i></dt>
+<dt><i>-o, --out PREFIX</i></dt>
 <dd> Specify the output file prefix. <code>mdassembler</code> creates the files <i>PREFIX.zip</i> and <i>PREFIX.tree</i> .</dd>
-<dt><i>&#8211;simple</i></dt>
+<dt><i>--simple</i></dt>
 <dd> The documentation found within <i>DIRS</i> is in &quot;simple&quot; format. See the <code>Simple Documentation Format</code> section below.</dd>
-<dt><i>&#8211;xhtml, &#8211;hb</i></dt>
+<dt><i>--xhtml, --hb</i></dt>
 <dd> The documentation found within <i>DIRS</i> is in XHTML format. See the <code>XHTML Documentation Format</code> section below.</dd></dl>
 <h2>FORMATS</h2>
 <p> The following documentation formats are supported:</p>

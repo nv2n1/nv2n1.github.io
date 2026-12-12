@@ -26,7 +26,7 @@ bugpoint[bugpoint args]-- args-- [program args]
 </code></pre>
 <p> The &#8220;&#8211;&#8221; right after the <code>--args</code> option tells <code>bugpoint</code> to consider any options starting with <tt>&quot;-&quot;</tt> to be part of the <code>--args</code> option, not as options to <code>bugpoint</code> itself.</p>
 <dt><code>--tool-args</code> <i>tool args</i></dt>
-<dd> Pass all arguments specified after &#8211;tool-args to the LLVM tool under test (<code>llc</code>, <code>lli</code>, etc.) whenever it runs. You should use this option in the following way: </dd>
+<dd> Pass all arguments specified after --tool-args to the LLVM tool under test (<code>llc</code>, <code>lli</code>, etc.) whenever it runs. You should use this option in the following way: </dd>
 <pre><code>
 bugpoint[bugpoint args]-- tool - args-- [tool args]
 </code></pre>

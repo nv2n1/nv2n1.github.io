@@ -107,7 +107,7 @@ description: "getdefs – AutoGen Definition Extraction Tool"
 <dt><code>save-opts</code>[=<i>cfgfile</i>]</dt>
 <dd> Save the option state to <i>cfgfile</i>. The default is the <i>last</i> configuration file listed in the <code>OPTION PRESETS</code> section, below. The command will exit after updating the config file.</dd>
 <dt><code>load-opts</code>=<i>cfgfile</i>,<code> no-load-opts</code></dt>
-<dd> Load options from <i>cfgfile</i>. The <i>no-load-opts</i> form will disable the loading of earlier config/rc/ini files. <i>&#8211;no-load-opts</i> is handled early, out of order.</dd>
+<dd> Load options from <i>cfgfile</i>. The <i>no-load-opts</i> form will disable the loading of earlier config/rc/ini files. <i>--no-load-opts</i> is handled early, out of order.</dd>
 <dt><code>version</code>[={<i>v|c|n</i>}]</dt>
 <dd> Output version of program and exit. The default mode is `v&#8217;, a simple version. The `c&#8217; mode will print copyright information and `n&#8217; will print the full copyright notice.</dd></dl>
 <h2>OPTION PRESETS</h2>

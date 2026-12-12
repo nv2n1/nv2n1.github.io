@@ -88,10 +88,10 @@ description: "Pacemaker – Part of the Pacemaker cluster resource manager"
 <h2>Examples</h2>
 <p>Pretend a recurring monitor action found memcached stopped on node fred.example.com and, during recovery, that the memcached stop action failed</p>
 <dl>
-<dd># crm_simulate -LS &#8211;op-inject memcached:0_monitor_20000 [at] bart.example.com=7 &#8211;op-fail memcached:0_stop_0 [at] fred.example.com=1 &#8211;save-output /tmp/memcached-test.xml</dd></dl>
+<dd># crm_simulate -LS --op-inject memcached:0_monitor_20000 [at] bart.example.com=7 --op-fail memcached:0_stop_0 [at] fred.example.com=1 --save-output /tmp/memcached-test.xml</dd></dl>
 <p> Now see what the reaction to the stop failure would be</p>
 <dl>
-<dd># crm_simulate -S &#8211;xml-file /tmp/memcached-test.xml</dd></dl>
+<dd># crm_simulate -S --xml-file /tmp/memcached-test.xml</dd></dl>
 <h2>Author</h2>
 <p>Written by Andrew Beekhof</p>
 <h2>Reporting Bugs</h2>

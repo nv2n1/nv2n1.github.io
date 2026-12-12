@@ -36,9 +36,9 @@ description: "mtx-base – ConTeXt TDS Management Tool (aka luatools)"
 <dt><code>--find-path</code></dt>
 <dd> report path of file</dd>
 <dt><code>--make</code></dt>
-<dd> [or &#8211;ini] make luatex format</dd>
+<dd> [or --ini] make luatex format</dd>
 <dt><code>--run</code></dt>
-<dd> [or &#8211;fmt] run luatex format</dd>
+<dd> [or --fmt] run luatex format</dd>
 <dt><code>--compile</code></dt>
 <dd> assemble and compile lua inifile</dd>
 <dt><code>--verbose</code></dt>

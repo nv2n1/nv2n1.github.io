@@ -28,51 +28,51 @@ description: "sediff – SELinux policy difference tool"
 <h2>EXPRESSIONS</h2>
 <p> The user may specify an expression listing the policy elements to differentiate. If not provided, all supported policy elements sans neverallows are examined.</p>
 <dl>
-<dt>-c, &#8211;class</dt>
+<dt>-c, --class</dt>
 <dd> Find differences in permissions assigned to object classes and common permission sets.</dd>
-<dt>&#8211;level</dt>
+<dt>--level</dt>
 <dd> Find differences in categories authorized for MLS levels.</dd>
-<dt>&#8211;category</dt>
+<dt>--category</dt>
 <dd> Find differences in category definitions.</dd>
-<dt>-t, &#8211;type</dt>
+<dt>-t, --type</dt>
 <dd> Find differences in attributes associated with types.</dd>
-<dt>-a, &#8211;attribute</dt>
+<dt>-a, --attribute</dt>
 <dd> Find differences in types assigned to attributes.</dd>
-<dt>-r, &#8211;role</dt>
+<dt>-r, --role</dt>
 <dd> Find differences in types authorized for roles.</dd>
-<dt>-u, &#8211;user</dt>
+<dt>-u, --user</dt>
 <dd> Find differences in roles authorized for users.</dd>
-<dt>-b, &#8211;bool</dt>
+<dt>-b, --bool</dt>
 <dd> Find differences in the default values of booleans.</dd>
-<dt>-A, &#8211;allow</dt>
+<dt>-A, --allow</dt>
 <dd> Find differences in allow rules.</dd>
-<dt>&#8211;auditallow</dt>
+<dt>--auditallow</dt>
 <dd> Find differences in auditallow rules.</dd>
-<dt>&#8211;dontaudit</dt>
+<dt>--dontaudit</dt>
 <dd> Find differences in dontaudit rules.</dd>
-<dt>&#8211;neverallow</dt>
+<dt>--neverallow</dt>
 <dd> Find differences in neverallow rules.</dd>
-<dt>&#8211;type_trans</dt>
+<dt>--type_trans</dt>
 <dd> Find differences in type_transition rules.</dd>
-<dt>&#8211;type_member</dt>
+<dt>--type_member</dt>
 <dd> Find differences in type_member rules.</dd>
-<dt>&#8211;type_change</dt>
+<dt>--type_change</dt>
 <dd> Find differences in type_change rules.</dd>
-<dt>&#8211;role_trans</dt>
+<dt>--role_trans</dt>
 <dd> Find differences in role_transition rules. This includes differences in the default role.</dd>
-<dt>&#8211;role_allow</dt>
+<dt>--role_allow</dt>
 <dd> Find differences in role allow rules.</dd>
-<dt>&#8211;range_trans</dt>
+<dt>--range_trans</dt>
 <dd> Find differences in range_transition rules. This includes differences in the target MLS range.</dd></dl>
 <h2>OPTIONS</h2>
 <dl>
-<dt>-q, &#8211;quiet</dt>
+<dt>-q, --quiet</dt>
 <dd> If there are no differences for elements of a given kind, suppress status output for that kind of element.</dd>
-<dt>&#8211;stats</dt>
+<dt>--stats</dt>
 <dd> Print difference statistics only.</dd>
-<dt>-h, &#8211;help</dt>
+<dt>-h, --help</dt>
 <dd> Print help information and exit.</dd>
-<dt>-V, &#8211;version</dt>
+<dt>-V, --version</dt>
 <dd> Print version information and exit.</dd></dl>
 <h2>DIFFERENCES</h2>
 <p> <code>sediff</code> categorizes differences in policy elements into one of three forms.</p>

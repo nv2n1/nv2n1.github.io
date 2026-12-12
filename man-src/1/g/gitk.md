@@ -20,34 +20,34 @@ gitk[&lt;options&gt;][&lt;revision range&gt;][--][&lt;path&gt;...]
 <p> gitk generally only understands options with arguments in the <i>sticked</i> form (see <code><a href="/docs/linux/man/7-gitcli/">gitcli</a></code>(7)) due to limitations in the command-line parser.</p>
 <h3>rev-list options and arguments</h3>
 <p> This manual page describes only the most frequently used options. See <code><a href="/docs/linux/man/1-git-rev-list/">git-rev-list</a></code>(1) for a complete list. </p>
-<p> &#8211;all</p>
+<p> --all</p>
 <dl>
 <dd> Show all refs (branches, tags, etc.).</dd></dl>
-<p> &#8211;branches[=&lt;pattern&gt;], &#8211;tags[=&lt;pattern&gt;], &#8211;remotes[=&lt;pattern&gt;]</p>
+<p> --branches[=&lt;pattern&gt;], --tags[=&lt;pattern&gt;], --remotes[=&lt;pattern&gt;]</p>
 <dl>
 <dd> Pretend as if all the branches (tags, remote branches, resp.) are listed on the command line as <i>&lt;commit&gt;</i>. If <i>&lt;pattern&gt;</i> is given, limit refs to ones matching given shell glob. If pattern lacks <i>?</i>, <i>*</i>, or <i>[</i>, <i>/*</i> at the end is implied.</dd></dl>
-<p> &#8211;since=&lt;date&gt;</p>
+<p> --since=&lt;date&gt;</p>
 <dl>
 <dd> Show commits more recent than a specific date.</dd></dl>
-<p> &#8211;until=&lt;date&gt;</p>
+<p> --until=&lt;date&gt;</p>
 <dl>
 <dd> Show commits older than a specific date.</dd></dl>
-<p> &#8211;date-order</p>
+<p> --date-order</p>
 <dl>
 <dd> Sort commits by date when possible.</dd></dl>
-<p> &#8211;merge</p>
+<p> --merge</p>
 <dl>
 <dd> After an attempt to merge stops with conflicts, show the commits on the history between two branches (i.e. the HEAD and the MERGE_HEAD) that modify the conflicted files and do not exist on all the heads being merged.</dd></dl>
-<p> &#8211;left-right</p>
+<p> --left-right</p>
 <dl>
 <dd> Mark which side of a symmetric difference a commit is reachable from. Commits from the left side are prefixed with a <code>&lt;</code> symbol and those from the right with a <code>&gt;</code> symbol.</dd></dl>
-<p> &#8211;full-history</p>
+<p> --full-history</p>
 <dl>
 <dd> When filtering history with <i>&lt;path&gt;&#8230;</i>, does not prune some history. (See &quot;History simplification&quot; in <code><a href="/docs/linux/man/1-git-log/">git-log</a></code>(1) for a more detailed explanation.)</dd></dl>
-<p> &#8211;simplify-merges</p>
+<p> --simplify-merges</p>
 <dl>
 <dd> Additional option to <code>--full-history</code> to remove some needless merges from the resulting history, as there are no selected commits contributing to this merge. (See &quot;History simplification&quot; in <code><a href="/docs/linux/man/1-git-log/">git-log</a></code>(1) for a more detailed explanation.)</dd></dl>
-<p> &#8211;ancestry-path</p>
+<p> --ancestry-path</p>
 <dl>
 <dd> When given a range of commits to display (e.g. <i>commit1..commit2</i> or <i>commit2 ^commit1</i>), only display commits that exist directly on the ancestry chain between the <i>commit1</i> and <i>commit2</i>, i.e. commits that are both descendants of <i>commit1</i>, and ancestors of <i>commit2</i>. (See &quot;History simplification&quot; in <code><a href="/docs/linux/man/1-git-log/">git-log</a></code>(1) for a more detailed explanation.)</dd></dl>
 <p> -L&lt;start&gt;,&lt;end&gt;:&lt;file&gt;, -L:&lt;funcname&gt;:&lt;file&gt;</p>
@@ -71,20 +71,20 @@ gitk[&lt;options&gt;][&lt;revision range&gt;][--][&lt;path&gt;...]
 <dl>
 <dd> Limit commits to the ones touching files in the given paths. Note, to avoid ambiguity with respect to revision names use &quot;&#8211;&quot; to separate the paths from any preceding options.</dd></dl>
 <h3>gitk-specific options</h3>
-<p> &#8211;argscmd=&lt;command&gt;</p>
+<p> --argscmd=&lt;command&gt;</p>
 <dl>
 <dd> Command to be run each time gitk has to determine the revision range to show. The command is expected to print on its standard output a list of additional revisions to be shown, one per line. Use this instead of explicitly specifying a <i>&lt;revision range&gt;</i> if the set of commits to show may vary between refreshes.</dd></dl>
-<p> &#8211;select-commit=&lt;ref&gt;</p>
+<p> --select-commit=&lt;ref&gt;</p>
 <dl>
-<dd> Select the specified commit after loading the graph. Default behavior is equivalent to specifying <i>&#8211;select-commit=HEAD</i>.</dd></dl>
+<dd> Select the specified commit after loading the graph. Default behavior is equivalent to specifying <i>--select-commit=HEAD</i>.</dd></dl>
 <h2>EXAMPLES</h2>
 <p> gitk v2.6.12.. include/scsi drivers/scsi</p>
 <dl>
 <dd> Show the changes since version <i>v2.6.12</i> that changed any file in the include/scsi or drivers/scsi subdirectories</dd></dl>
-<p> gitk &#8211;since=&quot;2 weeks ago&quot; &#8212; gitk</p>
+<p> gitk --since=&quot;2 weeks ago&quot; &#8212; gitk</p>
 <dl>
 <dd> Show the changes during the last two weeks to the file <i>gitk</i>. The &quot;&#8211;&quot; is necessary to avoid confusion with the <code>branch</code> named <i>gitk</i></dd></dl>
-<p> gitk &#8211;max-count=100 &#8211;all &#8212; Makefile</p>
+<p> gitk --max-count=100 --all &#8212; Makefile</p>
 <dl>
 <dd> Show at most 100 changes made to the file <i>Makefile</i>. Instead of only looking for changes in the current branch look in all branches.</dd></dl>
 <h2>FILES</h2>

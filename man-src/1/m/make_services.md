@@ -29,9 +29,9 @@ description: "make_services – generate GNUstep services info"
 <p> Simply rebuild the cache of service information: </p>
 <p> <i>make_services</i> </p>
 <p> Check whether the file ServiceInfo.plist contains a valid service description: </p>
-<p> <i>make_services &#8211;test ServiceInfo.plist</i></p>
+<p> <i>make_services --test ServiceInfo.plist</i></p>
 <h2>NOTES</h2>
-<p> Giving both <i>&#8211;quiet</i> and <i>&#8211;verbose</i> on the command line will result in verbose output, ignoring the <i>&#8211;quiet</i> argument.</p>
+<p> Giving both <i>--quiet</i> and <i>--verbose</i> on the command line will result in verbose output, ignoring the <i>--quiet</i> argument.</p>
 <h2>SEE ALSO</h2>
 <p> <a href="/docs/linux/man/7-gnustep/">GNUstep</a>(7), <a href="/docs/linux/man/1-gopen/">gopen</a>(1)</p>
 <h2>HISTORY</h2>

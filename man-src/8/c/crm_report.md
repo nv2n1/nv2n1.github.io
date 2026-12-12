@@ -9,7 +9,7 @@ description: "crm_report – Part of the Pacemaker cluster resource manager"
 
 <p>crm_report &#8211; Part of the Pacemaker cluster resource manager</p>
 <h2>Synopsis</h2>
-<p><code>crm_report</code> <i>&#8211;from date-time </i>[<i>&#8211;to date-time</i>] [<i>additional options</i>] [<i>dest</i>]</p>
+<p><code>crm_report</code> <i>--from date-time </i>[<i>--to date-time</i>] [<i>additional options</i>] [<i>dest</i>]</p>
 <h2>Description</h2>
 <p>crm_report &#8211; Create a tarball containing everything needed when reporting cluster problems</p>
 <h2>Options</h2>

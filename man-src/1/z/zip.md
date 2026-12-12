@@ -10,7 +10,7 @@ description: "zip – package and compress (archive) files"
 
 <p> zip &#8211; package and compress (archive) files </p>
 <h2>SYNOPSIS</h2>
-<p> <code>zip</code> [-<code>aABcdDeEfFghjklLmoqrRSTuvVwXyz!@$</code>] [&#8211;longoption &#8230;] [-<code>b</code> path] [-<code>n</code> suffixes] [-<code>t</code> date] [-<code>tt</code> date] [<i>zipfile</i> [<i>file</i> &#8230;]] [<code>-xi</code> list] </p>
+<p> <code>zip</code> [-<code>aABcdDeEfFghjklLmoqrRSTuvVwXyz!@$</code>] [--longoption &#8230;] [-<code>b</code> path] [-<code>n</code> suffixes] [-<code>t</code> date] [-<code>tt</code> date] [<i>zipfile</i> [<i>file</i> &#8230;]] [<code>-xi</code> list] </p>
 <p> <code>zipcloak</code> (see separate man page) </p>
 <p> <code>zipnote</code> (see separate man page) </p>
 <p> <code>zipsplit</code> (see separate man page) </p>
@@ -102,7 +102,7 @@ description: "zip – package and compress (archive) files"
 <p> Use <code>-s</code> to set the split size and create a split archive. The size is given as a number followed optionally by one of k (kB), m (MB), g (GB), or t (TB) (the default is m). The <code>-sp</code> option can be used to pause <i>zip</i> between splits to allow changing removable media, for example, but read the descriptions and warnings for both <code>-s</code> and <code>-sp</code> below. </p>
 <p> Though <i>zip</i> does not update split archives, <i>zip</i> provides the new option <code>-O</code> (<code>--output-file</code> or <code>--out</code>) to allow split archives to be updated and saved in a new archive. For example,</p>
 <dl>
-<dd> zip inarchive.zip foo.c bar.c &#8211;out outarchive.zip</dd></dl>
+<dd> zip inarchive.zip foo.c bar.c --out outarchive.zip</dd></dl>
 <p> reads archive <code>inarchive.zip</code>, even if split, adds the files <code>foo.c</code> and <code>bar.c</code>, and writes the resulting archive to <code>outarchive.zip</code>. If <code>inarchive.zip</code> is split then <code>outarchive.zip</code> defaults to the same split size. Be aware that if <code>outarchive.zip</code> and any split files that are created with it already exist, these are always overwritten as needed without warning. This may be changed in the future. </p>
 <p> <code>Unicode.</code> Though the zip standard requires storing paths in an archive using a specific character set, in practice zips have stored paths in archives in whatever the local character set is. This creates problems when an archive is created or updated on a system using one character set and then extracted on another system using a different character set. When compiled with Unicode support enabled on platforms that support wide characters, <i>zip</i> now stores, in addition to the standard local path for backward compatibility, the UTF-8 translation of the path. This provides a common universal character set for storing paths that allows these paths to be fully extracted on other systems that support Unicode and to match as close as possible on systems that don&#8217;t. </p>
 <p> On Win32 systems where paths are internally stored as Unicode but represented in the local character set, it&#8217;s possible that some paths will be skipped during a local character set directory scan. <i>zip</i> with Unicode support now can read and store these paths. Note that Win 9x systems and FAT file systems don&#8217;t fully support Unicode. </p>
@@ -126,13 +126,13 @@ description: "zip – package and compress (archive) files"
 <p> all work. The <code>-x</code> and <code>-i</code> options accept lists of values and use a slightly different format described below. See the <code>-x</code> and <code>-i</code> options. </p>
 <p> Long options take the form</p>
 <dl>
-<dd> &#8211;longoption[-][=value][ value]</dd></dl>
+<dd> --longoption[-][=value][ value]</dd></dl>
 <p> where the option starts with &#8211;, has a multicharacter name, can include a trailing dash to negate the option (if the option supports it), and can have a value (option argument) specified by preceding it with = (no spaces). Values can also follow the argument. So</p>
 <dl>
-<dd> &#8211;before-date=mmddyyyy</dd></dl>
+<dd> --before-date=mmddyyyy</dd></dl>
 <p> and</p>
 <dl>
-<dd> &#8211;before-date mmddyyyy</dd></dl>
+<dd> --before-date mmddyyyy</dd></dl>
 <p> both work. </p>
 <p> Long option names can be shortened to the shortest unique abbreviation. See the option descriptions below for which support long options. To avoid confusion, avoid abbreviating a negatable option with an embedded dash (&quot;-&quot;) at the dash if you plan to negate it (the parser would consider a trailing dash, such as for the option <code>--some-option</code> using <code>--some-</code> as the option, as part of the name rather than a negating dash). This may be changed to force the last dash in <code>--some-</code> to be negating in the future.</p>
 <h2>OPTIONS</h2>
@@ -255,7 +255,7 @@ description: "zip – package and compress (archive) files"
 <dd> from the <i>bar</i> directory, then the command</dd>
 <dl>
 <dl>
-<dd> zip -r foofull . -DF &#8211;out foonew</dd></dl>
+<dd> zip -r foofull . -DF --out foonew</dd></dl>
 </dl>
 <dd> also from the <i>bar</i> directory creates the archive <i>foonew</i> with just the files not in <i>foofull</i> and the files where the size or file time of the files do not match those in <i>foofull</i>. </dd>
 <p> Note that the timezone environment variable TZ should be set according to the local timezone in order for this option to work correctly. A change in timezone since the original archive was created could result in no times matching and all files being included. </p>
@@ -289,12 +289,12 @@ description: "zip – package and compress (archive) files"
 <dd> The format of the fix commands have changed. For example, to fix the damaged archive <i>foo.zip</i>,</dd>
 <dl>
 <dl>
-<dd> zip -F foo &#8211;out foofix</dd></dl>
+<dd> zip -F foo --out foofix</dd></dl>
 </dl>
 <dd> tries to read the entries normally, copying good entries to the new archive <i>foofix.zip</i>. If this doesn&#8217;t work, as when the archive is truncated, or if some entries you know are in the archive are missed, then try</dd>
 <dl>
 <dl>
-<dd> zip -FF foo &#8211;out foofixfix</dd></dl>
+<dd> zip -FF foo --out foofixfix</dd></dl>
 </dl>
 <dd> and compare the resulting archive to the archive created by <code>-F</code>. The <code>-FF</code> option may create an inconsistent archive. Depending on what is damaged, you can then use the <code>-F</code> option to fix that archive.</dd>
 <dd> A split archive with missing split files can be fixed using <code>-F</code> if you have the last split of the archive (the <code>.zip</code> file). If this file is missing, you must use <code>-FF</code> to fix the archive, which will prompt you for the splits you have.</dd>
@@ -359,7 +359,7 @@ description: "zip – package and compress (archive) files"
 <dd> The long option form of the first example is</dd>
 <dl>
 <dl>
-<dd> zip -r foo . &#8211;include \*.c</dd></dl>
+<dd> zip -r foo . --include \*.c</dd></dl>
 </dl>
 <dd> and does the same thing as the short option form.</dd>
 <dd> Though the command syntax used to require <code>-i</code> at the end of the command line, this version actually allows <code>-i</code> (or <code>--include</code>) anywhere. The list of files terminates at the next argument starting with <code>--</code>, the end of the command line, or the list terminator <code>@</code> (an argument that is just @). So the above can be given as</dd>
@@ -375,7 +375,7 @@ description: "zip – package and compress (archive) files"
 <dd> (no space between option and value) or</dd>
 <dl>
 <dl>
-<dd> zip &#8211;include=\*.c -r foo .</dd></dl>
+<dd> zip --include=\*.c -r foo .</dd></dl>
 </dl>
 <dd> as additional examples. The single value forms are not recommended because they can be confusing and, in particular, the <code>-ifile</code> format can cause problems if the first letter of <code>file</code> combines with <code>i</code> to form a two-letter option starting with <code>i</code>. Use <code>-sc</code> to see how your command line will be parsed.</dd>
 <dd> Also possible:</dd>
@@ -466,12 +466,12 @@ description: "zip – package and compress (archive) files"
 <p> Another use is converting <i>zip</i> files from one split size to another. For instance, to convert an archive with 700 MB CD splits to one with 2 GB DVD splits, can use:</p>
 <dl>
 <dl>
-<dd> zip -s 2g cd-split.zip &#8211;out dvd-split.zip</dd></dl>
+<dd> zip -s 2g cd-split.zip --out dvd-split.zip</dd></dl>
 </dl>
 <dd> which uses copy mode. See <code>-U</code> below. Also:</dd>
 <dl>
 <dl>
-<dd> zip -s 0 split.zip &#8211;out unsplit.zip</dd></dl>
+<dd> zip -s 0 split.zip --out unsplit.zip</dd></dl>
 </dl>
 <dd> will convert a split archive to a single-file archive. </dd>
 <p> Copy mode will convert stream entries (using data descriptors and which should be compatible with most unzips) to normal entries (which should be compatible with all unzips), except if standard encryption was used. For archives with encrypted entries, <i>zipcloak</i> will decrypt the entries and convert them to normal entries.</p>
@@ -555,7 +555,7 @@ description: "zip – package and compress (archive) files"
 <p> Split archives cannot be updated, but see the <code>-O</code> (<code>--out</code>) option for how a split archive can be updated as it is copied to a new archive. A split archive can also be converted into a single-file archive using a split size of 0 or negating the <code>-s</code> option:</p>
 <dl>
 <dl>
-<dd> zip -s 0 split.zip &#8211;out single.zip</dd></dl>
+<dd> zip -s 0 split.zip --out single.zip</dd></dl>
 </dl>
 <dd> Also see <code>-U</code> (<code>--copy</code>) for more on using copy mode.</dd>
 <dt><code>-sb</code></dt>
@@ -629,13 +629,13 @@ description: "zip – package and compress (archive) files"
 <dd> Copy entries from one archive to another. Requires the <code>--out</code> option to specify a different output file than the input archive. Copy mode is the reverse of <code>-d</code> delete. When delete is being used with <code>--out</code>, the selected entries are deleted from the archive and all other entries are copied to the new archive, while copy mode selects the files to include in the new archive. Unlike <code>-u</code> update, input patterns on the command line are matched against archive entries only and not the file system files. For instance,</dd>
 <dl>
 <dl>
-<dd> zip inarchive &quot;*.c&quot; &#8211;copy &#8211;out outarchive</dd></dl>
+<dd> zip inarchive &quot;*.c&quot; --copy --out outarchive</dd></dl>
 </dl>
 <dd> copies entries with names ending in <code>.c</code> from <code>inarchive</code> to <code>outarchive</code>. The wildcard must be escaped on some systems to prevent the shell from substituting names of files from the file system which may have no relevance to the entries in the archive. </dd>
 <p> If no input files appear on the command line and <code>--out</code> is used, copy mode is assumed:</p>
 <dl>
 <dl>
-<dd> zip inarchive &#8211;out outarchive</dd></dl>
+<dd> zip inarchive --out outarchive</dd></dl>
 </dl>
 <dd> This is useful for changing split size for instance. Encrypting and decrypting entries is not yet supported using copy mode. Use <i>zipcloak</i> for that.</dd>
 <dt><code>-UN&nbsp;</code>v</dt>
@@ -721,12 +721,12 @@ description: "zip – package and compress (archive) files"
 <dd> The long option forms of the above are</dd>
 <dl>
 <dl>
-<dd> zip -r foo foo &#8211;exclude \*.o</dd></dl>
+<dd> zip -r foo foo --exclude \*.o</dd></dl>
 </dl>
 <dd> and</dd>
 <dl>
 <dl>
-<dd> zip -r foo foo &#8211;exclude @exclude.lst</dd></dl>
+<dd> zip -r foo foo --exclude @exclude.lst</dd></dl>
 </dl>
 <dd> Multiple patterns can be specified, as in:</dd>
 <dl>
@@ -816,7 +816,7 @@ description: "zip – package and compress (archive) files"
 <p> The <code>-sp</code> option can be used to pause <i>zip</i> between splits to allow changing removable media, for example, but read the descriptions and warnings for both <code>-s</code> and <code>-sp</code> below. </p>
 <p> Though <i>zip</i> does not update split archives, <i>zip</i> provides the new option <code>-O</code> (<code>--output-file</code>) to allow split archives to be updated and saved in a new archive. For example,</p>
 <dl>
-<dd> zip inarchive.zip foo.c bar.c &#8211;out outarchive.zip</dd></dl>
+<dd> zip inarchive.zip foo.c bar.c --out outarchive.zip</dd></dl>
 <p> reads archive <code>inarchive.zip</code>, even if split, adds the files <code>foo.c</code> and <code>bar.c</code>, and writes the resulting archive to <code>outarchive.zip</code>. If <code>inarchive.zip</code> is split then <code>outarchive.zip</code> defaults to the same split size. Be aware that <code>outarchive.zip</code> and any split files that are created with it are always overwritten without warning. This may be changed in the future. </p>
 <h2>PATTERN MATCHING</h2>
 <p> This section applies only to Unix. Watch this space for details on MSDOS and VMS operation. However, the special wildcard characters <code>*</code> and <code>[]</code> below apply to at least MSDOS also. </p>

@@ -10,14 +10,14 @@ description: "git-effort – Show effort statistics on file(s)"
 
 <p> <code>git-effort</code> &#8211; Show effort statistics on file(s)</p>
 <h2>SYNOPSIS</h2>
-<p> <code>git-effort</code> [&#8211;above &lt;value&gt;] [&lt;path&gt;&#8230;] [&#8211; [&lt;log options&gt;&#8230;]]</p>
+<p> <code>git-effort</code> [--above &lt;value&gt;] [&lt;path&gt;&#8230;] [&#8211; [&lt;log options&gt;&#8230;]]</p>
 <h2>DESCRIPTION</h2>
 <p> Shows effort statistics about files in the repository. </p>
 <p> Display includes:<br/>
  &#8211; Commits: number of commits per file &#8211; highlighting files with most activity.<br/>
  &#8211; Active days: total number of days which contributed modifications to this file.</p>
 <h2>OPTIONS</h2>
-<p> &#8211;above &lt;value&gt; </p>
+<p> --above &lt;value&gt; </p>
 <p> Ignore files with commits &lt;= a value. </p>
 <p> &lt;path&gt;&#8230; </p>
 <p> Only count commits that touches the given paths. </p>

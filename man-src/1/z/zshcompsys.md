@@ -1584,15 +1584,15 @@ _arguments \<br/>
     a &#8211; b \<br/>
   + &#8216;(operation)&#8217; \ </dd>
 <p>{<br/>
-    -c, &#8211;compress<br/>
+    -c, --compress<br/>
 }<br/>
 &#8216;[compress]&#8217; \ </p>
 <p>{<br/>
-    -d, &#8211;decompress<br/>
+    -d, --decompress<br/>
 }<br/>
 &#8216;[decompress]&#8217; \ </p>
 <p>{<br/>
-    -l, &#8211;list<br/>
+    -l, --list<br/>
 }<br/>
 &#8216;[list]&#8217;
 </dl>

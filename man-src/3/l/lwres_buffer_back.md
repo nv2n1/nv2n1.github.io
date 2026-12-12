@@ -37,7 +37,7 @@ description: "lwres_buffer_init, lwres_buffer_invalidate, lwres_buffer_add, lwre
 <p> The <i>active region</i> is an (optional) subregion of the remaining region. It extends from the current offset to an offset in the remaining region. Initially, the active region is empty. If the current offset advances beyond the chosen offset, the active region will also be empty. </p>
 <dl>
 <dd>
-/ &#8212; &#8212; &#8212; &#8212; &#8212; &#8211;entire length&#8211; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; -\ / &#8212; &#8212; -used region&#8211; &#8212; -\/ &#8211;available&#8211;\ + &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8211;+ | consumed | remaining | |<br/>
+/ &#8212; &#8212; &#8212; &#8212; &#8212; --entire length&#8211; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; -\ / &#8212; &#8212; -used region&#8211; &#8212; -\/ --available&#8211;\ + &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8211;+ | consumed | remaining | |<br/>
     +&#8211; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8211;+a b c d e
 </dd></dl>
 <dl>

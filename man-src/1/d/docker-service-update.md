@@ -59,7 +59,7 @@ description: "docker-service-update – Update a service"
 <p> <code>--limit-pids</code>=0 <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>Limit maximum number of processes (default 0 = unlimited)</p>
 <p> <code>--log-driver</code>=&quot;&quot; <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>Logging driver for service</p>
 <p> <code>--log-opt</code>= <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>Logging driver options</p>
-<p> <code>--max-concurrent</code>= <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>Number of job tasks to run concurrently (default equal to &#8211;replicas)</p>
+<p> <code>--max-concurrent</code>= <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>Number of job tasks to run concurrently (default equal to --replicas)</p>
 <p> <code>--mount-add</code>= <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>Add or update a mount on a service</p>
 <p> <code>--mount-rm</code>= <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>Remove a mount by its target path</p>
 <p> <code>--network-add</code>= <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>Add a network</p>

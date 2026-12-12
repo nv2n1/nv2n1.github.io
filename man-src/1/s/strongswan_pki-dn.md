@@ -7,7 +7,7 @@ url: "/docs/linux/man/1-strongswan_pki-dn/"
 description: "pki –dn – Extract the subject DN of an X.509 certificate"
 ---
 
-<p>pki &#8211;dn &#8211; Extract the subject DN of an X.509 certificate</p>
+<p>pki --dn &#8211; Extract the subject DN of an X.509 certificate</p>
 <h2>Synopsis</h2>
 <p>[ <code>--in </code><i>file</i> ] [ <code>--format </code><i>format</i> ] [ <code>--debug </code><i>level</i> ] <code>--options~</code><i>file</i> <code>-h</code> | <code>--help</code></p>
 <h2>Description</h2>

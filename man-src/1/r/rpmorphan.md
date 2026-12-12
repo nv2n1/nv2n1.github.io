@@ -96,21 +96,21 @@ description: "rpmorphan – find orphaned packages"
 <dt><code>-curses</code></dt>
 <dd> display a curses graphical interface which allow to show informations, remove packages (an internal help is provided). The Curses::UI perl module is necessary to run the gui.</dd>
 <dt><code>-exclude</code></dt>
-<dd> this option will specify the packages to exclude from the output. Can be used as &#8216;&#8211;exclude pac1 &#8211;exclude pac2&#8217; or &#8216;&#8211;exclude &#8220;pac1, pac2&#8221;&#8217;</dd>
+<dd> this option will specify the packages to exclude from the output. Can be used as &#8216;--exclude pac1 --exclude pac2&#8217; or &#8216;--exclude &#8220;pac1, pac2&#8221;&#8217;</dd>
 <dt><code>-install-time</code></dt>
 <dd> install-time is a filter on the period from the package installation date to now (in days). if set positive, it only allow packages installed before x days. if set negative, it only allow packages installed since x days.</dd>
 <dt><code>-access-time</code></dt>
 <dd> access-time is designed to filter packages which have not been used since x days. </dd>
 <p> be careful : this option will slow the program</p>
 <dt><code>-fullalgo</code></dt>
-<dd> for a small list of packages, rpmorphan use a different quicker methode : rpm -e &#8211;test </dd>
+<dd> for a small list of packages, rpmorphan use a different quicker methode : rpm -e --test </dd>
 <p> this option can be used to force the use of the full algo</p>
 <dt><code>-suggests</code></dt>
 <dd> some rpm version offers a meta-data dependency call suggests : it is for usefull but not necessary packages. if this option is set, the suggested packages are used in rpmorphan as required packages. The default value for this option is unset.</dd>
 <dt><code>-arch</code></dt>
 <dd> by default, rpmorphan works on package name. this option will rpmorphan work on full package name : name-version-release.arch. This may be usefull if you have several version or several archictectures installed.</dd>
 <dt><code>-package</code></dt>
-<dd> search if the given package(s) is(are) orphaned. Can be used as &#8216;&#8211;package pac1 &#8211;package pac2&#8217; or &#8216;&#8211;package &#8220;pac1, pac2&#8221;&#8217;</dd>
+<dd> search if the given package(s) is(are) orphaned. Can be used as &#8216;--package pac1 --package pac2&#8217; or &#8216;--package &#8220;pac1, pac2&#8221;&#8217;</dd>
 <dt><code>-all</code></dt>
 <dd> apply on all installed packages. The output should be interpreted. For example lilo or grub are orphaned packages, but are necessary to boot &#8230; </dd>
 <p> the &#8220;-install-time&#8221; and &#8220;-access-time&#8221; options may be useful to filter the list</p>
@@ -146,10 +146,10 @@ description: "rpmorphan – find orphaned packages"
 <dd> empty the permanent list of excluded packages and exit.</dd>
 <dt><code>-add-keep</code></dt>
 <dd> add package(s) to the permanent list of excluded packages and exit. </dd>
-<p> Can be used as &#8216;&#8211;add-keep pac1 &#8211;add-keep pac2&#8217; or &#8216;&#8211;add-keep &#8220;pac1, pac2&#8221;&#8217;</p>
+<p> Can be used as &#8216;--add-keep pac1 --add-keep pac2&#8217; or &#8216;--add-keep &#8220;pac1, pac2&#8221;&#8217;</p>
 <dt><code>-del-keep</code></dt>
 <dd> remove package(s) from the permanent list of excluded packages and exit. </dd>
-<p> Can be used as &#8216;&#8211;add-keep pac1 &#8211;add-keep pac2&#8217; or &#8216;&#8211;add-keep &#8220;pac1, pac2&#8221;&#8217;</dl>
+<p> Can be used as &#8216;--add-keep pac1 --add-keep pac2&#8217; or &#8216;--add-keep &#8220;pac1, pac2&#8221;&#8217;</dl>
 <h2>USAGE</h2>
 <p> rpmorphan can be useful after a distribution upgrade, to remove packages forgotten by the upgrade tool. It is interesting to use the options &quot;-all -install-time +xx&#8217;. </p>
 <p> If you want to remove some recent tested packages, my advice is &quot;-all -install-time -xx&#8217;. </p>
@@ -179,13 +179,13 @@ description: "rpmorphan – find orphaned packages"
 <dt>display orphaned libraries</dt>
 <dd> rpmorphan</dd>
 <dt>display all orphaned packages in a curses interface</dt>
-<dd> rpmorphan &#8211;all &#8211;curses</dd>
+<dd> rpmorphan --all --curses</dd>
 <dt>display orphaned packages, not used since one year</dt>
-<dd> rpmorphan &#8211;all -access-time +365</dd>
+<dd> rpmorphan --all -access-time +365</dd>
 <dt>display all orphaned packages, installed in the last 10 days</dt>
-<dd> rpmorphan &#8211;all -install-time -10</dd>
+<dd> rpmorphan --all -install-time -10</dd>
 <dt>display all orphaned packages, installed one month ago (or more)</dt>
-<dd> rpmorphan &#8211;all -install-time +30</dd></dl>
+<dd> rpmorphan --all -install-time +30</dd></dl>
 <h2>BUGS AND LIMITATIONS</h2>
 <p> Virtuals packages are not well (for now) taken in account. Let&#8217;s see an example : lilo and grub provide &#8216;bootloader&#8217; virtual, which is necessary for system boot. if the 2 are installed, they will be shown all 2 as orphans (but you can not remove the 2). If you remove one of them, the other is now longer shown as orphan. </p>
 <p> the software can only work with one version of each software : we only treat the first version seen</p>
@@ -196,8 +196,8 @@ description: "rpmorphan – find orphaned packages"
 <h2>NOTES</h2>
 <p> this program can be used as &#8220;normal&#8221; user to show orphans, but you need to run it as supersuser (root) to remove packages or apply changes in the permanent exclude list </p>
 <p> access-time and install-time options are &#8220;new&#8221; features, not available in deborphan tool </p>
-<p> For Fedora users : Yum offers a program called &#8216;package-cleanup&#8217; which, called with the &#8216;&#8211;leaves&#8217; option, can show quickly a list of unused library packages. </p>
-<p> For Mandriva users : the &#8216;urpme &#8211;auto-orphans&#8217; command show quickly a a list of unused library packages.</p>
+<p> For Fedora users : Yum offers a program called &#8216;package-cleanup&#8217; which, called with the &#8216;--leaves&#8217; option, can show quickly a list of unused library packages. </p>
+<p> For Mandriva users : the &#8216;urpme --auto-orphans&#8217; command show quickly a a list of unused library packages.</p>
 <h2>ENVIRONMENT</h2>
 <dl>
 <dt>RPMORPHAN_METHOD</dt>

@@ -9,12 +9,12 @@ description: "gimp – an image manipulation and paint program."
 
 <p>gimp &#8211; an image manipulation and paint program. </p>
 <h2>Synopsis</h2>
-<p><code>gimp</code> [-h] [&#8211;help] [&#8211;help-all] [&#8211;help-gtk] [-v] [&#8211;version] [&#8211;license] [&#8211;verbose] [-n] [&#8211;new-instance] [-a] [&#8211;as-new] [-i] [&#8211;no-interface] [-d] [&#8211;no-data] [-f] [&#8211;no-fonts] [-s] [&#8211;no-splash] [&#8211;no-shm] [&#8211;no-cpu-accel] [&#8211;display <i>display</i>] [&#8211;session <i>&lt;name&gt;</i>] [-g] [&#8211;gimprc <i>&lt;gimprc&gt;</i>] [&#8211;system-gimprc <i>&lt;gimprc&gt;</i>] [&#8211;dump-gimprc] [&#8211;console-messages] [&#8211;debug-handlers] [&#8211;stack-trace-mode <i>&lt;mode&gt;</i>] [&#8211;pdb-compat-mode <i>&lt;mode&gt;</i>] [&#8211;batch-interpreter <i>&lt;procedure&gt;</i>] [-b] [&#8211;batch <i>&lt;command&gt;</i>] [<i>filename</i>] &#8230; </p>
+<p><code>gimp</code> [-h] [--help] [--help-all] [--help-gtk] [-v] [--version] [--license] [--verbose] [-n] [--new-instance] [-a] [--as-new] [-i] [--no-interface] [-d] [--no-data] [-f] [--no-fonts] [-s] [--no-splash] [--no-shm] [--no-cpu-accel] [--display <i>display</i>] [--session <i>&lt;name&gt;</i>] [-g] [--gimprc <i>&lt;gimprc&gt;</i>] [--system-gimprc <i>&lt;gimprc&gt;</i>] [--dump-gimprc] [--console-messages] [--debug-handlers] [--stack-trace-mode <i>&lt;mode&gt;</i>] [--pdb-compat-mode <i>&lt;mode&gt;</i>] [--batch-interpreter <i>&lt;procedure&gt;</i>] [-b] [--batch <i>&lt;command&gt;</i>] [<i>filename</i>] &#8230; </p>
 <h2>Description</h2>
 <p>GIMP is the <i>GNU Image Manipulation Program</i>. It is used to edit and manipulate images. It can load and save a variety of image formats and can be used to convert between formats. </p>
 <p> GIMP can also be used as a paint program. It features a set of drawing and painting tools such as airbrush, clone, pencil, and paint brush. Painting and drawing tools can be applied to an image with a variety of paint modes. It also offers an extensive array of selection tools like rectangle, ellipse, fuzzy select, bezier select, intelligent scissors, and select by color. </p>
 <p> GIMP offers a variety of plug-ins that perform a variety of image manipulations. Examples include bumpmap, edge detect, gaussian blur, and many others. In addition, GIMP has several scripting extension which allow for advanced non-interactive processing and creation of images. </p>
-<p> GIMP ships with a second binary called <i>gimp-console</i>. This binary is a console-only version and behaves as if <i>gimp</i> was called with the &#8211;no-interface command-line option. </p>
+<p> GIMP ships with a second binary called <i>gimp-console</i>. This binary is a console-only version and behaves as if <i>gimp</i> was called with the --no-interface command-line option. </p>
 <p> On platforms with the D-Bus message bus system, GIMP will by default check if an instance is already running in this user session. If it detects that, it will pass all filenames given on the command-line to the already running GIMP instance and quit. </p>
 <h2>Options</h2>
 <p>GIMP accepts the following options:</p>
@@ -28,7 +28,7 @@ description: "gimp – an image manipulation and paint program."
 <dt><code>--help-gegl</code></dt>
 <dd>Show GEGL command-line options.</dd>
 <dt><code>-v, --version</code></dt>
-<dd>Output version information and exit. When combined with the &#8211;verbose option, version information about libraries used by GIMP is shown as well.</dd>
+<dd>Output version information and exit. When combined with the --verbose option, version information about libraries used by GIMP is shown as well.</dd>
 <dt><code>--license</code></dt>
 <dd>Output license information and exit.</dd>
 <dt><code>--verbose</code></dt>

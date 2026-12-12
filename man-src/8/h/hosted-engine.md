@@ -9,7 +9,7 @@ description: "hosted-engine – Tools for handling hosted engine"
 
 <p>hosted-engine &#8211; Tools for handling hosted engine</p>
 <h2>Synopsis</h2>
-<p><code>hosted-engine</code> [&#8211;help] &lt;command&gt; [&lt;command-args&gt;] </p>
+<p><code>hosted-engine</code> [--help] &lt;command&gt; [&lt;command-args&gt;] </p>
 <h2>Description</h2>
 <p>The <code>hosted-engine</code> command deploys a virtual machine that you can install oVirt Open Virtualization Manager on to. The Manager installation on your hosted-engine virtual machine can manage the host it is running on. The hosted-engine command can also be used to start, stop and access the hosted-engine virtual machine. </p>
 <h2>Options</h2>
@@ -20,7 +20,7 @@ description: "hosted-engine – Tools for handling hosted engine"
 <dt><code>--deploy [options]</code></dt>
 <dd>Run the ovirt-hosted-engine-setup command to deploy the hosted-engine virtual machine.</dd>
 <dt><code>--vm-start [--vm-conf=&lt;file&gt;]</code></dt>
-<dd>Start VM on this host. &#8211;vm-conf=&lt;file&gt; can be optionally used to load an alternative vm.conf file as a recovery action.</dd>
+<dd>Start VM on this host. --vm-conf=&lt;file&gt; can be optionally used to load an alternative vm.conf file as a recovery action.</dd>
 <dt><code>--vm-start-paused</code></dt>
 <dd>Start VM on this host with qemu paused.</dd>
 <dt><code>--vm-shutdown</code></dt>
@@ -28,7 +28,7 @@ description: "hosted-engine – Tools for handling hosted engine"
 <dt><code>--vm-poweroff</code></dt>
 <dd>Forcefully poweroff the VM on this host.</dd>
 <dt><code>--vm-status [--json]</code></dt>
-<dd>Show the VM status, in machine-readable format if &#8211;json is given.</dd>
+<dd>Show the VM status, in machine-readable format if --json is given.</dd>
 <dt><code>--add-console-password [--password=&lt;password&gt;]</code></dt>
 <dd>Create a temporary password for VNC/SPICE connections to the hosted-engine virtual machine.</dd>
 <dt><code>--console</code></dt>
@@ -56,7 +56,7 @@ description: "hosted-engine – Tools for handling hosted engine"
 <dt><code>--rollback-upgrade</code></dt>
 <dd>Rollback using a backup saved in a previous upgrade attempt. </dd>
 <dt>For additional information about a specific command try:</dt>
-<dd>hosted-engine &lt;command&gt; &#8211;help </dd>
+<dd>hosted-engine &lt;command&gt; --help </dd>
 </dl>
 <h2>See Also</h2>
 <p><code><a href="/docs/linux/man/8-ovirt-hosted-engine-setup/">ovirt-hosted-engine-setup</a></code>(8) </p>

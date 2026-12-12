@@ -52,7 +52,7 @@ description: "FvwmTabs – a generic tabbing module for the fvwm window manager.
 <dt>*FvwmTabs: menuFont <i>font</i></dt>
 <dd>The font to use on the menus. The default font is <i>Helvetica -12</i>.</dd>
 <dt>*FvwmTabs: fontSelector <i>fontProgram</i></dt>
-<dd>The external font chooser program to launch when dynamically changing fonts. The default <i>fontProgram</i> is <i>gfontsel &#8211;print -f &#8220;%f&#8221;</i>. Anti-gnome users might try <i>xfontsel -print -pattern &#8220;%f&#8221;</i>. If set to <i>none</i>, no font menu options will appear.</dd>
+<dd>The external font chooser program to launch when dynamically changing fonts. The default <i>fontProgram</i> is <i>gfontsel --print -f &#8220;%f&#8221;</i>. Anti-gnome users might try <i>xfontsel -print -pattern &#8220;%f&#8221;</i>. If set to <i>none</i>, no font menu options will appear.</dd>
 <dt>*FvwmTabs: autoSwallowClass <i>className</i> [<i>tabManagerId</i>], &#8230;</dt>
 <dt>*FvwmTabs: autoSwallowResource <i>resourceName</i> [<i>tabManagerId</i>], &#8230;</dt>
 <dt>*FvwmTabs: autoSwallowName <i>name</i> [<i>tabManagerId</i>], &#8230;</dt>
@@ -101,8 +101,8 @@ description: "FvwmTabs – a generic tabbing module for the fvwm window manager.
 <p>A number of fvwm functions are available once the <code>FvwmTabs</code> module is started.</p>
 <dl>
 <dt>NewTabber</dt>
-<dd>Create a new tabber. Optional argument is tabber name. No whitespace is allowed in the tabber name. Can also prefix &#8211;geometry argument. </dd>
-<p> Example: NewTabber &#8211;geometry=+200+400 scottie</p>
+<dd>Create a new tabber. Optional argument is tabber name. No whitespace is allowed in the tabber name. Can also prefix --geometry argument. </dd>
+<p> Example: NewTabber --geometry=+200+400 scottie</p>
 <dt>Tabize</dt>
 <dd>Add a window (as a tab) to a tabber.</dd>
 <dt>NextTab</dt>

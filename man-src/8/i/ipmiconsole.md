@@ -113,7 +113,7 @@ description: "ipmiconsole – IPMI console utility"
 <h2>Ipmiconsole Troubleshooting</h2>
 <p>The following are common issues for error messages in <code>ipmiconsole.</code> </p>
 <p> &quot;SOL unavailable&quot; &#8211; SOL is not configured for use on the remote BMC. It may be not configured in general or for the specific user specified. Authenticating with a different user may be sufficient, however the IPMI protocol does not reveal detail on what is not configured on the remote BMC. </p>
-<p> &quot;SOL in use&quot; &#8211; SOL is already in use on the remote BMC. If you do not specify the <i>&#8211;dont-steal</i> option, <code>ipmiconsole</code> will attempt to steal the SOL session away from the other session. Not all BMCs support the ability to steal away a SOL session. </p>
+<p> &quot;SOL in use&quot; &#8211; SOL is already in use on the remote BMC. If you do not specify the <i>--dont-steal</i> option, <code>ipmiconsole</code> will attempt to steal the SOL session away from the other session. Not all BMCs support the ability to steal away a SOL session. </p>
 <p> &quot;SOL session stolen&quot; &#8211; Your SOL session has been stolen by another session. You may wish to try and steal the session back by reconnecting. </p>
 <p> &quot;SOL requires encryption&quot; &#8211; SOL requires a cipher suite id that includes encryption. Please try to use cipher suite id 3, 8, or 12. It may also be possible the encryption requirements are not configured correctly on the remote BMC. </p>
 <p> &quot;SOL requires no encryption&quot; &#8211; SOL requires a cipher suite id that does not use encryption. Please try to use cipher suite id 0, 1, 2, 6, 7, or 11. It may also be possible the encryption requirements are not configured correctly on the remote BMC. </p>

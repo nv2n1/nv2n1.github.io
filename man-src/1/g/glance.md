@@ -15,19 +15,19 @@ description: "glance – Client for OpenStack Images API"
 <p> <code>glance help</code> &lt;command&gt;</p>
 <h2>DESCRIPTION</h2>
 <p> The <code>glance</code> command line utility interacts with OpenStack Images Service (Glance). </p>
-<p> In order to use the CLI, you must provide your OpenStack username, password, project (historically called tenant), and auth endpoint. You can use configuration options <i>&#8211;os-username</i>, <i>&#8211;os-password</i>, <i>&#8211;os-tenant-id</i>, and <i>&#8211;os-auth-url</i> or set corresponding environment variables: </p>
+<p> In order to use the CLI, you must provide your OpenStack username, password, project (historically called tenant), and auth endpoint. You can use configuration options <i>--os-username</i>, <i>--os-password</i>, <i>--os-tenant-id</i>, and <i>--os-auth-url</i> or set corresponding environment variables: </p>
 <pre>
 export OS_USERNAME=user
 export OS_PASSWORD=pass
 export OS_TENANT_ID=b363706f891f48019483f8bd6503c54b
 export OS_AUTH_URL=<a rel="nofollow" href="http://auth.example.com:5000/v2.0">http://auth.example.com:5000/v2.0</a>
 </pre>
-<p> The command line tool will attempt to reauthenticate using provided credentials for every request. You can override this behavior by manually supplying an auth token using <i>&#8211;os-image-url</i> and <i>&#8211;os-auth-token</i> or by setting corresponding environment variables: </p>
+<p> The command line tool will attempt to reauthenticate using provided credentials for every request. You can override this behavior by manually supplying an auth token using <i>--os-image-url</i> and <i>--os-auth-token</i> or by setting corresponding environment variables: </p>
 <pre>
 export OS_IMAGE_URL=<a rel="nofollow" href="http://glance.example.org:9292/">http://glance.example.org:9292/</a>
 export OS_AUTH_TOKEN=3bcc3d3a03f44e3d8377f9247b0ad155
 </pre>
-<p> You can select an API version to use by <i>&#8211;os-image-api-version</i> option or by setting corresponding environment variable: </p>
+<p> You can select an API version to use by <i>--os-image-api-version</i> option or by setting corresponding environment variable: </p>
 <pre>
 export OS_IMAGE_API_VERSION=2
 </pre>

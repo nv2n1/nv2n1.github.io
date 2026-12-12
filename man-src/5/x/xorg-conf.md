@@ -241,7 +241,7 @@ description: "xorg.conf, xorg.conf.d – configuration files for Xorg X server"
 <dt><code>Option &#34;AutoAddGPU&#34; &#34;</code><i>boolean</i><code>&#34;</code></dt>
 <dd>If this option is disabled, then no GPU devices will be added from the udev backend. Enabled by default. (May need to be disabled to setup Xinerama).</dd>
 <dt><code>Option &#34;AutoBindGPU&#34; &#34;</code><i>boolean</i><code>&#34;</code></dt>
-<dd>If enabled then secondary GPUs will be automatically set up as output-sinks and offload-sources. Making e.g. laptop outputs connected only to the secondary GPU directly available for use without needing to run &quot;xrandr &#8211;setprovideroutputsource&quot;. Enabled by default.</dd>
+<dd>If enabled then secondary GPUs will be automatically set up as output-sinks and offload-sources. Making e.g. laptop outputs connected only to the secondary GPU directly available for use without needing to run &quot;xrandr --setprovideroutputsource&quot;. Enabled by default.</dd>
 <dt><code>Option &#34;Log&#34; &#34;</code><i>string</i><code>&#34;</code></dt>
 <dd>This option controls whether the log is flushed and/or synced to disk after each message. Possible values are <code>flush</code> or <code>sync</code>. Unset by default.</dd></dl>
 <h2>Module Section</h2>

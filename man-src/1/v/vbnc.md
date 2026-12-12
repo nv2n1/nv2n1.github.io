@@ -71,7 +71,7 @@ description: "vbnc – Mono Visual Basic Compiler."
 <dd> Used to specify the desired target. The possible values are: exe (plain executable), winexe (Windows.Forms executable), library (component libraries) and module (partial library).</dd>
 <dt><i>-utf8output[+|-]</i></dt>
 <dd> Emit compiler output in UTF8 character encoding. Currently ignored.</dd>
-<dt><i>&#8211;version</i></dt>
+<dt><i>--version</i></dt>
 <dd> Shows the compiler version.</dd>
 <dt><i>-warnaserror, -warnaserror+</i></dt>
 <dd> Treat warnings as errors.</dd></dl>

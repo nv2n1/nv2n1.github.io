@@ -10,10 +10,10 @@ description: "eulb-describe-lb-policies – Show information about load balancer
 
 <p> eulb-describe-lb-policies &#8211; Show information about load balancer policies</p>
 <h2>SYNOPSIS</h2>
-<p> eulb-describe-lb-policies [-p POLICY1,POLICY2,&#8230;] [&#8211;show-long]</p>
+<p> eulb-describe-lb-policies [-p POLICY1,POLICY2,&#8230;] [--show-long]</p>
 <dl>
-<dt>[&#8211;show-empty-fields] [-U URL]</dt>
-<dd> [&#8211;region USER [at] REGION] [-I KEY_ID] [-S KEY] [&#8211;security-token TOKEN] [&#8211;debug] [&#8211;debugger] [&#8211;version] [-h] [ELB]</dd></dl>
+<dt>[--show-empty-fields] [-U URL]</dt>
+<dd> [--region USER [at] REGION] [-I KEY_ID] [-S KEY] [--security-token TOKEN] [--debug] [--debugger] [--version] [-h] [ELB]</dd></dl>
 <h2>DESCRIPTION</h2>
 <p> Show information about load balancer policies</p>
 <h3>positional arguments:</h3>

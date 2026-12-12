@@ -26,7 +26,7 @@ description: "mate-control-center – Configure MATE settings"
 <dd> Hide on start (useful for preloading the shell).</dd>
 <dt><code>--display=DISPLAY</code></dt>
 <dd> X display to use.</dd></dl>
-<p> This program additionally accepts the standard MATE and GTK options (as listed with <i>&#8211;help-gtk</i>).</p>
+<p> This program additionally accepts the standard MATE and GTK options (as listed with <i>--help-gtk</i>).</p>
 <h2>EXIT STATUS</h2>
 <p> On success 0 is returned, a non-zero failure code otherwise.</p>
 <h2>AUTHORS</h2>

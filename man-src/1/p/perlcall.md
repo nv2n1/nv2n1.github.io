@@ -182,7 +182,7 @@ int b;<br/>
 <dt>1.</dt>
 <dd> Parameters are passed to the Perl subroutine using the Perl stack. This is the purpose of the code beginning with the line <tt>&quot;dSP&quot;</tt> and ending with the line <tt>&quot;PUTBACK&quot;</tt>. The <tt>&quot;dSP&quot;</tt> declares a local copy of the stack pointer. This local copy should <code>always</code> be accessed as <tt>&quot;SP&quot;</tt>.</dd>
 <dt>2.</dt>
-<dd> If you are going to put something onto the Perl stack, you need to know where to put it. This is the purpose of the macro <tt>&quot;dSP&quot;</tt>&#8211;it declares and initializes a <i>local</i> copy of the Perl stack pointer. </dd>
+<dd> If you are going to put something onto the Perl stack, you need to know where to put it. This is the purpose of the macro <tt>&quot;dSP&quot;</tt>--it declares and initializes a <i>local</i> copy of the Perl stack pointer. </dd>
 <p> All the other macros which will be used in this example require you to have used this macro. </p>
 <p> The exception to this rule is if you are calling a Perl subroutine directly from an XSUB function. In this case it is not necessary to use the <tt>&quot;dSP&quot;</tt> macro explicitly&#8212;it will be declared for you automatically.</p>
 <dt>3.</dt>
@@ -720,14 +720,14 @@ LEAVE;</p>
 </pre>
 <p> Whilst control is in the library, an error condition occurs. You have previously set up a Perl callback to handle this situation, so it will get executed. Once the callback has finished, control will drop back to Perl again. Here is what the flow of control will be like in that situation </p>
 <p>perl&#8211; &gt; XSUB&#8211; &gt; external library&#8230; error occurs&#8230; external library&#8211; &gt; call_ * &#8212; &gt; perl |<br/>
-    perl &lt; &#8211;XSUB &lt; &#8211;external library &lt; &#8211;call_ * &lt; &#8212; &#8211;+</p>
+    perl &lt; --XSUB &lt; --external library &lt; --call_ * &lt; &#8212; &#8211;+</p>
 <p> After processing of the error using <i>call_*</i> is completed, control reverts back to Perl more or less immediately. </p>
 <p> In the diagram, the further right you go the more deeply nested the scope is. It is only when control is back with perl on the extreme left of the diagram that you will have dropped back to the enclosing scope and any temporaries you have left hanging around will be freed. </p>
 <p> In the second example, an event driven program, the flow of control will be more like this </p>
 <p>perl&#8211; &gt; XSUB&#8211; &gt; event handler&#8230; event handler&#8211; &gt; call_ * &#8212; &gt; perl |<br/>
     event handler&lt;&#8211;call_ *&lt;&#8211; &#8211;+&#8230; event handler&#8211;&gt; call_ * &#8211;&gt; perl |<br/>
     event handler&lt;&#8211;call_ *&lt;&#8211; &#8211;+&#8230; event handler&#8211;&gt; call_ * &#8211;&gt; perl |<br/>
-    event handler &lt; &#8211;call_ * &lt; &#8212; &#8211;+</p>
+    event handler &lt; --call_ * &lt; &#8212; &#8211;+</p>
 <p> In this case the flow of control can consist of only the repeated sequence </p>
 <pre>
     event handler --&gt; call_* --&gt; perl
@@ -780,7 +780,7 @@ sub pcb1<br/>
 <p> The mapping between the C callback and the Perl equivalent is stored in the global variable <tt>&quot;callback&quot;</tt>. </p>
 <p> This will be adequate if you ever need to have only one callback registered at any time. An example could be an error handler like the code sketched out above. Remember though, repeated calls to <tt>&quot;register_fatal&quot;</tt> will replace the previously registered callback function with the new one. </p>
 <p> Say for example you want to interface to a library which allows asynchronous file i/o. In this case you may be able to register a callback whenever a read operation has completed. To be of any use we want to be able to call separate Perl subroutines for each file that is opened. As it stands, the error handler example above would not be adequate as it allows only a single callback to be defined at any time. What we require is a means of storing the mapping between the opened file and the Perl subroutine we want to be called for that file. </p>
-<p> Say the i/o library has a function <tt>&quot;asynch_read&quot;</tt> which associates a C function <tt>&quot;ProcessRead&quot;</tt> with a file handle <tt>&quot;fh&quot;</tt>&#8211;this assumes that it has also provided some routine to open the file and so obtain the file handle. </p>
+<p> Say the i/o library has a function <tt>&quot;asynch_read&quot;</tt> which associates a C function <tt>&quot;ProcessRead&quot;</tt> with a file handle <tt>&quot;fh&quot;</tt>--this assumes that it has also provided some routine to open the file and so obtain the file handle. </p>
 <pre>
     asynch_read(fh, ProcessRead)
 </pre>

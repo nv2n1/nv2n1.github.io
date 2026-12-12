@@ -10,10 +10,10 @@ description: "euare-accountgetsummary – Display account-level information abou
 
 <p> euare-accountgetsummary &#8211; Display account-level information about account entity usage and IAM quotas</p>
 <h2>SYNOPSIS</h2>
-<p> euare-accountgetsummary [&#8211;as-account ACCOUNT] [-U URL]</p>
+<p> euare-accountgetsummary [--as-account ACCOUNT] [-U URL]</p>
 <dl>
-<dt>[&#8211;region USER [at] REGION] [-I KEY_ID] [-S KEY]</dt>
-<dd> [&#8211;security-token TOKEN] [&#8211;debug] [&#8211;debugger] [&#8211;version] [-h]</dd></dl>
+<dt>[--region USER [at] REGION] [-I KEY_ID] [-S KEY]</dt>
+<dd> [--security-token TOKEN] [--debug] [--debugger] [--version] [-h]</dd></dl>
 <h2>DESCRIPTION</h2>
 <p> Display account-level information about account entity usage and IAM quotas</p>
 <h3>optional arguments:</h3>

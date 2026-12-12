@@ -21,6 +21,6 @@ description: "gem2.7 – frontend to RubyGems, the Ruby package manager"
 <h2>LINKS</h2>
 <p> <a rel="nofollow" href="http://rubygems.org/">http://rubygems.org/</a></p>
 <h2>EXAMPLES</h2>
-<p> gem2.7 install rake gem2.7 list &#8211;local gem2.7 build package.gemspec gem2.7 help install</p>
+<p> gem2.7 install rake gem2.7 list --local gem2.7 build package.gemspec gem2.7 help install</p>
 <h2>SEE ALSO</h2>
 <p> bundle(1) </p>

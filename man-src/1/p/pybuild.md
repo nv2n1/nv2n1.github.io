@@ -18,7 +18,7 @@ description: "pybuild – invokes various build systems for requested Python ver
 <dt>&bull;</dt>
 <dd> build depend on <i>python3-all</i>, <i>python-all-dbg</i>, <i>pypy</i>, etc. (for all supported Python interpreters, pybuild will use it to create a list of interpreters to build for),</dd>
 <dt>&bull;</dt>
-<dd> add <i>&#8211;buildsystem=pybuild</i> to dh&#8217;s arguments in debian/rules,</dd>
+<dd> add <i>--buildsystem=pybuild</i> to dh&#8217;s arguments in debian/rules,</dd>
 <dt>&bull;</dt>
 <dd> if more than one binary package is build: add debian/python-foo.install files, or <i>export PYBUILD_NAME=modulename</i> (modulename will be used to guess binary package prefixes), or <i>export PYBUILD_DESTDIR</i> env. variables in debian/rules </dd>
 <p> debian/rules file example: </p>
@@ -81,7 +81,7 @@ export PYBUILD_NAME=foo
 <h3>testfiles</h3>
 <p> Tests are invoked from within build directory to make sure newly built files are tested instead of source files. If test suite requires other files in this directory, you can list them in <i>debian/pybuild.testfiles</i> file (you can also use <i>debian/pybuild-pythonX.testfiles</i> or <i>debian/pybuild-pythonX.Y.testfiles</i>) and files listed there will be copied before test step and removed before install step. By default only <i>test</i> and <i>tests</i> directories are copied to build directory.</p>
 <h3>BUILD SYSTEM ARGUMENTS</h3>
-<p> Additional arguments passed to the build system. &#8211;system=custom requires complete command in &#8211;foo-args parameters.</p>
+<p> Additional arguments passed to the build system. --system=custom requires complete command in --foo-args parameters.</p>
 <dl>
 <dt><code>--before-clean</code><i>&nbsp;COMMAND</i></dt>
 <dd> invoked before the clean command</dd>
@@ -130,7 +130,7 @@ export PYBUILD_NAME=foo
 <dt>&bull;</dt>
 <dd> <i>{install_dir}</i> will be replaced with install directory.</dd>
 <dt>&bull;</dt>
-<dd> <i>{package}</i> will be replaced with suggested package name, if &#8211;name (or PYBUILD_NAME) is set to <i>foo</i>, this variable will be replaced to <i>python-foo</i>, <i>python3-foo</i> or <i>pypy-foo</i> depending on interpreter which is used in given iteration.</dd></dl>
+<dd> <i>{package}</i> will be replaced with suggested package name, if --name (or PYBUILD_NAME) is set to <i>foo</i>, this variable will be replaced to <i>python-foo</i>, <i>python3-foo</i> or <i>pypy-foo</i> depending on interpreter which is used in given iteration.</dd></dl>
 <h3>DIRECTORIES</h3>
 <dl>
 <dt><code>-d</code><i>&nbsp;DIR</i>,<code>&nbsp;--dir</code><i>&nbsp;DIR</i></dt>
@@ -140,11 +140,11 @@ export PYBUILD_NAME=foo
 <dt><code>--ext-dest-dir</code><i>&nbsp;DIR</i></dt>
 <dd> set destination directory for .so files</dd>
 <dt><code>--ext-pattern</code><i>&nbsp;PATTERN</i></dt>
-<dd> regular expression for files that should be moved if &#8211;ext-dest-dir is set [default: <i>.so(.[^/]*)?$</i>]</dd>
+<dd> regular expression for files that should be moved if --ext-dest-dir is set [default: <i>.so(.[^/]*)?$</i>]</dd>
 <dt><code>--ext-sub-pattern</code><i>&nbsp;PATTERN</i></dt>
-<dd> regular expression for part of path/filename matched in &#8211;ext-pattern that should be removed or replaced with &#8211;ext-sub-repl</dd>
+<dd> regular expression for part of path/filename matched in --ext-pattern that should be removed or replaced with --ext-sub-repl</dd>
 <dt><code>--ext-sub-repl</code><i>&nbsp;PATTERN</i></dt>
-<dd> replacement for matches in &#8211;ext-sub-pattern</dd>
+<dd> replacement for matches in --ext-sub-pattern</dd>
 <dt><code>--install-dir</code><i>&nbsp;DIR</i></dt>
 <dd> set installation directory [default: &#8230;/dist-packages]</dd>
 <dt><code>--name</code><i>&nbsp;NAME</i></dt>
@@ -164,13 +164,13 @@ export PYBUILD_NAME=foo
 <dt><code>-i</code><i>&nbsp;INTERPRETER</i>,<code>&nbsp;--interpreter</code><i>&nbsp;INTERPRETER</i></dt>
 <dd> change interpreter [default: python{version}]</dd>
 <dt><code>--disable</code><i>&nbsp;ITEMS</i></dt>
-<dd> disable action, interpreter, version or any mix of them. Note that f.e. python3 and python3-dbg are two different interpreters, &#8211;disable test/python3 doesn&#8217;t disable python3-dbg&#8217;s tests.</dd></dl>
+<dd> disable action, interpreter, version or any mix of them. Note that f.e. python3 and python3-dbg are two different interpreters, --disable test/python3 doesn&#8217;t disable python3-dbg&#8217;s tests.</dd></dl>
 <h3>disable examples</h3>
 <dl>
 <dt>&bull;</dt>
-<dd> <i>&#8211;disable test/python2.5-dbg</i> &#8211; disables tests for python2.5-dbg</dd>
+<dd> <i>--disable test/python2.5-dbg</i> &#8211; disables tests for python2.5-dbg</dd>
 <dt>&bull;</dt>
-<dd> <i>&#8211;disable &#8216;2.4 2.7&#8217;</i> &#8211; disables all actions for version 2.4 and 2.7</dd>
+<dd> <i>--disable &#8216;2.4 2.7&#8217;</i> &#8211; disables all actions for version 2.4 and 2.7</dd>
 <dt>&bull;</dt>
 <dd> <i>PYBUILD_DISABLE_python2=1</i> &#8211; disables all actions for Python 2.X</dd>
 <dt>&bull;</dt>

@@ -11,7 +11,7 @@ description: "gtk3-icon-browser – List themed icons"
 <p> gtk3-icon-browser &#8211; List themed icons </p>
 <h2>SYNOPSIS</h2>
 <dl>
-<dt> <code>gtk3-icon-browser</code> [&#8211;help]</dt></dl>
+<dt> <code>gtk3-icon-browser</code> [--help]</dt></dl>
 <h2>DESCRIPTION</h2>
 <p> <code>gtk3-icon-browser</code></p>
 <dd>is a utility to explore the icons in the current icon theme. It shows icons in various sizes, their symbolic variants where available, as well as a description of the icon and its context.</dd>

@@ -19,4 +19,4 @@ description: "bundle-remove – Removes gems from the Gemfile"
 <p> Example: </p>
 <p> bundle remove rails </p>
 <p> bundle remove rails rack </p>
-<p> bundle remove rails rack &#8211;install</p>
+<p> bundle remove rails rack --install</p>

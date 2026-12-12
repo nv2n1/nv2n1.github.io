@@ -10,7 +10,7 @@ description: "gdome-config – script to get information about the installed ver
 
 <p> gdome-config &#8211; script to get information about the installed version of gdome2</p>
 <h2>SYNOPSIS</h2>
-<p> <code>gdome-config</code> [&#8211;prefix<i>[=DIR]</i>] [&#8211;exec-prefix<i>[=DIR]</i>] [&#8211;libs] [&#8211;cflags] [&#8211;version] [&#8211;help]</p>
+<p> <code>gdome-config</code> [--prefix<i>[=DIR]</i>] [--exec-prefix<i>[=DIR]</i>] [--libs] [--cflags] [--version] [--help]</p>
 <h2>DESCRIPTION</h2>
 <p> <i>gdome-config</i> is a tool that is used to determine the compile and linker flags that should be used to compile and link programs that use <i>gdome2</i>.</p>
 <h2>OPTIONS</h2>
@@ -23,9 +23,9 @@ description: "gdome-config – script to get information about the installed ver
 <dt><code>--cflags</code></dt>
 <dd> Print the compiler flags that are necessary to compile a <i>gdome2</i> program.</dd>
 <dt><code>--prefix=DIR</code></dt>
-<dd> If specified, use DIR instead of the installation prefix that <i>gdome2</i> was built with when computing the output for the &#8211;cflags and &#8211;libs options. This option must be specified before any &#8211;libs or &#8211;cflags options.</dd>
+<dd> If specified, use DIR instead of the installation prefix that <i>gdome2</i> was built with when computing the output for the --cflags and --libs options. This option must be specified before any --libs or --cflags options.</dd>
 <dt><code>--exec-prefix=DIR</code></dt>
-<dd> If specified, use DIR instead of the installation exec prefix that <i>gdome2</i> was built when computing the output for the &#8211;cflags and &#8211;libs options. This option must be specified before any &#8211;libs or &#8211;cflags options.</dd>
+<dd> If specified, use DIR instead of the installation exec prefix that <i>gdome2</i> was built when computing the output for the --cflags and --libs options. This option must be specified before any --libs or --cflags options.</dd>
 <dt><code>--help</code></dt>
 <dd> Print a short help text and exit.</dd></dl>
 <h2>AUTHOR</h2>

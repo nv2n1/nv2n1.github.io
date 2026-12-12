@@ -254,12 +254,12 @@ description: "gcov – coverage testing tool"
         : b(1000)<br/>
     {<br/>
     }<br/>
-    &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8211;Foo&lt;char&gt;::Foo()<br/>
+    &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; --Foo&lt;char&gt;::Foo()<br/>
         :#### # : 7 : Foo()<br/>
         : b(1000)<br/>
     {<br/>
     }<br/>
-    &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8211;Foo&lt;int&gt;::Foo() : 1 : 7 : Foo()<br/>
+    &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; --Foo&lt;int&gt;::Foo() : 1 : 7 : Foo()<br/>
         : b(1000)<br/>
     {<br/>
     }<br/>
@@ -267,12 +267,12 @@ description: "gcov – coverage testing tool"
     {<br/>
         b++;<br/>
     }<br/>
-    &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8211;Foo&lt;char&gt;::inc()<br/>
+    &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; --Foo&lt;char&gt;::inc()<br/>
         :#### # : 8 : void inc()<br/>
     {<br/>
         b++;<br/>
     }<br/>
-    &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8211;Foo&lt;int&gt;::inc() : 2 : 8 : void inc()<br/>
+    &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; --Foo&lt;int&gt;::inc() : 2 : 8 : void inc()<br/>
     {<br/>
         b++;<br/>
     }<br/>
@@ -307,14 +307,14 @@ description: "gcov – coverage testing tool"
         : b(1000)<br/>
     {<br/>
     }<br/>
-    &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8211;Foo&lt;char&gt;::Foo()<br/>
+    &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; --Foo&lt;char&gt;::Foo()<br/>
         : function Foo&lt;char&gt;::Foo() called 0 returned 0 %<br/>
         blocks executed 0 %<br/>
         #### # : 7 : Foo()<br/>
         : b(1000)<br/>
     {<br/>
     }<br/>
-    &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8211;Foo&lt;int&gt;::Foo()<br/>
+    &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; --Foo&lt;int&gt;::Foo()<br/>
         : function Foo&lt;int&gt;::Foo() called 1 returned 100 %<br/>
         blocks executed 100 %<br/>
         1 : 7 : Foo()<br/>
@@ -325,14 +325,14 @@ description: "gcov – coverage testing tool"
     {<br/>
         b++;<br/>
     }<br/>
-    &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8211;Foo&lt;char&gt;::inc()<br/>
+    &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; --Foo&lt;char&gt;::inc()<br/>
         : function Foo&lt;char&gt;::inc() called 0 returned 0 %<br/>
         blocks executed 0 %<br/>
         #### # : 8 : void inc()<br/>
     {<br/>
         b++;<br/>
     }<br/>
-    &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8211;Foo&lt;int&gt;::inc()<br/>
+    &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; --Foo&lt;int&gt;::inc()<br/>
         : function Foo&lt;int&gt;::inc() called 2 returned 100 %<br/>
         blocks executed 100 %<br/>
         2 : 8 : void inc()<br/>

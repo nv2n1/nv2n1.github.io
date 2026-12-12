@@ -76,7 +76,7 @@ node_count: yes</pre>
 <dt><i>$XDG_CONFIG_HOME/clustershell/clush.conf</i></dt>
 <dd>User configuration file for clush. If $XDG_CONFIG_HOME is not defined, <i>$HOME/.config/clustershell/clush.conf</i> is used instead.</dd>
 <dt><i>$HOME/.local/etc/clustershell/clush.conf</i></dt>
-<dd>Local user configuration file for clush (default installation for pip &#8211;user)</dd>
+<dd>Local user configuration file for clush (default installation for pip --user)</dd>
 <dt><i>~/.clush.conf</i></dt>
 <dd>Deprecated per-user clush configuration file.</dd></dl>
 <h2>History</h2>

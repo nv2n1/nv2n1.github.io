@@ -14,7 +14,7 @@ description: "git-lost-found – Recover lost refs that luckily have not yet bee
 <i>git lost-found</i>
 </pre>
 <h2>DESCRIPTION</h2>
-<p> <code>NOTE</code>: this command is deprecated. Use <code><a href="/docs/linux/man/1-git-fsck/">git-fsck</a></code>(1) with the option <i>&#8211;lost-found</i> instead. </p>
+<p> <code>NOTE</code>: this command is deprecated. Use <code><a href="/docs/linux/man/1-git-fsck/">git-fsck</a></code>(1) with the option <i>--lost-found</i> instead. </p>
 <p> Finds dangling commits and tags from the object database, and creates refs to them in the .git/lost-found/ directory. Commits and tags that dereference to commits are stored in .git/lost-found/commit, and other objects are stored in .git/lost-found/other.</p>
 <h2>OUTPUT</h2>
 <p> Prints to standard output the object names and one-line descriptions of any commits or tags found.</p>

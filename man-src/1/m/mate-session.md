@@ -42,7 +42,7 @@ description: "mate-session – Start the MATE Desktop Environment."
 <dd> This variable is used by session-manager aware clients to contact mate-session.</dd></dl>
 <p> <code>DISPLAY</code></p>
 <dl>
-<dd> This variable is set to the X display being used by <code>mate-session</code>. Note that if the &#8211;display option is used this might be different from the setting of the environment variable when mate-session is invoked. </dd>
+<dd> This variable is set to the X display being used by <code>mate-session</code>. Note that if the --display option is used this might be different from the setting of the environment variable when mate-session is invoked. </dd>
 </dl>
 <h2>FILES</h2>
 <pre>

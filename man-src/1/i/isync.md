@@ -64,7 +64,7 @@ description: "isync – synchronize IMAP4 and Maildir mailboxes"
 <dt><code>-D</code>, <code>--debug</code></dt>
 <dd> Enable printing of <i>debug</i> messages.</dd>
 <dt><code>-w</code>, <code>--write</code></dt>
-<dd> Don&#8217;t run <code>mbsync</code>, but instead write a permanent config file for it. The UID mappings of all configured mailboxes will be migrated. Note that most command line options that would affect an actual sync operation will be incorporated into the new config file as well; exceptions are &#8211;fast and &#8211;create[-remote|-local]. The name of the new config file is determined by replacing the last occurrence of &quot;isync&quot; with &quot;mbsync&quot;, or appending &quot;.mbsync&quot; if &quot;isync&quot; was not found.</dd>
+<dd> Don&#8217;t run <code>mbsync</code>, but instead write a permanent config file for it. The UID mappings of all configured mailboxes will be migrated. Note that most command line options that would affect an actual sync operation will be incorporated into the new config file as well; exceptions are --fast and --create[-remote|-local]. The name of the new config file is determined by replacing the last occurrence of &quot;isync&quot; with &quot;mbsync&quot;, or appending &quot;.mbsync&quot; if &quot;isync&quot; was not found.</dd>
 <dt><code>-W</code>, <code>--writeto</code> <i>file</i></dt>
 <dd> Like <code>-w</code>, but use the specified name for the new config file.</dd></dl>
 <h2>CONFIGURATION</h2>

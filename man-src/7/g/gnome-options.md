@@ -55,6 +55,6 @@ description: "gnome-options – Standard Command Line Options for GNOME 2 Progra
 <dd>Dynamic modules to load</dd></dl>
 <h2>See Also</h2>
 <p><code><a href="/docs/linux/man/7-gtk-options/">gtk-options</a></code>(7) </p>
-<p> For most GNOME programs there will be additional command line options, which are specific to the program. These will be explained in the <i>Application options</i> section of the <i>&#8211;help</i> output and in the application&#8217;s online help.</p>
+<p> For most GNOME programs there will be additional command line options, which are specific to the program. These will be explained in the <i>Application options</i> section of the <i>--help</i> output and in the application&#8217;s online help.</p>
 <h2>Author</h2>
 <p>This manual page was written by Jochen Voss &lt;voss [at] debian.org&gt;. A first version was generated with the help of the <i>help2man</i> program. The program&#8217;s output was manually edited later.</p>

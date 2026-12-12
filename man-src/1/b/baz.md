@@ -280,10 +280,10 @@ description: "baz – arch command line client tool"
 <h3>baz help</h3>
 <p> <code>provide help with arch</code> </p>
 <p> <code>Usage:</code> baz help [options] </p>
-<p>&nbsp;&nbsp;-h, &#8211;help&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Display a help message and exit.<br/>
+<p>&nbsp;&nbsp;-h, --help&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Display a help message and exit.<br/>
 &nbsp;&nbsp;-H&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Display a verbose help message and exit.<br/>
 &nbsp;&nbsp;&#8211;aliases&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Display command aliases<br/>
-&nbsp;&nbsp;-V, &#8211;version&nbsp;&nbsp;Display a release identifier string<br/>
+&nbsp;&nbsp;-V, --version&nbsp;&nbsp;Display a release identifier string<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;and exit. </p>
 <p> This command prints a list of the available commands. </p>
 <p> To see just a list of the options to a particular command, use: </p>
@@ -294,35 +294,35 @@ description: "baz – arch command line client tool"
 <h3>baz my-id</h3>
 <p> <code>print or change your id</code> </p>
 <p> <code>Usage:</code> baz my-id [options] [id] </p>
-<p>&nbsp;&nbsp;-e, &#8211;errname&nbsp;&nbsp;specify program name for errors<br/>
-&nbsp;&nbsp;-u, &#8211;uid&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;print only the UID portion of the ID </p>
+<p>&nbsp;&nbsp;-e, --errname&nbsp;&nbsp;specify program name for errors<br/>
+&nbsp;&nbsp;-u, --uid&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;print only the UID portion of the ID </p>
 <p> With no argument print your arch id. </p>
 <p> With an argument, record ID-STRING as your id in ~/.arch-params/=id </p>
 <p> Your id is recorded in various archives and log messages as you use arch. It must consist entirely of printable characters and fit on one line. By convention, it should have the form of an email address, as in this example: </p>
 <p>&nbsp;&nbsp;Jane Hacker&nbsp;&lt;jane.hacker [at] gnu.org&gt; </p>
 <p> The portion of an id string between &lt; and &gt; is called your uid. arch sometimes uses your uid as a fragment when generating unique file names. </p>
-<p> The option -u (&#8211;uid) causes only the uid part of your id string to be printed. </p>
+<p> The option -u (--uid) causes only the uid part of your id string to be printed. </p>
 <h3>baz my-default-archive</h3>
 <p> <code>print or change your default archive</code> </p>
 <p> <code>Usage:</code> baz my-default-archive [options] [archive] </p>
-<p>&nbsp;&nbsp;-A, &#8211;archive&nbsp;&nbsp;Override&nbsp;`my-default-archive&#8217;<br/>
-&nbsp;&nbsp;-e, &#8211;errname&nbsp;&nbsp;specify program name for errors<br/>
-&nbsp;&nbsp;-d, &#8211;delete&nbsp;&nbsp;&nbsp;unspecify your default archive<br/>
-&nbsp;&nbsp;-s, &#8211;silent&nbsp;&nbsp;&nbsp;suppress reassuring messages </p>
+<p>&nbsp;&nbsp;-A, --archive&nbsp;&nbsp;Override&nbsp;`my-default-archive&#8217;<br/>
+&nbsp;&nbsp;-e, --errname&nbsp;&nbsp;specify program name for errors<br/>
+&nbsp;&nbsp;-d, --delete&nbsp;&nbsp;&nbsp;unspecify your default archive<br/>
+&nbsp;&nbsp;-s, --silent&nbsp;&nbsp;&nbsp;suppress reassuring messages </p>
 <p> With no argument, and without -d, print the name of your default archive. </p>
 <p> With an argument, record ARCHIVE as your default archive in ~/.arch-params/=default-archive </p>
-<p> With the option -d (&#8211;delete) and no argument, ensure that you do not have a default archive set in ~/.arch-params. </p>
+<p> With the option -d (--delete) and no argument, ensure that you do not have a default archive set in ~/.arch-params. </p>
 <p> Your default archive is determined this way: </p>
-<p> If the option -A (&#8211;archive) is given and not empty, that archive is the default (which makes this script useful for processing a -A argument that was passed to another script). </p>
+<p> If the option -A (--archive) is given and not empty, that archive is the default (which makes this script useful for processing a -A argument that was passed to another script). </p>
 <p> If -A is not given, but ~/.arch-params/=default-archive exists and is not empty, that is your default archive. </p>
-<p> Otherwise, your default archive is the name of the local archive rooted at the argument to -R (&#8211;root) or specified in the environment variable ARCHROOT. </p>
-<p> If no default archive can be found by any of these means, the program exits with status 1, printing an error message unless the -s (&#8211;silent) option is given. </p>
+<p> Otherwise, your default archive is the name of the local archive rooted at the argument to -R (--root) or specified in the environment variable ARCHROOT. </p>
+<p> If no default archive can be found by any of these means, the program exits with status 1, printing an error message unless the -s (--silent) option is given. </p>
 <h3>baz register-archive</h3>
 <p> <code>change an archive location registration</code> </p>
 <p> <code>Usage:</code> baz register-archive [options] [-d name] location </p>
-<p>&nbsp;&nbsp;-f, &#8211;force&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;overwrite existing location<br/>
+<p>&nbsp;&nbsp;-f, --force&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;overwrite existing location<br/>
 &nbsp;&nbsp;&#8211;present-ok&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;return 0 even if archive exists<br/>
-&nbsp;&nbsp;-d, &#8211;delete&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;delete archive registration </p>
+&nbsp;&nbsp;-d, --delete&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;delete archive registration </p>
 <p> Record the location of ARCHIVE. </p>
 <p> With -d, remove the registration of a previously registered archive. When accompanied by -f, override permissions on the registration file and don&#8217;t complain if the archive is not registered. If you are deleting a location that is inaccesible, you may provide the name of the archive that the location belongs to This may not be provided when registering an archive: inaccessible archives may not be registered. </p>
 <p> A LOCATION should be either a directory name or a distant URL. </p>
@@ -335,12 +335,12 @@ description: "baz – arch command line client tool"
 <p>&nbsp;&nbsp;&#8211;all-locations&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Show all known locations for this archive name </p>
 <p> Print the registered location of an archive. </p>
 <p> Usually the archive must have been previously registered with &quot;baz register-archive&quot;. </p>
-<p> As a special exception, the the archive is not registered, but is the name of the archive rooted at the location given with the option -R (&#8211;root) or in the environment variable ARCHROOT then print that root directory. </p>
+<p> As a special exception, the the archive is not registered, but is the name of the archive rooted at the location given with the option -R (--root) or in the environment variable ARCHROOT then print that root directory. </p>
 <h3>baz archives</h3>
 <p> <code>report registered archives and their locations</code> </p>
 <p> <code>Usage:</code> baz archives [options] [search regular expression] </p>
-<p>&nbsp;&nbsp;-n, &#8211;names&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;print archive names only<br/>
-&nbsp;&nbsp;-R, &#8211;exclude-remote&nbsp;&nbsp;Exclude MIRROR and SOURCE archives.<br/>
+<p>&nbsp;&nbsp;-n, --names&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;print archive names only<br/>
+&nbsp;&nbsp;-R, --exclude-remote&nbsp;&nbsp;Exclude MIRROR and SOURCE archives.<br/>
 &nbsp;&nbsp;&#8211;all-locations&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Show all known locations for archives </p>
 <p> Print a list of registered archives and their locations </p>
 <p> If [search regex] is given then only archives with names that match [search regex] will be shown </p>
@@ -349,31 +349,31 @@ description: "baz – arch command line client tool"
 <p> <code>Usage:</code> baz upgrade [options] </p>
 <p>&nbsp;&nbsp;&#8211;leave-old-config&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Leave the old config in place. this may interfere with normal operation and is not recommended.<br/>
 &nbsp;&nbsp;&#8211;move-old-config&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Move the config data to&nbsp;~/.arch-params/upgraded-by-baz-1.3 after it is upgraded </p>
-<p> By default, nothing is done. You must supply &#8211;move-old-config (recommended) or &#8211;leave-old-config </p>
+<p> By default, nothing is done. You must supply --move-old-config (recommended) or --leave-old-config </p>
 <p> For baz 1.3 this: Scans all the archives listed in ~/.arch-params/=locations and writes consolidated configuration details to ~/.arch-params/archives. After upgrading, the previous configuration details are saved in ~/.arch-params/upgraded-by-baz-1.3/ </p>
 <p> If an archive cannot be connected to, its configuration details are left untouched </p>
 <h2>PROJECT TREE COMMANDS</h2>
 <h3>baz annotate</h3>
 <p> <code>display the changesets that last modified lines in the tree</code> </p>
 <p> <code>Usage:</code> baz annotate [options] [path &#8230;] </p>
-<p>&nbsp;&nbsp;-d, &#8211;dir DIR&nbsp;&nbsp;cd to DIR first </p>
+<p>&nbsp;&nbsp;-d, --dir DIR&nbsp;&nbsp;cd to DIR first </p>
 <h3>baz diff</h3>
 <p> <code>report about local changes in a project tree</code> </p>
 <p> <code>Usage:</code> baz diff [options] [revision] [&#8211; limit&#8230;] </p>
-<p>&nbsp;&nbsp;-d, &#8211;dir DIR&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Change to DIR first.<br/>
-&nbsp;&nbsp;-o, &#8211;output DIR&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Save changeset in DIR.<br/>
-&nbsp;&nbsp;-v, &#8211;verbose&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Verbose changeset report.<br/>
-&nbsp;&nbsp;-q, &#8211;quiet&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Suppress progress information<br/>
-&nbsp;&nbsp;-s, &#8211;summary&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Do not include diffs in the output.<br/>
-&nbsp;&nbsp;-p, &#8211;show-c-function&nbsp;&nbsp;Show which C function each change is in.<br/>
+<p>&nbsp;&nbsp;-d, --dir DIR&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Change to DIR first.<br/>
+&nbsp;&nbsp;-o, --output DIR&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Save changeset in DIR.<br/>
+&nbsp;&nbsp;-v, --verbose&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Verbose changeset report.<br/>
+&nbsp;&nbsp;-q, --quiet&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Suppress progress information<br/>
+&nbsp;&nbsp;-s, --summary&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Do not include diffs in the output.<br/>
+&nbsp;&nbsp;-p, --show-c-function&nbsp;&nbsp;Show which C function each change is in.<br/>
 &nbsp;&nbsp;&#8211;link&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;hardlink unchanged files to revision library<br/>
 &nbsp;&nbsp;&#8211;unescaped&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;show filenames in unescaped form </p>
 <p> Generate a patch report describing the differences between the current project tree (or DIR if it is supplied) and the project trees current revision (or REVISION if supplied). </p>
 <h3>baz init-tree</h3>
 <p> <code>initialize a new project tree</code> </p>
 <p> <code>Usage:</code> baz init-tree [options] [[archive]/version] </p>
-<p>&nbsp;&nbsp;-A, &#8211;archive&nbsp;&nbsp;Override&nbsp;`my-default-archive&#8217;<br/>
-&nbsp;&nbsp;-d, &#8211;dir DIR&nbsp;&nbsp;cd to DIR first<br/>
+<p>&nbsp;&nbsp;-A, --archive&nbsp;&nbsp;Override&nbsp;`my-default-archive&#8217;<br/>
+&nbsp;&nbsp;-d, --dir DIR&nbsp;&nbsp;cd to DIR first<br/>
 &nbsp;&nbsp;&#8211;nested&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;initialize a nested project tree. </p>
 <p> Initialize DIR as a new project tree. </p>
 <p> An empty patch-log for VERSION will be created, and VERSION will be made the default location for check-ins. </p>
@@ -385,8 +385,8 @@ description: "baz – arch command line client tool"
 <p> <code>find and print the root of a project tree</code> </p>
 <p> <code>Usage:</code> baz tree-root [options] [dir] </p>
 <p>&nbsp;&nbsp;&#8211;accurate&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;error for mid-txn trees<br/>
-&nbsp;&nbsp;-s, &#8211;silent&nbsp;&nbsp;&nbsp;&nbsp;exit status only </p>
-<p> Find and print the root of the project tree that contains DIR (or the current directory). The option &#8211;accurate checks for three possibilities: </p>
+&nbsp;&nbsp;-s, --silent&nbsp;&nbsp;&nbsp;&nbsp;exit status only </p>
+<p> Find and print the root of the project tree that contains DIR (or the current directory). The option --accurate checks for three possibilities: </p>
 <p>&nbsp;1)&nbsp;The project tree was the subject of a commit that<br/>
 &nbsp;was killed before the log entry was added to the<br/>
 &nbsp;tree&#8217;s patch log.&nbsp;&nbsp;It is unknown whether or not<br/>
@@ -403,7 +403,7 @@ description: "baz – arch command line client tool"
 <h3>baz tree-version</h3>
 <p> <code>Print the default version for a project tree</code> </p>
 <p> <code>Usage:</code> baz tree-version [options] [NEW VERSION] </p>
-<p>&nbsp;&nbsp;-d, &#8211;dir DIR&nbsp;&nbsp;cd to DIR first </p>
+<p>&nbsp;&nbsp;-d, --dir DIR&nbsp;&nbsp;cd to DIR first </p>
 <p> Print the default version of project tree DIR (or the current directory). </p>
 <p> (Advanced Usage) If [NEW VERSION] is given, then the version of the working tree is changed to the supplied one </p>
 <h3>baz set-tree-version</h3>
@@ -412,11 +412,11 @@ description: "baz – arch command line client tool"
 <h3>baz undo</h3>
 <p> <code>undo and save changes in a project tree</code> </p>
 <p> <code>Usage:</code> baz undo [options] [revision] [&#8211; file &#8230;] </p>
-<p>&nbsp;&nbsp;-A, &#8211;archive&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Override&nbsp;`my-default-archive&#8217;<br/>
-&nbsp;&nbsp;-d, &#8211;dir DIR&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;cd to DIR first<br/>
-&nbsp;&nbsp;-o, &#8211;output PATCH-DIR&nbsp;&nbsp;save changeset in PATCH-DIR<br/>
-&nbsp;&nbsp;-n, &#8211;no-output&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;do not save the changeset<br/>
-&nbsp;&nbsp;-q, &#8211;quiet&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;no progress reports while computing changeset<br/>
+<p>&nbsp;&nbsp;-A, --archive&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Override&nbsp;`my-default-archive&#8217;<br/>
+&nbsp;&nbsp;-d, --dir DIR&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;cd to DIR first<br/>
+&nbsp;&nbsp;-o, --output PATCH-DIR&nbsp;&nbsp;save changeset in PATCH-DIR<br/>
+&nbsp;&nbsp;-n, --no-output&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;do not save the changeset<br/>
+&nbsp;&nbsp;-q, --quiet&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;no progress reports while computing changeset<br/>
 &nbsp;&nbsp;&#8211;unescaped&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;show filenames in unescaped form </p>
 <p> Compute a patch set describing the changes from REVISION to the project tree containing DIR. Save the patch in PATCH-DIR (which must not already exist) and apply the patch in reverse to the project tree containing DIR. </p>
 <p> The effect is to remove local changes in the DIR project tree but save them in a convenient form. </p>
@@ -424,31 +424,31 @@ description: "baz – arch command line client tool"
 <p> If REVISION is specified as a VERSION, the latest ancestor of the project tree in that VERSION is used. </p>
 <p> If DIR is not specified, &quot;.&quot; is assumed. </p>
 <p> If PATCH-DIR is not specified, a temporary file-name of the matching ,,undo-* is used. </p>
-<p> If &#8211;no-output is specified, the patch set is not saved. </p>
+<p> If --no-output is specified, the patch set is not saved. </p>
 <p> See also &quot;baz redo -H&quot; and &quot;baz diff -H&quot;. </p>
 <h3>baz redo</h3>
 <p> <code>redo changes in project tree</code> </p>
 <p> <code>Usage:</code> baz redo [options] [changeset] </p>
-<p>&nbsp;&nbsp;-k, &#8211;keep&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;do not delete the patch<br/>
-&nbsp;&nbsp;-q, &#8211;quiet&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;no progress reports while computing changeset<br/>
-&nbsp;&nbsp;-d, &#8211;dir DIR&nbsp;&nbsp;&nbsp;&nbsp;Operate on project tree in DIR&nbsp;(default&nbsp;`.&#8217;)<br/>
+<p>&nbsp;&nbsp;-k, --keep&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;do not delete the patch<br/>
+&nbsp;&nbsp;-q, --quiet&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;no progress reports while computing changeset<br/>
+&nbsp;&nbsp;-d, --dir DIR&nbsp;&nbsp;&nbsp;&nbsp;Operate on project tree in DIR&nbsp;(default&nbsp;`.&#8217;)<br/>
 &nbsp;&nbsp;&#8211;unescaped&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;show filenames in unescaped form </p>
 <p> Apply CHANGESET to the project tree and then delete CHANGESET. </p>
 <p> If CHANGESET is not specified, the highest numbered ,,undo-N directory in the project tree root is used. </p>
-<p> If &#8211;keep is given, the changeset directory is not deleted. </p>
-<p> See also &quot;baz undo &#8211;help&quot; and &quot;baz apply-changeset &#8211;help&quot;. </p>
+<p> If --keep is given, the changeset directory is not deleted. </p>
+<p> See also &quot;baz undo --help&quot; and &quot;baz apply-changeset --help&quot;. </p>
 <h3>baz file-diff</h3>
 <p> <code>show local changes to a file</code> </p>
 <p> <code>Usage:</code> baz file-diff [options] file [revision] </p>
-<p>&nbsp;&nbsp;-A, &#8211;archive&nbsp;&nbsp;&nbsp;Override&nbsp;`my-default-archive&#8217;<br/>
-&nbsp;&nbsp;-N, &#8211;new-file&nbsp;&nbsp;Treat missing file as empty </p>
+<p>&nbsp;&nbsp;-A, --archive&nbsp;&nbsp;&nbsp;Override&nbsp;`my-default-archive&#8217;<br/>
+&nbsp;&nbsp;-N, --new-file&nbsp;&nbsp;Treat missing file as empty </p>
 <p> Print diffs between FILE and the corresponding file in a cached copy of REVISION. </p>
 <p> The default patch level for a given version is the latest level for which the project tree has a patch. The default archive and version is as printed by &quot;baz tree-version&quot;. </p>
 <h3>baz switch</h3>
 <p> <code>change the working trees version to that of package</code> </p>
 <p> <code>Usage:</code> baz switch [options] [package] </p>
-<p>&nbsp;&nbsp;-d, &#8211;dir DIR&nbsp;&nbsp;Change to DIR first.<br/>
-&nbsp;&nbsp;-q, &#8211;quiet&nbsp;&nbsp;&nbsp;&nbsp;Suppress progress information </p>
+<p>&nbsp;&nbsp;-d, --dir DIR&nbsp;&nbsp;Change to DIR first.<br/>
+&nbsp;&nbsp;-q, --quiet&nbsp;&nbsp;&nbsp;&nbsp;Suppress progress information </p>
 <p> change the working trees version to that of package, and make equivalent to revision. Preserves uncommitted changes. </p>
 <p> Note: baz automatically switches to the _latest_ revision in the supplied version. </p>
 <h2>PROJECT TREE INVENTORY COMMANDS</h2>
@@ -456,16 +456,16 @@ description: "baz – arch command line client tool"
 <p> <code>inventory a source tree</code> </p>
 <p> <code>Usage:</code> baz inventory [options] [dir]* </p>
 <p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br/>
-&nbsp;&nbsp;-s, &#8211;source&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;list source files<br/>
-&nbsp;&nbsp;-p, &#8211;precious&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;list precious files<br/>
-&nbsp;&nbsp;-b, &#8211;backups&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;list backup files<br/>
-&nbsp;&nbsp;-j, &#8211;junk&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;list junk files<br/>
-&nbsp;&nbsp;-u, &#8211;unrecognized&nbsp;&nbsp;list unrecognized files<br/>
-&nbsp;&nbsp;-t, &#8211;trees&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;list roots of nested trees<br/>
+&nbsp;&nbsp;-s, --source&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;list source files<br/>
+&nbsp;&nbsp;-p, --precious&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;list precious files<br/>
+&nbsp;&nbsp;-b, --backups&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;list backup files<br/>
+&nbsp;&nbsp;-j, --junk&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;list junk files<br/>
+&nbsp;&nbsp;-u, --unrecognized&nbsp;&nbsp;list unrecognized files<br/>
+&nbsp;&nbsp;-t, --trees&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;list roots of nested trees<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br/>
-&nbsp;&nbsp;-d, &#8211;directories&nbsp;&nbsp;&nbsp;list only directories<br/>
-&nbsp;&nbsp;-f, &#8211;files&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;list only non-directories<br/>
-&nbsp;&nbsp;-B, &#8211;both&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;list both dirs and files<br/>
+&nbsp;&nbsp;-d, --directories&nbsp;&nbsp;&nbsp;list only directories<br/>
+&nbsp;&nbsp;-f, --files&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;list only non-directories<br/>
+&nbsp;&nbsp;-B, --both&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;list both dirs and files<br/>
 &nbsp;&nbsp;&#8211;kind&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;indicate file kinds<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br/>
 &nbsp;&nbsp;&#8211;all&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;include arch control files<br/>
@@ -481,34 +481,34 @@ description: "baz – arch command line client tool"
 &nbsp;&nbsp;&#8211;names&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;use name-based file ids<br/>
 &nbsp;&nbsp;&#8211;unescaped&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;show filenames in unescaped form </p>
 <p> With no arguments, print a human-readable inventory report. </p>
-<p> With category options (&#8211;source etc) limit the report to just those files. With no other options, the report includes all sections and files. </p>
+<p> With category options (--source etc) limit the report to just those files. With no other options, the report includes all sections and files. </p>
 <p> The options -d, -f, and -b cancel each other. </p>
-<p> The options &#8211;nested and &#8211;no-recursion cancel each other. </p>
+<p> The options --nested and --no-recursion cancel each other. </p>
 <p> If a directory is precious, junk, or unrecognized, only the directory name itself is printed &#8212; its contents are not searched. </p>
 <h3>baz status</h3>
 <p> <code>scan a project tree and show the tree status.</code> </p>
 <p> <code>Usage:</code> baz status [options] [dir] </p>
-<p>&nbsp;&nbsp;-V, &#8211;version&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Display a release identifier string and exit<br/>
-&nbsp;&nbsp;-s, &#8211;broken-symlinks&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Just list broken symlinks<br/>
-&nbsp;&nbsp;-u, &#8211;unrecognized-files&nbsp;&nbsp;Just list files violating naming conventions<br/>
-&nbsp;&nbsp;-t, &#8211;untagged-files&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Just list files lacking inventory ids<br/>
-&nbsp;&nbsp;-m, &#8211;missing-files&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Just list inventory ids lacking corresponding files<br/>
-&nbsp;&nbsp;-d, &#8211;duplicate-ids&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Just list duplicated ids<br/>
-&nbsp;&nbsp;-c, &#8211;conflicted&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Just list conflicted files<br/>
+<p>&nbsp;&nbsp;-V, --version&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Display a release identifier string and exit<br/>
+&nbsp;&nbsp;-s, --broken-symlinks&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Just list broken symlinks<br/>
+&nbsp;&nbsp;-u, --unrecognized-files&nbsp;&nbsp;Just list files violating naming conventions<br/>
+&nbsp;&nbsp;-t, --untagged-files&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Just list files lacking inventory ids<br/>
+&nbsp;&nbsp;-m, --missing-files&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Just list inventory ids lacking corresponding files<br/>
+&nbsp;&nbsp;-d, --duplicate-ids&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Just list duplicated ids<br/>
+&nbsp;&nbsp;-c, --conflicted&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Just list conflicted files<br/>
 &nbsp;&nbsp;&#8211;lint&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Only lint the project tree<br/>
 &nbsp;&nbsp;&#8211;diffs&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;deprecated. use baz diff instead<br/>
 &nbsp;&nbsp;&#8211;strict&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;exit with non-0 status on&nbsp;_any_&nbsp;oddity<br/>
 &nbsp;&nbsp;&#8211;unescaped&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;show filenames in unescaped form </p>
 <p> Audit a source tree for various changes, the characters in the first column mean: C &#8211; conflicts R &#8211; renames A &#8211; adds D &#8211; deletes P &#8211; permissions ? &#8211; unexpected files By default, changes will report the status for everything within a tree. Specific changes may be ignored by passing options to the changes command </p>
-<p> Note: If conflicts have occurred, when you have resolved them, notify baz by run baz resolved &#8211;all </p>
+<p> Note: If conflicts have occurred, when you have resolved them, notify baz by run baz resolved --all </p>
 <h3>baz lint</h3>
 <p> <code>audit a source tree</code> </p>
 <p> <code>Usage:</code> baz lint [options] [dir] </p>
-<p>&nbsp;&nbsp;-s, &#8211;broken-symlinks&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Just list broken symlinks<br/>
-&nbsp;&nbsp;-u, &#8211;unrecognized-files&nbsp;&nbsp;Just list files violating naming conventions<br/>
-&nbsp;&nbsp;-t, &#8211;untagged-files&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Just list files lacking inventory ids<br/>
-&nbsp;&nbsp;-m, &#8211;missing-files&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Just list inventory ids lacking corresponding files<br/>
-&nbsp;&nbsp;-d, &#8211;duplicate-ids&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Just list duplicated ids<br/>
+<p>&nbsp;&nbsp;-s, --broken-symlinks&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Just list broken symlinks<br/>
+&nbsp;&nbsp;-u, --unrecognized-files&nbsp;&nbsp;Just list files violating naming conventions<br/>
+&nbsp;&nbsp;-t, --untagged-files&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Just list files lacking inventory ids<br/>
+&nbsp;&nbsp;-m, --missing-files&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Just list inventory ids lacking corresponding files<br/>
+&nbsp;&nbsp;-d, --duplicate-ids&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Just list duplicated ids<br/>
 &nbsp;&nbsp;&#8211;strict&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;exit with non-0 status on&nbsp;_any_&nbsp;oddity<br/>
 &nbsp;&nbsp;&#8211;unescaped&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;show filenames in unescaped form </p>
 <p> Audit a source tree for missing files, untagged files, duplicate ids, and files not matching recognized naming conventions. </p>
@@ -516,11 +516,11 @@ description: "baz – arch command line client tool"
 <h3>baz resolved</h3>
 <p> <code>Tell bazaar one or more tree problems have been resolved</code> </p>
 <p> <code>Usage:</code> baz resolved [options] FILE [FILE &#8230;] </p>
-<p>&nbsp;&nbsp;-d, &#8211;dir DIR&nbsp;&nbsp;Change to DIR first.<br/>
+<p>&nbsp;&nbsp;-d, --dir DIR&nbsp;&nbsp;Change to DIR first.<br/>
 &nbsp;&nbsp;&#8211;all&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Mark all problems as resolved<br/>
 &nbsp;&nbsp;&#8211;rejects&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Mark rejects as resolved<br/>
-&nbsp;&nbsp;-q, &#8211;quiet&nbsp;&nbsp;&nbsp;&nbsp;Suppress progress information </p>
-<p> This command is used to tell bazaar that one or more tree problems has been solved. In this version of bazaar, &#8211;all is equivalent to &#8211;rejects</p>
+&nbsp;&nbsp;-q, --quiet&nbsp;&nbsp;&nbsp;&nbsp;Suppress progress information </p>
+<p> This command is used to tell bazaar that one or more tree problems has been solved. In this version of bazaar, --all is equivalent to --rejects</p>
 <h3>baz id</h3>
 <p> <code>report the inventory id for a file</code> </p>
 <p> <code>Usage:</code> baz id [options] file &#8230; </p>
@@ -534,7 +534,7 @@ description: "baz – arch command line client tool"
 <h3>baz id-tagging-method</h3>
 <p> <code>print or change a project tree id tagging method</code> </p>
 <p> <code>Usage:</code> baz id-tagging-method [options] [method] </p>
-<p>&nbsp;&nbsp;-d, &#8211;dir DIR&nbsp;&nbsp;cd to DIR first<br/>
+<p>&nbsp;&nbsp;-d, --dir DIR&nbsp;&nbsp;cd to DIR first<br/>
 &nbsp;&nbsp;&#8211;strict&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;exit with error if method not set </p>
 <p> Print or change the method by which source files are identified in DIR (or the current directory). </p>
 <p> When setting, METHOD must be one of: </p>
@@ -543,12 +543,12 @@ description: "baz – arch command line client tool"
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;for inventory tags<br/>
 &nbsp;&nbsp;explicit&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#8212; require explicit designation of source<br/>
 &nbsp;&nbsp;tagline&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#8212; mix names, explicit and arch-tag: methods </p>
-<p> When printing, if &#8211;strict is provided but no id tagging method is explicitly set, print an error. </p>
+<p> When printing, if --strict is provided but no id tagging method is explicitly set, print an error. </p>
 <h3>baz add-id</h3>
 <p> <code>add an explicit inventory id</code> </p>
 <p> <code>Usage:</code> baz add-id [options] file &#8230; </p>
 <p>&nbsp;&nbsp;&#8211;escaped&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Provided file names may be escaped.<br/>
-&nbsp;&nbsp;-i, &#8211;id ID&nbsp;&nbsp;&nbsp;&nbsp;Specify ID, instead of using auto-generated id. </p>
+&nbsp;&nbsp;-i, --id ID&nbsp;&nbsp;&nbsp;&nbsp;Specify ID, instead of using auto-generated id. </p>
 <p> Create an explicit inventory id for FILE (which may be a regular file, symbolic link, or directory). </p>
 <h3>baz delete-id</h3>
 <p> <code>remove an explicit inventory id</code> </p>
@@ -568,18 +568,18 @@ description: "baz – arch command line client tool"
 <h3>baz explicit-default</h3>
 <p> <code>print or modify default ids</code> </p>
 <p> <code>Usage:</code> baz explicit-default [options] [TAG-PREFIX] </p>
-<p>&nbsp;&nbsp;-D, &#8211;dir DIR&nbsp;&nbsp;&nbsp;&nbsp;cd to DIR first<br/>
-&nbsp;&nbsp;-d, &#8211;delete&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;remove the default<br/>
-&nbsp;&nbsp;-s, &#8211;strong&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;use the strong default&nbsp;(default)<br/>
-&nbsp;&nbsp;-w, &#8211;weak&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;use the weak default<br/>
+<p>&nbsp;&nbsp;-D, --dir DIR&nbsp;&nbsp;&nbsp;&nbsp;cd to DIR first<br/>
+&nbsp;&nbsp;-d, --delete&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;remove the default<br/>
+&nbsp;&nbsp;-s, --strong&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;use the strong default&nbsp;(default)<br/>
+&nbsp;&nbsp;-w, --weak&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;use the weak default<br/>
 &nbsp;&nbsp;&#8211;dont-care&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;use the dont-care default </p>
 <p> For files in this directory, use: </p>
 <p>&nbsp;&nbsp;ID-PREFIX__BASENAME </p>
 <p> as the default explicit id for all files in this directory that do not have an explicit explicit id. </p>
 <p> With no arguments, print the previously set ID-PREFIX. </p>
 <p> By default, this command sets, prints or deletes a &quot;strong default&quot; &#8212; a default explicit id which overrides implicit ids. </p>
-<p> With &#8211;weak, set (or print) a weak default id which is overridden by explicit ids. </p>
-<p> The &#8211;dont-care option sets (or with -d, clears) a flag for that directory that causes unidged files not to be reported as such in &quot;baz lint&quot; reports. </p>
+<p> With --weak, set (or print) a weak default id which is overridden by explicit ids. </p>
+<p> The --dont-care option sets (or with -d, clears) a flag for that directory that causes unidged files not to be reported as such in &quot;baz lint&quot; reports. </p>
 <h3>baz id-tagging-defaults</h3>
 <p> <code>print the default =tagging-method contents</code> </p>
 <p> <code>Usage:</code> baz id-tagging-defaults [options] </p>
@@ -599,8 +599,8 @@ description: "baz – arch command line client tool"
 <h3>baz apply-changeset</h3>
 <p> <code>apply a whole-tree changeset</code> </p>
 <p> <code>Usage:</code> baz apply-changeset [options] CHANGESET [TARGET] </p>
-<p>&nbsp;&nbsp;-N, &#8211;forward&nbsp;&nbsp;&nbsp;&nbsp;pass the &#8211;forward option to&nbsp;`patch&#8217;<br/>
-&nbsp;&nbsp;-r, &#8211;reverse&nbsp;&nbsp;&nbsp;&nbsp;Apply the changeset in reverse<br/>
+<p>&nbsp;&nbsp;-N, --forward&nbsp;&nbsp;&nbsp;&nbsp;pass the --forward option to&nbsp;`patch&#8217;<br/>
+&nbsp;&nbsp;-r, --reverse&nbsp;&nbsp;&nbsp;&nbsp;Apply the changeset in reverse<br/>
 &nbsp;&nbsp;&#8211;unescaped&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;show filenames in unescaped form </p>
 <p> Apply the changeset CHANGESET to the source tree TARGET (default `.&#8217;). </p>
 <p> See also &quot;baz changeset -H&quot;. </p>
@@ -614,47 +614,47 @@ description: "baz – arch command line client tool"
 <h3>baz make-archive</h3>
 <p> <code>create a new archive directory</code> </p>
 <p> <code>Usage:</code> baz make-archive [options] [name] location </p>
-<p>&nbsp;&nbsp;-m, &#8211;mirror MASTER&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;create mirror of specified archive<br/>
-&nbsp;&nbsp;-M, &#8211;mirror-from MASTER-SOURCE&nbsp;&nbsp;create pull-based mirror of specified archive<br/>
-&nbsp;&nbsp;-l, &#8211;listing&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Keep .listing files up-to-date in this archive.<br/>
-&nbsp;&nbsp;-t, &#8211;tla&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Create a tla format archive.<br/>
-&nbsp;&nbsp;-s, &#8211;signed&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;GPG sign the contents of this archive. </p>
+<p>&nbsp;&nbsp;-m, --mirror MASTER&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;create mirror of specified archive<br/>
+&nbsp;&nbsp;-M, --mirror-from MASTER-SOURCE&nbsp;&nbsp;create pull-based mirror of specified archive<br/>
+&nbsp;&nbsp;-l, --listing&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Keep .listing files up-to-date in this archive.<br/>
+&nbsp;&nbsp;-t, --tla&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Create a tla format archive.<br/>
+&nbsp;&nbsp;-s, --signed&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;GPG sign the contents of this archive. </p>
 <p> NAME is the global name for the archive. It must be an email address with a fully qualified domain name, optionally followed by &quot;&#8211;&quot; and a string of letters, digits, periods and dashes. </p>
-<p> With &#8211;mirror, label the new archive as a mirror of MASTER. Ordinary commits can not be made to a mirror archive, however the command &quot;baz archive-mirror&quot; can write to a mirror. </p>
+<p> With --mirror, label the new archive as a mirror of MASTER. Ordinary commits can not be made to a mirror archive, however the command &quot;baz archive-mirror&quot; can write to a mirror. </p>
 <p> Two special forms of this command are available: </p>
-<p>baz make-archive &#8211;mirror MASTER LOCATION </p>
+<p>baz make-archive --mirror MASTER LOCATION </p>
 <p> is equivalent to: </p>
-<p>baz make-archive &#8211;mirror MASTER MASTER-MIRROR LOCATION </p>
+<p>baz make-archive --mirror MASTER MASTER-MIRROR LOCATION </p>
 <p> and thus &quot;baz archive-mirror MASTER&quot; will push changes from MASTER to the newly created mirror. </p>
-<p>baz make-archive &#8211;mirror-from MASTER-SOURCE LOCATION </p>
+<p>baz make-archive --mirror-from MASTER-SOURCE LOCATION </p>
 <p> is equivalent to: </p>
-<p>baz make-archive &#8211;mirror MASTER-SOURCE MASTER LOCATION </p>
+<p>baz make-archive --mirror MASTER-SOURCE MASTER LOCATION </p>
 <p> and thus &quot;baz archive-mirror MASTER&quot; will pull changes from MASTER-SOURCE to the newly created mirror. </p>
 <p> The first of these two special forms is especially handy when creating a remote mirror in which to publish a local repository. </p>
 <p> The second special form is handy when creating a local mirror of a remote archive, locally bound to the remote archive&#8217;s name. </p>
-<p> The &#8211;tla option creates a tla format archive, the default is to create a Bazaar archive. </p>
+<p> The --tla option creates a tla format archive, the default is to create a Bazaar archive. </p>
 <h3>baz import</h3>
 <p> <code>archive a full-source base-0 revision</code> </p>
 <p> <code>Usage:</code> baz import [options] [[archive]/version] </p>
-<p>&nbsp;&nbsp;-d, &#8211;dir DIR&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Import the directory DIR.<br/>
-&nbsp;&nbsp;-l, &#8211;log FILE&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Commit with log file FILE.<br/>
-&nbsp;&nbsp;-s, &#8211;summary TEXT&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;log with summary TEXT plus log-for-merge output<br/>
-&nbsp;&nbsp;-a, &#8211;automatic&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Initialise dir as a working tree, add all source-looking files in dir and import. This operation requires VERSION.<br/>
-&nbsp;&nbsp;-L, &#8211;log-message TEXT&nbsp;&nbsp;log with TEXT </p>
+<p>&nbsp;&nbsp;-d, --dir DIR&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Import the directory DIR.<br/>
+&nbsp;&nbsp;-l, --log FILE&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Commit with log file FILE.<br/>
+&nbsp;&nbsp;-s, --summary TEXT&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;log with summary TEXT plus log-for-merge output<br/>
+&nbsp;&nbsp;-a, --automatic&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Initialise dir as a working tree, add all source-looking files in dir and import. This operation requires VERSION.<br/>
+&nbsp;&nbsp;-L, --log-message TEXT&nbsp;&nbsp;log with TEXT </p>
 <p> Archive a from-scratch base revision of the tree DIR (or the current directory). Use this command to create the first revision of a new project. </p>
-<p> If &#8211;log-message is specified without &#8211;summary, then TEXT is used both as the summary and the first line of the log body. </p>
+<p> If --log-message is specified without --summary, then TEXT is used both as the summary and the first line of the log body. </p>
 <h3>baz export</h3>
 <p> <code>export all or some of a tree revision</code> </p>
 <p> <code>Usage:</code> baz export [options] [revision] [dir] </p>
-<p>&nbsp;&nbsp;-s, &#8211;silent&nbsp;&nbsp;&nbsp;no output </p>
+<p>&nbsp;&nbsp;-s, --silent&nbsp;&nbsp;&nbsp;no output </p>
 <p> Extract REVISION from an archive, creating a new source tree with no control information. </p>
 <h3>baz commit</h3>
 <p> <code>archive a changeset-based revision</code> </p>
 <p> <code>Usage:</code> baz commit [options] [file &#8230;] </p>
-<p>&nbsp;&nbsp;-d, &#8211;dir DIR&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;cd to DIR first<br/>
-&nbsp;&nbsp;-l, &#8211;log FILE&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;commit with log file FILE<br/>
-&nbsp;&nbsp;-s, &#8211;summary TEXT&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;log with summary TEXT plus log-for-merge output<br/>
-&nbsp;&nbsp;-L, &#8211;log-message TEXT&nbsp;&nbsp;log with TEXT plus log-for-merge output<br/>
+<p>&nbsp;&nbsp;-d, --dir DIR&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;cd to DIR first<br/>
+&nbsp;&nbsp;-l, --log FILE&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;commit with log file FILE<br/>
+&nbsp;&nbsp;-s, --summary TEXT&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;log with summary TEXT plus log-for-merge output<br/>
+&nbsp;&nbsp;-L, --log-message TEXT&nbsp;&nbsp;log with TEXT plus log-for-merge output<br/>
 &nbsp;&nbsp;&#8211;strict&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;strict tree-lint<br/>
 &nbsp;&nbsp;&#8211;seal&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;create a version-0 revision<br/>
 &nbsp;&nbsp;&#8211;fix&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;create a versionfix revision<br/>
@@ -662,43 +662,43 @@ description: "baz – arch command line client tool"
 &nbsp;&nbsp;&#8211;just-commit&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;only commit a simple changeset, do not add other files&nbsp;(such as ancestry,cached revisions.<br/>
 &nbsp;&nbsp;&#8211;file-list FILE&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;commit only changes to files listed in FILE<br/>
 &nbsp;&nbsp;&#8211;unescaped&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;show filenames in unescaped form<br/>
-&nbsp;&nbsp;-b, &#8211;branch&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;commit to a different branch </p>
+&nbsp;&nbsp;-b, --branch&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;commit to a different branch </p>
 <p> Archive a revision of the project tree containing DIR (or the current directory) </p>
 <p> If there are any automated ChangeLog files, update them before computing the patch set. </p>
-<p> If &#8211;log-message is specified without &#8211;summary, then TEXT is used both as the summary and the first line of the log body. </p>
+<p> If --log-message is specified without --summary, then TEXT is used both as the summary and the first line of the log body. </p>
 <h3>baz get</h3>
 <p> <code>construct a project tree for a revision</code> </p>
 <p> <code>Usage:</code> baz get [options] revision [dir] </p>
-<p>&nbsp;&nbsp;-A, &#8211;archive&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Override&nbsp;`my-default-archive&#8217;<br/>
+<p>&nbsp;&nbsp;-A, --archive&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Override&nbsp;`my-default-archive&#8217;<br/>
 &nbsp;&nbsp;&#8211;no-pristine&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;don&#8217;t save a pristine copy<br/>
 &nbsp;&nbsp;&#8211;link&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;hardlink files to revision library instead of copying<br/>
 &nbsp;&nbsp;&#8211;library&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ensure the revision is in a revision library<br/>
-&nbsp;&nbsp;&#8211;sparse&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;add library entries sparsely&nbsp;(&#8211;link, &#8211;library)<br/>
-&nbsp;&nbsp;&#8211;non-sparse&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;add library entries densely&nbsp;(&#8211;link, &#8211;library)<br/>
-&nbsp;&nbsp;-s, &#8211;silent&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;no output<br/>
+&nbsp;&nbsp;&#8211;sparse&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;add library entries sparsely&nbsp;(--link, --library)<br/>
+&nbsp;&nbsp;&#8211;non-sparse&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;add library entries densely&nbsp;(--link, --library)<br/>
+&nbsp;&nbsp;-s, --silent&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;no output<br/>
 &nbsp;&nbsp;&#8211;no-greedy-add&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;do not allow greedy libraries to add revisions<br/>
 &nbsp;&nbsp;&#8211;unescaped&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;show filenames in unescaped form </p>
 <p> Extract REVISION from an archive, creating the new project tree DIR. If DIR is not specified, store the working copy in a subdirectory of the current directory, giving it the name of the revision. CAUTION: when using the links option be sure to use copy-on-write on your editor or the revision library will be corrupted. Either way, the project tree must not already exist. </p>
 <h3>baz get-changeset</h3>
 <p> <code>retrieve a changeset from an archive</code> </p>
 <p> <code>Usage:</code> baz get-changeset [options] revision [dir] </p>
-<p>&nbsp;&nbsp;-A, &#8211;archive&nbsp;&nbsp;Override&nbsp;`my-default-archive&#8217; </p>
+<p>&nbsp;&nbsp;-A, --archive&nbsp;&nbsp;Override&nbsp;`my-default-archive&#8217; </p>
 <p> Retrieve the changeset for REVISION and store it in the directory DIR (or a directory named REVISION.patches). DIR must not already exist. </p>
 <h3>baz lock-revision</h3>
 <p> <code>lock (or unlock) an archive revision</code> </p>
 <p> <code>Usage:</code> baz lock-revision [options] VERSION|REVISION </p>
-<p>&nbsp;&nbsp;-A, &#8211;archive&nbsp;&nbsp;Override&nbsp;`my-default-archive&#8217;<br/>
-&nbsp;&nbsp;-u, &#8211;unlock&nbsp;&nbsp;&nbsp;release a lock owned by you<br/>
-&nbsp;&nbsp;-b, &#8211;break&nbsp;&nbsp;&nbsp;&nbsp;break any existing lock </p>
+<p>&nbsp;&nbsp;-A, --archive&nbsp;&nbsp;Override&nbsp;`my-default-archive&#8217;<br/>
+&nbsp;&nbsp;-u, --unlock&nbsp;&nbsp;&nbsp;release a lock owned by you<br/>
+&nbsp;&nbsp;-b, --break&nbsp;&nbsp;&nbsp;&nbsp;break any existing lock </p>
 <p> Acquire the lock needed to create REVISION. </p>
 <p> Revision must be the next patch-level in sequence, however, if no patch level is specified, the revision is automatically calculated </p>
 <h3>baz archive-mirror</h3>
 <p> <code>update an archive mirror</code> </p>
 <p> <code>Usage:</code> baz archive-mirror [options] [from [to] [limit]] </p>
 <p>&nbsp;&nbsp;&#8211;no-cached&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;don&#8217;t copy cached revisions<br/>
-&nbsp;&nbsp;-s, &#8211;summary&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;print the summary of each patch<br/>
+&nbsp;&nbsp;-s, --summary&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;print the summary of each patch<br/>
 &nbsp;&nbsp;&#8211;cached-tags&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;copy only cachedrevs for tags to other archives<br/>
-&nbsp;&nbsp;-a, &#8211;all-mirrors&nbsp;&nbsp;mirror to all known mirrors </p>
+&nbsp;&nbsp;-a, --all-mirrors&nbsp;&nbsp;mirror to all known mirrors </p>
 <p> If no arguments are given, update either the archive for the project tree you are in, or your `my-default-archive&#8217;-MIRROR archive with the contents of `my-default-archive&#8217;. </p>
 <p> If a [FROM] archive is given, update the [FROM]-MIRROR archive with the contents of the [FROM] archive </p>
 <p> If both [FROM] and [TO] archives are specified, update [TO] with the contents of [FROM] </p>
@@ -708,13 +708,13 @@ description: "baz – arch command line client tool"
 <h3>baz abrowse</h3>
 <p> <code>print an outline describing archive contents</code> </p>
 <p> <code>Usage:</code> baz abrowse [options] [limit] </p>
-<p>&nbsp;&nbsp;-r, &#8211;reverse&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;sort revisions from newest to oldest<br/>
-&nbsp;&nbsp;-s, &#8211;summary&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;print a summary of each patch<br/>
-&nbsp;&nbsp;-c, &#8211;creator&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;print the creator of each patch<br/>
-&nbsp;&nbsp;-D, &#8211;date&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;print the date of each patch<br/>
-&nbsp;&nbsp;-k, &#8211;kind&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;show each revision kind&nbsp;(import, changeset or id)<br/>
-&nbsp;&nbsp;-C, &#8211;cacherevs&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;show cached revisions<br/>
-&nbsp;&nbsp;-f, &#8211;full&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;print full patch level names<br/>
+<p>&nbsp;&nbsp;-r, --reverse&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;sort revisions from newest to oldest<br/>
+&nbsp;&nbsp;-s, --summary&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;print a summary of each patch<br/>
+&nbsp;&nbsp;-c, --creator&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;print the creator of each patch<br/>
+&nbsp;&nbsp;-D, --date&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;print the date of each patch<br/>
+&nbsp;&nbsp;-k, --kind&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;show each revision kind&nbsp;(import, changeset or id)<br/>
+&nbsp;&nbsp;-C, --cacherevs&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;show cached revisions<br/>
+&nbsp;&nbsp;-f, --full&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;print full patch level names<br/>
 &nbsp;&nbsp;&#8211;desc&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;implies -s -c -D -k -C<br/>
 &nbsp;&nbsp;&#8211;local-merges&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;list merges from the same archive<br/>
 &nbsp;&nbsp;&#8211;foreign-merges&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;list merges from other archives<br/>
@@ -736,7 +736,7 @@ description: "baz – arch command line client tool"
 <p>&nbsp;&nbsp;&#8211;all&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Search all archives<br/>
 &nbsp;&nbsp;&#8211;since SNAP-FILE&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Only show differences since SNAP-FILE<br/>
 &nbsp;&nbsp;&#8211;snap SNAP-FILE&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Snap an archive<br/>
-&nbsp;&nbsp;-f, &#8211;snap-force&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Force snap writing<br/>
+&nbsp;&nbsp;-f, --snap-force&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Force snap writing<br/>
 &nbsp;&nbsp;-r&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Reverse patch logs<br/>
 &nbsp;&nbsp;-s&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Print the summary of matching patches<br/>
 &nbsp;&nbsp;-c&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Print the creator of matching patches<br/>
@@ -745,7 +745,7 @@ description: "baz – arch command line client tool"
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(implies -s)<br/>
 &nbsp;&nbsp;&#8211;show-sealed&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Do not hide sealed branches </p>
 <p> an outline of an archive will be printed, showing the categories, branches and revisions of the specified archive if no archive is given then `my-default-archive` is used. </p>
-<p> If [LIMIT REGEX] is specified, revisions will only be shown if the category, branch or version matches [LIMIT REGEX]. If &#8211;patch-regex [REGEX] is given, then only patchlogs matching [REGEX] will be given</p>
+<p> If [LIMIT REGEX] is specified, revisions will only be shown if the category, branch or version matches [LIMIT REGEX]. If --patch-regex [REGEX] is given, then only patchlogs matching [REGEX] will be given</p>
 <h3>baz categories</h3>
 <p> <code>list the categories in an archive</code> </p>
 <p> <code>Usage:</code> baz categories [options] [archive] </p>
@@ -757,40 +757,40 @@ description: "baz – arch command line client tool"
 <h3>baz versions</h3>
 <p> <code>list the versions in an archive branch</code> </p>
 <p> <code>Usage:</code> baz versions [options] [branch] </p>
-<p>&nbsp;&nbsp;-A, &#8211;archive&nbsp;&nbsp;Override&nbsp;`my-default-archive&#8217;<br/>
-&nbsp;&nbsp;-r, &#8211;reverse&nbsp;&nbsp;sort from newest to oldest </p>
+<p>&nbsp;&nbsp;-A, --archive&nbsp;&nbsp;Override&nbsp;`my-default-archive&#8217;<br/>
+&nbsp;&nbsp;-r, --reverse&nbsp;&nbsp;sort from newest to oldest </p>
 <p> Print a list of versions within an archive branch. </p>
-<p> The list is ordinarily sorted from oldest to newest, but the order can be changed with -r (&#8211;reverse). </p>
+<p> The list is ordinarily sorted from oldest to newest, but the order can be changed with -r (--reverse). </p>
 <h3>baz revisions</h3>
 <p> <code>list the revisions in an archive version</code> </p>
 <p> <code>Usage:</code> baz revisions [options] [[archive/]version] </p>
-<p>&nbsp;&nbsp;-r, &#8211;reverse&nbsp;&nbsp;sort from newest to oldest<br/>
-&nbsp;&nbsp;-f, &#8211;full&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;list fully qualified names<br/>
-&nbsp;&nbsp;-s, &#8211;summary&nbsp;&nbsp;print a summary of each patch<br/>
-&nbsp;&nbsp;-c, &#8211;creator&nbsp;&nbsp;print the creator of each patch<br/>
-&nbsp;&nbsp;-D, &#8211;date&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;print the date of each patch </p>
+<p>&nbsp;&nbsp;-r, --reverse&nbsp;&nbsp;sort from newest to oldest<br/>
+&nbsp;&nbsp;-f, --full&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;list fully qualified names<br/>
+&nbsp;&nbsp;-s, --summary&nbsp;&nbsp;print a summary of each patch<br/>
+&nbsp;&nbsp;-c, --creator&nbsp;&nbsp;print the creator of each patch<br/>
+&nbsp;&nbsp;-D, --date&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;print the date of each patch </p>
 <p> Print a list of revisions within an archive version. </p>
-<p> The list is ordinarily sorted from oldest to newest, but the order can be changed with -r (&#8211;reverse). </p>
-<p> With optional arguments specifying patches, list only those patches, if they exist. If a listed patch does not exist, exit with status 1. The -r (&#8211;reverse) flag has no effect with optional arguments. </p>
+<p> The list is ordinarily sorted from oldest to newest, but the order can be changed with -r (--reverse). </p>
+<p> With optional arguments specifying patches, list only those patches, if they exist. If a listed patch does not exist, exit with status 1. The -r (--reverse) flag has no effect with optional arguments. </p>
 <h3>baz ancestry</h3>
 <p> <code>display the ancestory of a revision</code> </p>
 <p> <code>Usage:</code> baz ancestry [options] [revision] </p>
-<p>&nbsp;&nbsp;-d, &#8211;dir DIR&nbsp;&nbsp;cd to DIR first<br/>
-&nbsp;&nbsp;-m, &#8211;merges&nbsp;&nbsp;&nbsp;show merges into this development line<br/>
-&nbsp;&nbsp;-r, &#8211;reverse&nbsp;&nbsp;list oldest to newest<br/>
-&nbsp;&nbsp;-s, &#8211;summary&nbsp;&nbsp;print a summary of each patch<br/>
-&nbsp;&nbsp;-c, &#8211;creator&nbsp;&nbsp;print the creator of each patch<br/>
-&nbsp;&nbsp;-t, &#8211;tree&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;generate or print the tree ancestry file<br/>
-&nbsp;&nbsp;-D, &#8211;date&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;print the date of each patch </p>
+<p>&nbsp;&nbsp;-d, --dir DIR&nbsp;&nbsp;cd to DIR first<br/>
+&nbsp;&nbsp;-m, --merges&nbsp;&nbsp;&nbsp;show merges into this development line<br/>
+&nbsp;&nbsp;-r, --reverse&nbsp;&nbsp;list oldest to newest<br/>
+&nbsp;&nbsp;-s, --summary&nbsp;&nbsp;print a summary of each patch<br/>
+&nbsp;&nbsp;-c, --creator&nbsp;&nbsp;print the creator of each patch<br/>
+&nbsp;&nbsp;-t, --tree&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;generate or print the tree ancestry file<br/>
+&nbsp;&nbsp;-D, --date&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;print the date of each patch </p>
 <p> Print the ancestry of a revision. </p>
 <h3>baz ancestry-graph</h3>
 <p> <code>display the ancestory of a revision</code> </p>
 <p> <code>Usage:</code> baz ancestry-graph [options] [revision] </p>
-<p>&nbsp;&nbsp;-d, &#8211;dir DIR&nbsp;&nbsp;&nbsp;&nbsp;cd to DIR first<br/>
-&nbsp;&nbsp;-m, &#8211;merges&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;show merges into this development line<br/>
-&nbsp;&nbsp;-r, &#8211;reverse&nbsp;&nbsp;&nbsp;&nbsp;list oldest to newest<br/>
-&nbsp;&nbsp;-i, &#8211;immediate&nbsp;&nbsp;show only the immediate ancestor<br/>
-&nbsp;&nbsp;-p, &#8211;previous&nbsp;&nbsp;&nbsp;show the&nbsp;(namespace)&nbsp;previous revision </p>
+<p>&nbsp;&nbsp;-d, --dir DIR&nbsp;&nbsp;&nbsp;&nbsp;cd to DIR first<br/>
+&nbsp;&nbsp;-m, --merges&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;show merges into this development line<br/>
+&nbsp;&nbsp;-r, --reverse&nbsp;&nbsp;&nbsp;&nbsp;list oldest to newest<br/>
+&nbsp;&nbsp;-i, --immediate&nbsp;&nbsp;show only the immediate ancestor<br/>
+&nbsp;&nbsp;-p, --previous&nbsp;&nbsp;&nbsp;show the&nbsp;(namespace)&nbsp;previous revision </p>
 <p> Print a list describing the ancestry of a revision. </p>
 <h3>baz change-archive</h3>
 <p> <code>Alter properties of an archive. For instance, add signatures to an unsigned archive.</code> </p>
@@ -805,7 +805,7 @@ description: "baz – arch command line client tool"
 <p> Retrieve and print the log message for the indicated revision from its archive. </p>
 <h3>baz cacherev</h3>
 <p> <code>cache a full source tree in an archive</code> </p>
-<p> <code>Usage:</code> baz cacherev [options] [ARCHIVE/[PACKAGE[&#8211;VERSION[&#8211;PATCHLEVEL]]]] or [PATCHLEVEL] </p>
+<p> <code>Usage:</code> baz cacherev [options] [ARCHIVE/[PACKAGE[--VERSION[--PATCHLEVEL]]]] or [PATCHLEVEL] </p>
 <p> Cache a full-text copy of the indicated revision in the archive. This can speed up subsequent calls to &quot;baz get&quot; for that and subsequent revisions. </p>
 <p> If no nothing is specified, but the command is run from within a project tree, cache the latest revision in the default version of that tree. </p>
 <h3>baz cachedrevs</h3>
@@ -816,7 +816,7 @@ description: "baz – arch command line client tool"
 <h3>baz uncacherev</h3>
 <p> <code>remove a cached full source tree from an archive</code> </p>
 <p> <code>Usage:</code> baz uncacherev [options] revision [dir] </p>
-<p>&nbsp;&nbsp;-A, &#8211;archive&nbsp;&nbsp;Override&nbsp;`my-default-archive&#8217; </p>
+<p>&nbsp;&nbsp;-A, --archive&nbsp;&nbsp;Override&nbsp;`my-default-archive&#8217; </p>
 <p> Remove the cached form of REVISION from its archive. </p>
 <p> If REVISION is not specified, but the command is run from within a project tree, uncache the latest revision in the default version of that tree. </p>
 <p> Also see &quot;baz cacherev -H&quot;. </p>
@@ -853,41 +853,41 @@ description: "baz – arch command line client tool"
 <h3>baz make-log</h3>
 <p> <code>initialize a new log file entry</code> </p>
 <p> <code>Usage:</code> baz make-log [options] [version] </p>
-<p>&nbsp;&nbsp;-A, &#8211;archive&nbsp;&nbsp;Override&nbsp;`my-default-archive&#8217;<br/>
-&nbsp;&nbsp;-d, &#8211;dir DIR&nbsp;&nbsp;cd to DIR first<br/>
+<p>&nbsp;&nbsp;-A, --archive&nbsp;&nbsp;Override&nbsp;`my-default-archive&#8217;<br/>
+&nbsp;&nbsp;-d, --dir DIR&nbsp;&nbsp;cd to DIR first<br/>
 &nbsp;&nbsp;&#8211;no-file&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Display filename, but do not create file. </p>
 <p> Create (if needed) a log entry file in the root of the project tree containing DIR, for the indicated VERSION. </p>
 <p> The name of the new log file is printed to standard output. </p>
 <h3>baz log-versions</h3>
 <p> <code>list patch log versions in a project tree</code> </p>
 <p> <code>Usage:</code> baz log-versions [options] </p>
-<p>&nbsp;&nbsp;-d, &#8211;dir DIR&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;cd to DIR first<br/>
-&nbsp;&nbsp;-a, &#8211;archive ARCHIVE&nbsp;&nbsp;&nbsp;&nbsp;list only logs for ARCHIVE<br/>
-&nbsp;&nbsp;-c, &#8211;category CATEGORY&nbsp;&nbsp;list only logs for CATEGORY<br/>
-&nbsp;&nbsp;-b, &#8211;branch BRANCH&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;list only logs for BRANCH<br/>
-&nbsp;&nbsp;-v, &#8211;vsn VERSION&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;list only logs for VERSION<br/>
-&nbsp;&nbsp;-r, &#8211;reverse&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;reverse the sort order </p>
+<p>&nbsp;&nbsp;-d, --dir DIR&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;cd to DIR first<br/>
+&nbsp;&nbsp;-a, --archive ARCHIVE&nbsp;&nbsp;&nbsp;&nbsp;list only logs for ARCHIVE<br/>
+&nbsp;&nbsp;-c, --category CATEGORY&nbsp;&nbsp;list only logs for CATEGORY<br/>
+&nbsp;&nbsp;-b, --branch BRANCH&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;list only logs for BRANCH<br/>
+&nbsp;&nbsp;-v, --vsn VERSION&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;list only logs for VERSION<br/>
+&nbsp;&nbsp;-r, --reverse&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;reverse the sort order </p>
 <p> Print the list of versions for which there are patch logs in the project tree containing DIR (or the current directory). </p>
 <h3>baz add-log-version</h3>
 <p> <code>add a patch log version to a project tree</code> </p>
 <p> <code>Usage:</code> baz add-log-version [options] [archive]/version </p>
-<p>&nbsp;&nbsp;-A, &#8211;archive&nbsp;&nbsp;Override&nbsp;`my-default-archive&#8217;<br/>
-&nbsp;&nbsp;-d, &#8211;dir DIR&nbsp;&nbsp;cd to DIR first </p>
+<p>&nbsp;&nbsp;-A, --archive&nbsp;&nbsp;Override&nbsp;`my-default-archive&#8217;<br/>
+&nbsp;&nbsp;-d, --dir DIR&nbsp;&nbsp;cd to DIR first </p>
 <p> Add an initially empty list of patch log for VERSION to the project tree containing DIR (or the current directory). </p>
 <p> A project tree patch log is a pre-requisite for checking the directory in on that version, or updating with patches from that version. </p>
 <p> Note that versions recorded for a project tree are recorded by fully qualified version names: an archive name plus the name of a version within that archive. </p>
 <h3>baz remove-log-version</h3>
 <p> <code>remove a version&#8217;s patch log from a project tree</code> </p>
 <p> <code>Usage:</code> baz remove-log-version [options] [archive]/version </p>
-<p>&nbsp;&nbsp;-A, &#8211;archive&nbsp;&nbsp;Override&nbsp;`my-default-archive&#8217;<br/>
-&nbsp;&nbsp;-d, &#8211;dir DIR&nbsp;&nbsp;cd to DIR first </p>
+<p>&nbsp;&nbsp;-A, --archive&nbsp;&nbsp;Override&nbsp;`my-default-archive&#8217;<br/>
+&nbsp;&nbsp;-d, --dir DIR&nbsp;&nbsp;cd to DIR first </p>
 <p> Remove the patch log for VERSION from the project tree containing DIR (or the current directory). </p>
 <p> Use this command with caution &#8212; it erases revision history from the project tree! </p>
 <h3>baz log</h3>
 <p> <code>Show the log messages for the working directory or given</code> </p>
 <p> <code>Usage:</code> baz log [-f|&#8211;full] [-r start[:end]] </p>
-<p>&nbsp;&nbsp;-r, &#8211;range&nbsp;&nbsp;&nbsp;&nbsp;-r start[:end], where start+end are PATCH or PACKAGE<br/>
-&nbsp;&nbsp;-f, &#8211;full&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;show the entire log message rather than the summary </p>
+<p>&nbsp;&nbsp;-r, --range&nbsp;&nbsp;&nbsp;&nbsp;-r start[:end], where start+end are PATCH or PACKAGE<br/>
+&nbsp;&nbsp;-f, --full&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;show the entire log message rather than the summary </p>
 <p> files/directories, since the beginning of time (crossing copies/renames) or since/between the revisions/dates given. Can also be run out of a working directory to<br/>
 &nbsp;interrogate an archive instead of a working tree-&gt; </p>
 <p> Examples: Show me the changes made to scripts/dpkg-source.pl in the archive:<br/>
@@ -901,28 +901,28 @@ description: "baz – arch command line client tool"
 <h3>baz logs</h3>
 <p> <code>list patch logs for a version in a project tree</code> </p>
 <p> <code>Usage:</code> baz logs [options] [[archive]/version &#8230;] </p>
-<p>&nbsp;&nbsp;-A, &#8211;archive&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Override&nbsp;`my-default-archive&#8217;<br/>
-&nbsp;&nbsp;-d, &#8211;dir DIR&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;cd to DIR first<br/>
-&nbsp;&nbsp;-r, &#8211;reverse&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;sort from newest to oldest<br/>
-&nbsp;&nbsp;-s, &#8211;summary&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;print the summary of each patch<br/>
-&nbsp;&nbsp;-c, &#8211;creator&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;print the creator of each patch<br/>
-&nbsp;&nbsp;-D, &#8211;date&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;print the date of each patch<br/>
+<p>&nbsp;&nbsp;-A, --archive&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Override&nbsp;`my-default-archive&#8217;<br/>
+&nbsp;&nbsp;-d, --dir DIR&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;cd to DIR first<br/>
+&nbsp;&nbsp;-r, --reverse&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;sort from newest to oldest<br/>
+&nbsp;&nbsp;-s, --summary&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;print the summary of each patch<br/>
+&nbsp;&nbsp;-c, --creator&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;print the creator of each patch<br/>
+&nbsp;&nbsp;-D, --date&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;print the date of each patch<br/>
 &nbsp;&nbsp;&#8211;local-merges&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;list merges from the same archive<br/>
 &nbsp;&nbsp;&#8211;foreign-merges&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;list merges from other archives<br/>
 &nbsp;&nbsp;&#8211;merges&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;list all merges<br/>
-&nbsp;&nbsp;-f, &#8211;full&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;print full patch level names </p>
+&nbsp;&nbsp;-f, --full&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;print full patch level names </p>
 <p> Print the list of patches applied to a project tree DIR (or the current directory) from VERSION. </p>
 <h3>baz cat-log</h3>
 <p> <code>print the contents of a project tree log entry</code> </p>
 <p> <code>Usage:</code> baz cat-log [options] revision-spec </p>
-<p>&nbsp;&nbsp;-A, &#8211;archive&nbsp;&nbsp;Override&nbsp;`my-default-archive&#8217;<br/>
-&nbsp;&nbsp;-d, &#8211;dir DIR&nbsp;&nbsp;cd to DIR first </p>
+<p>&nbsp;&nbsp;-A, --archive&nbsp;&nbsp;Override&nbsp;`my-default-archive&#8217;<br/>
+&nbsp;&nbsp;-d, --dir DIR&nbsp;&nbsp;cd to DIR first </p>
 <p> Retrieve and print the patch log for the indicated revision from a project tree. </p>
 <h3>baz changelog</h3>
 <p> <code>generate a ChangeLog from a patch log</code> </p>
 <p> <code>Usage:</code> baz changelog [options] [[archive]/version] </p>
-<p>&nbsp;&nbsp;-A, &#8211;archive&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Override&nbsp;`my-default-archive&#8217;<br/>
-&nbsp;&nbsp;-d, &#8211;dir DIR&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;cd to DIR first<br/>
+<p>&nbsp;&nbsp;-A, --archive&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Override&nbsp;`my-default-archive&#8217;<br/>
+&nbsp;&nbsp;-d, --dir DIR&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;cd to DIR first<br/>
 &nbsp;&nbsp;&#8211;no-files&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;exclude file lists from ChangeLog<br/>
 &nbsp;&nbsp;&#8211;untagged&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;don&#8217;t implicitly tag the output file<br/>
 &nbsp;&nbsp;&#8211;new-entry PATCH,FILE&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;make FILE the first&nbsp;(top)&nbsp;entry<br/>
@@ -931,49 +931,49 @@ description: "baz – arch command line client tool"
 <h3>baz log-for-merge</h3>
 <p> <code>generate a log entry body for a merge</code> </p>
 <p> <code>Usage:</code> baz log-for-merge [options] [[archive]/version] </p>
-<p>&nbsp;&nbsp;-A, &#8211;archive&nbsp;&nbsp;Override&nbsp;`my-default-archive&#8217;<br/>
-&nbsp;&nbsp;-d, &#8211;dir DIR&nbsp;&nbsp;cd to DIR first<br/>
-&nbsp;&nbsp;-r, &#8211;reverse&nbsp;&nbsp;sort from newest to oldest </p>
+<p>&nbsp;&nbsp;-A, --archive&nbsp;&nbsp;Override&nbsp;`my-default-archive&#8217;<br/>
+&nbsp;&nbsp;-d, --dir DIR&nbsp;&nbsp;cd to DIR first<br/>
+&nbsp;&nbsp;-r, --reverse&nbsp;&nbsp;sort from newest to oldest </p>
 <p> Generate a log entry body describing a merge into VERSION. </p>
 <h3>baz merges</h3>
 <p> <code>report where two branches have been merged</code> </p>
 <p> <code>Usage:</code> baz merges [options] INTO [FROM] </p>
-<p>&nbsp;&nbsp;-d, &#8211;dir DIR&nbsp;&nbsp;cd to DIR first<br/>
-&nbsp;&nbsp;-r, &#8211;reverse&nbsp;&nbsp;sort from newest to oldest<br/>
-&nbsp;&nbsp;-f, &#8211;full&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;print full patch level names </p>
+<p>&nbsp;&nbsp;-d, --dir DIR&nbsp;&nbsp;cd to DIR first<br/>
+&nbsp;&nbsp;-r, --reverse&nbsp;&nbsp;sort from newest to oldest<br/>
+&nbsp;&nbsp;-f, --full&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;print full patch level names </p>
 <p> Print a list of pairs of patch level names: </p>
 <p>&nbsp;&nbsp;%s<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>%s&nbsp;&nbsp;&nbsp;INTO-RVN&nbsp;&nbsp;FROM-RVN</p>
 <p> where each pair indicates that at patch level INTO-RVN of INTO, the patch log entry FROM-RVN was added. </p>
 <p> FROM may be a branch name, version name, or revision name. If a branch or version name, all merges from that branch or version are reported. If a revision name, only the merge points for that specific revision are reported. </p>
 <p> INTO may be a version name or revision name. If a version name, all merge points within that version are printed. If a revision name, all merge points at that revision or earlier are printed. </p>
 <p> Output is sorted using patch-level ordering of the first column. </p>
-<p> Included patches are listed by full name unless FROM is a revision name. If FROM is a revision, &#8211;full causes its full name to be printed. </p>
+<p> Included patches are listed by full name unless FROM is a revision name. If FROM is a revision, --full causes its full name to be printed. </p>
 <h3>baz new-merges</h3>
 <p> <code>list tree patches new to a version</code> </p>
 <p> <code>Usage:</code> baz new-merges [options] [[archive]/version] </p>
-<p>&nbsp;&nbsp;-A, &#8211;archive&nbsp;&nbsp;Override&nbsp;`my-default-archive&#8217;<br/>
-&nbsp;&nbsp;-d, &#8211;dir DIR&nbsp;&nbsp;cd to DIR first<br/>
-&nbsp;&nbsp;-r, &#8211;reverse&nbsp;&nbsp;sort from newest to oldest </p>
+<p>&nbsp;&nbsp;-A, --archive&nbsp;&nbsp;Override&nbsp;`my-default-archive&#8217;<br/>
+&nbsp;&nbsp;-d, --dir DIR&nbsp;&nbsp;cd to DIR first<br/>
+&nbsp;&nbsp;-r, --reverse&nbsp;&nbsp;sort from newest to oldest </p>
 <p> List all patch log entries in the tree containing DIR that have not already been merged with VERSION. </p>
 <h2>MULTI-PROJECT CONFIGURATION COMMANDS</h2>
 <h3>baz build-config</h3>
 <p> <code>instantiate a multi-project config</code> </p>
 <p> <code>Usage:</code> baz build-config [options] config </p>
-<p>&nbsp;&nbsp;-d, &#8211;dir DIR&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;cd to DIR first<br/>
+<p>&nbsp;&nbsp;-d, --dir DIR&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;cd to DIR first<br/>
 &nbsp;&nbsp;&#8211;no-pristines&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;don&#8217;t create pristine copies<br/>
 &nbsp;&nbsp;&#8211;link&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;hardlink files to revision library instead of copying<br/>
 &nbsp;&nbsp;&#8211;library&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ensure revisions are in the revision library<br/>
-&nbsp;&nbsp;&#8211;sparse&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;add library entries sparsely&nbsp;(&#8211;link, &#8211;library)<br/>
+&nbsp;&nbsp;&#8211;sparse&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;add library entries sparsely&nbsp;(--link, --library)<br/>
 &nbsp;&nbsp;&#8211;no-greedy-add&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;do not allow greedy libraries to add revisions<br/>
-&nbsp;&nbsp;-r, &#8211;release-id&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;overwrite ./=RELEASE-ID for this config </p>
+&nbsp;&nbsp;-r, --release-id&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;overwrite ./=RELEASE-ID for this config </p>
 <p> Build the named configuration. See also baz cat-config -H&quot;. </p>
 <h3>baz cat-config</h3>
 <p> <code>output information about a multi-project config</code> </p>
 <p> <code>Usage:</code> baz cat-config [options] config </p>
-<p>&nbsp;&nbsp;-d, &#8211;dir DIR&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;cd to DIR first<br/>
-&nbsp;&nbsp;-o, &#8211;output CFG&nbsp;&nbsp;write the output as config CFG<br/>
-&nbsp;&nbsp;-f, &#8211;force&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;overwrite an exiting config&nbsp;(with &#8211;output)<br/>
-&nbsp;&nbsp;-s, &#8211;snap&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Show current patch levels of subtree packages.<br/>
+<p>&nbsp;&nbsp;-d, --dir DIR&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;cd to DIR first<br/>
+&nbsp;&nbsp;-o, --output CFG&nbsp;&nbsp;write the output as config CFG<br/>
+&nbsp;&nbsp;-f, --force&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;overwrite an exiting config&nbsp;(with --output)<br/>
+&nbsp;&nbsp;-s, --snap&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Show current patch levels of subtree packages.<br/>
 &nbsp;&nbsp;&#8211;unescaped&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;show filenames in unescaped form </p>
 <p> Parse and print the indicate config file from a project tree </p>
 <p> A config file contains blank lines, comment lines starting with &quot;#&quot;, and config specification lines. The config file called $NAME is stored in a project tree as ./configs/$NAME or as ./$NAME. </p>
@@ -982,39 +982,39 @@ description: "baz – arch command line client tool"
 <p>./src/arch&nbsp;&nbsp;&nbsp;lord [at] emf.net&#8211;2003b/arch&#8211;devo&#8211;1.0 </p>
 <p> means that, when building the configuration, the latest revision of arch&#8211;devo&#8211;1.0 should be created within the tree as ./src/arch. </p>
 <p> The project specification can be a branch name, version name or the name of a specific revision. </p>
-<p> The option &#8211;snap says to examine the project tree to find out which revisions of configured project are printed, and generate a new config specification that references those specific revisions. For example, the output for the line shown above might be: </p>
+<p> The option --snap says to examine the project tree to find out which revisions of configured project are printed, and generate a new config specification that references those specific revisions. For example, the output for the line shown above might be: </p>
 <p>&nbsp;./src/arch&nbsp;&nbsp;lord [at] emf.net&#8211;2003b/arch&#8211;devo&#8211;1.0&#8211;patch-21 </p>
-<p> The option &#8211;output causes the output from this command to be recorded as a new configuration file (or to replace an existing file if &#8211;force is provided). </p>
+<p> The option --output causes the output from this command to be recorded as a new configuration file (or to replace an existing file if --force is provided). </p>
 <h2>COMMANDS FOR BRANCHING AND MERGING</h2>
 <h3>baz branch</h3>
 <p> <code>create a branch</code> </p>
 <p> <code>Usage:</code> baz branch [options] [SOURCE] BRANCH </p>
-<p>&nbsp;&nbsp;-l, &#8211;log FILE&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;commit with log file FILE<br/>
+<p>&nbsp;&nbsp;-l, --log FILE&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;commit with log file FILE<br/>
 &nbsp;&nbsp;&#8211;no-cacherev&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Do not cacherev tag even if different archive<br/>
 &nbsp;&nbsp;&#8211;seal&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;create a version-0 revision<br/>
 &nbsp;&nbsp;&#8211;fix&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;create a versionfix revision<br/>
-&nbsp;&nbsp;-d, &#8211;dir DIR&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;cd to DIR first </p>
+&nbsp;&nbsp;-d, --dir DIR&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;cd to DIR first </p>
 <p> Create the continuation at the next patch level of BRANCH which is equivalent to SOURCE. </p>
 <p> If SOURCE is not specified, the current project tree revision is used, and the project tree is switched to BRANCH </p>
 <h3>baz merge</h3>
 <p> <code>merge from another branch</code> </p>
 <p> <code>Usage:</code> baz merge [options] [FROM] </p>
-<p>&nbsp;&nbsp;-c, &#8211;changes OUTPUT&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Generate but don&#8217;t apply the changeset.<br/>
-&nbsp;&nbsp;-r, &#8211;reference VERSION&nbsp;&nbsp;Set reference version&nbsp;(default: project tree version)<br/>
+<p>&nbsp;&nbsp;-c, --changes OUTPUT&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Generate but don&#8217;t apply the changeset.<br/>
+&nbsp;&nbsp;-r, --reference VERSION&nbsp;&nbsp;Set reference version&nbsp;(default: project tree version)<br/>
 &nbsp;&nbsp;&#8211;show-merge-points&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Calculate the trees to use for merging, show their ids and exit.<br/>
 &nbsp;&nbsp;&#8211;star-merge&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Use the more restrictive star merge algorithm for choosing the common ancestor<br/>
 &nbsp;&nbsp;&#8211;trace&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Trace the selection of the merge points.<br/>
 &nbsp;&nbsp;&#8211;two-way&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Perform a 2-way merge.<br/>
-&nbsp;&nbsp;-t, &#8211;three-way&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(Deprecated &#8211; now default)&nbsp;Perform a 3-way merge.<br/>
-&nbsp;&nbsp;-d, &#8211;dir DIR&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Operate on project tree in DIR&nbsp;(default&nbsp;`.&#8217;)<br/>
+&nbsp;&nbsp;-t, --three-way&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(Deprecated &#8211; now default)&nbsp;Perform a 3-way merge.<br/>
+&nbsp;&nbsp;-d, --dir DIR&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Operate on project tree in DIR&nbsp;(default&nbsp;`.&#8217;)<br/>
 &nbsp;&nbsp;&#8211;unescaped&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;show filenames in unescaped form </p>
 <p> Merge changes from FROM into the project tree, considering common ancestry from the project tree reference version, REFERENCE (which defaults to the tree version of the project tree). If FROM is not given, it defaults to the tree revision. </p>
-<p> The &#8211;star-merge option is for use in situations where the pattern of merges between branches is strictly a star. If you desire standard external rejection hunks, you should use &#8211;star-merge &#8211;two-way. </p>
-<p> By default, merge will perform a three way merge, using any of the &#8216;best&#8217; common ancestors available. When used in a star development model, the results will be the same as with &#8211;star-merge. However when used in a mesh model, where teams of developers are collaborating with each other, the chosen common ancestor will be the closest commont text, reducing spurious conflicts. </p>
+<p> The --star-merge option is for use in situations where the pattern of merges between branches is strictly a star. If you desire standard external rejection hunks, you should use --star-merge --two-way. </p>
+<p> By default, merge will perform a three way merge, using any of the &#8216;best&#8217; common ancestors available. When used in a star development model, the results will be the same as with --star-merge. However when used in a mesh model, where teams of developers are collaborating with each other, the chosen common ancestor will be the closest commont text, reducing spurious conflicts. </p>
 <p> FROM indicates a revision (it may be specified as a version name, indicating the latest revision in that version). </p>
 <p> TREE is the project tree into which the merge will occur. </p>
-<p> The mesh or graph algorithm details: merge works by computing the closest common ancestor. This is defined as the common ancestor that is reachable in a minimal number of hops from Both FROM and TREE. When multiple ancestors are reachable in the same number of hops, only ancestors with no children reachable in the same number of hops are chosen. If there are multiple ancestors left to choose from, an arbitrary one is chosen. This is optimised for diff3 merges, use of &#8211;two-way is NOT RECOMMENDED without also specifying &#8211;star-merge. </p>
-<p> The &#8211;star-merge option details: Star-merge works by computing the most recent ANCESTOR revision of REFERENCE and FROM and then applying the changeset: </p>
+<p> The mesh or graph algorithm details: merge works by computing the closest common ancestor. This is defined as the common ancestor that is reachable in a minimal number of hops from Both FROM and TREE. When multiple ancestors are reachable in the same number of hops, only ancestors with no children reachable in the same number of hops are chosen. If there are multiple ancestors left to choose from, an arbitrary one is chosen. This is optimised for diff3 merges, use of --two-way is NOT RECOMMENDED without also specifying --star-merge. </p>
+<p> The --star-merge option details: Star-merge works by computing the most recent ANCESTOR revision of REFERENCE and FROM and then applying the changeset: </p>
 <p>&nbsp;&nbsp;&nbsp;delta&nbsp;(ANCESTOR, FROM) </p>
 <p> to TREE. </p>
 <p> The &quot;most recent ancestor&quot; is defined as follows: </p>
@@ -1027,7 +1027,7 @@ description: "baz – arch command line client tool"
 <h3>baz update</h3>
 <p> <code>update a project tree to reflect recent archived changes</code> </p>
 <p> <code>Usage:</code> baz update [options] [version/revision] </p>
-<p>&nbsp;&nbsp;-d, &#8211;dir DIR&nbsp;&nbsp;&nbsp;&nbsp;Update project tree in DIR&nbsp;(default&nbsp;`.&#8217;)<br/>
+<p>&nbsp;&nbsp;-d, --dir DIR&nbsp;&nbsp;&nbsp;&nbsp;Update project tree in DIR&nbsp;(default&nbsp;`.&#8217;)<br/>
 &nbsp;&nbsp;&#8211;dest DEST&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Instead of modifying the project tree in-place,<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;make a copy of it to DEST and apply the result to that<br/>
 &nbsp;&nbsp;&#8211;unescaped&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;show filenames in unescaped form </p>
@@ -1039,23 +1039,23 @@ description: "baz – arch command line client tool"
 <p>&nbsp;&nbsp;&#8211;list FILE&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;read a list of patches to apply<br/>
 &nbsp;&nbsp;&#8211;new&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;replay only new patches<br/>
 &nbsp;&nbsp;&#8211;reverse&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;reverse the named patch<br/>
-&nbsp;&nbsp;-d, &#8211;dir DIR&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Operate on project tree in DIR&nbsp;(default&nbsp;`.&#8217;)<br/>
+&nbsp;&nbsp;-d, --dir DIR&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Operate on project tree in DIR&nbsp;(default&nbsp;`.&#8217;)<br/>
 &nbsp;&nbsp;&#8211;dest DEST&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Instead of modifying the project tree in-place,<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;make a copy of it to DEST and apply the result to that<br/>
 &nbsp;&nbsp;&#8211;skip-present&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;skip patches that contain 1 or more patch logs already in this tree<br/>
 &nbsp;&nbsp;&#8211;unescaped&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;show filenames in unescaped form </p>
 <p> The result is formed by applying patches in the latest revision of VERSION (or the default version of the project tree), stopping after the first patch that causes conflicts. If multiple VERSIONs are specified, they are applied in turn. </p>
 <p> If one or more specific REVISIONs (including patch-levels) is specified instead, only those patch sets, and no others, will be applied. </p>
-<p> With the &#8211;list option, read a list of patches to apply from FILE (- for standard input). Complete revision names should be listed, one per line. replay will stop at the first patch in the list that causes a merge conflict, leaving behind files with names of the form: </p>
+<p> With the --list option, read a list of patches to apply from FILE (- for standard input). Complete revision names should be listed, one per line. replay will stop at the first patch in the list that causes a merge conflict, leaving behind files with names of the form: </p>
 <p>,,replay.conflicts-in &#8212;&nbsp;&nbsp;the name of the patch that caused conflicts </p>
 <p>,,replay.remaining&nbsp;&nbsp;&nbsp;&nbsp;&#8212;&nbsp;&nbsp;the list of patches not yet applied </p>
 <h3>baz apply-delta</h3>
 <p> <code>compute a changeset between any two trees or revisions and apply it to a project tree</code> </p>
 <p> <code>Usage:</code> baz apply-delta [options] FROM(REVISION|DIR) TO(REVISION|DIR) </p>
-<p>&nbsp;&nbsp;-A, &#8211;archive&nbsp;&nbsp;&nbsp;&nbsp;Override&nbsp;`my-default-archive&#8217;<br/>
-&nbsp;&nbsp;-q, &#8211;quiet&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;instruct command to be quieter when applying delta<br/>
-&nbsp;&nbsp;-d, &#8211;dir DIR&nbsp;&nbsp;&nbsp;&nbsp;Operate on project tree in DIR&nbsp;(default&nbsp;`.&#8217;)<br/>
-&nbsp;&nbsp;-t, &#8211;three-way&nbsp;&nbsp;Perform a 3-way&nbsp;(diff3-style)&nbsp;merge.<br/>
+<p>&nbsp;&nbsp;-A, --archive&nbsp;&nbsp;&nbsp;&nbsp;Override&nbsp;`my-default-archive&#8217;<br/>
+&nbsp;&nbsp;-q, --quiet&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;instruct command to be quieter when applying delta<br/>
+&nbsp;&nbsp;-d, --dir DIR&nbsp;&nbsp;&nbsp;&nbsp;Operate on project tree in DIR&nbsp;(default&nbsp;`.&#8217;)<br/>
+&nbsp;&nbsp;-t, --three-way&nbsp;&nbsp;Perform a 3-way&nbsp;(diff3-style)&nbsp;merge.<br/>
 &nbsp;&nbsp;&#8211;dest DEST&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Instead of modifying the project tree in-place,<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;make a copy of it to DEST and apply the result to that<br/>
 &nbsp;&nbsp;&#8211;unescaped&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;show filenames in unescaped form </p>
@@ -1067,20 +1067,20 @@ description: "baz – arch command line client tool"
 <h3>baz missing</h3>
 <p> <code>print patches missing from a project tree</code> </p>
 <p> <code>Usage:</code> baz missing [options] [version] </p>
-<p>&nbsp;&nbsp;-A, &#8211;archive&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Override&nbsp;`my-default-archive&#8217;<br/>
-&nbsp;&nbsp;-d, &#8211;dir DIR&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;cd to DIR first<br/>
-&nbsp;&nbsp;-r, &#8211;reverse&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;sort from newest to oldest<br/>
-&nbsp;&nbsp;-s, &#8211;summary&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;display a summary of each missing patch<br/>
-&nbsp;&nbsp;-c, &#8211;creator&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;display the creator of each missing patch<br/>
-&nbsp;&nbsp;-D, &#8211;date&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;display the date of each missing patch<br/>
+<p>&nbsp;&nbsp;-A, --archive&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Override&nbsp;`my-default-archive&#8217;<br/>
+&nbsp;&nbsp;-d, --dir DIR&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;cd to DIR first<br/>
+&nbsp;&nbsp;-r, --reverse&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;sort from newest to oldest<br/>
+&nbsp;&nbsp;-s, --summary&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;display a summary of each missing patch<br/>
+&nbsp;&nbsp;-c, --creator&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;display the creator of each missing patch<br/>
+&nbsp;&nbsp;-D, --date&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;display the date of each missing patch<br/>
 &nbsp;&nbsp;&#8211;unqualified&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;print unqualified revision names<br/>
 &nbsp;&nbsp;&#8211;skip-present&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;skip patches that contain 1 or more patch logs already in this tree </p>
 <p> Print a list of patches missing in the project tree containing DIR (or the current directory) for VERSION (or the default version. of the project tree). </p>
 <h3>baz join-branch</h3>
 <p> <code>add a version as an ancestor of a project tree</code> </p>
 <p> <code>Usage:</code> baz join-branch [options] version </p>
-<p>&nbsp;&nbsp;-A, &#8211;archive&nbsp;&nbsp;&nbsp;&nbsp;Override&nbsp;`my-default-archive&#8217;<br/>
-&nbsp;&nbsp;-d, &#8211;dir DIR&nbsp;&nbsp;&nbsp;&nbsp;Operate on project tree in DIR&nbsp;(default&nbsp;`.&#8217;)<br/>
+<p>&nbsp;&nbsp;-A, --archive&nbsp;&nbsp;&nbsp;&nbsp;Override&nbsp;`my-default-archive&#8217;<br/>
+&nbsp;&nbsp;-d, --dir DIR&nbsp;&nbsp;&nbsp;&nbsp;Operate on project tree in DIR&nbsp;(default&nbsp;`.&#8217;)<br/>
 &nbsp;&nbsp;&#8211;dest DEST&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Instead of modifying the project tree in-place,<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;make a copy of it to DEST and apply the result to that<br/>
 &nbsp;&nbsp;&#8211;unescaped&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;show filenames in unescaped form </p>
@@ -1088,7 +1088,7 @@ description: "baz – arch command line client tool"
 <h3>baz sync-tree</h3>
 <p> <code>unify a project tree&#8217;s patch-log with a given revision</code> </p>
 <p> <code>Usage:</code> baz sync-tree [options] revision </p>
-<p>&nbsp;&nbsp;-d, &#8211;dir DIR&nbsp;&nbsp;&nbsp;&nbsp;Operate on project tree in DIR&nbsp;(default&nbsp;`.&#8217;)<br/>
+<p>&nbsp;&nbsp;-d, --dir DIR&nbsp;&nbsp;&nbsp;&nbsp;Operate on project tree in DIR&nbsp;(default&nbsp;`.&#8217;)<br/>
 &nbsp;&nbsp;&#8211;dest DEST&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Instead of modifying the project tree in-place,<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;make a copy of it to DEST and apply the result to that<br/>
 &nbsp;&nbsp;&#8211;unescaped&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;show filenames in unescaped form </p>
@@ -1096,11 +1096,11 @@ description: "baz – arch command line client tool"
 <h3>baz delta</h3>
 <p> <code>compute a changeset (or diff) between any two trees or revisions</code> </p>
 <p> <code>Usage:</code> baz delta [options] (REVISION|TREE)-A (REVISION|TREE)-B [DESTDIR] </p>
-<p>&nbsp;&nbsp;-A, &#8211;archive&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Override&nbsp;`my-default-archive&#8217;<br/>
-&nbsp;&nbsp;-q, &#8211;quiet&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;quiet down progress reports while computing changeset<br/>
-&nbsp;&nbsp;-n, &#8211;no-changeset&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;do not generate a changeset<br/>
+<p>&nbsp;&nbsp;-A, --archive&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Override&nbsp;`my-default-archive&#8217;<br/>
+&nbsp;&nbsp;-q, --quiet&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;quiet down progress reports while computing changeset<br/>
+&nbsp;&nbsp;-n, --no-changeset&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;do not generate a changeset<br/>
 &nbsp;&nbsp;&#8211;diffs&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;print changeset report with diffs&nbsp;(implies -n)<br/>
-&nbsp;&nbsp;-p, &#8211;show-c-function&nbsp;&nbsp;Show which C function each change is in.<br/>
+&nbsp;&nbsp;-p, --show-c-function&nbsp;&nbsp;Show which C function each change is in.<br/>
 &nbsp;&nbsp;&#8211;unescaped&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;show filenames in unescaped form </p>
 <p> Given (REVISION|TREE)-A and (REVISION|TREE)-B, baz will build a changeset that comprises the changes between REVISION-A and REVISION-B </p>
 <p> Example:<br/>
@@ -1108,43 +1108,43 @@ description: "baz – arch command line client tool"
 <p>&nbsp;&nbsp;Will pull patch-6 and patch-8 from baz&#8211;devo&#8211;1.1 and compute<br/>
 &nbsp;&nbsp;a changeset, which will be saved in a newly created ,,changes<br/>
 &nbsp;&nbsp;directory. If you would like a report instead,<br/>
-&nbsp;&nbsp;append the &#8211;diffs option</p>
+&nbsp;&nbsp;append the --diffs option</p>
 <h2>LOCAL CACHE COMMANDS</h2>
 <h3>baz file-find</h3>
 <p> <code>find given version of file</code> </p>
 <p> <code>Usage:</code> baz file-find [options] file [revision] </p>
-<p>&nbsp;&nbsp;-A, &#8211;archive&nbsp;&nbsp;&nbsp;&nbsp;Override&nbsp;`my-default-archive&#8217;<br/>
-&nbsp;&nbsp;-N, &#8211;new-file&nbsp;&nbsp;&nbsp;Print missing file as&nbsp;`/dev/null&#8217;<br/>
-&nbsp;&nbsp;-s, &#8211;silent&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;suppress reasuring messages<br/>
+<p>&nbsp;&nbsp;-A, --archive&nbsp;&nbsp;&nbsp;&nbsp;Override&nbsp;`my-default-archive&#8217;<br/>
+&nbsp;&nbsp;-N, --new-file&nbsp;&nbsp;&nbsp;Print missing file as&nbsp;`/dev/null&#8217;<br/>
+&nbsp;&nbsp;-s, --silent&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;suppress reasuring messages<br/>
 &nbsp;&nbsp;&#8211;unescaped&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;show filenames in unescaped form </p>
 <p> Print location of file corresponding to FILE in a cached copy of REVISION </p>
 <p> The default patch level for a given version is the latest level for which the project tree has a patch. The default archive and version is as printed by &quot;baz tree-version&quot;. </p>
 <h3>baz pristines</h3>
 <p> <code>list pristine trees in a project tree</code> </p>
 <p> <code>Usage:</code> baz pristines [options] [limit] </p>
-<p>&nbsp;&nbsp;-d, &#8211;dir DIR&nbsp;&nbsp;cd to DIR first<br/>
-&nbsp;&nbsp;-r, &#8211;reverse&nbsp;&nbsp;reverse sort order </p>
+<p>&nbsp;&nbsp;-d, --dir DIR&nbsp;&nbsp;cd to DIR first<br/>
+&nbsp;&nbsp;-r, --reverse&nbsp;&nbsp;reverse sort order </p>
 <p> Print the list of pristine revisions cached in project tree DIR (or the current directory). </p>
 <h3>baz add-pristine</h3>
 <p> <code>ensure that a project tree has a particular pristine revision</code> </p>
 <p> <code>Usage:</code> baz add-pristine [options] revision </p>
-<p>&nbsp;&nbsp;-A, &#8211;archive&nbsp;&nbsp;Override&nbsp;`my-default-archive&#8217;<br/>
-&nbsp;&nbsp;-d, &#8211;dir DIR&nbsp;&nbsp;cd to DIR first </p>
+<p>&nbsp;&nbsp;-A, --archive&nbsp;&nbsp;Override&nbsp;`my-default-archive&#8217;<br/>
+&nbsp;&nbsp;-d, --dir DIR&nbsp;&nbsp;cd to DIR first </p>
 <p> Extract REVISION from an archive, creating a pristine copy. Store that pristine copy in the current directory&#8217;s project tree </p>
 <h3>baz find-pristine</h3>
 <p> <code>find and print the path to a pristine revision</code> </p>
 <p> <code>Usage:</code> baz find-pristine [options] revision </p>
-<p>&nbsp;&nbsp;-A, &#8211;archive&nbsp;&nbsp;Override&nbsp;`my-default-archive&#8217;<br/>
-&nbsp;&nbsp;-d, &#8211;dir DIR&nbsp;&nbsp;cd to DIR first<br/>
-&nbsp;&nbsp;-s, &#8211;silent&nbsp;&nbsp;&nbsp;exit status only </p>
+<p>&nbsp;&nbsp;-A, --archive&nbsp;&nbsp;Override&nbsp;`my-default-archive&#8217;<br/>
+&nbsp;&nbsp;-d, --dir DIR&nbsp;&nbsp;cd to DIR first<br/>
+&nbsp;&nbsp;-s, --silent&nbsp;&nbsp;&nbsp;exit status only </p>
 <p> Print the location of a pristine copy of the indicated revision </p>
 <h2>REVISION LIBRARY COMMANDS</h2>
 <h3>baz my-revision-library</h3>
 <p> <code>print or change your revision library path</code> </p>
 <p> <code>Usage:</code> baz my-revision-library [options] [dir] </p>
-<p>&nbsp;&nbsp;-e, &#8211;errname&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;specify program name for errors<br/>
-&nbsp;&nbsp;-d, &#8211;delete&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;unspecify your revision library<br/>
-&nbsp;&nbsp;-s, &#8211;silent&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;suppress reassuring messages<br/>
+<p>&nbsp;&nbsp;-e, --errname&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;specify program name for errors<br/>
+&nbsp;&nbsp;-d, --delete&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;unspecify your revision library<br/>
+&nbsp;&nbsp;-s, --silent&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;suppress reassuring messages<br/>
 &nbsp;&nbsp;&#8211;search&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;use the full search path<br/>
 &nbsp;&nbsp;&#8211;add&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;use the full add path<br/>
 &nbsp;&nbsp;&#8211;search-only&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;use the search-only path<br/>
@@ -1152,8 +1152,8 @@ description: "baz – arch command line client tool"
 &nbsp;&nbsp;&#8211;first&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;prepend to the path if setting&nbsp;(default appends) </p>
 <p> With no argument, and without -d, print the path to your revision library. </p>
 <p> With an argument, record DIR as the path to your revision library in ~/.arch-params/=revision-library </p>
-<p> With the option -d (&#8211;delete) and no argument, ensure that you do not have a revision library path set in ~/.arch-params. </p>
-<p> If no revision library is set, the program exits with status 1, printing an error message unless the -s (&#8211;silent) option is given. </p>
+<p> With the option -d (--delete) and no argument, ensure that you do not have a revision library path set in ~/.arch-params. </p>
+<p> If no revision library is set, the program exits with status 1, printing an error message unless the -s (--silent) option is given. </p>
 <h3>baz library-config</h3>
 <p> <code>configure parameters of a revision library</code> </p>
 <p> <code>Usage:</code> baz library-config [options] library-dir </p>
@@ -1165,16 +1165,16 @@ description: "baz – arch command line client tool"
 <h3>baz library-find</h3>
 <p> <code>find and print the location of a revision in the revision library</code> </p>
 <p> <code>Usage:</code> baz library-find [options] revision </p>
-<p>&nbsp;&nbsp;-A, &#8211;archive&nbsp;&nbsp;Override&nbsp;`my-default-archive&#8217;<br/>
-&nbsp;&nbsp;-e, &#8211;errname&nbsp;&nbsp;specify program name for errors<br/>
-&nbsp;&nbsp;-s, &#8211;silent&nbsp;&nbsp;&nbsp;suppress reassuring messages </p>
-<p> Find REVISION in your revision library and print its path. If the revision is not present, print an error message (unless &#8211;silent is specified) and exit with non-0 status. </p>
+<p>&nbsp;&nbsp;-A, --archive&nbsp;&nbsp;Override&nbsp;`my-default-archive&#8217;<br/>
+&nbsp;&nbsp;-e, --errname&nbsp;&nbsp;specify program name for errors<br/>
+&nbsp;&nbsp;-s, --silent&nbsp;&nbsp;&nbsp;suppress reassuring messages </p>
+<p> Find REVISION in your revision library and print its path. If the revision is not present, print an error message (unless --silent is specified) and exit with non-0 status. </p>
 <h3>baz library-add</h3>
 <p> <code>add a revision to the revision library</code> </p>
 <p> <code>Usage:</code> baz library-add [options] revision </p>
-<p>&nbsp;&nbsp;-s, &#8211;sparse&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Don&#8217;t fill in gaps in the library.<br/>
+<p>&nbsp;&nbsp;-s, --sparse&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Don&#8217;t fill in gaps in the library.<br/>
 &nbsp;&nbsp;&#8211;non-sparse&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Fill in gaps in the library.<br/>
-&nbsp;&nbsp;-L, &#8211;library LIB&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;specify which library to add to<br/>
+&nbsp;&nbsp;-L, --library LIB&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;specify which library to add to<br/>
 &nbsp;&nbsp;&#8211;for-links PATH&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;require a lib on the same device as PATH<br/>
 &nbsp;&nbsp;&#8211;unescaped&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;show filenames in unescaped form </p>
 <p> Add REVISION to your revision library. </p>
@@ -1182,7 +1182,7 @@ description: "baz – arch command line client tool"
 <h3>baz library-remove</h3>
 <p> <code>remove a revision from the revision library</code> </p>
 <p> <code>Usage:</code> baz library-remove [options] revision </p>
-<p>&nbsp;&nbsp;-A, &#8211;archive&nbsp;&nbsp;Override&nbsp;`my-default-archive&#8217; </p>
+<p>&nbsp;&nbsp;-A, --archive&nbsp;&nbsp;Override&nbsp;`my-default-archive&#8217; </p>
 <p> Remove REVISION from your revision library. </p>
 <p> If the revision is not present, print an error message and exit with non-0 status. </p>
 <h3>baz library-archives</h3>
@@ -1192,39 +1192,39 @@ description: "baz – arch command line client tool"
 <h3>baz library-categories</h3>
 <p> <code>list the categories in your revision library</code> </p>
 <p> <code>Usage:</code> baz library-categories [options] [archive] </p>
-<p>&nbsp;&nbsp;-A, &#8211;archive&nbsp;&nbsp;Override&nbsp;`my-default-archive&#8217; </p>
+<p>&nbsp;&nbsp;-A, --archive&nbsp;&nbsp;Override&nbsp;`my-default-archive&#8217; </p>
 <p> List all categories within a given archive in the revision library. </p>
 <h3>baz library-branches</h3>
 <p> <code>list the branches in a library category</code> </p>
 <p> <code>Usage:</code> baz library-branches [options] [category] </p>
-<p>&nbsp;&nbsp;-A, &#8211;archive&nbsp;&nbsp;Override&nbsp;`my-default-archive&#8217; </p>
+<p>&nbsp;&nbsp;-A, --archive&nbsp;&nbsp;Override&nbsp;`my-default-archive&#8217; </p>
 <p> List all branches within CATEGORY in the revision library. </p>
 <h3>baz library-versions</h3>
 <p> <code>list the versions in a library branch</code> </p>
 <p> <code>Usage:</code> baz library-versions [options] [branch] </p>
-<p>&nbsp;&nbsp;-A, &#8211;archive&nbsp;&nbsp;Override&nbsp;`my-default-archive&#8217;<br/>
-&nbsp;&nbsp;-r, &#8211;reverse&nbsp;&nbsp;sort from newest to oldest </p>
+<p>&nbsp;&nbsp;-A, --archive&nbsp;&nbsp;Override&nbsp;`my-default-archive&#8217;<br/>
+&nbsp;&nbsp;-r, --reverse&nbsp;&nbsp;sort from newest to oldest </p>
 <p> List all versions within a particular archive/branch with records in the revision library. </p>
 <h3>baz library-revisions</h3>
 <p> <code>list the revisions in a library version</code> </p>
 <p> <code>Usage:</code> baz library-revisions [options] [version] </p>
-<p>&nbsp;&nbsp;-A, &#8211;archive&nbsp;&nbsp;Override&nbsp;`my-default-archive&#8217;<br/>
-&nbsp;&nbsp;-r, &#8211;reverse&nbsp;&nbsp;sort from newest to oldest<br/>
-&nbsp;&nbsp;-f, &#8211;full&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;list fully qualified names<br/>
-&nbsp;&nbsp;-s, &#8211;summary&nbsp;&nbsp;print a summary of each patch<br/>
-&nbsp;&nbsp;-c, &#8211;creator&nbsp;&nbsp;print the creator of each patch<br/>
-&nbsp;&nbsp;-D, &#8211;date&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;print the date of each patch </p>
+<p>&nbsp;&nbsp;-A, --archive&nbsp;&nbsp;Override&nbsp;`my-default-archive&#8217;<br/>
+&nbsp;&nbsp;-r, --reverse&nbsp;&nbsp;sort from newest to oldest<br/>
+&nbsp;&nbsp;-f, --full&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;list fully qualified names<br/>
+&nbsp;&nbsp;-s, --summary&nbsp;&nbsp;print a summary of each patch<br/>
+&nbsp;&nbsp;-c, --creator&nbsp;&nbsp;print the creator of each patch<br/>
+&nbsp;&nbsp;-D, --date&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;print the date of each patch </p>
 <p> List all revisions within a particular archive/version with records in the revision library. </p>
 <h3>baz library-log</h3>
 <p> <code>output a log message from the revision library</code> </p>
 <p> <code>Usage:</code> baz library-log [options] revision </p>
-<p>&nbsp;&nbsp;-A, &#8211;archive&nbsp;&nbsp;Override&nbsp;`my-default-archive&#8217;<br/>
-&nbsp;&nbsp;-s, &#8211;silent&nbsp;&nbsp;&nbsp;suppress reassuring messages </p>
+<p>&nbsp;&nbsp;-A, --archive&nbsp;&nbsp;Override&nbsp;`my-default-archive&#8217;<br/>
+&nbsp;&nbsp;-s, --silent&nbsp;&nbsp;&nbsp;suppress reassuring messages </p>
 <p> Print the log message for REVISION from the library. </p>
 <h3>baz library-file</h3>
 <p> <code>find a file in a revision library</code> </p>
 <p> <code>Usage:</code> baz library-file [options] file revision </p>
-<p>&nbsp;&nbsp;-A, &#8211;archive&nbsp;&nbsp;Override&nbsp;`my-default-archive&#8217;<br/>
+<p>&nbsp;&nbsp;-A, --archive&nbsp;&nbsp;Override&nbsp;`my-default-archive&#8217;<br/>
 &nbsp;&nbsp;&#8211;id&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;interpret FILE as an inventory id<br/>
 &nbsp;&nbsp;&#8211;this&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;interpret FILE as a file within a project tree </p>
 <p> Find FILE in REVISION in your revision library and print its path. If the revision or file is not present, print an error message and exit with non-0 status. </p>
@@ -1232,10 +1232,10 @@ description: "baz – arch command line client tool"
 <h3>baz cache-config</h3>
 <p> <code>Print or change your cache settings</code> </p>
 <p> <code>Usage:</code> baz cache-config [options] [dir] </p>
-<p>&nbsp;&nbsp;-d, &#8211;disable&nbsp;&nbsp;Disable caching, and forget the directory </p>
+<p>&nbsp;&nbsp;-d, --disable&nbsp;&nbsp;Disable caching, and forget the directory </p>
 <p> With no argument, and without -d, print the path to your cache. </p>
 <p> With an argument, record DIR as the path to your </p>
-<p> With the option -d (&#8211;disable) and no argument, disable caching and forget the cache directory </p>
+<p> With the option -d (--disable) and no argument, disable caching and forget the cache directory </p>
 <h2>PUBLISHED REVISIONS COMMANDS</h2>
 <h3>baz grab</h3>
 <p> <code>grab a published revision</code> </p>
@@ -1243,8 +1243,8 @@ description: "baz – arch command line client tool"
 <p>&nbsp;&nbsp;&#8211;no-pristines&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;don&#8217;t create pristine copies<br/>
 &nbsp;&nbsp;&#8211;link&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;hardlink files to revision library instead of copying<br/>
 &nbsp;&nbsp;&#8211;library&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ensure revisions are in the revision library<br/>
-&nbsp;&nbsp;&#8211;sparse&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;add library entries sparsely&nbsp;(&#8211;link, &#8211;library)<br/>
-&nbsp;&nbsp;-r, &#8211;release-id&nbsp;&nbsp;&nbsp;&nbsp;overwrite ./=RELEASE-ID for this config </p>
+&nbsp;&nbsp;&#8211;sparse&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;add library entries sparsely&nbsp;(--link, --library)<br/>
+&nbsp;&nbsp;-r, --release-id&nbsp;&nbsp;&nbsp;&nbsp;overwrite ./=RELEASE-ID for this config </p>
 <p> Grabs a published revision from LOCATION. </p>
 <p> A grab file has the following syntax: </p>
 <p>&nbsp;&nbsp;Archive-Name:&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[the name of the archive]<br/>
@@ -1256,41 +1256,41 @@ description: "baz – arch command line client tool"
 <h3>baz parse-package-name</h3>
 <p> <code>parse a package name</code> </p>
 <p> <code>Usage:</code> baz parse-package-name [options] name </p>
-<p>&nbsp;&nbsp;-A, &#8211;archive&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Override&nbsp;`my-default-archive&#8217;<br/>
-&nbsp;&nbsp;-a, &#8211;arch&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;print the archive name<br/>
+<p>&nbsp;&nbsp;-A, --archive&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Override&nbsp;`my-default-archive&#8217;<br/>
+&nbsp;&nbsp;-a, --arch&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;print the archive name<br/>
 &nbsp;&nbsp;&#8211;non-arch&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;print the non-archive part of the name<br/>
-&nbsp;&nbsp;-c, &#8211;category&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;print the category name<br/>
-&nbsp;&nbsp;-b, &#8211;branch&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;print the branch name<br/>
-&nbsp;&nbsp;-p, &#8211;package&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;print the package name<br/>
-&nbsp;&nbsp;-v, &#8211;vsn&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;print the version id<br/>
+&nbsp;&nbsp;-c, --category&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;print the category name<br/>
+&nbsp;&nbsp;-b, --branch&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;print the branch name<br/>
+&nbsp;&nbsp;-p, --package&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;print the package name<br/>
+&nbsp;&nbsp;-v, --vsn&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;print the version id<br/>
 &nbsp;&nbsp;&#8211;package-version&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;print the category&#8211;branch&#8211;version<br/>
-&nbsp;&nbsp;-l, &#8211;lvl&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;print the patch level<br/>
-&nbsp;&nbsp;&#8211;patch-level&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;synonym for &#8211;lvl </p>
+&nbsp;&nbsp;-l, --lvl&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;print the patch level<br/>
+&nbsp;&nbsp;&#8211;patch-level&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;synonym for --lvl </p>
 <p> Options -b, -B, -p, -v, and -l cancel each other. </p>
 <p> For -b, -v, and -l, just the id string is printed without &quot;&#8211;&quot;. </p>
 <p> For -p, the output is &quot;&lt;basename&gt;&#8211;&lt;branch&gt;&quot;. </p>
 <h3>baz valid-package-name</h3>
 <p> <code>test a package name for validity</code> </p>
 <p> <code>Usage:</code> baz valid-package-name [options] name </p>
-<p>&nbsp;&nbsp;-e, &#8211;errname&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;specify program name for errors<br/>
+<p>&nbsp;&nbsp;-e, --errname&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;specify program name for errors<br/>
 &nbsp;&nbsp;&#8211;archive&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;require and explicit archive<br/>
 &nbsp;&nbsp;&#8211;no-archive&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;prohibit and explicit archive<br/>
-&nbsp;&nbsp;-c, &#8211;category&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;require a category<br/>
-&nbsp;&nbsp;-p, &#8211;package&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;require category, permit branch<br/>
-&nbsp;&nbsp;-v, &#8211;vsn&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;require a version number<br/>
-&nbsp;&nbsp;-l, &#8211;patch-level&nbsp;&nbsp;require a patch level<br/>
-&nbsp;&nbsp;&#8211;lvl&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;synonym for &#8211;patch-level<br/>
-&nbsp;&nbsp;-t, &#8211;tolerant&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;tolerate more specific names </p>
+&nbsp;&nbsp;-c, --category&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;require a category<br/>
+&nbsp;&nbsp;-p, --package&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;require category, permit branch<br/>
+&nbsp;&nbsp;-v, --vsn&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;require a version number<br/>
+&nbsp;&nbsp;-l, --patch-level&nbsp;&nbsp;require a patch level<br/>
+&nbsp;&nbsp;&#8211;lvl&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;synonym for --patch-level<br/>
+&nbsp;&nbsp;-t, --tolerant&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;tolerate more specific names </p>
 <p> Exit with status 0 if PACKAGE is a valid package name, status 1 otherwise. </p>
 <p> By default, require a basename or basename plus branch label. </p>
 <p> Options -v and -l cancel -b and vice versa. </p>
 <p> Option -l implies -v. </p>
-<p> If an error name is specified (-e or &#8211;errname), then invalid names cause an error message on stdout. Otherwise, the exit status is the only output. </p>
+<p> If an error name is specified (-e or --errname), then invalid names cause an error message on stdout. Otherwise, the exit status is the only output. </p>
 <p> By default, validation is strict. For example, -b checks for a valid basename and does not permit a branch label or version number. </p>
 <p> With -t, more specific names are permitted. For example, -b will permit a branch name, version number, and patch level. </p>
 <h3>baz escape</h3>
 <p> <code>print strings in escaped or unescaped form</code> </p>
-<p> <code>Usage:</code> baz escape [&#8211;unescaped] string </p>
+<p> <code>Usage:</code> baz escape [--unescaped] string </p>
 <p>&nbsp;&nbsp;&#8211;unescaped&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;show filenames in unescaped form </p>
 <p> Using Pika escaping rules. </p>
 <h2>ENVIRONMENT</h2>

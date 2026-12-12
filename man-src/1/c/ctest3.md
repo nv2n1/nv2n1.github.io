@@ -42,7 +42,7 @@ ctest3 [&lt;options&gt;]
 <p> When <code>ctest3</code> is run as a <i>Dashboard Client</i> this sets the <code>TestLoad</code> option of the <i>CTest Test Step</i>.</p>
 <dt><code>-Q,--quiet</code></dt>
 <dd> Make ctest quiet. </dd>
-<p> This option will suppress all the output. The output log file will still be generated if the &#8211;output-log is specified. Options such as &#8211;verbose, &#8211;extra-verbose, and &#8211;debug are ignored if &#8211;quiet is specified.</p>
+<p> This option will suppress all the output. The output log file will still be generated if the --output-log is specified. Options such as --verbose, --extra-verbose, and --debug are ignored if --quiet is specified.</p>
 <dt><code>-O &lt;file&gt;, --output-log &lt;file&gt;</code></dt>
 <dd> Output to log file </dd>
 <p> This option tells ctest to write all its output to a log file.</p>
@@ -93,7 +93,7 @@ ctest3 [&lt;options&gt;]
 <p> When both -R and -I are specified by default the intersection of tests are run. By specifying -U the union of tests is run instead.</p>
 <dt><code>--rerun-failed</code></dt>
 <dd> Run only the tests that failed previously </dd>
-<p> This option tells ctest to perform only the tests that failed during its previous run. When this option is specified, ctest ignores all other options intended to modify the list of tests to run (-L, -R, -E, -LE, -I, etc). In the event that CTest runs and no tests fail, subsequent calls to ctest3 with the &#8211;rerun-failed option will run the set of tests that most recently failed (if any).</p>
+<p> This option tells ctest to perform only the tests that failed during its previous run. When this option is specified, ctest ignores all other options intended to modify the list of tests to run (-L, -R, -E, -LE, -I, etc). In the event that CTest runs and no tests fail, subsequent calls to ctest3 with the --rerun-failed option will run the set of tests that most recently failed (if any).</p>
 <dt><code>--repeat-until-fail &lt;n&gt;</code></dt>
 <dd> Require each test to run <code>&lt;n&gt;</code> times without failing in order to pass. </dd>
 <p> This is useful in finding sporadic failures in test cases.</p>
@@ -108,10 +108,10 @@ ctest3 [&lt;options&gt;]
 <p> This option tells ctest not to print summary information for each label associated with the tests run. If there are no labels on the tests, nothing extra is printed.</p>
 <dt><code>--build-and-test</code></dt>
 <dd> Configure, build and run a test. </dd>
-<p> This option tells ctest to configure (i.e. run cmake on), build, and or execute a test. The configure and test steps are optional. The arguments to this command line are the source and binary directories. By default this will run CMake on the Source/Bin directories specified unless &#8211;build-nocmake is specified. The &#8211;build-generator option <i>must</i> be provided to use &#8211;build-and-test. If &#8211;test-command is specified then that will be run after the build is complete. Other options that affect this mode are &#8211;build-target &#8211;build-nocmake, &#8211;build-run-dir, &#8211;build-two-config, &#8211;build-exe-dir, &#8211;build-project,&#8211;build-noclean, &#8211;build-options</p>
+<p> This option tells ctest to configure (i.e. run cmake on), build, and or execute a test. The configure and test steps are optional. The arguments to this command line are the source and binary directories. By default this will run CMake on the Source/Bin directories specified unless --build-nocmake is specified. The --build-generator option <i>must</i> be provided to use --build-and-test. If --test-command is specified then that will be run after the build is complete. Other options that affect this mode are --build-target --build-nocmake, --build-run-dir, --build-two-config, --build-exe-dir, --build-project,&#8211;build-noclean, --build-options</p>
 <dt><code>--build-target</code></dt>
 <dd> Specify a specific target to build. </dd>
-<p> This option goes with the &#8211;build-and-test option, if left out the all target is built.</p>
+<p> This option goes with the --build-and-test option, if left out the all target is built.</p>
 <dt><code>--build-nocmake</code></dt>
 <dd> Run the build without running cmake first. </dd>
 <p> Skip the cmake step.</p>
@@ -139,9 +139,9 @@ ctest3 [&lt;options&gt;]
 <p> A sample executable to use to determine the configuration that should be used. e.g. Debug/Release/etc</p>
 <dt><code>--build-options</code></dt>
 <dd> Add extra options to the build step. </dd>
-<p> This option must be the last option with the exception of &#8211;test-command</p>
+<p> This option must be the last option with the exception of --test-command</p>
 <dt><code>--test-command</code></dt>
-<dd> The test to run with the &#8211;build-and-test option.</dd>
+<dd> The test to run with the --build-and-test option.</dd>
 <dt><code>--test-output-size-passed &lt;size&gt;</code></dt>
 <dd> Limit the output for passed tests to &lt;size&gt; bytes.</dd>
 <dt><code>--test-output-size-failed &lt;size&gt;</code></dt>

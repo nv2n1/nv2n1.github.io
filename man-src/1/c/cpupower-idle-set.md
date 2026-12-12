@@ -36,7 +36,7 @@ description: "cpupower idle-set – Utility to set cpu idle state specific kerne
 <dd> If criteria are not met to enter deeper sleep states and the lightest sleep state is chosen when idle, the kernel may still enter this sleep state, irrespective of whether it is disabled or not. This is also reflected in the usage count of the disabled sleep state when using the cpupower idle-info command.</dd></dl>
 <p> Selecting specific CPU Cores </p>
 <dl>
-<dd> By default processor sleep states of all CPU cores are set. Please refer to the <a href="/docs/linux/man/1-cpupower/">cpupower</a>(1) manpage in the &#8211;cpu option section how to disable C-states of specific cores.</dd></dl>
+<dd> By default processor sleep states of all CPU cores are set. Please refer to the <a href="/docs/linux/man/1-cpupower/">cpupower</a>(1) manpage in the --cpu option section how to disable C-states of specific cores.</dd></dl>
 <h2>FILES</h2>
 <pre>
 <i>/sys/devices/system/cpu/cpu*/cpuidle/state*</i>

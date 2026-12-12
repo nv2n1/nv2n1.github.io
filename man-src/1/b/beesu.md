@@ -16,21 +16,21 @@ description: "beesu – A wrapper for \"su\" that provides a graphical interface
 <p> <code>beesu</code> is dedicated to all the friends of honey bees!</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt>&#8211;version</dt>
+<dt>--version</dt>
 <dd> display the software version and exit</dd>
-<dt>&#8211;print-conf</dt>
+<dt>--print-conf</dt>
 <dd> display the configuration file contents and exit</dd>
 <dt>-P</dt>
 <dd> don&#8217;t join ARGs together</dd>
 <dt>-v</dt>
 <dd> verbose output</dd>
-<dt>-, -l, &#8211;login</dt>
+<dt>-, -l, --login</dt>
 <dd> make the shell a login shell</dd>
 <dt>-c COMMAND</dt>
 <dd> pass a single COMMAND to the shell with -c</dd>
-<dt>-f, &#8211;fast</dt>
+<dt>-f, --fast</dt>
 <dd> pass -f to the shell (for csh or tcsh)</dd>
-<dt>-m, &#8211;preserve-environment</dt>
+<dt>-m, --preserve-environment</dt>
 <dd> do not reset environment variables</dd>
 <dt>-s SHELL</dt>
 <dd> run SHELL </dd>

@@ -30,7 +30,7 @@ description: "opcontrol – control OProfile profiling"
 <dt><code>--start-daemon</code></dt>
 <dd> Start the oprofile daemon without starting profiling. </dd>
 <dt><code>--start / -s</code></dt>
-<dd> Start data collection with either arguments provided by &#8211;setup or with information saved in ~root/.oprofile/daemonrc. </dd>
+<dd> Start data collection with either arguments provided by --setup or with information saved in ~root/.oprofile/daemonrc. </dd>
 <dt><code>--dump / -d</code></dt>
 <dd> Force a flush of the collected profiling data to the daemon. </dd>
 <dt><code>--stop / -t</code></dt>
@@ -46,7 +46,7 @@ description: "opcontrol – control OProfile profiling"
 <dt><code>--session-dir=dir_path</code></dt>
 <dd> Use sample database out of directory dir_path instead of the default location (/var/lib/oprofile). </dd>
 <dt><code>--buffer-size=num</code></dt>
-<dd> Set kernel buffer to num samples. The buffer watershed needs to be tweaked when changing this value. Rules: A non-zero value goes into effect after a &#8216;&#8211;shutdown/start&#8217; sequence. A value of zero sets this parameter back to default value, but does not go into effect until after &#8216;&#8211;deinit/init&#8217; sequence. </dd>
+<dd> Set kernel buffer to num samples. The buffer watershed needs to be tweaked when changing this value. Rules: A non-zero value goes into effect after a &#8216;--shutdown/start&#8217; sequence. A value of zero sets this parameter back to default value, but does not go into effect until after &#8216;--deinit/init&#8217; sequence. </dd>
 <dt><code>--buffer-watershed=num</code></dt>
 <dd> Set kernel buffer watershed to num samples. When buffer-size &#8211; buffer-watershed free entries remain in the kernel buffer, data will be flushed to the daemon. Most useful values are in the range [0.25 &#8211; 0.5] * buffer-size. Same rules as defined for buffer-size. </dd>
 <dt><code>--cpu-buffer-size=num</code></dt>
@@ -73,11 +73,11 @@ description: "opcontrol – control OProfile profiling"
 <dt><code>--xen=file</code></dt>
 <dd> Xen image </dd>
 <dt><code>--active-domains=&lt;list&gt;</code></dt>
-<dd> List of domain ids participating in a multi-domain profiling session. Each of the specified domains must run an instance of oprofile. The sequence of opcontrol commands in each domain must follow a given order which is specified in the oprofile user manual. If more than one domain is specified in &lt;list&gt; they should be separated using commas. This option can only be used in domain 0 which is the only domain that can coordinate a multi-domain profiling session. Including domain 0 in the list of active domains is optional. (e.g. &#8211;active-domains=2,5,6 and &#8211;active-domains=0,2,5,6 are equivalent). This option can only be specified if &#8211;start-daemon is also specified and it is only valid for the current run of the oprofile daemon; e.g. the list of active domains is not persistent. </dd>
+<dd> List of domain ids participating in a multi-domain profiling session. Each of the specified domains must run an instance of oprofile. The sequence of opcontrol commands in each domain must follow a given order which is specified in the oprofile user manual. If more than one domain is specified in &lt;list&gt; they should be separated using commas. This option can only be used in domain 0 which is the only domain that can coordinate a multi-domain profiling session. Including domain 0 in the list of active domains is optional. (e.g. --active-domains=2,5,6 and --active-domains=0,2,5,6 are equivalent). This option can only be specified if --start-daemon is also specified and it is only valid for the current run of the oprofile daemon; e.g. the list of active domains is not persistent. </dd>
 <dt><code>--passive-domains=&lt;list&gt;</code><i>or</i><code>--domains=&lt;list&gt;</code></dt>
-<dd> List of domain ids to be profiled, separated by commas. As opposed to the &#8211;active-domains option, the domains specified with this option do not need to run oprofile. This makes profiling multiple domains easier. However, with the passive-domains option, samples in user level processes and kernel modules cannot be mapped to specific symbols and are aggregated under a generic class. Both &#8211;active-domains and &#8211;passive-domains options can be specified in the same command, but the same domain cannot be specified in both options. This option can only be specified if either &#8211;start or &#8211;start-daemon is specified on the same command and it is only valid for the current run of the oprofile daemon; e.g. the list of passive domains is not persistent. </dd>
+<dd> List of domain ids to be profiled, separated by commas. As opposed to the --active-domains option, the domains specified with this option do not need to run oprofile. This makes profiling multiple domains easier. However, with the passive-domains option, samples in user level processes and kernel modules cannot be mapped to specific symbols and are aggregated under a generic class. Both --active-domains and --passive-domains options can be specified in the same command, but the same domain cannot be specified in both options. This option can only be specified if either --start or --start-daemon is specified on the same command and it is only valid for the current run of the oprofile daemon; e.g. the list of passive domains is not persistent. </dd>
 <dt><code>--passive-images=&lt;list&gt;</code><i>or</i><code>--domains-images=&lt;list&gt;</code></dt>
-<dd> List of kernel images associated with the domains specified in the &#8211;passive-domains option, also separated by commas. The association between the images and domains is based on the order they are specified in both options.
+<dd> List of kernel images associated with the domains specified in the --passive-domains option, also separated by commas. The association between the images and domains is based on the order they are specified in both options.
 </dd></dl>
 <h2>OPTIONS (specific to System z)</h2>
 <dl>

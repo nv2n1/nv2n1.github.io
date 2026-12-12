@@ -117,7 +117,7 @@ sa - update-- channel foo.example.com-- install foo - 34958.tgz sa - update-- ch
 <dt><code>-V</code>, <code>--version</code></dt>
 <dd> Print sa-update version and exit.</dd></dl>
 <h2>EXIT CODES</h2>
-<p> An exit code of <tt>0</tt> means an update was available, and was downloaded and installed successfully if &#8211;checkonly was not specified. </p>
+<p> An exit code of <tt>0</tt> means an update was available, and was downloaded and installed successfully if --checkonly was not specified. </p>
 <p> An exit code of <tt>1</tt> means no fresh updates were available. </p>
 <p> An exit code of <tt>2</tt> means that at least one update is available but that a lint check of the site pre files failed. The site pre files must pass a lint check before any updates are attempted. </p>
 <p> An exit code of <tt>3</tt> means that at least one update succeeded while other channels failed. If using sa-compile, you should proceed with it. </p>

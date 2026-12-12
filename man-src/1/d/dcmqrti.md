@@ -43,30 +43,30 @@ peer  peer host name or symbolic name from cfg file
           (default: /usr/local/etc/dcmqrscp.cfg)
 </code></pre>
 <h3>network options</h3>
-<p>  -to   &#8211;timeout  [s]econds: integer (default: unlimited)<br/>
+<p>  -to   --timeout  [s]econds: integer (default: unlimited)<br/>
           timeout for connection requests<br/>
-  -ta   &#8211;acse-timeout  [s]econds: integer (default: 30)<br/>
+  -ta   --acse-timeout  [s]econds: integer (default: 30)<br/>
           timeout for ACSE messages<br/>
-  -td   &#8211;dimse-timeout  [s]econds: integer (default: unlimited)<br/>
+  -td   --dimse-timeout  [s]econds: integer (default: unlimited)<br/>
           timeout for DIMSE messages<br/>
-  -xi   &#8211;propose-implicit<br/>
+  -xi   --propose-implicit<br/>
           propose implicit VR little endian TS only<br/>
-  -aet  &#8211;aetitle  [a]etitle: string<br/>
+  -aet  --aetitle  [a]etitle: string<br/>
           set my AE title (default: TELNET_INITIATOR)<br/>
-  -pdu  &#8211;max-pdu  [n]umber of bytes: integer (4096..131072)<br/>
+  -pdu  --max-pdu  [n]umber of bytes: integer (4096..131072)<br/>
           set max receive pdu to n bytes<br/>
           (default: use value from configuration file)</p>
 <h3>other options</h3>
-<p>  -u    &#8211;disable-new-vr<br/>
+<p>  -u    --disable-new-vr<br/>
           disable support for new VRs, convert to OB<br/>
-  -rmt  &#8211;remote  [t]itle: string<br/>
+  -rmt  --remote  [t]itle: string<br/>
           connect to remote database defined in cfg file</p>
 <h2>NOTES</h2>
 <h3>Commands</h3>
 <p> All commands can be abbreviated. An abbreviation is allowed if it does not conflict with another command.</p>
 <h3>&#8216;help&#8217; Command</h3>
 <p> The &#8216;help&#8217; command gives a summary of all available commands. Its output is shown underneath. In order to separate the examples from surrounding text, all examples are bracketted by dashed lines. These lines do not appear when running the program. </p>
-<p>&#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8211;Command Summary : help list this summary<br/>
+<p>&#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; --Command Summary : help list this summary<br/>
     ? short help<br/>
           title[#] list[set] current peer AE title<br/>
               database[#] list[set] current database<br/>
@@ -159,7 +159,7 @@ Database Titles:<br/>
 <p>The &#8220;send&#8221; command exists in three forms : send study[#] send series[#] send image[#]</p>
 <p> The &#8216;study&#8217; keyword means send all images in the current study. When invoked with an argument index, the specified study in the current database will be stored. The &#8216;series&#8217; keyword means send all images in the current series. When invoked with an argument index, the specified series in the current study will be stored. The &#8216;image&#8217; keyword means send the current image. When invoked with an argument index, the specified image in the current series will be stored. </p>
 <p> When an image is stored, a message will be printed of the form: </p>
-<p>&#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8211;New Association Started(swallow : 2001, ACME1)<br/>
+<p>&#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; --New Association Started(swallow : 2001, ACME1)<br/>
                                                                                            [MsgID 1] Store,<br/>
     PatientName : JACKSON ^ ANDREW ^ ^^, StudyID : 20001,<br/>
     Series : 2, Modality : CR, Image : 1, Image UID : 1.2.840.113654.2.3.1993.9.123.6.1834 0 % ________25 % _________50 % __________75 % ________100 % &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8211;[MsgID 1] Complete [Status:Success] Released Association(swallow : 2001, ACME1)&#8211; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212;</p>
@@ -185,8 +185,8 @@ BigEndianExplicitTransferSyntax     1.2.840.10008.1.2.2
 <h3>Configuration</h3>
 <p> The <code>dcmqrti</code> program uses the same configuration file as the <code>dcmqrscp</code> program. See the documentation on configuration for more information (<i>dcmqrcnf.txt</i> and the example configuration file <i>dcmqrscp.cfg</i>).</p>
 <h2>LOGGING</h2>
-<p> The level of logging output of the various command line tools and underlying libraries can be specified by the user. By default, only errors and warnings are written to the standard error stream. Using option <i>&#8211;verbose</i> also informational messages like processing details are reported. Option <i>&#8211;debug</i> can be used to get more details on the internal activity, e.g. for debugging purposes. Other logging levels can be selected using option <i>&#8211;log-level</i>. In <i>&#8211;quiet</i> mode only fatal errors are reported. In such very severe error events, the application will usually terminate. For more details on the different logging levels, see documentation of module &#8216;oflog&#8217;. </p>
-<p> In case the logging output should be written to file (optionally with logfile rotation), to syslog (Unix) or the event log (Windows) option <i>&#8211;log-config</i> can be used. This configuration file also allows for directing only certain messages to a particular output stream and for filtering certain messages based on the module or application where they are generated. An example configuration file is provided in <i>&lt;etcdir&gt;/logger.cfg</i>).</p>
+<p> The level of logging output of the various command line tools and underlying libraries can be specified by the user. By default, only errors and warnings are written to the standard error stream. Using option <i>--verbose</i> also informational messages like processing details are reported. Option <i>--debug</i> can be used to get more details on the internal activity, e.g. for debugging purposes. Other logging levels can be selected using option <i>--log-level</i>. In <i>--quiet</i> mode only fatal errors are reported. In such very severe error events, the application will usually terminate. For more details on the different logging levels, see documentation of module &#8216;oflog&#8217;. </p>
+<p> In case the logging output should be written to file (optionally with logfile rotation), to syslog (Unix) or the event log (Windows) option <i>--log-config</i> can be used. This configuration file also allows for directing only certain messages to a particular output stream and for filtering certain messages based on the module or application where they are generated. An example configuration file is provided in <i>&lt;etcdir&gt;/logger.cfg</i>).</p>
 <h2>COMMAND LINE</h2>
 <p> All command line tools use the following notation for parameters: square brackets enclose optional values (0-1), three trailing dots indicate that multiple values are allowed (1-n), a combination of both means 0 to n values. </p>
 <p> Command line options are distinguished from parameters by a leading &#8216;+&#8217; or &#8216;-&#8216; sign, respectively. Usually, order and position of command line options are arbitrary (i.e. they can appear anywhere). However, if options are mutually exclusive the rightmost appearance is used. This behaviour conforms to the standard evaluation rules of common Unix shells. </p>

@@ -9,7 +9,7 @@ description: "sg_rtpg – send SCSI REPORT TARGET PORT GROUPS command"
 
 <p>sg_rtpg &#8211; send SCSI REPORT TARGET PORT GROUPS command</p>
 <h2>Synopsis</h2>
-<p><code>sg_rtpg</code> [<i>&#8211;decode</i>] [<i>&#8211;help</i>] [<i>&#8211;hex</i>] [<i>&#8211;raw</i>] [<i>&#8211;verbose</i>] [<i>&#8211;version</i>] <i>DEVICE</i></p>
+<p><code>sg_rtpg</code> [<i>--decode</i>] [<i>--help</i>] [<i>--hex</i>] [<i>--raw</i>] [<i>--verbose</i>] [<i>--version</i>] <i>DEVICE</i></p>
 <h2>Description</h2>
 <p>Send a SCSI REPORT TARGET PORT GROUPS command to <i>DEVICE</i> and outputs the response. </p>
 <p> Target port group access is described in SPC-3 found at <a rel="nofollow" href="http://www.t10.org">www.t10.org</a> in section 5.8 (in rev 21c dated 2005/1/15). The Report Target Port Groups command is also described in that document.</p>

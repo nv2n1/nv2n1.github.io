@@ -21,9 +21,9 @@ description: "mcs – Mono C# Compiler"
 <p> The Mono C# compiler by default only references three assemblies: mscorlib.dll, System.dll and System.Xml.dll. If you want to reference extra libraries you must manually specify them using the -pkg: command line option or the -r: command line option. Alternatively if you want to get all of the System libraries, you can use the -pkg:dotnet command line option. </p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><i>&#8211;about</i></dt>
+<dt><i>--about</i></dt>
 <dd> Displays information about the Mono C# compiler</dd>
-<dt><i>&#8211;addmodule:MODULE1[,MODULE2]</i></dt>
+<dt><i>--addmodule:MODULE1[,MODULE2]</i></dt>
 <dd> Includes the specified modules in the resulting assembly. Modules are created by calling the compiler with the -target:module option</dd>
 <dt><i>-checked, -checked+</i></dt>
 <dd> Sets the default compilation mode to `checked&#8217;. This makes all the math operations checked (the default is unchecked).</dd>
@@ -50,7 +50,7 @@ description: "mcs – Mono C# Compiler"
 <dd> Extracts the C#/XML documentation from the source code and stores in in the given FILE.</dd>
 <dt><i>-errorreport</i></dt>
 <dd> This flag is ignored by Mono&#8217;s C# compiler and is present only to allow MCS to be used as a CSC replacement for msbuild/xbuild.</dd>
-<dt><i>&#8211;fatal </i></dt>
+<dt><i>--fatal </i></dt>
 <dd> This is used for debugging the compiler. This makes the error emission generate an exception that can be caught by a debugger.</dd>
 <dt><i>-filealign</i></dt>
 <dd> This flag is ignored by Mono&#8217;s C# compiler and is present only to allow MCS to be used as a CSC replacement for msbuild/xbuild.</dd>
@@ -93,11 +93,11 @@ description: "mcs – Mono C# Compiler"
 <dd> Controls compiler code generation optimizations on the code. Using -optimize or -optimize+ will turn on optimizations, -optimize- will turn it off. The default in mcs is to optimize-. The option can be mixed with -debug but for the best debugging experience it is recommended leave the options off.</dd>
 <dt><i>-out:FNAME, -o FNAME</i></dt>
 <dd> Names the output file to be generated.</dd>
-<dt><i>&#8211;parse</i></dt>
+<dt><i>--parse</i></dt>
 <dd> Used for benchmarking. The compiler will only parse its input files.</dd>
 <dt><i>-pkg:package1[,packageN]</i></dt>
 <dd> Reference assemblies for the given packages. </dd>
-<p> The compiler will invoke pkg-config &#8211;libs on the set of packages specified on the command line to obtain libraries and directories to compile the code. </p>
+<p> The compiler will invoke pkg-config --libs on the set of packages specified on the command line to obtain libraries and directories to compile the code. </p>
 <p> This is typically used with third party components, like this: </p>
 <pre>
                 $ mcs -pkg:gtk-sharp demo.cs
@@ -138,7 +138,7 @@ class X
     OpenGL.Point p = new OpenGL.Point();
 }
 </code></pre>
-<dt><i>-recurse:PATTERN, &#8211;recurse PATTERN</i></dt>
+<dt><i>-recurse:PATTERN, --recurse PATTERN</i></dt>
 <dd> Does recursive compilation using the specified pattern. In Unix the shell will perform globbing, so you might want to use it like this:</dd></dl>
 <pre>
                 $ mcs -recurse:'*.cs' 
@@ -146,19 +146,19 @@ class X
 <dl>
 <dt><i>-sdk:VERSION</i></dt>
 <dd> Used to specify the version of Base Class Library assemblies used for compilation. Following predefined values are valid: 2, 4 (default) as well as any custom value. The predefined version number means which custom value is specified mcs will try to find Base Class Libraries in the mono installed location PREFIX/lib/mono/&lt;value&gt;.</dd>
-<dt><i>&#8211;shell</i></dt>
+<dt><i>--shell</i></dt>
 <dd> Starts up the compiler in interactive mode, providing a C# shell for statements and expressions. A shortcut is to use the <i>csharp</i> command directly.</dd>
-<dt><i>&#8211;stacktrace</i></dt>
+<dt><i>--stacktrace</i></dt>
 <dd> Generates a stack trace at the time the error is reported, useful for debugging the compiler.</dd>
 <dt><i>-target:KIND, -t:KIND</i></dt>
 <dd> Used to specify the desired target. The possible values are: exe (plain executable), winexe (Windows.Forms executable), library (component libraries) and module (partial library).</dd>
-<dt><i>&#8211;timestamp</i></dt>
+<dt><i>--timestamp</i></dt>
 <dd> Another debugging flag. Used to display the times at various points in the compilation process.</dd>
 <dt><i>-unsafe, -unsafe+</i></dt>
 <dd> Enables compilation of unsafe code.</dd>
 <dt><i>-v </i></dt>
 <dd> Debugging. Turns on verbose yacc parsing.</dd>
-<dt><i>&#8211;version</i></dt>
+<dt><i>--version</i></dt>
 <dd> Shows the compiler version.</dd>
 <dt><i>-warnaserror, -warnaserror+</i></dt>
 <dd> All compilers warnings will be reported as errors.</dd>
@@ -199,8 +199,8 @@ class X
 <p> Although there are directory names for 3.0 and 3.5, that does not mean that there are 3.0 and 3.5 compiler editions or profiles. Those are merely new libraries that must be manually referenced either with the proper -pkg: invocation, or by referencing the libraries directly. </p>
 <h2>SPECIAL DEFINES</h2>
 <p> The <code>TRACE</code> and <code>DEBUG</code> defines have a special meaning to the compiler. </p>
-<p> By default calls to methods and properties in the System.Diagnostics.Trace class are not generated unless the TRACE symbol is defined (either through a &quot;#define TRACE&quot;) in your source code, or by using the <i>&#8211;define TRACE</i> in the command line. </p>
-<p> By default calls to methods and properties in the System.Diagnostics.Debug class are not generated unless the DEBUG symbol is defined (either through a &quot;#define DEBUG&quot;) in your source code, or by using the <i>&#8211;define DEBUG</i> in the command line. </p>
+<p> By default calls to methods and properties in the System.Diagnostics.Trace class are not generated unless the TRACE symbol is defined (either through a &quot;#define TRACE&quot;) in your source code, or by using the <i>--define TRACE</i> in the command line. </p>
+<p> By default calls to methods and properties in the System.Diagnostics.Debug class are not generated unless the DEBUG symbol is defined (either through a &quot;#define DEBUG&quot;) in your source code, or by using the <i>--define DEBUG</i> in the command line. </p>
 <p> Note that the effect of defining TRACE and DEBUG is a global setting, even if they are only defined in a single file. </p>
 <h2>DEBUGGING SUPPORT</h2>
 <p> When using the &quot;-debug&quot; flag, MCS will generate a file with the extension .mdb that contains the debugging information for the generated assembly. This file is consumed by the Mono debugger (mdb).</p>

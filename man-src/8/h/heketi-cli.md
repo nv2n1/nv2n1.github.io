@@ -118,7 +118,7 @@ description: "heketi-cli – Command line program for Heketi"
 <p> <code> -j, --json</code>=&quot;&quot;<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Configuration containing devices, nodes, and clusters, in JSON format </p>
 <p>&nbsp;<code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Example</code><br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;$&nbsp;heketi-cli topology load &#8211;json=topo.json </p>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;$&nbsp;heketi-cli topology load --json=topo.json </p>
 <dl>
 <dd><code>heketi-cli topology info </code> Retreives information about the current Topology </dd>
 <p>&nbsp;<code>Example</code><br/>
@@ -208,19 +208,19 @@ description: "heketi-cli – Command line program for Heketi"
 </dd></dl>
 <p>&nbsp;<code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Example</code><br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*&nbsp;Create a 100GB replica 3 volume:<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;$&nbsp;heketi-cli volume create &#8211;size=100<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;$&nbsp;heketi-cli volume create --size=100<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*&nbsp;Create a 100GB replica 3 volume specifying two specific clusters:<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;$&nbsp;heketi-cli volume create &#8211;size=100&nbsp;\<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;$&nbsp;heketi-cli volume create --size=100&nbsp;\<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#8211;clusters=0995098e1284ddccb46c7752d142c832,60d46d518074b13a04ce1022c8c7193c<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*&nbsp;Create a 100GB replica 2 volume with 50GB of snapshot storage:<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;$&nbsp;heketi-cli volume create &#8211;size=100 &#8211;snapshot-factor=1.5 &#8211;replica=2<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;$&nbsp;heketi-cli volume create --size=100 --snapshot-factor=1.5 --replica=2<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*&nbsp;Create a 100GB distributed volume<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;$&nbsp;heketi-cli volume create &#8211;size=100 &#8211;durability=none<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;$&nbsp;heketi-cli volume create --size=100 --durability=none<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*&nbsp;Create a 100GB erasure coded 4+2 volume with 25GB snapshot storage:<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;$&nbsp;heketi-cli volume create &#8211;size=100 &#8211;durability=disperse &#8211;snapshot-factor=1.25<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;$&nbsp;heketi-cli volume create --size=100 --durability=disperse --snapshot-factor=1.25<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*&nbsp;Create a 100GB erasure coded 8+3 volume with 25GB snapshot storage:<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;$&nbsp;heketi-cli volume create &#8211;size=100 &#8211;durability=disperse &#8211;snapshot-factor=1.25&nbsp;\<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#8211;disperse-data=8 &#8211;redundancy=3 </p>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;$&nbsp;heketi-cli volume create --size=100 --durability=disperse --snapshot-factor=1.25&nbsp;\<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#8211;disperse-data=8 --redundancy=3 </p>
 <dl>
 <dd><code>heketi-cli volume delete &lt;VOLUME-ID&gt;</code> Deletes the volume </dd>
 <p>&nbsp;<code>Example</code><br/>
@@ -235,7 +235,7 @@ description: "heketi-cli – Command line program for Heketi"
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Id of volume to expand </p>
 <p> <code> Example</code><br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*&nbsp;Add 10GB to a volume<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;$&nbsp;heketi-cli volume expand &#8211;volume=60d46d518074b13a04ce1022c8c7193c &#8211;expand-size=10 </p>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;$&nbsp;heketi-cli volume expand --volume=60d46d518074b13a04ce1022c8c7193c --expand-size=10 </p>
 <dl>
 <dd><code>heketi-cli volume info &lt;VOLUME-ID&gt;</code> Retrieves information about volume </dd>
 <p>&nbsp;<code>Example</code><br/>

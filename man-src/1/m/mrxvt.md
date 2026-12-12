@@ -136,7 +136,7 @@ xsetroot -solid &quot;#202040&quot; &amp;&amp; fvwm-root -d
 <dt><code>-tabfg </code><i>color</i></dt>
 <dd> Foreground color of tabbar [<code>tabForeground</code> ]</dd>
 <dt><code>-tint </code><i>color</i></dt>
-<dd> Color tinted on background image or pseudo-transparent background. This works differently depending on the tint type: With XRender (when compiled with &#8211;enable-xrender), <i>color</i> is the color you want to tint your background to. The brighter the color, the less transparent it will be (regardless of the shade degree specified by &#8211;<code>shade )</code> For example, if you want your background tinted black, set <i>color</i> to `#000000&#8242; however if you want a white tinted transparent background, set <i>color</i> to some level of grey (e.g. `#808080&#8242; but NOT to `#ffffff&#8217; </dd>
+<dd> Color tinted on background image or pseudo-transparent background. This works differently depending on the tint type: With XRender (when compiled with --enable-xrender), <i>color</i> is the color you want to tint your background to. The brighter the color, the less transparent it will be (regardless of the shade degree specified by &#8211;<code>shade )</code> For example, if you want your background tinted black, set <i>color</i> to `#000000&#8242; however if you want a white tinted transparent background, set <i>color</i> to some level of grey (e.g. `#808080&#8242; but NOT to `#ffffff&#8217; </dd>
 <p> When compiled without XRender support, <i>color</i> works like a color mask. Thus if you want a black tinted background, set <i>color</i> to `#ffffff&#8217; </p>
 <p> The shade degree (using &#8211;<code>shade</code> must be defined as well. [<code>tintColor</code> ]</p>
 <dt><code>-tinttype </code><i>type</i></dt>

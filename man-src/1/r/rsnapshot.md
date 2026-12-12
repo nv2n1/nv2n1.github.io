@@ -103,7 +103,7 @@ description: "rsnapshot – remote filesystem snapshot utility"
 <dd>
 <p> <code>link_dest 1</code> </p>
 </dd><dl>
-<dd> If your version of rsync supports &#8211;link-dest (2.5.7 or newer), you can enable this to let rsync handle some things that GNU cp or the built-in subroutines would otherwise do. Enabling this makes rsnapshot take a slightly more complicated code branch, but it&#8217;s the best way to support special files on non-Linux systems.</dd></dl>
+<dd> If your version of rsync supports --link-dest (2.5.7 or newer), you can enable this to let rsync handle some things that GNU cp or the built-in subroutines would otherwise do. Enabling this makes rsnapshot take a slightly more complicated code branch, but it&#8217;s the best way to support special files on non-Linux systems.</dd></dl>
 </dl>
 <dl>
 <dd>
@@ -142,25 +142,25 @@ description: "rsnapshot – remote filesystem snapshot utility"
 <dd>
 <p> <code>include [file-name-pattern]</code> </p>
 </dd><dl>
-<dd> This gets passed directly to rsync using the &#8211;include directive. This parameter can be specified as many times as needed, with one pattern defined per line. See the <i><a href="/docs/linux/man/1-rsync/">rsync</a></i>(1) man page for the syntax.</dd></dl>
+<dd> This gets passed directly to rsync using the --include directive. This parameter can be specified as many times as needed, with one pattern defined per line. See the <i><a href="/docs/linux/man/1-rsync/">rsync</a></i>(1) man page for the syntax.</dd></dl>
 </dl>
 <dl>
 <dd>
 <p> <code>exclude [file-name-pattern]</code> </p>
 </dd><dl>
-<dd> This gets passed directly to rsync using the &#8211;exclude directive. This parameter can be specified as many times as needed, with one pattern defined per line. See the <i><a href="/docs/linux/man/1-rsync/">rsync</a></i>(1) man page for the syntax.</dd></dl>
+<dd> This gets passed directly to rsync using the --exclude directive. This parameter can be specified as many times as needed, with one pattern defined per line. See the <i><a href="/docs/linux/man/1-rsync/">rsync</a></i>(1) man page for the syntax.</dd></dl>
 </dl>
 <dl>
 <dd>
 <p> <code>include_file /path/to/include/file</code> </p>
 </dd><dl>
-<dd> This gets passed directly to rsync using the &#8211;include-from directive. See the <i><a href="/docs/linux/man/1-rsync/">rsync</a></i>(1) man page for the syntax.</dd></dl>
+<dd> This gets passed directly to rsync using the --include-from directive. See the <i><a href="/docs/linux/man/1-rsync/">rsync</a></i>(1) man page for the syntax.</dd></dl>
 </dl>
 <dl>
 <dd>
 <p> <code>exclude_file /path/to/exclude/file</code> </p>
 </dd><dl>
-<dd> This gets passed directly to rsync using the &#8211;exclude-from directive. See the <i><a href="/docs/linux/man/1-rsync/">rsync</a></i>(1) man page for the syntax.</dd></dl>
+<dd> This gets passed directly to rsync using the --exclude-from directive. See the <i><a href="/docs/linux/man/1-rsync/">rsync</a></i>(1) man page for the syntax.</dd></dl>
 </dl>
 <dl>
 <dd>
@@ -174,8 +174,8 @@ description: "rsnapshot – remote filesystem snapshot utility"
 <p> <code>rsync_long_args --delete --numeric-ids --relative --delete-excluded</code> </p>
 </dd><dl>
 <dd> List of long arguments to pass to rsync. The default values are<br/>
-&nbsp;&#8211;delete &#8211;numeric-ids &#8211;relative &#8211;delete-excluded This means that the directory structure in each backup point destination will match that in the backup point source. </dd>
-<p> Quotes are permitted in rsync_long_args, eg &#8211;rsync-path=&#8220;sudo /usr/bin/rsync&#8221;. You may use either single (&#8216;) or double (&quot;) quotes, but nested quotes (including mixed nested quotes) are not permitted. Similar quoting is also allowed in per-backup-point rsync_long_args.</dl>
+&nbsp;&#8211;delete --numeric-ids --relative --delete-excluded This means that the directory structure in each backup point destination will match that in the backup point source. </dd>
+<p> Quotes are permitted in rsync_long_args, eg --rsync-path=&#8220;sudo /usr/bin/rsync&#8221;. You may use either single (&#8216;) or double (&quot;) quotes, but nested quotes (including mixed nested quotes) are not permitted. Similar quoting is also allowed in per-backup-point rsync_long_args.</dl>
 </dl>
 <dl>
 <dd>
@@ -216,13 +216,13 @@ description: "rsnapshot – remote filesystem snapshot utility"
 <dd>
 <p> <code>linux_lvm_snapshotsize 2G</code> </p>
 </dd><dl>
-<dd> LVM snapshot(s) size (lvcreate &#8211;size option).</dd></dl>
+<dd> LVM snapshot(s) size (lvcreate --size option).</dd></dl>
 </dl>
 <dl>
 <dd>
 <p> <code>linux_lvm_snapshotname rsnapshot</code> </p>
 </dd><dl>
-<dd> Name to be used when creating the LVM logical volume snapshot(s) (lvcreate &#8211;name option).</dd></dl>
+<dd> Name to be used when creating the LVM logical volume snapshot(s) (lvcreate --name option).</dd></dl>
 </dl>
 <dl>
 <dd>
@@ -440,7 +440,7 @@ config_version 1.2 snapshot_root /.snapshots /
 <p> For ssh to work unattended through cron, you will probably want to use public key logins. Create an ssh key with no passphrase for root, and install the public key on each machine you want to backup. If you are backing up system files from remote machines, this probably means unattended root logins. Another possibility is to create a second user on the machine just for backups. Give the user a different name such as &#8220;rsnapshot&#8221;, but keep the UID and GID set to 0, to give root privileges. However, make logins more restrictive, either through ssh configuration, or using an alternate shell. </p>
 <p> BE CAREFUL! If the private key is obtained by an attacker, they will have free run of all the systems involved. If you are unclear on how to do this, see <a href="/docs/linux/man/1-ssh/">ssh</a><code>(1)</code>, sshd<code>(1)</code>, and <a href="/docs/linux/man/1-ssh-keygen/">ssh-keygen</a><code>(1)</code>. </p>
 <p> Backup scripts are run as the same user that rsnapshot is running as. Typically this is root. Make sure that all of your backup scripts are only writable by root, and that they don&#8217;t call any other programs that aren&#8217;t owned by root. If you fail to do this, anyone who can write to the backup script or any program it calls can fully take over the machine. Of course, this is not a situation unique to rsnapshot. </p>
-<p> By default, rsync transfers are done using the &#8211;numeric-ids option. This means that user names and group names are ignored during transfers, but the UID/GID information is kept intact. The assumption is that the backups will be restored in the same environment they came from. Without this option, restoring backups for multiple heterogeneous servers would be unmanageable. If you are archiving snapshots with GNU tar, you may want to use the &#8211;numeric-owner parameter. Also, keep a copy of the archived system&#8217;s /etc/passwd and /etc/group files handy for the UID/GID to name mapping. </p>
+<p> By default, rsync transfers are done using the --numeric-ids option. This means that user names and group names are ignored during transfers, but the UID/GID information is kept intact. The assumption is that the backups will be restored in the same environment they came from. Without this option, restoring backups for multiple heterogeneous servers would be unmanageable. If you are archiving snapshots with GNU tar, you may want to use the --numeric-owner parameter. Also, keep a copy of the archived system&#8217;s /etc/passwd and /etc/group files handy for the UID/GID to name mapping. </p>
 <p> If you remove backup points in the config file, the previously archived files under those points will permanently stay in the snapshots directory unless you remove the files yourself. If you want to conserve disk space, you will need to go into the &lt;snapshot_root&gt; directory and manually remove the files from the smallest backup level&#8217;s &#8220;.0&#8221; directory. </p>
 <p> For example, if you were previously backing up /home/ with a destination of localhost/, and alpha is your smallest backup level, you would need to do the following to reclaim that disk space: </p>
 <dl>

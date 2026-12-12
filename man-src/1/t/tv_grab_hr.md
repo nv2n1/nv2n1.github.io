@@ -10,13 +10,13 @@ description: "tv_grab_hr – Grab TV listings for Croatia."
 
 <p> tv_grab_hr &#8211; Grab TV listings for Croatia. </p>
 <h2>SYNOPSIS</h2>
-<p> tv_grab_hr &#8211;help </p>
-<p> tv_grab_hr &#8211;configure [&#8211;config-file FILE] [&#8211;gui OPTION] </p>
-<p> tv_grab_hr [&#8211;config-file FILE]<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[&#8211;days N]&nbsp;[&#8211;offset N]<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[&#8211;output&nbsp;FILE]&nbsp;[&#8211;quiet]&nbsp;[&#8211;debug] </p>
-<p> tv_grab_hr &#8211;list-channels [&#8211;config-file FILE]<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[&#8211;output&nbsp;FILE]&nbsp;[&#8211;quiet]&nbsp;[&#8211;debug]</p>
+<p> tv_grab_hr --help </p>
+<p> tv_grab_hr --configure [--config-file FILE] [--gui OPTION] </p>
+<p> tv_grab_hr [--config-file FILE]<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[--days N]&nbsp;[--offset N]<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[--output&nbsp;FILE]&nbsp;[--quiet]&nbsp;[--debug] </p>
+<p> tv_grab_hr --list-channels [--config-file FILE]<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[--output&nbsp;FILE]&nbsp;[--quiet]&nbsp;[--debug]</p>
 <h2>DESCRIPTION</h2>
 <p> Output TV and listings in XMLTV format for many stations available in Croatia. </p>
 <p> First you must run <code>tv_grab_hr --configure</code> to choose which stations you want to receive. </p>

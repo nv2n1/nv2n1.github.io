@@ -30,15 +30,15 @@ description: "git-restore-mtime – Restore original modification time of files 
 <dt><code>--quiet</code>,<code>-q</code></dt>
 <dd> suppress informative messages and summary statistics.</dd>
 <dt><code>--verbose</code>,<code>-v</code></dt>
-<dd> print additional information for each processed file. Overwrites &#8211;quiet.</dd>
+<dd> print additional information for each processed file. Overwrites --quiet.</dd>
 <dt><code>--force</code>,<code>-f</code></dt>
 <dd> force execution on trees with uncommitted changes.</dd>
 <dt><code>--merge</code>,<code>-m</code></dt>
 <dd> include merge commits. Leads to more recent mtimes and more files per commit, thus with the same mtime (which may or may not be what you want). Including merge commits may lead to less commits being evaluated (all files are found sooner), which improves performance, sometimes substantially. But since merge commits are usually huge, processing them may also take longer, sometimes substantially. By default merge logs are only used for files missing from regular commit logs.</dd>
 <dt><code>--first-parent</code></dt>
-<dd> pass &#8211;first-parent to git whatchanged to hide the second parent from the merge commit logs. Only has any effect if &#8211;merge is also specified or &#8211;skip-missing is not specified and there were files not found in regular commit logs.</dd>
+<dd> pass --first-parent to git whatchanged to hide the second parent from the merge commit logs. Only has any effect if --merge is also specified or --skip-missing is not specified and there were files not found in regular commit logs.</dd>
 <dt><code>--skip-missing</code>,<code>-s</code></dt>
-<dd> do not try to find missing files. If some files were not found in regular commit logs, by default it retries using merge commit logs for these files (if &#8211;merge was not used already). This option disables this behavior, which may slightly improve performance, but files found only in merge commits will not be updated.</dd>
+<dd> do not try to find missing files. If some files were not found in regular commit logs, by default it retries using merge commit logs for these files (if --merge was not used already). This option disables this behavior, which may slightly improve performance, but files found only in merge commits will not be updated.</dd>
 <dt><code>--no-directories</code>,<code>-D</code></dt>
 <dd> do not update directory mtime for files created, renamed or deleted in it. Note: just modifying a file will not update its directory mtime.</dd>
 <dt><code>--test</code>,<code>-t</code></dt>

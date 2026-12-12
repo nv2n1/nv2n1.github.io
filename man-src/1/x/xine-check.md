@@ -22,7 +22,7 @@ description: "xine-check – a checker for the xine video player"
 <dl>
 <dt>-h, --help</dt>
 <dd> </code> Show summary of options and version number.</dd></dl>
-<p> The remaining options, labelled <code>XINE-CHECK options:</code> when listed with &quot;xine-check &#8211;help&quot;, are explained here. <code></p>
+<p> The remaining options, labelled <code>XINE-CHECK options:</code> when listed with &quot;xine-check --help&quot;, are explained here. <code></p>
 <dl>
 <dt>-q, --quiet</dt>
 <dd> </code> Only give a single one-line messages, even if problems are found. Normally <code>xine-check</code> provides hints for every problem found to help solve the problem. <code></dd>

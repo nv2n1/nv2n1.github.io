@@ -117,7 +117,7 @@ check-events - parse format strings for all trace events and return
 </pre>
 </dd></dl>
 <h2>OPTIONS</h2>
-<p> <code>-h</code>, &#8211;help</p>
+<p> <code>-h</code>, --help</p>
 <dl>
 <dd> Display the help text.</dd></dl>
 <p> Other options see the man page for the corresponding command.</p>

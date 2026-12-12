@@ -16,62 +16,62 @@ git fetch[&lt;options&gt;][&lt;repository&gt;[&lt;refspec&gt;...]] git fetch[&lt
 </code></pre>
 <h2>DESCRIPTION</h2>
 <p> Fetch branches and/or tags (collectively, &quot;refs&quot;) from one or more other repositories, along with the objects necessary to complete their histories. Remote-tracking branches are updated (see the description of &lt;refspec&gt; below for ways to control this behavior). </p>
-<p> By default, any tag that points into the histories being fetched is also fetched; the effect is to fetch tags that point at branches that you are interested in. This default behavior can be changed by using the &#8211;tags or &#8211;no-tags options or by configuring remote.&lt;name&gt;.tagOpt. By using a refspec that fetches tags explicitly, you can fetch tags that do not point into branches you are interested in as well. </p>
+<p> By default, any tag that points into the histories being fetched is also fetched; the effect is to fetch tags that point at branches that you are interested in. This default behavior can be changed by using the --tags or --no-tags options or by configuring remote.&lt;name&gt;.tagOpt. By using a refspec that fetches tags explicitly, you can fetch tags that do not point into branches you are interested in as well. </p>
 <p> <i>git fetch</i> can fetch from either a single named repository or URL, or from several repositories at once if &lt;group&gt; is given and there is a remotes.&lt;group&gt; entry in the configuration file. (See <code><a href="/docs/linux/man/1-git-config/">git-config</a></code>(1)). </p>
 <p> When no remote is specified, by default the <code>origin</code> remote will be used, unless there&#8217;s an upstream branch configured for the current branch. </p>
 <p> The names of refs that are fetched, together with the object names they point at, are written to <code>.git/FETCH_HEAD</code>. This information may be used by scripts or other git commands, such as <code><a href="/docs/linux/man/1-git-pull/">git-pull</a></code>(1).</p>
 <h2>OPTIONS</h2>
-<p> &#8211;all</p>
+<p> --all</p>
 <dl>
 <dd> Fetch all remotes.</dd></dl>
-<p> -a, &#8211;append</p>
+<p> -a, --append</p>
 <dl>
 <dd> Append ref names and object names of fetched refs to the existing contents of <code>.git/FETCH_HEAD</code>. Without this option old data in <code>.git/FETCH_HEAD</code> will be overwritten.</dd></dl>
-<p> &#8211;atomic</p>
+<p> --atomic</p>
 <dl>
 <dd> Use an atomic transaction to update local refs. Either all refs are updated, or on error, no refs are updated.</dd></dl>
-<p> &#8211;depth=&lt;depth&gt;</p>
+<p> --depth=&lt;depth&gt;</p>
 <dl>
 <dd> Limit fetching to the specified number of commits from the tip of each remote branch history. If fetching to a <i>shallow</i> repository created by <code>git clone</code> with <code>--depth=&lt;depth&gt;</code> option (see <code><a href="/docs/linux/man/1-git-clone/">git-clone</a></code>(1)), deepen or shorten the history to the specified number of commits. Tags for the deepened commits are not fetched.</dd></dl>
-<p> &#8211;deepen=&lt;depth&gt;</p>
+<p> --deepen=&lt;depth&gt;</p>
 <dl>
-<dd> Similar to &#8211;depth, except it specifies the number of commits from the current shallow boundary instead of from the tip of each remote branch history.</dd></dl>
-<p> &#8211;shallow-since=&lt;date&gt;</p>
+<dd> Similar to --depth, except it specifies the number of commits from the current shallow boundary instead of from the tip of each remote branch history.</dd></dl>
+<p> --shallow-since=&lt;date&gt;</p>
 <dl>
 <dd> Deepen or shorten the history of a shallow repository to include all reachable commits after &lt;date&gt;.</dd></dl>
-<p> &#8211;shallow-exclude=&lt;revision&gt;</p>
+<p> --shallow-exclude=&lt;revision&gt;</p>
 <dl>
 <dd> Deepen or shorten the history of a shallow repository to exclude commits reachable from a specified remote branch or tag. This option can be specified multiple times.</dd></dl>
-<p> &#8211;unshallow</p>
+<p> --unshallow</p>
 <dl>
 <dd> If the source repository is complete, convert a shallow repository to a complete one, removing all the limitations imposed by shallow repositories. </dd>
 <p> If the source repository is shallow, fetch as much as possible so that the current repository has the same history as the source repository.</dl>
-<p> &#8211;update-shallow</p>
+<p> --update-shallow</p>
 <dl>
 <dd> By default when fetching from a shallow repository, <code>git fetch</code> refuses refs that require updating .git/shallow. This option updates .git/shallow and accept such refs.</dd></dl>
-<p> &#8211;negotiation-tip=&lt;commit|glob&gt;</p>
+<p> --negotiation-tip=&lt;commit|glob&gt;</p>
 <dl>
 <dd> By default, Git will report, to the server, commits reachable from all local refs to find common commits in an attempt to reduce the size of the to-be-received packfile. If specified, Git will only report commits reachable from the given tips. This is useful to speed up fetches when the user knows which local ref is likely to have commits in common with the upstream ref being fetched. </dd>
 <p> This option may be specified more than once; if so, Git will report commits reachable from any of the given commits. </p>
 <p> The argument to this option may be a glob on ref names, a ref, or the (possibly abbreviated) SHA-1 of a commit. Specifying a glob is equivalent to specifying this option multiple times, one for each matching ref name. </p>
 <p> See also the <code>fetch.negotiationAlgorithm</code> and <code>push.negotiate</code> configuration variables documented in <code><a href="/docs/linux/man/1-git-config/">git-config</a></code>(1), and the <code>--negotiate-only</code> option below.</dl>
-<p> &#8211;negotiate-only</p>
+<p> --negotiate-only</p>
 <dl>
 <dd> Do not fetch anything from the server, and instead print the ancestors of the provided <code>--negotiation-tip=*</code> arguments, which we have in common with the server. </dd>
 <p> Internally this is used to implement the <code>push.negotiate</code> option, see <code><a href="/docs/linux/man/1-git-config/">git-config</a></code>(1).</dl>
-<p> &#8211;dry-run</p>
+<p> --dry-run</p>
 <dl>
 <dd> Show what would be done, without making any changes.</dd></dl>
 <p> &#8211;[no-]write-fetch-head</p>
 <dl>
 <dd> Write the list of remote refs fetched in the <code>FETCH_HEAD</code> file directly under <code>$GIT_DIR</code>. This is the default. Passing <code>--no-write-fetch-head</code> from the command line tells Git not to write the file. Under <code>--dry-run</code> option, the file is never written.</dd></dl>
-<p> -f, &#8211;force</p>
+<p> -f, --force</p>
 <dl>
 <dd> When <i>git fetch</i> is used with <code>&lt;src&gt;:&lt;dst&gt;</code> refspec it may refuse to update the local branch as discussed in the <code>&lt;refspec&gt;</code> part below. This option overrides that check.</dd></dl>
-<p> -k, &#8211;keep</p>
+<p> -k, --keep</p>
 <dl>
 <dd> Keep downloaded pack.</dd></dl>
-<p> &#8211;multiple</p>
+<p> --multiple</p>
 <dl>
 <dd> Allow several &lt;repository&gt; and &lt;group&gt; arguments to be specified. No &lt;refspec&gt;s may be specified.</dd></dl>
 <p> &#8211;[no-]auto-maintenance, &#8211;[no-]auto-gc</p>
@@ -80,74 +80,74 @@ git fetch[&lt;options&gt;][&lt;repository&gt;[&lt;refspec&gt;...]] git fetch[&lt
 <p> &#8211;[no-]write-commit-graph</p>
 <dl>
 <dd> Write a commit-graph after fetching. This overrides the config setting <code>fetch.writeCommitGraph</code>.</dd></dl>
-<p> &#8211;prefetch</p>
+<p> --prefetch</p>
 <dl>
 <dd> Modify the configured refspec to place all refs into the <code>refs/prefetch/</code> namespace. See the <code>prefetch</code> task in <code><a href="/docs/linux/man/1-git-maintenance/">git-maintenance</a></code>(1).</dd></dl>
-<p> -p, &#8211;prune</p>
+<p> -p, --prune</p>
 <dl>
-<dd> Before fetching, remove any remote-tracking references that no longer exist on the remote. Tags are not subject to pruning if they are fetched only because of the default tag auto-following or due to a &#8211;tags option. However, if tags are fetched due to an explicit refspec (either on the command line or in the remote configuration, for example if the remote was cloned with the &#8211;mirror option), then they are also subject to pruning. Supplying <code>--prune-tags</code> is a shorthand for providing the tag refspec. </dd>
+<dd> Before fetching, remove any remote-tracking references that no longer exist on the remote. Tags are not subject to pruning if they are fetched only because of the default tag auto-following or due to a --tags option. However, if tags are fetched due to an explicit refspec (either on the command line or in the remote configuration, for example if the remote was cloned with the --mirror option), then they are also subject to pruning. Supplying <code>--prune-tags</code> is a shorthand for providing the tag refspec. </dd>
 <p> See the PRUNING section below for more details.</dl>
-<p> -P, &#8211;prune-tags</p>
+<p> -P, --prune-tags</p>
 <dl>
 <dd> Before fetching, remove any local tags that no longer exist on the remote if <code>--prune</code> is enabled. This option should be used more carefully, unlike <code>--prune</code> it will remove any local references (local tags) that have been created. This option is a shorthand for providing the explicit tag refspec along with <code>--prune</code>, see the discussion about that in its documentation. </dd>
 <p> See the PRUNING section below for more details.</dl>
-<p> -n, &#8211;no-tags</p>
+<p> -n, --no-tags</p>
 <dl>
 <dd> By default, tags that point at objects that are downloaded from the remote repository are fetched and stored locally. This option disables this automatic tag following. The default behavior for a remote may be specified with the remote.&lt;name&gt;.tagOpt setting. See <code><a href="/docs/linux/man/1-git-config/">git-config</a></code>(1).</dd></dl>
-<p> &#8211;refmap=&lt;refspec&gt;</p>
+<p> --refmap=&lt;refspec&gt;</p>
 <dl>
 <dd> When fetching refs listed on the command line, use the specified refspec (can be given more than once) to map the refs to remote-tracking branches, instead of the values of <code>remote.*.fetch</code> configuration variables for the remote repository. Providing an empty <code>&lt;refspec&gt;</code> to the <code>--refmap</code> option causes Git to ignore the configured refspecs and rely entirely on the refspecs supplied as command-line arguments. See section on &quot;Configured Remote-tracking Branches&quot; for details.</dd></dl>
-<p> -t, &#8211;tags</p>
+<p> -t, --tags</p>
 <dl>
-<dd> Fetch all tags from the remote (i.e., fetch remote tags <code>refs/tags/*</code> into local tags with the same name), in addition to whatever else would otherwise be fetched. Using this option alone does not subject tags to pruning, even if &#8211;prune is used (though tags may be pruned anyway if they are also the destination of an explicit refspec; see <code>--prune</code>).</dd></dl>
-<p> &#8211;recurse-submodules[=yes|on-demand|no]</p>
+<dd> Fetch all tags from the remote (i.e., fetch remote tags <code>refs/tags/*</code> into local tags with the same name), in addition to whatever else would otherwise be fetched. Using this option alone does not subject tags to pruning, even if --prune is used (though tags may be pruned anyway if they are also the destination of an explicit refspec; see <code>--prune</code>).</dd></dl>
+<p> --recurse-submodules[=yes|on-demand|no]</p>
 <dl>
 <dd> This option controls if and under what conditions new commits of populated submodules should be fetched too. It can be used as a boolean option to completely disable recursion when set to <i>no</i> or to unconditionally recurse into all populated submodules when set to <i>yes</i>, which is the default when this option is used without any value. Use <i>on-demand</i> to only recurse into a populated submodule when the superproject retrieves a commit that updates the submodule&#8217;s reference to a commit that isn&#8217;t already in the local submodule clone. By default, <i>on-demand</i> is used, unless <code>fetch.recurseSubmodules</code> is set (see <code><a href="/docs/linux/man/1-git-config/">git-config</a></code>(1)).</dd></dl>
-<p> -j, &#8211;jobs=&lt;n&gt;</p>
+<p> -j, --jobs=&lt;n&gt;</p>
 <dl>
 <dd> Number of parallel children to be used for all forms of fetching. </dd>
 <p> If the <code>--multiple</code> option was specified, the different remotes will be fetched in parallel. If multiple submodules are fetched, they will be fetched in parallel. To control them independently, use the config settings <code>fetch.parallel</code> and <code>submodule.fetchJobs</code> (see <code><a href="/docs/linux/man/1-git-config/">git-config</a></code>(1)). </p>
 <p> Typically, parallel recursive and multi-remote fetches will be faster. By default fetches are performed sequentially, not in parallel.</dl>
-<p> &#8211;no-recurse-submodules</p>
+<p> --no-recurse-submodules</p>
 <dl>
 <dd> Disable recursive fetching of submodules (this has the same effect as using the <code>--recurse-submodules=no</code> option).</dd></dl>
-<p> &#8211;set-upstream</p>
+<p> --set-upstream</p>
 <dl>
 <dd> If the remote is fetched successfully, add upstream (tracking) reference, used by argument-less <code><a href="/docs/linux/man/1-git-pull/">git-pull</a></code>(1) and other commands. For more information, see <code>branch.&lt;name&gt;.merge</code> and <code>branch.&lt;name&gt;.remote</code> in <code><a href="/docs/linux/man/1-git-config/">git-config</a></code>(1).</dd></dl>
-<p> &#8211;submodule-prefix=&lt;path&gt;</p>
+<p> --submodule-prefix=&lt;path&gt;</p>
 <dl>
 <dd> Prepend &lt;path&gt; to paths printed in informative messages such as &quot;Fetching submodule foo&quot;. This option is used internally when recursing over submodules.</dd></dl>
-<p> &#8211;recurse-submodules-default=[yes|on-demand]</p>
+<p> --recurse-submodules-default=[yes|on-demand]</p>
 <dl>
-<dd> This option is used internally to temporarily provide a non-negative default value for the &#8211;recurse-submodules option. All other methods of configuring fetch&#8217;s submodule recursion (such as settings in <code><a href="/docs/linux/man/5-gitmodules/">gitmodules</a></code>(5) and <code><a href="/docs/linux/man/1-git-config/">git-config</a></code>(1)) override this option, as does specifying &#8211;[no-]recurse-submodules directly.</dd></dl>
-<p> -u, &#8211;update-head-ok</p>
+<dd> This option is used internally to temporarily provide a non-negative default value for the --recurse-submodules option. All other methods of configuring fetch&#8217;s submodule recursion (such as settings in <code><a href="/docs/linux/man/5-gitmodules/">gitmodules</a></code>(5) and <code><a href="/docs/linux/man/1-git-config/">git-config</a></code>(1)) override this option, as does specifying &#8211;[no-]recurse-submodules directly.</dd></dl>
+<p> -u, --update-head-ok</p>
 <dl>
 <dd> By default <i>git fetch</i> refuses to update the head which corresponds to the current branch. This flag disables the check. This is purely for the internal use for <i>git pull</i> to communicate with <i>git fetch</i>, and unless you are implementing your own Porcelain you are not supposed to use it.</dd></dl>
-<p> &#8211;upload-pack &lt;upload-pack&gt;</p>
+<p> --upload-pack &lt;upload-pack&gt;</p>
 <dl>
 <dd> When given, and the repository to fetch from is handled by <i>git fetch-pack</i>, <code>--exec=&lt;upload-pack&gt;</code> is passed to the command to specify non-default path for the command run on the other end.</dd></dl>
-<p> -q, &#8211;quiet</p>
+<p> -q, --quiet</p>
 <dl>
-<dd> Pass &#8211;quiet to git-fetch-pack and silence any other internally used git commands. Progress is not reported to the standard error stream.</dd></dl>
-<p> -v, &#8211;verbose</p>
+<dd> Pass --quiet to git-fetch-pack and silence any other internally used git commands. Progress is not reported to the standard error stream.</dd></dl>
+<p> -v, --verbose</p>
 <dl>
 <dd> Be verbose.</dd></dl>
-<p> &#8211;progress</p>
+<p> --progress</p>
 <dl>
 <dd> Progress status is reported on the standard error stream by default when it is attached to a terminal, unless -q is specified. This flag forces progress status even if the standard error stream is not directed to a terminal.</dd></dl>
-<p> -o &lt;option&gt;, &#8211;server-option=&lt;option&gt;</p>
+<p> -o &lt;option&gt;, --server-option=&lt;option&gt;</p>
 <dl>
 <dd> Transmit the given string to the server when communicating using protocol version 2. The given string must not contain a NUL or LF character. The server&#8217;s handling of server options, including unknown ones, is server-specific. When multiple <code>--server-option=&lt;option&gt;</code> are given, they are all sent to the other side in the order listed on the command line.</dd></dl>
-<p> &#8211;show-forced-updates</p>
+<p> --show-forced-updates</p>
 <dl>
-<dd> By default, git checks if a branch is force-updated during fetch. This can be disabled through fetch.showForcedUpdates, but the &#8211;show-forced-updates option guarantees this check occurs. See <code><a href="/docs/linux/man/1-git-config/">git-config</a></code>(1).</dd></dl>
-<p> &#8211;no-show-forced-updates</p>
+<dd> By default, git checks if a branch is force-updated during fetch. This can be disabled through fetch.showForcedUpdates, but the --show-forced-updates option guarantees this check occurs. See <code><a href="/docs/linux/man/1-git-config/">git-config</a></code>(1).</dd></dl>
+<p> --no-show-forced-updates</p>
 <dl>
-<dd> By default, git checks if a branch is force-updated during fetch. Pass &#8211;no-show-forced-updates or set fetch.showForcedUpdates to false to skip this check for performance reasons. If used during <i>git-pull</i> the &#8211;ff-only option will still check for forced updates before attempting a fast-forward update. See <code><a href="/docs/linux/man/1-git-config/">git-config</a></code>(1).</dd></dl>
-<p> -4, &#8211;ipv4</p>
+<dd> By default, git checks if a branch is force-updated during fetch. Pass --no-show-forced-updates or set fetch.showForcedUpdates to false to skip this check for performance reasons. If used during <i>git-pull</i> the --ff-only option will still check for forced updates before attempting a fast-forward update. See <code><a href="/docs/linux/man/1-git-config/">git-config</a></code>(1).</dd></dl>
+<p> -4, --ipv4</p>
 <dl>
 <dd> Use IPv4 addresses only, ignoring IPv6 addresses.</dd></dl>
-<p> -6, &#8211;ipv6</p>
+<p> -6, --ipv6</p>
 <dl>
 <dd> Use IPv6 addresses only, ignoring IPv4 addresses.</dd></dl>
 <p> &lt;repository&gt;</p>
@@ -175,7 +175,7 @@ git fetch[&lt;options&gt;][&lt;repository&gt;[&lt;refspec&gt;...]] git fetch[&lt
  When the remote branch you want to fetch is known to be rewound and rebased regularly, it is expected that its new tip will not be descendant of its previous tip (as stored in your remote-tracking branch the last time you fetched). You would want to use the <code>+</code> sign to indicate non-fast-forward updates will be needed for such branches. There is no way to determine or declare that a branch will be made available in a repository with this behavior; the pulling user simply must know this is the expected usage pattern for a branch. </dd>
 </dl>
 </dl>
-<p> &#8211;stdin</p>
+<p> --stdin</p>
 <dl>
 <dd> Read refspecs, one per line, from stdin in addition to those provided as arguments. The &quot;tag &lt;name&gt;&quot; format is not supported.</dd></dl>
 <h2>GIT URLS</h2>
@@ -207,7 +207,7 @@ git fetch[&lt;options&gt;][&lt;repository&gt;[&lt;refspec&gt;...]] git fetch[&lt
 <dd> &bull; /path/to/repo.git/</dd></dl>
 <dl>
 <dd> &bull; file:///path/to/repo.git/</dd></dl>
-<p> These two syntaxes are mostly equivalent, except when cloning, when the former implies &#8211;local option. See <code><a href="/docs/linux/man/1-git-clone/">git-clone</a></code>(1) for details. </p>
+<p> These two syntaxes are mostly equivalent, except when cloning, when the former implies --local option. See <code><a href="/docs/linux/man/1-git-clone/">git-clone</a></code>(1) for details. </p>
 <p> <i>git clone</i>, <i>git fetch</i> and <i>git pull</i>, but not <i>git push</i>, will also accept a suitable bundle file. See <code><a href="/docs/linux/man/1-git-bundle/">git-bundle</a></code>(1). </p>
 <p> When Git doesn&#8217;t know how to handle a certain transport protocol, it attempts to use the <i>remote-&lt;transport&gt;</i> remote helper, if one exists. To explicitly request a remote helper, the following syntax may be used: </p>
 <dl>
@@ -367,7 +367,7 @@ $ git fetch origin-- prune-- prune - tags $ git fetch origin-- prune 'refs/tags/
  &lt;flag&gt; &lt;summary&gt; &lt;from&gt; -&gt; &lt;to&gt; [&lt;reason&gt;]
 </pre>
 </dd></dl>
-<p> The status of up-to-date refs is shown only if the &#8211;verbose option is used. </p>
+<p> The status of up-to-date refs is shown only if the --verbose option is used. </p>
 <p> In compact output mode, specified with configuration variable fetch.output, if either entire <code>&lt;from&gt;</code> or <code>&lt;to&gt;</code> is found in the other string, it will be substituted with <code>*</code> in the other string. For example, <code>master -&gt; origin/master</code> becomes <code>master -&gt; origin/*</code>. </p>
 <p> flag</p>
 <dl>
@@ -444,7 +444,7 @@ $ git log FETCH_HEAD
 <dl>
 <dd> 2. As in #1, the attacker chooses an object ID X to steal. The victim sends an object Y that the attacker already has, and the attacker falsely claims to have X and not Y, so the victim sends Y as a delta against X. The delta reveals regions of X that are similar to Y to the attacker.</dd></dl>
 <h2>BUGS</h2>
-<p> Using &#8211;recurse-submodules can only fetch new commits in already checked out submodules right now. When e.g. upstream added a new submodule in the just fetched commits of the superproject the submodule itself cannot be fetched, making it impossible to check out that submodule later without having to do a fetch again. This is expected to be fixed in a future Git version.</p>
+<p> Using --recurse-submodules can only fetch new commits in already checked out submodules right now. When e.g. upstream added a new submodule in the just fetched commits of the superproject the submodule itself cannot be fetched, making it impossible to check out that submodule later without having to do a fetch again. This is expected to be fixed in a future Git version.</p>
 <h2>SEE ALSO</h2>
 <p> <code><a href="/docs/linux/man/1-git-pull/">git-pull</a></code>(1)</p>
 <h2>GIT</h2>

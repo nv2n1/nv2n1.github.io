@@ -13,7 +13,7 @@ description: "lbzmore – file perusal filter for crt viewing of compressed text
 <p> <code>lbzmore</code> [ name &#8230; ]</p>
 <h2>DESCRIPTION</h2>
 <p> <i>Zmore</i> is a filter which allows examination of compressed or plain text files one screenful at a time on a soft-copy terminal. <i>lbzmore</i> works on files compressed with <i>compress</i>, <i>pack</i> or <i>lbzip2</i>, and also on uncompressed files. If a file does not exist, <i>lbzmore</i> looks for a file of the same name with the addition of a .bz2, .z or .Z suffix. </p>
-<p> <i>Zmore</i> normally pauses after each screenful, printing &#8211;More&#8211; at the bottom of the screen. If the user then types a carriage return, one more line is displayed. If the user hits a space, another screenful is displayed. Other possibilities are enumerated later. </p>
+<p> <i>Zmore</i> normally pauses after each screenful, printing --More&#8211; at the bottom of the screen. If the user then types a carriage return, one more line is displayed. If the user hits a space, another screenful is displayed. Other possibilities are enumerated later. </p>
 <p> <i>Zmore</i> looks in the file <i>/etc/termcap</i> to determine terminal characteristics, and to determine the default window size. On a terminal capable of displaying 24 lines, the default window size is 22 lines. To use a pager other than the default <i>more</i>, set environment variable PAGER to the name of the desired program, such as <i>less</i>. </p>
 <p> Other sequences which may be typed when <i>lbzmore</i> pauses, and their effects, are as follows (<i>i</i> is an optional integer argument, defaulting to 1) : </p>
 <dl>
@@ -55,8 +55,8 @@ description: "lbzmore – file perusal filter for crt viewing of compressed text
 <dl>
 <dt>.</dt>
 <dd> (dot) repeat the previous command.</dd></dl>
-<p> The commands take effect immediately, i.e., it is not necessary to type a carriage return. Up to the time when the command character itself is given, the user may hit the line kill character to cancel the numerical argument being formed. In addition, the user may hit the erase character to redisplay the &#8211;More&#8211; message. </p>
-<p> At any time when output is being sent to the terminal, the user can hit the quit key (normally control-\). <i>Zmore</i> will stop sending output, and will display the usual &#8211;More&#8211; prompt. The user may then enter one of the above commands in the normal manner. Unfortunately, some output is lost when this is done, due to the fact that any characters waiting in the terminal&#8217;s output queue are flushed when the quit signal occurs. </p>
+<p> The commands take effect immediately, i.e., it is not necessary to type a carriage return. Up to the time when the command character itself is given, the user may hit the line kill character to cancel the numerical argument being formed. In addition, the user may hit the erase character to redisplay the --More&#8211; message. </p>
+<p> At any time when output is being sent to the terminal, the user can hit the quit key (normally control-\). <i>Zmore</i> will stop sending output, and will display the usual --More&#8211; prompt. The user may then enter one of the above commands in the normal manner. Unfortunately, some output is lost when this is done, due to the fact that any characters waiting in the terminal&#8217;s output queue are flushed when the quit signal occurs. </p>
 <p> The terminal is set to <i>noecho</i> mode by this program so that the output can be continuous. What you type will thus not show on your terminal, except for the / and ! commands. </p>
 <p> If the standard output is not a teletype, then <i>lbzmore</i> acts just like <i>zcat</i>, except that a header is printed before each file if there is more than one file.</p>
 <h2>FILES</h2>

@@ -14,11 +14,11 @@ description: "usleep – sleep some number of microseconds"
 <h2>DESCRIPTION</h2>
 <p> <code>usleep</code> sleeps some number of microseconds. The default is 1.</p>
 <h2>OPTIONS</h2>
-<p> <i>&#8211;usage</i> Show short usage message.</p>
+<p> <i>--usage</i> Show short usage message.</p>
 <dl>
-<dt><i>&#8211;help, -?</i></dt>
+<dt><i>--help, -?</i></dt>
 <dd> Print help information.</dd>
-<dt><i>-v, &#8211;version</i></dt>
+<dt><i>-v, --version</i></dt>
 <dd> Print version information.</dd></dl>
 <h2>BUGS</h2>
 <p> Probably not accurate on many machines down to the microsecond. Count on precision only to -4 or maybe -5.</p>

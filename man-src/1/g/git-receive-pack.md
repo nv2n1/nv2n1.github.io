@@ -24,7 +24,7 @@ description: "git-receive-pack – Receive what is pushed into the repository"
 <p> &lt;directory&gt;</p>
 <dl>
 <dd> The repository to sync into.</dd></dl>
-<p> &#8211;http-backend-info-refs</p>
+<p> --http-backend-info-refs</p>
 <dl>
 <dd> Used by <code><a href="/docs/linux/man/1-git-http-backend/">git-http-backend</a></code>(1) to serve up <code>$GIT_URL/info/refs?service=git-receive-pack</code> requests. See <code>--http-backend-info-refs</code> in <code><a href="/docs/linux/man/1-git-upload-pack/">git-upload-pack</a></code>(1).</dd></dl>
 <h2>PRE-RECEIVE HOOK</h2>
@@ -54,23 +54,23 @@ sha1-old SP sha1-new SP refname LF
 <dd>
 <p> <code>UNSOLICITED</code></p>
 </dd><dl>
-<dd> &quot;git push &#8211;signed&quot; sent a nonce when we did not ask it to send one.</dd></dl>
+<dd> &quot;git push --signed&quot; sent a nonce when we did not ask it to send one.</dd></dl>
 <p> <code>MISSING</code></p>
 <dl>
-<dd> &quot;git push &#8211;signed&quot; did not send any nonce header.</dd></dl>
+<dd> &quot;git push --signed&quot; did not send any nonce header.</dd></dl>
 <p> <code>BAD</code></p>
 <dl>
-<dd> &quot;git push &#8211;signed&quot; sent a bogus nonce.</dd></dl>
+<dd> &quot;git push --signed&quot; sent a bogus nonce.</dd></dl>
 <p> <code>OK</code></p>
 <dl>
-<dd> &quot;git push &#8211;signed&quot; sent the nonce we asked it to send.</dd></dl>
+<dd> &quot;git push --signed&quot; sent the nonce we asked it to send.</dd></dl>
 <p> <code>SLOP</code></p>
 <dl>
-<dd> &quot;git push &#8211;signed&quot; sent a nonce different from what we asked it to send now, but in a previous session. See <code>GIT_PUSH_CERT_NONCE_SLOP</code> environment variable.</dd></dl>
+<dd> &quot;git push --signed&quot; sent a nonce different from what we asked it to send now, but in a previous session. See <code>GIT_PUSH_CERT_NONCE_SLOP</code> environment variable.</dd></dl>
 </dl>
 <p> <code>GIT_PUSH_CERT_NONCE_SLOP</code></p>
 <dl>
-<dd> &quot;git push &#8211;signed&quot; sent a nonce different from what we asked it to send now, but in a different session whose starting time is different by this many seconds from the current session. Only meaningful when <code>GIT_PUSH_CERT_NONCE_STATUS</code> says <code>SLOP</code>. Also read about <code>receive.certNonceSlop</code> variable in <code><a href="/docs/linux/man/1-git-config/">git-config</a></code>(1).</dd></dl>
+<dd> &quot;git push --signed&quot; sent a nonce different from what we asked it to send now, but in a different session whose starting time is different by this many seconds from the current session. Only meaningful when <code>GIT_PUSH_CERT_NONCE_STATUS</code> says <code>SLOP</code>. Also read about <code>receive.certNonceSlop</code> variable in <code><a href="/docs/linux/man/1-git-config/">git-config</a></code>(1).</dd></dl>
 <p> This hook is called before any refname is updated and before any fast-forward checks are performed. </p>
 <p> If the pre-receive hook exits with a non-zero exit status no updates will be performed, and the update, post-receive and post-update hooks will not be invoked either. This can be useful to quickly bail out if the update is not to be supported. </p>
 <p> See the notes on the quarantine environment below.</p>

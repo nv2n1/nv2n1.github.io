@@ -115,7 +115,7 @@ description: "rules – Shorewall rules file"
 </dl>
 <p> <code>IPTABLES</code>({<i>iptables-target</i> [<i>option</i> &#8230;])</p>
 <dl>
-<dd>This action allows you to specify an iptables target with options (e.g., &#8216;IPTABLES(MARK &#8211;set-xmark 0x01/0xff)&#8217;. If the <i>iptables-target</i> is not one recognized by Shorewall, the following error message will be issued:</dd>
+<dd>This action allows you to specify an iptables target with options (e.g., &#8216;IPTABLES(MARK --set-xmark 0x01/0xff)&#8217;. If the <i>iptables-target</i> is not one recognized by Shorewall, the following error message will be issued:</dd>
 <dl>
 <dd>
 <pre> ERROR: Unknown target (<i>iptables-target</i>)</pre>

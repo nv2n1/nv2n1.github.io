@@ -31,7 +31,7 @@ description: "arp-fingerprint – Fingerprint a system using ARP"
 <dt><code>-v</code></dt>
 <dd> Display verbose progress messages.</dd>
 <dt><code>-o &lt;option-string&gt;</code></dt>
-<dd> Pass specified options to arp-scan. You need to enclose the options string in quotes if it contains spaces. e.g. -o &quot;-I eth1&quot;. The commonly used options are &#8211;interface (-I) and &#8211;numeric (-N).</dd></dl>
+<dd> Pass specified options to arp-scan. You need to enclose the options string in quotes if it contains spaces. e.g. -o &quot;-I eth1&quot;. The commonly used options are --interface (-I) and --numeric (-N).</dd></dl>
 <h2>EXAMPLES</h2>
 <pre>
 $ arp-fingerprint 192.168.0.1

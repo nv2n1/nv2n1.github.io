@@ -26,19 +26,19 @@ description: "hp-makeuri – Device URI Creation Utility"
 <h2>OPTIONS</h2>
 <dl>
 <dt>To specify the port on a multi-port JetDirect:</dt>
-<dd> -p&lt;port&gt; or &#8211;port=&lt;port&gt; (Valid values are 1*, 2, and 3. *default)</dd>
+<dd> -p&lt;port&gt; or --port=&lt;port&gt; (Valid values are 1*, 2, and 3. *default)</dd>
 <dt>Show the CUPS URI only (quiet mode):</dt>
-<dd> -c or &#8211;cups</dd>
+<dd> -c or --cups</dd>
 <dt>Show the SANE URI only (quiet mode):</dt>
-<dd> -s or &#8211;sane</dd>
+<dd> -s or --sane</dd>
 <dt>Show the HP Fax URI only (quiet mode):</dt>
-<dd> -f or &#8211;fax</dd>
+<dd> -f or --fax</dd>
 <dt>Set the logging level:</dt>
-<dd> -l&lt;level&gt; or &#8211;logging=&lt;level&gt; &lt;level&gt;: none, info*, error, warn, debug (*default)</dd>
+<dd> -l&lt;level&gt; or --logging=&lt;level&gt; &lt;level&gt;: none, info*, error, warn, debug (*default)</dd>
 <dt>Run in debug mode:</dt>
 <dd> -g (same as option: -ldebug)</dd>
 <dt>This help information:</dt>
-<dd> -h or &#8211;help</dd></dl>
+<dd> -h or --help</dd></dl>
 <h2>EXAMPLES</h2>
 <dl>
 <dt>USB:</dt>

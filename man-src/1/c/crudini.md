@@ -10,10 +10,10 @@ description: "crudini – manipulate ini files"
 
 <p> crudini &#8211; manipulate ini files</p>
 <h2>SYNOPSIS</h2>
-<p> <code>crudini</code> <i>&#8211;set </i>[<i>OPTION</i>]&#8230; <i>config_file section </i>[<i>param</i>] [<i>value</i>]<br/>
- <code>crudini</code> <i>&#8211;get </i>[<i>OPTION</i>]&#8230; <i>config_file </i>[<i>section</i>] [<i>param</i>]<br/>
- <code>crudini</code> <i>&#8211;del </i>[<i>OPTION</i>]&#8230; <i>config_file section </i>[<i>param</i>] [<i>list value</i>]<br/>
- <code>crudini</code> <i>&#8211;merge </i>[<i>OPTION</i>]&#8230; <i>config_file </i>[<i>section</i>]</p>
+<p> <code>crudini</code> <i>--set </i>[<i>OPTION</i>]&#8230; <i>config_file section </i>[<i>param</i>] [<i>value</i>]<br/>
+ <code>crudini</code> <i>--get </i>[<i>OPTION</i>]&#8230; <i>config_file </i>[<i>section</i>] [<i>param</i>]<br/>
+ <code>crudini</code> <i>--del </i>[<i>OPTION</i>]&#8230; <i>config_file section </i>[<i>param</i>] [<i>list value</i>]<br/>
+ <code>crudini</code> <i>--merge </i>[<i>OPTION</i>]&#8230; <i>config_file </i>[<i>section</i>]</p>
 <h2>DESCRIPTION</h2>
 <p> crudini &#8211; A utility for manipulating ini files</p>
 <h2>OPTIONS</h2>
@@ -35,36 +35,36 @@ description: "crudini – manipulate ini files"
 <h2>EXAMPLES</h2>
 <p> # Add/Update a var</p>
 <dl>
-<dd> crudini &#8211;set config_file section parameter value</dd></dl>
+<dd> crudini --set config_file section parameter value</dd></dl>
 <p> # Update an existing var</p>
 <dl>
-<dd> crudini &#8211;set &#8211;existing config_file section parameter value</dd></dl>
+<dd> crudini --set --existing config_file section parameter value</dd></dl>
 <p> # Delete a var</p>
 <dl>
-<dd> crudini &#8211;del config_file section parameter</dd></dl>
+<dd> crudini --del config_file section parameter</dd></dl>
 <p> # Delete a section</p>
 <dl>
-<dd> crudini &#8211;del config_file section</dd></dl>
+<dd> crudini --del config_file section</dd></dl>
 <p> # output a value</p>
 <dl>
-<dd> crudini &#8211;get config_file section parameter</dd></dl>
+<dd> crudini --get config_file section parameter</dd></dl>
 <p> # output a global value not in a section</p>
 <dl>
-<dd> crudini &#8211;get config_file &#8221; parameter</dd></dl>
+<dd> crudini --get config_file &#8221; parameter</dd></dl>
 <p> # output a section</p>
 <dl>
-<dd> crudini &#8211;get config_file section</dd></dl>
+<dd> crudini --get config_file section</dd></dl>
 <p> # output a section, parseable by shell</p>
 <dl>
-<dd> eval $(crudini &#8211;get &#8211;format=sh config_file section)</dd></dl>
+<dd> eval $(crudini --get --format=sh config_file section)</dd></dl>
 <p> # update an ini file from shell variable(s)</p>
 <dl>
-<dd> echo name=&quot;$name&quot; | crudini &#8211;merge config_file section</dd></dl>
+<dd> echo name=&quot;$name&quot; | crudini --merge config_file section</dd></dl>
 <p> # merge an ini file from another ini</p>
 <dl>
-<dd> crudini &#8211;merge config_file &lt; another.ini</dd></dl>
+<dd> crudini --merge config_file &lt; another.ini</dd></dl>
 <p> # compare two ini files using standard UNIX text processing</p>
 <dl>
-<dd> diff &lt;(crudini &#8211;get &#8211;format=lines file1.ini|sort) \</dd>
-<dd> &lt;(crudini &#8211;get &#8211;format=lines file2.ini|sort) </dd>
+<dd> diff &lt;(crudini --get --format=lines file1.ini|sort) \</dd>
+<dd> &lt;(crudini --get --format=lines file2.ini|sort) </dd>
 </dl>

@@ -10,7 +10,7 @@ description: "tv_augment_tz – Convert floating time to explicit time."
 
 <p> tv_augment_tz &#8211; Convert floating time to explicit time. </p>
 <h2>SYNOPSIS</h2>
-<p> tv_augment_tz [&#8211;help] [&#8211;output FILE] [&#8211;tz TIMEZONE] [FILE&#8230;]</p>
+<p> tv_augment_tz [--help] [--output FILE] [--tz TIMEZONE] [FILE&#8230;]</p>
 <h2>DESCRIPTION</h2>
 <p> Read XMLTV data and augment all times with the correct offset. Times that are already explicit will be converted to TIMEZONE as well. </p>
 <p> <code>--output </code><code>FILE</code> write to FILE rather than standard output </p>

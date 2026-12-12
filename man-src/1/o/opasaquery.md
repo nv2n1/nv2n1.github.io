@@ -20,7 +20,7 @@ description: "opasaquery"
  [-G &#8216;<i>gid gid</i>&#8216;] [-a &#8216;<i>sguid</i>&#8230;; <i>dguid</i>&#8230;&#8217;] [-A#8217#160;&#8217;<i>sgid</i>&#8230;; <i>dgid</i>&#8230;&#8217;]</p>
 <h2>Options</h2>
 <dl>
-<dt>&#8211;help</dt>
+<dt>--help</dt>
 <dd> Produces full help text. </dd>
 <dt>-v/&#8211;verbose</dt>
 <dd> Returns verbose output. A second invocation activates openib debugging, a third invocation activates libibumad debugging. </dd>

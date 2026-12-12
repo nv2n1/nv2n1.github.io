@@ -10,7 +10,7 @@ description: "ocount – Event counting tool for Linux"
 
 <p> ocount &#8211; Event counting tool for Linux </p>
 <h2>SYNOPSIS</h2>
-<p> <code>ocount</code> [ <i>options</i> ] [ &#8211;system-wide | &#8211;process-list &lt;pids&gt; | &#8211;thread-list &lt;tids&gt; | &#8211;cpu-list &lt;cpus&gt; [ command [ args ] ] ] </p>
+<p> <code>ocount</code> [ <i>options</i> ] [ --system-wide | --process-list &lt;pids&gt; | --thread-list &lt;tids&gt; | --cpu-list &lt;cpus&gt; [ command [ args ] ] ] </p>
 <h2>DESCRIPTION</h2>
 <p> <code>ocount</code> is an OProfile tool that can be used to count native hardware events occurring in either a given application, a set of processes or threads, a subset of active system processors, or the entire system. The data collected during a counting session is displayed to stdout by default or, optionally, to a file. </p>
 <p> When counting multiple events, the kernel may not be able to count all events simultaneously and, thus, may need to multiplex the counting of the events. If this happens, the &quot;Percent time enabled&quot; column in the <code>ocount</code> output will be less than 100, but counts are scaled up to a 100% estimated value. </p>
@@ -36,16 +36,16 @@ description: "ocount – Event counting tool for Linux"
  <code>Note:</code> Do <code>not</code> include a <i>count</i> value in the event spec, as that parameter is only need when profiling.</dd></dl>
 <dl>
 <dd> You can specify unit mask values using either a numerical value (hex values <i>must</i> begin with &quot;0x&quot;) or a symbolic name (if the <i>name=&lt;um_name&gt;</i> field is shown in the <code>ophelp</code> output). For some named unit masks, the hex value is not unique; thus, OProfile tools enforce specifying such unit masks value by name. If no unit mask is specified, the default unit mask value for the event is used. </dd>
-<p> Event names for certain processor types include a <i>_GRP&lt;n&gt;</i> suffix. For such cases, the <i>&#8211;events</i> option may be specified with or without the <i>_GRP&lt;n&gt;</i> suffix. </p>
+<p> Event names for certain processor types include a <i>_GRP&lt;n&gt;</i> suffix. For such cases, the <i>--events</i> option may be specified with or without the <i>_GRP&lt;n&gt;</i> suffix. </p>
 <p> When no event specification is given, the default event for the running processor type will be used for counting. Use <code>ophelp</code> to list the available events for your processor type.</dl>
 <dl>
 <dt><code>--separate-thread / -t</code></dt>
-<dd> This option can be used in conjunction with either the <i>&#8211;process-list</i> or <i>&#8211;thread-list</i> option to display event counts on a per-thread (per-process) basis. Without this option, all counts are aggregated.</dd></dl>
+<dd> This option can be used in conjunction with either the <i>--process-list</i> or <i>--thread-list</i> option to display event counts on a per-thread (per-process) basis. Without this option, all counts are aggregated.</dd></dl>
 <dl>
 <dd> <code>NOTE:</code> If new threads are started by the process(es) being monitored after counting begins, the counts for those threads are aggregated with their parent&#8217;s counts.</dd></dl>
 <dl>
 <dt><code>--separate-cpu / -c</code></dt>
-<dd> This option can be used in conjunction with either the <i>&#8211;system-wide</i> or <i>&#8211;cpu-list</i> option to display event counts on a per-cpu basis. Without this option, all counts are aggregated. </dd>
+<dd> This option can be used in conjunction with either the <i>--system-wide</i> or <i>--cpu-list</i> option to display event counts on a per-cpu basis. Without this option, all counts are aggregated. </dd>
 <dt><code>--time-interval / -i </code><i>num_seconds[:num_intervals]</i></dt>
 <dd> Results collected for each time interval are printed every <i>num_seconds</i> instead of the default of one dump of cumulative event counts at the end of the run. If <i>num_intervals</i> is specified, <code>ocount</code> exits after the specified number of intervals occur. </dd>
 <dt><code>--brief-format / -b</code></dt>
@@ -53,7 +53,7 @@ description: "ocount – Event counting tool for Linux"
 <p>&nbsp;[optional cpu or thread,]&lt;event_name&gt;,&lt;count&gt;,&lt;percent_time_enabled&gt; </p>
 <p>&nbsp;[&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;int&gt;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;,]&lt;&nbsp;&nbsp;string&nbsp;&nbsp;&gt;,&lt;&nbsp;u64&nbsp;&gt;,&lt;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;double&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&gt;</dl>
 <dl>
-<dd> If <i>&#8211;timer-interval</i> is specified, a separate line formatted as </dd>
+<dd> If <i>--timer-interval</i> is specified, a separate line formatted as </dd>
 <p>&nbsp;timestamp,&lt;num_seconds_since_epoch&gt;<br/>
  is printed ahead of each dump of event counts.</dl>
 <dl>

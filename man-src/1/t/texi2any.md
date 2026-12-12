@@ -149,21 +149,21 @@ description: "texi2any – translate Texinfo documents"
 <dl>
 <dt>makeinfo foo.texi</dt>
 <dd> write Info to foo&#8217;s @setfilename</dd>
-<dt>makeinfo &#8211;html foo.texi</dt>
+<dt>makeinfo --html foo.texi</dt>
 <dd> write HTML to @setfilename</dd>
-<dt>makeinfo &#8211;xml foo.texi</dt>
+<dt>makeinfo --xml foo.texi</dt>
 <dd> write Texinfo XML to @setfilename</dd>
-<dt>makeinfo &#8211;docbook foo.texi</dt>
+<dt>makeinfo --docbook foo.texi</dt>
 <dd> write Docbook XML to @setfilename</dd>
-<dt>makeinfo &#8211;plaintext foo.texi</dt>
+<dt>makeinfo --plaintext foo.texi</dt>
 <dd> write plain text to standard output</dd>
-<dt>makeinfo &#8211;pdf foo.texi</dt>
+<dt>makeinfo --pdf foo.texi</dt>
 <dd> write PDF using texi2dvi</dd>
-<dt>makeinfo &#8211;html &#8211;no-headers foo.texi</dt>
+<dt>makeinfo --html --no-headers foo.texi</dt>
 <dd> write html without node lines, menus</dd>
-<dt>makeinfo &#8211;number-sections foo.texi</dt>
+<dt>makeinfo --number-sections foo.texi</dt>
 <dd> write Info with numbered sections</dd>
-<dt>makeinfo &#8211;no-split foo.texi</dt>
+<dt>makeinfo --no-split foo.texi</dt>
 <dd> write one Info file however big</dd></dl>
 <h2>REPORTING BUGS</h2>
 <p> Email bug reports to bug-texinfo [at] gnu.org, general questions and discussion to help-texinfo [at] gnu.org.<br/>

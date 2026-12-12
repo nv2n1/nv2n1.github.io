@@ -18,7 +18,7 @@ description: "opacaptureall"
  [-H &#8216;<i>chassis</i>&#8216;] [-t <i>portsfile</i>] [-d <i>upload_dir</i>] [-S] [-D <i>detail_level</i>] [ <i>file</i>]</p>
 <h2>Options</h2>
 <dl>
-<dt>&#8211;help</dt>
+<dt>--help</dt>
 <dd>Produces full help text. </dd>
 <dt>-C</dt>
 <dd>Performs capture against chassis. Default is hosts. </dd>

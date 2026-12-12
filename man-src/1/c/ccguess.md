@@ -27,13 +27,13 @@ description: "ccguess – search for ccrypt encryption keys"
 <dd> Print license info and exit.</dd>
 <dt><code>-V, --version</code></dt>
 <dd> Print version info and exit.</dd>
-<dt><code>-K </code><i>key</i>, &#8211;key <i>key</i></dt>
+<dt><code>-K </code><i>key</i>, --key <i>key</i></dt>
 <dd> Specify the approximate key on the command line, rather than prompting the user for it.</dd>
-<dt><code>-d </code><i>n</i>, &#8211;depth <i>n</i></dt>
+<dt><code>-d </code><i>n</i>, --depth <i>n</i></dt>
 <dd> Search keys that contain up to <i>n</i> changes. The default is 5.</dd>
 <dt><code>-c, --continue</code></dt>
 <dd> Keep trying more keys even after the first match is found. By default, <code>ccguess</code> will stop after the first key is found that matches all input files.</dd>
-<dt><code>-t </code><i>chars</i>, &#8211;chartable <i>chars</i></dt>
+<dt><code>-t </code><i>chars</i>, --chartable <i>chars</i></dt>
 <dd> Specify the list of characters to try for replacements and insertions. By default, <code>ccguess</code> will try all printable ASCII characters. If you know, for example, that your key only used lowercase letters and numbers, you can speed up the search by specifying a list of characters explicitly. This option is mutually exclusive with <code>-n</code>.</dd>
 <dt><code>-n, --non-printable</code></dt>
 <dd> Allow non-printable characters in keys. By default, <code>ccguess</code> will only try printable ASCII characters. Note that the use of this option slows down the search significantly. This option is mutually exclusive with <code>-t</code>.</dd></dl>

@@ -32,7 +32,7 @@ description: "ippfind – find internet printing protocol printers"
 <dt>_printer._tcp</dt>
 <dd> Line Printer Daemon (LPD, RFC 1179)</dd></dl>
 <h3>EXPRESSIONS</h3>
-<p> <code>ippfind</code> supports expressions much like the <code><a href="/docs/linux/man/1-find/">find</a></code>(1) utility. However, unlike <code><a href="/docs/linux/man/1-find/">find</a></code>(1), <code>ippfind</code> uses POSIX regular expressions instead of shell filename matching patterns. If <i>&#8211;exec</i>, <i>-l</i>, <i>&#8211;ls</i>, <i>-p</i>, <i>&#8211;print</i>, <i>&#8211;print-name</i>, <i>-q</i>, <i>&#8211;quiet</i>, <i>-s</i>, or <i>-x</i> is not specified, <code>ippfind</code> adds <i>&#8211;print</i> to print the service URI of anything it finds. The following expressions are supported:</p>
+<p> <code>ippfind</code> supports expressions much like the <code><a href="/docs/linux/man/1-find/">find</a></code>(1) utility. However, unlike <code><a href="/docs/linux/man/1-find/">find</a></code>(1), <code>ippfind</code> uses POSIX regular expressions instead of shell filename matching patterns. If <i>--exec</i>, <i>-l</i>, <i>--ls</i>, <i>-p</i>, <i>--print</i>, <i>--print-name</i>, <i>-q</i>, <i>--quiet</i>, <i>-s</i>, or <i>-x</i> is not specified, <code>ippfind</code> adds <i>--print</i> to print the service URI of anything it finds. The following expressions are supported:</p>
 <dl>
 <dt><code>-d </code><i>regex</i></dt>
 <dt><code>--domain </code><i>regex</i></dt>
@@ -96,7 +96,7 @@ description: "ippfind – find internet printing protocol printers"
 <dt><i>expression </i><code>--or </code><i>expression</i></dt>
 <dd> Logical OR of expressions.</dd></dl>
 <h3>SUBSTITUTIONS</h3>
-<p> The substitutions for &quot;{foo}&quot; in <i>-e</i> and <i>&#8211;exec</i> are:</p>
+<p> The substitutions for &quot;{foo}&quot; in <i>-e</i> and <i>--exec</i> are:</p>
 <dl>
 <dt><code>{service_domain}</code></dt>
 <dd> Domain name, e.g., &quot;example.com.&quot;, &quot;local.&quot;, etc.</dd>

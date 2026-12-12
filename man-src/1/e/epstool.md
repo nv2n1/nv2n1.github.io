@@ -142,7 +142,7 @@ description: "epstool – Edit preview images and fix bounding boxes in EPS file
 &nbsp;&nbsp;epstool -t6p tiger.eps output.eps </dd>
 <dt>Add TIFF (G3 Fax) preview to tiger.eps.</dt>
 <dd>
-&nbsp;&nbsp;epstool &#8211;add-tiff-preview &#8211;device tiffg3 tiger.eps output.eps</dd></dl>
+&nbsp;&nbsp;epstool --add-tiff-preview --device tiffg3 tiger.eps output.eps</dd></dl>
 <p> Any GS TIFF device can be used, e.g. tiffg4, tiffpack </p>
 <dl>
 <dt>Extract TIFF preview from tiger.eps</dt>
@@ -150,23 +150,23 @@ description: "epstool – Edit preview images and fix bounding boxes in EPS file
 &nbsp;&nbsp;epstool -v tiger.eps tiger.tif </dd>
 <dt>Fix incorrect %%BoundingBox then add TIFF4 preview.</dt>
 <dd>
-&nbsp;&nbsp;epstool &#8211;bbox -t4 golfer.eps output.eps </dd>
+&nbsp;&nbsp;epstool --bbox -t4 golfer.eps output.eps </dd>
 <dt>Adjust the BoundingBox of an existing EPS file, but don&#8217;t add a preview:</dt>
 <dd>
-&nbsp;&nbsp;epstool &#8211;copy &#8211;bbox input.eps output.eps </dd>
+&nbsp;&nbsp;epstool --copy --bbox input.eps output.eps </dd>
 <dt>Add user supplied Windows Metafile to EPS file.</dt>
 <dd>
-&nbsp;&nbsp;epstool &#8211;add-user-preview logo.wmf logo.eps output.eps</dd></dl>
+&nbsp;&nbsp;epstool --add-user-preview logo.wmf logo.eps output.eps</dd></dl>
 <p> Typically used when an application can export EPS and WMF separately but can&#8217;t export EPS with WMF preview. </p>
 <dl>
 <dt>Add a PICT preview and write an AppleDouble file.</dt>
 <dd>
-&nbsp;&nbsp;epstool &#8211;add-pict-preview &#8211;mac-double tiger.eps ._tiger.eps</dd></dl>
+&nbsp;&nbsp;epstool --add-pict-preview --mac-double tiger.eps ._tiger.eps</dd></dl>
 <p> To be used by a Mac, both <i>tiger.eps</i> and <i>._tiger.eps</i> need to be on a foreign file system accessible to the Mac. </p>
 <dl>
 <dt>Add a PICT preview, overwriting the existing resources.</dt>
 <dd>
-&nbsp;epstool &#8211;add-pict-preview &#8211;mac-rsrc tiger.eps tiger.eps/rsrc</dd></dl>
+&nbsp;epstool --add-pict-preview --mac-rsrc tiger.eps tiger.eps/rsrc</dd></dl>
 <p> On Mac OS X you can access a file&#8217;s resource fork from command line tools by appending &quot;/rsrc&quot; to the file&#8217;s original name. </p>
 <h2>NOTES</h2>
 <p> When adding a WMF preview to an EPS file using <code>-add-user-preview filename</code>, the placeable metafile header is removed from the metafile as it is put into the EPS file. When extracting a WMF preview from an EPS file, a placeable metafile header is created from the EPS BoundingBox information. This placeable metafile header assumes that the WMF has its origin at (0,0), which might not be correct. </p>

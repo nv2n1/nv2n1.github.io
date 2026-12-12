@@ -234,14 +234,14 @@ description: "plowdown – Simple download manager for file sharing websites"
 <h3>2) Download a list of links (one link per line) commenting out (with #) those successfully downloaded</h3>
 <p> $ plowdown -m file_with_links.txt</p>
 <h3>3) Download with restrictions</h3>
-<p> $ plowdown &#8211;max-rate 900K -i eth1 <a rel="nofollow" href="http://depositfiles.com/files/fv2u9xqya">http://depositfiles.com/files/fv2u9xqya</a></p>
+<p> $ plowdown --max-rate 900K -i eth1 <a rel="nofollow" href="http://depositfiles.com/files/fv2u9xqya">http://depositfiles.com/files/fv2u9xqya</a></p>
 <h3>4) Download with a proxy (3128 is the default port)</h3>
 <p> $ export http_proxy=<a rel="nofollow" href="http://192.168.0.20:80">http://192.168.0.20:80</a> $ plowdown <a rel="nofollow" href="http://www.rapidshare.com/files/12345678/foo.rar">http://www.rapidshare.com/files/12345678/foo.rar</a></p>
 <h3>5) Don&#8217;t download file but only display final download URL (alternative HTTP retriever can be used).</h3>
-<p> # Depending hosters, cookie file might be required. $ plowdown -v1 &#8211;skip-final &#8211;printf &#8216;# %f%n%d%n&#8217; \<br/>
+<p> # Depending hosters, cookie file might be required. $ plowdown -v1 --skip-final --printf &#8216;# %f%n%d%n&#8217; \<br/>
 &nbsp;<a rel="nofollow" href="http://uploading.com/files/39267me4/foo.zip/">http://uploading.com/files/39267me4/foo.zip/</a></p>
 <h3>6) Safe download. Each URL will be limited in the number of tries and wait delays.</h3>
-<p> $ alias plowdown=&#8217;plowdown &#8211;no-overwrite &#8211;max-retries=10 &#8211;timeout=3600&#8242; $ plowdown -m file_with_links.txt </p>
+<p> $ alias plowdown=&#8217;plowdown --no-overwrite --max-retries=10 --timeout=3600&#8242; $ plowdown -m file_with_links.txt </p>
 <h2>FILES</h2>
 <dl>
 <dt><i>/etc/plowshare.conf</i></dt>

@@ -13,7 +13,7 @@ description: "globus-rvf-check – Edit a GRAM5 RSL validation file"
 <h2>Description</h2>
 <p>The <code>globus-rvf-check</code> command is a utility which checks the syntax of a RSL validation file, and prints out parse errors when encountered. It can also parse the RVF file contents and then dump file&#8217;s contents to stdout, after canonicalizing values and quoting. The exit code of command is a utility which checks the syntax of a RSL validation file, and prints out parse errors when encountered. It can also parse the RVF file contents and then dump file&#8217;s contents to stdout, after canonicalizing values and quoting. The exit code of <code>globus-rvf-check</code> is 0 if all files specified on the command line exist and have no parse errors. is 0 if all files specified on the command line exist and have no parse errors. </p>
 <p> The full set of command-line options to <code>globus-rvf-check</code> consists of: consists of: </p>
-<p> <i>-h</i><code>,</code><i>-help</i><code>,</code><i>&#8211;help</i></p>
+<p> <i>-h</i><code>,</code><i>-help</i><code>,</code><i>--help</i></p>
 <dl>
 <dd>Print command-line option summary and exit</dd></dl>
 <p> <i>-d</i></p>

@@ -69,8 +69,8 @@ description: "manedit – UNIX Manual Page IDE"
 <p> # manedit &amp; </p>
 <p> To run this program and load a manual page at startup, type: </p>
 <p> # manedit [<i>manual_page</i>] &amp; </p>
-<p> You can run it as a viewer by specifying the &#8211;viewer option so that it starts up with a viewer instead of an editor window: </p>
-<p> # manedit &#8211;viewer [<i>manual_page</i>] &amp;</p>
+<p> You can run it as a viewer by specifying the --viewer option so that it starts up with a viewer instead of an editor window: </p>
+<p> # manedit --viewer [<i>manual_page</i>] &amp;</p>
 <h2>AUTHORS</h2>
 <dl>
 <dt>Tara Milana</dt>

@@ -87,7 +87,7 @@ ovirt-node-ng-4.0.0-0.3.master.20160330132038.el7
 [INFO] You are on ovirt-node-ng-4.0.0-0+1</pre>
 </dd></dl>
 <h3>Rollback to previous image</h3>
-<p>If you have updated and would like to return to a previous version. The rollback operation will set the bootloader to an earlier version. This defaults to rolling back one update. If you would like to return to a specific version, use &#8211;to. </p>
+<p>If you have updated and would like to return to a previous version. The rollback operation will set the bootloader to an earlier version. This defaults to rolling back one update. If you would like to return to a specific version, use --to. </p>
 <p> &#8212; </p>
 <p> Example 1: </p>
 <p> The example below has two layers: ovirt-node-ng-4.0.0+1, and ovirt-node-ng-4.0.0-20160413.0+1. ovirt-node-ng-4.0.0-20160413.0+1 is the active layer, as shown below. </p>
@@ -96,7 +96,7 @@ ovirt-node-ng-4.0.0-0.3.master.20160330132038.el7
 <p> imgbase rollback with no arguments will revert to the previous version. In this case, ovirt-node-ng-4.0.0.0+1 </p>
 <p> # imgbase rollback </p>
 <p> Example 2: rollback to a specific version. </p>
-<p> # imgbase rollback &#8211;to ovirt-node-ng-4.0.0-0+1 </p>
+<p> # imgbase rollback --to ovirt-node-ng-4.0.0-0+1 </p>
 <p> After the rollback operation, a reboot is required. # reboot &#8212; </p>
 <p> To verify you are in the new image (after reboot): </p>
 <dl>

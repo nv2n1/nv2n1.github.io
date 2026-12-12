@@ -9,10 +9,10 @@ description: "scsi_logging_level – access Linux SCSI logging level information
 
 <p>scsi_logging_level &#8211; access Linux SCSI logging level information</p>
 <h2>Synopsis</h2>
-<p><code>scsi_logging_level</code> [<i>&#8211;all=LEV</i>] [<i>&#8211;create</i>] [<i>&#8211;error=LEV</i>] [<i>&#8211;get</i>] [<i>&#8211;help</i>] [<i>&#8211;highlevel=LEV</i>] [<i>&#8211;hlcomplete=LEV</i>] [<i>&#8211;hlqueue=LEV</i>] [<i>&#8211;ioctl=LEV</i>] [<i>&#8211;llcomplete=LEV</i>] [<i>&#8211;llqueue=LEV</i>] [<i>&#8211;lowlevel=LEV</i>] [<i>&#8211;midlevel=LEV</i>] [<i>&#8211;mlcomplete=LEV</i>] [<i>&#8211;mlqueue=LEV</i>] [<i>&#8211;scan=LEV</i>] [<i>&#8211;set</i>] [<i>&#8211;timeout=LEV</i>] [<i>&#8211;version</i>]</p>
+<p><code>scsi_logging_level</code> [<i>--all=LEV</i>] [<i>--create</i>] [<i>--error=LEV</i>] [<i>--get</i>] [<i>--help</i>] [<i>--highlevel=LEV</i>] [<i>--hlcomplete=LEV</i>] [<i>--hlqueue=LEV</i>] [<i>--ioctl=LEV</i>] [<i>--llcomplete=LEV</i>] [<i>--llqueue=LEV</i>] [<i>--lowlevel=LEV</i>] [<i>--midlevel=LEV</i>] [<i>--mlcomplete=LEV</i>] [<i>--mlqueue=LEV</i>] [<i>--scan=LEV</i>] [<i>--set</i>] [<i>--timeout=LEV</i>] [<i>--version</i>]</p>
 <h2>Description</h2>
-<p>This bash shell script accesses the Linux SCSI subsystem logging level. The current values can be shown (e.g. with <i>&#8211;get</i>) or changed (e.g. with <i>&#8211;set</i>). Superuser permissions will typically be required to set the logging level. </p>
-<p> One of these options: <i>&#8211;create</i>, <i>&#8211;get</i> or <i>&#8211;set</i> is required. Only one can be given.</p>
+<p>This bash shell script accesses the Linux SCSI subsystem logging level. The current values can be shown (e.g. with <i>--get</i>) or changed (e.g. with <i>--set</i>). Superuser permissions will typically be required to set the logging level. </p>
+<p> One of these options: <i>--create</i>, <i>--get</i> or <i>--set</i> is required. Only one can be given.</p>
 <h2>Options</h2>
 <p>Arguments to long options are mandatory for short options as well.</p>
 <dl>
@@ -55,7 +55,7 @@ description: "scsi_logging_level – access Linux SCSI logging level information
 <dt><code>-v</code>, <code>--version</code></dt>
 <dd>Outputs the version information and then exits.</dd></dl>
 <h2>Notes</h2>
-<p>The <i>&#8211;get</i> and <i>&#8211;set</i> options access the /proc/sys/dev/scsi/logging_level pseudo file.</p>
+<p>The <i>--get</i> and <i>--set</i> options access the /proc/sys/dev/scsi/logging_level pseudo file.</p>
 <h2>Exit Status</h2>
 <p>The exit status of this script is 0 when it is successful. Any other exit status indicates that an error has occurred.</p>
 <h2>Authors</h2>

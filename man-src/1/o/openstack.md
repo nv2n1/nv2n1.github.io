@@ -13,7 +13,7 @@ description: "openstack – OpenStack Command Line Client"
 <h2>SYNOPSIS</h2>
 <p> <code>openstack</code> [&lt;global-options&gt;] &lt;command&gt; [&lt;command-arguments&gt;] </p>
 <p> <code>openstack help</code> &lt;command&gt; </p>
-<p> <code>openstack</code> &#8211;help</p>
+<p> <code>openstack</code> --help</p>
 <h2>DESCRIPTION</h2>
 <p> <code>openstack</code> provides a common command-line interface to OpenStack APIs. It is generally equivalent to the CLIs provided by the OpenStack project client libraries, but with a distinct and consistent command structure.</p>
 <h2>AUTHENTICATION METHODS</h2>
@@ -31,47 +31,47 @@ export OS_PASSWORD=&lt;password&gt;  # (optional)
 <dt>&bull;</dt>
 <dd> <code>password</code>: Authentication with a username and a password </dd>
 <p> Refer to the keystoneclient library documentation for more details about these plugins and their options, and for a complete list of available plugins. Please bear in mind that some plugins might not support all of the functionalities of <code>openstack</code>; for example the v3unscopedsaml plugin can deliver only unscoped tokens, some commands might not be available through this authentication method. </p>
-<p> Additionally, it is possible to use Keystone&#8217;s service token to authenticate, by setting the options <i>&#8211;os-token</i> and <i>&#8211;os-url</i> (or the environment variables <code>OS_TOKEN</code> and <code>OS_URL</code> respectively). This method takes precedence over authentication plugins. </p>
+<p> Additionally, it is possible to use Keystone&#8217;s service token to authenticate, by setting the options <i>--os-token</i> and <i>--os-url</i> (or the environment variables <code>OS_TOKEN</code> and <code>OS_URL</code> respectively). This method takes precedence over authentication plugins. </p>
 <p> <code>NOTE:</code> To use the <code>v3unscopedsaml</code> method, the lxml package will need to be installed.</dl>
 <h2>OPTIONS</h2>
 <p> <code>openstack</code> takes global options that control overall behaviour and command-specific options that control the command operation. Most global options have a corresponding environment variable that may also be used to set the value. If both are present, the command-line option takes priority. The environment variable names are derived from the option name by dropping the leading dashes (&#8216;&#8211;&#8216;), converting each embedded dash (&#8216;-&#8216;) to an underscore (&#8216;_&#8217;), and converting to upper case. </p>
 <p> <code>openstack</code> recognizes the following global options:</p>
 <dl>
-<dt><i>&#8211;os-auth-plugin</i> &lt;auth-plugin&gt;</dt>
-<dd> The authentication plugin to use when connecting to the Identity service. If this option is not set, <code>openstack</code> will attempt to guess the authentication method to use based on the other options. If this option is set, its version must match <i>&#8211;os-identity-api-version</i></dd>
-<dt><i>&#8211;os-auth-url</i> &lt;auth-url&gt;</dt>
+<dt><i>--os-auth-plugin</i> &lt;auth-plugin&gt;</dt>
+<dd> The authentication plugin to use when connecting to the Identity service. If this option is not set, <code>openstack</code> will attempt to guess the authentication method to use based on the other options. If this option is set, its version must match <i>--os-identity-api-version</i></dd>
+<dt><i>--os-auth-url</i> &lt;auth-url&gt;</dt>
 <dd> Authentication URL</dd>
-<dt><i>&#8211;os-url</i> &lt;service-url&gt;</dt>
+<dt><i>--os-url</i> &lt;service-url&gt;</dt>
 <dd> Service URL, when using a service token for authentication</dd>
-<dt><i>&#8211;os-domain-name</i> &lt;auth-domain-name&gt; | <i>&#8211;os-domain-id</i> &lt;auth-domain-id&gt;</dt>
+<dt><i>--os-domain-name</i> &lt;auth-domain-name&gt; | <i>--os-domain-id</i> &lt;auth-domain-id&gt;</dt>
 <dd> Domain-level authorization scope (name or ID)</dd>
-<dt><i>&#8211;os-project-name</i> &lt;auth-project-name&gt; | <i>&#8211;os-project-id</i> &lt;auth-project-id&gt;</dt>
+<dt><i>--os-project-name</i> &lt;auth-project-name&gt; | <i>--os-project-id</i> &lt;auth-project-id&gt;</dt>
 <dd> Project-level authentication scope (name or ID)</dd>
-<dt><i>&#8211;os-project-domain-name</i> &lt;auth-project-domain-name&gt; | <i>&#8211;os-project-domain-id</i> &lt;auth-project-domain-id&gt;</dt>
+<dt><i>--os-project-domain-name</i> &lt;auth-project-domain-name&gt; | <i>--os-project-domain-id</i> &lt;auth-project-domain-id&gt;</dt>
 <dd> Domain name or id containing project</dd>
-<dt><i>&#8211;os-username</i> &lt;auth-username&gt;</dt>
+<dt><i>--os-username</i> &lt;auth-username&gt;</dt>
 <dd> Authentication username</dd>
-<dt><i>&#8211;os-password</i> &lt;auth-password&gt;</dt>
+<dt><i>--os-password</i> &lt;auth-password&gt;</dt>
 <dd> Authentication password</dd>
-<dt><i>&#8211;os-token</i> &lt;token&gt;</dt>
+<dt><i>--os-token</i> &lt;token&gt;</dt>
 <dd> Authenticated token or service token</dd>
-<dt><i>&#8211;os-user-domain-name</i> &lt;auth-user-domain-name&gt; | <i>&#8211;os-user-domain-id</i> &lt;auth-user-domain-id&gt;</dt>
+<dt><i>--os-user-domain-name</i> &lt;auth-user-domain-name&gt; | <i>--os-user-domain-id</i> &lt;auth-user-domain-id&gt;</dt>
 <dd> Domain name or id containing user</dd>
-<dt><i>&#8211;os-user-domain-name</i> &lt;auth-user-domain-name&gt; | <i>&#8211;os-user-domain-id</i> &lt;auth-user-domain-id&gt;</dt>
+<dt><i>--os-user-domain-name</i> &lt;auth-user-domain-name&gt; | <i>--os-user-domain-id</i> &lt;auth-user-domain-id&gt;</dt>
 <dd> Domain name or ID containing user</dd>
-<dt><i>&#8211;os-trust-id</i> &lt;trust-id&gt;</dt>
+<dt><i>--os-trust-id</i> &lt;trust-id&gt;</dt>
 <dd> id of the trust to use as a trustee user</dd>
-<dt><i>&#8211;os-default-domain</i> &lt;auth-domain&gt;</dt>
+<dt><i>--os-default-domain</i> &lt;auth-domain&gt;</dt>
 <dd> Default domain ID (Default: &#8216;default&#8217;)</dd>
-<dt><i>&#8211;os-region-name</i> &lt;auth-region-name&gt;</dt>
+<dt><i>--os-region-name</i> &lt;auth-region-name&gt;</dt>
 <dd> Authentication region name</dd>
-<dt><i>&#8211;os-cacert</i> &lt;ca-bundle-file&gt;</dt>
+<dt><i>--os-cacert</i> &lt;ca-bundle-file&gt;</dt>
 <dd> CA certificate bundle file</dd>
-<dt><i>&#8211;verify</i> | <i>&#8211;insecure</i></dt>
+<dt><i>--verify</i> | <i>--insecure</i></dt>
 <dd> Verify or ignore server certificate (default: verify)</dd>
-<dt><i>&#8211;os-identity-api-version</i> &lt;identity-api-version&gt;</dt>
+<dt><i>--os-identity-api-version</i> &lt;identity-api-version&gt;</dt>
 <dd> Identity API version (Default: 2.0)</dd>
-<dt><i>&#8211;os-XXXX-api-version</i> &lt;XXXX-api-version&gt;</dt>
+<dt><i>--os-XXXX-api-version</i> &lt;XXXX-api-version&gt;</dt>
 <dd> Additional API version options will be available depending on the installed API libraries.</dd></dl>
 <h2>COMMANDS</h2>
 <p> To get a list of the available commands: </p>
@@ -82,7 +82,7 @@ openstack --help
 <pre>
 openstack help &lt;command&gt;
 </pre>
-<p> Note that the set of commands shown will vary depending on the API versions that are in effect at that time. For example, to force the display of the Identity v3 commands: openstack &#8211;os-identity-api-version 3 &#8211;help</p>
+<p> Note that the set of commands shown will vary depending on the API versions that are in effect at that time. For example, to force the display of the Identity v3 commands: openstack --os-identity-api-version 3 --help</p>
 <dl>
 <dt><i>complete</i></dt>
 <dd> Print the bash completion functions for the current command set.</dd>

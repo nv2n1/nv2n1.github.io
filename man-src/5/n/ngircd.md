@@ -133,7 +133,7 @@ description: "ngircd.conf – configuration file of ngIRCd"
 <dt><code>MaxUsers</code></dt>
 <dd>Set maximum user limit for this channel (only relevant if mode l is set).</dd></dl>
 <h2>Hints</h2>
-<p>It&#8217;s wise to use &quot;ngircd &#8211;configtest&quot; to validate the configuration file after changing it. See <code><a href="/docs/linux/man/8-ngircd/">ngircd</a></code>(8) for details.</p>
+<p>It&#8217;s wise to use &quot;ngircd --configtest&quot; to validate the configuration file after changing it. See <code><a href="/docs/linux/man/8-ngircd/">ngircd</a></code>(8) for details.</p>
 <h2>Author</h2>
 <p>Alexander Barton, alex [at] barton.de<br/>
  Homepage: <a rel="nofollow" href="http://ngircd.barton.de/">http://ngircd.barton.de/</a></p>

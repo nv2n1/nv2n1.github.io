@@ -105,7 +105,7 @@ create;
 </dd></dl>
 <h3>From a script</h3>
 <p> If installing an application that supports D-Bus activation you may still want to put a file in /usr/bin so that your program can be started from a terminal. </p>
-<p> It is possible for this file to be a shell script. The script can handle arguments such as &#8211;help and &#8211;version directly. It can also parse other command line arguments and convert them to uses of <code>gapplication</code> to activate the application, open files, or invoke actions. </p>
+<p> It is possible for this file to be a shell script. The script can handle arguments such as --help and --version directly. It can also parse other command line arguments and convert them to uses of <code>gapplication</code> to activate the application, open files, or invoke actions. </p>
 <p> Here is a simplified example, as may be installed in /usr/bin/fooview: </p>
 <dl>
 <dd>

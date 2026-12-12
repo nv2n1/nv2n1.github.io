@@ -20,10 +20,10 @@ description: "cargo-test – Execute unit and integration tests of a package"
 cargo test foo
 </pre>
 </dd></dl>
-<p> If the &#8211;package argument is given, then &#8216;SPEC&#8217; is a package id specification which indicates which package should be tested. If it is not given, then the current package is tested. For more information on &#8216;SPEC&#8217; and its format, see the &quot;cargo help pkgid&quot; command. </p>
-<p> The &#8211;jobs argument affects the building of the test executable but does not affect how many jobs are used when running the tests. </p>
+<p> If the --package argument is given, then &#8216;SPEC&#8217; is a package id specification which indicates which package should be tested. If it is not given, then the current package is tested. For more information on &#8216;SPEC&#8217; and its format, see the &quot;cargo help pkgid&quot; command. </p>
+<p> The --jobs argument affects the building of the test executable but does not affect how many jobs are used when running the tests. </p>
 <p> Compilation can be configured via the &#8216;test&#8217; profile in the manifest. </p>
-<p> By default the rust test harness hides output from test execution to keep results readable. Test output can be recovered (e.g. for debugging) by passing &#8211;nocapture to the test binaries:</p>
+<p> By default the rust test harness hides output from test execution to keep results readable. Test output can be recovered (e.g. for debugging) by passing --nocapture to the test binaries:</p>
 <dl>
 <dd>
 <pre>
@@ -64,11 +64,11 @@ cargo test -- --nocapture
 <dd> Compile, but don&#8217;t run tests.</dd>
 <dl>
 </dl>
-<dt><code>-p </code>SPEC, &#8211;package SPEC &#8230;</dt>
+<dt><code>-p </code>SPEC, --package SPEC &#8230;</dt>
 <dd> Package to run tests for.</dd>
 <dl>
 </dl>
-<dt><code>-j </code>IN, &#8211;jobs IN</dt>
+<dt><code>-j </code>IN, --jobs IN</dt>
 <dd> Number of parallel jobs, defaults to # of CPUs.</dd>
 <dl>
 </dl>

@@ -9,7 +9,7 @@ description: "xferstats – compiles information about file transfers from logfi
 
 <p>xferstats &#8211; compiles information about file transfers from logfiles</p>
 <h2>Synopsis</h2>
-<p><code>xferstats</code> [- | + ] [-c &lt;config file&gt;] [-T &lt;number&gt;] [[-+]C] [[-+]H] [[-+]n] [[-+]s] [[-+]r] [[-+]a] [[-+]g] [[-+]i] [[-+]u] [[-+]h] [[-+]m] [[-+]w] [[-+]M] [[-+]f [number]] [[-+]d [number]] [[-+]t [number]] [[-+]O [number]] [[-+]o [number]] [+L &lt;number&gt;] [+A] [-D &lt;number&gt;] [+D &lt;number&gt;] [+P &lt;prefix&gt;] [+B &lt;timestamp&gt;] [+E &lt;timestamp&gt;] [-v] [&#8211;version] [&#8211;help] [&#8211;] [filename(s)] </p>
+<p><code>xferstats</code> [- | + ] [-c &lt;config file&gt;] [-T &lt;number&gt;] [[-+]C] [[-+]H] [[-+]n] [[-+]s] [[-+]r] [[-+]a] [[-+]g] [[-+]i] [[-+]u] [[-+]h] [[-+]m] [[-+]w] [[-+]M] [[-+]f [number]] [[-+]d [number]] [[-+]t [number]] [[-+]O [number]] [[-+]o [number]] [+L &lt;number&gt;] [+A] [-D &lt;number&gt;] [+D &lt;number&gt;] [+P &lt;prefix&gt;] [+B &lt;timestamp&gt;] [+E &lt;timestamp&gt;] [-v] [--version] [--help] [&#8211;] [filename(s)] </p>
 <h2>Description</h2>
 <p><code>xferstats</code> is a utility that parses wu-ftpd, ncftpd, and (special) apache <code>xferlogs</code> (although it&#8217;s not difficult to add support for other log types) and gives various information and totals about the data transferred. </p>
 <h2>Options</h2>
@@ -35,7 +35,7 @@ description: "xferstats – compiles information about file transfers from logfi
 <p>The options in this section can be either forced on with +[option] or forced off with -[option]. Options in this section, like all other options, will always override any settings in the xferstats configuration file. Any arguments to toggle options should only be used when enabling an option. Supplying an argument when disabling an option will generate an error. </p>
 <dl>
 <dt><code>C</code></dt>
-<dd>When enabled, xferstats will try to weed out corrupt log lines by strictly checking to make sure that the data is valid. If you &#8211;enable-debug_flow at compile time, xferstats will notify you when corrupt lines are detected.</dd>
+<dd>When enabled, xferstats will try to weed out corrupt log lines by strictly checking to make sure that the data is valid. If you --enable-debug_flow at compile time, xferstats will notify you when corrupt lines are detected.</dd>
 <dt><code>H</code></dt>
 <dd>When enabled, xferstats will generate HTML tables and graphs instead of text tables. In order to actually generate tables instead of broken graphic icons, you must put the graph JPGs in the directory pointed to by the GRAPH_PATH configuration command. For more information, see the CONFIGURATION FILE section.</dd>
 <dt><code>n</code></dt>
@@ -100,7 +100,7 @@ description: "xferstats – compiles information about file transfers from logfi
 <dd>sets the default log file to process. It can be overridden by adding &quot;&lt;filename&gt;&quot; at the end of the command line options. You may specify as many LOGFILE lines as you like; they will be processed in the order specified (although the order processed should not change the output). Example:</dd>
 <dd>LOGFILE /var/log/xferlog LOGFILE /var/log/xferlog.1 LOGFILE /var/log/xferlog.2</dd>
 <dt><code>STRICT_CHECK</code></dt>
-<dd>takes no arguments. When enabled, xferstats will try to weed out corrupt log lines by strictly checking to make sure that the data is valid. If you &#8211;enable-debug_flow at compile time, xferstats will notify you when corrupt lines are detected. It can be enabled with &quot;+C&quot; or disabled with &quot;-C&quot; on the command line.</dd>
+<dd>takes no arguments. When enabled, xferstats will try to weed out corrupt log lines by strictly checking to make sure that the data is valid. If you --enable-debug_flow at compile time, xferstats will notify you when corrupt lines are detected. It can be enabled with &quot;+C&quot; or disabled with &quot;-C&quot; on the command line.</dd>
 <dt><code>ANON_TRAFFIC</code></dt>
 <dd>takes no arguments. When enabled, xferstats will generate statistics about anonymous connections (but not necessarily <code>only</code> anonymous connections). It can be enabled with &quot;+a&quot; or disabled with &quot;-a&quot; on the command line.</dd>
 <dt><code>GUEST_TRAFFIC</code></dt>

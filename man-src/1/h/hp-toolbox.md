@@ -16,13 +16,13 @@ description: "hp-toolbox – HP Device Manager"
 <h2>OPTIONS</h2>
 <dl>
 <dt>Set the logging level:</dt>
-<dd> -l&lt;level&gt; or &#8211;logging=&lt;level&gt; &lt;level&gt;: none, info*, error, warn, debug (*default)</dd>
+<dd> -l&lt;level&gt; or --logging=&lt;level&gt; &lt;level&gt;: none, info*, error, warn, debug (*default)</dd>
 <dt>Run in debug mode:</dt>
 <dd> -g (same as option: -ldebug)</dd>
 <dt>This help information:</dt>
-<dd> -h or &#8211;help</dd>
+<dd> -h or --help</dd>
 <dt>Disable dbus (Qt3 only):</dt>
-<dd> -x or &#8211;disable-dbus</dd></dl>
+<dd> -x or --disable-dbus</dd></dl>
 <h2>SEE ALSO</h2>
 <p> hp-align hp-clean hp-colorcal hp-devicesettings hp-faxsetup hp-firmware hp-info hp-levels hp-linefeedcal hp-makecopies hp-plugin hp-pqdiag hp-print hp-printsettings hp-scan hp-sendfax hp-testpage hp-timedate hp-unload</p>
 <h2>AUTHOR</h2>

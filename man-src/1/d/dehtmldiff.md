@@ -12,7 +12,7 @@ description: "dehtmldiff – get usable diff from an HTML page"
 <h2>SYNOPSIS</h2>
 <dl>
 <dt> <code>dehtmldiff</code> [<i>file</i>&#8230;]</dt>
-<dt> <code>dehtmldiff</code> {[&#8211;help] | [&#8211;version]}</dt></dl>
+<dt> <code>dehtmldiff</code> {[--help] | [--version]}</dt></dl>
 <h2>DESCRIPTION</h2>
 <p> <code>dehtmldiff</code></p>
 <dd>creates usable diff files from HTML pages. This is useful in the scenario where a patch has been posted to a mailing list viewable via a web page. </dd>

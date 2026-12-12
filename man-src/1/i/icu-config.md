@@ -16,14 +16,14 @@ description: "icu-config – output ICU build options"
 <h2>EXAMPLES</h2>
 <p> <code>icu-config</code> can be used without a makefile. The command line below is sufficient for building a single-file c++ program against ICU. (For example, <code>icu/source/samples/props/props.cpp</code>) </p>
 <dl>
-<dd> `icu-config &#8211;cxx &#8211;cxxflags &#8211;cppflags &#8211;ldflags` -o props props.cpp</dd></dl>
+<dd> `icu-config --cxx --cxxflags --cppflags --ldflags` -o props props.cpp</dd></dl>
 <p> More commonly, <code>icu-config</code> will be called from within a makefile, and used to set up variables. The following example also builds the <i>props</i> example. </p>
 <dl>
-<dd> CC=$(shell icu-config &#8211;cc) </dd>
-<p> CXX=$(shell icu-config &#8211;cxx) </p>
-<p> CPPFLAGS=$(shell icu-config &#8211;cppflags) </p>
-<p> CXXFLAGS=$(shell icu-config &#8211;cxxflags) </p>
-<p> LDFLAGS =$(shell icu-config &#8211;ldflags) </p>
+<dd> CC=$(shell icu-config --cc) </dd>
+<p> CXX=$(shell icu-config --cxx) </p>
+<p> CPPFLAGS=$(shell icu-config --cppflags) </p>
+<p> CXXFLAGS=$(shell icu-config --cxxflags) </p>
+<p> LDFLAGS =$(shell icu-config --ldflags) </p>
 <p> all: props </p>
 <p> props.o: props.cpp</dl>
 <p> <a href="/docs/linux/man/1-make/">make</a>(1) will automatically use the above variables.</p>
@@ -54,9 +54,9 @@ description: "icu-config – output ICU build options"
 <dt><code>--icudata</code></dt>
 <dd> Print the <i>shortname</i> of the ICU data file. This does not include any suffix such as .dat, .dll, .so, .lib, .a, etc nor does it include prefixes such as &#8216;lib&#8217;. It may be in the form <code>icudt21b</code></dd>
 <dt><code>--icudata-install-dir</code></dt>
-<dd> Print the directory where ICU packaged data should be installed. Can use as <a href="/docs/linux/man/1-pkgdata/">pkgdata</a>(1)&#8217;s &#8211;install option.</dd>
+<dd> Print the directory where ICU packaged data should be installed. Can use as <a href="/docs/linux/man/1-pkgdata/">pkgdata</a>(1)&#8217;s --install option.</dd>
 <dt><code>--icudata-mode</code></dt>
-<dd> Print the default ICU pkgdata mode, such as dll or common. Can use as <a href="/docs/linux/man/1-pkgdata/">pkgdata</a>(1)&#8217;s &#8211;mode option.</dd>
+<dd> Print the default ICU pkgdata mode, such as dll or common. Can use as <a href="/docs/linux/man/1-pkgdata/">pkgdata</a>(1)&#8217;s --mode option.</dd>
 <dt><code>--icudatadir</code></dt>
 <dd> Print the path to packaged archive data. (should be where $ICU_DATA or equivalent default path points.) Will NOT point to the libdir.</dd>
 <dt><code>--invoke</code></dt>
@@ -64,17 +64,17 @@ description: "icu-config – output ICU build options"
 <dt><code>--invoke=</code><i>prog</i></dt>
 <dd> Same as the <code>--invoke</code> option, except includes options for invoking a program named <i>prog</i>. If <i>prog</i> is the name of an ICU tool, such as <a href="/docs/linux/man/1-genrb/">genrb</a>(1), then <code>icu-config</code> will also include the full path to that tool.</dd>
 <dt><code>--ldflags</code></dt>
-<dd> Print any flags which should be passed to the linker. These may include -L for library search paths, and -l for including ICU libraries. By default, this option will attempt to link in the &quot;common&quot; (libicuuc) and &quot;i18n&quot; (libicui18n) libraries, as well as the data library. If additional libraries are required, any of the following two flags may be added in conjunction with this one, for example &quot;&#8211;ldflags &#8211;ldflags-icuio&quot; if the icuio library is required in addition to the standard ICU libraries. Equivalent to the $(LDFLAGS) Makefile variable.</dd>
+<dd> Print any flags which should be passed to the linker. These may include -L for library search paths, and -l for including ICU libraries. By default, this option will attempt to link in the &quot;common&quot; (libicuuc) and &quot;i18n&quot; (libicui18n) libraries, as well as the data library. If additional libraries are required, any of the following two flags may be added in conjunction with this one, for example &quot;&#8211;ldflags --ldflags-icuio&quot; if the icuio library is required in addition to the standard ICU libraries. Equivalent to the $(LDFLAGS) Makefile variable.</dd>
 <dt><code>--ldflags-layout</code></dt>
 <dd> Prints the link option for the ICU layout library.</dd>
 <dt><code>--ldflags-icuio</code></dt>
 <dd> Prints the link option to add the ICU I/O package</dd>
 <dt><code>--ldflags-libsonly</code></dt>
-<dd> Similar to <i>&#8211;ldflags</i> but only includes the -l options.</dd>
+<dd> Similar to <i>--ldflags</i> but only includes the -l options.</dd>
 <dt><code>--ldflags-searchpath</code></dt>
-<dd> Similar to <i>&#8211;ldflags</i> but only includes the -L search path options.</dd>
+<dd> Similar to <i>--ldflags</i> but only includes the -L search path options.</dd>
 <dt><code>--ldflags-system</code></dt>
-<dd> Similar to <i>&#8211;ldflags</i> but only includes system libraries (such as pthreads) <code>--mandir</code> Prints the location of the installed ICU man pages. Normally (man)</dd>
+<dd> Similar to <i>--ldflags</i> but only includes system libraries (such as pthreads) <code>--mandir</code> Prints the location of the installed ICU man pages. Normally (man)</dd>
 <dt><code>--prefix</code></dt>
 <dd> Prints the prefix (base directory) under which the installed ICU resides.</dd>
 <dt><code>--prefix=</code><i>prefix</i></dt>

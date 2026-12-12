@@ -16,8 +16,8 @@ description: "supermin – Tool for creating supermin appliances"
 <p> Originally &#8220;fe&#8221; in &#8220;febootstrap&#8221; stood for &#8220;Fedora&#8221;, but this tool is now distro-independent and can build supermin appliances for several popular Linux distros, and adding support for others is reasonably easy. For this reason, starting with version 4, we have renamed the tool &#8220;supermin&#8221;. </p>
 <p> Note that this manual page documents supermin 4.x which is a complete rewrite and quite different from febootstrap 2.x. If you are looking for the febootstrap 2.x tools, then this is not the right place.</p>
 <h3>BASIC OPERATION</h3>
-<p>There are two modes for using supermin. With the <i>&#8211;names</i> parameter, supermin takes a list of package names and creates a supermin appliance containing those packages and all dependencies that those packages require. In this mode supermin usually needs network access because it may need to consult package repositories in order to work out dependencies and download packages. </p>
-<p> Without <i>&#8211;names</i>, supermin takes a list of packages (ie. filenames of locally available packages). This package set must be complete and consistent with no dependencies outside the set of packages you provide. In this mode supermin does not require any network access. It works by looking at the package files themselves. </p>
+<p>There are two modes for using supermin. With the <i>--names</i> parameter, supermin takes a list of package names and creates a supermin appliance containing those packages and all dependencies that those packages require. In this mode supermin usually needs network access because it may need to consult package repositories in order to work out dependencies and download packages. </p>
+<p> Without <i>--names</i>, supermin takes a list of packages (ie. filenames of locally available packages). This package set must be complete and consistent with no dependencies outside the set of packages you provide. In this mode supermin does not require any network access. It works by looking at the package files themselves. </p>
 <p> By &#8220;package&#8221; we mean the RPM, DEB, (etc.) package. A package name might be the fully qualified name (eg. <tt>&quot;coreutils-8.5-7.fc14.x86_64&quot;</tt>) or some abbreviation (eg. <tt>&quot;coreutils&quot;</tt>). The precise format of the name and what abbreviations are allowed depends on the package manager. </p>
 <p> The supermin appliance that supermin writes consists of two files called <tt>&quot;hostfiles&quot;</tt> and <tt>&quot;base.img&quot;</tt> (see &#8220;SUPERMIN APPLIANCES&#8221; below). By default these are written to the current directory. If you specify the <i>-o </i><i>OUTPUTDIR</i><i></i> option then these files are written to the named directory instead (traditionally this directory is named <tt>&quot;supermin.d&quot;</tt> but you can call it whatever you want). </p>
 <p> In all cases supermin can only build a supermin appliance which is identical in distro, version and architecture to the host. It does <i>not</i> do cross-builds.</p>
@@ -27,7 +27,7 @@ description: "supermin – Tool for creating supermin appliances"
 <dd>Display brief command line usage, and exit.</dd>
 <dt><code>--exclude </code><code>REGEXP</code></dt>
 <dd>After doing dependency resolution, exclude packages which match the regular expression. </dd>
-<p> This option is only used with <i>&#8211;names</i>, and it can be given multiple times on the command line.</p>
+<p> This option is only used with <i>--names</i>, and it can be given multiple times on the command line.</p>
 <dt><code>--names</code></dt>
 <dd>Provide a list of package names, instead of providing packages directly. In this mode supermin may require network access. See &#8220;BASIC OPERATION&#8221; above.</dd>
 <dt><code>--no-warnings</code></dt>
@@ -51,7 +51,7 @@ description: "supermin – Tool for creating supermin appliances"
 <dt><code>--version</code></dt>
 <dd>Print the package name and version number, and exit.</dd>
 <dt><code>--yum-config </code><code>CONFIGFILE</code></dt>
-<dd>This is a deprecated alias for <i>&#8211;packager-config </i><i>CONFIGFILE</i><i></i>.</dd></dl>
+<dd>This is a deprecated alias for <i>--packager-config </i><i>CONFIGFILE</i><i></i>.</dd></dl>
 <h2>Supermin Appliances</h2>
 <p>Supermin appliances consist of just enough information to be able to build an appliance containing the same operating system (Linux version, distro, release etc) as the host OS.  Since the host and appliance share many common files such as <tt>&quot;/bin/bash&quot;</tt> and <tt>&quot;/lib/libc.so&quot;</tt> there is no reason to ship these files in the appliance. They can simply be read from the host on demand when the appliance is launched. Therefore to save space we just store the names of the host files that we want. </p>
 <p> There are some files which cannot just be copied from the host in this way. These include configuration files which the host admin might have edited. So along with the list of host files, we also store a skeleton base image which contains these files and the outline directory structure. </p>

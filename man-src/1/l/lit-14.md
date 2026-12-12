@@ -56,9 +56,9 @@ description: "lit – LLVM Integrated Tester"
 <dd> Run individual tests under valgrind (using the memcheck tool). The <code>--error-exitcode</code> argument for valgrind is used so that valgrind failures will cause the program to exit with a non-zero status. </dd>
 <p> When this option is enabled, <code>lit</code> will also automatically provide a "<code>valgrind</code>" feature that can be used to conditionally disable (or expect failure in) certain tests.</p>
 <dt><code>--vg-arg=ARG</code></dt>
-<dd> When <i>&#8211;vg</i> is used, specify an additional argument to pass to <code>valgrind</code> itself.</dd>
+<dd> When <i>--vg</i> is used, specify an additional argument to pass to <code>valgrind</code> itself.</dd>
 <dt><code>--vg-leak</code></dt>
-<dd> When <i>&#8211;vg</i> is used, enable memory leak checks. When this option is enabled, <code>lit</code> will also automatically provide a "<code>vg_leak</code>" feature that can be used to conditionally disable (or expect failure in) certain tests.</dd>
+<dd> When <i>--vg</i> is used, enable memory leak checks. When this option is enabled, <code>lit</code> will also automatically provide a "<code>vg_leak</code>" feature that can be used to conditionally disable (or expect failure in) certain tests.</dd>
 <dt><code>--time-tests</code></dt>
 <dd> Track the wall time individual tests take to execute and includes the results in the summary output. This is useful for determining which tests in a test suite take the most time to execute.</dd>
 <dt><code>--ignore-fail</code></dt>
@@ -66,17 +66,17 @@ description: "lit – LLVM Integrated Tester"
 <dt><code>--no-indirectly-run-check</code></dt>
 <dd> Do not error if a test would not be run if the user had specified the containing directory instead of naming the test directly.</dd></dl>
 <h2>SELECTION OPTIONS</h2>
-<p> By default, <i>lit</i> will run failing tests first, then run tests in descending execution time order to optimize concurrency. The execution order can be changed using the <i>&#8211;order</i> option. </p>
+<p> By default, <i>lit</i> will run failing tests first, then run tests in descending execution time order to optimize concurrency. The execution order can be changed using the <i>--order</i> option. </p>
 <p> The timing data is stored in the <i>test_exec_root</i> in a file named <i>.lit_test_times.txt</i>. If this file does not exist, then <i>lit</i> checks the <i>test_source_root</i> for the file to optionally accelerate clean builds.</p>
 <dl>
 <dt><code>--shuffle</code></dt>
-<dd> Run the tests in a random order, not failing/slowest first. Deprecated, use <i>&#8211;order</i> instead.</dd>
+<dd> Run the tests in a random order, not failing/slowest first. Deprecated, use <i>--order</i> instead.</dd>
 <dt><code>--max-failures N</code></dt>
 <dd> Stop execution after the given number <code>N</code> of failures. An integer argument should be passed on the command line prior to execution.</dd>
 <dt><code>--max-tests=N</code></dt>
 <dd> Run at most <code>N</code> tests and then terminate.</dd>
 <dt><code>--max-time=N</code></dt>
-<dd> Spend at most <code>N</code> seconds (approximately) running tests and then terminate. Note that this is not an alias for <i>&#8211;timeout</i>; the two are different kinds of maximums.</dd>
+<dd> Spend at most <code>N</code> seconds (approximately) running tests and then terminate. Note that this is not an alias for <i>--timeout</i>; the two are different kinds of maximums.</dd>
 <dt><code>--num-shards=M</code></dt>
 <dd> Divide the set of selected tests into <code>M</code> equal-sized subsets or "shards", and run only one of them. Must be used with the <code>--run-shard=N</code> option, which selects the shard to run. The environment variable <code>LIT_NUM_SHARDS</code> can also be used in place of this option. These two options provide a coarse mechanism for partitioning large testsuites, for parallel execution on separate machines (say in a large testing farm).</dd>
 <dt><code>--order={lexical,random,smart}</code></dt>
@@ -90,7 +90,7 @@ description: "lit – LLVM Integrated Tester"
 <dt><code>--run-shard=N</code></dt>
 <dd> Select which shard to run, assuming the <code>--num-shards=M</code> option was provided. The two options must be used together, and the value of <code>N</code> must be in the range <code>1..M</code>. The environment variable <code>LIT_RUN_SHARD</code> can also be used in place of this option.</dd>
 <dt><code>--timeout=N</code></dt>
-<dd> Spend at most <code>N</code> seconds (approximately) running each individual test. <code>0</code> means no time limit, and <code>0</code> is the default. Note that this is not an alias for <i>&#8211;max-time</i>; the two are different kinds of maximums.</dd>
+<dd> Spend at most <code>N</code> seconds (approximately) running each individual test. <code>0</code> means no time limit, and <code>0</code> is the default. Note that this is not an alias for <i>--max-time</i>; the two are different kinds of maximums.</dd>
 <dt><code>--filter=REGEXP</code></dt>
 <dd> Run only those tests whose name matches the regular expression specified in <code>REGEXP</code>. The environment variable <code>LIT_FILTER</code> can be also used in place of this option, which is especially useful in environments where the call to <code>lit</code> is issued indirectly.</dd>
 <dt><code>--filter-out=REGEXP</code></dt>
@@ -112,7 +112,7 @@ libomptarget :: x86_64-pc-linux-gnu :: offloading/memory_manager.cpp
 LIT_XFAIL=&quot;affinity/kmp-hw-subset.c;libomptarget :: x86_64-pc-linux-gnu :: offloading/memory_manager.cpp&quot;
 </pre>
 <dt><code>--xfail-not=LIST</code></dt>
-<dd> Do not treat the specified tests as <code>XFAIL</code>. The environment variable <code>LIT_XFAIL_NOT</code> can also be used in place of this option. The syntax is the same as for <i>&#8211;xfail</i> and <code>LIT_XFAIL</code>. <i>&#8211;xfail-not</i> and <code>LIT_XFAIL_NOT</code> always override all other <code>XFAIL</code> specifications, including an <i>&#8211;xfail</i> appearing later on the command line. The primary purpose is to suppress an <code>XPASS</code> result without modifying a test case that uses the <code>XFAIL</code> directive.</dd></dl>
+<dd> Do not treat the specified tests as <code>XFAIL</code>. The environment variable <code>LIT_XFAIL_NOT</code> can also be used in place of this option. The syntax is the same as for <i>--xfail</i> and <code>LIT_XFAIL</code>. <i>--xfail-not</i> and <code>LIT_XFAIL_NOT</code> always override all other <code>XFAIL</code> specifications, including an <i>--xfail</i> appearing later on the command line. The primary purpose is to suppress an <code>XPASS</code> result without modifying a test case that uses the <code>XFAIL</code> directive.</dd></dl>
 <h2>ADDITIONAL OPTIONS</h2>
 <dl>
 <dt><code>--debug</code></dt>
@@ -144,7 +144,7 @@ LIT_XFAIL=&quot;affinity/kmp-hw-subset.c;libomptarget :: x86_64-pc-linux-gnu :: 
 <p> <code>lit</code> proper is primarily an infrastructure for discovering and running arbitrary tests, and to expose a single convenient interface to these tests. <code>lit</code> itself doesn't know how to run tests, rather this logic is defined by <i>test suites</i>.</p>
 <h3>TEST SUITES</h3>
 <p> As described in <i>TEST DISCOVERY</i>, tests are always located inside a <i>test suite</i>. Test suites serve to define the format of the tests they contain, the logic for finding those tests, and any additional information to run the tests. </p>
-<p> <code>lit</code> identifies test suites as directories containing <code>lit.cfg</code> or <code>lit.site.cfg</code> files (see also <i>&#8211;config-prefix</i>). Test suites are initially discovered by recursively searching up the directory hierarchy for all the input files passed on the command line. You can use <i>&#8211;show-suites</i> to display the discovered test suites at startup. </p>
+<p> <code>lit</code> identifies test suites as directories containing <code>lit.cfg</code> or <code>lit.site.cfg</code> files (see also <i>--config-prefix</i>). Test suites are initially discovered by recursively searching up the directory hierarchy for all the input files passed on the command line. You can use <i>--show-suites</i> to display the discovered test suites at startup. </p>
 <p> Once a test suite is discovered, its config file is loaded. Config files themselves are Python modules which will be executed. When the config file is executed, two important global variables are predefined: </p>
 <p> <code>lit_config</code> The global <code>lit</code> configuration object (a <i>LitConfig</i> instance), which defines the builtin test formats, global configuration parameters, and other helper routines for implementing test configurations. </p>
 <p> <code>config</code> This is the config object (a <i>TestingConfig</i> instance) for the test suite, which the config file is expected to populate. The following variables are also available on the <i>config</i> object, some of which must be set by the config and others are optional or predefined: </p>
@@ -153,7 +153,7 @@ LIT_XFAIL=&quot;affinity/kmp-hw-subset.c;libomptarget :: x86_64-pc-linux-gnu :: 
 <p> <code>test_source_root</code> The filesystem path to the test suite root. For out-of-dir builds this is the directory that will be scanned for tests. </p>
 <p> <code>test_exec_root</code> For out-of-dir builds, the path to the test suite root inside the object directory. This is where tests will be run and temporary output files placed. </p>
 <p> <code>environment</code> A dictionary representing the environment to use when executing tests in the suite. </p>
-<p> <code>standalone_tests</code> When true, mark a directory with tests expected to be run standalone. Test discovery is disabled for that directory and <i>–no-indirectly-run-check</i> is in effect. <i>lit.suffixes</i> and <i>lit.excludes</i> must be empty when this variable is true. </p>
+<p> <code>standalone_tests</code> When true, mark a directory with tests expected to be run standalone. Test discovery is disabled for that directory and <i>--no-indirectly-run-check</i> is in effect. <i>lit.suffixes</i> and <i>lit.excludes</i> must be empty when this variable is true. </p>
 <p> <code>suffixes</code> For <code>lit</code> test formats which scan directories for tests, this variable is a list of suffixes to identify test files. Used by: <i>ShTest</i>. </p>
 <p> <code>substitutions</code> For <code>lit</code> test formats which substitute variables into a test script, the list of substitutions to perform. Used by: <i>ShTest</i>. </p>
 <p> <code>unsupported</code> Mark an unsupported directory, all tests within it will be reported as unsupported. Used by: <i>ShTest</i>. </p>

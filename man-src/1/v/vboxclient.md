@@ -9,7 +9,7 @@ description: "VBoxClient – x86 virtualization solution"
 
 <p>VBoxClient &#8211; x86 virtualization solution </p>
 <h2>Synopsis</h2>
-<p><code>VBoxClient</code> <i>&#8211;clipboard|&#8211;draganddrop|&#8211;display|&#8211;checkhostversion|&#8211;seamless </i>[<i>-d|&#8211;nodaemon</i>]</p>
+<p><code>VBoxClient</code> <i>--clipboard|&#8211;draganddrop|&#8211;display|&#8211;checkhostversion|&#8211;seamless </i>[<i>-d|&#8211;nodaemon</i>]</p>
 <h2>Description</h2>
 <p>Start the VirtualBox X Window System guest services.</p>
 <h2>Options</h2>

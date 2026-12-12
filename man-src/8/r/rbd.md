@@ -64,14 +64,14 @@ description: "rbd – manage rados block device (RBD) images"
 <dd>Specifies that the image will be used concurrently by multiple clients. This will disable features that are dependent upon exclusive ownership of the image.</dd></dl>
 <h2>Commands</h2>
 <dl>
-<dt><code>ls</code> [-l | &#8211;long] [pool-name]</dt>
+<dt><code>ls</code> [-l | --long] [pool-name]</dt>
 <dd>Will list all rbd images listed in the rbd_directory object. With -l, also show snapshots, and use longer-format output including size, parent (if clone), format, etc.</dd>
 <dt><code>info</code> [<i>image-name</i>]</dt>
 <dd>Will dump information (such as size and order) about a specific rbd image. If image is a clone, information about its parent is also displayed. If a snapshot is specified, whether it is protected is shown as well.</dd>
 <dt><code>create</code> [<i>image-name</i>]</dt>
-<dd>Will create a new rbd image. You must also specify the size via &#8211;size. The &#8211;stripe-unit and &#8211;stripe-count arguments are optional, but must be used together.</dd>
+<dd>Will create a new rbd image. You must also specify the size via --size. The --stripe-unit and --stripe-count arguments are optional, but must be used together.</dd>
 <dt><code>clone</code> [<i>parent-snapname</i>] [<i>image-name</i>]</dt>
-<dd>Will create a clone (copy-on-write child) of the parent snapshot. Object order will be identical to that of the parent image unless specified. Size will be the same as the parent snapshot. The &#8211;stripe-unit and &#8211;stripe-count arguments are optional, but must be used together. </dd>
+<dd>Will create a clone (copy-on-write child) of the parent snapshot. Object order will be identical to that of the parent image unless specified. Size will be the same as the parent snapshot. The --stripe-unit and --stripe-count arguments are optional, but must be used together. </dd>
 <p> The parent snapshot must be protected (see <i>rbd snap protect</i>). This requires image format 2.</p>
 <dt><code>flatten</code> [<i>image-name</i>]</dt>
 <dd>If image is a clone, copy all shared blocks from the parent snapshot and make the child independent of the parent, severing the link between parent snap and child. The parent snapshot can be unprotected and deleted if it has no further dependent clones. </dd>
@@ -79,22 +79,22 @@ description: "rbd – manage rados block device (RBD) images"
 <dt><code>children</code> [<i>image-name</i>]</dt>
 <dd>List the clones of the image at the given snapshot. This checks every pool, and outputs the resulting poolname/imagename. </dd>
 <p> This requires image format 2.</p>
-<dt><code>resize</code> [<i>image-name</i>] [&#8211;allow-shrink]</dt>
-<dd>Resizes rbd image. The size parameter also needs to be specified. The &#8211;allow-shrink option lets the size be reduced.</dd>
+<dt><code>resize</code> [<i>image-name</i>] [--allow-shrink]</dt>
+<dd>Resizes rbd image. The size parameter also needs to be specified. The --allow-shrink option lets the size be reduced.</dd>
 <dt><code>rm</code> [<i>image-name</i>]</dt>
 <dd>Deletes an rbd image (including all data blocks). If the image has snapshots, this fails and nothing is deleted.</dd>
 <dt><code>export</code> [<i>image-name</i>] [<i>dest-path</i>]</dt>
 <dd>Exports image to dest path (use &#8211; for stdout).</dd>
 <dt><code>import</code> [<i>path</i>] [<i>dest-image</i>]</dt>
 <dd>Creates a new image and imports its data from path (use &#8211; for stdin). The import operation will try to create sparse rbd images if possible. For import from stdin, the sparsification unit is the data block size of the destination image (1 &lt;&lt; order). </dd>
-<p> The &#8211;stripe-unit and &#8211;stripe-count arguments are optional, but must be used together.</p>
-<dt><code>export-diff</code> [<i>image-name</i>] [<i>dest-path</i>] [&#8211;from-snap <i>snapname</i>]</dt>
-<dd>Exports an incremental diff for an image to dest path (use &#8211; for stdout). If an initial snapshot is specified, only changes since that snapshot are included; otherwise, any regions of the image that contain data are included. The end snapshot is specified using the standard &#8211;snap option or @snap syntax (see below). The image diff format includes metadata about image size changes, and the start and end snapshots. It efficiently represents discarded or &#8216;zero&#8217; regions of the image.</dd>
+<p> The --stripe-unit and --stripe-count arguments are optional, but must be used together.</p>
+<dt><code>export-diff</code> [<i>image-name</i>] [<i>dest-path</i>] [--from-snap <i>snapname</i>]</dt>
+<dd>Exports an incremental diff for an image to dest path (use &#8211; for stdout). If an initial snapshot is specified, only changes since that snapshot are included; otherwise, any regions of the image that contain data are included. The end snapshot is specified using the standard --snap option or @snap syntax (see below). The image diff format includes metadata about image size changes, and the start and end snapshots. It efficiently represents discarded or &#8216;zero&#8217; regions of the image.</dd>
 <dt><code>merge-diff</code> [<i>first-diff-path</i>] [<i>second-diff-path</i>] [<i>merged-diff-path</i>]</dt>
 <dd>Merge two continuous incremental diffs of an image into one single diff. The first diff&#8217;s end snapshot must be equal with the second diff&#8217;s start snapshot. The first diff could be &#8211; for stdin, and merged diff could be &#8211; for stdout, which enables multiple diff files to be merged using something like &#8216;rbd merge-diff first second &#8211; | rbd merge-diff &#8211; third result&#8217;. Note this command currently only support the source incremental diff with stripe_count == 1</dd>
 <dt><code>import-diff</code> [<i>src-path</i>] [<i>image-name</i>]</dt>
 <dd>Imports an incremental diff of an image and applies it to the current image. If the diff was generated relative to a start snapshot, we verify that snapshot already exists before continuing. If there was an end snapshot we verify it does not already exist before applying the changes, and create the snapshot when we are done.</dd>
-<dt><code>diff</code> [<i>image-name</i>] [&#8211;from-snap <i>snapname</i>]</dt>
+<dt><code>diff</code> [<i>image-name</i>] [--from-snap <i>snapname</i>]</dt>
 <dd>Dump a list of byte extents in the image that have changed since the specified start snapshot, or since the image was created. Each output line includes the starting offset (in bytes), the length of the region (in bytes), and either &#8216;zero&#8217; or &#8216;data&#8217; to indicate whether the region is known to be zeros or may contain other data.</dd>
 <dt><code>cp</code> [<i>src-image</i>] [<i>dest-image</i>]</dt>
 <dd>Copies the content of a src-image into the newly created dest-image. dest-image will have the same size, order, and image format as src-image.</dd>
@@ -116,7 +116,7 @@ description: "rbd – manage rados block device (RBD) images"
 <dt><code>snap</code> unprotect [<i>image-name</i>]</dt>
 <dd>Unprotect a snapshot from deletion (undo <i>snap protect</i>). If cloned children remain, <i>snap unprotect</i> fails. (Note that clones may exist in different pools than the parent snapshot.) </dd>
 <p> This requires image format 2.</p>
-<dt><code>map</code> [<i>image-name</i>] [-o | &#8211;options <i>map-options</i> ] [&#8211;read-only]</dt>
+<dt><code>map</code> [<i>image-name</i>] [-o | --options <i>map-options</i> ] [--read-only]</dt>
 <dd>Maps the specified image to a block device via the rbd kernel module.</dd>
 <dt><code>unmap</code> [<i>device-path</i>]</dt>
 <dd>Unmaps the block device that was mapped via the rbd kernel module.</dd>
@@ -127,13 +127,13 @@ description: "rbd – manage rados block device (RBD) images"
 <dt><code>lock</code> list [<i>image-name</i>]</dt>
 <dd>Show locks held on the image. The first column is the locker to use with the <i>lock remove</i> command.</dd>
 <dt><code>lock</code> add [<i>image-name</i>] [<i>lock-id</i>]</dt>
-<dd>Lock an image. The lock-id is an arbitrary name for the user&#8217;s convenience. By default, this is an exclusive lock, meaning it will fail if the image is already locked. The &#8211;shared option changes this behavior. Note that locking does not affect any operation other than adding a lock. It does not protect an image from being deleted.</dd>
+<dd>Lock an image. The lock-id is an arbitrary name for the user&#8217;s convenience. By default, this is an exclusive lock, meaning it will fail if the image is already locked. The --shared option changes this behavior. Note that locking does not affect any operation other than adding a lock. It does not protect an image from being deleted.</dd>
 <dt><code>lock</code> remove [<i>image-name</i>] [<i>lock-id</i>] [<i>locker</i>]</dt>
 <dd>Release a lock on an image. The lock id and locker are as output by lock ls.</dd>
-<dt><code>bench-write</code> [<i>image-name</i>] &#8211;io-size [<i>io-size-in-bytes</i>] &#8211;io-threads [<i>num-ios-in-flight</i>] &#8211;io-total [<i>total-bytes-to-write</i>]</dt>
-<dd>Generate a series of sequential writes to the image and measure the write throughput and latency. Defaults are: &#8211;io-size 4096, &#8211;io-threads 16, &#8211;io-total 1GB</dd></dl>
+<dt><code>bench-write</code> [<i>image-name</i>] --io-size [<i>io-size-in-bytes</i>] --io-threads [<i>num-ios-in-flight</i>] --io-total [<i>total-bytes-to-write</i>]</dt>
+<dd>Generate a series of sequential writes to the image and measure the write throughput and latency. Defaults are: --io-size 4096, --io-threads 16, --io-total 1GB</dd></dl>
 <h2>Image Name</h2>
-<p>In addition to using the &#8211;pool and the &#8211;snap options, the image name can include both the pool name and the snapshot name. The image name format is as follows: </p>
+<p>In addition to using the --pool and the --snap options, the image name can include both the pool name and the snapshot name. The image name format is as follows: </p>
 <pre>[pool/]image-name[@snap]</pre>
 <p>Thus an image name that contains a slash character (&#8216;/&#8217;) requires specifying the pool name explicitly.</p>
 <h2>Striping</h2>
@@ -169,7 +169,7 @@ description: "rbd – manage rados block device (RBD) images"
 <dt>&bull;</dt>
 <dd>rw &#8211; Map the image read-write (default).</dd>
 <dt>&bull;</dt>
-<dd>ro &#8211; Map the image read-only. Equivalent to &#8211;read-only.</dd></dl>
+<dd>ro &#8211; Map the image read-only. Equivalent to --read-only.</dd></dl>
 <h2>Examples</h2>
 <p>To create a new rbd image that is 100 GB: </p>
 <pre>rbd -p mypool create myimage --size 102400</pre>

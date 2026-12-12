@@ -22,9 +22,9 @@ description: "lircrcd – daemon to handle consistent .lircrc state among client
 <dt><code>-v</code> <code>--version</code></dt>
 <dd>display version</dd>
 <dt><code>-p, --permission=</code><i>mode</i></dt>
-<dd>The &#8211;permission option gives the file permission of the Unix domain socket lircrcd creates on startup in octal representation. Read the documentation for chmod for further details. If no &#8211;permission option is given when the socket is created the default is to give only the user owning the file read and write permissions (0600 in octal representation).</dd>
+<dd>The --permission option gives the file permission of the Unix domain socket lircrcd creates on startup in octal representation. Read the documentation for chmod for further details. If no --permission option is given when the socket is created the default is to give only the user owning the file read and write permissions (0600 in octal representation).</dd>
 <dt><code>-o, --output=</code><i>socket</i></dt>
-<dd>With the &#8211;output option you can select the Unix domain socket, which lircrcd will create. The default is to create a socket in VARRUNDIR (usually /var/run/lirc), see FILES.</dd></dl>
+<dd>With the --output option you can select the Unix domain socket, which lircrcd will create. The default is to create a socket in VARRUNDIR (usually /var/run/lirc), see FILES.</dd></dl>
 <h2>Files</h2>
 <p>lircrcd creates its socket(s) in the VARRUNDIR directory, usually /var/run/lirc. The socket basename includes the user UID and the string from the lircrc_class option.</p>
 <h2>See Also</h2>

@@ -38,12 +38,12 @@ description: "virt-p2v-make-disk – Build the virt-p2v disk using virt-builder"
 </pre>
 <p> where <i>/var/tmp/guest.img</i> would be the disk image of some guest that you want to convert (for testing only).</p>
 <h2>ADDING EXTRA PACKAGES</h2>
-<p> You can install extra packages using the <i>&#8211;install</i> option. This can be useful for making a more fully-featured virt-p2v disk with extra tools for debugging and troubleshooting. Give a list of packages, separated by commas. For example: </p>
+<p> You can install extra packages using the <i>--install</i> option. This can be useful for making a more fully-featured virt-p2v disk with extra tools for debugging and troubleshooting. Give a list of packages, separated by commas. For example: </p>
 <pre>
  virt-p2v-make-disk -o /var/tmp/p2v.img --install tcpdump,traceroute
 </pre>
 <h2>ADDING AN SSH IDENTITY</h2>
-<p> You can inject an SSH identity (private key) file to the image using the <i>&#8211;inject-ssh-identity</i> option. </p>
+<p> You can inject an SSH identity (private key) file to the image using the <i>--inject-ssh-identity</i> option. </p>
 <p> First create a key pair. It must have an empty passphrase: </p>
 <pre>
  ssh-keygen -t rsa -N '' -f id_rsa

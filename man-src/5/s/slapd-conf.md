@@ -182,7 +182,7 @@ description: "slapd.conf – configuration file for slapd, the stand-alone LDAP 
 <p>are equivalent. The keyword <code>any</code> can be used as a shortcut to enable logging at all levels (equivalent to -1). The keyword <code>none</code>, or the equivalent integer representation, causes those messages that are logged regardless of the configured loglevel to be logged. In fact, if loglevel is set to 0, no logging occurs, so at least the <code>none</code> level is required to have high priority messages logged. </p>
 <p> The loglevel defaults to <code>stats</code>. This level should usually also be included when using other loglevels, to help analyze the logs.</dl>
 <dt><code>moduleload &lt;filename&gt;</code></dt>
-<dd>Specify the name of a dynamically loadable module to load. The filename may be an absolute path name or a simple filename. Non-absolute names are searched for in the directories specified by the <code>modulepath</code> option. This option and the <code>modulepath</code> option are only usable if slapd was compiled with &#8211;enable-modules.</dd>
+<dd>Specify the name of a dynamically loadable module to load. The filename may be an absolute path name or a simple filename. Non-absolute names are searched for in the directories specified by the <code>modulepath</code> option. This option and the <code>modulepath</code> option are only usable if slapd was compiled with --enable-modules.</dd>
 <dt><code>modulepath &lt;pathspec&gt;</code></dt>
 <dd>Specify a list of directories to search for loadable modules. Typically the path is colon-separated but this depends on the operating system. The default is /usr/lib64/openldap, which is where the standard OpenLDAP install will place its modules.</dd>
 <dt> <code>objectclass (&nbsp;&lt;oid&gt;<br/>
@@ -208,7 +208,7 @@ description: "slapd.conf – configuration file for slapd, the stand-alone LDAP 
 <dt><code>require &lt;conditions&gt;</code></dt>
 <dd>Specify a set of conditions (separated by white space) to require (default none). The directive may be specified globally and/or per-database; databases inherit global conditions, so per-database specifications are additive. <code>bind</code> requires bind operation prior to directory operations. <code>LDAPv3</code> requires session to be using LDAP version 3. <code>authc</code> requires authentication prior to directory operations. <code>SASL</code> requires SASL authentication prior to directory operations. <code>strong</code> requires strong authentication prior to directory operations. The strong keyword allows protected &quot;simple&quot; authentication as well as SASL authentication. <code>none</code> may be used to require no conditions (useful to clear out globally set conditions within a particular database); it must occur first in the list of conditions.</dd>
 <dt><code>reverse-lookup on | off</code></dt>
-<dd>Enable/disable client name unverified reverse lookup (default is <code>off</code> if compiled with &#8211;enable-rlookups).</dd>
+<dd>Enable/disable client name unverified reverse lookup (default is <code>off</code> if compiled with --enable-rlookups).</dd>
 <dt><code>rootDSE &lt;file&gt;</code></dt>
 <dd>Specify the name of an <a href="/docs/linux/man/5-ldif/">LDIF</a>(5) file containing user defined attributes for the root DSE. These attributes are returned in addition to the attributes normally produced by slapd. </dd>
 <p> The root DSE is an entry with information about the server and its capabilities, in operational attributes. It has the empty DN, and can be read with e.g.:<br/>
@@ -266,7 +266,7 @@ description: "slapd.conf – configuration file for slapd, the stand-alone LDAP 
 <p> To check what ciphers a given spec selects in OpenSSL, use: </p>
 <pre> openssl ciphers -v &lt;cipher-suite-spec&gt;</pre>
 <p>With GnuTLS the available specs can be found in the manual page of <code>gnutls-cli</code>(1) (see the description of the option <code>--priority</code>). </p>
-<p> In older versions of GnuTLS, where gnutls-cli does not support the option &#8211;priority, you can obtain the &#8212; more limited &#8212; list of ciphers by calling: </p>
+<p> In older versions of GnuTLS, where gnutls-cli does not support the option --priority, you can obtain the &#8212; more limited &#8212; list of ciphers by calling: </p>
 <pre> gnutls-cli -l</pre>
 <p>When using Mozilla NSS, the OpenSSL cipher suite specifications are used and translated into the format used internally by Mozilla NSS. There isn&#8217;t an easy way to list the cipher suites from the command line. The authoritative list is in the source code for Mozilla NSS in the file sslinfo.c in the structure </p>
 <pre> static const SSLCipherSuiteInfo suiteInfo[]</pre>

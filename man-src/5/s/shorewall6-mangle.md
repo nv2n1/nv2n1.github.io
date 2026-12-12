@@ -180,7 +180,7 @@ INLINE eth0 - ; -p tcp -j MARK --set-mark 2</pre>
 <p> It is important to realize that, while class IDs are composed of a <i>major</i> and a <i>minor</i> value, the set of values must be unique. That is, the same numeric value cannot be used as both a <i>major</i> and a <i>minor</i> number for the same interface unless class nesting occurs (which is not currently possible with Shorewall). You should keep this in mind when deciding how to map IP addresses to class IDs. For example, suppose that your internal network is 192.168.1.0/29 (host IP addresses 192.168.1.1 &#8211; 192.168.1.6). Your first notion might be to use IPMARK(src,0xFF,0x10000) so as to produce class IDs 1:1 through 1:6. But 1:1 is an invalid class ID since the <i>major</i> and <i>minor</i> classes are equal. So you might choose instead to use IPMARK(src,0xFF,0x10100) as in the example above so that all of your <i>minor</i> classes will have a value &gt; 256.</dl>
 <p> <code>IP6TABLES({</code><i>target</i><code> [</code><i>option</i><code> &#8230;])</code></p>
 <dl>
-<dd>This action allows you to specify an iptables target with options (e.g., &#8216;IP6TABLES(MARK &#8211;set-xmark 0x01/0xff)&#8217;. If the target is not one recognized by Shorewall, the following error message will be issued:</dd>
+<dd>This action allows you to specify an iptables target with options (e.g., &#8216;IP6TABLES(MARK --set-xmark 0x01/0xff)&#8217;. If the target is not one recognized by Shorewall, the following error message will be issued:</dd>
 <dl>
 <dd>ERROR: Unknown target<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(<i>target</i>)</dd></dl>

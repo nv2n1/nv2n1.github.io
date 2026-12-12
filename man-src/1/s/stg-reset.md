@@ -17,7 +17,7 @@ stg reset[options][--][&lt;state&gt;[&lt;patchnames&gt;]]
 <p> Reset the patch stack to an earlier state. If no state is specified, reset only the changes in the worktree. </p>
 <p> The state is specified with a commit id from a stack log; &quot;stg log&quot; lets you view this log, and &quot;stg reset&quot; lets you reset to any state you see in the log. If one or more patch names are given, reset only those patches, and leave the rest alone.</p>
 <h2>OPTIONS</h2>
-<p> &#8211;hard</p>
+<p> --hard</p>
 <dl>
 <dd> Discard changes in your index/worktree.</dd></dl>
 <h2>STGIT</h2>

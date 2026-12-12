@@ -14,13 +14,13 @@ description: "stg-pull – Pull changes from a remote repository"
 stg pull[options][--][&lt;repository&gt;]
 </code></pre>
 <h2>DESCRIPTION</h2>
-<p> Pull the latest changes from the given remote repository (defaulting to branch.&lt;name&gt;.remote, or <i>origin</i> if not set). This command works by popping all the patches from the stack, pulling the changes in the parent repository, setting the base of the stack to the latest parent HEAD and pushing the patches back (unless <i>&#8211;nopush</i> is specified). The <i>push</i> operation can fail if there are conflicts. They need to be resolved and the patch pushed again. </p>
+<p> Pull the latest changes from the given remote repository (defaulting to branch.&lt;name&gt;.remote, or <i>origin</i> if not set). This command works by popping all the patches from the stack, pulling the changes in the parent repository, setting the base of the stack to the latest parent HEAD and pushing the patches back (unless <i>--nopush</i> is specified). The <i>push</i> operation can fail if there are conflicts. They need to be resolved and the patch pushed again. </p>
 <p> Check the <i>git fetch</i> documentation for the &lt;repository&gt; format.</p>
 <h2>OPTIONS</h2>
-<p> -n, &#8211;nopush</p>
+<p> -n, --nopush</p>
 <dl>
 <dd> Do not push the patches back after pulling.</dd></dl>
-<p> -m, &#8211;merged</p>
+<p> -m, --merged</p>
 <dl>
 <dd> Check for patches merged upstream.</dd></dl>
 <h2>STGIT</h2>

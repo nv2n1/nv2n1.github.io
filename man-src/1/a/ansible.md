@@ -32,10 +32,10 @@ description: "ansible – run a task on a target host(s)"
 <dd> Prompt for the connection password, if it is needed for the transport used. For example, using ssh and not having a key-based authentication with ssh-agent.</dd></dl>
 <p> <code>--ask-su-pass</code></p>
 <dl>
-<dd> Prompt for su password, used with &#8211;su (deprecated, use become).</dd></dl>
+<dd> Prompt for su password, used with --su (deprecated, use become).</dd></dl>
 <p> <code>--ask-sudo-pass</code></p>
 <dl>
-<dd> Prompt for the password to use with &#8211;sudo, if any (deprecated, use become).</dd></dl>
+<dd> Prompt for the password to use with --sudo, if any (deprecated, use become).</dd></dl>
 <p> <code>--ask-vault-pass</code></p>
 <dl>
 <dd> Prompt for vault password.</dd></dl>

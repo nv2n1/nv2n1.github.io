@@ -10,7 +10,7 @@ description: "ecryptfs-verify – validate an eCryptfs encrypted home or encrypt
 
 <p> ecryptfs-verify &#8211; validate an eCryptfs encrypted home or encrypted private configuration</p>
 <h2>SYNOPSIS</h2>
-<p> <code>ecryptfs-verify</code> [-h|&#8211;home] [-p|&#8211;private] [-e|&#8211;filenames-encrypted] [-n|&#8211;filenames-not-encrypted] [-u|&#8211;user USER] [&#8211;help] </p>
+<p> <code>ecryptfs-verify</code> [-h|&#8211;home] [-p|&#8211;private] [-e|&#8211;filenames-encrypted] [-n|&#8211;filenames-not-encrypted] [-u|&#8211;user USER] [--help] </p>
 <h2>OPTIONS</h2>
 <dl>
 <dt><code>-h, --home</code></dt>

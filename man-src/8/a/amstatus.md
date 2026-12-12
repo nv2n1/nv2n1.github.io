@@ -10,7 +10,7 @@ description: "amstatus – display the state of an Amanda run"
 <p>amstatus &#8211; display the state of an Amanda run</p>
 <h2>Synopsis</h2>
 <dl>
-<dt> <code>amstatus</code> [&#8211;file&nbsp;<i>amdumpfile</i>] [&#8211;summary] [&#8211;dumping] [&#8211;waitdumping] [&#8211;waittaper] [&#8211;dumpingtape] [&#8211;writingtape] [&#8211;finished] [&#8211;failed] [&#8211;estimate] [&#8211;gestimate] [&#8211;stats] [&#8211;locale-independent-date-format] [&#8211;config] <i>config</i></dt></dl>
+<dt> <code>amstatus</code> [--file&nbsp;<i>amdumpfile</i>] [--summary] [--dumping] [--waitdumping] [--waittaper] [--dumpingtape] [--writingtape] [--finished] [--failed] [--estimate] [--gestimate] [--stats] [--locale-independent-date-format] [--config] <i>config</i></dt></dl>
 <h2>Description</h2>
 <p><code>Amstatus</code></p>
 <dd>gives the current state of the Amanda run specified by the <i>config</i> configuration. If there is no active Amanda running, it summarizes the result of the last run. It may also be used to summarize the results of a previous run. </dd>

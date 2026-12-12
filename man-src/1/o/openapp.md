@@ -38,7 +38,7 @@ description: "openapp – launch applications from the command line"
 <h2>ENVIRONMENT</h2>
 <dl>
 <dt><code>GNUSTEP_CONFIG_FILE</code></dt>
-<dd> is used to determine where the <code>GNUstep.sh</code> configuration file is located. If the variable is not set <code>openapp</code> tries to locate it in the folder where <code>openapp</code> was started, then in the user domain, and as a last resort in the system domain (or actually the place you configured (<i>&#8211;with-config-file=</i>) during building).</dd>
+<dd> is used to determine where the <code>GNUstep.sh</code> configuration file is located. If the variable is not set <code>openapp</code> tries to locate it in the folder where <code>openapp</code> was started, then in the user domain, and as a last resort in the system domain (or actually the place you configured (<i>--with-config-file=</i>) during building).</dd>
 <dt><code>GDB</code></dt>
 <dd> Sets the debugger to use when <code>--debug</code> is used. </dd>
 </dl>

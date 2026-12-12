@@ -156,7 +156,7 @@ EVENT=report_CentOSBugTracker analyzer=Python
 <p> -t[ID]</p>
 <dl>
 <dd> Upload FILEs to the already created issue on MantisBT site.</dd></dl>
-<p> -h, &#8211;duphash DUPHASH</p>
+<p> -h, --duphash DUPHASH</p>
 <dl>
 <dd> Search in MantisBT by abrt&#8217;s DUPHASH and print ISSUE_ID.</dd></dl>
 <p> -r TRACKER_NAME</p>

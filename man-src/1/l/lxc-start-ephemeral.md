@@ -10,7 +10,7 @@ description: "lxc-start-ephemeral – start an ephemeral copy of an existing con
 
 <p> lxc-start-ephemeral &#8211; start an ephemeral copy of an existing container</p>
 <h2>SYNOPSIS</h2>
-<p> <code>lxc-start-ephemeral</code> [-o] [-n] [-d] [&#8211;bdir] [&#8211;user] [&#8211;key] [&#8211;storage-type] [&#8211;union-type] [&#8211;keep-data] [COMMAND]</p>
+<p> <code>lxc-start-ephemeral</code> [-o] [-n] [-d] [--bdir] [--user] [--key] [--storage-type] [--union-type] [--keep-data] [COMMAND]</p>
 <h2>DESCRIPTION</h2>
 <p> <code>lxc-start-ephemeral</code> start an ephemeral copy of an existing container.</p>
 <h2>OPTIONS</h2>

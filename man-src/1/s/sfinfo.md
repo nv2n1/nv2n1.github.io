@@ -13,19 +13,19 @@ description: "sfinfo – display information about audio files"
 <p> <code>sfinfo</code> [<i>options</i>] <i>audio files</i>&#8230;</p>
 <h2>DESCRIPTION</h2>
 <p> sfinfo prints information about the specified audio files, including file format, sample rate, duration, and audio data format. </p>
-<p> By default sfinfo displays information in a longer, multi-line format; specifying the &#8211;short or -s option produces a short, single-line summary. </p>
-<p> Any files which are not recognized as valid audio files will be ignored unless the &#8211;reporterror or -r option is given. The file formats currently supported by sfinfo are AIFF, AIFF-C, NeXT/Sun .snd/.au, WAVE, Berkeley/IRCAM/CARL Sound File, AVR, Amiga IFF/8SVX, Sample Vision, Creative Voice File, NIST SPHERE, and Core Audio Format.</p>
+<p> By default sfinfo displays information in a longer, multi-line format; specifying the --short or -s option produces a short, single-line summary. </p>
+<p> Any files which are not recognized as valid audio files will be ignored unless the --reporterror or -r option is given. The file formats currently supported by sfinfo are AIFF, AIFF-C, NeXT/Sun .snd/.au, WAVE, Berkeley/IRCAM/CARL Sound File, AVR, Amiga IFF/8SVX, Sample Vision, Creative Voice File, NIST SPHERE, and Core Audio Format.</p>
 <h2>OPTIONS</h2>
-<p> &#8211;short, -s</p>
+<p> --short, -s</p>
 <dl>
 <dd> Print short single-line summary of each recognized audio file.</dd></dl>
-<p> &#8211;reporterror, -r</p>
+<p> --reporterror, -r</p>
 <dl>
 <dd> Print an error message if any of the specified files are not recognized as valid audio files.</dd></dl>
-<p> &#8211;help, -h</p>
+<p> --help, -h</p>
 <dl>
 <dd> Print help message.</dd></dl>
-<p> &#8211;version, -v</p>
+<p> --version, -v</p>
 <dl>
 <dd> Print version information.</dd></dl>
 <h2>EXAMPLES</h2>

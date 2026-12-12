@@ -98,7 +98,7 @@ phpcompatinfo diagnose:run [-vv|-vvv]
 <p> Usage: </p>
 <dl>
 <dd>
-phpcompatinfo diagram : class[&#8211;alias][&#8211;engine[= &#8220;&#8230;&#8221;]] argument source
+phpcompatinfo diagram : class[--alias][--engine[= &#8220;&#8230;&#8221;]] argument source
 </dd></dl>
 <p> Where: </p>
 <p> <code>argument</code></p>
@@ -118,7 +118,7 @@ phpcompatinfo diagram : class[&#8211;alias][&#8211;engine[= &#8220;&#8230;&#8221
 <p> Usage: </p>
 <dl>
 <dd>
-phpcompatinfo diagram : package[&#8211;alias][&#8211;engine[= &#8220;&#8230;&#8221;]] source
+phpcompatinfo diagram : package[--alias][--engine[= &#8220;&#8230;&#8221;]] source
 </dd></dl>
 <p> Where: </p>
 <p> <code>source</code></p>
@@ -146,7 +146,7 @@ phpcompatinfo reference:list
 <p> Usage: </p>
 <dl>
 <dd>
-phpcompatinfo reference : show[&#8211;filter[= &#8220;&#8230;&#8221;]][&#8211;releases][&#8211;ini][&#8211;constants][&#8211;functions][&#8211;interfaces][&#8211;classes] name
+phpcompatinfo reference : show[--filter[= &#8220;&#8230;&#8221;]][--releases][--ini][--constants][--functions][--interfaces][--classes] name
 </dd></dl>
 <p> Where: </p>
 <p> <code>name</code></p>
@@ -178,7 +178,7 @@ phpcompatinfo reference : show[&#8211;filter[= &#8220;&#8230;&#8221;]][&#8211;re
 <p> Usage: </p>
 <dl>
 <dd>
-phpcompatinfo reflection : class[&#8211;alias][&#8211;return = &#8220;&#8230;&#8221;] argument source
+phpcompatinfo reflection : class[--alias][--return = &#8220;&#8230;&#8221;] argument source
 </dd></dl>
 <p> Where: </p>
 <p> <code>argument</code></p>

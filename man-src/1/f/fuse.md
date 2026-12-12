@@ -17,239 +17,239 @@ description: "fuse – Sinclair ZX Spectrum emulator"
 <p> Finally, there is also support for reading and writing the RZX input recording format. </p>
 <p> See the <code>COMPRESSED FILES</code> section for details on reading files compressed with <i><a href="/docs/linux/man/3-bzip2/">bzip2</a></i>(3) or <i><a href="/docs/linux/man/3-gzip/">gzip</a></i>(3).</p>
 <h2>OPTIONS</h2>
-<p> <i>&#8211;accelerate-loader</i></p>
+<p> <i>--accelerate-loader</i></p>
 <dl>
-<dd> Specify whether Fuse should attempt to accelerate tape loaders by &quot;short circuiting&quot; the loading loop. This will in general speed up loading, but may cause some loaders to fail. (Enabled by default, but you can use `<i>&#8211;no-accelerate-loader</i>&#8216; to disable). The same as the General Options dialog&#8217;s <i>Accelerate loaders</i> option.</dd></dl>
-<p> <i>&#8211;aspect-hint</i></p>
+<dd> Specify whether Fuse should attempt to accelerate tape loaders by &quot;short circuiting&quot; the loading loop. This will in general speed up loading, but may cause some loaders to fail. (Enabled by default, but you can use `<i>--no-accelerate-loader</i>&#8216; to disable). The same as the General Options dialog&#8217;s <i>Accelerate loaders</i> option.</dd></dl>
+<p> <i>--aspect-hint</i></p>
 <dl>
-<dd> Specify whether the GTK+ and Xlib user interfaces should `hint&#8217; to the window manager about the preferred aspect ratio for the graphics window, thus preventing resizing to non-square sizes which lead to Fuse not displaying correctly. This option has been observed to cause problems with some window managers when using the GTK+ UI which can prevent the window from being resized or moved at all. (Enabled by default, but you can use `<i>&#8211;no-aspect-hint</i>&#8216; to disable). See also the `<i>&#8211;strict-aspect-hint</i>&#8216; option.</dd></dl>
-<p> <i>&#8211;autosave-settings</i></p>
+<dd> Specify whether the GTK+ and Xlib user interfaces should `hint&#8217; to the window manager about the preferred aspect ratio for the graphics window, thus preventing resizing to non-square sizes which lead to Fuse not displaying correctly. This option has been observed to cause problems with some window managers when using the GTK+ UI which can prevent the window from being resized or moved at all. (Enabled by default, but you can use `<i>--no-aspect-hint</i>&#8216; to disable). See also the `<i>--strict-aspect-hint</i>&#8216; option.</dd></dl>
+<p> <i>--autosave-settings</i></p>
 <dl>
 <dd> Specify whether Fuse&#8217;s current settings should be automatically saved on exit. The same as the General Options dialog&#8217;s <i>Auto-save settings</i> option.</dd></dl>
-<p> <i>&#8211;auto-load</i></p>
+<p> <i>--auto-load</i></p>
 <dl>
-<dd> Specify whether tape and disk files should be automatically loaded when they are opened using the <i>File, Open&#8230;</i> menu option. (Enabled by default, but you can use `<i>&#8211;no-auto-load</i>&#8216; to disable). Same as the General Options dialog&#8217;s <i>Auto-load media</i> option.</dd></dl>
-<p> <i>&#8211;beeper-stereo</i></p>
+<dd> Specify whether tape and disk files should be automatically loaded when they are opened using the <i>File, Open&#8230;</i> menu option. (Enabled by default, but you can use `<i>--no-auto-load</i>&#8216; to disable). Same as the General Options dialog&#8217;s <i>Auto-load media</i> option.</dd></dl>
+<p> <i>--beeper-stereo</i></p>
 <dl>
 <dd> Specify whether fake stereo should be added to the emulation of the Spectrum beeper. Same as the Sound Options dialog&#8217;s <i>Beeper pseudo-stereo</i> option.</dd></dl>
-<p> <i>&#8211;beta128</i></p>
+<p> <i>--beta128</i></p>
 <dl>
 <dd> Emulate a Beta 128 interface. Same as the Peripherals Options dialog&#8217;s <i>Beta 128 interface</i> option.</dd></dl>
 <dl>
-<dd> <i>&#8211;betadisk</i> Specify a Betadisk image to load.</dd></dl>
-<p> <i>&#8211;bw-tv</i></p>
+<dd> <i>--betadisk</i> Specify a Betadisk image to load.</dd></dl>
+<p> <i>--bw-tv</i></p>
 <dl>
 <dd> Specify whether the display should simulate a colour or black and white television. This option is effective under the GTK+, Xlib and SDL user interfaces: the others will always simulate a colour TV. The same as the General Options dialog&#8217;s <i>Black and white TV</i> option.</dd></dl>
-<p> <i>&#8211;competition-code code</i></p>
+<p> <i>--competition-code code</i></p>
 <dl>
 <dd> Specify the code to be written to competition mode RZX files. The same as the RZX Options dialog&#8217;s <i>Competition code</i> option.</dd></dl>
-<p> <i>&#8211;competition-mode</i></p>
+<p> <i>--competition-mode</i></p>
 <dl>
 <dd> Specify whether input recordings should be made in `competition mode&#8217;. The same as the RZX Options dialog&#8217;s <i>Competition mode</i> option.</dd></dl>
-<p> <i>&#8211;compress-rzx</i></p>
+<p> <i>--compress-rzx</i></p>
 <dl>
-<dd> Specify whether RZX files should be written out compressed. (Enabled by default, but you can use `<i>&#8211;no-compress-rzx</i>&#8216; to disable). Same as the RZX Options dialog&#8217;s <i>Compress RZX data</i> option.</dd></dl>
-<p> <i>&#8211;confirm-actions</i></p>
+<dd> Specify whether RZX files should be written out compressed. (Enabled by default, but you can use `<i>--no-compress-rzx</i>&#8216; to disable). Same as the RZX Options dialog&#8217;s <i>Compress RZX data</i> option.</dd></dl>
+<p> <i>--confirm-actions</i></p>
 <dl>
-<dd> Specify whether `dangerous&#8217; actions (those which could cause data loss, for example resetting the Spectrum) require confirmation before occurring. (Enabled by default, but you can use `<i>&#8211;no-confirm-actions</i>&#8216; to disable). This option is effective under the GTK+ UI, and is the same as the General Options dialog&#8217;s <i>Confirm actions</i> option.</dd></dl>
-<p> <i>&#8211;debugger-command string</i></p>
+<dd> Specify whether `dangerous&#8217; actions (those which could cause data loss, for example resetting the Spectrum) require confirmation before occurring. (Enabled by default, but you can use `<i>--no-confirm-actions</i>&#8216; to disable). This option is effective under the GTK+ UI, and is the same as the General Options dialog&#8217;s <i>Confirm actions</i> option.</dd></dl>
+<p> <i>--debugger-command string</i></p>
 <dl>
 <dd> Specify a debugger command to be run before emulator startup. This can be used to set breakpoints or the like. Currently, this is the only method to input multi-line debugger commands. (See the <code>MONITOR/DEBUGGER</code> section for more information).</dd></dl>
-<p> <i>&#8211;detect-loader</i></p>
+<p> <i>--detect-loader</i></p>
 <dl>
-<dd> Specify whether Fuse should attempt to detect when the tape is being accessed and start and stop the virtual tape playing automatically. (Enabled by default, but you can use `<i>&#8211;no-detect-loader</i>&#8216; to disable). Same as the General Options dialog&#8217;s <i>Detect loaders</i> option.</dd></dl>
-<p> <i>&#8211;divide</i></p>
+<dd> Specify whether Fuse should attempt to detect when the tape is being accessed and start and stop the virtual tape playing automatically. (Enabled by default, but you can use `<i>--no-detect-loader</i>&#8216; to disable). Same as the General Options dialog&#8217;s <i>Detect loaders</i> option.</dd></dl>
+<p> <i>--divide</i></p>
 <dl>
 <dd> Emulate the DivIDE interface. The same as the Peripherals Options dialog&#8217;s <i>DivIDE interface</i> option.</dd></dl>
-<p> <i>&#8211;divide-masterfile file</i><br/>
- <i>&#8211;divide-slavefile file</i></p>
+<p> <i>--divide-masterfile file</i><br/>
+ <i>--divide-slavefile file</i></p>
 <dl>
 <dd> Specify an IDE image to be loaded into the DivIDE&#8217;s emulated master and slave drives respectively.</dd></dl>
-<p> <i>&#8211;divide-write-protect</i></p>
+<p> <i>--divide-write-protect</i></p>
 <dl>
 <dd> Specify that the emulated DivIDE&#8217;s write protect jumper should be considered set. The same as the Peripherals Options dialog&#8217;s <i>DivIDE write protect</i> option.</dd></dl>
-<p> <i>&#8211;dock file</i></p>
+<p> <i>--dock file</i></p>
 <dl>
 <dd> Insert the specified file into the emulated Timex 2068 variant dock; also select the TC2068 on startup if available.</dd></dl>
-<p> <i>&#8211;doublescan-mode</i></p>
+<p> <i>--doublescan-mode</i></p>
 <dl>
 <dd> Specify the the framebuffer UI should attempt to use a double scan mode (where each line is displayed twice).</dd></dl>
-<p> <i>&#8211;embed-snapshot</i></p>
+<p> <i>--embed-snapshot</i></p>
 <dl>
-<dd> Specify whether a snapshot should be embedded in an RZX file when recording is started from an existing snapshot. (Enabled by default, but you can use `<i>&#8211;no-embed-snapshot</i>&#8216; to disable). Same as the RZX Options dialog&#8217;s <i>Always embed snapshot</i> option.</dd></dl>
-<p> <i>&#8211;fastload</i></p>
+<dd> Specify whether a snapshot should be embedded in an RZX file when recording is started from an existing snapshot. (Enabled by default, but you can use `<i>--no-embed-snapshot</i>&#8216; to disable). Same as the RZX Options dialog&#8217;s <i>Always embed snapshot</i> option.</dd></dl>
+<p> <i>--fastload</i></p>
 <dl>
-<dd> Specify whether Fuse should run at the fastest possible speed when the virtual tape is playing. (Enabled by default, but you can use `<i>&#8211;no-fastload</i>&#8216; to disable). The same as the General Options dialog&#8217;s <i>Fastloading</i> option.</dd></dl>
+<dd> Specify whether Fuse should run at the fastest possible speed when the virtual tape is playing. (Enabled by default, but you can use `<i>--no-fastload</i>&#8216; to disable). The same as the General Options dialog&#8217;s <i>Fastloading</i> option.</dd></dl>
 <p> <i>-f frequency</i><br/>
- <i>&#8211;sound-freq frequency</i></p>
+ <i>--sound-freq frequency</i></p>
 <dl>
 <dd> Specify what frequency Fuse should use for the sound device, the default is 32 kHz, but some devices only support a single frequency or a limited range (e.g. 48 kHz or up to 22 kHz).</dd></dl>
-<p> <i>&#8211;full-screen</i></p>
+<p> <i>--full-screen</i></p>
 <dl>
 <dd> Specify whether Fuse should run in full screen mode. This option is effective only under the SDL UI.</dd></dl>
 <p> <i>-g filter</i><br/>
- <i>&#8211;graphics-filter mode</i></p>
+ <i>--graphics-filter mode</i></p>
 <dl>
 <dd> Specify which graphics filter to use if available. The default is <i>normal</i>, which uses no filtering. The available options are <i>2x</i>, <i>2xsai</i>, <i>3x</i>, <i>advmame2x</i>, <i>advmame3x</i>, <i>dotmatrix</i>, <i>half</i>, <i>halfskip</i>, <i>normal</i>, <i>super2xsai</i>, <i>supereagle</i>, <i>timex15x</i>, <i>timextv</i>, <i>tv2x</i>, <i>paltv</i>, <i>paltv2x</i>, and <i>paltv3x</i>. See the <code>GRAPHICS FILTERS</code> section for more details.</dd></dl>
-<p> <i>&#8211;graphicsfile file</i></p>
+<p> <i>--graphicsfile file</i></p>
 <dl>
 <dd> Set the filename used for graphical output from the emulated ZX printer. See the <code>PRINTER EMULATION</code> section for more details.</dd></dl>
 <p> <i>-h</i><br/>
- <i>&#8211;help</i></p>
+ <i>--help</i></p>
 <dl>
 <dd> Give brief usage help, listing available options.</dd></dl>
-<p> <i>&#8211;if2cart file</i></p>
+<p> <i>--if2cart file</i></p>
 <dl>
 <dd> Insert the specified file into the emulated Interface II.</dd></dl>
-<p> <i>&#8211;interface1</i></p>
+<p> <i>--interface1</i></p>
 <dl>
 <dd> Emulate a Sinclair Interface I. Same as the Peripherals Options dialog&#8217;s <i>Interface I</i> option.</dd></dl>
-<p> <i>&#8211;interface2</i></p>
+<p> <i>--interface2</i></p>
 <dl>
-<dd> Emulate a Sinclair Interface II. (Enabled by default, but you can use `<i>&#8211;no-interface2</i>&#8216; to disable). Same as the Peripherals Options dialog&#8217;s <i>Interface II</i> option.</dd></dl>
-<p> <i>&#8211;issue2</i></p>
+<dd> Emulate a Sinclair Interface II. (Enabled by default, but you can use `<i>--no-interface2</i>&#8216; to disable). Same as the Peripherals Options dialog&#8217;s <i>Interface II</i> option.</dd></dl>
+<p> <i>--issue2</i></p>
 <dl>
 <dd> Emulate an issue 2 keyboard. Same as the General Options dialog&#8217;s <i>Issue 2 keyboard</i> option.</dd></dl>
 <p> <i>-j device</i><br/>
- <i>&#8211;joystick-1 device</i></p>
+ <i>--joystick-1 device</i></p>
 <dl>
 <dd> Read from <i>device</i> to emulate the first joystick. Fuse will use either `<i>/dev/input/js0</i>&#8216; or `<i>/dev/js0</i>&#8216; by default.</dd></dl>
-<p> <i>&#8211;joystick-2 device</i></p>
+<p> <i>--joystick-2 device</i></p>
 <dl>
-<dd> As for <i>&#8211;joystick-1</i> but for the second joystick; the default here is either `<i>/dev/input/js1</i>&#8216; or `<i>/dev/js1</i>&#8216;.</dd></dl>
-<p> <i>&#8211;joystick-prompt</i></p>
+<dd> As for <i>--joystick-1</i> but for the second joystick; the default here is either `<i>/dev/input/js1</i>&#8216; or `<i>/dev/js1</i>&#8216;.</dd></dl>
+<p> <i>--joystick-prompt</i></p>
 <dl>
 <dd> If this option is specified, Fuse Fuse will prompt you which form of joystick emulation you wish to use when loading a snapshot. No prompt will be issued if the configuration in the snapshot matches what you are currently using. The same as the General Options dialog&#8217;s <i>Snap joystick prompt</i> option.</dd></dl>
-<p> <i>&#8211;kempston</i></p>
+<p> <i>--kempston</i></p>
 <dl>
 <dd> Emulate a Kempston joystick. Same as the Peripherals Options dialog&#8217;s <i>Kempston joystick</i> option.</dd></dl>
-<p> <i>&#8211;kempston-mouse</i></p>
+<p> <i>--kempston-mouse</i></p>
 <dl>
 <dd> Emulate a Kempston mouse. Same as the Peripherals Options dialog&#8217;s <i>Kempston mouse</i> option.</dd></dl>
-<p> <i>&#8211;late-timings</i></p>
+<p> <i>--late-timings</i></p>
 <dl>
 <dd> It has been observed that some real Spectrums run such that the screen is rendered one tstate later than on other real hardware. This option specifies that Fuse should emulate such a machine. Same as the General Options dialog&#8217;s <i>Late timings</i> option.</dd></dl>
-<p> <i>&#8211;loading-sound</i></p>
+<p> <i>--loading-sound</i></p>
 <dl>
-<dd> Specify whether the sound made while tapes are loading should be emulated. (Enabled by default, but you can use `<i>&#8211;no-loading-sound</i>&#8216; to disable). Same as the Sound Options dialog&#8217;s <i>Loading sound</i> option.</dd></dl>
+<dd> Specify whether the sound made while tapes are loading should be emulated. (Enabled by default, but you can use `<i>--no-loading-sound</i>&#8216; to disable). Same as the Sound Options dialog&#8217;s <i>Loading sound</i> option.</dd></dl>
 <p> <i>-m type</i><br/>
- <i>&#8211;machine type</i></p>
+ <i>--machine type</i></p>
 <dl>
 <dd> Specify machine type to emulate initially. The default is <i>48</i>, a 48K Spectrum. The available options are <i>16</i>, <i>48</i>, <i>128</i>, <i>plus2</i>, <i>plus2a</i>, <i>plus3</i>, <i>2048</i>, <i>2068</i>, <i>ts2068</i>, <i>pentagon</i>, <i>pentagon512</i>, <i>pentagon1024</i>, and <i>scorpion</i>.</dd></dl>
-<p> <i>&#8211;microdrive-file file</i><br/>
- <i>&#8211;microdrive-2-file file</i><br/>
- <i>&#8211;microdrive-3-file file</i><br/>
- <i>&#8211;microdrive-4-file file</i><br/>
- <i>&#8211;microdrive-5-file file</i><br/>
- <i>&#8211;microdrive-6-file file</i><br/>
- <i>&#8211;microdrive-7-file file</i><br/>
- <i>&#8211;microdrive-8-file file</i></p>
+<p> <i>--microdrive-file file</i><br/>
+ <i>--microdrive-2-file file</i><br/>
+ <i>--microdrive-3-file file</i><br/>
+ <i>--microdrive-4-file file</i><br/>
+ <i>--microdrive-5-file file</i><br/>
+ <i>--microdrive-6-file file</i><br/>
+ <i>--microdrive-7-file file</i><br/>
+ <i>--microdrive-8-file file</i></p>
 <dl>
 <dd> Specify Interface I Microdrive cartridge files to open.</dd></dl>
 <p> <i>-p file</i><br/>
- <i>&#8211;playback file</i></p>
+ <i>--playback file</i></p>
 <dl>
 <dd> Specify an RZX file to begin playback from.</dd></dl>
-<p> <i>&#8211;paltv2x</i></p>
+<p> <i>--paltv2x</i></p>
 <dl>
 <dd> Specify whether the PAL TV 2x and PAL TV 3x scalers should also produce scanlines along the lines of the TV 2x and Timex TV scalers. The same as the General Options dialog&#8217;s <i>PAL-TV use TV2x effect</i> option.</dd></dl>
-<p> <i>&#8211;plus3disk file</i></p>
+<p> <i>--plus3disk file</i></p>
 <dl>
 <dd> Insert the specified file into the emulated +3&#8217;s A: drive; also select the +3 on startup if available.</dd></dl>
-<p> <i>&#8211;plusd</i></p>
+<p> <i>--plusd</i></p>
 <dl>
 <dd> Emulate a +D interface. Same as the Peripherals Options dialog&#8217;s <i>+D interface</i> option.</dd></dl>
-<p> <i>&#8211;plusddisk file</i></p>
+<p> <i>--plusddisk file</i></p>
 <dl>
 <dd> Insert the specified file into the emulated +D&#8217;s drive 1.</dd></dl>
-<p> <i>&#8211;printer</i></p>
+<p> <i>--printer</i></p>
 <dl>
 <dd> Specify whether the emulation should include a printer. Same as the Peripherals Options dialog&#8217;s <i>Emulate printers</i> option.</dd></dl>
-<p> <i>&#8211;rate frame</i></p>
+<p> <i>--rate frame</i></p>
 <dl>
 <dd> Specify the frame rate, the ratio of spectrum frame updates to real frame updates. Same as the General Options dialog&#8217;s <i>Frame rate</i> option.</dd></dl>
 <p> <i>-r file</i><br/>
- <i>&#8211;record file</i></p>
+ <i>--record file</i></p>
 <dl>
 <dd> Specify an RZX file to begin recording to.</dd></dl>
-<p> <i>&#8211;rom-16 file</i><br/>
- <i>&#8211;rom-48 file</i><br/>
- <i>&#8211;rom-128-0 file</i><br/>
- <i>&#8211;rom-128-1 file</i><br/>
- <i>&#8211;rom-plus2-0 file</i><br/>
- <i>&#8211;rom-plus2-1 file</i><br/>
- <i>&#8211;rom-plus2a-0 file</i><br/>
- <i>&#8211;rom-plus2a-1 file</i><br/>
- <i>&#8211;rom-plus2a-2 file</i><br/>
- <i>&#8211;rom-plus2a-3 file</i><br/>
- <i>&#8211;rom-plus3-0 file</i><br/>
- <i>&#8211;rom-plus3-1 file</i><br/>
- <i>&#8211;rom-plus3-2 file</i><br/>
- <i>&#8211;rom-plus3-3 file</i><br/>
- <i>&#8211;rom-plus3e-0 file</i><br/>
- <i>&#8211;rom-plus3e-1 file</i><br/>
- <i>&#8211;rom-plus3e-2 file</i><br/>
- <i>&#8211;rom-plus3e-3 file</i><br/>
- <i>&#8211;rom-tc2048 file</i><br/>
- <i>&#8211;rom-tc2068-0 file</i><br/>
- <i>&#8211;rom-tc2068-1 file</i><br/>
- <i>&#8211;rom-ts2068-0 file</i><br/>
- <i>&#8211;rom-ts2068-1 file</i><br/>
- <i>&#8211;rom-pentagon-0 file</i><br/>
- <i>&#8211;rom-pentagon-1 file</i><br/>
- <i>&#8211;rom-pentagon-2 file</i><br/>
- <i>&#8211;rom-pentagon-3 file</i><br/>
- <i>&#8211;rom-scorpion-0 file</i><br/>
- <i>&#8211;rom-scorpion-1 file</i><br/>
- <i>&#8211;rom-scorpion-2 file</i><br/>
- <i>&#8211;rom-scorpion-3 file</i><br/>
- <i>&#8211;rom-spec-se-0 file</i><br/>
- <i>&#8211;rom-spec-se-1 file</i><br/>
- <i>&#8211;rom-interface-1 file</i><br/>
- <i>&#8211;rom-plusd file</i><br/>
- <i>&#8211;rom-beta128 file</i></p>
+<p> <i>--rom-16 file</i><br/>
+ <i>--rom-48 file</i><br/>
+ <i>--rom-128-0 file</i><br/>
+ <i>--rom-128-1 file</i><br/>
+ <i>--rom-plus2-0 file</i><br/>
+ <i>--rom-plus2-1 file</i><br/>
+ <i>--rom-plus2a-0 file</i><br/>
+ <i>--rom-plus2a-1 file</i><br/>
+ <i>--rom-plus2a-2 file</i><br/>
+ <i>--rom-plus2a-3 file</i><br/>
+ <i>--rom-plus3-0 file</i><br/>
+ <i>--rom-plus3-1 file</i><br/>
+ <i>--rom-plus3-2 file</i><br/>
+ <i>--rom-plus3-3 file</i><br/>
+ <i>--rom-plus3e-0 file</i><br/>
+ <i>--rom-plus3e-1 file</i><br/>
+ <i>--rom-plus3e-2 file</i><br/>
+ <i>--rom-plus3e-3 file</i><br/>
+ <i>--rom-tc2048 file</i><br/>
+ <i>--rom-tc2068-0 file</i><br/>
+ <i>--rom-tc2068-1 file</i><br/>
+ <i>--rom-ts2068-0 file</i><br/>
+ <i>--rom-ts2068-1 file</i><br/>
+ <i>--rom-pentagon-0 file</i><br/>
+ <i>--rom-pentagon-1 file</i><br/>
+ <i>--rom-pentagon-2 file</i><br/>
+ <i>--rom-pentagon-3 file</i><br/>
+ <i>--rom-scorpion-0 file</i><br/>
+ <i>--rom-scorpion-1 file</i><br/>
+ <i>--rom-scorpion-2 file</i><br/>
+ <i>--rom-scorpion-3 file</i><br/>
+ <i>--rom-spec-se-0 file</i><br/>
+ <i>--rom-spec-se-1 file</i><br/>
+ <i>--rom-interface-1 file</i><br/>
+ <i>--rom-plusd file</i><br/>
+ <i>--rom-beta128 file</i></p>
 <dl>
 <dd> Specify the file to be used for ROM(s) used for each machine. The options respectively refer to the 16K Spectrum (<i>48.rom</i>), 48K Spectrum (<i>48.rom</i>), the two ROMs for the 128K Spectrum (<i>128-0.rom</i> and <i>128-1.rom</i>), the two ROMs for the +2 (<i>plus2-0.rom</i> and <i>plus2-1.rom</i>), the four ROMs for the +2A (<i>plus3-0.rom</i>, <i>plus3-1.rom</i>, <i>plus3-2.rom</i> and <i>plus3-3.rom</i>), the four ROMs for the +3 (<i>plus3-0.rom</i>, <i>plus3-1.rom</i>, <i>plus3-2.rom</i> and <i>plus3-3.rom</i>), the TC2048 ROM (<i>tc2048.rom</i>), the two ROMs for the TC2068 (<i>tc2068-0.rom</i> and <i>tc2068-1.rom</i>), the two ROMs for the TS2068 (<i>tc2068-0.rom</i> and <i>tc2068-1.rom</i>), the two main ROMs, the TR-DOS ROM and a reset service ROM for the Pentagon (<i>128p-0.rom</i>, <i>128p-1.rom</i>, <i>trdos.rom</i> and <i>gluck.rom</i>), the four ROMs for the Scorpion 256 (<i>256s-0.rom</i>, <i>256s-1.rom</i>, <i>256s-2.rom</i> and <i>256s-3.rom</i>), the two ROMs for the Spectrum SE (<i>se-0.rom</i> and <i>se-1.rom</i>), the Interface I ROM (<i>if1-2.rom</i>), the +D ROM (<i>plusd.rom</i>), and the TR-DOS ROM for Beta 128 emulation with the 128K or +2 (<i>trdos.rom</i>). The names in brackets denote the defaults.</dd></dl>
-<p> <i>&#8211;no-rs232-handshake</i></p>
+<p> <i>--no-rs232-handshake</i></p>
 <dl>
-<dd> This option makes Fuse&#8217;s Interface I emulation assume that the RS-232 line other end is live when you connect the communication channels. See also the `<i>&#8211;rs232-rx</i>&#8216; and `<i>&#8211;rs232-tx</i>&#8216; options.</dd></dl>
-<p> <i>&#8211;rs232-rx</i><br/>
- <i>&#8211;rs232-tx</i></p>
+<dd> This option makes Fuse&#8217;s Interface I emulation assume that the RS-232 line other end is live when you connect the communication channels. See also the `<i>--rs232-rx</i>&#8216; and `<i>--rs232-tx</i>&#8216; options.</dd></dl>
+<p> <i>--rs232-rx</i><br/>
+ <i>--rs232-tx</i></p>
 <dl>
-<dd> Specify the communication channels (FIFO or file) to be used for Interface I RS-232 emulation as RxD and TxD wire. See also the `<i>&#8211;rs232-handshake</i>&#8216; options.</dd></dl>
-<p> <i>&#8211;rzx-autosaves</i></p>
+<dd> Specify the communication channels (FIFO or file) to be used for Interface I RS-232 emulation as RxD and TxD wire. See also the `<i>--rs232-handshake</i>&#8216; options.</dd></dl>
+<p> <i>--rzx-autosaves</i></p>
 <dl>
-<dd> Specify that, while recording an RZX file, Fuse should automatically add a snapshot to the recording stream every 5 seconds. (Default to on, but you can use `<i>&#8211;no-rzx-autosaves</i>&#8216; to disable). Same as the RZX Options dialog&#8217;s &quot;Create autosaves&quot; option; see there for more details.</dd></dl>
-<p> <i>&#8211;separation</i></p>
+<dd> Specify that, while recording an RZX file, Fuse should automatically add a snapshot to the recording stream every 5 seconds. (Default to on, but you can use `<i>--no-rzx-autosaves</i>&#8216; to disable). Same as the RZX Options dialog&#8217;s &quot;Create autosaves&quot; option; see there for more details.</dd></dl>
+<p> <i>--separation</i></p>
 <dl>
 <dd> Give stereo separation of the 128&#8217;s AY sound channels. Same as the General Options dialog&#8217;s <i>AY stereo separation</i> option.</dd></dl>
-<p> <i>&#8211;simpleide</i></p>
+<p> <i>--simpleide</i></p>
 <dl>
 <dd> Specify whether Fuse will emulate the simple 8-bit IDE interface as used by the Spectrum +3e. Same as the Peripherals Options dialog&#8217;s <i>Simple 8-bit IDE</i> option.</dd></dl>
-<p> <i>&#8211;simpleide-masterfile file</i></p>
+<p> <i>--simpleide-masterfile file</i></p>
 <dl>
 <dd> Specify a HDF file to connect to the emulated Simple 8-bit IDE interface&#8217;s master channel.</dd></dl>
-<p> <i>&#8211;simpleide-slavefile file</i></p>
+<p> <i>--simpleide-slavefile file</i></p>
 <dl>
 <dd> Specify a HDF file to connect to the emulated Simple 8-bit IDE interface&#8217;s slave channel.</dd></dl>
-<p> <i>&#8211;slt</i></p>
+<p> <i>--slt</i></p>
 <dl>
-<dd> Support the SLT trap instruction. (Enabled by default, but you can use `<i>&#8211;no-slt</i>&#8216; to disable). Same as the General Options dialog&#8217;s <i>Use .slt traps</i> option.</dd></dl>
+<dd> Support the SLT trap instruction. (Enabled by default, but you can use `<i>--no-slt</i>&#8216; to disable). Same as the General Options dialog&#8217;s <i>Use .slt traps</i> option.</dd></dl>
 <p> <i>-s file</i><br/>
- <i>&#8211;snapshot file</i></p>
+ <i>--snapshot file</i></p>
 <dl>
 <dd> Specify a snapshot file to load. The file can be in any snapshot format supported by <i><a href="/docs/linux/man/3-libspectrum/">libspectrum</a></i>(3).</dd></dl>
-<p> <i>&#8211;sound</i></p>
+<p> <i>--sound</i></p>
 <dl>
-<dd> Specify whether Fuse should produce sound. (Enabled by default, but you can use `<i>&#8211;no-sound</i>&#8216; to disable). Same as the Sound Options dialog&#8217;s <i>Sound enabled</i> option.</dd></dl>
-<p> <i>&#8211;sound-force-8bit</i></p>
+<dd> Specify whether Fuse should produce sound. (Enabled by default, but you can use `<i>--no-sound</i>&#8216; to disable). Same as the Sound Options dialog&#8217;s <i>Sound enabled</i> option.</dd></dl>
+<p> <i>--sound-force-8bit</i></p>
 <dl>
 <dd> Force the use of 8-bit sound, even if 16-bit is possible. Same as the Sound Options dialog&#8217;s <i>Force 8-bit</i> option.</dd></dl>
-<p> <i>&#8211;sound-hifi</i></p>
+<p> <i>--sound-hifi</i></p>
 <dl>
 <dd> Use higher fidelity sound generation to improve the reproduction of some multi-channel beeper tunes by reducing aliasing noise (e.g. Fairlight 2). Same as the Sound Options dialog&#8217;s <i>Hi-fi beeper</i> option.</dd></dl>
 <p> <i>-d device</i><br/>
- <i>&#8211;sound-device device</i></p>
+ <i>--sound-device device</i></p>
 <dl>
 <dd> Specify the sound output device to use and any options to give that device. If you are not using the SDL UI or using <i>libao</i> or <i>libasound (ALSA)</i> for sound output, then the <i>device</i> parameter just specifies the device to be used for sound output. </dd>
 <p> If you are using the SDL UI, the <i>device</i> parameter allows you to specify the audio driver to be used (e.g. dsp, alsa, dma, esd and arts). </p>
@@ -382,69 +382,69 @@ description: "fuse – Sinclair ZX Spectrum emulator"
 <p> <i>fuse -d tee:plughw:0,aq/tmp/aufwm.rawaq,raw</i> </p>
 <p> causes Fuse to use the first card and parallel save the raw audio samples into <i>/tmp/aufwm.raw</i> file.
 </dl>
-<p> <i>&#8211;speed percentage</i></p>
+<p> <i>--speed percentage</i></p>
 <dl>
 <dd> Specify the speed (as a percentage of real Spectrum speed) at which emulation should attempt to proceed. Same as the General Options dialog&#8217;s <i>Emulation speed</i> option.</dd></dl>
-<p> <i>&#8211;statusbar</i></p>
+<p> <i>--statusbar</i></p>
 <dl>
 <dd> For the GTK+ UI, enables the statusbar beneath the display. For the SDL UI, enables the status icons showing whether the disk and tape are being accessed. Same as the General Options dialog&#8217;s <i>Show statusbar</i> option.</dd></dl>
-<p> <i>&#8211;strict-aspect-hint</i></p>
+<p> <i>--strict-aspect-hint</i></p>
 <dl>
-<dd> For the GTK+ UI, use stricter limits for the aspect ratio limits set by the `<i>&#8211;aspect-hint</i>&#8216; option. This can cause some window managers (for example, <i><a href="/docs/linux/man/1-metacity/">metacity</a></i>(1)) to not allow the window to be resized and moved, but is necessary to prevent others (for example, <i><a href="/docs/linux/man/1-fvwm/">fvwm</a></i>(1)) from being able resize the window away from square.</dd></dl>
+<dd> For the GTK+ UI, use stricter limits for the aspect ratio limits set by the `<i>--aspect-hint</i>&#8216; option. This can cause some window managers (for example, <i><a href="/docs/linux/man/1-metacity/">metacity</a></i>(1)) to not allow the window to be resized and moved, but is necessary to prevent others (for example, <i><a href="/docs/linux/man/1-fvwm/">fvwm</a></i>(1)) from being able resize the window away from square.</dd></dl>
 <p> <i>-v mode</i><br/>
- <i>&#8211;svgamode mode</i></p>
+ <i>--svgamode mode</i></p>
 <dl>
 <dd> Specify which mode to use for the SVGAlib and FB UIs. Available values for <i>mode</i> are `320&#8242; (which corresponds to a 320x240x256 mode), the default and `640&#8242; (a 640x480x256 mode).</dd></dl>
 <p> <i>-D mode</i><br/>
- <i>&#8211;doublescan-mode mode</i></p>
+ <i>--doublescan-mode mode</i></p>
 <dl>
 <dd> Specify whether to use doublescan modes in the SVGAlib and FB UIs. Available values for <i>mode</i> are 0, 1 and 2. 0 means `never doublescan&#8217; (use 640&#215;480 at either 72 Hz or 60 Hz), whereas 1 and 2 both mean `try to use doublescan&#8217; and will fall back on the 640&#215;480 modes. These latter two are treated identically for SVGA, but for FB, they differ: 1 selects 72 Hz modes (the same size and shape as your typical 640&#215;480), and 2 selects 60 Hz modes (overscan).<br/>
  If your monitor displays a blank screen when using 1 or 2, press F10 then try a different option or say `&#8211;svgamode 640&#8242;.</dd></dl>
 <p> <i>-t file</i><br/>
- <i>&#8211;tape file</i></p>
+ <i>--tape file</i></p>
 <dl>
 <dd> Specify a virtual tape file to use. It must be in TAP or TZX format.</dd></dl>
-<p> <i>&#8211;textfile file</i></p>
+<p> <i>--textfile file</i></p>
 <dl>
 <dd> Set the filename used for text output from the emulated printers. See the <code>PRINTER EMULATION</code> section below for more details.</dd></dl>
-<p> <i>&#8211;traps</i></p>
+<p> <i>--traps</i></p>
 <dl>
-<dd> Support traps for ROM tape loading/saving. (Enabled by default, but you can use `<i>&#8211;no-traps</i>&#8216; to disable). Same as the General Options dialog&#8217;s <i>Use tape traps</i> option.</dd></dl>
-<p> <i>&#8211;betadisk file</i></p>
+<dd> Support traps for ROM tape loading/saving. (Enabled by default, but you can use `<i>--no-traps</i>&#8216; to disable). Same as the General Options dialog&#8217;s <i>Use tape traps</i> option.</dd></dl>
+<p> <i>--betadisk file</i></p>
 <dl>
 <dd> Insert the specified file into the emulated Beta disk interface&#8217;s drive A: and select Pentagon mode on startup.</dd></dl>
 <p> <i>-V</i><br/>
- <i>&#8211;version</i></p>
+ <i>--version</i></p>
 <dl>
 <dd> Show which version of Fuse is being used.</dd></dl>
-<p> <i>&#8211;writable-roms</i></p>
+<p> <i>--writable-roms</i></p>
 <dl>
 <dd> Allow Spectrum programs to overwrite the ROM(s). The same as the General Options dialog&#8217;s <i>Allow writes to ROM</i> option.</dd></dl>
-<p> <i>&#8211;zxatasp</i></p>
+<p> <i>--zxatasp</i></p>
 <dl>
 <dd> Specify whether Fuse emulate the ZXATASP interface. Same as the Peripherals Options dialog&#8217;s <i>ZXATASP interface</i> option.</dd></dl>
-<p> <i>&#8211;zxatasp-upload</i></p>
+<p> <i>--zxatasp-upload</i></p>
 <dl>
 <dd> Specify the state of the ZXATASP upload jumper. Same as the Peripherals Options dialog&#8217;s <i>ZXATASP upload</i> option.</dd></dl>
-<p> <i>&#8211;zxatasp-write-protect</i></p>
+<p> <i>--zxatasp-write-protect</i></p>
 <dl>
 <dd> Specify the state of the ZXATASP write protect jumper. Same as the Peripherals Options dialog&#8217;s <i>ZXATASP write protect</i> option.</dd></dl>
-<p> <i>&#8211;zxatasp-masterfile file</i></p>
+<p> <i>--zxatasp-masterfile file</i></p>
 <dl>
 <dd> Specify a HDF file to connect to the emulated ZXATASP interface&#8217;s master channel.</dd></dl>
-<p> <i>&#8211;zxatasp-slavefile file</i></p>
+<p> <i>--zxatasp-slavefile file</i></p>
 <dl>
 <dd> Specify a HDF file to connect to the emulated ZXATASP interface&#8217;s slave channel.</dd></dl>
-<p> <i>&#8211;zxcf</i></p>
+<p> <i>--zxcf</i></p>
 <dl>
 <dd> Specify whether Fuse emulate the ZXCF interface. Same as the Peripherals Options dialog&#8217;s <i>ZXCF interface</i> option.</dd></dl>
-<p> <i>&#8211;zxcf-upload</i></p>
+<p> <i>--zxcf-upload</i></p>
 <dl>
 <dd> Specify the state of the ZXCF upload jumper. Same as the Peripherals Options dialog&#8217;s <i>ZXCF upload</i> option.</dd></dl>
-<p> <i>&#8211;zxcf-cffile file</i></p>
+<p> <i>--zxcf-cffile file</i></p>
 <dl>
 <dd> Specify a HDF file to connect to the emulated ZXCF interface.</dd></dl>
-<p> All long options which control on/off settings can be disabled using `<i>&#8211;no-foo</i>&#8216; (for an option `<i>&#8211;foo</i>&#8216;). For example, the opposite of `<i>&#8211;issue2</i>&#8216; is `<i>&#8211;no-issue2</i>&#8216;. These options can also be modified while the emulator is running, using the options dialogs &#8211; see the documentation for the <i>Options</i> menu in the <code>MENUS AND KEYS</code> section for details.</p>
+<p> All long options which control on/off settings can be disabled using `<i>--no-foo</i>&#8216; (for an option `<i>--foo</i>&#8216;). For example, the opposite of `<i>--issue2</i>&#8216; is `<i>--no-issue2</i>&#8216;. These options can also be modified while the emulator is running, using the options dialogs &#8211; see the documentation for the <i>Options</i> menu in the <code>MENUS AND KEYS</code> section for details.</p>
 <h2>THE VARIOUS FRONT-ENDS</h2>
 <p> Fuse supports various front-ends, or UIs (user interfaces). The usual one is GTK+-based, but there are also SDL, Xlib, SVGAlib and framebuffer ones. </p>
 <p> The important difference to note is that the GTK+ version uses `native&#8217; dialog boxes etc. (behaving like a fairly normal GUI-based program) while the others use an alternative, Fuse-specific `widget UI&#8217;. This latter front-end is easily spotted by the way it uses the main Fuse window/screen for menus and dialogs, and uses the Spectrum&#8217;s own font.</p>
@@ -558,7 +558,7 @@ description: "fuse – Sinclair ZX Spectrum emulator"
 <dd> This option controls the number of blocks in a new Microdrive cartridge. If the value smaller than 4 or greater than 254 Fuse assumes 4 or 254.</dd></dl>
 <p> <i>RS-232 handshake</i></p>
 <dl>
-<dd> If you turn this option off, Fuse assumes the RS-232 line other end is live when you connect the communication channels. See also the `<i>&#8211;rs232-rx</i>&#8211;rs232-tx<i>&#8216;</i> options.</dd></dl>
+<dd> If you turn this option off, Fuse assumes the RS-232 line other end is live when you connect the communication channels. See also the `<i>--rs232-rx</i>--rs232-tx<i>&#8216;</i> options.</dd></dl>
 <p> <i>Black and white TV</i></p>
 <dl>
 <dd> This option allows you to choose whether to simulate a colour or black and white television. This is effective only under the GTK+, Xlib and SDL user interfaces: the others will always simulate a colour TV.</dd></dl>
@@ -954,7 +954,7 @@ description: "fuse – Sinclair ZX Spectrum emulator"
 <p> Some further punctuation keys are supported, if they exist on your keyboard &#8211; `<i>,</i>&#8216;, `<i>.</i>&#8216;, `<i>/</i>&#8216;, `<i>;</i>&#8216;, `<i>aq</i>&#8216;, `<i>#</i>&#8216;, `<i>&#8211;</i>&#8216;, and `<i>=</i>&#8216;. These are mapped to the appropriate symbol-shifted keys on the Spectrum. </p>
 <p> A list of keys applicable when using the file selection dialogs is given in the <code>FILE SELECTION</code> section below.</p>
 <h2>DISPLAY SIZE</h2>
-<p> Some of Fuse&#8217;s UIs allow resizing of the emulated Spectrum&#8217;s display. For the window-based ones (GTK+ and Xlib), you can resize the window by, well, resizing it. :-) Exactly how this works depends on your window manager; you may have to make the window over twice the width and height of the original size before it actually scales up. Fuse attempts to keep the window `square&#8217;, but with some window managers this can mean the window will never resize at all. If you experience this problem, the `<i>&#8211;no-aspect-hint</i>&#8216; option may help. </p>
+<p> Some of Fuse&#8217;s UIs allow resizing of the emulated Spectrum&#8217;s display. For the window-based ones (GTK+ and Xlib), you can resize the window by, well, resizing it. :-) Exactly how this works depends on your window manager; you may have to make the window over twice the width and height of the original size before it actually scales up. Fuse attempts to keep the window `square&#8217;, but with some window managers this can mean the window will never resize at all. If you experience this problem, the `<i>--no-aspect-hint</i>&#8216; option may help. </p>
 <p> If you&#8217;re using the SDL UI under X11, the window will automatically resize to be the correct size for the graphics filter selected.</p>
 <h2>GRAPHICS FILTERS</h2>
 <p> Fuse has the ability to apply essentially arbitrary filters between building its image of the Spectrum&#8217;s screen, and displaying it on the emulating machine&#8217;s monitor. These filters can be used to do various forms of smoothing, emulation of TV scanlines and various other possibilities. Support for graphics filters varies between the different user interfaces, but there are two general classes: the GTK+, Xlib and SDL user interfaces (and the saving of .png screenshots) support `interpolating&#8217; filters which use a palette larger than the Spectrum&#8217;s 16 colours, while the SVGAlib user interface supports only `non-interpolating&#8217; filters. The framebuffer user interface currently does not support filters at all. </p>
@@ -1014,7 +1014,7 @@ description: "fuse – Sinclair ZX Spectrum emulator"
 <dt><i>+2A</i>, <i>+3</i></dt>
 <dd> Parallel printer (text-only)</dd></dl>
 <p> If +D emulation is in use and printer emulation is enabled, text-only emulation of the +D&#8217;s parallel printer interface is provided. </p>
-<p> Any printout is appended to one (or both) of two files, depending on the printer &#8211; these default to <i>printout.txt</i> for text output, and <i>printout.pbm</i> for graphics (PBM images are supported by most image viewers and converters). These names can be changed with the <i>&#8211;textfile</i> and <i>&#8211;graphicsfile</i> options from the command line or configuration file. While the ZX Printer can <i>only</i> output graphically, simulated text output is generated at the same time using a crude sort of OCR based on the current character set (a bit like using SCREEN$). There is currently no support for graphics when using the serial/parallel output, though any escape codes used will be `printed&#8217; faithfully. (!) </p>
+<p> Any printout is appended to one (or both) of two files, depending on the printer &#8211; these default to <i>printout.txt</i> for text output, and <i>printout.pbm</i> for graphics (PBM images are supported by most image viewers and converters). These names can be changed with the <i>--textfile</i> and <i>--graphicsfile</i> options from the command line or configuration file. While the ZX Printer can <i>only</i> output graphically, simulated text output is generated at the same time using a crude sort of OCR based on the current character set (a bit like using SCREEN$). There is currently no support for graphics when using the serial/parallel output, though any escape codes used will be `printed&#8217; faithfully. (!) </p>
 <p> By the way, it&#8217;s not a good idea to modify the <i>printout.pbm</i> file outside of Fuse if you want to continue appending to it. The header needs to have a certain layout for Fuse to be able to continue appending to it correctly, and the file will be overwritten if it can&#8217;t be appended to.</p>
 <h2>ZXATASP AND ZXCF</h2>
 <p> The ZXATASP and ZXCF interfaces are two peripherals designed by Sami Vehmaa which significantly extend the capabilities of the Spectrum. More details on both are available from Sami&#8217;s homepage, <i><a rel="nofollow" href="http://user.tninet.se/~vjz762w/">http://user.tninet.se/~vjz762w/</a></i>, but a brief overview is given here. </p>
@@ -1102,7 +1102,7 @@ description: "fuse – Sinclair ZX Spectrum emulator"
  <i>&#8230;</i><br/>
  end</p>
 <dl>
-<dd> Set things such that the specified debugger commands will be automatically executed when breakpoint <i>id</i> is triggered. There is currently no user interface for entering multi-line debugger commands, so the only way to specify this command is on the command-line via the &#8211;debugger-command option.</dd></dl>
+<dd> Set things such that the specified debugger commands will be automatically executed when breakpoint <i>id</i> is triggered. There is currently no user interface for entering multi-line debugger commands, so the only way to specify this command is on the command-line via the --debugger-command option.</dd></dl>
 <p> cond{ition} <i>id </i>[<i>condition</i>]</p>
 <dl>
 <dd> Set breakpoint <i>id</i> to trigger only when <i>condition</i> is true, or unconditionally if <i>condition</i> is omitted.</dd></dl>
@@ -1213,7 +1213,7 @@ description: "fuse – Sinclair ZX Spectrum emulator"
 <h2>BUGS</h2>
 <p> Selecting a startup filter doesn&#8217;t work properly with user interfaces other than SDL. </p>
 <p> Attempting to replay an RZX file without an embedded snapshot from the command-line doesn&#8217;t work if you do `./fuse <i>rzxfile snapshot</i>&#8216;. `./fuse <i>snapshot rzxfile</i>&#8216; does work though, so use that instead. </p>
-<p> Changing virtual consoles when using SVGAlib for joystick support causes Fuse to exit. If this is a problem, compile Fuse with the `<i>&#8211;disable-ui-joystick</i>&#8216; option. </p>
+<p> Changing virtual consoles when using SVGAlib for joystick support causes Fuse to exit. If this is a problem, compile Fuse with the `<i>--disable-ui-joystick</i>&#8216; option. </p>
 <p> The poke finder can&#8217;t search outside `normal&#8217; RAM. </p>
 <p> Using the <i>Options, Joysticks, Joystick 1&#8230;</i> or <i>Options, Joysticks, Joystick 2&#8230;</i> options under GTK+ 2.x produces a large number of GTK+ critical warnings. This is a GTK+ bug (#144427), which is fixed in GTK+ 2.4.4. </p>
 <p> The libao file output devices not work properly with the GTK+ UI. No error reporting, but the created file does not contain any sound data. If you use a `weak&#8217; machine alsa09 makes a lot of clicks and pops and will output `<i>ALSA: underrun, at least 0ms.</i>&#8216; error messages.</p>

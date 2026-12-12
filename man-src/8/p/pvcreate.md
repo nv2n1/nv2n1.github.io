@@ -24,10 +24,10 @@ description: "pvcreate – Initialize physical volume(s) for use by LVM"
  <code>pvs -o mda_size</code> <i>PV</i> </p>
 <p> The mda_size cannot be increased after pvcreate, so if larger metadata is needed, it must be set during pvcreate. Two copies of the VG metadata must always fit within the metadata area, so the maximum VG metadata size is around half the mda_size. This can be checked with:<br/>
  <code>vgs -o mda_free</code> <i>VG</i> </p>
-<p> A larger metadata area can be set with &#8211;metadatasize. The resulting mda_size may be larger than specified due to default_data_alignment placing pe_start on a MiB boundary, and the fact that the metadata area extends to the first PE. With metadata starting at 4 KiB and default_data_alignment 1 (MiB), setting &#8211;metadatasize 2048k results in pe_start of 3 MiB and mda_size of 3068 KiB. Alternatively, &#8211;metadatasize 2044k results in pe_start at 2 MiB and mda_size of 2044 KiB. </p>
+<p> A larger metadata area can be set with --metadatasize. The resulting mda_size may be larger than specified due to default_data_alignment placing pe_start on a MiB boundary, and the fact that the metadata area extends to the first PE. With metadata starting at 4 KiB and default_data_alignment 1 (MiB), setting --metadatasize 2048k results in pe_start of 3 MiB and mda_size of 3068 KiB. Alternatively, --metadatasize 2044k results in pe_start at 2 MiB and mda_size of 2044 KiB. </p>
 <p> The alignment of pe_start described above may be automatically overriden based on md device properties or device i/o properties reported in sysfs. These automatic adjustments can be enabled/disabled using lvm.conf settings md_chunk_alignment and data_alignment_offset_detection. </p>
-<p> To use a different pe_start alignment, use the &#8211;dataalignment option. The &#8211;metadatasize option would also typically be used in this case because the metadata area size also determines the location of pe_start. When using these two options together, pe_start is calculated as: metadata area start (page size), plus the specified &#8211;metadatasize, rounded up to the next multiple of &#8211;dataalignment. With metadata starting at 4 KiB, &#8211;metadatasize 2048k, and &#8211;dataalignment 128k, pe_start is 2176 KiB and mda_size is 2172 KiB. The pe_start of 2176 KiB is the nearest even multiple of 128 KiB that provides at least 2048 KiB of metadata space. Always check the resulting alignment and metadata size when using these options. </p>
-<p> To shift an aligned pe_start value, use the &#8211;dataaligmentoffset option. The pe_start alignment is calculated as described above, and then the value specified with &#8211;dataaligmentoffset is added to produce the final pe_start value.</p>
+<p> To use a different pe_start alignment, use the --dataalignment option. The --metadatasize option would also typically be used in this case because the metadata area size also determines the location of pe_start. When using these two options together, pe_start is calculated as: metadata area start (page size), plus the specified --metadatasize, rounded up to the next multiple of --dataalignment. With metadata starting at 4 KiB, --metadatasize 2048k, and --dataalignment 128k, pe_start is 2176 KiB and mda_size is 2172 KiB. The pe_start of 2176 KiB is the nearest even multiple of 128 KiB that provides at least 2048 KiB of metadata space. Always check the resulting alignment and metadata size when using these options. </p>
+<p> To shift an aligned pe_start value, use the --dataaligmentoffset option. The pe_start alignment is calculated as described above, and then the value specified with --dataaligmentoffset is added to produce the final pe_start value.</p>
 <h2>Usage</h2>
 <p><code>pvcreate</code> <i>PV</i> &#8230; </p>
 <dl>
@@ -66,13 +66,13 @@ description: "pvcreate – Initialize physical volume(s) for use by LVM"
 <h2>Options</h2>
 <dl>
 <dt> <code>--bootloaderareasize</code> <i>Size</i>[m|UNIT]</dt>
-<dd>Reserve space for the bootloader between the LVM metadata area and the first PE. The bootloader area is reserved for bootloaders to embed their own data or metadata; LVM will not use it. The bootloader area begins where the first PE would otherwise be located. The first PE is moved out by the size of the bootloader area, and then moved out further if necessary to match the data alignment. The start of the bootloader area is always aligned, see also &#8211;dataalignment and &#8211;dataalignmentoffset. The bootloader area may be larger than requested due to the alignment, but it&#8217;s never less than the requested size. To see the bootloader area start and size of an existing PV use pvs -o +pv_ba_start,pv_ba_size.</dd>
+<dd>Reserve space for the bootloader between the LVM metadata area and the first PE. The bootloader area is reserved for bootloaders to embed their own data or metadata; LVM will not use it. The bootloader area begins where the first PE would otherwise be located. The first PE is moved out by the size of the bootloader area, and then moved out further if necessary to match the data alignment. The start of the bootloader area is always aligned, see also --dataalignment and --dataalignmentoffset. The bootloader area may be larger than requested due to the alignment, but it&#8217;s never less than the requested size. To see the bootloader area start and size of an existing PV use pvs -o +pv_ba_start,pv_ba_size.</dd>
 <dt> <code>--commandprofile</code> <i>String</i></dt>
 <dd>The command profile to use for command configuration. See <code><a href="/docs/linux/man/5-lvm-conf/">lvm.conf</a></code>(5) for more information about profiles.</dd>
 <dt> <code>--config</code> <i>String</i></dt>
 <dd>Config settings for the command. These override lvm.conf settings. The String arg uses the same format as lvm.conf, or may use section/field syntax. See <code><a href="/docs/linux/man/5-lvm-conf/">lvm.conf</a></code>(5) for more information about config.</dd>
 <dt> <code>--dataalignment</code> <i>Size</i>[k|UNIT]</dt>
-<dd>Align the start of a PV data area with a multiple of this number. To see the location of the first Physical Extent (PE) of an existing PV, use pvs -o +pe_start. In addition, it may be shifted by an alignment offset, see &#8211;dataalignmentoffset. Also specify an appropriate PE size when creating a VG.</dd>
+<dd>Align the start of a PV data area with a multiple of this number. To see the location of the first Physical Extent (PE) of an existing PV, use pvs -o +pe_start. In addition, it may be shifted by an alignment offset, see --dataalignmentoffset. Also specify an appropriate PE size when creating a VG.</dd>
 <dt> <code>--dataalignmentoffset</code> <i>Size</i>[k|UNIT]</dt>
 <dd>Shift the start of the PV data area by this additional offset.</dd>
 <dt> <code>-d</code>|<code>--debug</code> &#8230;</dt>
@@ -98,23 +98,23 @@ description: "pvcreate – Initialize physical volume(s) for use by LVM"
 <dt> <code>--nolocking</code></dt>
 <dd>Disable locking.</dd>
 <dt> <code>--norestorefile</code></dt>
-<dd>In conjunction with &#8211;uuid, this allows a uuid to be specified without also requiring that a backup of the metadata be provided.</dd>
+<dd>In conjunction with --uuid, this allows a uuid to be specified without also requiring that a backup of the metadata be provided.</dd>
 <dt> <code>--profile</code> <i>String</i></dt>
-<dd>An alias for &#8211;commandprofile or &#8211;metadataprofile, depending on the command.</dd>
+<dd>An alias for --commandprofile or --metadataprofile, depending on the command.</dd>
 <dt> <code>--[pv]metadatacopies</code> <code>0</code>|<code>1</code>|<code>2</code></dt>
 <dd>The number of metadata areas to set aside on a PV for storing VG metadata. When 2, one copy of the VG metadata is stored at the front of the PV and a second copy is stored at the end. When 1, one copy of the VG metadata is stored at the front of the PV. When 0, no copies of the VG metadata are stored on the given PV. This may be useful in VGs containing many PVs (this places limitations on the ability to use vgsplit later.)</dd>
 <dt> <code>-q</code>|<code>--quiet</code> &#8230;</dt>
-<dd>Suppress output and log messages. Overrides &#8211;debug and &#8211;verbose. Repeat once to also suppress any prompts with answer &#8216;no&#8217;.</dd>
+<dd>Suppress output and log messages. Overrides --debug and --verbose. Repeat once to also suppress any prompts with answer &#8216;no&#8217;.</dd>
 <dt> <code>--reportformat</code> <code>basic</code>|<code>json</code></dt>
 <dd>Overrides current output format for reports which is defined globally by the report/output_format setting in lvm.conf. <code>basic</code> is the original format with columns and rows. If there is more than one report per command, each report is prefixed with the report name for identification. <code>json</code> produces report output in JSON format. See <code><a href="/docs/linux/man/7-lvmreport/">lvmreport</a></code>(7) for more information.</dd>
 <dt> <code>--restorefile</code> <i>String</i></dt>
-<dd>In conjunction with &#8211;uuid, this reads the file (produced by vgcfgbackup), extracts the location and size of the data on the PV, and ensures that the metadata produced by the program is consistent with the contents of the file, i.e. the physical extents will be in the same place and not be overwritten by new metadata. This provides a mechanism to upgrade the metadata format or to add/remove metadata areas. Use with care.</dd>
+<dd>In conjunction with --uuid, this reads the file (produced by vgcfgbackup), extracts the location and size of the data on the PV, and ensures that the metadata produced by the program is consistent with the contents of the file, i.e. the physical extents will be in the same place and not be overwritten by new metadata. This provides a mechanism to upgrade the metadata format or to add/remove metadata areas. Use with care.</dd>
 <dt> <code>--setphysicalvolumesize</code> <i>Size</i>[m|UNIT]</dt>
 <dd>Overrides the automatically detected size of the PV. Use with care, or prior to reducing the physical size of the device.</dd>
 <dt> <code>-t</code>|<code>--test</code></dt>
 <dd>Run in test mode. Commands will not update metadata. This is implemented by disabling all metadata writing but nevertheless returning success to the calling function. This may lead to unusual error messages in multi-stage operations if a tool relies on reading back metadata it believes has changed but hasn&#8217;t.</dd>
 <dt> <code>-u</code>|<code>--uuid</code> <i>String</i></dt>
-<dd>Specify a UUID for the device. Without this option, a random UUID is generated. This option is needed before restoring a backup of LVM metadata onto a replacement device; see <code><a href="/docs/linux/man/8-vgcfgrestore/">vgcfgrestore</a></code>(8). As such, use of &#8211;restorefile is compulsory unless the &#8211;norestorefile is used. All PVs must have unique UUIDs, and LVM will prevent certain operations if multiple devices are seen with the same UUID. See <code><a href="/docs/linux/man/8-vgimportclone/">vgimportclone</a></code>(8) for more information.</dd>
+<dd>Specify a UUID for the device. Without this option, a random UUID is generated. This option is needed before restoring a backup of LVM metadata onto a replacement device; see <code><a href="/docs/linux/man/8-vgcfgrestore/">vgcfgrestore</a></code>(8). As such, use of --restorefile is compulsory unless the --norestorefile is used. All PVs must have unique UUIDs, and LVM will prevent certain operations if multiple devices are seen with the same UUID. See <code><a href="/docs/linux/man/8-vgimportclone/">vgimportclone</a></code>(8) for more information.</dd>
 <dt> <code>-v</code>|<code>--verbose</code> &#8230;</dt>
 <dd>Set verbose level. Repeat from 1 to 4 times to increase the detail of messages sent to stdout and stderr.</dd>
 <dt> <code>--version</code></dt>
@@ -122,7 +122,7 @@ description: "pvcreate – Initialize physical volume(s) for use by LVM"
 <dt> <code>-y</code>|<code>--yes</code></dt>
 <dd>Do not prompt for confirmation interactively but always assume the answer yes. Use with extreme caution. (For automatic no, see -qq.)</dd>
 <dt> <code>-Z</code>|<code>--zero</code> <code>y</code>|<code>n</code></dt>
-<dd>Controls if the first 4 sectors (2048 bytes) of the device are wiped. The default is to wipe these sectors unless either or both of &#8211;restorefile or &#8211;uuid are specified.</dd></dl>
+<dd>Controls if the first 4 sectors (2048 bytes) of the device are wiped. The default is to wipe these sectors unless either or both of --restorefile or --uuid are specified.</dd></dl>
 <h2>Variables</h2>
 <dl>
 <dt> <i>PV</i></dt>
@@ -130,7 +130,7 @@ description: "pvcreate – Initialize physical volume(s) for use by LVM"
 <dt> <i>String</i></dt>
 <dd>See the option description for information about the string content.</dd>
 <dt> <i>Size</i>[UNIT]</dt>
-<dd>Size is an input number that accepts an optional unit. Input units are always treated as base two values, regardless of capitalization, e.g. &#8216;k&#8217; and &#8216;K&#8217; both refer to 1024. The default input unit is specified by letter, followed by |UNIT. UNIT represents other possible input units: <code>bBsSkKmMgGtTpPeE</code>. b|B is bytes, s|S is sectors of 512 bytes, k|K is kilobytes, m|M is megabytes, g|G is gigabytes, t|T is terabytes, p|P is petabytes, e|E is exabytes. (This should not be confused with the output control &#8211;units, where capital letters mean multiple of 1000.)</dd></dl>
+<dd>Size is an input number that accepts an optional unit. Input units are always treated as base two values, regardless of capitalization, e.g. &#8216;k&#8217; and &#8216;K&#8217; both refer to 1024. The default input unit is specified by letter, followed by |UNIT. UNIT represents other possible input units: <code>bBsSkKmMgGtTpPeE</code>. b|B is bytes, s|S is sectors of 512 bytes, k|K is kilobytes, m|M is megabytes, g|G is gigabytes, t|T is terabytes, p|P is petabytes, e|E is exabytes. (This should not be confused with the output control --units, where capital letters mean multiple of 1000.)</dd></dl>
 <h2>Environment Variables</h2>
 <p>See <code><a href="/docs/linux/man/8-lvm/">lvm</a></code>(8) for information about environment variables used by lvm. For example, LVM_VG_NAME can generally be substituted for a required VG parameter.</p>
 <h2>Examples</h2>

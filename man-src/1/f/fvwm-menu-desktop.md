@@ -23,7 +23,7 @@ description: "fvwm-menu-desktop – Reads XDG menu files and creates Fvwm menus"
 <dt><code>--install-prefix</code> <i>DIR</i></dt>
 <dd> Optional parameter to override the standard locations for XDG menu definitions. The standard locations are /etc/xdg/menus (and $HOME/.config/menus if it exists). </dd>
 <dt><code>--desktop</code> <i>NAME</i></dt>
-<dd> Optional parameter to override the <i>NAME</i> of the main desktop environment installed on the system. If a system offers multiple desktop environments $XDG_MENU_PREFIX is typically set and is ignored if &#8211;desktop is denoted. Possible names are: <i>gnome</i>, <i>kde</i>, <i>xfce</i>, <i>lxde</i>, <i>debian</i>, etc. </dd>
+<dd> Optional parameter to override the <i>NAME</i> of the main desktop environment installed on the system. If a system offers multiple desktop environments $XDG_MENU_PREFIX is typically set and is ignored if --desktop is denoted. Possible names are: <i>gnome</i>, <i>kde</i>, <i>xfce</i>, <i>lxde</i>, <i>debian</i>, etc. </dd>
 <dt><code>--menu-type</code> <i>NAME</i></dt>
 <dd> Defines which type of menus should be found. Possible <i>NAME</i> types could be: <i>applications</i>, <i>settings</i>, <i>preferences</i>, etc. </dd>
 <p> Note that if the specified menu type doesn&#8217;t exist the generated menu is empty! </p>
@@ -48,9 +48,9 @@ description: "fvwm-menu-desktop – Reads XDG menu files and creates Fvwm menus"
 <dd>
 <p> By default, fvwm-menu-desktop builds menus without mini-icons. To enable mini-icons use: </p>
 </dd><dt><code>--enable-mini-icons</code></dt>
-<dd> This option enables mini-icons in the menus. If set, 24&#215;24 mini-icons are used. If the specified icon isn&#8217;t that size it will be converted if <code>ImageMagick</code> is installed and saved in $HOME/.fvwm/icons or to the directory specified with &#8211;mini-icon-dir option. Otherwise no icon appears in the menu for that entry. With most distributions, all the menu entries will have mini-icons appropriate to the application. </dd>
+<dd> This option enables mini-icons in the menus. If set, 24&#215;24 mini-icons are used. If the specified icon isn&#8217;t that size it will be converted if <code>ImageMagick</code> is installed and saved in $HOME/.fvwm/icons or to the directory specified with --mini-icon-dir option. Otherwise no icon appears in the menu for that entry. With most distributions, all the menu entries will have mini-icons appropriate to the application. </dd>
 <dt><code>--size</code>|<code>-s</code> <i>NUM</i></dt>
-<dd> If &#8211;enable-mini-icons is used the <i>size</i> of the icons can changed with this parameter. Default is 24. </dd>
+<dd> If --enable-mini-icons is used the <i>size</i> of the icons can changed with this parameter. Default is 24. </dd>
 <dt><code>--mini-icon-dir</code> <i>DIR</i></dt>
 <dd> When the right size mini-icon isn&#8217;t available, fvwm-menu-desktop creates icons with the right size in $HOME/.fvwm/icons. If you don&#8217;t want to use the default directory, $HOME/.fvwm/icons, use this option to specify a different folder. </dd>
 </dl>
@@ -86,15 +86,15 @@ AddToMenu MenuRoot &quot;Root Menu&quot; Title
 <p> To generate single menus like <i>preferences</i>: </p>
 <dl>
 <dd>
-<p>fvwm &#8211; menu &#8211; desktop&#8211; desktop kde&#8211; menu &#8211; type preferences&#8211; title FvwmPref&#8211; enable &#8211; mini &#8211; icons &#8211; size 16 &#8211;with &#8211; titles</p>
+<p>fvwm &#8211; menu &#8211; desktop&#8211; desktop kde&#8211; menu &#8211; type preferences&#8211; title FvwmPref&#8211; enable &#8211; mini &#8211; icons &#8211; size 16 --with &#8211; titles</p>
 </dd></dl>
 <p> This generates a single KDE Preferences menu with top title &quot;FvwmPref&quot;, mini icons with a size of 16&#215;16 pixels and titles for each sub menu. But only if a menu with the name <i>preferences</i> exists in the users or system wide Xdg directories. Else it&#8217;s empty! </p>
 <p> To add the generated menu to the &quot;Utilities&quot; menu for example put the following to your fvwm config file (~/.fvwm/config or ~/.fvwm/.fvwm2rc): </p>
 <dl>
 <dd>
 <p>AddToMenu Utilities &#8220;Preferences Menu&#8221; Popup FvwmPref<br/>
-    PipeRead &#8216;fvwm-menu-desktop &#8211;desktop kde &#8211;menu-type preferences \<br/>
-                            &#8211;title FvwmPref [other options]&#8217;</p>
+    PipeRead &#8216;fvwm-menu-desktop --desktop kde --menu-type preferences \<br/>
+                            --title FvwmPref [other options]&#8217;</p>
 </dd></dl>
 <p> If you think that <code>fvwm-menu-desktop</code> slows down your menu startup too much do not use <code>PipeRead</code>. Instead run <code>fvwm-menu-desktop</code> and redirect the menu to a file and read that file in your .fvwm2rc file. </p>
 <dl>
@@ -107,7 +107,7 @@ AddToMenu MenuRoot &quot;Root Menu&quot; Title
 <dl>
 <dd>
 <p>AddToMenu MenuRoot &#8220;Root Menu&#8221; Title + FuncXdgMenusInRoot&#8230; DestroyFunc FuncXdgMenusInRoot AddToFunc FuncXdgMenusInRoot + I Test(f $[FVWM_USERDIR] /.menu) Read $[FVWM_USERDIR] /.menu<br/>
-    + I TestRC(!Match) PipeRead &#8216;fvwm-menu-desktop &#8211;insert-in-menu MenuRoot \<br/>
+    + I TestRC(!Match) PipeRead &#8216;fvwm-menu-desktop --insert-in-menu MenuRoot \<br/>
                               &gt; $[FVWM_USERDIR]/.menu \<br/>
                               &amp;&amp; echo &#8220;Read $[FVWM_USERDIR]/.menu&#8221;&#8216;</p>
 </dd></dl>

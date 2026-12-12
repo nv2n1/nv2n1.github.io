@@ -9,12 +9,12 @@ description: "vpcd – virtual power control daemon"
 
 <p>vpcd &#8211; virtual power control daemon</p>
 <h2>Synopsis</h2>
-<p><code>vpcd</code> <i>[&#8211;port PORT]</i> </p>
+<p><code>vpcd</code> <i>[--port PORT]</i> </p>
 <h2>Description</h2>
 <p><code>vpcd</code> is a test program for PowerMan which emulates a remote power control device. It can be run interactively by the powerman daemon, or it can listen on a port of your choosing.</p>
 <h2>Options</h2>
 <dl>
-<dt><i>-p, &#8211;port PORT</i></dt>
+<dt><i>-p, --port PORT</i></dt>
 <dd>Instructs <code>vpcd</code> to listen for connections on the specified port instead of using stdin/stdout. Only one connection will be accepted.</dd></dl>
 <h2>Interactive Commands</h2>
 <p>The following commands are available at the vpcd&gt; prompt:</p>

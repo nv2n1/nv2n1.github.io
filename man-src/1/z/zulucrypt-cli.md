@@ -15,7 +15,7 @@ description: "zuluCrypt-cli – command line interface frontend to cryptsetup an
  * = default option<br/>
  | = alternatives for the same option<br/>
  {} = not allowed option<br/>
- zuluCrypt-cli &#8211;test<br/>
+ zuluCrypt-cli --test<br/>
  zuluCrypt-cli -E &lt;d&gt; &lt;e&gt; &lt;p|f|h&gt;<br/>
  zuluCrypt-cli -D &lt;d&gt; &lt;e&gt; &lt;p|f|h&gt;<br/>
  zuluCrypt-cli -o &lt;d&gt; &lt;m&gt; [e] &lt;p|f|h&gt;<br/>

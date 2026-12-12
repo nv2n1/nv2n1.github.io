@@ -98,7 +98,7 @@ phpreflect diagnose:run [-vv|-vvv]
 <p> Usage: </p>
 <dl>
 <dd>
-phpreflect diagram : class[&#8211;alias][&#8211;engine[= &#8220;&#8230;&#8221;]] argument source
+phpreflect diagram : class[--alias][--engine[= &#8220;&#8230;&#8221;]] argument source
 </dd></dl>
 <p> Where: </p>
 <p> <code>argument</code></p>
@@ -118,7 +118,7 @@ phpreflect diagram : class[&#8211;alias][&#8211;engine[= &#8220;&#8230;&#8221;]]
 <p> Usage: </p>
 <dl>
 <dd>
-phpreflect diagram : package[&#8211;alias][&#8211;engine[= &#8220;&#8230;&#8221;]] argument source
+phpreflect diagram : package[--alias][--engine[= &#8220;&#8230;&#8221;]] argument source
 </dd></dl>
 <p> Where: </p>
 <p> <code>argument</code></p>
@@ -140,7 +140,7 @@ phpreflect diagram : package[&#8211;alias][&#8211;engine[= &#8220;&#8230;&#8221;
 <p> Usage: </p>
 <dl>
 <dd>
-phpreflect reflection : class[&#8211;alias][&#8211;format = &#8220;&#8230;&#8221;] argument source
+phpreflect reflection : class[--alias][--format = &#8220;&#8230;&#8221;] argument source
 </dd></dl>
 <p> Where: </p>
 <p> <code>argument</code></p>

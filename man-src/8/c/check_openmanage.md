@@ -378,7 +378,7 @@ description: "check_openmanage – Nagios plugin for checking the hardware statu
 <h2>Check Control</h2>
 <p><code>--no-storage</code></p>
 <dl>
-<dd>Turn off storage checking. This is an alias for &#8220;&#8211;check storage=0&#8221;.</dd></dl>
+<dd>Turn off storage checking. This is an alias for &#8220;--check storage=0&#8221;.</dd></dl>
 <p> <code>--only</code> <i>keyword</i></p>
 <dl>
 <dd>Makes check_openmanage check and/or report on a single class of components or warning level. This option can be specifed once and expects an argument. The different arguments and the corresponding behaviour are described below. </dd>

@@ -15,7 +15,7 @@ description: "opacapture"
 <p> opacapture [-d <i>detail</i>] <i>output_tgz_file</i></p>
 <h2>Options</h2>
 <dl>
-<dt>&#8211;help</dt>
+<dt>--help</dt>
 <dd> Shows full help text. </dd>
 <dt>-d <i>detail</i></dt>
 <dd> Captures level of detail:</dd>

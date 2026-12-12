@@ -14,38 +14,38 @@ description: "sensord – Sensor information logging daemon."
 <p><code>Sensord</code> is a daemon that can be used to periodically log sensor readings from hardware health-monitoring chips to <code><a href="/docs/linux/man/3-syslog/">syslog</a></code>(3) or a round-robin database (RRD) and to alert when a sensor alarm is signalled; for example, if a fan fails, a temperature limit is exceeded, etc. </p>
 <h2>Options</h2>
 <dl>
-<dt>-i, &#8211;interval time</dt>
+<dt>-i, --interval time</dt>
 <dd>Specify the interval between scanning for sensor alarms; the default is to scan every minute. </dd>
 <p> The time should be specified as a raw integer (seconds) or with a suffix `s&#8217; for seconds, `m&#8217; for minutes or `h&#8217; for hours; for example, the default interval is `60&#8242; or `1m&#8217;. </p>
 <p> Specify an interval of zero to suppress scanning explicitly for alarms.</p>
-<dt>-l, &#8211;log-interval time</dt>
+<dt>-l, --log-interval time</dt>
 <dd>Specify the interval between logging all sensor readings; the default is to log all readings every half hour. </dd>
 <p> The time is specified as before; e.g., `30m&#8217;. </p>
 <p> Specify an interval of zero to suppress logging of regular sensor readings.</p>
-<dt>-t, &#8211;rrd-interval time</dt>
+<dt>-t, --rrd-interval time</dt>
 <dd>Specify the interval between logging all sensor readings to a round-robin database; the default is to log all readings every five minutes <code>if</code> a round-robin database is configured. </dd>
 <p> The time is specified as before; e.g., `5m&#8217;.</p>
-<dt>-T, &#8211;rrd-no-average</dt>
+<dt>-T, --rrd-no-average</dt>
 <dd>Specify that the round-robin database should not be averaged. </dd>
-<dt>-r, &#8211;rrd-file file</dt>
+<dt>-r, --rrd-file file</dt>
 <dd>Specify a round-robin database into which to log all sensor readings; e.g., `/var/log/sensord.rrd&#8217;. This database will be created if it does not exist. By default, no round-robin database is used. </dd>
 <p> See the section <code>ROUND ROBIN DATABASES</code> below for more details.</p>
-<dt>-c, &#8211;config-file file</dt>
+<dt>-c, --config-file file</dt>
 <dd>Specify a <code><a href="/docs/linux/man/3-libsensors/">libsensors</a></code>(3) configuration file. If no file is specified, the libsensors default configuration file is used. </dd>
-<dt>-p, &#8211;pid-file file</dt>
+<dt>-p, --pid-file file</dt>
 <dd>Specify what PID file to write; the default is to write the file `/var/run/sensord.pid&#8217;. You should always specify an absolute path here. The file is removed when the daemon exits.</dd>
-<dt>-f, &#8211;syslog-facility facility</dt>
+<dt>-f, --syslog-facility facility</dt>
 <dd>Specify the <code><a href="/docs/linux/man/3-syslog/">syslog</a></code>(3) facility to use when logging sensor readings and alarms; the default is to use <i>daemon</i>. </dd>
 <p> Other possible facilities include <i>local0</i> through <i>local7</i>, and <i>user</i>.</p>
-<dt>-g, &#8211;rrd-cgi directory</dt>
+<dt>-g, --rrd-cgi directory</dt>
 <dd>Prints out a sample <code><a href="/docs/linux/man/1-rrdcgi/">rrdcgi</a></code>(1) CGI script that can be used to display graphs of recent sensor information in a Web page, and exits. You must specify the world-writable, Web-accessible directory where the graphs should be stored; the CGI script assumes that this will be accessed under the `/sensord/&#8217; directory on the Webserver. See the section <code>ROUND ROBIN DATABASES</code> below for more details.</dd>
-<dt>-a, &#8211;load-average</dt>
+<dt>-a, --load-average</dt>
 <dd>Include the load average in the RRD database. You should also specify this flag when you create the CGI script.</dd>
-<dt>-d, &#8211;debug</dt>
+<dt>-d, --debug</dt>
 <dd>Prints a small amount of additional debugging information.</dd>
-<dt>-h, &#8211;help</dt>
+<dt>-h, --help</dt>
 <dd>Prints a help message and exits.</dd>
-<dt>-v, &#8211;version</dt>
+<dt>-v, --version</dt>
 <dd>Displays the program version and exits.</dd></dl>
 <h2>Chips</h2>
 <p>To restrict the devices that are scanned by this daemon, you may optionally specify a list of chip names. By default, all available chips are scanned. </p>

@@ -9,7 +9,7 @@ description: "bundle-clean – Cleans up unused gems in your bundler directory"
 
 <p><code>bundle-clean</code> &#8211; Cleans up unused gems in your bundler directory </p>
 <h2>Synopsis</h2>
-<p><code>bundle clean</code> [&#8211;dry-run] [&#8211;force]</p>
+<p><code>bundle clean</code> [--dry-run] [--force]</p>
 <h2>Description</h2>
 <p>This command will remove all unused gems in your bundler directory. This is useful when you have made many changes to your gem dependencies.</p>
 <h2>Options</h2>

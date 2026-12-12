@@ -11,8 +11,8 @@ description: "gdbserver – Remote Server for the GNU Debugger"
 <p> gdbserver &#8211; Remote Server for the GNU Debugger </p>
 <h2>SYNOPSIS</h2>
 <p> gdbserver <i>comm</i> <i>prog</i> [<i>args</i>&#8230;] </p>
-<p> gdbserver &#8211;attach <i>comm</i> <i>pid</i> </p>
-<p> gdbserver &#8211;multi <i>comm</i></p>
+<p> gdbserver --attach <i>comm</i> <i>pid</i> </p>
+<p> gdbserver --multi <i>comm</i></p>
 <h2>DESCRIPTION</h2>
 <p> <code>gdbserver</code> is a program that allows you to run GDB on a different machine than the one which is running the program being debugged. </p>
 <p> Usage (server (target) side): </p>

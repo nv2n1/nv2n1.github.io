@@ -371,7 +371,7 @@ description: "ragel – compile regular languages into executable state machines
 <h2>STATEMENTS AVAILABLE IN CODE BLOCKS</h2>
 <dl>
 <dt><i>fhold;</i></dt>
-<dd> Do not advance over the current character. Equivalent to &#8211;p;.</dd>
+<dd> Do not advance over the current character. Equivalent to --p;.</dd>
 <dt><i>fexec &lt;expr&gt;;</i></dt>
 <dd> Sets the current character to something else. Equivalent to p = (&lt;expr&gt;)-1;</dd>
 <dt><i>fgoto &lt;label&gt;;</i></dt>

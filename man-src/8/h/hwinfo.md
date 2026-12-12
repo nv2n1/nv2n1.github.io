@@ -13,7 +13,7 @@ description: "hwinfo – probe for hardware"
 <h2>Description</h2>
 <p><code>hwinfo</code> is used to probe for the hardware present in the system. It can be used to generate a system overview log which can be later used for support.</p>
 <h2>Options</h2>
-<p>Note that running <code>hwinfo</code> without any options is roughly equivalent to &#8216;hwinfo &#8211;all &#8211;log=-&#8216;.</p>
+<p>Note that running <code>hwinfo</code> without any options is roughly equivalent to &#8216;hwinfo --all --log=-&#8216;.</p>
 <dl>
 <dt><code>--&lt;</code>HARDWARE_ITEM<code>&gt;</code></dt>
 <dd>This option can be given more than once. Probe for a particular <i>HARDWARE_ITEM</i>. Available hardware items are: </dd>
@@ -29,11 +29,11 @@ description: "hwinfo – probe for hardware"
 <dt><code>--show-config </code><i>UDI</i></dt>
 <dd>Show saved config data for a particular device.</dd>
 <dt><code>--map</code></dt>
-<dd>If disk names have changed (e.g. after a kernel update) this prints a list of disk name mappings. Note that you must have used &#8211;save-config at some point before for this can work.</dd>
+<dd>If disk names have changed (e.g. after a kernel update) this prints a list of disk name mappings. Note that you must have used --save-config at some point before for this can work.</dd>
 <dt><code>--debug </code><i>N</i></dt>
 <dd>Set debug level to <i>N</i>. The debug info is shown only in the log file. If you specify a log file, the debug level is implicitly set to a reasonable value.</dd>
 <dt><code>--verbose</code></dt>
-<dd>Increase verbosity. Only together with &#8211;map.</dd>
+<dd>Increase verbosity. Only together with --map.</dd>
 <dt><code>--log </code><i>FILE</i></dt>
 <dd>Write log info to <i>FILE</i>.</dd>
 <dt><code>--dump-db </code><i>N</i></dt>
@@ -43,28 +43,28 @@ description: "hwinfo – probe for hardware"
 <dt><code>--help</code></dt>
 <dd>Print usage.</dd></dl>
 <h2>Environment</h2>
-<p><code>hwprobe</code> can hold a comma-separated list of probing flags preceded by &#8216;+&#8217; or &#8216;-&#8216; to be turned on or off. To get a complete list of supported flags, run &#8216;hwinfo -all&#8217; (note: not &#8216;&#8211;all&#8217;) and look at the top of the output. </p>
+<p><code>hwprobe</code> can hold a comma-separated list of probing flags preceded by &#8216;+&#8217; or &#8216;-&#8216; to be turned on or off. To get a complete list of supported flags, run &#8216;hwinfo -all&#8217; (note: not &#8216;--all&#8217;) and look at the top of the output. </p>
 <p> hwinfo also looks at /proc/cmdline for a <code>hwprobe</code> option.</p>
 <h2>Examples</h2>
 <dl>
 <dt>&#8211; show all disks</dt>
-<dd>hwinfo &#8211;disk</dd>
+<dd>hwinfo --disk</dd>
 <dt>&#8211; just an overview</dt>
-<dd>hwinfo &#8211;short &#8211;block</dd>
+<dd>hwinfo --short --block</dd>
 <dt>&#8211; show a particular disk</dt>
-<dd>hwinfo &#8211;disk &#8211;only /dev/sdb</dd>
+<dd>hwinfo --disk --only /dev/sdb</dd>
 <dt>&#8211; save disk config state</dt>
-<dd>hwinfo &#8211;disk &#8211;save-config=all</dd>
+<dd>hwinfo --disk --save-config=all</dd>
 <dt>&#8211; try 4 graphics card ports for monitor data (default: 3)</dt>
-<dd>hwprobe=bios.ddc.ports=4 hwinfo &#8211;monitor</dd>
+<dd>hwprobe=bios.ddc.ports=4 hwinfo --monitor</dd>
 <dt>&#8211; monitor detection runs the Video BIOS to get the monitor data; dump a complete BIOS code execution trace to the log</dt>
-<dd>hwprobe=bios.ddc.ports=1,x86emu=trace:dump:trace.only=0:dump.only=0 hwinfo &#8211;monitor &#8211;log=foo</dd></dl>
+<dd>hwprobe=bios.ddc.ports=1,x86emu=trace:dump:trace.only=0:dump.only=0 hwinfo --monitor --log=foo</dd></dl>
 <h2>Files</h2>
 <dl>
 <dt><code>/var/lib/hardware/hd.ids</code></dt>
-<dd>External hardware data base (in readable text form). Try the &#8211;dump-db option to see the format.</dd>
+<dd>External hardware data base (in readable text form). Try the --dump-db option to see the format.</dd>
 <dt><code>/var/lib/hardware/udi</code></dt>
-<dd>Directory where persistent config data are stored (see &#8211;save-config option).</dd></dl>
+<dd>Directory where persistent config data are stored (see --save-config option).</dd></dl>
 <h2>Bugs</h2>
 <p>Not all hardware can be detected.</p>
 <h2>See Also</h2>

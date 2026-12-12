@@ -10,7 +10,7 @@ description: "mergerepo – Merge multiple repositories together"
 
 <p> mergerepo &#8211; Merge multiple repositories together</p>
 <h2>SYNOPSIS</h2>
-<p> <code>mergerepo</code> &#8211;repo repo1 &#8211;repo repo2 </p>
+<p> <code>mergerepo</code> --repo repo1 --repo repo2 </p>
 <h2>DESCRIPTION</h2>
 <p> <code>mergerepo</code> is a program that allows you merge multiple repositories into a single repository while referring to the remote location for all packages. </p>
 <h2>OPTIONS</h2>
@@ -29,7 +29,7 @@ description: "mergerepo – Merge multiple repositories together"
 <dd> Do not merge/include updateinfo metadata in the repository. </dd>
 </dl>
 <h2>EXAMPLES</h2>
-<p> $ <code>mergerepo</code> &#8211;repo=<a rel="nofollow" href="http://myurl.org/repo1">http://myurl.org/repo1</a> &#8211;repo=<a href="http://myurl.org/repo2">http://myurl.org/repo2</a> -d -o /tmp/mymergedrepo </p>
+<p> $ <code>mergerepo</code> --repo=<a rel="nofollow" href="http://myurl.org/repo1">http://myurl.org/repo1</a> --repo=<a href="http://myurl.org/repo2">http://myurl.org/repo2</a> -d -o /tmp/mymergedrepo </p>
 <h2>SEE ALSO</h2>
 <p> <i>createrepo (8)</i> </p>
 <h2>AUTHORS</h2>

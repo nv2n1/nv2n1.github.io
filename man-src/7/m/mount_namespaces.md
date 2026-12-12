@@ -77,7 +77,7 @@ description: "mount_namespaces – overview of Linux mount namespaces"
 <p> sh1# <code>cat /proc/self/mountinfo | awk &#8216;$1 == 61&#8217; | sed &#8216;s/ -- .*//&#8217;</code> 61 0 8:2 / / rw,relatime </p>
 <p> On a second terminal, we create a new mount namespace where we run a second shell and inspect the mounts: </p>
 <p> $ <code>PS1=&#8217;sh2# &#8216; sudo unshare -m --propagation unchanged sh</code> sh2# <code>cat /proc/self/mountinfo | grep &#8216;/mnt&#8217; | sed &#8216;s/ -- .*//&#8217;</code> 222 145 8:17 / /mntS rw,relatime shared:1 225 145 8:15 / /mntP rw,relatime </p>
-<p> The new mount namespace received a copy of the initial mount namespace&#8217;s mount points. These new mount points maintain the same propagation types, but have unique mount IDs. (The <i>&#8211;propagation unchanged</i> option prevents <code><a href="/docs/linux/man/1-unshare/">unshare</a></code>(1) from marking all mounts as private when creating a new mount namespace, which it does by default.) </p>
+<p> The new mount namespace received a copy of the initial mount namespace&#8217;s mount points. These new mount points maintain the same propagation types, but have unique mount IDs. (The <i>--propagation unchanged</i> option prevents <code><a href="/docs/linux/man/1-unshare/">unshare</a></code>(1) from marking all mounts as private when creating a new mount namespace, which it does by default.) </p>
 <p> In the second terminal, we then create submounts under each of <i>/mntS</i> and <i>/mntP</i> and inspect the set-up: </p>
 <p> sh2# <code>mkdir /mntS/a</code> sh2# <code>mount /dev/sdb6 /mntS/a</code> sh2# <code>mkdir /mntP/b</code> sh2# <code>mount /dev/sdb7 /mntP/b</code> sh2# <code>cat /proc/self/mountinfo | grep &#8216;/mnt&#8217; | sed &#8216;s/ -- .*//&#8217;</code> 222 145 8:17 / /mntS rw,relatime shared:1 225 145 8:15 / /mntP rw,relatime 178 222 8:22 / /mntS/a rw,relatime shared:2 230 225 8:23 / /mntP/b rw,relatime </p>
 <p> From the above, it can be seen that <i>/mntS/a</i> was created as shared (inheriting this setting from its parent mount) and <i>/mntP/b</i> was created as a private mount. </p>
@@ -124,7 +124,7 @@ description: "mount_namespaces – overview of Linux mount namespaces"
 <p> Upon examining the list of mount points, we see there has been no explosion of mount points, because the unbindable mounts were not replicated under each user&#8217;s directory: </p>
 <p> # <code>mount | awk &#8216;{print $1, $2, $3}&#8217;</code> /dev/sda1 on / /dev/sdb6 on /mntX /dev/sdb7 on /mntY /dev/sda1 on /home/cecilia /dev/sdb6 on /home/cecilia/mntX /dev/sdb7 on /home/cecilia/mntY /dev/sda1 on /home/henry /dev/sdb6 on /home/henry/mntX /dev/sdb7 on /home/henry/mntY /dev/sda1 on /home/otto /dev/sdb6 on /home/otto/mntX /dev/sdb7 on /home/otto/mntY</p>
 <h3>Propagation type transitions</h3>
-<p>The following table shows the effect that applying a new propagation type (i.e., <i>mount &#8211;make-xxxx)</i> has on the existing propagation type of a mount point. The rows correspond to existing propagation types, and the columns are the new propagation settings. For reasons of space, &quot;private&quot; is abbreviated as &quot;priv&quot; and &quot;unbindable&quot; as &quot;unbind&quot;. </p>
+<p>The following table shows the effect that applying a new propagation type (i.e., <i>mount --make-xxxx)</i> has on the existing propagation type of a mount point. The rows correspond to existing propagation types, and the columns are the new propagation settings. For reasons of space, &quot;private&quot; is abbreviated as &quot;priv&quot; and &quot;unbindable&quot; as &quot;unbind&quot;. </p>
 <table>
 <tr VALIGN=top>
 <td><code>&nbsp;&nbsp;</code></td>
@@ -198,7 +198,7 @@ description: "mount_namespaces – overview of Linux mount namespaces"
 <dd>Slaving a nonshared mount has no effect on the mount.</dd></dl>
 <h3>Bind (MS_BIND) semantics</h3>
 <p>Suppose that the following command is performed: </p>
-<p> mount &#8211;bind A/a B/b </p>
+<p> mount --bind A/a B/b </p>
 <p> Here, <i>A</i> is the source mount point, <i>B</i> is the destination mount point, <i>a</i> is a subdirectory path under the mount point <i>A</i>, and <i>b</i> is a subdirectory path under the mount point <i>B</i>. The propagation type of the resulting mount, <i>B/b</i>, depends on the propagation types of the mount points <i>A</i> and <i>B</i>, and is summarized in the following table. </p>
 <table>
 <tr VALIGN=top>
@@ -251,7 +251,7 @@ description: "mount_namespaces – overview of Linux mount namespaces"
 <p> For further details, see <i>Documentation/filesystems/sharedsubtree.txt</i> in the kernel source tree.</p>
 <h3>Move (MS_MOVE) semantics</h3>
 <p>Suppose that the following command is performed: </p>
-<p> mount &#8211;move A B/b </p>
+<p> mount --move A B/b </p>
 <p> Here, <i>A</i> is the source mount point, <i>B</i> is the destination mount point, and <i>b</i> is a subdirectory path under the mount point <i>B</i>. The propagation type of the resulting mount, <i>B/b</i>, depends on the propagation types of the mount points <i>A</i> and <i>B</i>, and is summarized in the following table. </p>
 <table>
 <tr VALIGN=top>
@@ -337,8 +337,8 @@ description: "mount_namespaces – overview of Linux mount namespaces"
 <p>The propagation type assigned to a new mount point depends on the propagation type of the parent mount. If the mount point has a parent (i.e., it is a non-root mount point) and the propagation type of the parent is <code>MS_SHARED</code>, then the propagation type of the new mount is also <code>MS_SHARED</code>. Otherwise, the propagation type of the new mount is <code>MS_PRIVATE</code>. </p>
 <p> Notwithstanding the fact that the default propagation type for new mount points is in many cases <code>MS_PRIVATE</code>, <code>MS_SHARED</code> is typically more useful. For this reason, <code><a href="/docs/linux/man/1-systemd/">systemd</a></code>(1) automatically remounts all mount points as <code>MS_SHARED</code> on system startup. Thus, on most modern systems, the default propagation type is in practice <code>MS_SHARED</code>. </p>
 <p> Since, when one uses <code><a href="/docs/linux/man/1-unshare/">unshare</a></code>(1) to create a mount namespace, the goal is commonly to provide full isolation of the mount points in the new namespace, <code><a href="/docs/linux/man/1-unshare/">unshare</a></code>(1) (since <i>util-linux</i> version 2.27) in turn reverses the step performed by <code><a href="/docs/linux/man/1-systemd/">systemd</a></code>(1), by making all mount points private in the new namespace. That is, <code><a href="/docs/linux/man/1-unshare/">unshare</a></code>(1) performs the equivalent of the following in the new mount namespace: </p>
-<p> mount &#8211;make-rprivate / </p>
-<p> To prevent this, one can use the <i>&#8211;propagation unchanged</i> option to <code><a href="/docs/linux/man/1-unshare/">unshare</a></code>(1). </p>
+<p> mount --make-rprivate / </p>
+<p> To prevent this, one can use the <i>--propagation unchanged</i> option to <code><a href="/docs/linux/man/1-unshare/">unshare</a></code>(1). </p>
 <p> An application that creates a new mount namespace directly using <code><a href="/docs/linux/man/2-clone/">clone</a></code>(2) or <code><a href="/docs/linux/man/2-unshare/">unshare</a></code>(2) may desire to prevent propagation of mount events to other mount namespaces (as is done by <code><a href="/docs/linux/man/1-unshare/">unshare</a></code>(1)). This can be done by changing the propagation type of mount points in the new namespace to either <code>MS_SLAVE</code> or <code>MS_PRIVATE</code>. using a call such as the following: </p>
 <p> mount(NULL, &quot;/&quot;, MS_SLAVE | MS_REC, NULL); </p>
 <p> For a discussion of propagation types when moving mounts (<code>MS_MOVE</code>) and creating bind mounts (<code>MS_BIND</code>), see <i>Documentation/filesystems/sharedsubtree.txt</i>.</p>

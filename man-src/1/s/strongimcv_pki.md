@@ -43,24 +43,24 @@ description: "pki – Simple public key infrastructure (PKI) management tool"
 <h2>EXAMPLES</h2>
 <h3>Generating a CA Certificate</h3>
 <p> The first step is to generate a private key using the <code>--gen</code> command. By default this generates a 2048-bit RSA key. </p>
-<p>&nbsp;&nbsp;pki &#8211;gen&nbsp;&gt;&nbsp;ca_key.der </p>
+<p>&nbsp;&nbsp;pki --gen&nbsp;&gt;&nbsp;ca_key.der </p>
 <p> This key is used to create the self-signed CA certificate, using the <code>--self</code> command. The distinguished name should be adjusted to your needs. </p>
-<p>&nbsp;&nbsp;pki &#8211;self &#8211;ca &#8211;in ca_key.der&nbsp;\<br/>
-&#8211;dn&nbsp;&quot;C=CH, O=strongSwan, CN=strongSwan CA&quot;&nbsp;&gt;&nbsp;ca_cert.der </p>
+<p>&nbsp;&nbsp;pki --self --ca --in ca_key.der&nbsp;\<br/>
+--dn&nbsp;&quot;C=CH, O=strongSwan, CN=strongSwan CA&quot;&nbsp;&gt;&nbsp;ca_cert.der </p>
 <h3>Generating End-Entity Certificates</h3>
 <p> With the root CA certificate and key at hand end-entity certificates for clients and servers can be issued. Similarly intermediate CA certificates can be issued, which in turn can issue other certificates. To generate a certificate for a server, we start by generating a private key. </p>
-<p>&nbsp;&nbsp;pki &#8211;gen&nbsp;&gt;&nbsp;server_key.der </p>
+<p>&nbsp;&nbsp;pki --gen&nbsp;&gt;&nbsp;server_key.der </p>
 <p> The public key will be included in the certificate so lets extract that from the private key. </p>
-<p>&nbsp;&nbsp;pki &#8211;pub &#8211;in server_key.der&nbsp;&gt;&nbsp;server_pub.der </p>
+<p>&nbsp;&nbsp;pki --pub --in server_key.der&nbsp;&gt;&nbsp;server_pub.der </p>
 <p> The following command will use the CA certificate and private key to issue the certificate for this server. Adjust the distinguished name, subjectAltName(s) and flags as needed (check <code>pki&nbsp;--issue</code>(8) for more options). </p>
-<p>&nbsp;&nbsp;pki &#8211;issue &#8211;in server_pub.der &#8211;cacert ca_cert.der&nbsp;\<br/>
-&#8211;cakey ca_key.der &#8211;dn&nbsp;&quot;C=CH, O=strongSwan, CN=VPN Server&quot;&nbsp;\<br/>
-&#8211;san vpn.strongswan.org &#8211;flag serverAuth&nbsp;&gt;&nbsp;server_cert.der </p>
+<p>&nbsp;&nbsp;pki --issue --in server_pub.der --cacert ca_cert.der&nbsp;\<br/>
+--cakey ca_key.der --dn&nbsp;&quot;C=CH, O=strongSwan, CN=VPN Server&quot;&nbsp;\<br/>
+--san vpn.strongswan.org --flag serverAuth&nbsp;&gt;&nbsp;server_cert.der </p>
 <p> Instead of storing the public key in a separate file, the output of <code>--pub</code> may also be piped directly into the above command.</p>
 <h3>Generating Certificate Revocation Lists (CRL)</h3>
 <p> If end-entity certificates have to be revoked, CRLs may be generated using the <code>--signcrl</code> command. </p>
-<p>&nbsp;&nbsp;pki &#8211;signcrl &#8211;cacert ca_cert.der &#8211;cakey ca_key.der&nbsp;\<br/>
-&#8211;reason superseded &#8211;cert server_cert.der&nbsp;&gt;&nbsp;crl.der </p>
-<p> The certificate given with &#8211;cacert must be either a CA certificate or a certificate with the <i>crlSign</i> extended key usage (&#8211;flag crlSign). URIs to CRLs may be included in issued certificates with the &#8211;crl option.</p>
+<p>&nbsp;&nbsp;pki --signcrl --cacert ca_cert.der --cakey ca_key.der&nbsp;\<br/>
+--reason superseded --cert server_cert.der&nbsp;&gt;&nbsp;crl.der </p>
+<p> The certificate given with --cacert must be either a CA certificate or a certificate with the <i>crlSign</i> extended key usage (--flag crlSign). URIs to CRLs may be included in issued certificates with the --crl option.</p>
 <h2>SEE ALSO</h2>
 <p> <code>pki&nbsp;--gen</code>(1), <code>pki&nbsp;--self</code>(1), <code>pki&nbsp;--issue</code>(1), <code>pki&nbsp;--signcrl</code>(1), <code>pki&nbsp;--acert</code>(1), <code>pki&nbsp;--req</code>(1), <code>pki&nbsp;--pkcs7</code>(1), <code>pki&nbsp;--keyid</code>(1), <code>pki&nbsp;--print</code>(1), <code>pki&nbsp;--pub</code>(1), <code>pki&nbsp;--verify</code>(1) </p>

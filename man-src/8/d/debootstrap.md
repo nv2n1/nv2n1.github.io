@@ -10,7 +10,7 @@ description: "debootstrap – Bootstrap a basic Debian system"
 <p>debootstrap &#8211; Bootstrap a basic Debian system</p>
 <h2>Synopsis</h2>
 <p><code>debootstrap</code> [<code>OPTION&#8230;</code>] <i>SUITE TARGET</i> [<i>MIRROR</i> [<i>SCRIPT</i>]] </p>
-<p> <code>debootstrap</code> [<code>OPTION&#8230;</code>] &#8211;second-stage</p>
+<p> <code>debootstrap</code> [<code>OPTION&#8230;</code>] --second-stage</p>
 <h2>Description</h2>
 <p><code>debootstrap</code> bootstraps a basic Debian system of <i>SUITE</i> into <i>TARGET</i> from <i>MIRROR</i> by running <i>SCRIPT</i>. <i>MIRROR</i> can be an http:// or https:// URL, a file:/// URL, or an <a href="ssh:///">ssh:///</a> URL. </p>
 <p> The <i>SUITE</i> may be a release code name (eg, sid, stretch, jessie) or a symbolic name (eg, unstable, testing, stable, oldstable) </p>
@@ -19,7 +19,7 @@ description: "debootstrap – Bootstrap a basic Debian system"
 <h2>Options</h2>
 <dl>
 <dt><code>--arch=ARCH</code></dt>
-<dd>Set the target architecture (use if dpkg isn&#8217;t installed). See also &#8211;foreign.</dd>
+<dd>Set the target architecture (use if dpkg isn&#8217;t installed). See also --foreign.</dd>
 <dt><code>--include=alpha,beta</code></dt>
 <dd>Comma separated list of packages which will be added to download and extract lists.</dd>
 <dt><code>--exclude=alpha,beta</code></dt>
@@ -47,7 +47,7 @@ description: "debootstrap – Bootstrap a basic Debian system"
 <dt><code>--verbose</code></dt>
 <dd>Produce more info about downloading.</dd>
 <dt><code>--print-debs</code></dt>
-<dd>Print the packages to be installed, and exit. Note that an empty or non-existing TARGET directory must be specified so that debootstrap can download Packages files to determine which packages should be installed, and to resolve dependencies. The TARGET directory will be deleted unless &#8211;keep-debootstrap-dir is specified.</dd>
+<dd>Print the packages to be installed, and exit. Note that an empty or non-existing TARGET directory must be specified so that debootstrap can download Packages files to determine which packages should be installed, and to resolve dependencies. The TARGET directory will be deleted unless --keep-debootstrap-dir is specified.</dd>
 <dt><code>--download-only</code></dt>
 <dd>Download packages, but don&#8217;t perform installation.</dd>
 <dt><code>--foreign</code></dt>
@@ -55,7 +55,7 @@ description: "debootstrap – Bootstrap a basic Debian system"
 <dt><code>--second-stage</code></dt>
 <dd>Complete the bootstrapping process. Other arguments are generally not needed.</dd>
 <dt><code>--second-stage-target=DIR</code></dt>
-<dd>Run second stage in a subdirectory instead of root. (can be used to create a foreign chroot) (requires &#8211;second-stage)</dd>
+<dd>Run second stage in a subdirectory instead of root. (can be used to create a foreign chroot) (requires --second-stage)</dd>
 <dt><code>--keep-debootstrap-dir</code></dt>
 <dd>Don&#8217;t delete the /debootstrap directory in the target after completing the installation.</dd>
 <dt><code>--cache-dir=DIR</code></dt>
@@ -63,7 +63,7 @@ description: "debootstrap – Bootstrap a basic Debian system"
 <dt><code>--unpack-tarball=FILE</code></dt>
 <dd>Acquire .debs from gzipped tarball FILE (specified with absolute path) instead of downloading via HTTP(S).</dd>
 <dt><code>--make-tarball=FILE</code></dt>
-<dd>Instead of bootstrapping, make a gzipped tarball (written to FILE) of the downloaded packages. The resulting tarball may be passed to a later <code>--unpack-tarball</code>. Note that an empty or non-existing TARGET directory must be specified so that debootstrap can download packages to prepare the tarball. The TARGET directory will be deleted unless &#8211;keep-debootstrap-dir is specified.</dd>
+<dd>Instead of bootstrapping, make a gzipped tarball (written to FILE) of the downloaded packages. The resulting tarball may be passed to a later <code>--unpack-tarball</code>. Note that an empty or non-existing TARGET directory must be specified so that debootstrap can download packages to prepare the tarball. The TARGET directory will be deleted unless --keep-debootstrap-dir is specified.</dd>
 <dt><code>--debian-installer</code></dt>
 <dd>Used for internal purposes by the debian-installer</dd>
 <dt><code>--extractor=TYPE</code></dt>

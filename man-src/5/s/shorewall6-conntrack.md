@@ -86,7 +86,7 @@ description: "conntrack – shorewall6 conntrack file"
 <p> Added in Shorewall 4.5.10. Silently discard the packet. If a <i>log-level</i> is specified, the packet will also be logged at that level.</dl>
 <dl>
 <dd>&bull; <code>IP6TABLES</code>(<i>target</i>) </dd>
-<p> Added in Shorewall 4.6.0. Allows you to specify any iptables <i>target</i> with target options (e.g., &quot;IP6TABLES(AUDIT &#8211;type drop)&quot;). If the target is not one recognized by Shorewall, the following error message will be issued:</p>
+<p> Added in Shorewall 4.6.0. Allows you to specify any iptables <i>target</i> with target options (e.g., &quot;IP6TABLES(AUDIT --type drop)&quot;). If the target is not one recognized by Shorewall, the following error message will be issued:</p>
 <dl>
 <dd>ERROR: Unknown target<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(<i>target</i>)</dd></dl>

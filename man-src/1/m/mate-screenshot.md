@@ -33,7 +33,7 @@ description: "mate-screenshot – capture the screen, a window, or an user-defin
 <dd> X display to use.</dd>
 <dt><code>-?, -h, --help</code></dt>
 <dd> Show a summary of the available options.</dd></dl>
-<p> In addition, the usual GTK+ and MATE command line options apply. See the output of &#8211;help for details. </p>
+<p> In addition, the usual GTK+ and MATE command line options apply. See the output of --help for details. </p>
 <h2>SEE ALSO</h2>
 <p> <a href="/docs/linux/man/7-mate-options/">mate-options</a>(7), <a href="/docs/linux/man/7-gtk-options/">gtk-options</a>(7)</p>
 <h2>AUTHOR</h2>

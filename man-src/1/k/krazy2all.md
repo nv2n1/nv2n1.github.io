@@ -52,7 +52,7 @@ description: "krazy2all – Sanity checks KDE source code."
 <dt><code>--exclude</code> &lt;prog[,prog1,prog2,&#8230;,progN]&gt;</dt>
 <dd> Do <code>NOT</code> run the specified checker program(s).</dd>
 <dt><code>--extra</code> &lt;prog[,prog1,prog2,&#8230;,progN]&gt;</dt>
-<dd> Add the specified &#8220;extra&#8221; program(s) to the list of checkers to run. Use the &#8211;list option to show the list of available &#8220;extra&#8221; checkers; they will be marked with the tag [EXTRA] by the checker description line.</dd>
+<dd> Add the specified &#8220;extra&#8221; program(s) to the list of checkers to run. Use the --list option to show the list of available &#8220;extra&#8221; checkers; they will be marked with the tag [EXTRA] by the checker description line.</dd>
 <dt><code>--types</code> &lt;type[,type1,type2,&#8230;,typeN]&gt;</dt>
 <dd> Check the specified file type(s) only.</dd>
 <dt><code>--exclude-types</code> &lt;type[,type1,type2,&#8230;,typeN]&gt;</dt>

@@ -7,7 +7,7 @@ url: "/docs/linux/man/1-strongswan_pki-req/"
 description: "pki –req – Create a PKCS#10 certificate request"
 ---
 
-<p>pki &#8211;req &#8211; Create a PKCS#10 certificate request</p>
+<p>pki --req &#8211; Create a PKCS#10 certificate request</p>
 <h2>Synopsis</h2>
 <p>[<code>--in</code> <i>file</i>|<i></i><code>--keyid</code> <i>hex</i>] [ <code>--type </code><i>type</i> ] <code>--dn~</code><i>distinguished-name</i> [ <code>--san </code><i>subjectAltName</i> ] [ <code>--password </code><i>password</i> ] [ <code>--digest </code><i>digest</i> ] [ <code>--outform </code><i>encoding</i> ] [ <code>--debug </code><i>level</i> ] <code>--options~</code><i>file</i> <code>-h</code> | <code>--help</code></p>
 <h2>Description</h2>
@@ -38,10 +38,10 @@ description: "pki –req – Create a PKCS#10 certificate request"
 <dd>Encoding of the created certificate file. Either <i>der</i> (ASN.1 DER) or <i>pem</i> (Base64 PEM), defaults to <i>der</i>.</dd></dl>
 <h2>Examples</h2>
 <p>Generate a certificate request for an RSA key, with a subjectAltName extension: </p>
-<p>&nbsp;&nbsp;pki &#8211;req &#8211;in key.der &#8211;dn&nbsp;&quot;C=CH, O=strongSwan, CN=moon&quot;&nbsp;\<br/>
+<p>&nbsp;&nbsp;pki --req --in key.der --dn&nbsp;&quot;C=CH, O=strongSwan, CN=moon&quot;&nbsp;\<br/>
 &nbsp;&#8211;san moon [at] strongswan.org&nbsp;&gt;&nbsp;req.der </p>
 <p> Generate a certificate request for an ECDSA key and a different digest: </p>
-<p>&nbsp;&nbsp;pki &#8211;req &#8211;in key.der &#8211;type ecdsa &#8211;digest sha256&nbsp;\<br/>
-&#8211;dn&nbsp;&quot;C=CH, O=strongSwan, CN=carol&quot;&nbsp;&nbsp;&gt;&nbsp;req.der </p>
+<p>&nbsp;&nbsp;pki --req --in key.der --type ecdsa --digest sha256&nbsp;\<br/>
+--dn&nbsp;&quot;C=CH, O=strongSwan, CN=carol&quot;&nbsp;&nbsp;&gt;&nbsp;req.der </p>
 <h2>See Also</h2>
 <p><code><a href="/docs/linux/man/1-pki/">pki</a></code>(1)</p>

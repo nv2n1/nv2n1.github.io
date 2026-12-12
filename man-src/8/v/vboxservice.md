@@ -12,7 +12,7 @@ description: "VBoxService – x86 virtualization solution"
 <h3>Usage:</h3>
 <dl>
 <dt>VBoxService</dt>
-<dd>[-f|&#8211;foreground] [-v|&#8211;verbose] [-l|&#8211;logfile &lt;file&gt;] [-i|&#8211;interval &lt;seconds&gt;] [&#8211;disable-&lt;service&gt;] [&#8211;enable-&lt;service&gt;] [&#8211;only-&lt;service&gt;] [-h|-?|&#8211;help] [&#8211;control-interval &lt;ms&gt;] [&#8211;control-procs-max-kept &lt;x&gt;] [&#8211;control-procs-mem-std[in|out|err] &lt;KB&gt;] [&#8211;timesync-interval &lt;ms&gt;] [&#8211;timesync-min-adjust &lt;ms&gt;] [&#8211;timesync-latency-factor &lt;x&gt;] [&#8211;timesync-max-latency &lt;ms&gt;] [&#8211;timesync-set-threshold &lt;ms&gt;] [&#8211;timesync-set-start] [&#8211;timesync-set-on-restore 0|1] [&#8211;vminfo-interval &lt;ms&gt;]</dd></dl>
+<dd>[-f|&#8211;foreground] [-v|&#8211;verbose] [-l|&#8211;logfile &lt;file&gt;] [-i|&#8211;interval &lt;seconds&gt;] [--disable-&lt;service&gt;] [--enable-&lt;service&gt;] [--only-&lt;service&gt;] [-h|-?|&#8211;help] [--control-interval &lt;ms&gt;] [--control-procs-max-kept &lt;x&gt;] [--control-procs-mem-std[in|out|err] &lt;KB&gt;] [--timesync-interval &lt;ms&gt;] [--timesync-min-adjust &lt;ms&gt;] [--timesync-latency-factor &lt;x&gt;] [--timesync-max-latency &lt;ms&gt;] [--timesync-set-threshold &lt;ms&gt;] [--timesync-set-start] [--timesync-set-on-restore 0|1] [--vminfo-interval &lt;ms&gt;]</dd></dl>
 <h2>Options</h2>
 <dl>
 <dt><code>-i</code> | <code>--interval</code></dt>

@@ -66,7 +66,7 @@ description: "gnokii-gnokii-smsd.- daemon for handling incoming and outgoing SMS
 <dt><code>text</code></dt>
 </dl>
 </dl>
-<p> The name of file is unimportant but gnokii-gnokii-smsd.ignores all files with prefix &quot;ERR.&quot;. If gnokii-gnokii-smsd.succesfully sends sms, it removes file from spool directory. If gnokii-gnokii-smsd.cannot send sms prepends file with &quot;ERR.&quot; prefix and ignores it. If you use <i>-m file</i>, <i>-u</i> (<i>&#8211;user</i>) and <i>-c</i> (<i>&#8211;host</i>) will have other meaning. <i>-u</i> is for action (action must be executable) <i>-c</i> is for spool directory where gnokii-gnokii-smsd.looks for smses. Smsd must have read and write permissions to this directory. <i>-p</i>, <i>-d</i> parameters have no meaning when <i>-m file</i> is used. If you don&#8217;t specify <i>-u</i>, default action is to print sms to stdout. If you don&#8217;t specify <i>-c</i>, sms sending will be disabled.</p>
+<p> The name of file is unimportant but gnokii-gnokii-smsd.ignores all files with prefix &quot;ERR.&quot;. If gnokii-gnokii-smsd.succesfully sends sms, it removes file from spool directory. If gnokii-gnokii-smsd.cannot send sms prepends file with &quot;ERR.&quot; prefix and ignores it. If you use <i>-m file</i>, <i>-u</i> (<i>--user</i>) and <i>-c</i> (<i>--host</i>) will have other meaning. <i>-u</i> is for action (action must be executable) <i>-c</i> is for spool directory where gnokii-gnokii-smsd.looks for smses. Smsd must have read and write permissions to this directory. <i>-p</i>, <i>-d</i> parameters have no meaning when <i>-m file</i> is used. If you don&#8217;t specify <i>-u</i>, default action is to print sms to stdout. If you don&#8217;t specify <i>-c</i>, sms sending will be disabled.</p>
 <h3>Options</h3>
 <p>Available options:</p>
 <dl>
@@ -97,7 +97,7 @@ description: "gnokii-gnokii-smsd.- daemon for handling incoming and outgoing SMS
 <dt><code>-S, --maxsms number</code></dt>
 <dd>When phone driver doesn&#8217;t support sms status it is possible to specify number of sms&#8217;s supported by phone. Default is 10. If driver support sms status this option is ignored.</dd>
 <dt><code>-b, --inbox memory_type</code></dt>
-<dd>Where to look for new messages (defaults to IN for most Nokia phones and to SM for all other phones). For debugging or for unusual setups you can use another memory type supported by your phone (eg. IN for the Inbox, OU for the Outbox, AR for the Archive, TE for the Templates and F1,&#8230;,F20 for your own folders). Use gnokii &#8211;showsmsfolderstatus for a list of such memory types.</dd>
+<dd>Where to look for new messages (defaults to IN for most Nokia phones and to SM for all other phones). For debugging or for unusual setups you can use another memory type supported by your phone (eg. IN for the Inbox, OU for the Outbox, AR for the Archive, TE for the Templates and F1,&#8230;,F20 for your own folders). Use gnokii --showsmsfolderstatus for a list of such memory types.</dd>
 <dt><code>-0, --firstpos0</code></dt>
 <dd>SMSD starts messages reading from position 1. If your phone stores sms&#8217;s from postion 0, use this option.</dd>
 <dt><code>-v, --version</code></dt>

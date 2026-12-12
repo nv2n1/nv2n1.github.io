@@ -27,10 +27,10 @@ git unpack - objects[-n][-q][-r][--strict]
 <p> -r</p>
 <dl>
 <dd> When unpacking a corrupt packfile, the command dies at the first corruption. This flag tells it to keep going and make the best effort to recover as many objects as possible.</dd></dl>
-<p> &#8211;strict</p>
+<p> --strict</p>
 <dl>
 <dd> Don&#8217;t write objects with broken content or links.</dd></dl>
-<p> &#8211;max-input-size=&lt;size&gt;</p>
+<p> --max-input-size=&lt;size&gt;</p>
 <dl>
 <dd> Die, if the pack is larger than &lt;size&gt;.</dd></dl>
 <h2>GIT</h2>

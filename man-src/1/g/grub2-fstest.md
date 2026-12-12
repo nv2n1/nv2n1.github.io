@@ -10,13 +10,13 @@ description: "grub-fstest — Debug tool for GRUB's filesystem driver."
 
 <p> <code>grub-fstest</code> — Debug tool for GRUB&#8217;s filesystem driver. </p>
 <h2>SYNOPSIS</h2>
-<p> <code>grub-fstest</code> [-c | &#8211;diskcount=<i>NUM</i>] [-C | &#8211;crypto]</p>
+<p> <code>grub-fstest</code> [-c | --diskcount=<i>NUM</i>] [-C | --crypto]</p>
 <dl>
-<dd> [-d | &#8211;debug=<i>STRING</i>] [-K | &#8211;zfs-key=<i>FILE</i>|<i>prompt</i>]</dd></dl>
+<dd> [-d | --debug=<i>STRING</i>] [-K | --zfs-key=<i>FILE</i>|<i>prompt</i>]</dd></dl>
 <dl>
-<dd> [-n | &#8211;length=<i>NUM</i>] [-r | &#8211;root=<i>DEVICE_NAME</i>]</dd></dl>
+<dd> [-n | --length=<i>NUM</i>] [-r | --root=<i>DEVICE_NAME</i>]</dd></dl>
 <dl>
-<dd> [-s | &#8211;skip=<i>NUM</i>] [-u | &#8211;uncompress] [-v | &#8211;verbose]</dd></dl>
+<dd> [-s | --skip=<i>NUM</i>] [-u | --uncompress] [-v | --verbose]</dd></dl>
 <dl>
 <dd> <i>IMAGE_PATH</i> &lt;blocklist <i>FILE</i> | cat <i>FILE</i> |</dd></dl>
 <dl>

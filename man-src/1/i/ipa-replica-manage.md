@@ -25,9 +25,9 @@ description: "ipa-replica-manage – Manage an IPA replica"
 <dt><code>list</code> [SERVER]</dt>
 <dd> &#8211; Lists all the servers or the list of agreements of SERVER</dd>
 <dt><code>re-initialize</code></dt>
-<dd> &#8211; Forces a full re-initialization of the IPA server retrieving data from the server specified with the &#8211;from option</dd>
+<dd> &#8211; Forces a full re-initialization of the IPA server retrieving data from the server specified with the --from option</dd>
 <dt><code>force-sync</code></dt>
-<dd> &#8211; Immediately flush any data to be replicated from a server specified with the &#8211;from option</dd>
+<dd> &#8211; Immediately flush any data to be replicated from a server specified with the --from option</dd>
 <dt><code>list-ruv</code></dt>
 <dd> &#8211; List the replication IDs on this server.</dd>
 <dt><code>clean-ruv</code> [REPLICATION_ID]</dt>
@@ -35,7 +35,7 @@ description: "ipa-replica-manage – Manage an IPA replica"
 <dt><code>clean-dangling-ruv</code></dt>
 <dd> &#8211; Cleans all RUVs and CS-RUVs that are left in the system from uninstalled replicas.</dd>
 <dt><code>abort-clean-ruv</code> [REPLICATION_ID]</dt>
-<dd> &#8211; Abort a running CLEANALLRUV task. With &#8211;force option the task does not wait for all the replica servers to have been sent the abort task, or be online, before completing.</dd>
+<dd> &#8211; Abort a running CLEANALLRUV task. With --force option the task does not wait for all the replica servers to have been sent the abort task, or be online, before completing.</dd>
 <dt><code>list-clean-ruv</code></dt>
 <dd> &#8211; List all running CLEANALLRUV and abort CLEANALLRUV tasks.</dd>
 <dt><code>dnarange-show [SERVER]</code></dt>
@@ -55,7 +55,7 @@ description: "ipa-replica-manage – Manage an IPA replica"
 <dt>The replication topology is examined when a master is deleted and will attempt to prevent a master from being orphaned. For example, if your topology is A &lt;-&gt; B &lt;-&gt; C and you attempt to delete master B it will fail because that would leave masters and A and C orphaned.</dt>
 <dt>The list of masters is stored in cn=masters,cn=ipa,cn=etc,dc=example,dc=com. This should be cleaned up automatically when a master is deleted. If it occurs that you have deleted the master and all the agreements but these entries still exist then you will not be able to re-install IPA on it, the installation will fail with:</dt>
 <dt>An IPA master host cannot be deleted or disabled using standard commands (host-del, for example).</dt>
-<dt>An orphaned master may be cleaned up using the del directive with the &#8211;cleanup option. This will remove the entries from cn=masters,cn=ipa,cn=etc that otherwise prevent host-del from working, its dna profile, s4u2proxy configuration, service principals and remove it from the default DUA profile defaultServerList.</dt>
+<dt>An orphaned master may be cleaned up using the del directive with the --cleanup option. This will remove the entries from cn=masters,cn=ipa,cn=etc that otherwise prevent host-del from working, its dna profile, s4u2proxy configuration, service principals and remove it from the default DUA profile defaultServerList.</dt>
 </dl>
 <h2>OPTIONS</h2>
 <dl>
@@ -68,7 +68,7 @@ description: "ipa-replica-manage – Manage an IPA replica"
 <dt><code>-f</code>, <code>--force</code></dt>
 <dd> Ignore some types of errors, don&#8217;t prompt when deleting a master</dd>
 <dt><code>-c</code>, <code>--cleanup</code></dt>
-<dd> When deleting a master with the &#8211;force flag, remove leftover references to an already deleted master.</dd>
+<dd> When deleting a master with the --force flag, remove leftover references to an already deleted master.</dd>
 <dt><code>--no-lookup</code></dt>
 <dd> Do not perform DNS lookup checks.</dd>
 <dt><code>--binddn</code>=<i>ADMIN_DN</i></dt>
@@ -82,7 +82,7 @@ description: "ipa-replica-manage – Manage an IPA replica"
 <dt><code>--win-subtree</code>=<i>cn=Users,dc=example,dc=com</i></dt>
 <dd> DN of Windows subtree containing the users you want to sync (default cn=Users,&lt;domain suffix&gt; &#8211; this is typically what Windows AD uses as the default value) &#8211; Be careful to quote this value on the command line</dd>
 <dt><code>--passsync</code>=<i>PASSSYNC_PWD</i></dt>
-<dd> Password for the IPA system user used by the Windows PassSync plugin to synchronize passwords. Required when using &#8211;winsync. This does not mean you have to use the PassSync service.</dd>
+<dd> Password for the IPA system user used by the Windows PassSync plugin to synchronize passwords. Required when using --winsync. This does not mean you have to use the PassSync service.</dd>
 <dt><code>--from</code>=<i>SERVER</i></dt>
 <dd> The server to pull the data from, used by the re-initialize and force-sync commands.</dd>
 </dl>
@@ -117,7 +117,7 @@ description: "ipa-replica-manage – Manage an IPA replica"
 &nbsp;srv3.example.com: replica</dd>
 <dt>Re-initialize a replica:</dt>
 <dd>
-&nbsp;#&nbsp;ipa-replica-manage re-initialize &#8211;from srv2.example.com </dd>
+&nbsp;#&nbsp;ipa-replica-manage re-initialize --from srv2.example.com </dd>
 <p> This will re-initialize the data on the server where you execute the command, retrieving the data from the srv2.example.com replica</p>
 <dt>Add a new replication agreement:</dt>
 <dd>
@@ -139,7 +139,7 @@ description: "ipa-replica-manage – Manage an IPA replica"
 &nbsp;&nbsp;srv1.example.com:389: 9</dd>
 <dt>Remove references to an orphaned and deleted master:</dt>
 <dd>
-&nbsp;#&nbsp;ipa-replica-manage del &#8211;force &#8211;cleanup master.example.com</dd></dl>
+&nbsp;#&nbsp;ipa-replica-manage del --force --cleanup master.example.com</dd></dl>
 <h2>WINSYNC</h2>
 <p> Creating a Windows AD Synchronization agreement is similar to creating an IPA replication agreement, there are just a couple of extra steps. </p>
 <p> A special user entry is created for the PassSync service. The DN of this entry is uid=passsync,cn=sysaccounts,cn=etc,&lt;basedn&gt;. You are not required to use PassSync to use a Windows synchronization agreement but setting a password for the user is required. </p>
@@ -151,11 +151,11 @@ description: "ipa-replica-manage – Manage an IPA replica"
 &nbsp;&nbsp;#&nbsp;kdestroy</dd>
 <dt>3. Add the winsync replication agreement</dt>
 <dd>
-&nbsp;&nbsp;#&nbsp;ipa-replica-manage connect &#8211;winsync &#8211;passsync=&lt;bindpwd_for_syncuser_that will_be_used_for_agreement&gt;&nbsp;&#8211;cacert=/path/to/adscacert/WIN-CA.cer &#8211;binddn&nbsp;&quot;cn=administrator,cn=users,dc=ad,dc=example,dc=com&quot;&nbsp;&#8211;bindpw&nbsp;&lt;ads_administrator_password&gt;&nbsp;-v&nbsp;&lt;adserver.fqdn&gt;</dd>
+&nbsp;&nbsp;#&nbsp;ipa-replica-manage connect --winsync --passsync=&lt;bindpwd_for_syncuser_that will_be_used_for_agreement&gt;&nbsp;&#8211;cacert=/path/to/adscacert/WIN-CA.cer --binddn&nbsp;&quot;cn=administrator,cn=users,dc=ad,dc=example,dc=com&quot;&nbsp;&#8211;bindpw&nbsp;&lt;ads_administrator_password&gt;&nbsp;-v&nbsp;&lt;adserver.fqdn&gt;</dd>
 <dt>You will be prompted to supply the Directory Manager&#8217;s password.</dt>
 <dt>Create a winsync replication agreement:</dt>
 <dd>
-<p>&nbsp;#&nbsp;ipa-replica-manage connect &#8211;winsync &#8211;passsync=MySecret &#8211;cacert=/root/WIN-CA.cer &#8211;binddn &quot;cn=administrator,cn=users,dc=ad,dc=example,dc=com&quot; &#8211;bindpw MySecret -v windows.ad.example.com </p>
+<p>&nbsp;#&nbsp;ipa-replica-manage connect --winsync --passsync=MySecret --cacert=/root/WIN-CA.cer --binddn &quot;cn=administrator,cn=users,dc=ad,dc=example,dc=com&quot; --bindpw MySecret -v windows.ad.example.com </p>
 </dd><dt>Remove a winsync replication agreement:</dt>
 <dd>
 &nbsp;#&nbsp;ipa-replica-manage disconnect windows.ad.example.com</dd></dl>

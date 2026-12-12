@@ -9,7 +9,7 @@ description: "install_service – install initng's .ii files"
 
 <p>install_service &#8211; install <i>initng</i>&#8216;s .ii files</p>
 <h2>Synopsis</h2>
-<p><code>install_service</code> <i>&#8211;in</i>|<i>-i</i> [<i>&#8211;out</i>|<i>-o</i>] [<i>&#8211;dist</i>|<i>-d</i>]</p>
+<p><code>install_service</code> <i>--in</i>|<i>-i</i> [<i>--out</i>|<i>-o</i>] [<i>--dist</i>|<i>-d</i>]</p>
 <h2>Description</h2>
 <p><code>install_service</code> parses files (normally .ii files) and sets distribution dependent values.</p>
 <h2>Options</h2>

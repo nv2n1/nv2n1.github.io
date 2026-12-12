@@ -10,13 +10,13 @@ description: "grub-render-label — Render an Apple disk label."
 
 <p> <code>grub-render-label</code> &#8212; Render an Apple disk label. </p>
 <h2>SYNOPSIS</h2>
-<p> <code>grub-render-label</code> [-b | &#8211;bgcolor=<i>COLOR</i>] [-c | &#8211;color=<i>COLOR</i>]</p>
+<p> <code>grub-render-label</code> [-b | --bgcolor=<i>COLOR</i>] [-c | --color=<i>COLOR</i>]</p>
 <dl>
-<dd> [-f | &#8211;font=<i>FILE</i>] [-i | &#8211;input=<i>FILE</i>]</dd></dl>
+<dd> [-f | --font=<i>FILE</i>] [-i | --input=<i>FILE</i>]</dd></dl>
 <dl>
-<dd> [-o | &#8211;output=<i>FILE</i>] [-t | &#8211;text=<i>STRING</i>]</dd></dl>
+<dd> [-o | --output=<i>FILE</i>] [-t | --text=<i>STRING</i>]</dd></dl>
 <dl>
-<dd> [-v | &#8211;verbose] </dd>
+<dd> [-v | --verbose] </dd>
 </dl>
 <h2>DESCRIPTION</h2>
 <p> <code>grub-render-label</code> renders an Apple disk label (.disk_label) file. </p>
@@ -28,13 +28,13 @@ description: "grub-render-label — Render an Apple disk label."
 <dd> Use <i>COLOR</i> as the background color for generated labels. </dd>
 <dt><code>--font</code>=<i>FILE</i></dt>
 <dd> Use <i>FILE</i> as the font file for generated labels. </dd>
-<dt>&#8211;input=<i>FILE</i></dt>
+<dt>--input=<i>FILE</i></dt>
 <dd> Read input text from <i>FILE</i>. </dd>
-<dt>&#8211;output=<i>FILE</i></dt>
+<dt>--output=<i>FILE</i></dt>
 <dd> Render output to <i>FILE</i>. </dd>
-<dt>&#8211;text=<i>STRING</i></dt>
+<dt>--text=<i>STRING</i></dt>
 <dd> Use <i>STRING</i> as input text. </dd>
-<dt>&#8211;verbose</dt>
+<dt>--verbose</dt>
 <dd> Print verbose output. </dd>
 </dl>
 <h2>SEE ALSO</h2>

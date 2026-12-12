@@ -15,7 +15,7 @@ description: "airtun-ng – a virtual tunnel interface creator for aircrack-ng"
 <p> <code>airtun-ng</code> creates a virtual tunnel interface (atX) for sending arbitrary IP packets by using raw ieee802.11 packet injection.</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><i>-H, &#8211;help</i></dt>
+<dt><i>-H, --help</i></dt>
 <dd> Shows the help screen.</dd>
 <dt><i>-x &lt;pps&gt;</i></dt>
 <dd> Sets maximum number of packets per second.</dd>
@@ -33,11 +33,11 @@ description: "airtun-ng – a virtual tunnel interface creator for aircrack-ng"
 <dd> This is the WEP key to en-/decrypt all traffic going through the tunnel.</dd>
 <dt><i>-t &lt;tods&gt;</i></dt>
 <dd> Defines the ToDS and FromDS bit in the ieee802.11 header. For tods=1, the ToDS bit is set to 1 and FromDS to 0, while tods=0 sets them the other way around.</dd>
-<dt><i>-m &lt;netmask&gt;, &#8211;netmask &lt;netmask&gt;</i></dt>
+<dt><i>-m &lt;netmask&gt;, --netmask &lt;netmask&gt;</i></dt>
 <dd> Filters networks based on bssid ^ netmask combination. Needs -d, used in replay mode.</dd>
-<dt><i>-d &lt;BSSID&gt;, &#8211;bssid &lt;BSSID&gt;</i></dt>
+<dt><i>-d &lt;BSSID&gt;, --bssid &lt;BSSID&gt;</i></dt>
 <dd> Filters networks based on the &lt;BSSID&gt;. Used in replay mode.</dd>
-<dt><i>-f, &#8211;repeat</i></dt>
+<dt><i>-f, --repeat</i></dt>
 <dd> Enables replay mode. All read frames, filtered by bssid and netmask (if specified), will be replayed.</dd></dl>
 <h2>EXAMPLES</h2>
 <p> <code>airtun-ng</code> -a 00:14:22:56:F3:4E -t 0 -y keystream.xor wlan0 </p>

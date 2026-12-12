@@ -33,7 +33,7 @@ description: "dnsdist – tool to balance DNS queries over downstream servers"
 <dl>
 </dl>
 <dt><code>--check-config</code></dt>
-<dd> Test the configuration file (which may be set with &#8211;config or -C) for errors. dnsdist will show the errors and exit with a non-zero exit-code when errors are found.</dd>
+<dd> Test the configuration file (which may be set with --config or -C) for errors. dnsdist will show the errors and exit with a non-zero exit-code when errors are found.</dd>
 <dl>
 </dl>
 <dt><code>-c,--client [</code>ADDRESS[:PORT]]</dt>
@@ -41,7 +41,7 @@ description: "dnsdist – tool to balance DNS queries over downstream servers"
 <dl>
 </dl>
 <dt><code>-k,--setkey </code>KEY</dt>
-<dd> When operating as a client(-c, &#8211;client), use KEY as shared secret to connect to dnsdist. This should be the same key that is used on the server (set with setKey()). Note that this will leak the key into your shell&#8217;s history. Only available when dnsdist is compiled with libsodium support.</dd>
+<dd> When operating as a client(-c, --client), use KEY as shared secret to connect to dnsdist. This should be the same key that is used on the server (set with setKey()). Note that this will leak the key into your shell&#8217;s history. Only available when dnsdist is compiled with libsodium support.</dd>
 <dl>
 </dl>
 <dt><code>-d,--daemon</code></dt>
@@ -57,7 +57,7 @@ description: "dnsdist – tool to balance DNS queries over downstream servers"
 <dl>
 </dl>
 <dt><code>-l,--local </code>ADDRESS</dt>
-<dd> Bind to ADDRESS, Supply as many addresses (using multiple &#8211;local statements) to listen on as required. Specify IPv4 as 0.0.0.0:53 and IPv6 as [::]:53.</dd>
+<dd> Bind to ADDRESS, Supply as many addresses (using multiple --local statements) to listen on as required. Specify IPv4 as 0.0.0.0:53 and IPv6 as [::]:53.</dd>
 <dl>
 </dl>
 <dt><code>--supervised</code></dt>
@@ -65,11 +65,11 @@ description: "dnsdist – tool to balance DNS queries over downstream servers"
 <dl>
 </dl>
 <dt><code>--disable-syslog</code></dt>
-<dd> Disable logging to syslog. Use this when running inside a supervisor that handles logging (like systemd). Do not use in combination with &#8211;daemon.</dd>
+<dd> Disable logging to syslog. Use this when running inside a supervisor that handles logging (like systemd). Do not use in combination with --daemon.</dd>
 <dl>
 </dl>
 <dt><code>-p,--pidfile </code>FILE</dt>
-<dd> Write a pidfile to FILE, works only with &#8211;daemon.</dd>
+<dd> Write a pidfile to FILE, works only with --daemon.</dd>
 <dl>
 </dl>
 <dt><code>-u,--uid </code>UID</dt>
@@ -85,7 +85,7 @@ description: "dnsdist – tool to balance DNS queries over downstream servers"
 <dl>
 </dl>
 <dt><code>ADDRESS</code></dt>
-<dd> Any number of downstream DNS servers, in the same syntax as used with &#8211;local. If the port is not specified, 53 is used.</dd>
+<dd> Any number of downstream DNS servers, in the same syntax as used with --local. If the port is not specified, 53 is used.</dd>
 <dl>
 </dl>
 </dl>

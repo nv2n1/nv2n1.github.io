@@ -31,7 +31,7 @@ description: "pptp – PPTP driver"
 <dt><code>--timeout &lt;secs&gt;</code></dt>
 <dd>Time to wait for reordered packets (0.01 to 10 secs)</dd>
 <dt><code>--nobuffer</code></dt>
-<dd>Completely disables buffering and reordering of packets. Any &#8211;timeout specified will be ignored.</dd>
+<dd>Completely disables buffering and reordering of packets. Any --timeout specified will be ignored.</dd>
 <dt><code>--idle-wait &lt;secs&gt;</code></dt>
 <dd>Time to wait before sending a control connection echo request. The RFC2637 default is 60 seconds.</dd>
 <dt><code>--max-echo-wait &lt;secs&gt;</code></dt>
@@ -62,7 +62,7 @@ description: "pptp – PPTP driver"
 <dd>modifies packets to interoperate with Orckit ADSL modems on the BEZEQ network in Israel. </dd>
 </dl>
 <h2>Examples</h2>
-<p><code>Connection to a Microsoft Windows VPN Server</code> pppd noauth nobsdcomp nodeflate require-mppe-128 name domain\\username remotename PPTP pty &quot;pptp 10.0.0.5 &#8211;nolaunchpppd&quot; Note that the <code>chap-secrets</code> file used by <code>pppd</code> must include an entry for domain\username </p>
+<p><code>Connection to a Microsoft Windows VPN Server</code> pppd noauth nobsdcomp nodeflate require-mppe-128 name domain\\username remotename PPTP pty &quot;pptp 10.0.0.5 --nolaunchpppd&quot; Note that the <code>chap-secrets</code> file used by <code>pppd</code> must include an entry for domain\username </p>
 <h2>Statistics</h2>
 <p>The pptp process collects statistics when sending and receiving GRE packets. They are intended to be useful for debugging poor PPTP performance and for general monitoring of link quality. The statistics are cumulative since the pptp process was started. </p>
 <p> The statistics can be viewed by sending a SIGUSR1 signal to the &quot;GRE-to-PPP Gateway&quot; process, which will cause it to dump them to the system logs (at the LOG_NOTICE level). A better way to present the statistics to applications is being sought (e.g. SNMP?). </p>

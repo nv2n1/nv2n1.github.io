@@ -14,7 +14,7 @@ description: "mpdscribble – A Music Player Daemon (MPD) client which submits i
 <h2>DESCRIPTION</h2>
 <p> <code>mpdscribble</code> is a client for MPD, the Music Player Daemon. mpdscribble connects to an MPD running on the local network and works in parallel with other MPD clients on the network. </p>
 <p> By default it will get the hostname and port for mpd from the MPD_HOST and MPD_PORT environment variables. mpdscribble will use localhost:6600 if those are not set. The hostname and port can also be specified in the configuration file or on the command line. </p>
-<p> $ mpdscribble &#8211;host myhost &#8211;port=12345 </p>
+<p> $ mpdscribble --host myhost --port=12345 </p>
 <p> Values specified on the command line override values from the configuration file or environment variables. </p>
 <p> If you want to use mpdscribble with a password-protected MPD, set the environment variable MPD_HOST to password [at] host, or specify the host in the configuration file similarly. </p>
 <h2>OPTIONS</h2>
@@ -32,7 +32,7 @@ description: "mpdscribble – A Music Player Daemon (MPD) client which submits i
 <dt><code>--log FILE</code></dt>
 <dd> Specify log file. The special value &quot;syslog&quot; makes mpdscribble use the local syslog daemon (which is the default). &quot;-&quot; means log to stderr.</dd>
 <dt><code>--conf FILE</code></dt>
-<dd> Read configuration options from file. /etc/mpdscribble.conf is used by default (if &#8211;sysconfdir=/etc).</dd>
+<dd> Read configuration options from file. /etc/mpdscribble.conf is used by default (if --sysconfdir=/etc).</dd>
 <dt><code>--host [PASSWORD@]HOSTNAME</code></dt>
 <dd> Specify host protected by password. To connect via Unix Domain Socket, specify an absolute path here.</dd>
 <dt><code>--port PORT</code></dt>
@@ -42,7 +42,7 @@ description: "mpdscribble – A Music Player Daemon (MPD) client which submits i
 <dt><code>--verbose LEVEL</code></dt>
 <dd> Specify how verbosely mpdscribble should log. Possible values are 0 to 3, defaulting to 1.</dd></dl>
 <h2>CONFIGURATION</h2>
-<p> mpdscribble looks for its configuration file first at ~/.mpdscribble/mpdscribble.conf and then at /etc/mpdscribble.conf (if &#8211;sysconfdir=/etc) but this can be overridden by specifying an alternate configuration file using the command line option &#8211;conf. </p>
+<p> mpdscribble looks for its configuration file first at ~/.mpdscribble/mpdscribble.conf and then at /etc/mpdscribble.conf (if --sysconfdir=/etc) but this can be overridden by specifying an alternate configuration file using the command line option --conf. </p>
 <p> Supported configuration options:</p>
 <dl>
 <dt><code>pidfile = FILE</code></dt>

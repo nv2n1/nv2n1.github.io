@@ -41,15 +41,15 @@ description: "oscap – OpenSCAP command line tool"
 <dt>any-scap-file.xml</dt>
 <dl>
 <dd>This module prints information about SCAP content in a file specified on a command line. It determines SCAP content type, specification version, date of creation, date of import and so on. Info module doesn&#8217;t require any additional opperation switch. </dd>
-<p> For XCCDF or Datastream files, info module prints out IDs of incorporated profiles, components, and datastreams. These IDs can be used to specify the target for evaluation. Use options &#8211;profile, &#8211;xccdf-id (or &#8211;oval-id), and &#8211;datastream-id respectively.</dl>
+<p> For XCCDF or Datastream files, info module prints out IDs of incorporated profiles, components, and datastreams. These IDs can be used to specify the target for evaluation. Use options --profile, --xccdf-id (or --oval-id), and --datastream-id respectively.</dl>
 </dl>
 <h2>Xccdf Operations</h2>
 <dl>
 <dt><code>eval</code> [<i>options</i>] INPUT_FILE [<i>oval-definitions-files</i>]</dt>
 <dl>
-<dd>Perform evaluation of XCCDF document file given as INPUT_FILE. Print result of each rule to standard output, including rule title, rule id and security identifier(CVE, CCE). Optionally you can give a source datastream as the INPUT_FILE instead of an XCCDF file (see &#8211;datastream-id). </dd>
+<dd>Perform evaluation of XCCDF document file given as INPUT_FILE. Print result of each rule to standard output, including rule title, rule id and security identifier(CVE, CCE). Optionally you can give a source datastream as the INPUT_FILE instead of an XCCDF file (see --datastream-id). </dd>
 <p> oscap returns 0 if all rules pass. If there is an error during evaluation, the return code is 1. If there is at least one rule with either fail or unknown result, oscap-scan finishes with return code 2. </p>
-<p> Unless &#8211;skip-valid is used, the INPUT_FILE is validated using XSD schemas (depending on document type of INPUT_FILE) and rejected if invalid. </p>
+<p> Unless --skip-valid is used, the INPUT_FILE is validated using XSD schemas (depending on document type of INPUT_FILE) and rejected if invalid. </p>
 <p> You may specify OVAL Definition files as the last parameter, XCCDF evaluation will then proceed only with those specified files. Otherwise, when <i>oval-definitions-files</i> parameter is missing, oscap tool will try to load all OVAL Definition files referenced from XCCDF automatically (search in the same path as XCCDF). </p>
 <dl>
 <dt><code>--profile PROFILE</code></dt>
@@ -57,22 +57,22 @@ description: "oscap – OpenSCAP command line tool"
 <dd>Select a particular profile from XCCDF document.</dd></dl>
 <dt><code>--tailoring-file TAILORING_FILE</code></dt>
 <dl>
-<dd>Use given file for XCCDF tailoring. If both &#8211;tailoring-file and &#8211;tailoring-id are specified, &#8211;tailoring-file takes priority!</dd></dl>
+<dd>Use given file for XCCDF tailoring. If both --tailoring-file and --tailoring-id are specified, --tailoring-file takes priority!</dd></dl>
 <dt><code>--tailoring-id COMPONENT_ID</code></dt>
 <dl>
-<dd>Use component of given ID (in input source datastream) for XCCDF tailoring. If both &#8211;tailoring-file and &#8211;tailoring-id are specified, &#8211;tailoring files takes priority!</dd></dl>
+<dd>Use component of given ID (in input source datastream) for XCCDF tailoring. If both --tailoring-file and --tailoring-id are specified, --tailoring files takes priority!</dd></dl>
 <dt><code>--cpe CPE_FILE</code></dt>
 <dl>
-<dd>Use given CPE dictionary or language (auto-detected) for applicability checks. (Some CPE names are provided by openscap, see oscap &#8211;version for Inbuilt CPE names)</dd></dl>
+<dd>Use given CPE dictionary or language (auto-detected) for applicability checks. (Some CPE names are provided by openscap, see oscap --version for Inbuilt CPE names)</dd></dl>
 <dt><code>--results FILE</code></dt>
 <dl>
 <dd>Write XCCDF results into FILE.</dd></dl>
 <dt><code>--results-arf FILE</code></dt>
 <dl>
-<dd>Writes results to a given FILE in Asset Reporting Format. It is recommended to use this option instead of &#8211;results when dealing with datastreams.</dd></dl>
+<dd>Writes results to a given FILE in Asset Reporting Format. It is recommended to use this option instead of --results when dealing with datastreams.</dd></dl>
 <dt><code>--report FILE</code></dt>
 <dl>
-<dd>Write HTML report into FILE. You also have to specify &#8211;results for this feature to work. Please see &#8211;oval-results to enable additional information in the report.</dd></dl>
+<dd>Write HTML report into FILE. You also have to specify --results for this feature to work. Please see --oval-results to enable additional information in the report.</dd></dl>
 <dt><code>--oval-results</code></dt>
 <dl>
 <dd>Generate OVAL Result file for each OVAL session used for evaluation. File with name &#8216;<i>original-oval-definitions-filename</i>.result.xml&#8217; will be generated for each referenced OVAL file in current working directory. This option (in conjunction with the <code>--report</code> option) also enables inclusion of additional OVAL information in the XCCDF report. To change the directory where OVAL files are generated change the CWD using the `cd` command.</dd></dl>
@@ -90,7 +90,7 @@ description: "oscap – OpenSCAP command line tool"
 <dd>Takes component ref with given ID from checklists. This allows to select a particular XCCDF component even in cases where there are 2 XCCDFs in one datastream. If none is given, the first component from the checklists element is used.</dd></dl>
 <dt><code>--benchmark-id ID</code></dt>
 <dl>
-<dd>Selects a component ref from any datastream that references a component with XCCDF Benchmark such that its @id attribute matches given string exactly. Please note that this is not the recommended way of selecting a component-ref. You are advised to use &#8211;xccdf-id AND/OR &#8211;datastream-id for more precision. &#8211;benchmark-id is only used when both &#8211;xccdf-id and &#8211;datastream-id are not present on the command line!</dd></dl>
+<dd>Selects a component ref from any datastream that references a component with XCCDF Benchmark such that its @id attribute matches given string exactly. Please note that this is not the recommended way of selecting a component-ref. You are advised to use --xccdf-id AND/OR --datastream-id for more precision. --benchmark-id is only used when both --xccdf-id and --datastream-id are not present on the command line!</dd></dl>
 <dt><code>--skip-valid</code></dt>
 <dl>
 <dd>Do not validate input/output files.</dd></dl>
@@ -129,10 +129,10 @@ description: "oscap – OpenSCAP command line tool"
 <dd>Write XCCDF results into FILE.</dd></dl>
 <dt><code>--results-arf FILE</code></dt>
 <dl>
-<dd>Writes results to a given FILE in Asset Reporting Format. It is recommended to use this option instead of &#8211;results when dealing with datastreams.</dd></dl>
+<dd>Writes results to a given FILE in Asset Reporting Format. It is recommended to use this option instead of --results when dealing with datastreams.</dd></dl>
 <dt><code>--report FILE</code></dt>
 <dl>
-<dd>Write HTML report into FILE. You also have to specify &#8211;results for this feature to work.</dd></dl>
+<dd>Write HTML report into FILE. You also have to specify --results for this feature to work.</dd></dl>
 <dt><code>--oval-results</code></dt>
 <dl>
 <dd>Generate OVAL Result file for each OVAL session used for evaluation. File with name &#8216;<i>original-oval-definitions-filename</i>.result.xml&#8217; will be generated for each referenced OVAL file. This option (with conjunction with the <code>--report</code> option) also enables inclusion of additional OVAL information in the XCCDF report.</dd></dl>
@@ -191,7 +191,7 @@ description: "oscap – OpenSCAP command line tool"
 <dt>Available submodules:</dt>
 <dt><code>guide</code> [<i>options</i>] xccdf-file</dt>
 <dl>
-<dd>Generate a formatted document containing a security guide from a XCCDF Benchmark. Unless the &#8211;output option is specified it will be written to the standard output. Without profile being set only groups (not rules) will be included in the output.</dd>
+<dd>Generate a formatted document containing a security guide from a XCCDF Benchmark. Unless the --output option is specified it will be written to the standard output. Without profile being set only groups (not rules) will be included in the output.</dd>
 <dl>
 <dt><code>--output FILE</code></dt>
 <dd>Write the guide to this file instead of standard output.</dd>
@@ -200,7 +200,7 @@ description: "oscap – OpenSCAP command line tool"
 </dl>
 <dt><code>report</code> [<i>options</i>] xccdf-file</dt>
 <dl>
-<dd>Generate a document containing results of a XCCDF Benchmark execution. Unless the &#8211;output option is specified it will be written to the standard output. ID of the TestResult element to visualise defaults to the most recent result (according to the end-time attribute).</dd>
+<dd>Generate a document containing results of a XCCDF Benchmark execution. Unless the --output option is specified it will be written to the standard output. ID of the TestResult element to visualise defaults to the most recent result (according to the end-time attribute).</dd>
 <dl>
 <dt><code>--output FILE</code></dt>
 <dd>Write the report to this file instead of standard output.</dd>
@@ -222,9 +222,9 @@ description: "oscap – OpenSCAP command line tool"
 <dt><code>--result-id </code><i>ID</i></dt>
 <dd>Fixes will be generated for failed rule-results of the specified TestResult.</dd>
 <dt><code>--template </code><i>ID|FILE</i></dt>
-<dd>Template to be used to generate the script. If it contains a dot &#8216;.&#8217; it is interpreted as a location of a file with the template definition. Otherwise it identifies a template from standard set which currently includes: <i>bash</i> (default if no &#8211;template switch present). Brief explanation of the process of writing your own templates is in the XSL file <i>xsl/legacy-fix.xsl</i> in the openscap data directory. You can also take a look at the default template <i>xsl/legacy-fixtpl-bash.xml</i>.</dd></dl>
+<dd>Template to be used to generate the script. If it contains a dot &#8216;.&#8217; it is interpreted as a location of a file with the template definition. Otherwise it identifies a template from standard set which currently includes: <i>bash</i> (default if no --template switch present). Brief explanation of the process of writing your own templates is in the XSL file <i>xsl/legacy-fix.xsl</i> in the openscap data directory. You can also take a look at the default template <i>xsl/legacy-fixtpl-bash.xml</i>.</dd></dl>
 </dl>
-<dt><code>custom</code> &#8211;stylesheet xslt-file [<i>options</i>] xccdf-file</dt>
+<dt><code>custom</code> --stylesheet xslt-file [<i>options</i>] xccdf-file</dt>
 <dl>
 <dd>Generate a custom output (depending on given XSLT file) from an XCCDF file.</dd>
 <dl>
@@ -242,7 +242,7 @@ description: "oscap – OpenSCAP command line tool"
 <dl>
 <dd>Probe the system and evaluate all definitions from OVAL Definition file. Print result of each definition to standard output. The return code is 0 after a successful evaluation. On error, value 1 is returned. </dd>
 <p> INPUT_FILE can be either OVAL Definition File or SCAP Source Datastream, it depends on used options. </p>
-<p> Unless &#8211;skip-valid is used, the INPUT_FILE is validated using XSD schemas (depending on document type of INPUT_FILE) and rejected if invalid.</p>
+<p> Unless --skip-valid is used, the INPUT_FILE is validated using XSD schemas (depending on document type of INPUT_FILE) and rejected if invalid.</p>
 <dl>
 <dt><code>--id DEFINITION-ID</code></dt>
 <dd>Evaluate ONLY specified OVAL Definition from OVAL Definition File.</dd>
@@ -284,7 +284,7 @@ description: "oscap – OpenSCAP command line tool"
 <dt><code>--verbose-log-file FILE</code></dt>
 <dd>Set filename to write additional information.</dd></dl>
 </dl>
-<dt><code>analyse</code> [<i>options</i>] &#8211;results FILE definitions-file syschar-file</dt>
+<dt><code>analyse</code> [<i>options</i>] --results FILE definitions-file syschar-file</dt>
 <dl>
 <dd>In this mode, the oscap tool does not perform data collection on the local system, but relies upon the input file, which may have been generated on another system. The output (OVAL Results) is printed to file specified by <code>--results</code> parameter.</dd>
 <dl>
@@ -315,7 +315,7 @@ description: "oscap – OpenSCAP command line tool"
 <dt>Available submodules:</dt>
 <dt><code>report</code> [<i>options</i>] oval-results-file</dt>
 <dl>
-<dd>Generate a formatted HTML page containing visualisation of an OVAL results file. Unless the &#8211;output option is specified it will be written to the standard output.</dd>
+<dd>Generate a formatted HTML page containing visualisation of an OVAL results file. Unless the --output option is specified it will be written to the standard output.</dd>
 <dl>
 <dt><code>--output FILE</code></dt>
 <dd>Write the report to this file instead of standard output.</dd></dl>
@@ -411,7 +411,7 @@ description: "oscap – OpenSCAP command line tool"
 <dt><code>--skip-valid</dt>
 <dd>Do not validate input/output files.</dd></dl>
 </dl>
-<dt>rds-split</code> [<i>options</i>] [&#8211;report-id REPORT_ID] RDS TARGET_DIR</dt>
+<dt>rds-split</code> [<i>options</i>] [--report-id REPORT_ID] RDS TARGET_DIR</dt>
 <dl>
 <dd>Takes given result datastream (also called ARF = asset reporting format) and splits given report and its respective report-request to given target directory. If no report-id is given, we assume user wants the first applicable report in top-down order in the file.</dd>
 <dl>

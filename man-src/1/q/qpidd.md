@@ -10,11 +10,11 @@ description: "qpidd – the Qpid AMQP Message Broker Daemon"
 
 <p> qpidd &#8211; the Qpid AMQP Message Broker Daemon</p>
 <h2>SYNOPSIS</h2>
-<p> qpidd [-p port] [&#8211;config config_file] [&#8211;data-dir directory]</p>
+<p> qpidd [-p port] [--config config_file] [--data-dir directory]</p>
 <h2>DESCRIPTION</h2>
 <p> An AMQP message broker daemon that stores, routes and forwards messages using the Advanced Message Queueing Protocol (AMQP).</p>
 <h2>OPTIONS</h2>
-<p> The options below are built-in to qpidd. Installing add-on modules provides additional options. To see the full set of options available type &quot;qpidd &#8211;help&quot; </p>
+<p> The options below are built-in to qpidd. Installing add-on modules provides additional options. To see the full set of options available type &quot;qpidd --help&quot; </p>
 <p> Options may be specified via command line, environment variable or configuration file. See FILES and ENVIRONMENT below for details. </p>
 <dl>
 <dt><code>-h</code> [ <code>--help</code> ]</dt>
@@ -86,7 +86,7 @@ description: "qpidd – the Qpid AMQP Message Broker Daemon"
 <dt><code>--log-enable</code> RULE (notice+)</dt>
 <dd> Enables logging for selected levels and components. RULE is in the form &#8216;LEVEL[+][:PATTERN]&#8217; Levels are one of:</dd>
 <dd> trace debug info notice warning error</dd>
-<dd> critical For example: &#8216;&#8211;log-enable warning+&#8217; logs all warning, error and critical messages. &#8216;&#8211;log-enable debug:framing&#8217; logs debug messages from the framing namespace. This option can be used multiple times</dd>
+<dd> critical For example: &#8216;--log-enable warning+&#8217; logs all warning, error and critical messages. &#8216;--log-enable debug:framing&#8217; logs debug messages from the framing namespace. This option can be used multiple times</dd>
 <dt><code>--log-time</code> yes|no (1)</dt>
 <dd> Include time in log messages</dd>
 <dt><code>--log-level</code> yes|no (1)</dt>
@@ -139,7 +139,7 @@ description: "qpidd – the Qpid AMQP Message Broker Daemon"
 <p> <i>/etc/qpidd.conf</i></p>
 <dl>
 <dd> Default configuration file.</dd></dl>
-<p> Configuration file settings are over-ridden by command line or environment variable settings. &#8216;&#8211;config &lt;file&gt;&#8217; or &#8216;export QPID_CONFIG=&lt;file&gt;&#8217; specifies an alternate file. </p>
+<p> Configuration file settings are over-ridden by command line or environment variable settings. &#8216;--config &lt;file&gt;&#8217; or &#8216;export QPID_CONFIG=&lt;file&gt;&#8217; specifies an alternate file. </p>
 <p> Each line is a name=value pair. Blank lines and lines beginning with # are ignored. For example: </p>
 <p>&nbsp;&nbsp;#&nbsp;My qpidd configuration file.<br/>
 &nbsp;&nbsp;port=6000<br/>

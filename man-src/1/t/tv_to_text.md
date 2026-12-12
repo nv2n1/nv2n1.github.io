@@ -10,7 +10,7 @@ description: "tv_to_text – Convert XMLTV listings to text."
 
 <p> tv_to_text &#8211; Convert XMLTV listings to text. </p>
 <h2>SYNOPSIS</h2>
-<p> tv_to_text [&#8211;help] [&#8211;with-desc] [&#8211;output FILE] [FILE&#8230;]</p>
+<p> tv_to_text [--help] [--with-desc] [--output FILE] [FILE&#8230;]</p>
 <h2>DESCRIPTION</h2>
 <p> Read XMLTV data and output a summary of listings. The programme titles, subtitles, times and channels are shown. </p>
 <p> <code>--with-desc</code> include programme description in output </p>

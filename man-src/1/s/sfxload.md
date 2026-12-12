@@ -61,7 +61,7 @@ description: "sfxload, asfxload – load a SoundFont file on the Emux WaveTable"
 <dt><code>-v, --verbose</code><i></i>[=level]</dt>
 <dd> Increase or set the verbosity level.</dd>
 <dt><code>-q, --quiet</code></dt>
-<dd> Don&#8217;t show error messages, equivalen with &#8211;verbose=0.</dd>
+<dd> Don&#8217;t show error messages, equivalen with --verbose=0.</dd>
 <dt><code>-V, --volume=</code><i>percent</i></dt>
 <dd> Specify the total volume of sounds, provided in percent. The default volume is <i>70%</i>.</dd>
 <dt><code>-P, --path=</code><i>path1</i><code>:</code><i>path2</i><code>:</code><i>pathN</i></dt>
@@ -85,8 +85,8 @@ description: "sfxload, asfxload – load a SoundFont file on the Emux WaveTable"
 <p> The default option arguments can be stored in the system resource file. There are two files loaded as default. <i>$HOME/.sfxloadrc</i><br/>
  <i>/etc/sfxloadrc</i> </p>
 <p> The syntax is as follows: fontname -options.. The first argument is soundfont file name for each option. The remaining arguments are identical with command line options. The font name <i>default</i> is used for default options for all sound fonts. The default options are overridden by specific options or command line options. </p>
-<p> For example, to set default chorus level 20 except for synthgm font, you can write a resource file <i>~/.sfxloadrc</i> like that: default<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>&#8211;chorus=20</p>
-<p> synthgm &#8211;chorus=0 </p>
+<p> For example, to set default chorus level 20 except for synthgm font, you can write a resource file <i>~/.sfxloadrc</i> like that: default<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>--chorus=20</p>
+<p> synthgm --chorus=0 </p>
 <h2>ENVIRONMENT</h2>
 <dl>
 <dt><code>SFBANKDIR</code></dt>

@@ -51,37 +51,37 @@ description: "mysqlindexcheck – Identify Potentially Redundant Table Indexes"
 OPTIONS </p>
 <p> <code>mysqlindexcheck</code> accepts the following command-line options: </p>
 <dl>
-<dd> &bull; &#8211;help </dd>
+<dd> &bull; --help </dd>
 <p> Display a help message and exit.</dl>
 <dl>
-<dd> &bull; &#8211;best[=&lt;N&gt;] </dd>
+<dd> &bull; --best[=&lt;N&gt;] </dd>
 <p> If <code>--stats</code> is given, limit index statistics to the best <i>N</i> indexes. The default value of <i>N</i> is 5 if omitted.</dl>
 <dl>
-<dd> &bull; &#8211;format=&lt;index_format&gt;, -f&lt;index_format&gt; </dd>
+<dd> &bull; --format=&lt;index_format&gt;, -f&lt;index_format&gt; </dd>
 <p> Specify the index list display format for output produced by <code>--stats</code>. Permitted format values are <code>grid</code>, <code>csv</code>, <code>tab</code>, <code>sql</code>, and <code>vertical</code>. The default is <code>grid</code>.</dl>
 <dl>
-<dd> &bull; &#8211;server=&lt;source&gt; </dd>
+<dd> &bull; --server=&lt;source&gt; </dd>
 <p> Connection information for the server in the format: &lt;<i>user</i>&gt;[:&lt;<i>passwd</i>&gt;]@&lt;<i>host</i>&gt;[:&lt;<i>port</i>&gt;][:&lt;<i>socket</i>&gt;] or &lt;<i>login-path</i>&gt;[:&lt;<i>port</i>&gt;][:&lt;<i>socket</i>&gt;].</dl>
 <dl>
-<dd> &bull; &#8211;show-drops, -d </dd>
+<dd> &bull; --show-drops, -d </dd>
 <p> Display <code>DROP</code> statements for dropping indexes.</dl>
 <dl>
-<dd> &bull; &#8211;show-indexes, -i </dd>
+<dd> &bull; --show-indexes, -i </dd>
 <p> Display indexes for each table.</dl>
 <dl>
-<dd> &bull; &#8211;skip, -s </dd>
+<dd> &bull; --skip, -s </dd>
 <p> Skip tables that do not exist.</dl>
 <dl>
-<dd> &bull; &#8211;stats </dd>
+<dd> &bull; --stats </dd>
 <p> Show index performance statistics.</dl>
 <dl>
-<dd> &bull; &#8211;verbose, -v </dd>
+<dd> &bull; --verbose, -v </dd>
 <p> Specify how much information to display. Use this option multiple times to increase the amount of information. For example, <code>-v</code> = verbose, <code>-vv</code> = more verbose, <code>-vvv</code> = debug.</dl>
 <dl>
-<dd> &bull; &#8211;version </dd>
+<dd> &bull; --version </dd>
 <p> Display version information and exit.</dl>
 <dl>
-<dd> &bull; &#8211;worst[=&lt;N&gt;] </dd>
+<dd> &bull; --worst[=&lt;N&gt;] </dd>
 <p> If <code>--stats</code> is given, limit index statistics to the worst <i>N</i> indexes. The default value of <i>N</i> is 5 if omitted.</dl>
 <p>NOTES </p>
 <p> You must provide connection parameters (user, host, password, and so forth) for an account that has the appropriate privileges to read all objects accessed during the operation. </p>

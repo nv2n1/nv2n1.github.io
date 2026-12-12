@@ -39,7 +39,7 @@ description: "fstrcmp – fuzzy comparison of strings"
 <h2>EXIT STATUS</h2>
 <p> The fstrcmp command exits with status 1 on any error. The fstrcmp command only exits with status 0 if there are no errors.</p>
 <h2>EXAMPLE</h2>
-<p> The <i>fstrcmp &#8211;select</i> option may be used in a shell script to improve error messages.</p>
+<p> The <i>fstrcmp --select</i> option may be used in a shell script to improve error messages.</p>
 <dl>
 <dd>
 <pre><code>

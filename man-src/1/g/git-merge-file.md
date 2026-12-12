@@ -41,10 +41,10 @@ lines in file B
 <p> -q</p>
 <dl>
 <dd> Quiet; do not warn about conflicts.</dd></dl>
-<p> &#8211;diff3</p>
+<p> --diff3</p>
 <dl>
 <dd> Show conflicts in &quot;diff3&quot; style.</dd></dl>
-<p> &#8211;ours, &#8211;theirs, &#8211;union</p>
+<p> --ours, --theirs, --union</p>
 <dl>
 <dd> Instead of leaving conflicts in the file, resolve conflicts favouring our (or their or both) side of the lines.</dd></dl>
 <h2>EXAMPLES</h2>

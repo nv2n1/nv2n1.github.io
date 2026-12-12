@@ -9,7 +9,7 @@ description: "bundle-update – Update your gems to the latest available version
 
 <p><code>bundle-update</code> &#8211; Update your gems to the latest available versions </p>
 <h2>Synopsis</h2>
-<p><code>bundle update</code> <i>*gems</i> [&#8211;all] [&#8211;group=NAME] [&#8211;source=NAME] [&#8211;local] [&#8211;ruby] [&#8211;bundler[=VERSION]] [&#8211;full-index] [&#8211;jobs=JOBS] [&#8211;quiet] [&#8211;patch|&#8211;minor|&#8211;major] [&#8211;redownload] [&#8211;strict] [&#8211;conservative]</p>
+<p><code>bundle update</code> <i>*gems</i> [--all] [--group=NAME] [--source=NAME] [--local] [--ruby] [--bundler[=VERSION]] [--full-index] [--jobs=JOBS] [--quiet] [--patch|&#8211;minor|&#8211;major] [--redownload] [--strict] [--conservative]</p>
 <h2>Description</h2>
 <p>Update the gems specified (all gems, if <code>--all</code> flag is used), ignoring the previously installed gems specified in the <code>Gemfile.lock</code>. In general, you should use bundle <a href="/docs/linux/man/1-install/">install</a>(1) <i>bundle-install.1.html</i> to install the same exact gems and versions across machines. </p>
 <p> You would use <code>bundle update</code> to explicitly update the version of a gem.</p>
@@ -180,8 +180,8 @@ bar (2.0.3)</pre>
 <p> In case 1, bar is upgraded to 2.1.1, a minor version increase, because the dependency from foo 1.4.5 required it. </p>
 <p> In case 2, only foo is requested to be unlocked, but bar is also allowed to move because it&#8217;s not a declared dependency in the Gemfile. </p>
 <p> In case 3, bar goes up a whole major release, because a minor increase is preferred now for foo, and when it goes to 1.5.1, it requires 3.0.0 of bar. </p>
-<p> In case 4, foo is preferred up to a minor version, but 1.5.1 won&#8217;t work because the &#8211;strict flag removes bar 3.0.0 from consideration since it&#8217;s a major increment. </p>
-<p> In case 5, both foo and bar have any minor or major increments removed from consideration because of the &#8211;strict flag, so the most they can move is up to 1.4.4 and 2.0.4.</p>
+<p> In case 4, foo is preferred up to a minor version, but 1.5.1 won&#8217;t work because the --strict flag removes bar 3.0.0 from consideration since it&#8217;s a major increment. </p>
+<p> In case 5, both foo and bar have any minor or major increments removed from consideration because of the --strict flag, so the most they can move is up to 1.4.4 and 2.0.4.</p>
 <h2>Recommended Workflow</h2>
 <p>In general, when working with an application managed with bundler, you should use the following workflow:</p>
 <dl>
@@ -196,7 +196,7 @@ bar (2.0.3)</pre>
 <dd>$ bundle install</dd>
 <dt>&bull;</dt>
 <dd>When checking out this repository on a deployment machine, run</dd>
-<dd>$ bundle install &#8211;deployment</dd>
+<dd>$ bundle install --deployment</dd>
 <dt>&bull;</dt>
 <dd>After changing the Gemfile(5) to reflect a new or update dependency, run</dd>
 <dd>$ bundle install</dd>
@@ -208,5 +208,5 @@ bar (2.0.3)</pre>
 <dd>$ bundle update rails thin</dd>
 <dt>&bull;</dt>
 <dd>If you want to update all the gems to the latest possible versions that still match the gems listed in the Gemfile(5), run</dd>
-<dd>$ bundle update &#8211;all</dd>
+<dd>$ bundle update --all</dd>
 </dl>

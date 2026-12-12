@@ -66,19 +66,19 @@ description: "git-maintenance – Run tasks to optimize Git repository data"
 <dl>
 <dd> The <code>pack-refs</code> task collects the loose reference files and collects them into a single file. This speeds up operations that need to iterate across many references. See <code><a href="/docs/linux/man/1-git-pack-refs/">git-pack-refs</a></code>(1) for more information.</dd></dl>
 <h2>OPTIONS</h2>
-<p> &#8211;auto</p>
+<p> --auto</p>
 <dl>
 <dd> When combined with the <code>run</code> subcommand, run maintenance tasks only if certain thresholds are met. For example, the <code>gc</code> task runs when the number of loose objects exceeds the number stored in the <code>gc.auto</code> config setting, or when the number of pack-files exceeds the <code>gc.autoPackLimit</code> config setting. Not compatible with the <code>--schedule</code> option.</dd></dl>
-<p> &#8211;schedule</p>
+<p> --schedule</p>
 <dl>
 <dd> When combined with the <code>run</code> subcommand, run maintenance tasks only if certain time conditions are met, as specified by the <code>maintenance.&lt;task&gt;.schedule</code> config value for each <code>&lt;task&gt;</code>. This config value specifies a number of seconds since the last time that task ran, according to the <code>maintenance.&lt;task&gt;.lastRun</code> config value. The tasks that are tested are those provided by the <code>--task=&lt;task&gt;</code> option(s) or those with <code>maintenance.&lt;task&gt;.enabled</code> set to true.</dd></dl>
-<p> &#8211;quiet</p>
+<p> --quiet</p>
 <dl>
 <dd> Do not report progress or other information over <code>stderr</code>.</dd></dl>
-<p> &#8211;task=&lt;task&gt;</p>
+<p> --task=&lt;task&gt;</p>
 <dl>
 <dd> If this option is specified one or more times, then only run the specified tasks in the specified order. If no <code>--task=&lt;task&gt;</code> arguments are specified, then only the tasks with <code>maintenance.&lt;task&gt;.enabled</code> configured as <code>true</code> are considered. See the <i>TASKS</i> section for the list of accepted <code>&lt;task&gt;</code> values.</dd></dl>
-<p> &#8211;scheduler=auto|crontab|systemd-timer|launchctl|schtasks</p>
+<p> --scheduler=auto|crontab|systemd-timer|launchctl|schtasks</p>
 <dl>
 <dd> When combined with the <code>start</code> subcommand, specify the scheduler for running the hourly, daily and weekly executions of <code>git maintenance run</code>. Possible values for <code>&lt;scheduler&gt;</code> are <code>auto</code>, <code>crontab</code> (POSIX), <code>systemd-timer</code> (Linux), <code>launchctl</code> (macOS), and <code>schtasks</code> (Windows). When <code>auto</code> is specified, the appropriate platform-specific scheduler is used; on Linux, <code>systemd-timer</code> is used if available, otherwise <code>crontab</code>. Default is <code>auto</code>.</dd></dl>
 <h2>TROUBLESHOOTING</h2>

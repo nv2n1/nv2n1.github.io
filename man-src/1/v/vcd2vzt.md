@@ -37,9 +37,9 @@ description: "vcd2vzt – Converts VCD files to VZT files"
 <h2>EXAMPLES</h2>
 <p> Note that you should specify dumpfile.vcd directly or use &quot;-&quot; for stdin.</p>
 <dl>
-<dt>vcd2vzt dumpfile.vcd dumpfile.lxt &#8211;depth 9 &#8211;break 1073741824</dt>
+<dt>vcd2vzt dumpfile.vcd dumpfile.lxt --depth 9 --break 1073741824</dt>
 <dd> This sets the compression level to 9 and sets the break size to 1GB.</dd>
-<dt>vcd2vzt dumpfile.vcd dumpfile.lxt &#8211;depth 9 &#8211;maxgranule 512</dt>
+<dt>vcd2vzt dumpfile.vcd dumpfile.lxt --depth 9 --maxgranule 512</dt>
 <dd> Allows more granules per section which allows for greater compression at the expense of memory usage.</dd></dl>
 <h2>LIMITATIONS</h2>
 <p> <i>vcd2vzt</i> does not store glitches as these are coalesced together into one value change during the writing of the VZT file. </p>

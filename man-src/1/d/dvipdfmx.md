@@ -88,7 +88,7 @@ page_specification : = single_page | page_range
 <dt><code>-z number</code></dt>
 <dd> Set the compression level to <i>compression_level</i>. Compression levels range from 0 (no compression) to 9 (maximum compression) and correspond to the values understood by zlib; default is 9.</dd>
 <dt><code>-C number</code></dt>
-<dd> Miscellaneous option flags; see the &#8211;help output for details.</dd>
+<dd> Miscellaneous option flags; see the --help output for details.</dd>
 <dt><code>-D template</code></dt>
 <dd> PostScript to PDF conversion command line template; the default is taken from the configuration file, which also gives all the details and mentions several possibilities.</dd>
 <dt><code>-E</code></dt>

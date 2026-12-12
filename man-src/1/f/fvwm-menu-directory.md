@@ -22,7 +22,7 @@ description: "fvwm-menu-directory – builds a directory browsing menu for fvwm"
 <dt><code>--version</code></dt>
 <dd> show version and exit</dd>
 <dt><code>--name</code> name</dt>
-<dd> menu name, used only with &#8211;reuse, default is MenuBrowser</dd>
+<dd> menu name, used only with --reuse, default is MenuBrowser</dd>
 <dt><code>--title</code> title</dt>
 <dd> menu title format, default is &#8216;%*-40p&#8217; &#8211; last 40 characters of the current full path. TAB can be specified as &#8216;	&#8217;, but in .fvwm2rc you should specify a double backslash or a real TAB. </dd>
 <p> Format specifiers: <tt>%d</tt> &#8211; the current directory name <tt>%p</tt> &#8211; the current directory full path </p>
@@ -39,7 +39,7 @@ description: "fvwm-menu-directory – builds a directory browsing menu for fvwm"
   %t - file/dir type (File|Dir |Link|Sock|Blck|Char|Pipe)
   %T - file/dir type (F|D|L|S|B|C|P)
 </pre>
-<p> Example: &#8211;title &#8216;%*-40p	Date, Type	Size&#8217; &#8211;item &#8216;%*40n	%d <tt>%t</tt>	%s&#8217;</p>
+<p> Example: --title &#8216;%*-40p	Date, Type	Size&#8217; --item &#8216;%*40n	%d <tt>%t</tt>	%s&#8217;</p>
 <dt><code>--icon-title</code> icon</dt>
 <dd> menu title icon, default is none</dd>
 <dt><code>--icon-dir</code> icon</dt>
@@ -49,7 +49,7 @@ description: "fvwm-menu-directory – builds a directory browsing menu for fvwm"
 <dt><code>--icon-app</code> icon</dt>
 <dd> menu application icon, default is none</dd>
 <dt><code>--wm-icons</code></dt>
-<dd> define icon names suitable for use with wm-icons package. Currently this is equivalent to: &#8211;icon-title menu/folder-open.xpm &#8211;icon-item menu/file.xpm &#8211;icon-dir menu/folder.xpm &#8211;icon-app menu/utility.xpm.</dd>
+<dd> define icon names suitable for use with wm-icons package. Currently this is equivalent to: --icon-title menu/folder-open.xpm --icon-item menu/file.xpm --icon-dir menu/folder.xpm --icon-app menu/utility.xpm.</dd>
 <dt><code>--dir</code> dir</dt>
 <dd> starting dir, default is ${HOME-.}</dd>
 <dt><code>--order</code> number</dt>
@@ -60,9 +60,9 @@ description: "fvwm-menu-directory – builds a directory browsing menu for fvwm"
   Negative number represents reverse order.
 </pre>
 <dt><code>--[no]all</code></dt>
-<dd> show hidden files, like in &#8216;ls -A&#8217;, default is &#8211;noall</dd>
+<dd> show hidden files, like in &#8216;ls -A&#8217;, default is --noall</dd>
 <dt><code>--[no]links</code></dt>
-<dd> follow linked directories, default is &#8211;nolinks</dd>
+<dd> follow linked directories, default is --nolinks</dd>
 <dt><code>--xterm</code> command</dt>
 <dd> X terminal call, default is &#8216;xterm -e&#8217;</dd>
 <dt><code>--exec-title</code> command</dt>
@@ -73,22 +73,22 @@ description: "fvwm-menu-directory – builds a directory browsing menu for fvwm"
 <dd> an fvwm Exec command on +x files, default is &#8216;-&#8216;, which means the same command as on regular files. If no command is given, it is assumed to be empty &#8211; simply run the +x file. If the command is not started with &#8216;^&#8217; X terminal call is prepended. The actual file name is appended to the command.</dd>
 <dt><code>--command-title</code> command</dt>
 <dd> an fvwm command to execute on title. If this option is not given (or command is &#8216;-&#8216;), the <tt>&quot;--exec-title&quot;</tt> is used instead. In the command, <tt>%d</tt> is substituted with the full directory path. </dd>
-<p> In fact, <i>&#8211;exec-title=tcsh</i> is equivalent to <i>&#8211;command-title=&#8217;Exec cd &#8220;%d&#8221;; xterm -e tcsh&#8217;</i> </p>
+<p> In fact, <i>--exec-title=tcsh</i> is equivalent to <i>--command-title=&#8217;Exec cd &#8220;%d&#8221;; xterm -e tcsh&#8217;</i> </p>
 <p> The empty value disables the title action.</p>
 <dt><code>--command-file</code> command</dt>
 <dd> an fvwm command to execute on regular files. If this option is not given (or command is &#8216;-&#8216;), the <tt>&quot;--exec-file&quot;</tt> is used instead. In the command, <tt>%f</tt> is substituted with the full file path. </dd>
-<p> In fact, &#8211;exec-file=vi is equivalent to &#8211;command-file=&#8217;Exec xterm -e vi &#8220;%f&#8221;&#8217;</p>
+<p> In fact, --exec-file=vi is equivalent to --command-file=&#8217;Exec xterm -e vi &#8220;%f&#8221;&#8217;</p>
 <dt><code>--command-app</code> command</dt>
 <dd> an fvwm command to execute on +x files. If this option is not given (or command is &#8216;-&#8216;), the <tt>&quot;--command-app&quot;</tt> is used instead. In the command, <tt>%f</tt> is substituted with the full file path. </dd>
-<p> In fact, &#8211;exec-app=^exec is equivalent to &#8211;command-app=&#8217;Exec exec &#8220;%f&#8221;&#8217;</p>
+<p> In fact, --exec-app=^exec is equivalent to --command-app=&#8217;Exec exec &#8220;%f&#8221;&#8217;</p>
 <dt><code>--[no]reuse</code></dt>
-<dd> no pop-up menus, reuse the same menu, default is &#8211;noreuse. When you specify this option the Menu action is used, not Popup. Also, the &#8211;name parameter is not ignored, and &#8211;dir parameter is ignored if there is ~/.fvwm/.fvwm-menu-directory.dir file. This file is only created or used with this option specified, it is the only solution for the current fvwm menu state.</dd>
+<dd> no pop-up menus, reuse the same menu, default is --noreuse. When you specify this option the Menu action is used, not Popup. Also, the --name parameter is not ignored, and --dir parameter is ignored if there is ~/.fvwm/.fvwm-menu-directory.dir file. This file is only created or used with this option specified, it is the only solution for the current fvwm menu state.</dd>
 <dt><code>--[no]check-subdirs</code></dt>
-<dd> check all subdirs for having execute (+x) permission and replace &#8220;Popup&#8221;/&#8220;Menu&#8221; command with &#8220;Nop&#8221; for these without permissions. This has a visual effect of disabling popup triangle in the subdirectory item. The default is &#8211;nocheck-subdirs, because: 1) enabling this slows a bit the script, 2) with this option enabled, if no icons used and no dir/file separate sorting used there is no way to know that the item is directory and not file.</dd>
+<dd> check all subdirs for having execute (+x) permission and replace &#8220;Popup&#8221;/&#8220;Menu&#8221; command with &#8220;Nop&#8221; for these without permissions. This has a visual effect of disabling popup triangle in the subdirectory item. The default is --nocheck-subdirs, because: 1) enabling this slows a bit the script, 2) with this option enabled, if no icons used and no dir/file separate sorting used there is no way to know that the item is directory and not file.</dd>
 <dt><code>--special-dirs</code> value</dt>
 <dd> add .. or ~ or / special directories according to given optional value. Without with option these directories are not added. Default value if not specified is &#8220;1,2&#8221;. The value is comma separated ordered special directory indexes, where 1 is parent directory, 2 is home directory, 3 is root directory. If minus is prepended to the value, special directories are added at the bottom of menu instead of top. Value &#8220;0&#8221; or any bad value is equivalent to non-specifying this option at all.</dd>
 <dt><code>--[no]memory-for-speed</code></dt>
-<dd> use speed optimization, i.e. use previously created directory menus without destroying it when closed, default is &#8211;nomemory-for-speed </dd>
+<dd> use speed optimization, i.e. use previously created directory menus without destroying it when closed, default is --nomemory-for-speed </dd>
 <pre>
     Warning: speed optimization takes up a lot of memory
     that is never free'd again while fvwm is running.

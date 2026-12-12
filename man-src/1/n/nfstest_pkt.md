@@ -15,66 +15,66 @@ description: "nfstest_pkt – Packet trace decoder"
 <p> Decode and display all packets in the packet trace file(s) given. The match option gives the ability to search for specific packets within the packet trace file. Other options allow displaying of their corresponding call or reply when only one or the other is matched. Only a range of packets can be displayed if the start and/or end options are used. </p>
 <p> There are three levels of verbosity in which they are specified using a bitmap, where the most significant bit gives a more verbose output. Verbose level 1 is used as a default where each packet is displayed condensed to one line using the last layer of the packet as the main output. By default only the NFS packets (NFS, MOUNT, NLM, etc.) are displayed. </p>
 <p> The packet trace files are processed either serially or in parallel. The packets are displayed using their timestamps so they are always displayed in the correct order even if the files given are out of order. If the packet traces were captured one after the other the packets are displayed serially, first the packets of the first file according to their timestamps, then the second and so forth. If the packet traces were captured at the same time on multiple clients the packets are displayed in parallel, packets are interleaved from all the files when displayed again according to their timestamps. </p>
-<p> Note: When using the &#8211;call option, a packet call can be displayed out of order if the call is not matched explicitly but its reply is matched so its corresponding call is displayed right before the reply. </p>
+<p> Note: When using the --call option, a packet call can be displayed out of order if the call is not matched explicitly but its reply is matched so its corresponding call is displayed right before the reply. </p>
 <h2>OPTIONS</h2>
 <dl>
-<dt>&#8211;version</dt>
+<dt>--version</dt>
 <dd> show program&#8217;s version number and exit</dd>
-<dt>-h, &#8211;help</dt>
+<dt>-h, --help</dt>
 <dd> show this help message and exit</dd>
-<dt>-v VERBOSE, &#8211;verbose=VERBOSE</dt>
+<dt>-v VERBOSE, --verbose=VERBOSE</dt>
 <dd> Verbose level bitmask [default: 1]. bitmap 0x01: one line per packet. bitmap 0x02: one line per layer. bitmap 0x04: real verbose.</dd>
-<dt>-l LAYERS, &#8211;layers=LAYERS</dt>
+<dt>-l LAYERS, --layers=LAYERS</dt>
 <dd> Layers to display [default: &#8216;nfs,nlm,mount,portmap&#8217;]. Valid layers: ethernet, ip, tcp, udp, rpc, nfs, nlm, mount, portmap</dd>
-<dt>-s START, &#8211;start=START</dt>
+<dt>-s START, --start=START</dt>
 <dd> Start index [default: 0]</dd>
-<dt>-e END, &#8211;end=END</dt>
+<dt>-e END, --end=END</dt>
 <dd> End index [default: 0]</dd>
-<dt>-m MATCH, &#8211;match=MATCH</dt>
+<dt>-m MATCH, --match=MATCH</dt>
 <dd> Match string [default: True]</dd>
-<dt>-c, &#8211;call</dt>
+<dt>-c, --call</dt>
 <dd> If matching a reply packet, include its coresponding call in the output</dd>
-<dt>-r, &#8211;reply</dt>
+<dt>-r, --reply</dt>
 <dd> If matching a call packet, include its coresponding reply in the output</dd>
-<dt>-d DISPLAY, &#8211;display=DISPLAY</dt>
+<dt>-d DISPLAY, --display=DISPLAY</dt>
 <dd> Print specific packet or part of a packet [default: pkt]</dd>
-<dt>-z TZ, &#8211;tz=TZ</dt>
+<dt>-z TZ, --tz=TZ</dt>
 <dd> Time zone to use to display timestamps </dd>
 </dl>
 <h3>RPC display:</h3>
 <dl>
-<dt>&#8211;rpc-type=RPC_TYPE</dt>
+<dt>--rpc-type=RPC_TYPE</dt>
 <dd> Display RPC type [default: True]</dd>
-<dt>&#8211;rpc-load=RPC_LOAD</dt>
+<dt>--rpc-load=RPC_LOAD</dt>
 <dd> Display RPC load type (NFS, NLM, etc.) [default: True]</dd>
-<dt>&#8211;rpc-ver=RPC_VER</dt>
+<dt>--rpc-ver=RPC_VER</dt>
 <dd> Display RPC load version [default: True]</dd>
-<dt>&#8211;rpc-xid=RPC_XID</dt>
+<dt>--rpc-xid=RPC_XID</dt>
 <dd> Display RPC xid [default: True] </dd>
 </dl>
 <h3>Packet display:</h3>
 <dl>
-<dt>&#8211;nfs-mainop=NFS_MAINOP</dt>
+<dt>--nfs-mainop=NFS_MAINOP</dt>
 <dd> Display NFSv4 main operation only [default: False]</dd>
-<dt>&#8211;load-body=LOAD_BODY</dt>
+<dt>--load-body=LOAD_BODY</dt>
 <dd> Display RPC payload body [default: True]</dd>
-<dt>&#8211;crc16=CRC16</dt>
+<dt>--crc16=CRC16</dt>
 <dd> Display CRC16 encoded strings [default: True]</dd>
-<dt>&#8211;crc32=CRC32</dt>
+<dt>--crc32=CRC32</dt>
 <dd> Display CRC32 encoded strings [default: True]</dd>
-<dt>&#8211;strsize=STRSIZE</dt>
+<dt>--strsize=STRSIZE</dt>
 <dd> Truncate all strings to this size [default: 0] </dd>
 </dl>
 <h3>Debug:</h3>
 <dl>
-<dt>&#8211;enum-check=ENUM_CHECK</dt>
+<dt>--enum-check=ENUM_CHECK</dt>
 <dd> If set to True, enums are strictly enforced [default: True]</dd>
-<dt>&#8211;debug-level=DEBUG_LEVEL</dt>
+<dt>--debug-level=DEBUG_LEVEL</dt>
 <dd> Set debug level messages</dd></dl>
 <h2>EXAMPLES</h2>
 <p> # Display all NFS packets (one line per packet)<br/>
  # Display only the NFS packets by default.<br/>
- # Default for &#8211;verbose option is 1 &#8212; one line per packet<br/>
+ # Default for --verbose option is 1 &#8212; one line per packet<br/>
  $ nfstest_pkt /tmp/trace.cap </p>
 <p> # Display all NFS packets (one line per layer)<br/>
  $ nfstest_pkt -v 2 /tmp/trace.cap </p>
@@ -120,19 +120,19 @@ description: "nfstest_pkt – Packet trace decoder"
 <p> # Display all packets truncating all strings to 100 bytes<br/>
  # This is useful when some packets are very large and there<br/>
  # is no need to display all the data<br/>
- $ nfstest_pkt &#8211;strsize 100 -v 2 -l all /tmp/trace.cap </p>
+ $ nfstest_pkt --strsize 100 -v 2 -l all /tmp/trace.cap </p>
 <p> # Display all NFSv4 packets displaying the main operation of the compound<br/>
  # e.g., display &quot;WRITE&quot; instead of &quot;SEQUENCE;PUTFH;WRITE&quot;<br/>
- $ nfstest_pkt &#8211;nfs-mainop 1 -l nfs /tmp/trace.cap </p>
+ $ nfstest_pkt --nfs-mainop 1 -l nfs /tmp/trace.cap </p>
 <p> # Have all CRC16 strings displayed as plain strings<br/>
  # e.g., display unformatted state ids<br/>
- $ nfstest_pkt &#8211;crc16 0 /tmp/trace.cap </p>
+ $ nfstest_pkt --crc16 0 /tmp/trace.cap </p>
 <p> # Have all CRC32 strings displayed as plain strings<br/>
  # e.g., display unformatted file handles<br/>
- $ nfstest_pkt &#8211;crc32 0 /tmp/trace.cap </p>
+ $ nfstest_pkt --crc32 0 /tmp/trace.cap </p>
 <p> # Display packets using India time zone<br/>
- $ nfstest_pkt &#8211;tz &quot;UTC-5:30&quot; /tmp/trace.cap<br/>
- $ nfstest_pkt &#8211;tz &quot;Asia/Kolkata&quot; /tmp/trace.cap </p>
+ $ nfstest_pkt --tz &quot;UTC-5:30&quot; /tmp/trace.cap<br/>
+ $ nfstest_pkt --tz &quot;Asia/Kolkata&quot; /tmp/trace.cap </p>
 <p> # Display all packets for all trace files given<br/>
  # The packets are displayed in order using their timestamps<br/>
  $ nfstest_pkt trace1.cap trace2.cap trace3.cap</p>

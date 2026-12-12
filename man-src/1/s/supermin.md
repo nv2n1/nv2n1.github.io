@@ -42,20 +42,20 @@ supermin-- prepare - o OUTPUTDIR PACKAGE[PACKAGE...] supermin-- build - o OUTPUT
 <p> The supermin tool can be used in two modes, <code>preparing</code> a tiny supermin appliance, which is done on a build system. And <code>building</code>, which takes the supermin appliance and constructs a full, bootable appliance, which is done on the end user&#8217;s system. </p>
 <p> Supermin does not need to be run as root, and generally <i>should not</i> be run as root. It does not affect the host system or the packages installed on the host system. </p>
 <p> <i></i><i>PREPARE MODE</i><i></i> </p>
-<p> <i>&#8211;prepare</i> creates the tiny supermin appliance in the given output directory. You give it a list of packages that you want installed, and supermin will automatically find the dependencies. The list of packages has to be installed on the host machine. </p>
+<p> <i>--prepare</i> creates the tiny supermin appliance in the given output directory. You give it a list of packages that you want installed, and supermin will automatically find the dependencies. The list of packages has to be installed on the host machine. </p>
 <p> For example: </p>
 <pre>
  supermin --prepare bash coreutils -o supermin.d
 </pre>
 <p> creates a supermin appliance containing the packages <tt>&quot;bash&quot;</tt> and <tt>&quot;coreutils&quot;</tt>. Specifically, it creates some files in directory <i>supermin.d</i>. This directory <i>is</i> the supermin appliance. (See &#8220;SUPERMIN APPLIANCES&#8221; below). </p>
-<p> It is intended that the <i>&#8211;prepare</i> step is done on a central build machine, and the supermin appliance is distributed to end users (which is easy because supermin appliances are so small). </p>
+<p> It is intended that the <i>--prepare</i> step is done on a central build machine, and the supermin appliance is distributed to end users (which is easy because supermin appliances are so small). </p>
 <p> <i></i><i>BUILD MODE</i><i></i> </p>
-<p> <i>&#8211;build</i> (previously a separate program called <tt>&quot;supermin-helper&quot;</tt>) builds the full appliance from the supermin appliance: </p>
+<p> <i>--build</i> (previously a separate program called <tt>&quot;supermin-helper&quot;</tt>) builds the full appliance from the supermin appliance: </p>
 <pre>
  supermin --build --format ext2 supermin.d -o appliance.d
 </pre>
 <p> This will create files called <i>appliance.d/kernel</i>, <i>appliance.d/root</i> etc, which is the full sized bootable appliance. </p>
-<p> It is intended that the <i>&#8211;build</i> step is done on the end user&#8217;s machine at the last second before the appliance is needed. The packages in the supermin appliance (those specified when the supermin appliance was prepared) must be installed on the end user&#8217;s machine. </p>
+<p> It is intended that the <i>--build</i> step is done on the end user&#8217;s machine at the last second before the appliance is needed. The packages in the supermin appliance (those specified when the supermin appliance was prepared) must be installed on the end user&#8217;s machine. </p>
 <p> Build and cache </p>
 <p> Typically you want to rebuild the appliance on the end user machine only on demand. Supermin has some extra options to make this easy: </p>
 <pre><code>
@@ -73,14 +73,14 @@ supermin-- build-- if - newer-- lock / run / user /`id - u`/ supermin.lock-- for
 <dt><code>--build</code></dt>
 <dd> Build the full appliance from the supermin appliance. This used to be a separate program called <tt>&quot;supermin-helper&quot;</tt>.</dd>
 <dt><code>--copy-kernel</code></dt>
-<dd> (<i>&#8211;build</i> mode only) </dd>
+<dd> (<i>--build</i> mode only) </dd>
 <p> Copy the kernel (and device tree, if created) instead of symlinking to the kernel in <i>/boot</i>. </p>
 <p> This is fractionally slower, but is necessary if you want to change the permissions or SELinux label on the kernel or device tree.</p>
 <dt><code>-f</code> FORMAT</dt>
 <dt><code>--format</code> FORMAT</dt>
-<dd> (<i>&#8211;build</i> mode only) </dd>
+<dd> (<i>--build</i> mode only) </dd>
 <p> Select the output format for the full appliance. </p>
-<p> There is no default. When using <i>&#8211;build</i> you must specify the <i>&#8211;format</i> option. </p>
+<p> There is no default. When using <i>--build</i> you must specify the <i>--format</i> option. </p>
 <p> Possible formats are:</p>
 <dl>
 <dl>
@@ -92,48 +92,48 @@ supermin-- build-- if - newer-- lock / run / user /`id - u`/ supermin.lock-- for
 <dt>ext2</dt>
 <dd> An ext2 filesystem disk image. </dd>
 <p> The output kernel is written to <i>OUTPUTDIR/kernel</i>, a small initramfs which can mount the appliance to <i>OUTPUTDIR/initrd</i>, and the ext2 filesystem image to <i>OUTPUTDIR/root</i>. (Where <i></i><i>OUTPUTDIR</i><i></i> is specified by the <i>-o</i> option). </p>
-<p> The filesystem (<i>OUTPUTDIR/root</i>) has a default size of 4 GB (see also the <i>&#8211;size</i> option).</dl>
+<p> The filesystem (<i>OUTPUTDIR/root</i>) has a default size of 4 GB (see also the <i>--size</i> option).</dl>
 </dl>
 <dl>
 </dl>
 <dt><code>--host-cpu</code> CPU</dt>
-<dd> (<i>&#8211;build</i> mode only) </dd>
+<dd> (<i>--build</i> mode only) </dd>
 <p> Specify the host CPU (eg. <tt>&quot;i686&quot;</tt>, <tt>&quot;x86_64&quot;</tt>). This is used as a substring match when searching for compatible kernels. If not specified, it defaults to the host CPU that supermin was compiled on.</p>
 <dt><code>--if-newer</code></dt>
-<dd> (<i>&#8211;build</i> mode only) </dd>
+<dd> (<i>--build</i> mode only) </dd>
 <p> The output directory is checked and it is <i>not</i> rebuilt unless it needs to be. </p>
 <p> This is done by consulting the dates of the host package database (<i>/var/lib/rpm</i> etc), the input supermin files, and the output directory. The operation is only carried out if either the host package database or the input supermin files are newer than the output directory. </p>
-<p> See also <i>&#8211;lock</i> below.</p>
+<p> See also <i>--lock</i> below.</p>
 <dt><code>--include-packagelist</code></dt>
-<dd> (<i>&#8211;build</i> mode only) </dd>
+<dd> (<i>--build</i> mode only) </dd>
 <p> Add a <i>/packagelist</i> file inside the generated chroot or ext2 filesystem, containing a sorted list of all the packages used to build the appliance. </p>
 <p> Mostly useful for debugging, as it makes it easier to find out e.g. which version of a package was copied in the appliance.</p>
 <dt><code>--list-drivers</code></dt>
 <dd> List the package manager drivers compiled into supermin, and whether the corresponding package manager is detected on the current system.</dd>
 <dt><code>--lock</code> LOCKFILE</dt>
-<dd> (<i>&#8211;build</i> mode only) </dd>
-<p> If multiple parallel runs of supermin need to build a full appliance, then you can use the <i>&#8211;lock</i> option to ensure they do not stomp on each other. </p>
+<dd> (<i>--build</i> mode only) </dd>
+<p> If multiple parallel runs of supermin need to build a full appliance, then you can use the <i>--lock</i> option to ensure they do not stomp on each other. </p>
 <p> The lock file is used to provide mutual exclusion so only one instance of supermin will run at a time. </p>
 <p> Note that the lock file <code>must not</code> be stored inside the output directory.</p>
 <dt><code>-o</code> OUTPUTDIR</dt>
 <dd> Select the output directory. </dd>
-<p> When using <i>&#8211;prepare</i>, this is the directory where the supermin appliance will be written. When using <i>&#8211;build</i>, this is the directory where the full appliance, kernel etc will be written. </p>
+<p> When using <i>--prepare</i>, this is the directory where the supermin appliance will be written. When using <i>--build</i>, this is the directory where the full appliance, kernel etc will be written. </p>
 <p> <code>Any previous contents of the output directory are deleted</code>, and a new output directory is created. </p>
-<p> The output directory is created (nearly) atomically by constructing a temporary directory called something like <i></i><i>OUTPUTDIR</i><i>.abc543</i>, then renaming the old output directory (if present) and deleting it, and then renaming the temporary directory to <i></i><i>OUTPUTDIR</i><i></i>. By combining this option with <i>&#8211;lock</i> you can ensure that multiple parallel runs of supermin do not conflict with each other.</p>
+<p> The output directory is created (nearly) atomically by constructing a temporary directory called something like <i></i><i>OUTPUTDIR</i><i>.abc543</i>, then renaming the old output directory (if present) and deleting it, and then renaming the temporary directory to <i></i><i>OUTPUTDIR</i><i></i>. By combining this option with <i>--lock</i> you can ensure that multiple parallel runs of supermin do not conflict with each other.</p>
 <dt><code>--packager-config</code> CONFIGFILE</dt>
-<dd> (<i>&#8211;prepare</i> mode only) </dd>
+<dd> (<i>--prepare</i> mode only) </dd>
 <p> Set the configuration file for the package manager. This allows you to specify alternate software repositories. </p>
 <p> For ArchLinux, this sets the pacman configuration file (default <i>/etc/pacman.conf</i>). See <i>pacman.conf</i>(5). </p>
 <p> For Yum/RPM distributions, this sets the yum configuration file (default <i>/etc/yum.conf</i>). See <i>yum.conf</i>(5).</p>
 <dt><code>--prepare</code></dt>
 <dd> Prepare the supermin appliance.</dd>
 <dt><code>--use-installed</code></dt>
-<dd> (<i>&#8211;prepare</i> mode only) </dd>
+<dd> (<i>--prepare</i> mode only) </dd>
 <p> If packages are already installed, use the contents (from the local filesystem) instead of downloading them. </p>
 <p> Note that this can cause malformed appliances if local files have been changed from what was originally in the package. This is particularly a problem for configuration files. </p>
 <p> However this option is useful in some controlled situations: for example when using supermin inside a freshly installed chroot, or if you have no network access during the build.</p>
 <dt><code>--size</code> SIZE</dt>
-<dd> (<i>&#8211;build</i> mode only) </dd>
+<dd> (<i>--build</i> mode only) </dd>
 <p> Select the size of the output ext2 filesystem, where the size can be specified using common names such as <tt>&quot;32G&quot;</tt> (32 gigabytes) etc. </p>
 <p> If the size is not specified, a default size of 4 GB is used. </p>
 <p> To specify size in bytes, the number must be followed by the lowercase letter <i>b</i>, eg: <tt>&quot;--size 10737418240b&quot;</tt>.</p>

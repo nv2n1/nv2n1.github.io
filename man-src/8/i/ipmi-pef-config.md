@@ -99,7 +99,7 @@ description: "ipmi-pef-config – configure PEF values"
 <dt><code>-L</code>, <code>--listsections</code></dt>
 <dd>List available sections for checkout. Some sections in the list may not be checked out by default and may require verbosity to be increased.</dd>
 <dt><code>-v</code>, <code>--verbose</code></dt>
-<dd>Output verbose information. When used with &#8211;checkout, additional uncommon sections and/or fields will be shown. In <code>ipmi-pef-config,</code> this includes checking out sections for each channel on a system, if multiple channels exist.</dd>
+<dd>Output verbose information. When used with --checkout, additional uncommon sections and/or fields will be shown. In <code>ipmi-pef-config,</code> this includes checking out sections for each channel on a system, if multiple channels exist.</dd>
 <dt><code>-vv</code></dt>
 <dd>Output very verbose information. Output additional detailed information about what fields can and cannot be checked out, and sometimes the reason why. Sometimes output fields that are identified as unsupported on the motherboard.</dd>
 <dt><code>--lan-channel-number</code>=<i>NUMBER</i></dt>
@@ -119,9 +119,9 @@ description: "ipmi-pef-config – configure PEF values"
 <dd>Always prefix output, even if only one host is specified or communicating in-band. This option is primarily useful for scripting purposes. Option will be ignored if specified with the <code>-C</code> option.</dd></dl>
 <h2>General Use</h2>
 <p>Most users of will want to: </p>
-<p> A) Run with &#8211;checkout to get a copy of the current configuration and store it in a file. The standard output can be redirected to a file or a file can be specified with the &#8211;filename option. </p>
+<p> A) Run with --checkout to get a copy of the current configuration and store it in a file. The standard output can be redirected to a file or a file can be specified with the --filename option. </p>
 <p> B) Edit the configuration file with an editor. </p>
-<p> C) Commit the configuration back using the &#8211;commit option and specifying the configuration file with the &#8211;filename option. The configuration can be committed to multiple hosts in parallel via the hostrange support. </p>
+<p> C) Commit the configuration back using the --commit option and specifying the configuration file with the --filename option. The configuration can be committed to multiple hosts in parallel via the hostrange support. </p>
 <p> Although not typically necessarily, some motherboards do not store configuration values in non-volatile memory. Therefore, after system reboots, some configuration values may have changed. The user may wish to run configuration tools on each boot to ensure configuration values remain.</p>
 <h2>Editing The Checkout File</h2>
 <p>Options for editing fields in the checkout file are usually listed in a comment above the field. When there are to many options to make it practical, they are listed here in the MAN page.</p>
@@ -129,7 +129,7 @@ description: "ipmi-pef-config – configure PEF values"
 <dt><code>Sensor_Type Options</code></dt>
 <dd>Reserved, Temperature, Voltage, Current, Fan, Physical_Security, Platform_Security_Violation_Attempt, Processor, Power_Supply, Power_Unit, Cooling_Device, Other_Units_Based_Sensor, Memory, Drive_Slot, Post_Memory_Resize, System_Firmware_Progress, Event_Logging_Disabled, Watchdog1, System_Event, Critical_Interrupt, Button_Switch, Module_Board, Microcontroller_Coprocessor, Add_In_Card, Chassis, Chip_Set, Other_FRU, Cable_Interconnect, Terminator, System_Boot_Initiated, Boot_Error, OS_Boot, OS_Critical_Stop, Slot_Connector, System_ACPI_Power_State, Watchdog2, Platform_Alert, Entity_Presence, Monitor_Asic_IC, Lan, Management_Subsystem_Health, Battery, Session_Audit, Version_Change, FRU_State, and Any</dd></dl>
 <h2>Ipmi-Pef-Config Special Case Configuration Information</h2>
-<p>On some motherboards, multiple channels may exist for LAN IPMI communication. If multiple channels exist, configuration of both channels can be viewed and ultimately configured by running <i>&#8211;checkout</i> under verbose mode. Each section name will be suffixed appropriately with the word <i>Channel</i> and the channel number. For example, you might see a <i>Community_String_Channel_1</i> and <i>Community_String_Channel_3</i>, where you can configure the Community String on Channels 1 and 3 respectively.</p>
+<p>On some motherboards, multiple channels may exist for LAN IPMI communication. If multiple channels exist, configuration of both channels can be viewed and ultimately configured by running <i>--checkout</i> under verbose mode. Each section name will be suffixed appropriately with the word <i>Channel</i> and the channel number. For example, you might see a <i>Community_String_Channel_1</i> and <i>Community_String_Channel_3</i>, where you can configure the Community String on Channels 1 and 3 respectively.</p>
 <h2>Hostranged Support</h2>
 <p>Multiple hosts can be input either as an explicit comma separated lists of hosts or a range of hostnames in the general form: prefix[n-m,l-k,&#8230;], where n &lt; m and l &lt; k, etc. The later form should not be confused with regular expression character classes (also denoted by []). For example, foo[19] does not represent foo1 or foo9, but rather represents a degenerate range: foo19. </p>
 <p> This range syntax is meant only as a convenience on clusters with a prefixNN naming convention and specification of ranges should not be considered necessary &#8212; the list foo1,foo9 could be specified as such, or by the range foo[1,9]. </p>

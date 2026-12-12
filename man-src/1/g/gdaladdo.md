@@ -35,16 +35,16 @@ gdaladdo[-r{nearest, average, gauss, cubic, average_mp, average_magphase, mode}]
 <p> Selecting a level value like <i>2</i> causes an overview level that is 1/2 the resolution (in each dimension) of the base layer to be computed. If the file has existing overview levels at a level selected, those levels will be recomputed and rewritten in place. </p>
 <p> For internal GeoTIFF overviews (or external overviews in GeoTIFF format), note that -clean does not shrink the file. A later run of gdaladdo with overview levels will cause the file to be expanded, rather than reusing the space of the previously deleted overviews. If you just want to change the resampling method on a file that already has overviews computed, you don&#8217;t need to clean the existing overviews. </p>
 <p> Some format drivers do not support overviews at all. Many format drivers store overviews in a secondary file with the extension .ovr that is actually in TIFF format. By default, the GeoTIFF driver stores overviews internally to the file operated on (if it is writeable), unless the -ro flag is specified. </p>
-<p> Most drivers also support an alternate overview format using Erdas Imagine format. To trigger this use the USE_RRD=YES configuration option. This will place the overviews in an associated .aux file suitable for direct use with Imagine or ArcGIS as well as GDAL applications. (eg &#8211;config USE_RRD YES)</p>
+<p> Most drivers also support an alternate overview format using Erdas Imagine format. To trigger this use the USE_RRD=YES configuration option. This will place the overviews in an associated .aux file suitable for direct use with Imagine or ArcGIS as well as GDAL applications. (eg --config USE_RRD YES)</p>
 <h2>External overviews in GeoTIFF format</h2>
-<p> External overviews created in TIFF format may be compressed using the COMPRESS_OVERVIEW configuration option. All compression methods, supported by the GeoTIFF driver, are available here. (eg &#8211;config COMPRESS_OVERVIEW DEFLATE). The photometric interpretation can be set with &#8211;config PHOTOMETRIC_OVERVIEW {RGB,YCBCR,&#8230;}, and the interleaving with &#8211;config INTERLEAVE_OVERVIEW {PIXEL|BAND}. </p>
-<p> For JPEG compressed external overviews, the JPEG quality can be set with &#8216;&#8211;config JPEG_QUALITY_OVERVIEW value&#8217; (GDAL 1.7.0 or later). </p>
-<p> For LZW or DEFLATE compressed external overviews, the predictor value can be set with &#8216;&#8211;config PREDICTOR_OVERVIEW 1|2|3&#8217; (GDAL 1.8.0 or later). </p>
+<p> External overviews created in TIFF format may be compressed using the COMPRESS_OVERVIEW configuration option. All compression methods, supported by the GeoTIFF driver, are available here. (eg --config COMPRESS_OVERVIEW DEFLATE). The photometric interpretation can be set with --config PHOTOMETRIC_OVERVIEW {RGB,YCBCR,&#8230;}, and the interleaving with --config INTERLEAVE_OVERVIEW {PIXEL|BAND}. </p>
+<p> For JPEG compressed external overviews, the JPEG quality can be set with &#8216;--config JPEG_QUALITY_OVERVIEW value&#8217; (GDAL 1.7.0 or later). </p>
+<p> For LZW or DEFLATE compressed external overviews, the predictor value can be set with &#8216;--config PREDICTOR_OVERVIEW 1|2|3&#8217; (GDAL 1.8.0 or later). </p>
 <p> To produce the smallest possible JPEG-In-TIFF overviews, you should use : </p>
 <pre>
 --config COMPRESS_OVERVIEW JPEG --config PHOTOMETRIC_OVERVIEW YCBCR --config INTERLEAVE_OVERVIEW PIXEL
 </pre>
-<p> Starting with GDAL 1.7.0, external overviews can be created in the BigTIFF format by using the BIGTIFF_OVERVIEW configuration option : &#8211;config BIGTIFF_OVERVIEW {IF_NEEDED|IF_SAFER|YES|NO}. The default value is IF_NEEDED. The behaviour of this option is exactly the same as the BIGTIFF creation option documented in the GeoTIFF driver documentation. </p>
+<p> Starting with GDAL 1.7.0, external overviews can be created in the BigTIFF format by using the BIGTIFF_OVERVIEW configuration option : --config BIGTIFF_OVERVIEW {IF_NEEDED|IF_SAFER|YES|NO}. The default value is IF_NEEDED. The behaviour of this option is exactly the same as the BIGTIFF creation option documented in the GeoTIFF driver documentation. </p>
 <dl>
 <dt>&bull;</dt>
 <dd> YES forces BigTIFF.</dd>

@@ -33,8 +33,8 @@ description: "bsondump – MongoDB BSON Utility"
 <dt><code>--version</code></dt>
 <dd> Returns the <code>bsondump</code> release number.</dd>
 <dt><code>--objcheck</code></dt>
-<dd> Validates each <i>BSON</i> object before outputting it in <i>JSON</i> format. By default, <code>bsondump</code> enables <i>&#8211;objcheck</i>. For objects with a high degree of sub-document nesting, <i>&#8211;objcheck</i> can have a small impact on performance. You can set <i>&#8211;noobjcheck</i> to disable object checking. </dd>
-<p> Changed in version 2.4: MongoDB enables <i>&#8211;objcheck</i> by default, to prevent any client from inserting malformed or invalid BSON into a MongoDB database. </p>
+<dd> Validates each <i>BSON</i> object before outputting it in <i>JSON</i> format. By default, <code>bsondump</code> enables <i>--objcheck</i>. For objects with a high degree of sub-document nesting, <i>--objcheck</i> can have a small impact on performance. You can set <i>--noobjcheck</i> to disable object checking. </dd>
+<p> Changed in version 2.4: MongoDB enables <i>--objcheck</i> by default, to prevent any client from inserting malformed or invalid BSON into a MongoDB database. </p>
 <dt><code>--noobjcheck</code></dt>
 <dd> New in version 2.4. </dd>
 <p> Disables the default document validation that MongoDB performs on all incoming BSON documents.</p>

@@ -181,7 +181,7 @@ description: "std::regex_constants –"
 <p>The expression does not match an empty sequence. </p>
 <p> Definition at line 240 of file regex_constants.h.</p>
 <h3>constexpr <code>match_flag_type</code> std::regex_constants::match_prev_avail</h3>
-<p>&#8211;first is a valid iterator position. When this flag is set then the flags match_not_bol and match_not_bow are ignored by the regular expression algorithms 28.11 and iterators 28.12. </p>
+<p>--first is a valid iterator position. When this flag is set then the flags match_not_bol and match_not_bow are ignored by the regular expression algorithms 28.11 and iterators 28.12. </p>
 <p> Definition at line 252 of file regex_constants.h.</p>
 <h3>constexpr <code>syntax_option_type</code> std::regex_constants::nosubs</h3>
 <p>Specifies that when a regular expression is matched against a character container sequence, no sub-expression matches are to be stored in the supplied match_results structure. </p>

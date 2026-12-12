@@ -10,7 +10,7 @@ description: "libreoffice – LibreOffice office suite"
 
 <p> libreoffice &#8211; LibreOffice office suite </p>
 <h2>SYNOPSIS</h2>
-<p> <code>libreoffice</code> [<code>--accept=</code><i>accept-string</i>] [<code>--base</code>] [<code>--calc</code>] [<code>--convert-to</code> output_file_extension[:output_filter_name] [&#8211;outdir output_dir] <i>file</i>]&#8230; [<code>--display </code><i>display</i>] [<code>--draw</code>] [<code>--global</code>] [<code>--headless</code>] [<code>--help</code>|<code>-h</code>|<code>-?</code>] [<code>--impress</code>] [<code>--invisible</code>] [<code>--infilter=&quot;&lt;filter&gt;&quot;</code>] [<code>--math</code>] [<code>--minimized</code>] [<code>-n </code><i>file</i>]&#8230; [<code>--nodefault</code>] [<code>--nolockcheck</code>] [<code>--nologo</code>] [<code>--norestore</code>] [<code>-o </code><i>file</i>]&#8230; [<code>-p </code><i>file</i>&#8230;] [<code>--print-to-file [--printer-name printer_name] [--outdir output_dir] file]&#8230; [--pt </code><i>printername</i> <i>file</i>&#8230;] [<code>--show </code><i>Impress file</i>]&#8230; [<code>--unaccept=</code><i>accept-string</i>] [<code>--terminate_after_init</code>] [<code>--view </code><i>file</i>]&#8230; [<code>--web</code>] [<code>--writer</code>] [<i>file</i>&#8230;]<br/>
+<p> <code>libreoffice</code> [<code>--accept=</code><i>accept-string</i>] [<code>--base</code>] [<code>--calc</code>] [<code>--convert-to</code> output_file_extension[:output_filter_name] [--outdir output_dir] <i>file</i>]&#8230; [<code>--display </code><i>display</i>] [<code>--draw</code>] [<code>--global</code>] [<code>--headless</code>] [<code>--help</code>|<code>-h</code>|<code>-?</code>] [<code>--impress</code>] [<code>--invisible</code>] [<code>--infilter=&quot;&lt;filter&gt;&quot;</code>] [<code>--math</code>] [<code>--minimized</code>] [<code>-n </code><i>file</i>]&#8230; [<code>--nodefault</code>] [<code>--nolockcheck</code>] [<code>--nologo</code>] [<code>--norestore</code>] [<code>-o </code><i>file</i>]&#8230; [<code>-p </code><i>file</i>&#8230;] [<code>--print-to-file [--printer-name printer_name] [--outdir output_dir] file]&#8230; [--pt </code><i>printername</i> <i>file</i>&#8230;] [<code>--show </code><i>Impress file</i>]&#8230; [<code>--unaccept=</code><i>accept-string</i>] [<code>--terminate_after_init</code>] [<code>--view </code><i>file</i>]&#8230; [<code>--web</code>] [<code>--writer</code>] [<i>file</i>&#8230;]<br/>
  <code>lobase</code><br/>
  <code>localc</code><br/>
  <code>lodraw</code><br/>
@@ -32,12 +32,12 @@ description: "libreoffice – LibreOffice office suite"
 <dd> Starts the wizard for a new Base document. </dd>
 <dt><code>--calc</code></dt>
 <dd> Starts with a new Calc document. </dd>
-<dt><code>--convert-to</code> output_file_extension[:output_filter_name] [&#8211;outdir output_dir] <i>file</i>&#8230;</dt>
-<dd> Batch converts files. If <i>&#8211;outdir</i> is not specified then the current working directory is used as the output directory for the converted files. It implies <i>&#8211;headless</i>. </dd>
+<dt><code>--convert-to</code> output_file_extension[:output_filter_name] [--outdir output_dir] <i>file</i>&#8230;</dt>
+<dd> Batch converts files. If <i>--outdir</i> is not specified then the current working directory is used as the output directory for the converted files. It implies <i>--headless</i>. </dd>
 <p> Examples: </p>
 <p> <code>--convert-to</code> pdf *.doc </p>
 <p> Converts all .doc files to PDFs. </p>
-<p> <code>--convert-to</code> pdf:writer_pdf_Export &#8211;outdir /home/user *.doc </p>
+<p> <code>--convert-to</code> pdf:writer_pdf_Export --outdir /home/user *.doc </p>
 <p> Converts all .doc files to PDFs using the settings in the Writer PDF export dialog and saving them in /home/user. </p>
 <dt><code>--display </code><i>display</i></dt>
 <dd> This option specifies the X server to use; see <code><a href="/docs/linux/man/7-x/">X</a></code>(7) </dd>
@@ -48,7 +48,7 @@ description: "libreoffice – LibreOffice office suite"
 <dt><code>--headless</code></dt>
 <dd> Starts in &quot;headless mode&quot;, which allows using the application without user a interface. </dd>
 <p> This special mode can be used when the application is controlled by external clients via the API. </p>
-<p> It implies &#8211;invisible and strictly ignores any GUI environment. &#8211;quickstart does not work with this parameter. </p>
+<p> It implies --invisible and strictly ignores any GUI environment. --quickstart does not work with this parameter. </p>
 <dt><code>--help</code>|<code>-h</code>|<code>-?</code></dt>
 <dd> Lists LibreOffice command line parameters. </dd>
 <dt><code>--impress</code></dt>
@@ -57,9 +57,9 @@ description: "libreoffice – LibreOffice office suite"
 <dd> Starts in invisible mode. </dd>
 <p> Neither the start-up logo nor the initial program window will be visible. LO can be controlled and documents and dialogs can be opened via the API. </p>
 <p> When started with this parameter, it can only be quit using the taskmanager (Windows) or the kill command (UNIX based systems). </p>
-<p> &#8211;quickstart does not work with this parameter. </p>
+<p> --quickstart does not work with this parameter. </p>
 <dt><code>--infilter=&quot;&lt;filter&gt;&quot;</code></dt>
-<dd> Force an input filter type if possible. For example &#8211;infilter=&quot;Calc Office Open XML&quot; only </dd>
+<dd> Force an input filter type if possible. For example --infilter=&quot;Calc Office Open XML&quot; only </dd>
 <dt><code>--math</code></dt>
 <dd> Starts with a new Math document. </dd>
 <dt><code>--minimized</code></dt>

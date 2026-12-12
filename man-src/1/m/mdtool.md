@@ -48,7 +48,7 @@ description: "mdtool – MonoDevelop Application Runner"
 <dd> <code>Options</code></dd>
 <dl>
 <dd> <code>--simple-makefiles , -s</code> Generates set of Makefiles with the most common targets, and a configuration script that does a basic check of package dependencies. Default is to generate Makefile structure based on Autotools with the standard targets and configuration scripts. </dd>
-<p> <code>-d:default-config</code> Configuration that the Makefile will build by default. Other configurations can be selected via the &#8216;&#8211;config&#8217; or &#8216;&#8211;enable-*&#8217; option of the generated configure script.</dl>
+<p> <code>-d:default-config</code> Configuration that the Makefile will build by default. Other configurations can be selected via the &#8216;--config&#8217; or &#8216;--enable-*&#8217; option of the generated configure script.</dl>
 </dl>
 <dt><code>setup command [arg1, .., argn2]</code></dt>
 <dd> Runs the MonoDevelop add-in setup command. You must specify a command to execute. If none is provided a list of commands is displayed</dd>

@@ -60,12 +60,12 @@ dialog-- begin 2 2 --yesno "" 0 0 --and-widget-- begin 4 4 --yesno "" 0 0 --and-
 <dd> Only the last widget is left visible:</dd>
 <dl>
 <dd>
-<p>dialog&#8211; clear&#8211; begin 2 2 &#8211;yesno &#8220;&#8221; 0 0 &#8211;and-widget&#8211; clear&#8211; begin 4 4 &#8211;yesno &#8220;&#8221; 0 0 &#8211;and-widget&#8211; begin 6 6 &#8211;yesno &#8220;&#8221; 0 0
+<p>dialog&#8211; clear&#8211; begin 2 2 --yesno &#8220;&#8221; 0 0 --and-widget&#8211; clear&#8211; begin 4 4 --yesno &#8220;&#8221; 0 0 --and-widget&#8211; begin 6 6 --yesno &#8220;&#8221; 0 0
 </dd></dl>
 <dd> All three widgets visible, staircase effect, ordered 3,2,1:</dd>
 <dl>
 <dd>
-<p>dialog&#8211; keep &#8211; window&#8211; begin 2 2 &#8211;yesno &#8220;&#8221; 0 0 &#8211;and-widget&#8211; keep &#8211; window&#8211; begin 4 4 &#8211;yesno &#8220;&#8221; 0 0 &#8211;and-widget&#8211; begin 6 6 &#8211;yesno &#8220;&#8221; 0 0
+<p>dialog&#8211; keep &#8211; window&#8211; begin 2 2 --yesno &#8220;&#8221; 0 0 --and-widget&#8211; keep &#8211; window&#8211; begin 4 4 --yesno &#8220;&#8221; 0 0 --and-widget&#8211; begin 6 6 --yesno &#8220;&#8221; 0 0
 </dd></dl>
 <dd> First and third widget visible, staircase effect, ordered 3,1:</dd>
 <dl>
@@ -164,7 +164,7 @@ dialog-- keep - window-- begin 2 2 --yesno "" 0 0 --and-widget-- clear-- begin 4
 <dd> Direct output to the given file descriptor. Most </i><code>dialog</code> scripts write to the standard error, but error messages may also be written there, depending on your script.</dd>
 <dt><code>--separator </code><i>string</dt>
 <dt></i><code>--output-separator</code><i>string</dt>
-<dd> Specify a string that will separate the output on </i><code>dialog</code>&#8216;s output from checklists, rather than a newline (for &#8211;separate-output) or a space. This applies to other widgets such as forms and editboxes which normally use a newline.</dd>
+<dd> Specify a string that will separate the output on </i><code>dialog</code>&#8216;s output from checklists, rather than a newline (for --separate-output) or a space. This applies to other widgets such as forms and editboxes which normally use a newline.</dd>
 <dt><code>--print-maxsize</dt>
 <dd> Print the maximum size of dialog boxes, i.e., the screen size, to dialog</code>&#8216;s output. This may be used alone, without other options.</dd>
 <dt><code>--print-size</dt>
@@ -414,7 +414,7 @@ dialog-- keep - window-- begin 2 2 --yesno "" 0 0 --and-widget-- clear-- begin 4
 <dl>
 <dt>1.</dt>
 <dd> Create a sample configuration file by typing:</dd></dl>
-<p> &quot;dialog &#8211;create-rc &lt;file&gt;&quot;</p>
+<p> &quot;dialog --create-rc &lt;file&gt;&quot;</p>
 <dl>
 <dt>2.</dt>
 <dd> At start, <code>dialog</code> determines the settings to use as follows:</dd>
@@ -765,7 +765,7 @@ bindkey formbox   BTAB form_prev
 <p> <code>Xdialog</code>&#8216;s manpage has a section discussing its compatibility with <code>dialog</code>. There are some differences not shown in the manpage. For example, the html documentation states</p>
 <dl>
 <dd>
-<p> Note: former Xdialog releases used the &quot; (line feed) as a results separator for the checklist widget; this has been changed to &quot;/&quot; in Xdialog v1.5.0 so to make it compatible with (c)dialog. In your old scripts using the Xdialog checklist, you will then have to add the &#8211;separate-output option before the &#8211;checklist one.</dd></dl>
+<p> Note: former Xdialog releases used the &quot; (line feed) as a results separator for the checklist widget; this has been changed to &quot;/&quot; in Xdialog v1.5.0 so to make it compatible with (c)dialog. In your old scripts using the Xdialog checklist, you will then have to add the --separate-output option before the --checklist one.</dd></dl>
 <p> <code>Dialog</code> has not used a different separator; the difference was likely due to confusion regarding some script.</p>
 <h3>WHIPTAIL</h3>
 <p> Then there is <code>whiptail</code>. For practical purposes, it is maintained by Debian (very little work is done by its upstream developers). Its documentation (README.whiptail) claims</p>

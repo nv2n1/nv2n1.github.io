@@ -115,45 +115,45 @@ description: "mr – a tool to manage all your version control repos"
 <h2>OPTIONS</h2>
 <dl>
 <dt>-d directory</dt>
-<dt>&#8211;directory directory</dt>
+<dt>--directory directory</dt>
 <dd> Specifies the topmost directory that <code>mr</code> should work in. The default is the current working directory.</dd>
 <dt>-c mrconfig</dt>
-<dt>&#8211;config mrconfig</dt>
+<dt>--config mrconfig</dt>
 <dd> Use the specified mrconfig file. The default is to use both <i>~/.mrconfig</i> as well as look for a <i>.mrconfig</i> file in the current directory, or in one of its parent directories.</dd>
 <dt>-f</dt>
-<dt>&#8211;force</dt>
+<dt>--force</dt>
 <dd> Force mr to act on repositories that would normally be skipped due to their configuration.</dd>
 <dt>-v</dt>
-<dt>&#8211;verbose</dt>
+<dt>--verbose</dt>
 <dd> Be verbose.</dd>
 <dt>-m</dt>
-<dt>&#8211;minimal</dt>
+<dt>--minimal</dt>
 <dd> Minimise output. If a command fails or there is any output then the usual output will be shown.</dd>
 <dt>-q</dt>
-<dt>&#8211;quiet</dt>
+<dt>--quiet</dt>
 <dd> Be quiet. This suppresses mr&#8217;s usual output, as well as any output from commands that are run (including stderr output). If a command fails, the output will be shown.</dd>
 <dt>-k</dt>
-<dt>&#8211;insecure</dt>
+<dt>--insecure</dt>
 <dd> Accept untrusted SSL certificates when bootstrapping.</dd>
 <dt>-s</dt>
-<dt>&#8211;stats</dt>
+<dt>--stats</dt>
 <dd> Expand the statistics line displayed at the end to include information about exactly which repositories failed and were skipped, if any.</dd>
 <dt>-i</dt>
-<dt>&#8211;interactive</dt>
+<dt>--interactive</dt>
 <dd> Interactive mode. If a repository fails to be processed, a subshell will be started which you can use to resolve or investigate the problem. Exit the subshell to continue the mr run.</dd>
 <dt>-n [number]</dt>
-<dt>&#8211;no-recurse [number]</dt>
+<dt>--no-recurse [number]</dt>
 <dd> If no number if specified, just operate on the repository for the current directory, do not recurse into deeper repositories. </dd>
 <p> If a number is specified, will recurse into repositories at most that many subdirectories deep. For example, with -n 2 it would recurse into ./src/foo, but not ./src/packages/bar.</p>
 <dt>-j [number]</dt>
-<dt>&#8211;jobs [number]</dt>
+<dt>--jobs [number]</dt>
 <dd> Run the specified number of jobs in parallel, or an unlimited number of jobs with no number specified. This can greatly speed up operations such as updates. It is not recommended for interactive operations. </dd>
 <p> Note that running more than 10 jobs at a time is likely to run afoul of ssh connection limits. Running between 3 and 5 jobs at a time will yield a good speedup in updates without loading the machine too much.</p>
 <dt>-t</dt>
-<dt>&#8211;trust-all</dt>
+<dt>--trust-all</dt>
 <dd> Trust all mrconfig files even if they are not listed in <i>~/.mrtrust</i>. Use with caution.</dd>
 <dt>-p</dt>
-<dt>&#8211;path</dt>
+<dt>--path</dt>
 <dd> This obsolete flag is ignored.</dd></dl>
 <h2>MRCONFIG FILES</h2>
 <p> Here is an example <i>.mrconfig</i> file: </p>
@@ -184,7 +184,7 @@ description: "mr – a tool to manage all your version control repos"
 [mystuff] checkout = ... skip = test `whoami` != joey
                                                      [linux] checkout = ... skip = ["$1" = update] &amp;&amp; !hours_since "$1" 12
 </code></pre>
-<p> Another way to use skip is for a lazy checkout. This makes mr skip operating on a repo unless it already exists. To enable the repo, you have to explicitly check it out (using &#8220;mr &#8211;force -d foo checkout&#8221;). </p>
+<p> Another way to use skip is for a lazy checkout. This makes mr skip operating on a repo unless it already exists. To enable the repo, you have to explicitly check it out (using &#8220;mr --force -d foo checkout&#8221;). </p>
 <pre>
   [foo]
   checkout = ...

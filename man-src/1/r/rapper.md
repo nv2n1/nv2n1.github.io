@@ -88,6 +88,6 @@ description: "rapper – Raptor RDF parsing and serializing utility"
 <p> Added -f for features.<br/>
  Added -g for guessing the parser to use.</p>
 <h3>1.1.0</h3>
-<p> Removed -a, &#8211;assume since rdf:RDF is now always optional. </p>
+<p> Removed -a, --assume since rdf:RDF is now always optional. </p>
 <h2>AUTHOR</h2>
 <p> Dave Beckett &#8211; <a rel="nofollow" href="http://www.dajobe.org/">http://www.dajobe.org/</a> </p>
