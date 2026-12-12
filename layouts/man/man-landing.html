@@ -4,6 +4,7 @@
 
 <div class="man-search">
 <input id="man-search" type="search" placeholder="Search man pages, e.g. printf or socket" autocomplete="off" disabled aria-label="Search man pages">
+<p id="man-status" aria-live="polite" style="font-size:0.9rem;color:var(--fg-muted,#666);margin:0.4rem 0 0;"></p>
 <ul id="man-results"></ul>
 </div>
 
@@ -26,57 +27,94 @@
 <script>
 (function () {
   var box = document.getElementById('man-search');
+  var status = document.getElementById('man-status');
   var out = document.getElementById('man-results');
   var idx = null;
+  var loading = null;
+  var timer = null;
   box.disabled = false;
 
   function load() {
     if (idx) return Promise.resolve();
-    return fetch('/docs/linux/man/search-index.json')
-      .then(function (r) { return r.json(); })
-      .then(function (d) { idx = d; render(); });
-  }
-
-  function esc(s) {
-    return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
+    if (loading) return loading;
+    status.textContent = 'Loading manual pages index...';
+    loading = fetch('/docs/linux/man/search-index.json')
+      .then(function (r) {
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        return r.json();
+      })
+      .then(function (d) {
+        idx = d;
+        status.textContent = '';
+        render();
+      })
+      .catch(function () {
+        loading = null;
+        status.textContent = 'Could not load manual pages index. Try reloading.';
+      });
+    return loading;
   }
 
   function render() {
     if (!idx) return;
     var q = box.value.trim().toLowerCase();
-    out.innerHTML = '';
-    if (q.length < 2) return;
+    out.textContent = '';
+    if (q.length < 2) {
+      status.textContent = '';
+      return;
+    }
     var n = 0;
     for (var i = 0; i < idx.length && n < 40; i++) {
       var e = idx[i];
       if ((e.n && e.n.toLowerCase().indexOf(q) !== -1) ||
           (e.d && e.d.toLowerCase().indexOf(q) !== -1)) {
         var li = document.createElement('li');
-        li.innerHTML = '<a href="' + e.u + '">' + esc(e.n) + '<span class="sec">(' + e.s + ')</span></a>' +
-          (e.d ? '<span class="d">' + esc(e.d) + '</span>' : '');
+        var a = document.createElement('a');
+        a.href = e.u;
+        a.appendChild(document.createTextNode(e.n || ''));
+        var sec = document.createElement('span');
+        sec.className = 'sec';
+        sec.textContent = '(' + e.s + ')';
+        a.appendChild(sec);
+        li.appendChild(a);
+        if (e.d) {
+          var d = document.createElement('span');
+          d.className = 'd';
+          d.textContent = e.d;
+          li.appendChild(d);
+        }
         out.appendChild(li);
         n++;
       }
     }
+    status.textContent = n === 0 ? 'No matching manual pages.' : (n === 40 ? 'Showing first 40 matches.' : n + (n === 1 ? ' match.' : ' matches.'));
   }
 
   box.addEventListener('focus', load, { once: true });
-  box.addEventListener('input', function () { load().then ? load().then(render) : render(); });
+  box.addEventListener('input', function () {
+    clearTimeout(timer);
+    timer = setTimeout(function () {
+      if (idx) { render(); } else { load(); }
+    }, 150);
+  });
 
   // ?q= rescue links (from the 404 page or the search form): fill the box,
-  // and jump straight to the page on an exact or unambiguous name match.
+  // and jump straight to the page only on an exact or single prefix match.
   var q = new URLSearchParams(location.search).get('q');
   if (q && q.trim().length >= 2) {
     box.value = q.trim();
     load().then(function () {
+      if (!idx) return;
       var nq = box.value.toLowerCase();
-      var best = null;
+      var prefixMatches = [];
       for (var i = 0; i < idx.length; i++) {
         var n = (idx[i].n || '').toLowerCase();
         if (n === nq) { location.replace(idx[i].u); return; }
-        if (n.indexOf(nq) === 0 && (!best || n.length < best.n.length)) best = idx[i];
+        if (n.indexOf(nq) === 0 && prefixMatches.length < 2) {
+          prefixMatches.push(idx[i]);
+        }
       }
-      if (best) { location.replace(best.u); return; }
+      if (prefixMatches.length === 1) { location.replace(prefixMatches[0].u); return; }
       render();
     });
   }

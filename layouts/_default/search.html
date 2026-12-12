@@ -2,6 +2,17 @@
 <style>
   /* Google Programmable Search skin for /search/ (cse.js loads only here).
      Scoped to .gcse-search-wrapper; !important overrides Google's injected CSS. */
+  .pagefind-wrapper {
+    margin: 1.5rem 0 2rem;
+    max-width: 44rem;
+    --pagefind-ui-primary: var(--link, #0a58ca);
+    --pagefind-ui-text: var(--fg, #333);
+    --pagefind-ui-background: var(--card-bg, #fff);
+    --pagefind-ui-border: var(--border, #ddd);
+    --pagefind-ui-tag: var(--table-stripe-bg, #f7f7f7);
+    --pagefind-ui-border-radius: 8px;
+    --pagefind-ui-font: inherit;
+  }
   .gcse-search-wrapper {
     margin: 1.5rem 0 2rem;
     max-width: 40rem;
@@ -176,9 +187,51 @@
 <h1>{{ .Title }}</h1>
 {{ .Content }}
 
-<!-- Google Programmable Search; /search/?q=term auto-runs the query on load -->
-<div class="gcse-search-wrapper">
-  <script async src="https://cse.google.com/cse.js?cx=006269913418990200821:vlnmyz00msq"></script>
+<!-- Pagefind instant site search (built in CI), with Google Programmable Search fallback -->
+<div id="pagefind-search" class="pagefind-wrapper" hidden></div>
+<div id="gcse-fallback" class="gcse-search-wrapper" hidden>
   <gcse:search enablehistory="false"></gcse:search>
 </div>
+<script>
+(function () {
+  var pfBox = document.getElementById('pagefind-search');
+  var gcseBox = document.getElementById('gcse-fallback');
+  var params = new URLSearchParams(window.location.search);
+  var q = params.get('q') || '';
+
+  function loadGoogleCSE() {
+    gcseBox.hidden = false;
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://cse.google.com/cse.js?cx=006269913418990200821:vlnmyz00msq';
+    document.head.appendChild(s);
+  }
+
+  var css = document.createElement('link');
+  css.rel = 'stylesheet';
+  css.href = '/pagefind/pagefind-ui.css';
+  document.head.appendChild(css);
+
+  var js = document.createElement('script');
+  js.src = '/pagefind/pagefind-ui.js';
+  js.onload = function () {
+    if (typeof window.PagefindUI !== 'function') {
+      loadGoogleCSE();
+      return;
+    }
+    pfBox.hidden = false;
+    var ui = new window.PagefindUI({
+      element: '#pagefind-search',
+      showSubResults: true,
+      showImages: false,
+      excerptLength: 25
+    });
+    if (q) {
+      ui.triggerSearch(q);
+    }
+  };
+  js.onerror = loadGoogleCSE;
+  document.head.appendChild(js);
+})();
+</script>
 {{ end }}
