@@ -109,7 +109,7 @@ sed -i 's/\[\/caption\]//g' *.md
 
 ### 4. Organize content structure
 
-```
+```text
 content/
   posts/           # all blog posts (YYYY-MM-DD-slug.md)
   _index.md        # home page
