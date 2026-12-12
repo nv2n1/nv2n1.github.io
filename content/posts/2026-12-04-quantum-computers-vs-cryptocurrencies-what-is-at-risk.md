@@ -1,14 +1,19 @@
 ---
 title: "Quantum Computers vs. Cryptocurrencies: What Is at Risk"
 date: 2026-12-04 13:00:00 +0000
-modified: 2026-12-05 12:00:00 +0000
+modified: 2026-12-12 12:00:00 +0000
 author: "Eric Ma"
 authors: [zma]
 layout: post
 categories: [blockchain-fundamentals]
+description: "Quantum risk to Bitcoin, Ethereum, and Solana, and why migrating to NIST Post-Quantum Cryptography (FIPS 204 & 205) runs through enterprise HSM readiness and FIPS 140-3 custody compliance."
 canonical: /quantum-computers-vs-cryptocurrencies-what-is-at-risk/
 url: /quantum-computers-vs-cryptocurrencies-what-is-at-risk/
 ---
+
+What quantum computers put at risk in Bitcoin, Ethereum, and Solana today, and why the migration to NIST Post-Quantum Cryptography (FIPS 204 & 205) runs through [enterprise HSM readiness and FIPS 140-3 custody compliance](/post-quantum-crypto-blockchain-survey-by-market-cap/#the-hardware-layer-pq-keys-are-already-living-in-hsms) before it reaches anyone's wallet.
+
+**On this page:** [What breaks](#what-breaks) · [How much is exposed](#how-much-is-exposed) · [The attack scenarios](#the-attack-scenarios) · [Why this is harder than the TLS migration](#why-this-is-harder-than-the-tls-migration)
 
 In the [previous post](/post-quantum-algorithms-why-and-what/) I covered why post-quantum cryptography (PQC) exists and which algorithms NIST standardized. Blockchains deserve their own treatment because they are arguably the most exposed systems on the internet. The keys protecting them end up on a public ledger, the assets are bearer instruments, and there is no bank to reverse a theft. This post walks through exactly what breaks, how much is exposed, and why migrating a blockchain is harder than migrating TLS.
 

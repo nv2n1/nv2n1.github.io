@@ -1,14 +1,19 @@
 ---
 title: "Post-Quantum Crypto, Ordered by Market Cap: Where Every Major Blockchain Stands"
 date: 2026-12-06 12:00:00 +0000
-modified: 2026-12-06 13:34:49 +0000
+modified: 2026-12-12 12:00:00 +0000
 author: "Eric Ma"
 authors: [zma]
 layout: post
 categories: [blockchain-fundamentals]
+description: "Blockchain quantum risk ranked by market cap: NIST Post-Quantum Cryptography (FIPS 204 & 205) adoption, enterprise HSM readiness, and FIPS 140-3 custody compliance."
 canonical: /post-quantum-crypto-blockchain-survey-by-market-cap/
 url: /post-quantum-crypto-blockchain-survey-by-market-cap/
 ---
+
+This survey ranks blockchains by market cap and checks which ones actually implement NIST Post-Quantum Cryptography (FIPS 204 & 205), how far enterprise HSM readiness and FIPS 140-3 custody compliance have come, and what both mean for the institutions that have to hold the keys.
+
+**On this page:** [How to read the threat](#how-to-read-the-threat) · [The main table](#the-main-table) · [Enterprise HSM readiness and FIPS 140-3](#the-hardware-layer-pq-keys-are-already-living-in-hsms) · [What to watch in 2027](#what-to-watch-in-2027)
 
 The November 2026 crash was blamed on many things: ETF outflows, Strategy's MSCI exit, forced liquidations. Running alongside all of them was a quantum narrative, and it had fresh fuel. A March 2026 Google Quantum AI paper ([research summary](https://research.google/blog/safeguarding-cryptocurrency-by-disclosing-quantum-vulnerabilities-responsibly/)) estimated that breaking 256-bit elliptic curve cryptography could require roughly 1,200 logical qubits, about 20x fewer than earlier estimates (as summarized on [Ethereum's own roadmap page](https://ethereum.org/roadmap/security/quantum-resistance/)), and on December 2 the NSA, CISA, and the Office of the National Cyber Director told national security system operators to accelerate their post-quantum migration (see our [QRL deep research](/qrl-quantum-resistant-ledger-deep-research/) for the details and market reaction). Neither development means a quantum computer can break a blockchain today. Whether the quantum story *caused* meaningful selling or merely amplified a risk-off month is unknowable from price data alone; what is observable is that "quantum resistant" became an investable category overnight.
 
