@@ -276,10 +276,6 @@
         <a href="/archive/">Archive</a><a href="/docs/linux/man/">Linux Manual Pages</a>
       </nav>
     </header>
-    {{/* The BB Code Editor page has one unit, under the site header. */}}
-    {{ if eq .RelPermalink "/tools/bbeditor/" }}
-    {{ partial "ad.html" (dict "slot" "4712122667" "label" "bb-code-editor-1") }}
-    {{ end }}
     {{ block "main" . }}{{ end }}
     {{ partial "footer.html" . }}
   </main>

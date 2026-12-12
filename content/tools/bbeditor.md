@@ -21,6 +21,16 @@ $(document).ready(function() {
 
 <textarea id="editor"></textarea>
 
+<div class="ad-slot">
+  <!-- bb-code-editor-1 -->
+  <ins class="adsbygoogle"
+       style="display:block;width:100%"
+       data-ad-client="ca-pub-5988258742963952"
+       data-ad-slot="4712122667"
+       data-ad-format="auto"
+       data-full-width-responsive="true"></ins>
+</div>
+
 <h2>BB Code Editor shortcuts</h2>
 <ul>
 <li><b>Bold</b>: ctrl + b</li>
