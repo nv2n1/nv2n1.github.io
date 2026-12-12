@@ -4,7 +4,7 @@ layout: home
 url: /about/
 ---
 
-## About SysTutorials
+# About SysTutorials
 
 SysTutorials publishes tutorials and Q&A on Linux, systems, and software.
 The site started in 2010 as a WordPress blog and was recently migrated to
