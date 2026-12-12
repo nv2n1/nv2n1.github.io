@@ -2,7 +2,11 @@
 <h1 class="section-title"><a href="/docs/linux/man/">Linux Manual Pages</a> › {{ .Title }}</h1>
 {{ $pages := where .Site.RegularPages "Params.section" .Params.sec }}
 <p>{{ len $pages }} manual pages.</p>
-{{ range $pages.GroupByParam "letter" }}
+{{ $groups := $pages.GroupByParam "letter" }}
+<nav class="man-letter-nav" aria-label="Jump to letter">
+{{ range $groups }}<a href="#{{ .Key }}">{{ .Key }}</a> {{ end }}
+</nav>
+{{ range $groups }}
 <h2 id="{{ .Key }}">{{ .Key }}</h2>
 <ul class="man-cols">
 {{ range .Pages }}<li><a href="{{ .RelPermalink }}">{{ .Params.name }}</a></li>
